@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=e6ccdef1"></script>
+    <script src="../../_static/documentation_options.js?v=9e405529"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a6.dev78+gb46e45348" />
+  <meta name="docsearch:version" content="0.1.0a7.dev1+g6686450bf" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1016,8 +1016,9 @@
 <dd><p>Run the transport model called <em>name</em> for one release, and finish its result.</p>
 <p>The result is checked against its type (<code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.results</span></code>).
 Particles are checked against the particle table
-(<a class="reference internal" href="runtraj.particles.check_particles.html#runtraj.particles.check_particles" title="runtraj.particles.check_particles"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.particles.check_particles()</span></code></a>) and get their release heights
-(<a class="reference internal" href="runtraj.particles.add_release_heights.html#runtraj.particles.add_release_heights" title="runtraj.particles.add_release_heights"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.particles.add_release_heights()</span></code></a>). These steps are
+(<a class="reference internal" href="runtraj.particles.check_particles.html#runtraj.particles.check_particles" title="runtraj.particles.check_particles"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.particles.check_particles()</span></code></a>), get their release heights
+(<a class="reference internal" href="runtraj.particles.add_release_heights.html#runtraj.particles.add_release_heights" title="runtraj.particles.add_release_heights"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.particles.add_release_heights()</span></code></a>), and record the model’s
+name in <code class="docutils literal notranslate"><span class="pre">attrs[&quot;transport_model&quot;]</span></code>. These steps are
 runtraj’s, the same for any model. Nothing else is added: <code class="docutils literal notranslate"><span class="pre">foot</span></code> is
 the model’s own, or missing for a model that writes none.</p>
 <dl class="field-list simple">

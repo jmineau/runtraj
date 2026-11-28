@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=e6ccdef1"></script>
+    <script src="../_static/documentation_options.js?v=9e405529"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a6.dev78+gb46e45348" />
+  <meta name="docsearch:version" content="0.1.0a7.dev1+g6686450bf" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -1259,7 +1259,12 @@ amounts under <a class="reference internal" href="_api/runtraj.sampling.sample_m
 is the met’s <code class="docutils literal notranslate"><span class="pre">PBLH</span></code>. A transport model may find the mixed layer from
 the met’s profile instead: HYSPLIT does by default (<code class="docutils literal notranslate"><span class="pre">kmixd:</span> <span class="pre">3</span></code>), and
 FLEXPART does on ERA5. <a class="reference internal" href="_api/runtraj.sampling.calc_pbl_height.html#runtraj.sampling.calc_pbl_height" title="runtraj.sampling.calc_pbl_height"><code class="xref py py-func docutils literal notranslate"><span class="pre">calc_pbl_height()</span></code></a> finds the mixed layer the
-way the run did; give it the run’s <code class="docutils literal notranslate"><span class="pre">method</span></code>:</p>
+way the run did; give it the run’s <code class="docutils literal notranslate"><span class="pre">method</span></code> (unset, it is <code class="docutils literal notranslate"><span class="pre">&quot;hysplit&quot;</span></code> for
+HYSPLIT’s particles and refused for another model’s). Both functions read
+the transport model from <code class="docutils literal notranslate"><span class="pre">particles.attrs[&quot;transport_model&quot;]</span></code>, which a
+run’s particles and a particle file record: <a class="reference internal" href="_api/runtraj.sampling.sample_met.html#runtraj.sampling.sample_met" title="runtraj.sampling.sample_met"><code class="xref py py-func docutils literal notranslate"><span class="pre">sample_met()</span></code></a> samples
+HYSPLIT’s particles on HYSPLIT’s internal levels and another model’s on the
+met’s own levels, unless <code class="docutils literal notranslate"><span class="pre">z_top</span></code> says otherwise.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.sampling</span><span class="w"> </span><span class="kn">import</span> <span class="n">calc_pbl_height</span>
 
 <span class="n">mlht</span> <span class="o">=</span> <span class="n">calc_pbl_height</span><span class="p">(</span><span class="n">sim</span><span class="o">.</span><span class="n">particles</span><span class="p">,</span> <span class="n">meta</span><span class="o">.</span><span class="n">met_files</span><span class="p">)</span>  <span class="c1"># HYSPLIT, kmixd: 3</span>

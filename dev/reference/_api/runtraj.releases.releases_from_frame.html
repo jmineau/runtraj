@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=e6ccdef1"></script>
+    <script src="../../_static/documentation_options.js?v=9e405529"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a6.dev78+gb46e45348" />
+  <meta name="docsearch:version" content="0.1.0a7.dev1+g6686450bf" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1019,40 +1019,15 @@ columns. Each row is one <code class="xref py py-class docutils literal notransl
 column groups rows into one release: a group of two rows at one
 location is a <code class="xref py py-class docutils literal notranslate"><span class="pre">ColumnRelease</span></code>, any other group a
 <code class="xref py py-class docutils literal notranslate"><span class="pre">MultiPointRelease</span></code>.</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Accepted column names (any case)</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>time</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">time</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>longitude</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">longitude</span></code>, <code class="docutils literal notranslate"><span class="pre">long</span></code>, <code class="docutils literal notranslate"><span class="pre">lon</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>latitude</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">latitude</span></code>, <code class="docutils literal notranslate"><span class="pre">lati</span></code>, <code class="docutils literal notranslate"><span class="pre">lat</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>altitude (m)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">altitude</span></code>, <code class="docutils literal notranslate"><span class="pre">zagl</span></code>, <code class="docutils literal notranslate"><span class="pre">zmsl</span></code>, <code class="docutils literal notranslate"><span class="pre">z</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>release group</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">group</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>altitude reference</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">altitude_ref</span></code>, <code class="docutils literal notranslate"><span class="pre">height_ref</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>Without an <code class="docutils literal notranslate"><span class="pre">altitude_ref</span></code> column, altitudes are above mean sea level
-when the column is named <code class="docutils literal notranslate"><span class="pre">zmsl</span></code> and above ground level otherwise. Any
-other column becomes a label in each release’s <code class="docutils literal notranslate"><span class="pre">attrs</span></code>. For a group,
-labels come from its first row. Without an <code class="docutils literal notranslate"><span class="pre">altitude_ref</span></code> column, a
-label column that holds only <code class="docutils literal notranslate"><span class="pre">agl</span></code> and <code class="docutils literal notranslate"><span class="pre">msl</span></code>, such as <code class="docutils literal notranslate"><span class="pre">alt_ref</span></code>,
-is refused, since its heights would be read with the wrong reference.</p>
+<p>The columns are <code class="docutils literal notranslate"><span class="pre">time</span></code>, <code class="docutils literal notranslate"><span class="pre">longitude</span></code>, <code class="docutils literal notranslate"><span class="pre">latitude</span></code>, <code class="docutils literal notranslate"><span class="pre">altitude</span></code> (m),
+<code class="docutils literal notranslate"><span class="pre">group</span></code>, and <code class="docutils literal notranslate"><span class="pre">altitude_ref</span></code> (<code class="docutils literal notranslate"><span class="pre">agl</span></code> or <code class="docutils literal notranslate"><span class="pre">msl</span></code>), each by that name
+in lower case. Without an <code class="docutils literal notranslate"><span class="pre">altitude_ref</span></code> column, altitudes are above
+ground level. Any other column becomes a label in each release’s
+<code class="docutils literal notranslate"><span class="pre">attrs</span></code>; for a group, labels come from its first row. A release column
+under another name, such as <code class="docutils literal notranslate"><span class="pre">lat</span></code>, <code class="docutils literal notranslate"><span class="pre">zagl</span></code> or <code class="docutils literal notranslate"><span class="pre">Time</span></code>, is refused,
+naming the one to use, and so is a label column that holds only <code class="docutils literal notranslate"><span class="pre">agl</span></code>
+and <code class="docutils literal notranslate"><span class="pre">msl</span></code>, such as <code class="docutils literal notranslate"><span class="pre">alt_ref</span></code>, when there is no <code class="docutils literal notranslate"><span class="pre">altitude_ref</span></code>
+column, since its heights would be read with the wrong reference.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>In table order. A release listed twice appears once.</p>

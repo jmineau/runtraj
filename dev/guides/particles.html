@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=e6ccdef1"></script>
+    <script src="../_static/documentation_options.js?v=9e405529"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a6.dev78+gb46e45348" />
+  <meta name="docsearch:version" content="0.1.0a7.dev1+g6686450bf" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -580,13 +580,14 @@ listed in its <code class="docutils literal notranslate"><span class="pre">varsi
 <h2>Plots<a class="headerlink" href="#plots" title="Link to this heading">#</a></h2>
 <p>runtraj’s methods for a particle table are under <code class="docutils literal notranslate"><span class="pre">particles.runtraj</span></code>.
 Plotting needs the <code class="docutils literal notranslate"><span class="pre">visualization</span></code> extra; with cartopy installed, maps
-also show coastlines and state borders.</p>
+also show coastlines and country borders.</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [7]: </span><span class="n">particles</span><span class="o">.</span><span class="n">runtraj</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">release</span><span class="o">=</span><span class="n">sim</span><span class="o">.</span><span class="n">release</span><span class="p">);</span>   <span class="c1"># every position, by age</span>
 </pre></div>
 </div>
 <a class="reference internal image-reference" href="../_images/particles_map.png"><img alt="../_images/particles_map.png" src="../_images/particles_map.png" style="width: 6in;" />
 </a>
-<p><code class="docutils literal notranslate"><span class="pre">color_by=&quot;zagl&quot;</span></code> colors the particles by height instead. Two more plots
+<p><code class="docutils literal notranslate"><span class="pre">color_by=&quot;zagl&quot;</span></code> colors the particles by height instead, and any other
+numeric column, such as <code class="docutils literal notranslate"><span class="pre">pres</span></code> or <code class="docutils literal notranslate"><span class="pre">weight</span></code>, works too. Two more plots
 help before a batch: <code class="docutils literal notranslate"><span class="pre">sim.release.plot.map()</span></code> shows where a release is, and
 <code class="docutils literal notranslate"><span class="pre">project.plot.availability()</span></code> the days each location has releases.</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [8]: </span><span class="n">project</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">availability</span><span class="p">();</span>
