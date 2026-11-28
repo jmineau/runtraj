@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=d10e0fd9"></script>
+    <script src="../../_static/documentation_options.js?v=585656e4"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a7.dev2+g7f06b95ac" />
+  <meta name="docsearch:version" content="0.1.0a7.dev4+gf91ba4023" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -506,6 +506,7 @@
 <li class="toctree-l3"><a class="reference internal" href="runtraj.config.Variant.stage_hashes.html">runtraj.config.Variant.stage_hashes</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.config.Variant.stage_order.html">runtraj.config.Variant.stage_order</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.config.Variant.stage_settings.html">runtraj.config.Variant.stage_settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="runtraj.config.Variant.check_realization.html">runtraj.config.Variant.check_realization</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.config.Variant.stage.html">runtraj.config.Variant.stage</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.config.Variant.stage_hashes_on.html">runtraj.config.Variant.stage_hashes_on</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.config.Variant.transport_for.html">runtraj.config.Variant.transport_for</a></li>
@@ -1067,13 +1068,16 @@ computes them again.</p>
 <h2>Methods<a class="headerlink" href="#methods" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="runtraj.config.Variant.stage.html#runtraj.config.Variant.stage" title="runtraj.config.Variant.stage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">stage</span></code></a>(name)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="runtraj.config.Variant.check_realization.html#runtraj.config.Variant.check_realization" title="runtraj.config.Variant.check_realization"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_realization</span></code></a>(realization)</p></td>
+<td><p>Raise unless <em>realization</em> is one the variant runs as.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="runtraj.config.Variant.stage.html#runtraj.config.Variant.stage" title="runtraj.config.Variant.stage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">stage</span></code></a>(name)</p></td>
 <td><p>Return the stage called <em>name</em>, one of <code class="xref py py-attr docutils literal notranslate"><span class="pre">stages</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="runtraj.config.Variant.stage_hashes_on.html#runtraj.config.Variant.stage_hashes_on" title="runtraj.config.Variant.stage_hashes_on"><code class="xref py py-obj docutils literal notranslate"><span class="pre">stage_hashes_on</span></code></a>(result_hash)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="runtraj.config.Variant.stage_hashes_on.html#runtraj.config.Variant.stage_hashes_on" title="runtraj.config.Variant.stage_hashes_on"><code class="xref py py-obj docutils literal notranslate"><span class="pre">stage_hashes_on</span></code></a>(result_hash)</p></td>
 <td><p>Return the hash of each stage's settings folder for a result hashed <em>result_hash</em>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="runtraj.config.Variant.transport_for.html#runtraj.config.Variant.transport_for" title="runtraj.config.Variant.transport_for"><code class="xref py py-obj docutils literal notranslate"><span class="pre">transport_for</span></code></a>(realization)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="runtraj.config.Variant.transport_for.html#runtraj.config.Variant.transport_for" title="runtraj.config.Variant.transport_for"><code class="xref py py-obj docutils literal notranslate"><span class="pre">transport_for</span></code></a>(realization)</p></td>
 <td><p>Return the transport config realization <em>realization</em> runs with.</p></td>
 </tr>
 </tbody>

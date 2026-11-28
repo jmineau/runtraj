@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=d10e0fd9"></script>
+    <script src="../../../../_static/documentation_options.js?v=585656e4"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a7.dev2+g7f06b95ac" />
+  <meta name="docsearch:version" content="0.1.0a7.dev4+gf91ba4023" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -632,7 +632,9 @@
         <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"100"</span><span class="p">)</span>  <span class="c1"># (22) height of each level (m)</span>
         <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"00 00 00 00 00"</span><span class="p">)</span>  <span class="c1"># (23) sampling start</span>
         <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"00 00 00 00 00"</span><span class="p">)</span>  <span class="c1"># (24) sampling stop</span>
-        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"00 2 00"</span><span class="p">)</span>  <span class="c1"># (25) sampling interval (type 2 = maximum)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="s2">"00 2 00"</span>
+        <span class="p">)</span>  <span class="c1"># (25) sampling interval (type 0 = average, over 2 hours)</span>
 
         <span class="c1"># Concentration / Deposition Definition (all zeros = passive tracer gas, no deposition)</span>
         <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"1"</span><span class="p">)</span>  <span class="c1"># (26) number of pollutants depositing</span>

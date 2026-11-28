@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=d10e0fd9"></script>
+    <script src="../../../../_static/documentation_options.js?v=585656e4"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a7.dev2+g7f06b95ac" />
+  <meta name="docsearch:version" content="0.1.0a7.dev4+gf91ba4023" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -638,7 +638,8 @@
 <span class="sd">            With FLEXPART's output in ``log``: ``reason`` ``TIMEOUT`` when</span>
 <span class="sd">            the run exceeded *timeout* seconds, ``EXIT_STATUS`` when</span>
 <span class="sd">            FLEXPART stopped without finishing, and ``NO_PARTICLE_DATA``</span>
-<span class="sd">            when it finished but wrote no particle file.</span>
+<span class="sd">            when it finished but wrote no particle file or one that</span>
+<span class="sd">            :func:`~runtraj.models.flexpart.read_partoutput` refuses.</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="n">workdir</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">TemporaryDirectory</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">"runtraj-"</span><span class="p">)</span> <span class="k">as</span> <span class="n">tmp</span><span class="p">:</span>
@@ -652,7 +653,10 @@
                 <span class="k">raise</span> <span class="n">SimulationError</span><span class="p">(</span>
                     <span class="s2">"FLEXPART wrote no partoutput file."</span><span class="p">,</span> <span class="n">reason</span><span class="o">=</span><span class="s2">"NO_PARTICLE_DATA"</span>
                 <span class="p">)</span>
-            <span class="n">particles</span> <span class="o">=</span> <span class="n">read_partoutput</span><span class="p">(</span><span class="n">outputs</span><span class="p">,</span> <span class="n">release</span><span class="o">.</span><span class="n">time</span><span class="p">)</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">particles</span> <span class="o">=</span> <span class="n">read_partoutput</span><span class="p">(</span><span class="n">outputs</span><span class="p">,</span> <span class="n">release</span><span class="o">.</span><span class="n">time</span><span class="p">)</span>
+            <span class="k">except</span> <span class="p">(</span><span class="ne">FileNotFoundError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">)</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">SimulationError</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">),</span> <span class="n">reason</span><span class="o">=</span><span class="s2">"NO_PARTICLE_DATA"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
         <span class="k">except</span> <span class="n">SimulationError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
             <span class="n">error</span><span class="o">.</span><span class="n">log</span> <span class="o">=</span> <span class="n">read_log</span><span class="p">(</span><span class="n">workdir</span> <span class="o">/</span> <span class="n">LOG_FILE</span><span class="p">)</span>
             <span class="k">raise</span>

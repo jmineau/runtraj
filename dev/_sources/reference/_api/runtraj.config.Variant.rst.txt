@@ -41,6 +41,7 @@ Methods
 .. autosummary::
    :toctree:
 
+   ~Variant.check_realization
    ~Variant.stage
    ~Variant.stage_hashes_on
    ~Variant.transport_for

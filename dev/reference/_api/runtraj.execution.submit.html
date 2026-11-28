@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=d10e0fd9"></script>
+    <script src="../../_static/documentation_options.js?v=585656e4"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a7.dev2+g7f06b95ac" />
+  <meta name="docsearch:version" content="0.1.0a7.dev4+gf91ba4023" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -506,6 +506,7 @@
 <li class="toctree-l3"><a class="reference internal" href="runtraj.config.Variant.stage_hashes.html">runtraj.config.Variant.stage_hashes</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.config.Variant.stage_order.html">runtraj.config.Variant.stage_order</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.config.Variant.stage_settings.html">runtraj.config.Variant.stage_settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="runtraj.config.Variant.check_realization.html">runtraj.config.Variant.check_realization</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.config.Variant.stage.html">runtraj.config.Variant.stage</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.config.Variant.stage_hashes_on.html">runtraj.config.Variant.stage_hashes_on</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.config.Variant.transport_for.html">runtraj.config.Variant.transport_for</a></li>
@@ -1062,7 +1063,8 @@ or <code class="docutils literal notranslate"><span class="pre">None</span></cod
 job array and <code class="docutils literal notranslate"><span class="pre">scancel</span> <span class="pre">&lt;id&gt;</span></code> stops it; <code class="docutils literal notranslate"><span class="pre">kubectl</span> <span class="pre">get</span> <span class="pre">job</span> <span class="pre">&lt;name&gt;</span></code>
 and <code class="docutils literal notranslate"><span class="pre">kubectl</span> <span class="pre">delete</span> <span class="pre">job</span> <span class="pre">&lt;name&gt;</span></code> do the same for a Job. A fetch
 job is a job of its own: its id is logged and written to
-<code class="docutils literal notranslate"><span class="pre">fetch.id</span></code> in the submission folder, and <code class="docutils literal notranslate"><span class="pre">scancel</span></code> stops it too.</p>
+<code class="docutils literal notranslate"><span class="pre">fetch.id</span></code> in the submission folder (the array’s is <code class="docutils literal notranslate"><span class="pre">job.id</span></code>), and
+<code class="docutils literal notranslate"><span class="pre">scancel</span></code> stops it too.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span></p>
