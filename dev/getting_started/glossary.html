@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=9e405529"></script>
+    <script src="../_static/documentation_options.js?v=d10e0fd9"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a7.dev1+g6686450bf" />
+  <meta name="docsearch:version" content="0.1.0a7.dev2+g7f06b95ac" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -486,8 +486,9 @@ models in this format, such as <a class="reference internal" href="#term-HRRR"><
 America) and GDAS (global); <a class="reference internal" href="../guides/meteorology.html"><span class="doc">Meteorology</span></a> has the
 table.</p>
 </dd>
-<dt id="term-backend">backend<a class="headerlink" href="#term-backend" title="Link to this term">#</a></dt><dd><p>Where the simulations run: <code class="docutils literal notranslate"><span class="pre">local</span></code> (your computer) or <code class="docutils literal notranslate"><span class="pre">slurm</span></code> (an
-HPC cluster). Set it in the <code class="docutils literal notranslate"><span class="pre">execution</span></code> block of <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>,
+<dt id="term-backend">backend<a class="headerlink" href="#term-backend" title="Link to this term">#</a></dt><dd><p>Where the simulations run: <code class="docutils literal notranslate"><span class="pre">local</span></code> (your computer), <code class="docutils literal notranslate"><span class="pre">slurm</span></code>,
+<code class="docutils literal notranslate"><span class="pre">pbs</span></code> or <code class="docutils literal notranslate"><span class="pre">kubernetes</span></code>, or a class of your own that plugs in by its
+import path. Set it in the <code class="docutils literal notranslate"><span class="pre">execution</span></code> block of <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>,
 with that backend’s settings in the block of its name. See
 <a class="reference internal" href="../guides/running.html"><span class="doc">Running</span></a>.</p>
 </dd>
@@ -540,8 +541,8 @@ default (<a class="reference internal" href="../guides/choosing_settings.html"><
 in time, the usual case for a measurement. <code class="docutils literal notranslate"><span class="pre">-24</span></code> means one day
 back.</p>
 </dd>
-<dt id="term-numpar">numpar<a class="headerlink" href="#term-numpar" title="Link to this term">#</a></dt><dd><p>The number of particles released per simulation, 2500 unless set.
-More particles sample the turbulence better and take longer. We use
+<dt id="term-numpar">numpar<a class="headerlink" href="#term-numpar" title="Link to this term">#</a></dt><dd><p>The number of particles released per simulation. HYSPLIT’s default is
+2500 and FLEXPART’s is 1000. More particles sample the turbulence better and take longer. We use
 1000 for a tower.</p>
 </dd>
 <dt id="term-output-directory">output directory<a class="headerlink" href="#term-output-directory" title="Link to this term">#</a></dt><dd><p>Where a project’s results go, named by <code class="docutils literal notranslate"><span class="pre">output:</span></code> in <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>

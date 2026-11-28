@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=9e405529"></script>
+    <script src="../../../_static/documentation_options.js?v=d10e0fd9"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a7.dev1+g6686450bf" />
+  <meta name="docsearch:version" content="0.1.0a7.dev2+g7f06b95ac" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -570,9 +570,9 @@
 <span class="sd">        and ``lon``, ``lat``, ``zagl``, ``age`` and ``time`` are interpolated</span>
 <span class="sd">        along it to where it crosses. If the line crosses two edges at a</span>
 <span class="sd">        corner, ``edge`` is the first it crosses. A particle whose first row is</span>
-<span class="sd">        already outside has no row inside to interpolate from (the</span>
-<span class="sd">        meteorology HYSPLIT 5.1.0 writes no row at</span>
-<span class="sd">        the release), so it is reported at that row, on the edge it is</span>
+<span class="sd">        already outside has no row inside to interpolate from (a particle that</span>
+<span class="sd">        leaves the box in its first step, since HYSPLIT writes no row at the</span>
+<span class="sd">        release), so it is reported at that row, on the edge it is</span>
 <span class="sd">        farthest beyond.</span>
 
 <span class="sd">        Parameters</span>

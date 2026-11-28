@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=9e405529"></script>
+    <script src="../_static/documentation_options.js?v=d10e0fd9"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -65,7 +65,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a7.dev1+g6686450bf" />
+  <meta name="docsearch:version" content="0.1.0a7.dev2+g7f06b95ac" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -509,28 +509,8 @@ files.</p>
 </section>
 <section id="module-map">
 <h2>Module map<a class="headerlink" href="#module-map" title="Link to this heading">#</a></h2>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>src/runtraj/
-  cli.py          the runtraj command
-  project.py      Project: inputs, the simulations table, run and submit, status
-  check.py        what would stop a project's runs, from its inputs
-  fetch.py        gets the met files the unfinished simulations need
-  output.py       Output: the output directory; completed, the completion rule
-  simulation.py   Simulation: a frozen (release, variant, output) value
-  config.py       ProjectConfig and Variant
-  identity.py     settings records and hashes
-  stages.py       the Stage base class, get_stage, check_stage
-  testing.py      run_stage: a stage end to end in a project, on the replay model; check_model
-  releases/       release classes, releases.csv, shared validation
-  particles/      the particle table and files, release heights, particles.runtraj
-  models/         base (the TransportModel and TransportConfig base classes), registry (MODELS, get_model), run (run_model)
-    hysplit/      config, met, driver, CONTROL and SETUP.CFG writers, failures
-  execution/      ExecutionConfig, the runner (plan, local run), slurm (the job array, whose script requeues a stopped task), pbs (the job array), the worker,
-                  kubernetes (the indexed Job, the hourly CronJob), inputs (copies to a bucket, the lock), schedule
-  transforms/     particle transforms, each multiplying the weight column
-  sampling.py     sample_field, sample_met, calc_pbl_height: fields and met read at points
-  meteorology.py, spatial.py, visualization.py, exceptions.py
-</pre></div>
-</div>
+<p>The module map is in the repository’s <a class="reference external" href="https://github.com/jmineau/runtraj/blob/main/AGENTS.md">AGENTS.md</a>, so that there is
+one to keep current.</p>
 <p>The import contracts in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> (<code class="docutils literal notranslate"><span class="pre">just</span> <span class="pre">imports</span></code>) hold this
 shape: the modules are in layers, only <code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.models</span></code> imports a
 transport model’s package (such as HYSPLIT’s, <code class="docutils literal notranslate"><span class="pre">runtraj.models.hysplit</span></code>),
@@ -540,8 +520,8 @@ results and runs nothing.</p>
 <section id="how-a-run-goes">
 <h2>How a run goes<a class="headerlink" href="#how-a-run-goes" title="Link to this heading">#</a></h2>
 <p>A run (<code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">run</span></code>, <a class="reference internal" href="../reference/_api/runtraj.Project.run.html#runtraj.Project.run" title="runtraj.Project.run"><code class="xref py py-meth docutils literal notranslate"><span class="pre">runtraj.Project.run()</span></code></a>,
-<a class="reference internal" href="../reference/_api/runtraj.Project.submit.html#runtraj.Project.submit" title="runtraj.Project.submit"><code class="xref py py-meth docutils literal notranslate"><span class="pre">runtraj.Project.submit()</span></code></a>) happens in this process or as a Slurm job
-array whose tasks each run <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">run</span> <span class="pre">--task</span> <span class="pre">i/N</span></code>. The unit of work is a
+<a class="reference internal" href="../reference/_api/runtraj.Project.submit.html#runtraj.Project.submit" title="runtraj.Project.submit"><code class="xref py py-meth docutils literal notranslate"><span class="pre">runtraj.Project.submit()</span></code></a>) happens in this process or as a job array
+(Slurm, PBS or a Kubernetes indexed Job) whose tasks each run <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">run</span> <span class="pre">--task</span> <span class="pre">i/N</span></code>. The unit of work is a
 release: the worker runs the model once per run-settings hash, then each
 missing stage file of the variants that share the particles, a stage after
 the ones it reads. A Slurm task rebuilds the project in another process, so

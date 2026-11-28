@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=9e405529"></script>
+    <script src="../_static/documentation_options.js?v=d10e0fd9"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a7.dev1+g6686450bf" />
+  <meta name="docsearch:version" content="0.1.0a7.dev2+g7f06b95ac" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -2254,8 +2254,8 @@ can share one.</p>
 <section id="parameters">
 <h2>Parameters<a class="headerlink" href="#parameters" title="Link to this heading">#</a></h2>
 <p>The settings that shape a run’s particles belong to the transport model,
-and are written in its block under <code class="docutils literal notranslate"><span class="pre">models:</span></code> (<code class="docutils literal notranslate"><span class="pre">hysplit</span></code> when the config
-has no <code class="docutils literal notranslate"><span class="pre">models</span></code>). HYSPLIT’s are in
+and are written in its block under <code class="docutils literal notranslate"><span class="pre">models:</span></code>, which a config must have:
+there is no default model. HYSPLIT’s are in
 <a class="reference internal" href="_api/runtraj.models.hysplit.HysplitConfig.html#runtraj.models.hysplit.HysplitConfig" title="runtraj.models.hysplit.HysplitConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">runtraj.models.hysplit.HysplitConfig</span></code></a>, under HYSPLIT’s names (see
 <a class="reference internal" href="hysplit.html"><span class="doc">HYSPLIT Integration</span></a>). Each model’s block holds all of its settings, the ones
 runtraj reads itself among them (<code class="docutils literal notranslate"><span class="pre">n_hours</span></code> and <code class="docutils literal notranslate"><span class="pre">seed</span></code>): nothing passes

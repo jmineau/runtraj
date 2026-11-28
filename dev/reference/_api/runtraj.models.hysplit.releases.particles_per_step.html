@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=9e405529"></script>
+    <script src="../../_static/documentation_options.js?v=d10e0fd9"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a7.dev1+g6686450bf" />
+  <meta name="docsearch:version" content="0.1.0a7.dev2+g7f06b95ac" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1024,7 +1024,7 @@ particles are out, the last step cut short. Each step releases a block
 of this many particles for each of the <code class="docutils literal notranslate"><span class="pre">nbptyp</span></code> size bins, and with
 <code class="docutils literal notranslate"><span class="pre">maxdim:</span> <span class="pre">1</span></code> the bins share <code class="docutils literal notranslate"><span class="pre">numpar</span></code>. A puff run (<code class="docutils literal notranslate"><span class="pre">initd</span></code> 1 or
 2, or a three-digit <code class="docutils literal notranslate"><span class="pre">initd</span></code> whose tens digit is 1 or 2) releases one
-puff a step, at the middle of the column. HYSPLIT 5.1.0 to 5.4.2 count the same way.</p>
+puff a step, at the middle of the column. HYSPLIT 5.0.2 and 5.4.2, the versions tested, count the same way.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models.hysplit</span><span class="w"> </span><span class="kn">import</span> <span class="n">HysplitConfig</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">particles_per_step</span><span class="p">(</span><span class="n">HysplitConfig</span><span class="p">(</span><span class="n">n_hours</span><span class="o">=-</span><span class="mi">24</span><span class="p">,</span> <span class="n">numpar</span><span class="o">=</span><span class="mi">1000</span><span class="p">))</span>

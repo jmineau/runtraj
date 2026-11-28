@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=9e405529"></script>
+    <script src="../_static/documentation_options.js?v=d10e0fd9"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a7.dev1+g6686450bf" />
+  <meta name="docsearch:version" content="0.1.0a7.dev2+g7f06b95ac" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -557,10 +557,10 @@ executable; without <code class="docutils literal notranslate"><span class="pre"
 (<a class="reference internal" href="../getting_started/installation.html"><span class="doc">Installation</span></a>).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">release_refused</span></code></p></td>
-<td><p>The transport model cannot run a release. HYSPLIT refuses a
-multipoint release whose points share a horizontal location, which
-it would join into a line source; such a run fails as
-<code class="docutils literal notranslate"><span class="pre">RELEASE_REFUSED</span></code>.</p></td>
+<td><p>The transport model cannot run a release, and such a run fails as
+<code class="docutils literal notranslate"><span class="pre">RELEASE_REFUSED</span></code>. HYSPLIT’s refusals are listed in its failure
+table (<a class="reference internal" href="../reference/hysplit.html"><span class="doc">HYSPLIT Integration</span></a>); the usual one is a multipoint
+release whose points share a horizontal location.</p></td>
 <td><p>For HYSPLIT, use a <code class="docutils literal notranslate"><span class="pre">ColumnRelease</span></code> for a vertical column, or one
 <code class="docutils literal notranslate"><span class="pre">PointRelease</span></code> per height (<a class="reference internal" href="releases.html"><span class="doc">Releases</span></a>).</p></td>
 </tr>
@@ -574,7 +574,7 @@ taken to be the oldest. Such a run fails as <code class="docutils literal notran
 (<a class="reference internal" href="../reference/hysplit.html#hysplit-versions"><span class="std std-ref">HYSPLIT versions</span></a>).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">met_directory</span></code></p></td>
-<td><p>A met’s <code class="docutils literal notranslate"><span class="pre">directory</span></code> does not exist or holds no ARL file.</p></td>
+<td><p>A met’s <code class="docutils literal notranslate"><span class="pre">directory</span></code> does not exist or holds no met file.</p></td>
 <td><p>Correct <code class="docutils literal notranslate"><span class="pre">directory</span></code> under <code class="docutils literal notranslate"><span class="pre">mets:</span></code>. A met with <code class="docutils literal notranslate"><span class="pre">download</span></code> makes
 its folder when a run needs it, so it is not checked.</p></td>
 </tr>

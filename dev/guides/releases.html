@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=9e405529"></script>
+    <script src="../_static/documentation_options.js?v=d10e0fd9"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a7.dev1+g6686450bf" />
+  <meta name="docsearch:version" content="0.1.0a7.dev2+g7f06b95ac" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -734,24 +734,21 @@ lists the other settings HYSPLIT chooses for you.</p>
 <p>A <a class="reference internal" href="../reference/_api/runtraj.ColumnRelease.html#runtraj.ColumnRelease" title="runtraj.ColumnRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">ColumnRelease</span></code></a> released over more than a minute is a column of
 particles every minute. With <code class="docutils literal notranslate"><span class="pre">numpar:</span> <span class="pre">1000</span></code> and <code class="docutils literal notranslate"><span class="pre">emisshrs:</span> <span class="pre">0.5</span></code>, HYSPLIT
 releases 34 particles a minute, each in one of 34 slabs from <code class="docutils literal notranslate"><span class="pre">bottom</span></code> to
-<code class="docutils literal notranslate"><span class="pre">top</span></code>. A HYSPLIT build that writes no rows at release time (5.4.2 and
-earlier) then tells runtraj a particle’s start height only to within its
-slab, about 29 m in a 1000 m column, against about 1 m for the default
-instant release. A build that writes them makes it exact.</p>
+<code class="docutils literal notranslate"><span class="pre">top</span></code>. HYSPLIT writes no rows at release time, so runtraj knows a
+particle’s start height only to within its slab, about 29 m in a 1000 m
+column, against about 1 m for the default instant release.</p>
 </section>
 <section id="advanced-release-heights-for-multipoint-and-slant-releases">
 <h2>Advanced: release heights for multipoint and slant releases<a class="headerlink" href="#advanced-release-heights-for-multipoint-and-slant-releases" title="Link to this heading">#</a></h2>
 <p>Vertical weighting needs each particle’s release height, the
 <code class="docutils literal notranslate"><span class="pre">release_height</span></code> column of the particles. HYSPLIT does not record which
 release point a particle came from, so runtraj works it out from the first
-row HYSPLIT writes for the particle. With HYSPLIT 5.1.0 that row comes
-one timestep after release. By then the wind
+row HYSPLIT writes for the particle. That row comes one timestep after
+release, since HYSPLIT writes none at release. By then the wind
 has moved the particle a few hundred meters, which can be more than the
 spacing between the points of a slant column.</p>
 <p>runtraj recovers release heights in this order:</p>
 <ol class="arabic simple">
-<li><p>If the HYSPLIT build writes rows at release time (<code class="docutils literal notranslate"><span class="pre">age</span> <span class="pre">=</span> <span class="pre">0</span></code>), it
-uses them. The result is exact.</p></li>
 <li><p>If the release altitudes are all different, as they are in a slant
 column, it matches particles by height. Height changes much less than
 horizontal position over one timestep, so this is accurate to about
@@ -759,17 +756,6 @@ horizontal position over one timestep, so this is accurate to about
 <li><p>Otherwise it matches by horizontal position. It warns when the release
 points are closer than 1 km, because the match cannot be trusted there.</p></li>
 </ol>
-<p>To get exact release heights, run a HYSPLIT build that writes rows at
-release time (<a class="reference internal" href="hysplit_build.html"><span class="doc">Your Own HYSPLIT Build And Data Tables</span></a>):</p>
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># config.yaml</span>
-<span class="nt">models</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">hysplit</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">directory</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/hysplit</span><span class="w">    </span><span class="c1"># holds exec/hycs_std</span>
-</pre></div>
-</div>
-<p>The checksum of the build’s <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code> is part of the particles’
-settings, and the version it prints is recorded beside them, so you can
-tell which build made them.</p>
 </section>
 <section id="working-with-releases-in-code">
 <h2>Working with releases in code<a class="headerlink" href="#working-with-releases-in-code" title="Link to this heading">#</a></h2>

@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=9e405529"></script>
+    <script src="../_static/documentation_options.js?v=d10e0fd9"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a7.dev1+g6686450bf" />
+  <meta name="docsearch:version" content="0.1.0a7.dev2+g7f06b95ac" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -1016,11 +1016,13 @@ releases with missing results, runs them, and waits until they finish.
 <code class="docutils literal notranslate"><span class="pre">task=(i,</span> <span class="pre">n)</span></code> runs share <code class="docutils literal notranslate"><span class="pre">i</span></code> of <code class="docutils literal notranslate"><span class="pre">n</span></code> here (<a class="reference internal" href="_api/runtraj.execution.task_share.html#runtraj.execution.task_share" title="runtraj.execution.task_share"><code class="xref py py-func docutils literal notranslate"><span class="pre">task_share()</span></code></a>),
 which is what <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">run</span> <span class="pre">--task</span> <span class="pre">i/n</span></code> does.</p></li>
 <li><p><a class="reference internal" href="_api/runtraj.execution.submit.html#runtraj.execution.submit" title="runtraj.execution.submit"><code class="xref py py-func docutils literal notranslate"><span class="pre">submit()</span></code></a> is what <code class="docutils literal notranslate"><span class="pre">project.submit()</span></code> calls. It
-writes a job array script (<a class="reference internal" href="_api/runtraj.execution.slurm.job_script.html#runtraj.execution.slurm.job_script" title="runtraj.execution.slurm.job_script"><code class="xref py py-func docutils literal notranslate"><span class="pre">job_script()</span></code></a>) whose
-tasks each run <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">run</span> <span class="pre">--task</span></code>, submits it with <code class="docutils literal notranslate"><span class="pre">sbatch</span></code>, and
-returns the job id at once. With <code class="docutils literal notranslate"><span class="pre">backend:</span> <span class="pre">kubernetes</span></code> it makes an
-indexed Job instead (<a class="reference internal" href="_api/runtraj.execution.kubernetes.job_manifest.html#runtraj.execution.kubernetes.job_manifest" title="runtraj.execution.kubernetes.job_manifest"><code class="xref py py-func docutils literal notranslate"><span class="pre">job_manifest()</span></code></a>)
-and creates it with <code class="docutils literal notranslate"><span class="pre">kubectl</span></code>.</p></li>
+hands the releases to the backend, whose tasks each run <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">run</span>
+<span class="pre">--task</span></code>, and returns the job id at once. With <code class="docutils literal notranslate"><span class="pre">backend:</span> <span class="pre">slurm</span></code> it writes
+a job array script (<a class="reference internal" href="_api/runtraj.execution.slurm.job_script.html#runtraj.execution.slurm.job_script" title="runtraj.execution.slurm.job_script"><code class="xref py py-func docutils literal notranslate"><span class="pre">job_script()</span></code></a>) and
+submits it with <code class="docutils literal notranslate"><span class="pre">sbatch</span></code>; with <code class="docutils literal notranslate"><span class="pre">backend:</span> <span class="pre">pbs</span></code> it submits a PBS job
+array; with <code class="docutils literal notranslate"><span class="pre">backend:</span> <span class="pre">kubernetes</span></code> it makes an indexed Job
+(<a class="reference internal" href="_api/runtraj.execution.kubernetes.job_manifest.html#runtraj.execution.kubernetes.job_manifest" title="runtraj.execution.kubernetes.job_manifest"><code class="xref py py-func docutils literal notranslate"><span class="pre">job_manifest()</span></code></a>) and creates it with
+<code class="docutils literal notranslate"><span class="pre">kubectl</span></code>.</p></li>
 <li><p><a class="reference internal" href="_api/runtraj.execution.kubernetes.schedule_job.html#runtraj.execution.kubernetes.schedule_job" title="runtraj.execution.kubernetes.schedule_job"><code class="xref py py-func docutils literal notranslate"><span class="pre">schedule_job()</span></code></a> is what <code class="docutils literal notranslate"><span class="pre">runtraj</span>
 <span class="pre">schedule</span></code> calls: a CronJob (<a class="reference internal" href="_api/runtraj.execution.kubernetes.cron_job_manifest.html#runtraj.execution.kubernetes.cron_job_manifest" title="runtraj.execution.kubernetes.cron_job_manifest"><code class="xref py py-func docutils literal notranslate"><span class="pre">cron_job_manifest()</span></code></a>)
 whose pod each hour runs <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">tick</span></code>, which adds the hours now due
@@ -1056,7 +1058,7 @@ another scheduler, writes <a class="reference internal" href="_api/runtraj.execu
 <td><p>Run every simulation of a project that has not finished, and wait for it.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.execution.submit.html#runtraj.execution.submit" title="runtraj.execution.submit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.execution.submit</span></code></a></p></td>
-<td><p>Submit every simulation of a project that has not finished to Slurm, Kubernetes or another backend.</p></td>
+<td><p>Submit every simulation of a project that has not finished to the scheduler <code class="docutils literal notranslate"><span class="pre">execution.backend</span></code> names.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.execution.pending.html#runtraj.execution.pending" title="runtraj.execution.pending"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.execution.pending</span></code></a></p></td>
 <td><p>Return the ids of the releases a run would run, each once.</p></td>

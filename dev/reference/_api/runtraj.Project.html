@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=9e405529"></script>
+    <script src="../../_static/documentation_options.js?v=d10e0fd9"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a7.dev1+g6686450bf" />
+  <meta name="docsearch:version" content="0.1.0a7.dev2+g7f06b95ac" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1112,7 +1112,7 @@ else than the project’s.</p>
 <td><p>Return the selected simulations with what each has, and where it stands.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="runtraj.Project.submit.html#runtraj.Project.submit" title="runtraj.Project.submit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">submit</span></code></a>(*[, skip_existing, compute_root, ...])</p></td>
-<td><p>Submit every simulation that has not finished to Slurm or Kubernetes, and return at once.</p></td>
+<td><p>Submit every simulation that has not finished to the scheduler <code class="docutils literal notranslate"><span class="pre">execution.backend</span></code> names, and return at once.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="runtraj.Project.table_path.html#runtraj.Project.table_path" title="runtraj.Project.table_path"><code class="xref py py-obj docutils literal notranslate"><span class="pre">table_path</span></code></a>(name)</p></td>
 <td><p>Return where the project's table <em>name</em> is kept: <code class="docutils literal notranslate"><span class="pre">tables/&lt;name&gt;.parquet</span></code>.</p></td>

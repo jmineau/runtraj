@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=9e405529"></script>
+    <script src="../../_static/documentation_options.js?v=d10e0fd9"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a7.dev1+g6686450bf" />
+  <meta name="docsearch:version" content="0.1.0a7.dev2+g7f06b95ac" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1034,9 +1034,9 @@ particle’s last row inside the box and its first row outside,
 and <code class="docutils literal notranslate"><span class="pre">lon</span></code>, <code class="docutils literal notranslate"><span class="pre">lat</span></code>, <code class="docutils literal notranslate"><span class="pre">zagl</span></code>, <code class="docutils literal notranslate"><span class="pre">age</span></code> and <code class="docutils literal notranslate"><span class="pre">time</span></code> are interpolated
 along it to where it crosses. If the line crosses two edges at a
 corner, <code class="docutils literal notranslate"><span class="pre">edge</span></code> is the first it crosses. A particle whose first row is
-already outside has no row inside to interpolate from (the
-meteorology HYSPLIT 5.1.0 writes no row at
-the release), so it is reported at that row, on the edge it is
+already outside has no row inside to interpolate from (a particle that
+leaves the box in its first step, since HYSPLIT writes no row at the
+release), so it is reported at that row, on the edge it is
 farthest beyond.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>

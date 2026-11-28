@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=9e405529"></script>
+    <script src="../_static/documentation_options.js?v=d10e0fd9"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a7.dev1+g6686450bf" />
+  <meta name="docsearch:version" content="0.1.0a7.dev2+g7f06b95ac" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -1047,9 +1047,10 @@ cover fails as <code class="docutils literal notranslate"><span class="pre">MET_
 <p>Two reasons come from runtraj itself, for any transport model:</p>
 <dl class="simple">
 <dt><code class="docutils literal notranslate"><span class="pre">RELEASE_REFUSED</span></code></dt><dd><p>The transport model cannot run the release, and said so in its
-<code class="docutils literal notranslate"><span class="pre">check_releases</span></code> before the run; <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">check</span></code> lists it too. With
-HYSPLIT, it is a multipoint release whose points share a horizontal
-location: use a <a class="reference internal" href="_api/runtraj.ColumnRelease.html#runtraj.ColumnRelease" title="runtraj.ColumnRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">ColumnRelease</span></code></a> for a column, or one
+<code class="docutils literal notranslate"><span class="pre">check_releases</span></code> before the run; <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">check</span></code> lists it too. HYSPLIT’s
+refusals are in the failure table of <a class="reference internal" href="hysplit.html"><span class="doc">HYSPLIT Integration</span></a>; the usual one is a
+multipoint release whose points share a horizontal location: use a
+<a class="reference internal" href="_api/runtraj.ColumnRelease.html#runtraj.ColumnRelease" title="runtraj.ColumnRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">ColumnRelease</span></code></a> for a column, or one
 <a class="reference internal" href="_api/runtraj.PointRelease.html#runtraj.PointRelease" title="runtraj.PointRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">PointRelease</span></code></a> per height.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">NO_RELEASE_ROWS</span></code></dt><dd><p>Where the particles of a column or multipoint release started is not
