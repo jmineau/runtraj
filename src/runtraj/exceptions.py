@@ -9,9 +9,34 @@ keeps working. Plain input checks raise builtins such as ``ValueError``.
 
 from __future__ import annotations
 
+from enum import StrEnum
+
 
 class RuntrajError(Exception):
     """Base class for every exception runtraj raises."""
+
+
+class FailureReason(StrEnum):
+    """
+    Why a simulation failed, for every transport model.
+
+    A transport model or runtraj raises a :class:`SimulationError` with one
+    as its ``reason``, and the worker records it, by its string value, with
+    the simulation. HYSPLIT's driver reads most from its log and ``WARNING``
+    file, or knows them (a timeout, no output, its exit status).
+    """
+
+    MET_COVERAGE = "MET_COVERAGE"
+    VARYING_MET_INTERVAL = "VARYING_MET_INTERVAL"
+    NO_PARTICLE_DATA = "NO_PARTICLE_DATA"
+    NO_CONCENTRATION_DATA = "NO_CONCENTRATION_DATA"
+    NO_TRAJECTORIES_DATA = "NO_TRAJECTORIES_DATA"
+    NO_RELEASE_ROWS = "NO_RELEASE_ROWS"
+    FORTRAN_RUNTIME_ERROR = "FORTRAN_RUNTIME_ERROR"
+    TIMEOUT = "TIMEOUT"
+    PARTICLE_LIMIT = "PARTICLE_LIMIT"
+    EXIT_STATUS = "EXIT_STATUS"
+    RELEASE_REFUSED = "RELEASE_REFUSED"
 
 
 class SimulationError(RuntrajError, RuntimeError):
@@ -27,8 +52,8 @@ class SimulationError(RuntrajError, RuntimeError):
         What went wrong.
     reason : str, optional
         A short name for the cause, such as ``"MET_COVERAGE"`` or
-        ``"TIMEOUT"`` (:class:`runtraj.models.hysplit.FailureReason` lists
-        HYSPLIT's). ``runtraj status`` counts failures by it.
+        ``"TIMEOUT"`` (:class:`FailureReason` lists them).
+        ``runtraj status`` counts failures by it.
     log : str, optional
         The transport model's log of the failed run, kept with the
         simulation (:attr:`runtraj.Simulation.log`).
@@ -115,6 +140,7 @@ class SchedulerError(RuntrajError, RuntimeError):
 
 
 __all__ = [
+    "FailureReason",
     "HYSPLITNotFoundError",
     "MeteorologyError",
     "MissingClass",

@@ -5,10 +5,9 @@ from pathlib import Path
 
 import pytest
 
-from runtraj.exceptions import SimulationError
+from runtraj.exceptions import FailureReason, SimulationError
 from runtraj.models.hysplit import HysplitConfig
 from runtraj.models.hysplit.control import cdump_name
-from runtraj.models.hysplit.failures import FailureReason
 from runtraj.models.hysplit.model import _read_grids
 
 HERE = Path(__file__).parent / "cdump"

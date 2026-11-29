@@ -11,7 +11,6 @@ from .driver import (
     run_hycs_std,
     write_inputs,
 )
-from .failures import FailureReason
 from .met import HysplitMetConfig, Met
 from .model import HysplitModel
 from .namelist import read_namelist
@@ -21,7 +20,6 @@ __all__ = [
     "ConcentrationGrid",
     "ControlFile",
     "Conversion",
-    "FailureReason",
     "HysplitConfig",
     "HysplitModel",
     "Met",

@@ -28,7 +28,7 @@ import numpy as np
 import pandas as pd
 
 from runtraj._process import read_log, run_program
-from runtraj.exceptions import HYSPLITNotFoundError, SimulationError
+from runtraj.exceptions import FailureReason, HYSPLITNotFoundError, SimulationError
 from runtraj.models.hysplit.config import (
     CONCENTRATION_ONLY_SETTINGS,
     FIXED_SETUP,
@@ -44,7 +44,6 @@ from runtraj.models.hysplit.config import (
 from runtraj.models.hysplit.control import ControlFile
 from runtraj.models.hysplit.failures import (
     PARTICLE_LIMIT_PHRASE,
-    FailureReason,
     failure_in,
 )
 from runtraj.models.hysplit.namelist import NameList

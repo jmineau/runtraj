@@ -14,7 +14,7 @@ import xarray as xr
 
 from runtraj._process import read_log
 from runtraj.concentration import require_netcdf4
-from runtraj.exceptions import HYSPLITNotFoundError, SimulationError
+from runtraj.exceptions import FailureReason, HYSPLITNotFoundError, SimulationError
 from runtraj.models import ModelRun, TransportModel
 
 from .cdump import read_cdump
@@ -39,7 +39,6 @@ from .driver import (
     without_unfilled_dswf,
     write_inputs,
 )
-from .failures import FailureReason
 from .met import HysplitMetConfig, Met
 from .releases import check_releases, off_the_hour, release_rows
 from .tdump import read_tdump
@@ -247,7 +246,7 @@ class HysplitModel(TransportModel[HysplitConfig]):
         ------
         SimulationError
             With HYSPLIT's log in ``log``, and ``reason`` ``TIMEOUT`` when
-            the run exceeded *timeout* seconds; the :class:`FailureReason`
+            the run exceeded *timeout* seconds; the :class:`~runtraj.exceptions.FailureReason`
             of a known failure message in the log or ``WARNING`` file, such
             as the met running out (``MET_COVERAGE``); ``EXIT_STATUS`` when
             ``hycs_std`` was killed by a signal or exited with a non-zero
