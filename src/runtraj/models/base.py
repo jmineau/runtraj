@@ -428,8 +428,8 @@ class TransportModel(ABC, Generic[C]):
         it would join into a line source, in its trajectory mode with
         a ``hyts_std`` before 5.4.0 a release not on the hour, and a setting
         its ``hycs_std`` would ignore (HYSPLIT's ``krand`` 10 to 13 before
-        5.1.0, ``dswf`` in ``varsiwant`` before 5.2.0, the wind error in the
-        concentration mode from 5.3.0).
+        5.1.0, HYSPLIT's ``dswf`` in ``varsiwant`` before 5.2.0, the wind
+        error in the concentration mode from 5.3.0).
         """
         return pd.DataFrame(columns=list(CHECK_COLUMNS))
 
