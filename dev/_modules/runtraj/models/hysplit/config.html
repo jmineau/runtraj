@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=6ff2a335"></script>
+    <script src="../../../../_static/documentation_options.js?v=267576a3"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a7.dev9+g73c3a6a8e" />
+  <meta name="docsearch:version" content="0.1.0a7.dev10+g277313e28" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -515,7 +515,7 @@
 
 <span class="c1">#: The ``ICHEM`` of the particle mode, the only value with which</span>
 <span class="c1">#: ``hycs_std`` writes the particle file.</span>
-<span class="n">PARTICLES_ICHEM</span> <span class="o">=</span> <span class="mi">8</span>
+<span class="n">PARTICLE_ICHEM</span> <span class="o">=</span> <span class="mi">8</span>
 
 <span class="c1">#: The ``ICHEM`` values of a concentration run that runtraj writes and</span>
 <span class="c1">#: reads, and what each makes HYSPLIT do. The file has the same form with</span>
@@ -574,7 +574,7 @@
 <span class="c1">#: concentration mode each pollutant has its own ``hours``). A concentration</span>
 <span class="c1">#: run leaves them out: neither written nor recorded, so a ``hysplit`` block</span>
 <span class="c1">#: that sets them for its particle variants serves a concentration variant too.</span>
-<span class="n">PARTICLES_SETTINGS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"varsiwant"</span><span class="p">,</span> <span class="s2">"outdt"</span><span class="p">,</span> <span class="s2">"veght"</span><span class="p">,</span> <span class="s2">"emisshrs"</span><span class="p">)</span>
+<span class="n">PARTICLE_SETTINGS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"varsiwant"</span><span class="p">,</span> <span class="s2">"outdt"</span><span class="p">,</span> <span class="s2">"veght"</span><span class="p">,</span> <span class="s2">"emisshrs"</span><span class="p">)</span>
 
 <span class="c1">#: Settings only the concentration mode reads, and needs at least one of.</span>
 <span class="n">CONCENTRATION_SETTINGS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"pollutants"</span><span class="p">,</span> <span class="s2">"grids"</span><span class="p">)</span>
@@ -962,7 +962,7 @@
 <span class="sd">    are refused with the reason (:data:`ICHEM_REFUSED`), and so are the</span>
 <span class="sd">    settings HYSPLIT would change, ignore or stop on with the one set. A concentration</span>
 <span class="sd">    run leaves out the particle file's settings</span>
-<span class="sd">    (:data:`PARTICLES_SETTINGS`), which a ``hysplit`` block may set for</span>
+<span class="sd">    (:data:`PARTICLE_SETTINGS`), which a ``hysplit`` block may set for</span>
 <span class="sd">    its particle variants; ``pollutants``, ``grids`` and ``conversions``</span>
 <span class="sd">    without ``mode: concentration`` are refused. A particle-mode run</span>
 <span class="sd">    records no ``mode``, ``pollutants`` or ``grids``, so its settings</span>
@@ -1772,10 +1772,10 @@
                 <span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="s2">"trajectory"</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_validate_trajectory</span><span class="p">()</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="s2">"particle"</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">ichem</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">PARTICLES_ICHEM</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="s2">"particle"</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">ichem</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">PARTICLE_ICHEM</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"ichem=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">ichem</span><span class="si">}</span><span class="s2"> is not a setting of mode: particle, "</span>
-                <span class="sa">f</span><span class="s2">"which is HYSPLIT's ICHEM=</span><span class="si">{</span><span class="n">PARTICLES_ICHEM</span><span class="si">}</span><span class="s2">: with another "</span>
+                <span class="sa">f</span><span class="s2">"which is HYSPLIT's ICHEM=</span><span class="si">{</span><span class="n">PARTICLE_ICHEM</span><span class="si">}</span><span class="s2">: with another "</span>
                 <span class="s2">"value HYSPLIT writes no particles. Set mode: concentration "</span>
                 <span class="s2">"on the variant that counts on a grid, with ichem there, or "</span>
                 <span class="s2">"leave ichem out."</span>
@@ -1933,7 +1933,7 @@
 <span class="sd">        A particle-mode record has no ``mode``, ``ichem``, ``pollutants``,</span>
 <span class="sd">        ``grids``, ``conversions`` or ``tm_`` setting, so it is the record (and the settings folder) a</span>
 <span class="sd">        run had before the modes existed. A concentration-mode record has</span>
-<span class="sd">        no :data:`PARTICLES_SETTINGS`, and a trajectory-mode record only</span>
+<span class="sd">        no :data:`PARTICLE_SETTINGS`, and a trajectory-mode record only</span>
 <span class="sd">        :data:`TRAJECTORY_SETTINGS`.</span>
 <span class="sd">        """</span>
         <span class="n">record</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">settings</span><span class="p">()</span>
@@ -1942,7 +1942,7 @@
         <span class="n">drop</span> <span class="o">=</span> <span class="p">(</span>
             <span class="p">(</span><span class="s2">"mode"</span><span class="p">,</span> <span class="s2">"ichem"</span><span class="p">,</span> <span class="o">*</span><span class="n">CONCENTRATION_ONLY_SETTINGS</span><span class="p">)</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="s2">"particle"</span>
-            <span class="k">else</span> <span class="n">PARTICLES_SETTINGS</span>
+            <span class="k">else</span> <span class="n">PARTICLE_SETTINGS</span>
         <span class="p">)</span>
         <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="o">*</span><span class="n">drop</span><span class="p">,</span> <span class="o">*</span><span class="n">TRAJECTORY_ONLY_SETTINGS</span><span class="p">):</span>
             <span class="n">record</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
@@ -2116,7 +2116,7 @@
     <span class="s2">"CONCENTRATION_SETTINGS"</span><span class="p">,</span>
     <span class="s2">"CPACK_READ"</span><span class="p">,</span>
     <span class="s2">"ICHEM_REFUSED"</span><span class="p">,</span>
-    <span class="s2">"PARTICLES_ICHEM"</span><span class="p">,</span>
+    <span class="s2">"PARTICLE_ICHEM"</span><span class="p">,</span>
     <span class="s2">"FIXED_SETUP"</span><span class="p">,</span>
     <span class="s2">"FIXED_TRAJECTORY_SETUP"</span><span class="p">,</span>
     <span class="s2">"TRAJECTORY_DEFAULTS"</span><span class="p">,</span>
@@ -2125,7 +2125,7 @@
     <span class="s2">"TRAJECTORY_ONLY_SETTINGS"</span><span class="p">,</span>
     <span class="s2">"TRAJECTORY_SETTINGS"</span><span class="p">,</span>
     <span class="s2">"TRAJECTORY_SETUP_SETTINGS"</span><span class="p">,</span>
-    <span class="s2">"PARTICLES_SETTINGS"</span><span class="p">,</span>
+    <span class="s2">"PARTICLE_SETTINGS"</span><span class="p">,</span>
     <span class="s2">"PARTICLE_COLUMNS"</span><span class="p">,</span>
     <span class="s2">"PARTICLE_REQUIRED"</span><span class="p">,</span>
     <span class="s2">"SAMPLING_TYPES"</span><span class="p">,</span>

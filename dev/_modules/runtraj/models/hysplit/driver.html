@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=6ff2a335"></script>
+    <script src="../../../../_static/documentation_options.js?v=267576a3"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a7.dev9+g73c3a6a8e" />
+  <meta name="docsearch:version" content="0.1.0a7.dev10+g277313e28" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -484,7 +484,7 @@
     <span class="n">FIXED_SETUP</span><span class="p">,</span>
     <span class="n">FIXED_TRAJECTORY_SETUP</span><span class="p">,</span>
     <span class="n">PARTICLE_COLUMNS</span><span class="p">,</span>
-    <span class="n">PARTICLES_SETTINGS</span><span class="p">,</span>
+    <span class="n">PARTICLE_SETTINGS</span><span class="p">,</span>
     <span class="n">TRAJECTORY_ONLY_SETTINGS</span><span class="p">,</span>
     <span class="n">TRAJECTORY_SETUP_SETTINGS</span><span class="p">,</span>
     <span class="n">WIND_ERROR_SETTINGS</span><span class="p">,</span>
@@ -913,7 +913,7 @@
 <span class="sd">    Then every setting not in :data:`NOT_IN_SETUP`, in declaration order,</span>
 <span class="sd">    under their own names (``DSWF`` in ``VARSIWANT`` in upper case, which</span>
 <span class="sd">    ``hycs_std`` 5.2 and later needs to fill it); the concentration mode leaves out the particle</span>
-<span class="sd">    file's settings (:data:`PARTICLES_SETTINGS`), and its ``ICHEM`` is the</span>
+<span class="sd">    file's settings (:data:`PARTICLE_SETTINGS`), and its ``ICHEM`` is the</span>
 <span class="sd">    config's ``ichem``, 0 unless set. The driver adds</span>
 <span class="sd">    ``KMSL``, ``IVMAX`` (in the particle mode), and ``WINDERRTF``, and ``MAXPAR`` when ``maxpar``</span>
 <span class="sd">    is unset, which depend on the release locations or follow from other</span>
@@ -934,7 +934,7 @@
         <span class="k">return</span> <span class="n">entries</span>
     <span class="n">particles</span> <span class="o">=</span> <span class="n">params</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="s2">"particle"</span>
     <span class="n">entries</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">FIXED_SETUP</span><span class="p">)</span> <span class="k">if</span> <span class="n">particles</span> <span class="k">else</span> <span class="p">{}</span>
-    <span class="n">skip</span> <span class="o">=</span> <span class="n">NOT_IN_SETUP</span> <span class="k">if</span> <span class="n">particles</span> <span class="k">else</span> <span class="n">NOT_IN_SETUP</span> <span class="o">|</span> <span class="nb">set</span><span class="p">(</span><span class="n">PARTICLES_SETTINGS</span><span class="p">)</span>
+    <span class="n">skip</span> <span class="o">=</span> <span class="n">NOT_IN_SETUP</span> <span class="k">if</span> <span class="n">particles</span> <span class="k">else</span> <span class="n">NOT_IN_SETUP</span> <span class="o">|</span> <span class="nb">set</span><span class="p">(</span><span class="n">PARTICLE_SETTINGS</span><span class="p">)</span>
     <span class="n">entries</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
         <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">name</span><span class="p">))</span>
         <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">HysplitConfig</span><span class="o">.</span><span class="n">model_fields</span>
@@ -1551,14 +1551,11 @@
 
 <div class="viewcode-block" id="run_hycs_std">
 <a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.run_hycs_std.html#runtraj.models.hysplit.run_hycs_std">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">run_hycs_std</span><span class="p">(</span>
-    <span class="n">workdir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">timeout</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">program</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">HYCS_STD_FILE</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">run_hycs_std</span><span class="p">(</span><span class="n">workdir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">timeout</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Run the ``hycs_std`` in *workdir*, writing its output to ``hysplit.log``.</span>
 
-<span class="sd">    *workdir* holds the inputs :func:`write_inputs` wrote. *program* names</span>
-<span class="sd">    another HYSPLIT program linked there, ``hyts_std`` for a trajectory run. With *timeout*</span>
+<span class="sd">    *workdir* holds the inputs :func:`write_inputs` wrote. With *timeout*</span>
 <span class="sd">    seconds the run is stopped when it takes longer; without it, it may run</span>
 <span class="sd">    as long as HYSPLIT does. If this process is interrupted while it waits</span>
 <span class="sd">    (``KeyboardInterrupt`` or ``SystemExit``), the run is stopped too.</span>
@@ -1567,15 +1564,39 @@
 <span class="sd">    ------</span>
 <span class="sd">    SimulationError</span>
 <span class="sd">        With ``reason`` ``TIMEOUT`` when the run exceeded *timeout*</span>
-<span class="sd">        seconds, the :class:`FailureReason` of a known failure message in</span>
-<span class="sd">        the log or HYSPLIT's ``WARNING`` file, such as ``no more</span>
-<span class="sd">        meteorology`` (``MET_COVERAGE``), or ``EXIT_STATUS`` when</span>
+<span class="sd">        seconds, the :class:`FailureReason` of a known</span>
+<span class="sd">        failure message in the log or HYSPLIT's ``WARNING`` file, such as</span>
+<span class="sd">        ``no more meteorology`` (``MET_COVERAGE``), or ``EXIT_STATUS`` when</span>
 <span class="sd">        ``hycs_std`` ended with a non-zero exit status or was killed by a</span>
 <span class="sd">        signal, such as the kernel's out-of-memory killer, and the log has</span>
 <span class="sd">        no known message. Its log then ends with the last lines of</span>
 <span class="sd">        HYSPLIT's ``MESSAGE`` file. Particles that all left the met's</span>
 <span class="sd">        domain are not a failure.</span>
 <span class="sd">    """</span>
+    <span class="n">_run_program</span><span class="p">(</span><span class="n">workdir</span><span class="p">,</span> <span class="n">timeout</span><span class="p">,</span> <span class="n">HYCS_STD_FILE</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="run_hyts_std">
+<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.run_hyts_std.html#runtraj.models.hysplit.run_hyts_std">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">run_hyts_std</span><span class="p">(</span><span class="n">workdir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">timeout</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Run the ``hyts_std`` in *workdir*, writing its output to ``hysplit.log``.</span>
+
+<span class="sd">    As :func:`run_hycs_std`, for the trajectory program: *workdir* holds the</span>
+<span class="sd">    inputs :func:`write_inputs` wrote for ``mode: trajectory``.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    SimulationError</span>
+<span class="sd">        As :func:`run_hycs_std` does.</span>
+<span class="sd">    """</span>
+    <span class="n">_run_program</span><span class="p">(</span><span class="n">workdir</span><span class="p">,</span> <span class="n">timeout</span><span class="p">,</span> <span class="n">HYTS_STD_FILE</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_run_program</span><span class="p">(</span><span class="n">workdir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">timeout</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">program</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Run the HYSPLIT *program* linked in *workdir*, and raise what :func:`run_hycs_std` raises."""</span>
     <span class="n">log_path</span> <span class="o">=</span> <span class="n">workdir</span> <span class="o">/</span> <span class="n">LOG_FILE</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">status</span> <span class="o">=</span> <span class="n">run_program</span><span class="p">(</span>
@@ -1599,8 +1620,7 @@
         <span class="n">reason</span><span class="p">,</span> <span class="n">line</span> <span class="o">=</span> <span class="n">found</span>
         <span class="k">raise</span> <span class="n">SimulationError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"HYSPLIT: </span><span class="si">{</span><span class="n">line</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">reason</span><span class="o">=</span><span class="n">reason</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">status</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="n">_exit_status_error</span><span class="p">(</span><span class="n">workdir</span><span class="p">,</span> <span class="n">status</span><span class="p">)</span></div>
-
+        <span class="k">raise</span> <span class="n">_exit_status_error</span><span class="p">(</span><span class="n">workdir</span><span class="p">,</span> <span class="n">status</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_exit_status_error</span><span class="p">(</span><span class="n">workdir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">status</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SimulationError</span><span class="p">:</span>
