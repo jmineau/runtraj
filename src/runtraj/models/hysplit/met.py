@@ -35,10 +35,10 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
-#: arlmet's catalog of each folder read in this process, by the folder and
-#: where its table is kept. A run makes a new :class:`Met`, and listing a
-#: large archive takes seconds, so the catalogs outlive it.
-_CATALOGS: dict[tuple[Path, Path], Catalog | None] = {}
+#: arlmet's catalog of each folder read in this process. A run makes a new
+#: :class:`Met`, and listing a large archive takes seconds, so the catalogs
+#: outlive it.
+_CATALOGS: dict[Path, Catalog | None] = {}
 
 
 class HysplitMetConfig(MetConfig):
@@ -311,15 +311,6 @@ class Met:
         self.crops = bool(
             config.subgrid_enable and config.download is None and subgrid_dir
         )
-        # arlmet keeps its tables in ``catalogs/`` in subgrid_dir, the place a
-        # met already writes to and shares, else in the user's cache: never
-        # in the met's own folder.
-        cache = os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache")
-        self._cache_dir = (
-            Path(cache) / "runtraj" / "met_catalogs"
-            if subgrid_dir is None
-            else absolute(subgrid_dir) / "catalogs"
-        )
         self._refreshed: set[Path] = set()
         self._archive: Archive | None = None
 
@@ -406,15 +397,12 @@ class Met:
         """Return arlmet's catalog of *folder*, read once in this process, or ``None`` when the folder does not exist."""
         from arlmet import catalog
 
-        key = (folder, self._cache_dir)
-        if key not in _CATALOGS:
+        if folder not in _CATALOGS:
             try:
-                _CATALOGS[key] = catalog(
-                    folder, recursive=True, cache_dir=self._cache_dir
-                )
+                _CATALOGS[folder] = catalog(folder, recursive=True)
             except FileNotFoundError:
-                _CATALOGS[key] = None
-        return _CATALOGS[key]
+                _CATALOGS[folder] = None
+        return _CATALOGS[folder]
 
     @property
     def catalog(self) -> Catalog | None:
@@ -432,7 +420,7 @@ class Met:
         cover = _look_up(self._catalog(folder), earlier, later)
         if cover.gaps and folder not in self._refreshed:
             self._refreshed.add(folder)
-            _CATALOGS.pop((folder, self._cache_dir), None)
+            _CATALOGS.pop(folder, None)
             cover = _look_up(self._catalog(folder), earlier, later)
         return cover
 
@@ -595,7 +583,7 @@ class Met:
                 # Read now, and not again for a gap: the check lists each folder once.
                 folders = [self.directory, *([self.crop_dir] if self.crops else [])]
                 for folder in folders:
-                    _CATALOGS.pop((folder, self._cache_dir), None)
+                    _CATALOGS.pop(folder, None)
                 self._refreshed.update(folders)
                 found += self._file_problems(releases, n_hours)
         found += self._outside_crop(releases)

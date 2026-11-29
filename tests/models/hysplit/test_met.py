@@ -394,7 +394,8 @@ def test_a_refused_replace_keeps_the_new_crop_beside_the_short_one(tmp_path):
     assert _holds_as(spare, met.directory / "20230101_12")
     assert not _holds_as(short, met.directory / "20230101_12")
     mock_extract.assert_not_called()
-    assert sorted(p.name for p in met.crop_dir.iterdir()) == [spare.name, short.name]
+    held = sorted(p.name for p in met.crop_dir.iterdir())
+    assert held == sorted([spare.name, short.name, ".arlmet-catalog-recursive.csv"])
 
 
 def test_a_short_crop_serves_a_run_it_holds(tmp_path):

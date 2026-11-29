@@ -253,7 +253,9 @@ def test_a_met_without_download_is_only_checked(tmp_path):
     assert "2023-01-01 09:00" in problems["message"].iloc[0]
     assert list(found["check"]) == ["met_files"]
     assert "2023-01-01 09:00" in found["message"].iloc[0]
-    assert sorted(met_dir.iterdir()) == before
+    # Only arlmet's catalog table is new: the folder is writable, so it sits beside the files.
+    new = sorted(set(met_dir.iterdir()) - set(before))
+    assert [p.name for p in new] == [".arlmet-catalog-recursive.csv"]
     assert files["file"].isna().all()  # a run with a file missing has none to read
 
 

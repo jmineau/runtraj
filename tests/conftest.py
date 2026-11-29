@@ -186,8 +186,10 @@ def _hycs_std_on_path(request, monkeypatch):
 
 @pytest.fixture(autouse=True)
 def _met_catalogs_stay_out_of_the_home_folder(tmp_path_factory, monkeypatch):
-    """A met without a ``subgrid_dir`` keeps its catalog in the user's cache: not a real one."""
-    monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path_factory.getbasetemp() / "cache"))
+    """A read-only met folder's catalog goes to arlmet's user cache: not the real one."""
+    monkeypatch.setenv(
+        "ARLMET_CACHE_DIR", str(tmp_path_factory.getbasetemp() / "cache")
+    )
 
 
 _TESTS_DIR = Path(__file__).parent
