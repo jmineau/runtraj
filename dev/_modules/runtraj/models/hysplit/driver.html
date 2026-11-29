@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=585656e4"></script>
+    <script src="../../../../_static/documentation_options.js?v=26b35a37"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a7.dev4+gf91ba4023" />
+  <meta name="docsearch:version" content="0.1.0a7.dev5+g914f70def" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -536,6 +536,10 @@
 <span class="c1">#: 5.1.0). Before it ``hycs_std`` draws them as ``KRAND=4`` without saying so</span>
 <span class="c1">#: (:func:`krand_refusal`).</span>
 <span class="n">KRAND_10_TO_13</span> <span class="o">=</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="c1">#: The first HYSPLIT version whose ``hycs_std`` fills ``dswf``. Before it the</span>
+<span class="c1">#: flux is computed only for resistance deposition, so the column is 0 in</span>
+<span class="c1">#: every row (:func:`dswf_refusal`).</span>
+<span class="n">DSWF_FILLED</span> <span class="o">=</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 <span class="c1">#: The file ``hycs_std`` reads the conversions of ``ICHEM=2`` from.</span>
 <span class="n">CHEMRATE_FILE</span> <span class="o">=</span> <span class="s2">"CHEMRATE.TXT"</span>
 <span class="n">LOG_FILE</span> <span class="o">=</span> <span class="s2">"hysplit.log"</span>
@@ -1211,8 +1215,9 @@
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return why a ``hycs_std`` cannot run *params*, one message for each setting it would ignore or change without a word.</span>
 
-<span class="sd">    The settings are ``krand`` 10 to 13 and the wind error in the concentration</span>
-<span class="sd">    mode (:func:`krand_refusal`, :func:`wind_error_refusal`). *version* returns</span>
+<span class="sd">    The settings are ``krand`` 10 to 13, ``dswf`` in ``varsiwant``, and the</span>
+<span class="sd">    wind error in the concentration mode (:func:`krand_refusal`,</span>
+<span class="sd">    :func:`dswf_refusal`, :func:`wind_error_refusal`). *version* returns</span>
 <span class="sd">    the version the program prints; it is called only when a setting depends</span>
 <span class="sd">    on it, and at most once for each of them (the program is asked once per</span>
 <span class="sd">    file). The trajectory mode has neither setting.</span>
@@ -1227,7 +1232,11 @@
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="n">params</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="s2">"trajectory"</span><span class="p">:</span>
         <span class="k">return</span> <span class="p">[]</span>
-    <span class="n">found</span> <span class="o">=</span> <span class="p">(</span><span class="n">krand_refusal</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">version</span><span class="p">),</span> <span class="n">wind_error_refusal</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">version</span><span class="p">))</span>
+    <span class="n">found</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">krand_refusal</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">version</span><span class="p">),</span>
+        <span class="n">dswf_refusal</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">version</span><span class="p">),</span>
+        <span class="n">wind_error_refusal</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">version</span><span class="p">),</span>
+    <span class="p">)</span>
     <span class="k">return</span> <span class="p">[</span><span class="n">message</span> <span class="k">for</span> <span class="n">message</span> <span class="ow">in</span> <span class="n">found</span> <span class="k">if</span> <span class="n">message</span><span class="p">]</span>
 
 
@@ -1262,6 +1271,82 @@
         <span class="s2">"with a seed drawn from the clock. Use krand 0 to 4, or HYSPLIT "</span>
         <span class="s2">"5.1.0 or later."</span>
     <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">dswf_refusal</span><span class="p">(</span>
+    <span class="n">params</span><span class="p">:</span> <span class="n">HysplitConfig</span><span class="p">,</span> <span class="n">version</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return why a ``hycs_std`` that prints *version* cannot fill a ``varsiwant`` that asks for ``dswf``, or ``None``.</span>
+
+<span class="sd">    Before HYSPLIT 5.2.0 (:data:`DSWF_FILLED`) ``hycs_std`` computes the</span>
+<span class="sd">    shortwave flux only for resistance deposition, so the column would be 0</span>
+<span class="sd">    in every row, which looks like a night-time flux. Only a ``varsiwant``</span>
+<span class="sd">    the config sets is refused: the default's ``dswf`` is left out of the</span>
+<span class="sd">    run on such a version (:func:`without_unfilled_dswf`). A version runtraj</span>
+<span class="sd">    cannot read, or none, is taken to be older. *version* is called only</span>
+<span class="sd">    when the particle mode's ``varsiwant`` is set and holds ``dswf``.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; config = HysplitConfig(</span>
+<span class="sd">    ...     n_hours=-24, varsiwant=["time", "indx", "long", "lati", "zagl", "dswf"]</span>
+<span class="sd">    ... )</span>
+<span class="sd">    &gt;&gt;&gt; dswf_refusal(config, lambda: "hysplit.v5.2.3") is None</span>
+<span class="sd">    True</span>
+<span class="sd">    &gt;&gt;&gt; dswf_refusal(config, lambda: "hysplit.v5.0.2")</span>
+<span class="sd">    'dswf is not filled before HYSPLIT 5.2.0: ... hysplit.v5.0.2 ...'</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="p">(</span>
+        <span class="n">params</span><span class="o">.</span><span class="n">mode</span> <span class="o">!=</span> <span class="s2">"particle"</span>
+        <span class="ow">or</span> <span class="s2">"varsiwant"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">params</span><span class="o">.</span><span class="n">model_fields_set</span>
+        <span class="ow">or</span> <span class="s2">"dswf"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">params</span><span class="o">.</span><span class="n">varsiwant</span>
+    <span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">found</span> <span class="o">=</span> <span class="n">version</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">version_at_least</span><span class="p">(</span><span class="n">found</span><span class="p">,</span> <span class="n">DSWF_FILLED</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="s2">"dswf is not filled before HYSPLIT 5.2.0: the hycs_std here "</span>
+        <span class="sa">f</span><span class="s2">"prints </span><span class="si">{</span><span class="n">found</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">'no version'</span><span class="si">}</span><span class="s2"> and would write 0 in every row. "</span>
+        <span class="s2">"Leave dswf out of varsiwant, or use HYSPLIT 5.2.0 or later."</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">without_unfilled_dswf</span><span class="p">(</span>
+    <span class="n">params</span><span class="p">:</span> <span class="n">HysplitConfig</span><span class="p">,</span> <span class="n">version</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">HysplitConfig</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return *params* with ``dswf`` out of the default ``varsiwant`` when the ``hycs_std`` that prints *version* would not fill it.</span>
+
+<span class="sd">    Only the particle mode's default list, which a config that sets no</span>
+<span class="sd">    ``varsiwant`` has, is changed: a default run on HYSPLIT before 5.2.0</span>
+<span class="sd">    (:data:`DSWF_FILLED`) gets no ``dswf`` column, not a column of zeros</span>
+<span class="sd">    (:func:`dswf_refusal` refuses one asked for). A version runtraj cannot</span>
+<span class="sd">    read, or none, leaves the default as it is. *version* is called only</span>
+<span class="sd">    when the default applies.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; config = HysplitConfig(n_hours=-24)</span>
+<span class="sd">    &gt;&gt;&gt; "dswf" in without_unfilled_dswf(config, lambda: "hysplit.v5.0.2").varsiwant</span>
+<span class="sd">    False</span>
+<span class="sd">    &gt;&gt;&gt; without_unfilled_dswf(config, lambda: "hysplit.v5.2.3") is config</span>
+<span class="sd">    True</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="p">(</span>
+        <span class="n">params</span><span class="o">.</span><span class="n">mode</span> <span class="o">!=</span> <span class="s2">"particle"</span>
+        <span class="ow">or</span> <span class="s2">"varsiwant"</span> <span class="ow">in</span> <span class="n">params</span><span class="o">.</span><span class="n">model_fields_set</span>
+        <span class="ow">or</span> <span class="s2">"dswf"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">params</span><span class="o">.</span><span class="n">varsiwant</span>
+    <span class="p">):</span>
+        <span class="k">return</span> <span class="n">params</span>
+    <span class="n">found</span> <span class="o">=</span> <span class="n">version</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">_VERSION_NUMBER</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">found</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">version_at_least</span><span class="p">(</span>
+        <span class="n">found</span><span class="p">,</span> <span class="n">DSWF_FILLED</span>
+    <span class="p">):</span>
+        <span class="k">return</span> <span class="n">params</span>
+    <span class="n">kept</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">params</span><span class="o">.</span><span class="n">varsiwant</span> <span class="k">if</span> <span class="n">name</span> <span class="o">!=</span> <span class="s2">"dswf"</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">params</span><span class="o">.</span><span class="n">model_copy</span><span class="p">(</span><span class="n">update</span><span class="o">=</span><span class="p">{</span><span class="s2">"varsiwant"</span><span class="p">:</span> <span class="n">kept</span><span class="p">})</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">wind_error_refusal</span><span class="p">(</span>

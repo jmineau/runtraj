@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=585656e4"></script>
+    <script src="../../../../_static/documentation_options.js?v=26b35a37"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a7.dev4+gf91ba4023" />
+  <meta name="docsearch:version" content="0.1.0a7.dev5+g914f70def" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -486,6 +486,7 @@
     <span class="n">run_hycs_std</span><span class="p">,</span>
     <span class="n">setting_refusals</span><span class="p">,</span>
     <span class="n">version_at_least</span><span class="p">,</span>
+    <span class="n">without_unfilled_dswf</span><span class="p">,</span>
     <span class="n">write_inputs</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.failures</span><span class="w"> </span><span class="kn">import</span> <span class="n">FailureReason</span>
@@ -646,8 +647,9 @@
 
 <span class="sd">        A setting the program would ignore or change without a word is</span>
 <span class="sd">        one row with no release (``setting_refused``), which refuses every</span>
-<span class="sd">        release: ``krand`` 10 to 13 before HYSPLIT 5.1.0, and the wind error</span>
-<span class="sd">        in the concentration mode from 5.3.0 (:func:`setting_refusals`).</span>
+<span class="sd">        release: ``krand`` 10 to 13 before HYSPLIT 5.1.0, a ``varsiwant`` that</span>
+<span class="sd">        asks for ``dswf`` before 5.2.0, and the wind error in the</span>
+<span class="sd">        concentration mode from 5.3.0 (:func:`setting_refusals`).</span>
 <span class="sd">        """</span>
         <span class="n">trajectory</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="s2">"trajectory"</span>
         <span class="n">refused</span> <span class="o">=</span> <span class="n">check_releases</span><span class="p">(</span>
@@ -755,6 +757,8 @@
         <span class="n">source</span> <span class="o">=</span> <span class="n">files</span><span class="o">.</span><span class="n">files_for</span><span class="p">(</span><span class="n">window</span><span class="p">)</span>
         <span class="n">readable</span> <span class="o">=</span> <span class="n">files</span><span class="o">.</span><span class="n">readable</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
         <span class="n">files</span><span class="o">.</span><span class="n">check</span><span class="p">(</span><span class="n">readable</span><span class="p">,</span> <span class="n">window</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="s2">"particle"</span><span class="p">:</span>  <span class="c1"># the default list, before 5.2.0</span>
+            <span class="n">config</span> <span class="o">=</span> <span class="n">without_unfilled_dswf</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="k">lambda</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">version</span><span class="p">(</span><span class="n">config</span><span class="p">))</span>
         <span class="n">_write_inputs</span><span class="p">(</span><span class="n">workdir</span><span class="p">,</span> <span class="n">release</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">readable</span><span class="p">)</span>
         <span class="n">result</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span> <span class="o">|</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataTree</span>
         <span class="k">try</span><span class="p">:</span>

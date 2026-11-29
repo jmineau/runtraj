@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=585656e4"></script>
+    <script src="../_static/documentation_options.js?v=26b35a37"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a7.dev4+gf91ba4023" />
+  <meta name="docsearch:version" content="0.1.0a7.dev5+g914f70def" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -1066,6 +1066,12 @@ them as <code class="docutils literal notranslate"><span class="pre">krand:</spa
 <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code> is refused (<code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">check</span></code> lists it as <code class="docutils literal notranslate"><span class="pre">setting_refused</span></code>,
 and a run fails as <code class="docutils literal notranslate"><span class="pre">RELEASE_REFUSED</span></code> before <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code> starts) instead of
 getting the clock-seeded draw.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dswf</span></code> is filled from HYSPLIT 5.2.0. Before it, <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code> computes the
+downward shortwave flux only for resistance deposition, so the column is
+0 in every row, which looks like a night-time flux. A <code class="docutils literal notranslate"><span class="pre">varsiwant</span></code> you set
+that holds <code class="docutils literal notranslate"><span class="pre">dswf</span></code> is refused on an older <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code> (<code class="docutils literal notranslate"><span class="pre">setting_refused</span></code>
+and <code class="docutils literal notranslate"><span class="pre">RELEASE_REFUSED</span></code>, as for <code class="docutils literal notranslate"><span class="pre">krand</span></code>). The default <code class="docutils literal notranslate"><span class="pre">varsiwant</span></code>
+leaves <code class="docutils literal notranslate"><span class="pre">dswf</span></code> out on one, so a default run has no <code class="docutils literal notranslate"><span class="pre">dswf</span></code> column there.</p></li>
 <li><p>HYSPLIT 5.0.x never seeds the random numbers behind a column release and
 an <code class="docutils literal notranslate"><span class="pre">ichem:</span> <span class="pre">5</span></code> run (the generator of Fortran’s <code class="docutils literal notranslate"><span class="pre">RANDOM_NUMBER</span></code>;
 HYSPLIT 5.1.0 seeds it from <code class="docutils literal notranslate"><span class="pre">seed</span></code>). On 5.0.x those runs differ from one
@@ -1550,6 +1556,7 @@ mode, which starts a trajectory at every location);</p></li>
 or with <code class="docutils literal notranslate"><span class="pre">ichem:</span> <span class="pre">1</span></code>, where it is one source at two locations;</p></li>
 <li><p>a trajectory release off the hour, before HYSPLIT 5.4.0;</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">krand</span></code> 10 to 13, before HYSPLIT 5.1.0;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dswf</span></code> in a <code class="docutils literal notranslate"><span class="pre">varsiwant</span></code> you set, before HYSPLIT 5.2.0;</p></li>
 <li><p>the wind error settings in the concentration mode, from HYSPLIT
 5.3.0.</p></li>
 </ul>
