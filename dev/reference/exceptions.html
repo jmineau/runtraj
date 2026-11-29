@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=893f55d6"></script>
+    <script src="../_static/documentation_options.js?v=8f4128f5"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a7.dev7+g668f65a0a" />
+  <meta name="docsearch:version" content="0.1.0a7.dev8+gf0f0fdd91" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -916,7 +916,6 @@
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.releases.check_releases.html">runtraj.models.hysplit.releases.check_releases</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.releases.release_rows.html">runtraj.models.hysplit.releases.release_rows</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.releases.particles_per_step.html">runtraj.models.hysplit.releases.particles_per_step</a></li>
-<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.FailureReason.html">runtraj.models.hysplit.FailureReason</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="flexpart.html">FLEXPART Integration</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -940,6 +939,7 @@
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.RuntrajError.html">runtraj.RuntrajError</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.exceptions.SimulationError.html">runtraj.exceptions.SimulationError</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.exceptions.MeteorologyError.html">runtraj.exceptions.MeteorologyError</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.exceptions.FailureReason.html">runtraj.exceptions.FailureReason</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.exceptions.WorkerDied.html">runtraj.exceptions.WorkerDied</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.exceptions.HYSPLITNotFoundError.html">runtraj.exceptions.HYSPLITNotFoundError</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.exceptions.MissingClass.html">runtraj.exceptions.MissingClass</a></li>
@@ -1041,10 +1041,11 @@ a negative particle count, raise <code class="docutils literal notranslate"><spa
 <h2>Failed runs<a class="headerlink" href="#failed-runs" title="Link to this heading">#</a></h2>
 <p>A worker records a <a class="reference internal" href="_api/runtraj.exceptions.SimulationError.html#runtraj.exceptions.SimulationError" title="runtraj.exceptions.SimulationError"><code class="xref py py-class docutils literal notranslate"><span class="pre">SimulationError</span></code></a> as a failed
 simulation (<a class="reference internal" href="_api/runtraj.Simulation.failure.html#runtraj.Simulation.failure" title="runtraj.Simulation.failure"><code class="xref py py-attr docutils literal notranslate"><span class="pre">runtraj.Simulation.failure</span></code></a>). Its <code class="docutils literal notranslate"><span class="pre">reason</span></code> is a short
-name for the cause: for HYSPLIT, one of
-<a class="reference internal" href="_api/runtraj.models.hysplit.FailureReason.html#runtraj.models.hysplit.FailureReason" title="runtraj.models.hysplit.FailureReason"><code class="xref py py-class docutils literal notranslate"><span class="pre">runtraj.models.hysplit.FailureReason</span></code></a>, such as <code class="docutils literal notranslate"><span class="pre">MET_COVERAGE</span></code>,
-<code class="docutils literal notranslate"><span class="pre">NO_PARTICLE_DATA</span></code>, or <code class="docutils literal notranslate"><span class="pre">TIMEOUT</span></code>. A run that the meteorology does not
-cover fails as <code class="docutils literal notranslate"><span class="pre">MET_COVERAGE</span></code>.</p>
+name for the cause, one of <a class="reference internal" href="_api/runtraj.exceptions.FailureReason.html#runtraj.exceptions.FailureReason" title="runtraj.exceptions.FailureReason"><code class="xref py py-class docutils literal notranslate"><span class="pre">FailureReason</span></code></a> for
+every transport model, such as <code class="docutils literal notranslate"><span class="pre">MET_COVERAGE</span></code>, <code class="docutils literal notranslate"><span class="pre">NO_PARTICLE_DATA</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">TIMEOUT</span></code>. A run that the meteorology does not cover fails as
+<code class="docutils literal notranslate"><span class="pre">MET_COVERAGE</span></code>. HYSPLIT’s reasons, with what to do about each, are in the
+failure table of <a class="reference internal" href="hysplit.html"><span class="doc">HYSPLIT Integration</span></a>.</p>
 <p>Two reasons come from runtraj itself, for any transport model:</p>
 <dl class="simple">
 <dt><code class="docutils literal notranslate"><span class="pre">RELEASE_REFUSED</span></code></dt><dd><p>The transport model cannot run the release, and said so in its
@@ -1067,6 +1068,9 @@ should write a release row at <code class="docutils literal notranslate"><span c
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.exceptions.MeteorologyError.html#runtraj.exceptions.MeteorologyError" title="runtraj.exceptions.MeteorologyError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.exceptions.MeteorologyError</span></code></a></p></td>
 <td><p>The meteorology files a simulation needs could not be found or staged.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.exceptions.FailureReason.html#runtraj.exceptions.FailureReason" title="runtraj.exceptions.FailureReason"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.exceptions.FailureReason</span></code></a></p></td>
+<td><p>Why a simulation failed, for every transport model.</p></td>
 </tr>
 </tbody>
 </table>

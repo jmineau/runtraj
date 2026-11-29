@@ -400,7 +400,7 @@ out (``MET_COVERAGE``), since particles that leave the domain end at its
 edge. A known failure, a timeout, or a run
 without particle output raises a
 :class:`~runtraj.exceptions.SimulationError` whose ``reason`` is a
-:class:`runtraj.models.hysplit.FailureReason`. The worker records it, and
+:class:`~runtraj.exceptions.FailureReason`. The worker records it, and
 :attr:`runtraj.Simulation.failure` and ``runtraj status`` report it.
 
 Each reason, what happened, and what to do:
@@ -502,10 +502,3 @@ Each reason, what happened, and what to do:
      - Any other error is recorded by its class, such as ``ValueError``,
        with its traceback. That is usually a bug or a setup problem worth
        reporting.
-
-
-.. autosummary::
-   :toctree: _api
-   :nosignatures:
-
-   runtraj.models.hysplit.FailureReason

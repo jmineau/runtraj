@@ -36,10 +36,11 @@ Failed runs
 
 A worker records a :class:`~runtraj.exceptions.SimulationError` as a failed
 simulation (:attr:`runtraj.Simulation.failure`). Its ``reason`` is a short
-name for the cause: for HYSPLIT, one of
-:class:`runtraj.models.hysplit.FailureReason`, such as ``MET_COVERAGE``,
-``NO_PARTICLE_DATA``, or ``TIMEOUT``. A run that the meteorology does not
-cover fails as ``MET_COVERAGE``.
+name for the cause, one of :class:`~runtraj.exceptions.FailureReason` for
+every transport model, such as ``MET_COVERAGE``, ``NO_PARTICLE_DATA``, or
+``TIMEOUT``. A run that the meteorology does not cover fails as
+``MET_COVERAGE``. HYSPLIT's reasons, with what to do about each, are in the
+failure table of :doc:`hysplit`.
 
 Two reasons come from runtraj itself, for any transport model:
 
@@ -62,6 +63,7 @@ Two reasons come from runtraj itself, for any transport model:
 
    runtraj.exceptions.SimulationError
    runtraj.exceptions.MeteorologyError
+   runtraj.exceptions.FailureReason
 
 Stopped runs
 ------------
