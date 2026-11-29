@@ -86,6 +86,10 @@ WINDERR_NEEDS_IDSP = (5, 3, 0)
 #: 5.1.0). Before it ``hycs_std`` draws them as ``KRAND=4`` without saying so
 #: (:func:`krand_refusal`).
 KRAND_10_TO_13 = (5, 1, 0)
+#: The first HYSPLIT version whose ``hycs_std`` fills ``dswf``. Before it the
+#: flux is computed only for resistance deposition, so the column is 0 in
+#: every row (:func:`dswf_refusal`).
+DSWF_FILLED = (5, 2, 0)
 #: The file ``hycs_std`` reads the conversions of ``ICHEM=2`` from.
 CHEMRATE_FILE = "CHEMRATE.TXT"
 LOG_FILE = "hysplit.log"
@@ -749,8 +753,9 @@ def setting_refusals(
     """
     Return why a ``hycs_std`` cannot run *params*, one message for each setting it would ignore or change without a word.
 
-    The settings are ``krand`` 10 to 13 and the wind error in the concentration
-    mode (:func:`krand_refusal`, :func:`wind_error_refusal`). *version* returns
+    The settings are ``krand`` 10 to 13, ``dswf`` in ``varsiwant``, and the
+    wind error in the concentration mode (:func:`krand_refusal`,
+    :func:`dswf_refusal`, :func:`wind_error_refusal`). *version* returns
     the version the program prints; it is called only when a setting depends
     on it, and at most once for each of them (the program is asked once per
     file). The trajectory mode has neither setting.
@@ -765,7 +770,11 @@ def setting_refusals(
     """
     if params.mode == "trajectory":
         return []
-    found = (krand_refusal(params, version), wind_error_refusal(params, version))
+    found = (
+        krand_refusal(params, version),
+        dswf_refusal(params, version),
+        wind_error_refusal(params, version),
+    )
     return [message for message in found if message]
 
 
@@ -800,6 +809,82 @@ def krand_refusal(
         "with a seed drawn from the clock. Use krand 0 to 4, or HYSPLIT "
         "5.1.0 or later."
     )
+
+
+def dswf_refusal(
+    params: HysplitConfig, version: Callable[[], str | None]
+) -> str | None:
+    """
+    Return why a ``hycs_std`` that prints *version* cannot fill a ``varsiwant`` that asks for ``dswf``, or ``None``.
+
+    Before HYSPLIT 5.2.0 (:data:`DSWF_FILLED`) ``hycs_std`` computes the
+    shortwave flux only for resistance deposition, so the column would be 0
+    in every row, which looks like a night-time flux. Only a ``varsiwant``
+    the config sets is refused: the default's ``dswf`` is left out of the
+    run on such a version (:func:`without_unfilled_dswf`). A version runtraj
+    cannot read, or none, is taken to be older. *version* is called only
+    when the particle mode's ``varsiwant`` is set and holds ``dswf``.
+
+    Examples
+    --------
+    >>> config = HysplitConfig(
+    ...     n_hours=-24, varsiwant=["time", "indx", "long", "lati", "zagl", "dswf"]
+    ... )
+    >>> dswf_refusal(config, lambda: "hysplit.v5.2.3") is None
+    True
+    >>> dswf_refusal(config, lambda: "hysplit.v5.0.2")
+    'dswf is not filled before HYSPLIT 5.2.0: ... hysplit.v5.0.2 ...'
+    """
+    if (
+        params.mode != "particle"
+        or "varsiwant" not in params.model_fields_set
+        or "dswf" not in params.varsiwant
+    ):
+        return None
+    found = version()
+    if version_at_least(found, DSWF_FILLED):
+        return None
+    return (
+        "dswf is not filled before HYSPLIT 5.2.0: the hycs_std here "
+        f"prints {found or 'no version'} and would write 0 in every row. "
+        "Leave dswf out of varsiwant, or use HYSPLIT 5.2.0 or later."
+    )
+
+
+def without_unfilled_dswf(
+    params: HysplitConfig, version: Callable[[], str | None]
+) -> HysplitConfig:
+    """
+    Return *params* with ``dswf`` out of the default ``varsiwant`` when the ``hycs_std`` that prints *version* would not fill it.
+
+    Only the particle mode's default list, which a config that sets no
+    ``varsiwant`` has, is changed: a default run on HYSPLIT before 5.2.0
+    (:data:`DSWF_FILLED`) gets no ``dswf`` column, not a column of zeros
+    (:func:`dswf_refusal` refuses one asked for). A version runtraj cannot
+    read, or none, leaves the default as it is. *version* is called only
+    when the default applies.
+
+    Examples
+    --------
+    >>> config = HysplitConfig(n_hours=-24)
+    >>> "dswf" in without_unfilled_dswf(config, lambda: "hysplit.v5.0.2").varsiwant
+    False
+    >>> without_unfilled_dswf(config, lambda: "hysplit.v5.2.3") is config
+    True
+    """
+    if (
+        params.mode != "particle"
+        or "varsiwant" in params.model_fields_set
+        or "dswf" not in params.varsiwant
+    ):
+        return params
+    found = version()
+    if _VERSION_NUMBER.search(found or "") is None or version_at_least(
+        found, DSWF_FILLED
+    ):
+        return params
+    kept = [name for name in params.varsiwant if name != "dswf"]
+    return params.model_copy(update={"varsiwant": kept})
 
 
 def wind_error_refusal(

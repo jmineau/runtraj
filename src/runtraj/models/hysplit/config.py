@@ -638,7 +638,10 @@ class HysplitConfig(TransportConfig):
             "the particle table needs; the other modes do not read it. ``zcfx`` is the vertical "
             "displacement by convective flux along the trajectory, in m. "
             "``SETUP.CFG`` gets ``dswf`` as ``DSWF``, as HYSPLIT 5.2 and later "
-            "fills it only then. The default is HYSPLIT's own list of 20."
+            "fills it only then. Earlier versions do not fill ``dswf`` at all "
+            "(it is 0 in every row), so a ``varsiwant`` you set that holds "
+            "``dswf`` is refused on them. The default is HYSPLIT's own list "
+            "of 20; on HYSPLIT before 5.2.0 a run leaves ``dswf`` out of it."
         ),
     )
     capemin: float | None = Field(

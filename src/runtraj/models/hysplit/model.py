@@ -36,6 +36,7 @@ from .driver import (
     run_hycs_std,
     setting_refusals,
     version_at_least,
+    without_unfilled_dswf,
     write_inputs,
 )
 from .failures import FailureReason
@@ -177,8 +178,9 @@ class HysplitModel(TransportModel[HysplitConfig]):
 
         A setting the program would ignore or change without a word is
         one row with no release (``setting_refused``), which refuses every
-        release: ``krand`` 10 to 13 before HYSPLIT 5.1.0, and the wind error
-        in the concentration mode from 5.3.0 (:func:`setting_refusals`).
+        release: ``krand`` 10 to 13 before HYSPLIT 5.1.0, a ``varsiwant`` that
+        asks for ``dswf`` before 5.2.0, and the wind error in the
+        concentration mode from 5.3.0 (:func:`setting_refusals`).
         """
         trajectory = config.mode == "trajectory"
         refused = check_releases(
@@ -280,6 +282,8 @@ class HysplitModel(TransportModel[HysplitConfig]):
         source = files.files_for(window)
         readable = files.readable(source)
         files.check(readable, window)
+        if config.mode == "particle":  # the default list, before 5.2.0
+            config = without_unfilled_dswf(config, lambda: self.version(config))
         _write_inputs(workdir, release, config, readable)
         result: pd.DataFrame | xr.DataTree
         try:

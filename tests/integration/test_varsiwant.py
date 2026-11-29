@@ -12,8 +12,12 @@ import datetime as dt
 from typing import get_args
 
 from runtraj.models import run_model
-from runtraj.models.hysplit import HysplitConfig
-from runtraj.models.hysplit.driver import PARTICLE_COLUMNS
+from runtraj.models.hysplit import HysplitConfig, HysplitModel
+from runtraj.models.hysplit.driver import (
+    DSWF_FILLED,
+    PARTICLE_COLUMNS,
+    version_at_least,
+)
 from runtraj.releases import PointRelease
 
 from ..conftest import integration
@@ -30,10 +34,17 @@ def test_hycs_std_writes_a_column_for_every_name_varsiwant_accepts(tmp_path, met
         latitude=40.77,
         altitude=30.0,
     )
-    config = HysplitConfig(n_hours=-2, numpar=20, varsiwant=NAMES)
+    # Before 5.2.0 dswf is 0 in every row, and runtraj refuses it.
+    version = HysplitModel().version(HysplitConfig(n_hours=-2))
+    names = (
+        NAMES
+        if version_at_least(version, DSWF_FILLED)
+        else [n for n in NAMES if n != "dswf"]
+    )
+    config = HysplitConfig(n_hours=-2, numpar=20, varsiwant=names)
 
     run = run_model("hysplit", release, config, reference_met(met_dir), tmp_path, 600)
 
     assert not run.result.empty
-    assert list(run.result.columns) == [PARTICLE_COLUMNS.get(n, n) for n in NAMES]
+    assert list(run.result.columns) == [PARTICLE_COLUMNS.get(n, n) for n in names]
     assert "zcfx" in run.result.columns
