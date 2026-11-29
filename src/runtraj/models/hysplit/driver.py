@@ -369,7 +369,9 @@ def read_internal_grid(workdir: str | Path) -> tuple[int, float, float, float] |
     path = Path(workdir) / MESSAGE_FILE
     if not path.exists():
         return None
-    found = _INTERNAL_GRID_LINE.search(path.read_text(errors="replace"))
+    found = _INTERNAL_GRID_LINE.search(
+        path.read_text(encoding="utf-8", errors="replace")
+    )
     if found is None:
         return None
     nlvl, aa, bb, cc = found.groups()
