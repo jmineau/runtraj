@@ -605,6 +605,7 @@ def sample_met(
             names,
             z_kind="agl",
             model_top=z_top,
+            file_levels=z_top is None,
             internal_grid=internal_grid,
         )
 

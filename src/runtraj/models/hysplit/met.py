@@ -261,23 +261,6 @@ class HysplitMetConfig(MetConfig):
 MAX_MET_FILES = 128
 
 
-def _download_cover(
-    window: tuple[Any, Any], step: pd.Timedelta
-) -> tuple[pd.Timestamp, pd.Timestamp]:
-    """
-    Return the first and last time downloaded files must cover for *window*.
-
-    HYSPLIT needs the met step at or after the window's end, so the end is
-    taken up to the next time step of the archive (*step*, from
-    ``Archive.step``), as the rule for local files has it. A run that ends
-    after the last step of a file gets the next file, such as the next
-    day's with 3-hourly steps in daily files, and one that ends on a step
-    gets that step's file and no more.
-    """
-    earlier, later = (_time(t) for t in window)
-    return earlier, _time(later.ceil(f"{int(step.total_seconds())}s"))
-
-
 class Met:
     """
     The meteorology files of one met, found locally or downloaded.
@@ -365,7 +348,9 @@ class Met:
     def _download(self, window: tuple[Any, Any]) -> list[Path]:
         """Return the files that cover *window* from the ARL archive, downloading any not yet in ``directory``."""
         archive = self._get_archive()
-        t_start, t_end = _download_cover(window, archive.step)
+        # arlmet widens the window to the met steps at or before its start and
+        # at or after its end, the ones HYSPLIT interpolates between.
+        t_start, t_end = (_time(t) for t in window)
 
         bbox = self._bbox() if self.config.subgrid_enable else None
         levels = self._level_indices() if self.config.subgrid_enable else None

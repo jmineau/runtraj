@@ -56,7 +56,7 @@ ARCHIVE_NAMES = sorted(ARCHIVES)
 
 
 def _file_of(archive: Archive, time: pd.Timestamp) -> str:
-    """Return the name of the archive's file that holds the met step at *time*."""
+    """Return the name of the archive's file that holds the met step at *time*, a met step."""
     (path,) = archive.paths_for_range(time, time)
     return path.split("/")[-1]
 
@@ -201,7 +201,7 @@ def test_a_run_ending_at_the_edge_of_a_file_reads_the_file_it_should(
     anchor = pd.Timestamp("2021-06-29 12:00")
     edge = next(
         t
-        for t in pd.date_range(anchor, periods=24 * 40, freq="1h")
+        for t in pd.date_range(anchor, periods=24 * 40, freq=archive.step)
         if _file_of(archive, t) != _file_of(archive, anchor)
     )
     end = edge + steps * archive.step + pd.Timedelta(minutes=minutes)

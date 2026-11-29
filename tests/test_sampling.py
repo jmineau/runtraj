@@ -319,8 +319,9 @@ def _met_file(
     A 1 degree lat-lon grid from 20 E, 10 S, with terrain-following levels
     at the heights in ``_LEVELS``. Every field is uniform across the grid.
     From the first time to the second, PBLH goes from 500 to 800 m and each
-    level's PRES rises by 10 hPa; the rest stay the same. SPHU stays above
-    1/254, the smallest value ARL packing keeps in a uniform field. With
+    level's PRES rises by 10 hPa; the rest stay the same. SPHU stays at or
+    above 0.008, above ARL's packing precision for a uniform field of its
+    size (2/254), which would read back as zero. With
     *winds*, it also has what :func:`calc_pbl_height` reads: winds that
     grow with height, an upward heat flux, and a friction velocity. *axis*
     replaces the vertical axis, *source* names the model, *heat* is the
@@ -370,7 +371,7 @@ def _met_file(
                             name, level=0, forecast=0, data=ones * momentum
                         )
             for level, (pres, temp, sphu) in enumerate(
-                [(850.0, 280.0, 0.010), (800.0, 275.0, 0.008), (650.0, 265.0, 0.006)],
+                [(850.0, 280.0, 0.012), (800.0, 275.0, 0.010), (650.0, 265.0, 0.008)],
                 start=1,
             ):
                 rs.create_datarecord(
@@ -418,7 +419,7 @@ def test_sample_met_interpolates_linearly_in_time_and_height(tmp_path):
     pres = 850.0 - 50.0 * up + np.array([0.0, 10.0 / 3.0, 10.0])
     np.testing.assert_allclose(sampled["pres"], pres, rtol=1e-6)
     temp = 280.0 - 5.0 * up
-    sphu = 0.010 - 0.002 * up
+    sphu = 0.012 - 0.002 * up
     dens = 100.0 * pres / (287.04 * temp * (1.0 + 0.61 * sphu))
     np.testing.assert_allclose(sampled["dens"], dens, rtol=1e-6)
     pd.testing.assert_frame_equal(sampled[particles.columns], particles)
@@ -461,7 +462,20 @@ def test_a_terrain_following_file_is_read_with_the_runs_top(tmp_path, z_top):
         sampled = sample_met(particles, [met], columns=["pres"], z_top=z_top)
 
     assert sample_points.call_args.kwargs["model_top"] == z_top
+    assert sample_points.call_args.kwargs["file_levels"] == (z_top is None)
     assert np.isfinite(sampled["pres"]).all()
+
+
+@pytest.mark.parametrize("z_top", [None, "auto"])
+def test_another_models_particles_are_read_on_the_files_own_levels(tmp_path, z_top):
+    """At the file's second level, stored at 500 m, its own PRES of 800 hPa, not one between HYSPLIT's levels."""
+    met = _met_file(tmp_path / "met.arl")
+    particles = _particles_at([_T0], [500.0])
+    particles.attrs["transport_model"] = "flexpart"
+
+    sampled = sample_met(particles, [met], columns=["pres"], z_top=z_top)
+
+    np.testing.assert_allclose(sampled["pres"], 800.0, rtol=1e-6)
 
 
 def _recording(particles, grid):
