@@ -122,7 +122,8 @@ run long enough for the particles to leave the region of its sources
    ends[["particle", "age", "lon", "lat", "zagl"]].describe()
 
 ``particles.runtraj.grid_exits(bounds)`` gives where each particle first left
-a :class:`~runtraj.Bounds` box, such as the edge of your study area.
+a :class:`~runtraj.Bounds` box, such as the edge of your study area. A
+``(west, south, east, north)`` tuple, a ``bbox``, stands for the box.
 
 Weighting the particles
 -----------------------

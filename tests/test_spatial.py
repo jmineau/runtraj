@@ -102,3 +102,26 @@ def test_bounds_take_a_narrow_box_across_the_dateline_and_a_wide_one_past_180():
     assert Bounds(xmin=170, xmax=-170, ymin=-10, ymax=10).contains(180, 0)
     wide = Bounds(xmin=-109, xmax=246, ymin=37, ymax=42)
     assert wide.contains(116.4, 40.0) and not wide.contains(-111.9, 40.8)
+
+
+def test_from_bbox_is_the_box_of_west_south_east_north():
+    """A bbox is (west, south, east, north), not a map's extent order."""
+    box = Bounds.from_bbox((-114, 37, -109, 42))
+    assert box == Bounds(xmin=-114, xmax=-109, ymin=37, ymax=42)
+    assert Bounds.from_bbox([170, -10, -170, 10]) == Bounds(
+        xmin=170, xmax=-170, ymin=-10, ymax=10
+    )
+
+
+@pytest.mark.parametrize(
+    ("bbox", "message"),
+    [
+        ((-114, 37, -109), "four numbers, .west, south, east, north."),
+        ((-114, 37, -109, 42, 1), "four numbers, .west, south, east, north."),
+        ((-114, 42, -109, 37), "ymin < ymax"),
+        ((-109, 37, -114, 42), "swapped"),
+    ],
+)
+def test_from_bbox_refuses_what_bounds_refuses(bbox, message):
+    with pytest.raises(ValueError, match=message):
+        Bounds.from_bbox(bbox)

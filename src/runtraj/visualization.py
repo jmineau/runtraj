@@ -294,7 +294,8 @@ class ReleasePlotAccessor:
             it is installed.
         domain : Bounds, optional
             Outline a domain, such as your study area, with a dashed
-            line, and fit the map to it.
+            line, and fit the map to it. Build one from a ``bbox``,
+            ``(west, south, east, north)``, with :meth:`~runtraj.Bounds.from_bbox`.
         met_bounds : Bounds, optional
             Outline the meteorology domain with a dotted blue line.
         color : str, default "red"
