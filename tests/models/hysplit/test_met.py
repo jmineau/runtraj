@@ -89,6 +89,16 @@ def test_metconfig_refuses_a_crop_box_with_swapped_latitudes(tmp_path):
         HysplitMetConfig(directory=tmp_path, subgrid_enable=True, subgrid_bounds=box)
 
 
+def test_metconfig_subgrid_bounds_take_a_bbox(tmp_path):
+    cfg = HysplitMetConfig(
+        directory=tmp_path,
+        download="hrrr",
+        subgrid_enable=True,
+        subgrid_bounds=(-114, 39, -110, 42),
+    )
+    assert cfg.subgrid_bounds == Bounds(xmin=-114, xmax=-110, ymin=39, ymax=42)
+
+
 def test_metconfig_subgrid_valid(tmp_path):
     cfg = HysplitMetConfig(
         directory=tmp_path,

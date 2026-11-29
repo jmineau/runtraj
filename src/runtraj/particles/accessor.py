@@ -14,10 +14,10 @@ import pandas as pd
 import xarray as xr
 
 from runtraj.particles._cf import to_cf_trajectories
+from runtraj.spatial import Bounds
 from runtraj.transforms._common import trajectory_columns
 
 if TYPE_CHECKING:
-    from runtraj.spatial import Bounds
     from runtraj.visualization import ParticlesPlotAccessor
 
 #: The edges of a box, in the order of the columns of ``crossings`` in :meth:`ParticlesAccessor.grid_exits`.
@@ -90,7 +90,9 @@ class ParticlesAccessor:
         last = reach.groupby(keys, sort=False, dropna=False).idxmax()
         return p.iloc[last.to_numpy(dtype=int)]
 
-    def grid_exits(self, bounds: Bounds) -> pd.DataFrame:
+    def grid_exits(
+        self, bounds: Bounds | tuple[float, float, float, float]
+    ) -> pd.DataFrame:
         """
         Return where each particle first left a longitude/latitude box.
 
@@ -120,8 +122,10 @@ class ParticlesAccessor:
 
         Parameters
         ----------
-        bounds : runtraj.Bounds
-            The box, such as the edge of your study area.
+        bounds : runtraj.Bounds or tuple of float
+            The box, such as the edge of your study area. A tuple is a
+            ``bbox``, ``(west, south, east, north)``, not a map's ``extent``
+            order (``west, east, south, north``).
 
         Returns
         -------
@@ -166,7 +170,7 @@ class ParticlesAccessor:
         lat = p["lat"].to_numpy(dtype=float)
 
         # Positions in degrees, measured from the box's center.
-        west, east, south, north = _box_edges(bounds)
+        west, east, south, north = _box_edges(Bounds.model_validate(bounds))
         x = _wrap_degrees(lon - (west + east) / 2)
         y = lat - (south + north) / 2
         half_width, half_height = (east - west) / 2, (north - south) / 2

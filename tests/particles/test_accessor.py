@@ -120,6 +120,16 @@ def test_a_particle_whose_first_row_is_outside_is_reported_at_that_row():
     assert (exit_["lon"], exit_["lat"], exit_["age"]) == (-109.0, 42.2, -1.0)
 
 
+def test_a_bbox_tuple_is_a_box():
+    """A (west, south, east, north) tuple gives the table the Bounds gives."""
+    p = _particles((1, 0, -111, 41, 10), (1, -60, -109.5, 41, 30))
+    bbox = (BOX.xmin, BOX.ymin, BOX.xmax, BOX.ymax)
+    pd.testing.assert_frame_equal(p.runtraj.grid_exits(bbox), p.runtraj.grid_exits(BOX))
+    assert p.runtraj.grid_exits(bbox)["edge"].tolist() == ["e"]
+    with pytest.raises(ValueError, match="four numbers"):
+        p.runtraj.grid_exits((-112, 40, -110))
+
+
 def test_a_point_on_the_edge_is_inside():
     p = _particles((1, 0, -111, 41, 10), (1, -60, -110.0, 42.0, 10))
     assert p.runtraj.grid_exits(BOX).empty

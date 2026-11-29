@@ -14,6 +14,8 @@ import numpy as np
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 if TYPE_CHECKING:
+    from collections.abc import Sequence
+
     import xarray as xr
     from numpy.typing import ArrayLike
 
@@ -91,6 +93,18 @@ class Bounds(BaseModel):
     ``xmax`` is a box across the dateline. Such a box is refused when it
     would be more than 180 degrees wide, as when the edges were swapped
     (``xmin=-109, xmax=-114``); write a wider one with ``xmax`` past 180.
+
+    A ``bbox`` is the same box as a tuple, ``(west, south, east, north)``,
+    the order the other packages use for any crop (:meth:`from_bbox`). It is
+    not the order of a map's ``extent``, ``(west, east, south, north)``.
+    A ``bbox`` is also accepted wherever a ``Bounds`` is taken as an
+    argument or a config field (``subgrid_bounds``).
+
+    Examples
+    --------
+    >>> import runtraj
+    >>> runtraj.Bounds.from_bbox((-114, 37, -109, 42))
+    Bounds(xmin=-114.0, xmax=-109.0, ymin=37.0, ymax=42.0)
     """
 
     model_config = ConfigDict(frozen=True)
@@ -99,6 +113,44 @@ class Bounds(BaseModel):
     xmax: float = Field(..., description="Eastern edge, in degrees longitude.")
     ymin: float = Field(..., description="Southern edge, in degrees latitude.")
     ymax: float = Field(..., description="Northern edge, in degrees latitude.")
+
+    @model_validator(mode="before")
+    @classmethod
+    def _read_bbox(cls, value: object) -> object:
+        """Read a four-item tuple or list as a ``bbox``: ``(west, south, east, north)``."""
+        if not isinstance(value, tuple | list):
+            return value
+        if len(value) != 4:
+            raise ValueError(
+                "A bbox is four numbers, (west, south, east, north); "
+                f"got {len(value)}: {tuple(value)}."
+            )
+        west, south, east, north = value
+        return {"xmin": west, "xmax": east, "ymin": south, "ymax": north}
+
+    @classmethod
+    def from_bbox(cls, bbox: Sequence[float]) -> Self:
+        """
+        Return the box of a ``bbox``, ``(west, south, east, north)`` in degrees.
+
+        This is the order of shapely's ``bounds``, and of the ``bbox`` argument
+        of the other packages. It is not the order of a map's ``extent``,
+        ``(west, east, south, north)``. The box is checked as ``Bounds(...)``
+        checks its edges.
+
+        Parameters
+        ----------
+        bbox : sequence of float
+            ``(west, south, east, north)``: ``(xmin, ymin, xmax, ymax)``.
+
+        Examples
+        --------
+        >>> import runtraj
+        >>> utah = runtraj.Bounds.from_bbox((-114, 37, -109, 42))
+        >>> utah == runtraj.Bounds(xmin=-114, xmax=-109, ymin=37, ymax=42)
+        True
+        """
+        return cls.model_validate(tuple(bbox))
 
     @model_validator(mode="after")
     def _on_the_globe(self) -> Self:
