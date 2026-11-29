@@ -89,6 +89,39 @@ lists them at its end ("HYSPLIT runs with no recording"), kept in
 writes them on purpose (a new setting, a new test), record again. A change that
 should not change what runtraj writes is a bug the replay caught.
 
+**Real builds in a private workflow.** A private workflow in the maintainer's
+repository builds each version listed here (how, below) and runs `just test-real` on it,
+every day when `main` or `dev` moved and by hand for a commit the maintainer
+names. It posts a commit status, `HYSPLIT (real)`, to the commit it
+tested, naming the versions that passed, and nothing else: no log and no link.
+It never runs a pull request on its own. The versions are 5.0.2, 5.1.0, 5.2.3,
+5.3.4 and 5.4.2, and `dev` too, which runs but is left out of the posted status
+until its known crash (NOAA's `initdat`) is fixed. It lasts as long as the
+maintainer has access to ARL's repository: a new maintainer forks ARL's
+repository, copies the workflow and sets its access tokens. It runs the FLEXPART
+tests below as well, posting `FLEXPART (real)`.
+
+**Building a version.** The recorded runs and the private workflow's nightly tests use
+builds of NOAA ARL's source, which "is not to be redistributed to anyone else
+without permission", so nothing built is committed. Every version is built the
+same way from its tag (`hysplit.vX.Y.Z` in ARL's repository; the development
+branch is `dev`) with gfortran 13:
+
+1. Copy `Makefile.inc.gfortran` to `Makefile.inc` and append one line,
+   `FFLAGS+= -fallow-argument-mismatch -static`. gfortran 10 and later refuse
+   `chmgea.f`'s argument mismatches without the flag.
+2. `make library/libhysplit.a` in the source folder, then `make hycs_std hyts_std`
+   in `exec/`.
+3. Copy the two programs to `<build>/exec/` and `ASCDATA.CFG`, `LANDUSE.ASC`,
+   `ROUGLEN.ASC` and `TERRAIN.ASC` from `bdyfiles/` to `<build>/bdyfiles/`.
+
+A static build runs without the compiler's libraries and is repeatable: 5.1.0
+built position-independent gives different particles on each run, because they
+depend on where the program loads in memory. `dev` is the exception: its
+`hycs_std` is linked with OpenMP and, built static, is killed by `SIGSEGV` at
+the start of every run, so it is built dynamic: replace the flag with `-Wl,--disable-new-dtags,-rpath,'$$ORIGIN/../lib'` and copy the compiler's
+`libgfortran`, `libgomp`, `libquadmath` and `libgcc_s` to `<build>/lib/`.
+
 **Recording.** Recording needs each build, so it is done by hand, on a
 machine where HYSPLIT is installed. List the builds in `hysplit-builds.toml`
 at the repository's top (it is not committed), one HYSPLIT folder (`exec/`
@@ -162,7 +195,8 @@ a column and a multipoint release, one thread twice (the particles must be the
 same), four threads, the eta build, and a run FLEXPART stops with a Fortran
 `STOP`, which exits with status 0 and must still fail. On 8 cores of a
 cluster node the seven take about 90 s, each run 6 to 12 s, and a build of
-either program takes about 20 s on 4 cores. CI runs none of them.
+either program takes about 20 s on 4 cores. The public CI runs none of them;
+the private workflow above does.
 
 ## Writing documentation
 
@@ -754,10 +788,15 @@ version string to bump.
    `## [Unreleased]`, then rename that heading to `## [X.Y.Z] - YYYY-MM-DD` and
    start a new empty `## [Unreleased]` above it. Commit (`chore(release): X.Y.Z`)
    and push to `main`.
-2. Run `just release X.Y.Z`. It checks that the tree is clean, that `main` is in
+2. Check that `main`'s last commit has a passing `HYSPLIT (real)` status on
+   GitHub. The private workflow posts it on its next daily run, and the
+   maintainer can start it by hand. Never release on a red one. Until the
+   status posts, run `just test-real` by hand on every real build the
+   maintainer has ("Recording" above) and release only if they pass.
+3. Run `just release X.Y.Z`. It checks that the tree is clean, that `main` is in
    sync with GitHub, and that the version is newer than every existing tag, then
    pushes the tag `vX.Y.Z`.
-3. The Publish workflow builds the tag with `just dist`, uploads it to PyPI and
+4. The Publish workflow builds the tag with `just dist`, uploads it to PyPI and
    creates a GitHub Release from the CHANGELOG section. Zenodo archives the
    release and mints a DOI. The Documentation workflow publishes the docs as
    `X.Y.Z/` in the version dropdown.
