@@ -59,6 +59,12 @@ taken to be the oldest. Between versions:
   ``hycs_std`` is refused (``runtraj check`` lists it as ``setting_refused``,
   and a run fails as ``RELEASE_REFUSED`` before ``hycs_std`` starts) instead of
   getting the clock-seeded draw.
+* ``dswf`` is filled from HYSPLIT 5.2.0. Before it, ``hycs_std`` computes the
+  downward shortwave flux only for resistance deposition, so the column is
+  0 in every row, which looks like a night-time flux. A ``varsiwant`` you set
+  that holds ``dswf`` is refused on an older ``hycs_std`` (``setting_refused``
+  and ``RELEASE_REFUSED``, as for ``krand``). The default ``varsiwant``
+  leaves ``dswf`` out on one, so a default run has no ``dswf`` column there.
 * HYSPLIT 5.0.x never seeds the random numbers behind a column release and
   an ``ichem: 5`` run (the generator of Fortran's ``RANDOM_NUMBER``;
   HYSPLIT 5.1.0 seeds it from ``seed``). On 5.0.x those runs differ from one
@@ -484,6 +490,7 @@ Each reason, what happened, and what to do:
          or with ``ichem: 1``, where it is one source at two locations;
        - a trajectory release off the hour, before HYSPLIT 5.4.0;
        - ``krand`` 10 to 13, before HYSPLIT 5.1.0;
+       - ``dswf`` in a ``varsiwant`` you set, before HYSPLIT 5.2.0;
        - the wind error settings in the concentration mode, from HYSPLIT
          5.3.0.
    * - ``TIMEOUT``

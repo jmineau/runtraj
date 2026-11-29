@@ -1161,6 +1161,114 @@ def test_the_other_krand_values_run_on_hysplit_5_0(tmp_path, point_release, kran
     assert _refusals(tmp_path, point_release, "hysplit.v5.0.2", krand=krand) == []
 
 
+@pytest.mark.parametrize("version", ["hysplit.v5.0.2", "hysplit.v5.1.0", None])
+def test_dswf_in_a_varsiwant_is_refused_before_hysplit_5_2_0(
+    tmp_path, point_release, version
+):
+    # Before 5.2.0 the column is 0 in every row; an unreadable version is taken to be older.
+    (found,) = _refusals(tmp_path, point_release, version, varsiwant=[*VARS, "dswf"])
+    assert "dswf is not filled before HYSPLIT 5.2.0" in found
+    assert str(version) in found or "no version" in found
+
+
+@pytest.mark.parametrize(
+    "version", ["hysplit.v5.2.0", "hysplit.v5.2.3", "hysplit.v5.4.2"]
+)
+def test_dswf_in_a_varsiwant_runs_from_hysplit_5_2_0(tmp_path, point_release, version):
+    settings = {"varsiwant": [*VARS, "dswf"]}
+    assert _refusals(tmp_path, point_release, version, **settings) == []
+
+
+def test_a_varsiwant_without_dswf_is_not_refused_before_hysplit_5_2_0(
+    tmp_path, point_release
+):
+    assert _refusals(tmp_path, point_release, "hysplit.v5.0.2") == []
+
+
+def test_the_default_varsiwant_is_not_refused_before_hysplit_5_2_0(
+    tmp_path, point_release
+):
+    # It holds dswf, which a run there leaves out (below), so there is nothing to refuse.
+    asked = tmp_path / "asked"
+    build = make_hysplit_dir(tmp_path / "hysplit", "hysplit.v5.0.2", f"touch {asked}\n")
+    config = HysplitConfig(n_hours=-24, directory=build)
+    assert "dswf" in config.varsiwant
+    assert HysplitModel().check_releases(_points(point_release), config).empty
+    assert not asked.exists()
+
+
+@pytest.mark.parametrize(
+    "settings",
+    [CONCENTRATION, {"mode": "trajectory"}],
+    ids=["concentration", "trajectory"],
+)
+def test_dswf_is_refused_only_where_the_mode_reads_varsiwant(
+    tmp_path, point_release, settings
+):
+    build = make_hysplit_dir(tmp_path / "hysplit", "hysplit.v5.0.2")
+    config = HysplitConfig(n_hours=-24, directory=build, **settings)
+    assert HysplitModel().check_releases(_points(point_release), config).empty
+
+
+@not_on_windows("the stand-in HYSPLIT is a shell script")
+def test_a_varsiwant_with_dswf_fails_a_run_before_hycs_std_is_run_for_it(
+    tmp_path, point_release
+):
+    ran = tmp_path / "ran"
+    build = make_hysplit_dir(
+        tmp_path / "hysplit",
+        "hysplit.v5.0.2",
+        f"test -f CONTROL && touch {ran}\nexit 2\n",
+    )
+    with pytest.raises(SimulationError, match="dswf is not filled") as raised:
+        run_model(
+            "hysplit",
+            point_release,
+            _config(directory=build, varsiwant=[*VARS, "dswf"]),
+            make_met_config(tmp_path / "met"),
+        )
+    assert raised.value.reason == "RELEASE_REFUSED"
+    assert not ran.exists()
+
+
+def _default_run(tmp_path, release, monkeypatch, version, columns):
+    """Run the default ``varsiwant`` on a stand-in that prints *version* and writes *columns*; return the run and its ``SETUP.CFG``."""
+    from runtraj.models.hysplit.namelist import read_namelist
+
+    build = make_hysplit_dir(tmp_path / "hysplit", version)
+    config = HysplitConfig(n_hours=-24, numpar=10, directory=build)
+    rows = [[*row, *[0.0] * (columns - 6)] for row in _ending_at(24 * 60)]
+    _fake_hysplit(monkeypatch, log="", rows=rows)
+    run = _run(tmp_path, release, config)
+    return run, read_namelist(tmp_path / "run" / "SETUP.CFG")
+
+
+@pytest.mark.parametrize("version", ["hysplit.v5.0.2", "hysplit.v5.1.0"])
+def test_the_default_varsiwant_leaves_dswf_out_before_hysplit_5_2_0(
+    tmp_path, point_release, monkeypatch, version
+):
+    columns = len(HYSPLIT_VARSIWANT) - 1
+    run, entries = _default_run(tmp_path, point_release, monkeypatch, version, columns)
+    assert "dswf" not in run.result.columns
+    assert "DSWF" not in entries["varsiwant"]
+    assert entries["varsiwant"] == [
+        name for name in HYSPLIT_VARSIWANT if name != "dswf"
+    ]
+    assert entries["ivmax"] == len(HYSPLIT_VARSIWANT) - 1
+
+
+@pytest.mark.parametrize("version", ["hysplit.v5.2.3", "hysplit.v5.4.2", None])
+def test_the_default_varsiwant_keeps_dswf_from_hysplit_5_2_0_and_with_no_version(
+    tmp_path, point_release, monkeypatch, version
+):
+    # An unreadable version leaves the default as it is: nothing says it is older.
+    columns = len(HYSPLIT_VARSIWANT)
+    run, entries = _default_run(tmp_path, point_release, monkeypatch, version, columns)
+    assert "dswf" in run.result.columns
+    assert entries["varsiwant"] == [_upper_dswf(v) for v in HYSPLIT_VARSIWANT]
+    assert entries["ivmax"] == len(HYSPLIT_VARSIWANT)
+
+
 def test_the_version_is_asked_only_for_a_setting_that_needs_it(tmp_path, point_release):
     asked = tmp_path / "asked"
     build = make_hysplit_dir(tmp_path / "hysplit", "hysplit.v5.0.2", f"touch {asked}\n")
