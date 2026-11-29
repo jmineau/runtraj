@@ -301,7 +301,9 @@ trajectories. So a trajectory run's ``SETUP.CFG`` holds only:
    * - ``TOUT``
      - ``tout``, 60 unless set. Under an hour it must divide 60;
        ``hyts_std`` lowers any other value to one that does, so the
-       config refuses it.
+       config refuses it. Another mode refuses a ``tout`` that is set,
+       so a ``hysplit`` block that sets it must do so on the trajectory
+       variant.
    * - ``TM_TPOT``, ``TM_TAMB``, ``TM_RAIN``, ``TM_MIXD``, ``TM_RELH``,
        ``TM_SPHU``, ``TM_MIXR``, ``TM_TERR``, ``TM_DSWF``
      - The ``tm_`` settings, each a column of the table

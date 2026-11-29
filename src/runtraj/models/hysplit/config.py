@@ -1046,7 +1046,9 @@ class HysplitConfig(TransportConfig):
             "Trajectory output interval, in minutes: the time between the "
             "rows of a trajectory. Read only in ``mode: trajectory``, where "
             "it is 60 by default, and under an hour must divide 60 (HYSPLIT "
-            "lowers any other to one that does)."
+            "lowers any other to one that does). Another mode refuses it when "
+            "set: that mode does not read it, and it would only change the "
+            "settings folder."
         ),
     )
     tm_tpot: Literal[0, 1] = Field(
@@ -1190,7 +1192,8 @@ class HysplitConfig(TransportConfig):
             "the release (at most 150), and later hours are unscaled. HYSPLIT "
             "applies ``kmix0`` after the factor, so the mixed layer never drops "
             "below ``kmix0``. A negative value uses the meteorology's own PBL "
-            "height where the met files carry one."
+            "height where the met files carry one. A number and a list of that "
+            "number run alike but are two settings folders."
         ),
     )
     siguverr: float | None = Field(
@@ -1279,7 +1282,9 @@ class HysplitConfig(TransportConfig):
     def _validate_mode(self) -> Self:
         """Refuse the settings of another mode, a concentration run without a pollutant or a grid, and a trajectory run HYSPLIT would change."""
         if self.mode != "trajectory":
-            used = [n for n in TRAJECTORY_ONLY_SETTINGS if getattr(self, n)]
+            # tout is not in TRAJECTORY_ONLY_SETTINGS: other modes record it (0), so it
+            # stays in their settings folder; it is refused only when set.
+            used = [n for n in (*TRAJECTORY_ONLY_SETTINGS, "tout") if getattr(self, n)]
             if used:
                 raise ValueError(
                     f"{', '.join(used)} are settings of HYSPLIT's mode: "
