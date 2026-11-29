@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 
 from runtraj._process import read_log, run_program
-from runtraj.exceptions import SimulationError
+from runtraj.exceptions import FailureReason, SimulationError
 from runtraj.models import ModelRun, TransportModel
 from runtraj.particles.table import column_release_rows
 from runtraj.releases import ColumnRelease, MultiPointRelease
@@ -185,12 +185,15 @@ class FlexpartModel(TransportModel[FlexpartConfig]):
             outputs = sorted((workdir / "output").glob("partoutput_*.nc"))
             if not outputs:
                 raise SimulationError(
-                    "FLEXPART wrote no partoutput file.", reason="NO_PARTICLE_DATA"
+                    "FLEXPART wrote no partoutput file.",
+                    reason=FailureReason.NO_PARTICLE_DATA,
                 )
             try:
                 particles = read_partoutput(outputs, release.time)
             except (FileNotFoundError, ValueError) as error:
-                raise SimulationError(str(error), reason="NO_PARTICLE_DATA") from error
+                raise SimulationError(
+                    str(error), reason=FailureReason.NO_PARTICLE_DATA
+                ) from error
         except SimulationError as error:
             error.log = read_log(workdir / LOG_FILE)
             raise
@@ -240,14 +243,15 @@ def run_flexpart(
         )
     except subprocess.TimeoutExpired as e:
         raise SimulationError(
-            f"FLEXPART ran longer than the {timeout} s timeout.", reason="TIMEOUT"
+            f"FLEXPART ran longer than the {timeout} s timeout.",
+            reason=FailureReason.TIMEOUT,
         ) from e
     output = read_log(log_path)
     if status != 0 or SUCCESS not in output:
         tail = "\n".join(output.strip().splitlines()[-TAIL_LINES:])
         raise SimulationError(
             f"FLEXPART stopped with exit status {status}:\n{tail}",
-            reason="EXIT_STATUS",
+            reason=FailureReason.EXIT_STATUS,
         )
 
 

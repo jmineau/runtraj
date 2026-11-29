@@ -2,29 +2,8 @@
 
 import pytest
 
-from runtraj.models.hysplit import FailureReason
 from runtraj.models.hysplit.driver import PARTICLE_FILE
 from runtraj.models.hysplit.failures import failure_in
-
-
-def test_failure_reason_is_str():
-    assert FailureReason.MET_COVERAGE == "MET_COVERAGE"
-    assert isinstance(FailureReason.MET_COVERAGE, str)
-
-
-def test_all_failure_reasons_exist():
-    expected = {
-        "MET_COVERAGE",
-        "VARYING_MET_INTERVAL",
-        "NO_PARTICLE_DATA",
-        "NO_CONCENTRATION_DATA",
-        "NO_TRAJECTORIES_DATA",
-        "FORTRAN_RUNTIME_ERROR",
-        "TIMEOUT",
-        "PARTICLE_LIMIT",
-        "EXIT_STATUS",
-    }
-    assert {r.value for r in FailureReason} == expected
 
 
 @pytest.mark.parametrize(

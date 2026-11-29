@@ -11,10 +11,9 @@ import pytest
 from pydantic import ValidationError
 
 from runtraj import _process
-from runtraj.exceptions import HYSPLITNotFoundError, SimulationError
+from runtraj.exceptions import FailureReason, HYSPLITNotFoundError, SimulationError
 from runtraj.models import run_model
 from runtraj.models.hysplit import (
-    FailureReason,
     HysplitConfig,
     HysplitModel,
     driver,

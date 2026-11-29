@@ -17,9 +17,8 @@ import pandas as pd
 import pytest
 
 from runtraj import Project
-from runtraj.exceptions import SimulationError
+from runtraj.exceptions import FailureReason, SimulationError
 from runtraj.execution.runner import resolve_compute_root
-from runtraj.models.hysplit import FailureReason
 from runtraj.releases import ColumnRelease, MultiPointRelease
 
 from ..conftest import integration

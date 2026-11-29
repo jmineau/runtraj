@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING, Any
 import pandas as pd
 from pydantic import BaseModel
 
-from runtraj.exceptions import SimulationError
+from runtraj.exceptions import FailureReason, SimulationError
 from runtraj.meteorology import run_window
 from runtraj.particles import (
     add_release_heights,
@@ -135,7 +135,9 @@ def _refused(
     for _check, release, message in table.itertuples(index=False):
         # A row with no release is about the settings: no release can run.
         for each in ids if pd.isna(release) else ids & {str(release)}:
-            refused[each] = SimulationError(str(message), reason="RELEASE_REFUSED")
+            refused[each] = SimulationError(
+                str(message), reason=FailureReason.RELEASE_REFUSED
+            )
     return refused
 
 
@@ -171,7 +173,7 @@ def _finish(
     if not isinstance(run.result, pd.DataFrame) or run.result.empty:
         raise SimulationError(
             "The transport model wrote no particles.",
-            reason="NO_PARTICLE_DATA",
+            reason=FailureReason.NO_PARTICLE_DATA,
             log=run.log,
         )
     check_particles(run.result)
@@ -182,7 +184,7 @@ def _finish(
         )
     except ValueError as error:
         raise SimulationError(
-            str(error), reason="NO_RELEASE_ROWS", log=run.log
+            str(error), reason=FailureReason.NO_RELEASE_ROWS, log=run.log
         ) from error
     # What the sampling defaults follow (runtraj.sampling), as a file records it.
     particles.attrs["transport_model"] = model.name

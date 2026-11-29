@@ -7,6 +7,7 @@ import pytest
 import runtraj
 from runtraj import exceptions
 from runtraj.exceptions import (
+    FailureReason,
     HYSPLITNotFoundError,
     MeteorologyError,
     MissingClass,
@@ -35,7 +36,9 @@ def test_every_exception_class_is_in_the_table():
         if issubclass(obj, BaseException) and obj.__module__ == exceptions.__name__
     }
     assert classes == set(PARENTS)
-    assert set(exceptions.__all__) == {cls.__name__ for cls in PARENTS}
+    assert set(exceptions.__all__) == {cls.__name__ for cls in PARENTS} | {
+        "FailureReason"
+    }
 
 
 @pytest.mark.parametrize("cls", list(PARENTS), ids=lambda cls: cls.__name__)
@@ -63,9 +66,45 @@ def test_hysplit_not_found_is_not_a_failed_run():
     assert not issubclass(HYSPLITNotFoundError, SimulationError)
 
 
-def test_a_simulation_error_carries_its_reason():
-    from runtraj.models.hysplit import FailureReason
+#: The reason strings failure records hold; a record written before is read as is.
+REASONS = {
+    "MET_COVERAGE",
+    "VARYING_MET_INTERVAL",
+    "NO_PARTICLE_DATA",
+    "NO_CONCENTRATION_DATA",
+    "NO_TRAJECTORIES_DATA",
+    "NO_RELEASE_ROWS",
+    "FORTRAN_RUNTIME_ERROR",
+    "TIMEOUT",
+    "PARTICLE_LIMIT",
+    "EXIT_STATUS",
+    "RELEASE_REFUSED",
+}
 
+
+def test_every_failure_reason_is_a_string_that_is_its_name():
+    assert {r.value for r in FailureReason} == REASONS
+    assert all(r.name == r.value and isinstance(r, str) for r in FailureReason)
+
+
+def test_a_failure_record_written_before_still_reads(tmp_path):
+    from runtraj.output import FAILURE_SUFFIX, Output
+
+    from .fixtures.output import VARIANT, release_at
+
+    out = Output(tmp_path / "output")
+    release = release_at()
+    out.record_failure("particles", VARIANT, release.id, {"reason": "X"})
+    (file,) = (tmp_path / "output").rglob(f"*{FAILURE_SUFFIX}")
+    old = "stage: particles\nreason: TIMEOUT\nmessage: ran too long\ntime: '2026-11-01T00:00:00+00:00'\n"
+    file.write_text(old)
+    record = out.failure("particles", VARIANT, release.id)
+    assert record is not None
+    assert record["reason"] == FailureReason.TIMEOUT
+    assert type(record["reason"]) is str
+
+
+def test_a_simulation_error_carries_its_reason():
     err = SimulationError(
         "HYSPLIT failed (MET_COVERAGE).", reason=FailureReason.MET_COVERAGE
     )
