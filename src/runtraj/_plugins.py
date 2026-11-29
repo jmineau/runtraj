@@ -13,7 +13,7 @@ import importlib
 from collections.abc import Iterable
 from typing import Any
 
-from runtraj.exceptions import MissingClass
+from runtraj.exceptions import MissingClassError
 
 
 def import_class(path: str) -> Any:
@@ -22,7 +22,7 @@ def import_class(path: str) -> Any:
 
     Raises
     ------
-    MissingClass
+    MissingClassError
         If the class's package is not installed here, or the package has no
         such class. The message names what to install.
     """
@@ -32,23 +32,23 @@ def import_class(path: str) -> Any:
         module = importlib.import_module(module_name)
     except ModuleNotFoundError as error:
         if error.name != package:
-            raise MissingClass(
+            raise MissingClassError(
                 f"config.yaml names {path}, which could not be imported "
                 f"({error}). Check the path, and the version of {package} "
                 "installed here."
             ) from None
-        raise MissingClass(
+        raise MissingClassError(
             f"config.yaml names {path}, but {package} is not installed here. "
             f"Install the package that provides {package} and run this again."
         ) from None
     except ImportError as error:
-        raise MissingClass(
+        raise MissingClassError(
             f"config.yaml names {path}, which could not be imported ({error})."
         ) from None
     try:
         return getattr(module, attr)
     except AttributeError:
-        raise MissingClass(
+        raise MissingClassError(
             f"config.yaml names {path}, but {module_name} has no {attr}. Check "
             f"the path, and the version of {package} installed here."
         ) from None

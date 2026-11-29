@@ -11,7 +11,7 @@ from typer.testing import CliRunner
 from runtraj import Project
 from runtraj.cli import app
 from runtraj.config import ProjectConfig
-from runtraj.exceptions import MeteorologyError, SimulationError, WorkerDied
+from runtraj.exceptions import MeteorologyError, SimulationError, WorkerDiedError
 from runtraj.execution import worker
 from runtraj.execution.config import ExecutionConfig
 from runtraj.execution.worker import run_release, run_releases
@@ -784,7 +784,7 @@ def test_run_releases_pool_dead_worker_stops_the_run_and_names_what_was_running(
 
     monkeypatch.setattr(worker, "run_release", kill)
 
-    with pytest.raises(WorkerDied) as stopped:
+    with pytest.raises(WorkerDiedError) as stopped:
         run_releases(
             model,
             ids,

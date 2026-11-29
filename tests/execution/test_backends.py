@@ -7,7 +7,7 @@ from typer.testing import CliRunner
 
 from runtraj import Project
 from runtraj.cli import app
-from runtraj.exceptions import MissingClass
+from runtraj.exceptions import MissingClassError
 from runtraj.execution import Backend, ExecutionConfig, get_backend, run, submit
 from runtraj.execution.backends import BACKENDS
 
@@ -43,7 +43,7 @@ def test_a_class_that_is_not_a_backend_is_refused():
 
 
 def test_a_backend_that_is_not_installed_names_its_package():
-    with pytest.raises(MissingClass, match="nopkg is not installed"):
+    with pytest.raises(MissingClassError, match="nopkg is not installed"):
         ExecutionConfig(backend="nopkg.backends.Gone")
 
 

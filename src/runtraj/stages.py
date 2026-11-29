@@ -254,7 +254,7 @@ def get_stage(path: str) -> Stage:
 
     Raises
     ------
-    MissingClass
+    MissingClassError
         If the class cannot be imported on this machine.
     ValueError
         If *path* is not an import path, or the class is not a stage: it

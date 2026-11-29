@@ -40,7 +40,7 @@ from typing import TYPE_CHECKING, Any
 import pandas as pd
 
 from runtraj._transient import is_transient
-from runtraj.exceptions import SimulationError, WorkerDied
+from runtraj.exceptions import SimulationError, WorkerDiedError
 from runtraj.execution.config import ExecutionConfig
 from runtraj.models import get_model, run_model
 from runtraj.simulation import Simulation
@@ -660,7 +660,7 @@ def _check_workers_can_start(cpus: int) -> None:
     the calling script again, as ``__mp_main__``. A script that runs the
     project at the top level, without ``if __name__ == "__main__":``, fails
     in every worker. The pool would then stop with
-    :class:`~runtraj.exceptions.WorkerDied`, which blames memory, or with a
+    :class:`~runtraj.exceptions.WorkerDiedError`, which blames memory, or with a
     bare connection error (``forkserver``). Starting one worker first turns
     that into an error that shows the fix. ``fork`` runs no script again,
     so it skips the check.
@@ -760,7 +760,7 @@ def _run_in_pool(
     release given to it is a release in progress. If a worker dies without
     Python's say (SIGKILL, as the out-of-memory killer sends), the pool cannot say which
     release it held, and it cannot be used again: the run stops with
-    :class:`~runtraj.exceptions.WorkerDied`, naming every release in progress.
+    :class:`~runtraj.exceptions.WorkerDiedError`, naming every release in progress.
     """
     total = len(release_ids)
     _check_workers_can_start(execution.cpus)
@@ -819,7 +819,7 @@ def _run_in_pool(
                 if not future.done() or future.exception() is not None
             ]
             _stop_workers(executor)
-            raise WorkerDied(
+            raise WorkerDiedError(
                 f"A worker process died after {done} of {total} releases finished, "
                 f"most likely killed for using too much memory. These were in progress, "
                 f"and the pool cannot say which one it held: {', '.join(lost)}. "

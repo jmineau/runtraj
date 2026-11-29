@@ -977,7 +977,7 @@ def _stage_blocks(
 
     Raises
     ------
-    MissingClass
+    MissingClassError
         If a block's class cannot be imported on this machine.
     ValueError
         If a block names no class or one that is not a stage, is not named
