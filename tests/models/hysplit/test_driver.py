@@ -412,6 +412,19 @@ def test_run_keeps_fortran_runtime_output_on_failure(tmp_path):
     )
 
 
+def test_each_run_function_runs_its_own_program(tmp_path):
+    if sys.platform == "win32":
+        pytest.skip("the stand-in HYSPLIT is a shell script")
+    for name in ("hycs_std", "hyts_std"):
+        exe = tmp_path / name
+        exe.write_text(f"#!/usr/bin/env bash\necho {name} > ran\n")
+        exe.chmod(0o755)
+    driver.run_hyts_std(tmp_path, timeout=5)
+    assert (tmp_path / "ran").read_text() == "hyts_std\n"
+    driver.run_hycs_std(tmp_path, timeout=5)
+    assert (tmp_path / "ran").read_text() == "hycs_std\n"
+
+
 def test_a_varsiwant_name_hycs_std_stops_on_fails_with_its_line(tmp_path):
     """The log's last line says why no particles were written, not only that none were."""
     _script(

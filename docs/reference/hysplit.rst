@@ -144,6 +144,7 @@ the input files of a run. A project run then adds the release heights
 
    runtraj.models.hysplit.write_inputs
    runtraj.models.hysplit.run_hycs_std
+   runtraj.models.hysplit.run_hyts_std
    runtraj.models.hysplit.read_particle_dat
 
 .. _hysplit-concentration:

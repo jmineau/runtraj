@@ -9,6 +9,7 @@ from .driver import (
     find_program,
     read_particle_dat,
     run_hycs_std,
+    run_hyts_std,
     write_inputs,
 )
 from .failures import FailureReason
@@ -35,5 +36,6 @@ __all__ = [
     "read_particle_dat",
     "read_tdump",
     "run_hycs_std",
+    "run_hyts_std",
     "write_inputs",
 ]
