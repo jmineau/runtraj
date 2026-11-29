@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>runtraj.particles.accessor &#8212; runtraj 0.1.0a6</title>
+    <title>runtraj.particles.accessor &#8212; runtraj 0.1.0a7</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=823c7775"></script>
+    <script src="../../../_static/documentation_options.js?v=2644f36c"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a6';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a7';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a6" />
+  <meta name="docsearch:version" content="0.1.0a7" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -464,10 +464,10 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.particles._cf</span><span class="w"> </span><span class="kn">import</span> <span class="n">to_cf_trajectories</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.spatial</span><span class="w"> </span><span class="kn">import</span> <span class="n">Bounds</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.transforms._common</span><span class="w"> </span><span class="kn">import</span> <span class="n">trajectory_columns</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.spatial</span><span class="w"> </span><span class="kn">import</span> <span class="n">Bounds</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.visualization</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParticlesPlotAccessor</span>
 
 <span class="c1">#: The edges of a box, in the order of the columns of ``crossings`` in :meth:`ParticlesAccessor.grid_exits`.</span>
@@ -547,7 +547,9 @@
 
 <div class="viewcode-block" id="ParticlesAccessor.grid_exits">
 <a class="viewcode-back" href="../../../reference/_api/runtraj.particles.ParticlesAccessor.grid_exits.html#runtraj.particles.ParticlesAccessor.grid_exits">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">grid_exits</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bounds</span><span class="p">:</span> <span class="n">Bounds</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">grid_exits</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">bounds</span><span class="p">:</span> <span class="n">Bounds</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return where each particle first left a longitude/latitude box.</span>
 
@@ -570,15 +572,17 @@
 <span class="sd">        and ``lon``, ``lat``, ``zagl``, ``age`` and ``time`` are interpolated</span>
 <span class="sd">        along it to where it crosses. If the line crosses two edges at a</span>
 <span class="sd">        corner, ``edge`` is the first it crosses. A particle whose first row is</span>
-<span class="sd">        already outside has no row inside to interpolate from (the</span>
-<span class="sd">        meteorology HYSPLIT 5.1.0 writes no row at</span>
-<span class="sd">        the release), so it is reported at that row, on the edge it is</span>
+<span class="sd">        already outside has no row inside to interpolate from (a particle that</span>
+<span class="sd">        leaves the box in its first step, since HYSPLIT writes no row at the</span>
+<span class="sd">        release), so it is reported at that row, on the edge it is</span>
 <span class="sd">        farthest beyond.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        bounds : runtraj.Bounds</span>
-<span class="sd">            The box, such as the edge of your study area.</span>
+<span class="sd">        bounds : runtraj.Bounds or tuple of float</span>
+<span class="sd">            The box, such as the edge of your study area. A tuple is a</span>
+<span class="sd">            ``bbox``, ``(west, south, east, north)``, not a map's ``extent``</span>
+<span class="sd">            order (``west, east, south, north``).</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -623,7 +627,7 @@
         <span class="n">lat</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s2">"lat"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
 
         <span class="c1"># Positions in degrees, measured from the box's center.</span>
-        <span class="n">west</span><span class="p">,</span> <span class="n">east</span><span class="p">,</span> <span class="n">south</span><span class="p">,</span> <span class="n">north</span> <span class="o">=</span> <span class="n">_box_edges</span><span class="p">(</span><span class="n">bounds</span><span class="p">)</span>
+        <span class="n">west</span><span class="p">,</span> <span class="n">east</span><span class="p">,</span> <span class="n">south</span><span class="p">,</span> <span class="n">north</span> <span class="o">=</span> <span class="n">_box_edges</span><span class="p">(</span><span class="n">Bounds</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span><span class="n">bounds</span><span class="p">))</span>
         <span class="n">x</span> <span class="o">=</span> <span class="n">_wrap_degrees</span><span class="p">(</span><span class="n">lon</span> <span class="o">-</span> <span class="p">(</span><span class="n">west</span> <span class="o">+</span> <span class="n">east</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
         <span class="n">y</span> <span class="o">=</span> <span class="n">lat</span> <span class="o">-</span> <span class="p">(</span><span class="n">south</span> <span class="o">+</span> <span class="n">north</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
         <span class="n">half_width</span><span class="p">,</span> <span class="n">half_height</span> <span class="o">=</span> <span class="p">(</span><span class="n">east</span> <span class="o">-</span> <span class="n">west</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="p">(</span><span class="n">north</span> <span class="o">-</span> <span class="n">south</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>

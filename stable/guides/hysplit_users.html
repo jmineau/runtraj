@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>runtraj For HYSPLIT Users &#8212; runtraj 0.1.0a6</title>
+    <title>runtraj For HYSPLIT Users &#8212; runtraj 0.1.0a7</title>
   
   
   
@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=823c7775"></script>
+    <script src="../_static/documentation_options.js?v=2644f36c"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -52,7 +52,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a6';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a7';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a6" />
+  <meta name="docsearch:version" content="0.1.0a7" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -506,7 +506,7 @@ runtraj runs the same particle model, <code class="docutils literal notranslate"
 ARL met files, and returns every particle’s position at every time step as
 a pandas table. For many starting times and places, and for the same runs
 under other settings, a project runs them all, on your computer or as a
-Slurm job array, and keeps the particles of each set of settings in a
+job array on a scheduler (Slurm, PBS or Kubernetes), and keeps the particles of each set of settings in a
 folder of its own. It runs the <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code> you already have: set
 <code class="docutils literal notranslate"><span class="pre">directory</span></code> to the HYSPLIT folder, or put the folder of <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code> on <code class="docutils literal notranslate"><span class="pre">PATH</span></code>
 (<a class="reference internal" href="../getting_started/installation.html"><span class="doc">Installation</span></a>).</p>
@@ -587,66 +587,11 @@ file holds from its header, and gives HYSPLIT the ones the run needs.
 </section>
 <section id="a-single-trajectory">
 <span id="single-trajectory"></span><h2>A single trajectory<a class="headerlink" href="#a-single-trajectory" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">hyts_std</span></code>, HYSPLIT’s trajectory model, follows the mean wind. One
-particle with turbulence off follows the same path, so <code class="docutils literal notranslate"><span class="pre">numpar=1</span></code> and
-<code class="docutils literal notranslate"><span class="pre">nturb=1</span></code> give you a trajectory:</p>
-<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [5]: </span><span class="n">path</span> <span class="o">=</span> <span class="n">runtraj</span><span class="o">.</span><span class="n">run_trajectories</span><span class="p">(</span>
-<span class="gp">   ...: </span>    <span class="n">start</span><span class="p">,</span> <span class="n">met_dir</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"hysplit"</span><span class="p">,</span> <span class="n">n_hours</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">numpar</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">nturb</span><span class="o">=</span><span class="mi">1</span>
-<span class="gp">   ...: </span><span class="p">)</span>
-<span class="gp">   ...: </span>
-
-<span class="gp">In [6]: </span><span class="n">path</span><span class="p">[[</span><span class="s2">"time"</span><span class="p">,</span> <span class="s2">"lon"</span><span class="p">,</span> <span class="s2">"lat"</span><span class="p">,</span> <span class="s2">"zagl"</span><span class="p">]]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">59</span><span class="p">,</span> <span class="mi">179</span><span class="p">,</span> <span class="mi">359</span><span class="p">]]</span>
-<span class="gh">Out[6]: </span>
-<span class="go">                   time       lon      lat       zagl</span>
-<span class="go">0   2021-07-15 01:01:00 -111.8484  40.7694   510.3065</span>
-<span class="go">59  2021-07-15 02:00:00 -111.7083  40.7693   720.6769</span>
-<span class="go">179 2021-07-15 04:00:00 -111.3640  40.7899   108.7261</span>
-<span class="go">359 2021-07-15 07:00:00 -110.8568  40.7811  1160.2821</span>
-</pre></div>
-</div>
-<p>We compared this run with <code class="docutils literal notranslate"><span class="pre">hyts_std</span></code> (NOAA’s public 5.4.2) on the same
-met. After 6 hours the two are 0.001 degrees apart in longitude and 0.008 in
-latitude. The mean position of 200 particles with turbulence on ended about
-41 km away and 340 m lower:</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<colgroup>
-<col style="width: 46.0%" />
-<col style="width: 18.0%" />
-<col style="width: 18.0%" />
-<col style="width: 18.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>After 6 hours</p></th>
-<th class="head"><p>Longitude</p></th>
-<th class="head"><p>Latitude</p></th>
-<th class="head"><p>Height (m)</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hyts_std</span></code></p></td>
-<td><p>-110.709</p></td>
-<td><p>40.544</p></td>
-<td><p>1354</p></td>
-</tr>
-<tr class="row-odd"><td><p>One particle, turbulence off</p></td>
-<td><p>-110.707</p></td>
-<td><p>40.536</p></td>
-<td><p>1428</p></td>
-</tr>
-<tr class="row-even"><td><p>Mean of 200 particles</p></td>
-<td><p>-111.111</p></td>
-<td><p>40.735</p></td>
-<td><p>1087</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>So the mean of many particles is the center of a cloud that spreads as it
-goes, which is a different thing from a trajectory. For a trajectory, run one
-particle.
-For several trajectories from one time, use a
-<a class="reference internal" href="../reference/_api/runtraj.MultiPointRelease.html#runtraj.MultiPointRelease" title="runtraj.MultiPointRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiPointRelease</span></code></a> with <code class="docutils literal notranslate"><span class="pre">numpar</span></code> equal to its number of
-locations: HYSPLIT gives each location one particle.</p>
+<p>For a trajectory, which follows the mean wind and has no turbulence, use
+<code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">trajectory</span></code>: runtraj runs <code class="docutils literal notranslate"><span class="pre">hyts_std</span></code>, HYSPLIT’s trajectory model.
+<a class="reference internal" href="trajectories.html"><span class="doc">Trajectories</span></a> shows how. One particle with turbulence off is not the
+same thing, and the mean of many particles is the center of a cloud that
+spreads as it goes.</p>
 </section>
 <section id="many-runs-a-project">
 <h2>Many runs: a project<a class="headerlink" href="#many-runs-a-project" title="Link to this heading">#</a></h2>
@@ -674,7 +619,8 @@ options, each kept in its own folder:</p>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">run</span> <span class="pre">./my_project</span></code> runs them here, and <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">submit</span>
-<span class="pre">./my_project</span> <span class="pre">--backend</span> <span class="pre">slurm</span></code> as a Slurm job array (<a class="reference internal" href="slurm.html"><span class="doc">On An HPC Cluster (Slurm)</span></a>). Then read the particles
+<span class="pre">./my_project</span> <span class="pre">--backend</span> <span class="pre">slurm</span></code> as a Slurm job array (<a class="reference internal" href="slurm.html"><span class="doc">On An HPC Cluster (Slurm)</span></a>; PBS and
+Kubernetes have their own guides). Then read the particles
 of any selection of runs as one table:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">project</span> <span class="o">=</span> <span class="n">runtraj</span><span class="o">.</span><span class="n">Project</span><span class="p">(</span><span class="s2">"my_project"</span><span class="p">)</span>
 <span class="n">sims</span> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">simulations</span>

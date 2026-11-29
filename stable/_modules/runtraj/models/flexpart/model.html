@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>runtraj.models.flexpart.model &#8212; runtraj 0.1.0a6</title>
+    <title>runtraj.models.flexpart.model &#8212; runtraj 0.1.0a7</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=823c7775"></script>
+    <script src="../../../../_static/documentation_options.js?v=2644f36c"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a6';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a7';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a6" />
+  <meta name="docsearch:version" content="0.1.0a7" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -466,7 +466,7 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj._process</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_log</span><span class="p">,</span> <span class="n">run_program</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimulationError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">FailureReason</span><span class="p">,</span> <span class="n">SimulationError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModelRun</span><span class="p">,</span> <span class="n">TransportModel</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.particles.table</span><span class="w"> </span><span class="kn">import</span> <span class="n">column_release_rows</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.releases</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColumnRelease</span><span class="p">,</span> <span class="n">MultiPointRelease</span>
@@ -638,7 +638,8 @@
 <span class="sd">            With FLEXPART's output in ``log``: ``reason`` ``TIMEOUT`` when</span>
 <span class="sd">            the run exceeded *timeout* seconds, ``EXIT_STATUS`` when</span>
 <span class="sd">            FLEXPART stopped without finishing, and ``NO_PARTICLE_DATA``</span>
-<span class="sd">            when it finished but wrote no particle file.</span>
+<span class="sd">            when it finished but wrote no particle file or one that</span>
+<span class="sd">            :func:`~runtraj.models.flexpart.read_partoutput` refuses.</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="n">workdir</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">TemporaryDirectory</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">"runtraj-"</span><span class="p">)</span> <span class="k">as</span> <span class="n">tmp</span><span class="p">:</span>
@@ -650,9 +651,15 @@
             <span class="n">outputs</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">((</span><span class="n">workdir</span> <span class="o">/</span> <span class="s2">"output"</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"partoutput_*.nc"</span><span class="p">))</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">outputs</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="n">SimulationError</span><span class="p">(</span>
-                    <span class="s2">"FLEXPART wrote no partoutput file."</span><span class="p">,</span> <span class="n">reason</span><span class="o">=</span><span class="s2">"NO_PARTICLE_DATA"</span>
+                    <span class="s2">"FLEXPART wrote no partoutput file."</span><span class="p">,</span>
+                    <span class="n">reason</span><span class="o">=</span><span class="n">FailureReason</span><span class="o">.</span><span class="n">NO_PARTICLE_DATA</span><span class="p">,</span>
                 <span class="p">)</span>
-            <span class="n">particles</span> <span class="o">=</span> <span class="n">read_partoutput</span><span class="p">(</span><span class="n">outputs</span><span class="p">,</span> <span class="n">release</span><span class="o">.</span><span class="n">time</span><span class="p">)</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">particles</span> <span class="o">=</span> <span class="n">read_partoutput</span><span class="p">(</span><span class="n">outputs</span><span class="p">,</span> <span class="n">release</span><span class="o">.</span><span class="n">time</span><span class="p">)</span>
+            <span class="k">except</span> <span class="p">(</span><span class="ne">FileNotFoundError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">)</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">SimulationError</span><span class="p">(</span>
+                    <span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">),</span> <span class="n">reason</span><span class="o">=</span><span class="n">FailureReason</span><span class="o">.</span><span class="n">NO_PARTICLE_DATA</span>
+                <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
         <span class="k">except</span> <span class="n">SimulationError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
             <span class="n">error</span><span class="o">.</span><span class="n">log</span> <span class="o">=</span> <span class="n">read_log</span><span class="p">(</span><span class="n">workdir</span> <span class="o">/</span> <span class="n">LOG_FILE</span><span class="p">)</span>
             <span class="k">raise</span>
@@ -704,14 +711,15 @@
         <span class="p">)</span>
     <span class="k">except</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">TimeoutExpired</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
         <span class="k">raise</span> <span class="n">SimulationError</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">"FLEXPART ran longer than the </span><span class="si">{</span><span class="n">timeout</span><span class="si">}</span><span class="s2"> s timeout."</span><span class="p">,</span> <span class="n">reason</span><span class="o">=</span><span class="s2">"TIMEOUT"</span>
+            <span class="sa">f</span><span class="s2">"FLEXPART ran longer than the </span><span class="si">{</span><span class="n">timeout</span><span class="si">}</span><span class="s2"> s timeout."</span><span class="p">,</span>
+            <span class="n">reason</span><span class="o">=</span><span class="n">FailureReason</span><span class="o">.</span><span class="n">TIMEOUT</span><span class="p">,</span>
         <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span>
     <span class="n">output</span> <span class="o">=</span> <span class="n">read_log</span><span class="p">(</span><span class="n">log_path</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">status</span> <span class="o">!=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">SUCCESS</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">output</span><span class="p">:</span>
         <span class="n">tail</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()[</span><span class="o">-</span><span class="n">TAIL_LINES</span><span class="p">:])</span>
         <span class="k">raise</span> <span class="n">SimulationError</span><span class="p">(</span>
             <span class="sa">f</span><span class="s2">"FLEXPART stopped with exit status </span><span class="si">{</span><span class="n">status</span><span class="si">}</span><span class="s2">:</span><span class="se">\n</span><span class="si">{</span><span class="n">tail</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
-            <span class="n">reason</span><span class="o">=</span><span class="s2">"EXIT_STATUS"</span><span class="p">,</span>
+            <span class="n">reason</span><span class="o">=</span><span class="n">FailureReason</span><span class="o">.</span><span class="n">EXIT_STATUS</span><span class="p">,</span>
         <span class="p">)</span>
 
 

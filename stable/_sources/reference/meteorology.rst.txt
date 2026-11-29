@@ -47,10 +47,12 @@ The catalog
 ~~~~~~~~~~~
 
 What the files hold is kept in a table per folder by :func:`arlmet.catalog`
-(arlmet's "Cataloging a folder" guide), in ``catalogs/`` inside
-``subgrid_dir``, or under ``$XDG_CACHE_HOME`` (else ``~/.cache``) without
-one; runtraj writes nothing in the met's folder. A table the archive's
-maintainer keeps beside its files is a starting point. Each process reads the folder once, opening only the files that are
+(arlmet's "Cataloging a folder" guide), where arlmet puts it: beside the files
+(``.arlmet-catalog-recursive.csv``) when the folder is writable, so every
+program and user shares one table, else in arlmet's user cache
+(``$ARLMET_CACHE_DIR``, or ``arlmet/catalog`` in the platform's cache folder),
+starting from the table the archive's maintainer keeps beside its files.
+Each process reads the folder once, opening only the files that are
 new or changed, and a run reads it again when the table has no file for one of its hours.
 On a large archive the first read takes minutes, so run ``runtraj check``
 before a batch: it builds the table, and every simulation starts from it.

@@ -1,0 +1,5 @@
+runtraj.Bounds.from\_bbox
+=========================
+
+.. currentmodule:: runtraj
+.. automethod:: Bounds.from_bbox

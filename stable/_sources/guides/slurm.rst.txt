@@ -6,8 +6,8 @@ the unfinished releases among the array tasks and submits the job. You
 don't write any Slurm scripts yourself.
 
 Your project folder, its output directory, and the Python environment must
-be on a filesystem the compute nodes can see, such as a shared home, group,
-or scratch space.
+be on a filesystem the compute nodes can see, such as a shared home or
+group folder.
 
 Set it up
 ---------
@@ -247,6 +247,7 @@ earlier one's logs:
    my_project/
      _slurm/<date_time>_<id>/
        job.sh            # the script given to sbatch
+       job.id            # the job array's Slurm ID
        releases.txt     # the releases submitted, one per line
        releases.parquet # their rows of releases.csv, already checked
        execution.yaml    # the execution settings of this submission

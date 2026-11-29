@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Running &#8212; runtraj 0.1.0a6</title>
+    <title>Running &#8212; runtraj 0.1.0a7</title>
   
   
   
@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=823c7775"></script>
+    <script src="../_static/documentation_options.js?v=2644f36c"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -52,7 +52,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a6';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a7';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a6" />
+  <meta name="docsearch:version" content="0.1.0a7" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -607,7 +607,7 @@ workdirs in the compute root, since Windows ends a worker before it can
 remove them.</p>
 <p>If a worker process is killed outright, most often by the kernel’s
 out-of-memory killer, the run stops with an error
-(<a class="reference internal" href="../reference/_api/runtraj.exceptions.WorkerDied.html#runtraj.exceptions.WorkerDied" title="runtraj.exceptions.WorkerDied"><code class="xref py py-class docutils literal notranslate"><span class="pre">WorkerDied</span></code></a>) and <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">run</span></code> exits with 3. The pool
+(<a class="reference internal" href="../reference/_api/runtraj.exceptions.WorkerDiedError.html#runtraj.exceptions.WorkerDiedError" title="runtraj.exceptions.WorkerDiedError"><code class="xref py py-class docutils literal notranslate"><span class="pre">WorkerDiedError</span></code></a>) and <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">run</span></code> exits with 3. The pool
 cannot say which release the worker held, so the error names every release
 that was in progress. Nothing is marked failed and what finished stays
 finished: run it again and only what is missing runs, with a lower <code class="docutils literal notranslate"><span class="pre">cpus</span></code> or
@@ -656,7 +656,7 @@ start tasks with <code class="docutils literal notranslate"><span class="pre">ru
 not fetch first (<a class="reference internal" href="any_scheduler.html"><span class="doc">On Any Scheduler</span></a>).</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">run</span> <span class="pre">&lt;project&gt;</span></code></dt><dd><p>Run every unfinished simulation and wait until they are done, here or
-as a Slurm job array. Its options:</p>
+on the scheduler <code class="docutils literal notranslate"><span class="pre">execution.backend</span></code> names. Its options:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">--backend</span></code> and <code class="docutils literal notranslate"><span class="pre">--n-workers</span></code> override <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> for this run.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--cpus</span> <span class="pre">N</span></code> runs <code class="docutils literal notranslate"><span class="pre">N</span></code> releases at once. Ctrl-C or <code class="docutils literal notranslate"><span class="pre">SIGTERM</span></code> stops
@@ -674,7 +674,7 @@ array (<a class="reference internal" href="any_scheduler.html"><span class="doc"
 </ul>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">submit</span> <span class="pre">&lt;project&gt;</span></code></dt><dd><p>Submit the unfinished simulations as a job array, and return as soon as
-it is submitted (<a class="reference internal" href="slurm.html"><span class="doc">On An HPC Cluster (Slurm)</span></a>). It goes to the scheduler <code class="docutils literal notranslate"><span class="pre">--backend</span></code>
+it is submitted (<a class="reference internal" href="slurm.html"><span class="doc">On An HPC Cluster (Slurm)</span></a>, <a class="reference internal" href="pbs.html"><span class="doc">On A PBS Cluster</span></a>, <a class="reference internal" href="containers.html"><span class="doc">In Containers (Kubernetes)</span></a>). It goes to the scheduler <code class="docutils literal notranslate"><span class="pre">--backend</span></code>
 names, or <code class="docutils literal notranslate"><span class="pre">execution.backend</span></code> in <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>; with neither,
 <code class="docutils literal notranslate"><span class="pre">submit</span></code> is an error.</p>
 </dd>

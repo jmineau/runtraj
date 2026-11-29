@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>On An HPC Cluster (Slurm) &#8212; runtraj 0.1.0a6</title>
+    <title>On An HPC Cluster (Slurm) &#8212; runtraj 0.1.0a7</title>
   
   
   
@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=823c7775"></script>
+    <script src="../_static/documentation_options.js?v=2644f36c"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -52,7 +52,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a6';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a7';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a6" />
+  <meta name="docsearch:version" content="0.1.0a7" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -504,8 +504,8 @@
 the unfinished releases among the array tasks and submits the job. You
 don’t write any Slurm scripts yourself.</p>
 <p>Your project folder, its output directory, and the Python environment must
-be on a filesystem the compute nodes can see, such as a shared home, group,
-or scratch space.</p>
+be on a filesystem the compute nodes can see, such as a shared home or
+group folder.</p>
 <section id="set-it-up">
 <h2>Set it up<a class="headerlink" href="#set-it-up" title="Link to this heading">#</a></h2>
 <p>Add an <code class="docutils literal notranslate"><span class="pre">execution</span></code> section to <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>. <code class="docutils literal notranslate"><span class="pre">backend</span></code> says where the
@@ -707,6 +707,7 @@ earlier one’s logs:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>my_project/
   _slurm/&lt;date_time&gt;_&lt;id&gt;/
     job.sh            # the script given to sbatch
+    job.id            # the job array's Slurm ID
     releases.txt     # the releases submitted, one per line
     releases.parquet # their rows of releases.csv, already checked
     execution.yaml    # the execution settings of this submission

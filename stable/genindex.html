@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Index &#8212; runtraj 0.1.0a6</title>
+    <title>Index &#8212; runtraj 0.1.0a7</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=823c7775"></script>
+    <script src="_static/documentation_options.js?v=2644f36c"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a6';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a7';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a6" />
+  <meta name="docsearch:version" content="0.1.0a7" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -559,6 +559,8 @@
 </li>
       <li><a href="reference/_api/runtraj.particles.check_particles.html#runtraj.particles.check_particles">check_particles() (in module runtraj.particles)</a>
 </li>
+      <li><a href="reference/_api/runtraj.config.Variant.check_realization.html#runtraj.config.Variant.check_realization">check_realization() (runtraj.config.Variant method)</a>
+</li>
       <li><a href="reference/_api/runtraj.models.hysplit.releases.check_releases.html#runtraj.models.hysplit.releases.check_releases">check_releases() (in module runtraj.models.hysplit.releases)</a>
 
       <ul>
@@ -575,10 +577,10 @@
 </li>
       <li><a href="reference/_api/runtraj.trajectories.check_trajectories.html#runtraj.trajectories.check_trajectories">check_trajectories() (in module runtraj.trajectories)</a>
 </li>
-      <li><a href="reference/_api/runtraj.models.flexpart.FlexpartConfig.checkout.html#runtraj.models.flexpart.FlexpartConfig.checkout">checkout (runtraj.models.flexpart.FlexpartConfig property)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/_api/runtraj.models.flexpart.FlexpartConfig.checkout.html#runtraj.models.flexpart.FlexpartConfig.checkout">checkout (runtraj.models.flexpart.FlexpartConfig property)</a>
+</li>
       <li><a href="reference/_api/runtraj.output.Output.clear_failure.html#runtraj.output.Output.clear_failure">clear_failure() (runtraj.output.Output method)</a>
 </li>
       <li><a href="reference/_api/runtraj.ColumnRelease.html#runtraj.ColumnRelease">ColumnRelease (class in runtraj)</a>
@@ -695,7 +697,7 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/_api/runtraj.ExecutionConfig.html#runtraj.ExecutionConfig">ExecutionConfig (class in runtraj)</a>
 </li>
-      <li><a href="reference/_api/runtraj.models.hysplit.FailureReason.html#runtraj.models.hysplit.FailureReason.EXIT_STATUS">EXIT_STATUS (runtraj.models.hysplit.FailureReason attribute)</a>
+      <li><a href="reference/_api/runtraj.exceptions.FailureReason.html#runtraj.exceptions.FailureReason.EXIT_STATUS">EXIT_STATUS (runtraj.exceptions.FailureReason attribute)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -707,7 +709,7 @@
 </li>
       <li><a href="reference/_api/runtraj.output.Output.failure.html#runtraj.output.Output.failure">failure() (runtraj.output.Output method)</a>
 </li>
-      <li><a href="reference/_api/runtraj.models.hysplit.FailureReason.html#runtraj.models.hysplit.FailureReason">FailureReason (class in runtraj.models.hysplit)</a>
+      <li><a href="reference/_api/runtraj.exceptions.FailureReason.html#runtraj.exceptions.FailureReason">FailureReason (class in runtraj.exceptions)</a>
 </li>
       <li><a href="reference/_api/runtraj.output.Output.failures.html#runtraj.output.Output.failures">failures() (runtraj.output.Output method)</a>
 </li>
@@ -763,7 +765,9 @@
         <li><a href="reference/_api/runtraj.Project.folders.html#runtraj.Project.folders">(runtraj.Project method)</a>
 </li>
       </ul></li>
-      <li><a href="reference/_api/runtraj.models.hysplit.FailureReason.html#runtraj.models.hysplit.FailureReason.FORTRAN_RUNTIME_ERROR">FORTRAN_RUNTIME_ERROR (runtraj.models.hysplit.FailureReason attribute)</a>
+      <li><a href="reference/_api/runtraj.exceptions.FailureReason.html#runtraj.exceptions.FailureReason.FORTRAN_RUNTIME_ERROR">FORTRAN_RUNTIME_ERROR (runtraj.exceptions.FailureReason attribute)</a>
+</li>
+      <li><a href="reference/_api/runtraj.Bounds.from_bbox.html#runtraj.Bounds.from_bbox">from_bbox() (runtraj.Bounds class method)</a>
 </li>
       <li><a href="reference/_api/runtraj.Release.from_dict.html#runtraj.Release.from_dict">from_dict() (runtraj.Release class method)</a>
 </li>
@@ -847,15 +851,13 @@
         <li><a href="reference/_api/runtraj.Simulation.id.html#runtraj.Simulation.id">(runtraj.Simulation property)</a>
 </li>
       </ul></li>
-      <li><a href="reference/_api/runtraj.Project.incomplete.html#runtraj.Project.incomplete">incomplete() (runtraj.Project method)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/_api/runtraj.Project.incomplete.html#runtraj.Project.incomplete">incomplete() (runtraj.Project method)</a>
+</li>
       <li><a href="reference/_api/runtraj.Project.init.html#runtraj.Project.init">init() (runtraj.Project class method)</a>
 </li>
       <li><a href="reference/_api/runtraj.Simulation.is_complete.html#runtraj.Simulation.is_complete">is_complete (runtraj.Simulation property)</a>
-</li>
-      <li><a href="reference/_api/runtraj.spatial.is_longlat.html#runtraj.spatial.is_longlat">is_longlat() (in module runtraj.spatial)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -957,7 +959,7 @@
 </li>
       <li><a href="reference/_api/runtraj.models.TransportModel.met_config_class.html#runtraj.models.TransportModel.met_config_class">met_config_class (runtraj.models.TransportModel attribute)</a>
 </li>
-      <li><a href="reference/_api/runtraj.models.hysplit.FailureReason.html#runtraj.models.hysplit.FailureReason.MET_COVERAGE">MET_COVERAGE (runtraj.models.hysplit.FailureReason attribute)</a>
+      <li><a href="reference/_api/runtraj.exceptions.FailureReason.html#runtraj.exceptions.FailureReason.MET_COVERAGE">MET_COVERAGE (runtraj.exceptions.FailureReason attribute)</a>
 </li>
       <li><a href="reference/_api/runtraj.config.Variant.met_settings.html#runtraj.config.Variant.met_settings">met_settings (runtraj.config.Variant property)</a>
 </li>
@@ -971,7 +973,7 @@
 </li>
       <li><a href="reference/_api/runtraj.models.hysplit.Met.missing.html#runtraj.models.hysplit.Met.missing">missing() (runtraj.models.hysplit.Met method)</a>
 </li>
-      <li><a href="reference/_api/runtraj.exceptions.MissingClass.html#runtraj.exceptions.MissingClass">MissingClass</a>
+      <li><a href="reference/_api/runtraj.exceptions.MissingClassError.html#runtraj.exceptions.MissingClassError">MissingClassError</a>
 </li>
       <li><a href="getting_started/glossary.html#term-mixed-layer"><strong>mixed layer</strong></a>
 </li>
@@ -1035,11 +1037,13 @@
         <li><a href="reference/_api/runtraj.testing.ReplayModel.needs_workdir.html#runtraj.testing.ReplayModel.needs_workdir">(runtraj.testing.ReplayModel attribute)</a>
 </li>
       </ul></li>
-      <li><a href="reference/_api/runtraj.models.hysplit.FailureReason.html#runtraj.models.hysplit.FailureReason.NO_CONCENTRATION_DATA">NO_CONCENTRATION_DATA (runtraj.models.hysplit.FailureReason attribute)</a>
+      <li><a href="reference/_api/runtraj.exceptions.FailureReason.html#runtraj.exceptions.FailureReason.NO_CONCENTRATION_DATA">NO_CONCENTRATION_DATA (runtraj.exceptions.FailureReason attribute)</a>
 </li>
-      <li><a href="reference/_api/runtraj.models.hysplit.FailureReason.html#runtraj.models.hysplit.FailureReason.NO_PARTICLE_DATA">NO_PARTICLE_DATA (runtraj.models.hysplit.FailureReason attribute)</a>
+      <li><a href="reference/_api/runtraj.exceptions.FailureReason.html#runtraj.exceptions.FailureReason.NO_PARTICLE_DATA">NO_PARTICLE_DATA (runtraj.exceptions.FailureReason attribute)</a>
 </li>
-      <li><a href="reference/_api/runtraj.models.hysplit.FailureReason.html#runtraj.models.hysplit.FailureReason.NO_TRAJECTORIES_DATA">NO_TRAJECTORIES_DATA (runtraj.models.hysplit.FailureReason attribute)</a>
+      <li><a href="reference/_api/runtraj.exceptions.FailureReason.html#runtraj.exceptions.FailureReason.NO_RELEASE_ROWS">NO_RELEASE_ROWS (runtraj.exceptions.FailureReason attribute)</a>
+</li>
+      <li><a href="reference/_api/runtraj.exceptions.FailureReason.html#runtraj.exceptions.FailureReason.NO_TRAJECTORIES_DATA">NO_TRAJECTORIES_DATA (runtraj.exceptions.FailureReason attribute)</a>
 </li>
       <li><a href="getting_started/glossary.html#term-numpar"><strong>numpar</strong></a>
 </li>
@@ -1081,7 +1085,7 @@
 </li>
       <li><a href="getting_started/glossary.html#term-particle"><strong>particle</strong></a>
 </li>
-      <li><a href="reference/_api/runtraj.models.hysplit.FailureReason.html#runtraj.models.hysplit.FailureReason.PARTICLE_LIMIT">PARTICLE_LIMIT (runtraj.models.hysplit.FailureReason attribute)</a>
+      <li><a href="reference/_api/runtraj.exceptions.FailureReason.html#runtraj.exceptions.FailureReason.PARTICLE_LIMIT">PARTICLE_LIMIT (runtraj.exceptions.FailureReason attribute)</a>
 </li>
       <li><a href="reference/_api/runtraj.transforms.particle_pwf.html#runtraj.transforms.particle_pwf">particle_pwf() (in module runtraj.transforms)</a>
 </li>
@@ -1219,6 +1223,8 @@
 </li>
       <li><a href="reference/_api/runtraj.particles.release_metadata.html#runtraj.particles.release_metadata">release_metadata() (in module runtraj.particles)</a>
 </li>
+      <li><a href="reference/_api/runtraj.exceptions.FailureReason.html#runtraj.exceptions.FailureReason.RELEASE_REFUSED">RELEASE_REFUSED (runtraj.exceptions.FailureReason attribute)</a>
+</li>
       <li><a href="reference/_api/runtraj.models.hysplit.releases.release_rows.html#runtraj.models.hysplit.releases.release_rows">release_rows() (in module runtraj.models.hysplit.releases)</a>
 
       <ul>
@@ -1309,6 +1315,8 @@
       </ul></li>
       <li><a href="reference/_api/runtraj.models.hysplit.run_hycs_std.html#runtraj.models.hysplit.run_hycs_std">run_hycs_std() (in module runtraj.models.hysplit)</a>
 </li>
+      <li><a href="reference/_api/runtraj.models.hysplit.run_hyts_std.html#runtraj.models.hysplit.run_hyts_std">run_hyts_std() (in module runtraj.models.hysplit)</a>
+</li>
       <li><a href="reference/_api/runtraj.models.run_model.html#runtraj.models.run_model">run_model() (in module runtraj.models)</a>
 </li>
       <li><a href="reference/_api/runtraj.execution.worker.run_release.html#runtraj.execution.worker.run_release">run_release() (in module runtraj.execution.worker)</a>
@@ -1341,8 +1349,6 @@
 <h2 id="S">S</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="reference/_api/runtraj.spatial.same_crs.html#runtraj.spatial.same_crs">same_crs() (in module runtraj.spatial)</a>
-</li>
       <li><a href="reference/_api/runtraj.sampling.sample_field.html#runtraj.sampling.sample_field">sample_field() (in module runtraj.sampling)</a>
 </li>
       <li><a href="reference/_api/runtraj.sampling.sample_met.html#runtraj.sampling.sample_met">sample_met() (in module runtraj.sampling)</a>
@@ -1393,14 +1399,14 @@
 </li>
       <li><a href="reference/_api/runtraj.execution.SlurmConfig.html#runtraj.execution.SlurmConfig">SlurmConfig (class in runtraj.execution)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/_api/runtraj.models.flexpart.FlexpartMetConfig.source.html#runtraj.models.flexpart.FlexpartMetConfig.source">source() (runtraj.models.flexpart.FlexpartMetConfig method)</a>
 
       <ul>
         <li><a href="reference/_api/runtraj.models.hysplit.HysplitMetConfig.source.html#runtraj.models.hysplit.HysplitMetConfig.source">(runtraj.models.hysplit.HysplitMetConfig method)</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/_api/runtraj.concentration.SPLIT_DIMS.html#runtraj.concentration.SPLIT_DIMS">SPLIT_DIMS (in module runtraj.concentration)</a>
 </li>
       <li><a href="getting_started/glossary.html#term-stage"><strong>stage</strong></a>
@@ -1481,7 +1487,7 @@
         <li><a href="reference/_api/runtraj.execution.SlurmConfig.tasks.html#runtraj.execution.SlurmConfig.tasks">(runtraj.execution.SlurmConfig property)</a>
 </li>
       </ul></li>
-      <li><a href="reference/_api/runtraj.models.hysplit.FailureReason.html#runtraj.models.hysplit.FailureReason.TIMEOUT">TIMEOUT (runtraj.models.hysplit.FailureReason attribute)</a>
+      <li><a href="reference/_api/runtraj.exceptions.FailureReason.html#runtraj.exceptions.FailureReason.TIMEOUT">TIMEOUT (runtraj.exceptions.FailureReason attribute)</a>
 </li>
       <li><a href="reference/_api/runtraj.particles.ParticlesAccessor.to_cf_trajectories.html#runtraj.particles.ParticlesAccessor.to_cf_trajectories">to_cf_trajectories() (runtraj.particles.ParticlesAccessor method)</a>
 </li>
@@ -1553,7 +1559,7 @@
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="reference/_api/runtraj.models.hysplit.FailureReason.html#runtraj.models.hysplit.FailureReason.VARYING_MET_INTERVAL">VARYING_MET_INTERVAL (runtraj.models.hysplit.FailureReason attribute)</a>
+      <li><a href="reference/_api/runtraj.exceptions.FailureReason.html#runtraj.exceptions.FailureReason.VARYING_MET_INTERVAL">VARYING_MET_INTERVAL (runtraj.exceptions.FailureReason attribute)</a>
 </li>
       <li><a href="reference/_api/runtraj.stages.Stage.version.html#runtraj.stages.Stage.version">version (runtraj.stages.Stage attribute)</a>
 </li>
@@ -1595,7 +1601,7 @@
 </li>
       <li><a href="getting_started/glossary.html#term-workdir"><strong>workdir</strong></a>
 </li>
-      <li><a href="reference/_api/runtraj.exceptions.WorkerDied.html#runtraj.exceptions.WorkerDied">WorkerDied</a>
+      <li><a href="reference/_api/runtraj.exceptions.WorkerDiedError.html#runtraj.exceptions.WorkerDiedError">WorkerDiedError</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>

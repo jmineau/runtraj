@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>runtraj.models.hysplit.met &#8212; runtraj 0.1.0a6</title>
+    <title>runtraj.models.hysplit.met &#8212; runtraj 0.1.0a7</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=823c7775"></script>
+    <script src="../../../../_static/documentation_options.js?v=2644f36c"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a6';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a7';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a6" />
+  <meta name="docsearch:version" content="0.1.0a7" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -475,7 +475,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj._transient</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_transient</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">MeteorologyError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.identity</span><span class="w"> </span><span class="kn">import</span> <span class="n">settings_hash</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.meteorology</span><span class="w"> </span><span class="kn">import</span> <span class="n">run_window</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.meteorology</span><span class="w"> </span><span class="kn">import</span> <span class="n">_time</span><span class="p">,</span> <span class="n">run_window</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">MetConfig</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.spatial</span><span class="w"> </span><span class="kn">import</span> <span class="n">Bounds</span>
 
@@ -485,10 +485,10 @@
 
 <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
 
-<span class="c1">#: arlmet's catalog of each folder read in this process, by the folder and</span>
-<span class="c1">#: where its table is kept. A run makes a new :class:`Met`, and listing a</span>
-<span class="c1">#: large archive takes seconds, so the catalogs outlive it.</span>
-<span class="n">_CATALOGS</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Path</span><span class="p">,</span> <span class="n">Path</span><span class="p">],</span> <span class="n">Catalog</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="c1">#: arlmet's catalog of each folder read in this process. A run makes a new</span>
+<span class="c1">#: :class:`Met`, and listing a large archive takes seconds, so the catalogs</span>
+<span class="c1">#: outlive it.</span>
+<span class="n">_CATALOGS</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Path</span><span class="p">,</span> <span class="n">Catalog</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
 
 
 <div class="viewcode-block" id="HysplitMetConfig">
@@ -732,14 +732,6 @@
 <span class="n">MAX_MET_FILES</span> <span class="o">=</span> <span class="mi">128</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_time</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Return *value* as a Timestamp, raising for a missing time."""</span>
-    <span class="n">time</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">):</span>  <span class="c1"># NaT</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Not a time: </span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">time</span>
-
-
 <span class="k">def</span><span class="w"> </span><span class="nf">_download_cover</span><span class="p">(</span>
     <span class="n">window</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">step</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">]:</span>
@@ -791,15 +783,6 @@
         <span class="c1">#: named and whether or not the archive still has its source.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">crops</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span>
             <span class="n">config</span><span class="o">.</span><span class="n">subgrid_enable</span> <span class="ow">and</span> <span class="n">config</span><span class="o">.</span><span class="n">download</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">subgrid_dir</span>
-        <span class="p">)</span>
-        <span class="c1"># arlmet keeps its tables in ``catalogs/`` in subgrid_dir, the place a</span>
-        <span class="c1"># met already writes to and shares, else in the user's cache: never</span>
-        <span class="c1"># in the met's own folder.</span>
-        <span class="n">cache</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"XDG_CACHE_HOME"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">expanduser</span><span class="p">(</span><span class="s2">"~/.cache"</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_cache_dir</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="n">Path</span><span class="p">(</span><span class="n">cache</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"runtraj"</span> <span class="o">/</span> <span class="s2">"met_catalogs"</span>
-            <span class="k">if</span> <span class="n">subgrid_dir</span> <span class="ow">is</span> <span class="kc">None</span>
-            <span class="k">else</span> <span class="n">absolute</span><span class="p">(</span><span class="n">subgrid_dir</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"catalogs"</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_refreshed</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_archive</span><span class="p">:</span> <span class="n">Archive</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
@@ -887,15 +870,12 @@
 <span class="w">        </span><span class="sd">"""Return arlmet's catalog of *folder*, read once in this process, or ``None`` when the folder does not exist."""</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">arlmet</span><span class="w"> </span><span class="kn">import</span> <span class="n">catalog</span>
 
-        <span class="n">key</span> <span class="o">=</span> <span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cache_dir</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_CATALOGS</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">folder</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_CATALOGS</span><span class="p">:</span>
             <span class="k">try</span><span class="p">:</span>
-                <span class="n">_CATALOGS</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">catalog</span><span class="p">(</span>
-                    <span class="n">folder</span><span class="p">,</span> <span class="n">recursive</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">cache_dir</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_cache_dir</span>
-                <span class="p">)</span>
+                <span class="n">_CATALOGS</span><span class="p">[</span><span class="n">folder</span><span class="p">]</span> <span class="o">=</span> <span class="n">catalog</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="n">recursive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
             <span class="k">except</span> <span class="ne">FileNotFoundError</span><span class="p">:</span>
-                <span class="n">_CATALOGS</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="k">return</span> <span class="n">_CATALOGS</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+                <span class="n">_CATALOGS</span><span class="p">[</span><span class="n">folder</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="n">_CATALOGS</span><span class="p">[</span><span class="n">folder</span><span class="p">]</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">catalog</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Catalog</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
@@ -913,7 +893,7 @@
         <span class="n">cover</span> <span class="o">=</span> <span class="n">_look_up</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_catalog</span><span class="p">(</span><span class="n">folder</span><span class="p">),</span> <span class="n">earlier</span><span class="p">,</span> <span class="n">later</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">cover</span><span class="o">.</span><span class="n">gaps</span> <span class="ow">and</span> <span class="n">folder</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_refreshed</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_refreshed</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">folder</span><span class="p">)</span>
-            <span class="n">_CATALOGS</span><span class="o">.</span><span class="n">pop</span><span class="p">((</span><span class="n">folder</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cache_dir</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="n">_CATALOGS</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
             <span class="n">cover</span> <span class="o">=</span> <span class="n">_look_up</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_catalog</span><span class="p">(</span><span class="n">folder</span><span class="p">),</span> <span class="n">earlier</span><span class="p">,</span> <span class="n">later</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">cover</span>
 
@@ -1084,7 +1064,7 @@
                 <span class="c1"># Read now, and not again for a gap: the check lists each folder once.</span>
                 <span class="n">folders</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">directory</span><span class="p">,</span> <span class="o">*</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">crop_dir</span><span class="p">]</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">crops</span> <span class="k">else</span> <span class="p">[])]</span>
                 <span class="k">for</span> <span class="n">folder</span> <span class="ow">in</span> <span class="n">folders</span><span class="p">:</span>
-                    <span class="n">_CATALOGS</span><span class="o">.</span><span class="n">pop</span><span class="p">((</span><span class="n">folder</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cache_dir</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
+                    <span class="n">_CATALOGS</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_refreshed</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">folders</span><span class="p">)</span>
                 <span class="n">found</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_file_problems</span><span class="p">(</span><span class="n">releases</span><span class="p">,</span> <span class="n">n_hours</span><span class="p">)</span>
         <span class="n">found</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_outside_crop</span><span class="p">(</span><span class="n">releases</span><span class="p">)</span>

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>runtraj.models.flexpart.FlexpartConfig.checkout &#8212; runtraj 0.1.0a6</title>
+    <title>runtraj.models.flexpart.FlexpartConfig.checkout &#8212; runtraj 0.1.0a7</title>
   
   
   
@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=823c7775"></script>
+    <script src="../../_static/documentation_options.js?v=2644f36c"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -52,7 +52,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a6';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a7';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a6" />
+  <meta name="docsearch:version" content="0.1.0a7" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -506,6 +506,7 @@
 <li class="toctree-l3"><a class="reference internal" href="runtraj.config.Variant.stage_hashes.html">runtraj.config.Variant.stage_hashes</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.config.Variant.stage_order.html">runtraj.config.Variant.stage_order</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.config.Variant.stage_settings.html">runtraj.config.Variant.stage_settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="runtraj.config.Variant.check_realization.html">runtraj.config.Variant.check_realization</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.config.Variant.stage.html">runtraj.config.Variant.stage</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.config.Variant.stage_hashes_on.html">runtraj.config.Variant.stage_hashes_on</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.config.Variant.transport_for.html">runtraj.config.Variant.transport_for</a></li>
@@ -528,8 +529,6 @@
 <li class="toctree-l3"><a class="reference internal" href="runtraj.particles.ParticlesAccessor.to_cf_trajectories.html">runtraj.particles.ParticlesAccessor.to_cf_trajectories</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.spatial.same_crs.html">runtraj.spatial.same_crs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.spatial.is_longlat.html">runtraj.spatial.is_longlat</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.spatial.horizontal_dims.html">runtraj.spatial.horizontal_dims</a></li>
 </ul>
 </details></li>
@@ -652,6 +651,7 @@
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.Volume.html">runtraj.execution.Volume</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="runtraj.Bounds.html">runtraj.Bounds</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.Bounds.contains.html">runtraj.Bounds.contains</a></li>
+<li class="toctree-l3"><a class="reference internal" href="runtraj.Bounds.from_bbox.html">runtraj.Bounds.from_bbox</a></li>
 </ul>
 </details></li>
 </ul>
@@ -900,6 +900,7 @@
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.data_tables.html">runtraj.models.hysplit.data_tables</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.write_inputs.html">runtraj.models.hysplit.write_inputs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.run_hycs_std.html">runtraj.models.hysplit.run_hycs_std</a></li>
+<li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.run_hyts_std.html">runtraj.models.hysplit.run_hyts_std</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.read_particle_dat.html">runtraj.models.hysplit.read_particle_dat</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.Pollutant.html">runtraj.models.hysplit.Pollutant</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.ConcentrationGrid.html">runtraj.models.hysplit.ConcentrationGrid</a></li>
@@ -915,7 +916,6 @@
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.releases.check_releases.html">runtraj.models.hysplit.releases.check_releases</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.releases.release_rows.html">runtraj.models.hysplit.releases.release_rows</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.releases.particles_per_step.html">runtraj.models.hysplit.releases.particles_per_step</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.FailureReason.html">runtraj.models.hysplit.FailureReason</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../flexpart.html">FLEXPART Integration</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
@@ -939,9 +939,10 @@
 <li class="toctree-l2"><a class="reference internal" href="runtraj.RuntrajError.html">runtraj.RuntrajError</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.exceptions.SimulationError.html">runtraj.exceptions.SimulationError</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.exceptions.MeteorologyError.html">runtraj.exceptions.MeteorologyError</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.exceptions.WorkerDied.html">runtraj.exceptions.WorkerDied</a></li>
+<li class="toctree-l2"><a class="reference internal" href="runtraj.exceptions.FailureReason.html">runtraj.exceptions.FailureReason</a></li>
+<li class="toctree-l2"><a class="reference internal" href="runtraj.exceptions.WorkerDiedError.html">runtraj.exceptions.WorkerDiedError</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.exceptions.HYSPLITNotFoundError.html">runtraj.exceptions.HYSPLITNotFoundError</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.exceptions.MissingClass.html">runtraj.exceptions.MissingClass</a></li>
+<li class="toctree-l2"><a class="reference internal" href="runtraj.exceptions.MissingClassError.html">runtraj.exceptions.MissingClassError</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.exceptions.SchedulerError.html">runtraj.exceptions.SchedulerError</a></li>
 </ul>
 </details></li>
