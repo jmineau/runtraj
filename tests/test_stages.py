@@ -3,7 +3,7 @@ from __future__ import annotations
 import pytest
 
 from runtraj.config import ProjectConfig
-from runtraj.exceptions import MissingClass, RuntrajError
+from runtraj.exceptions import MissingClassError, RuntrajError
 from runtraj.identity import settings_hash, stage_hash
 from runtraj.stages import Stage, check_stage, get_stage, ordered
 
@@ -131,7 +131,7 @@ class _PlainConfig(CountStage):
 
 
 def test_a_class_whose_package_is_not_installed_names_the_package():
-    with pytest.raises(MissingClass) as error:
+    with pytest.raises(MissingClassError) as error:
         get_stage("nopkg_for_this_test.stages.Wind")
     assert str(error.value) == (
         "config.yaml names nopkg_for_this_test.stages.Wind, but "
@@ -143,9 +143,9 @@ def test_a_class_whose_package_is_not_installed_names_the_package():
 
 
 def test_a_class_its_package_does_not_have_says_so():
-    with pytest.raises(MissingClass, match="tests.fixtures.stages has no Gone"):
+    with pytest.raises(MissingClassError, match="tests.fixtures.stages has no Gone"):
         get_stage("tests.fixtures.stages.Gone")
-    with pytest.raises(MissingClass, match="could not be imported"):
+    with pytest.raises(MissingClassError, match="could not be imported"):
         get_stage("tests.fixtures.nomodule.Gone")
 
 
@@ -286,7 +286,9 @@ def test_a_stages_block_names_its_class(tmp_path):
         _config(tmp_path, stages={"count": {"scale": 2}})
     with pytest.raises(ValueError, match="stages: count: A stage is named by the"):
         _config(tmp_path, stages={"count": {"class": "count"}})
-    with pytest.raises(MissingClass, match="but nopkg_for_this_test is not installed"):
+    with pytest.raises(
+        MissingClassError, match="but nopkg_for_this_test is not installed"
+    ):
         _config(tmp_path, stages={"wind": {"class": "nopkg_for_this_test.Wind"}})
 
 

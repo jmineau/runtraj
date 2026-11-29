@@ -71,7 +71,7 @@ from typer.core import TyperGroup
 from runtraj._paths import is_url
 from runtraj._transient import is_transient
 from runtraj.config import _UniqueKeyLoader
-from runtraj.exceptions import MissingClass, SchedulerError, WorkerDied
+from runtraj.exceptions import MissingClassError, SchedulerError, WorkerDiedError
 from runtraj.execution import schedule as schedules
 from runtraj.execution.backends import Backend, get_backend
 from runtraj.execution.config import ExecutionConfig, check_url
@@ -222,7 +222,7 @@ def _require_inputs(project: Project) -> None:
         _ = project.config
         _ = project.releases
         _ = project.variants
-    except (MissingClass, ValueError) as error:
+    except (MissingClassError, ValueError) as error:
         _fail(str(error))
 
 
@@ -277,7 +277,7 @@ def check(project: str | None = _PROJECT_ARG) -> None:
     opened = Project(_resolve_project(project))
     try:
         problems = opened.check()
-    except (MissingClass, ValueError) as error:
+    except (MissingClassError, ValueError) as error:
         _fail(str(error))
     _print_check(opened, problems)
     raise typer.Exit(code=EXIT_FAILED if len(problems) else EXIT_COMPLETE)
@@ -734,7 +734,7 @@ def _run_and_exit(
         table = opened.run(releases=release_ids, task=share, **options)
     except (SchedulerError, ValueError) as error:
         _fail(str(error))
-    except WorkerDied as error:
+    except WorkerDiedError as error:
         # A worker was killed, most likely for memory; the message says what to do.
         typer.echo(f"runtraj run stopped: {error}", err=True)
         raise typer.Exit(code=EXIT_INTERRUPTED) from None
@@ -749,7 +749,7 @@ def _backend(name: str) -> Backend:
     """Return the backend *name* names, or exit with 2 saying why it cannot be found."""
     try:
         return get_backend(name)
-    except (MissingClass, ValueError) as error:
+    except (MissingClassError, ValueError) as error:
         _fail(str(error))
 
 

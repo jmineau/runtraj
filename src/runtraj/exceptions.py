@@ -77,7 +77,7 @@ class HYSPLITNotFoundError(RuntrajError, FileNotFoundError):
     """
 
 
-class MissingClass(RuntrajError, ImportError):
+class MissingClassError(RuntrajError, ImportError):
     """
     A class that ``config.yaml`` names cannot be imported here.
 
@@ -89,7 +89,7 @@ class MissingClass(RuntrajError, ImportError):
     """
 
 
-class WorkerDied(RuntrajError, RuntimeError):
+class WorkerDiedError(RuntrajError, RuntimeError):
     """
     A worker process died without Python's say, and the run stopped.
 
@@ -117,9 +117,9 @@ class SchedulerError(RuntrajError, RuntimeError):
 __all__ = [
     "HYSPLITNotFoundError",
     "MeteorologyError",
-    "MissingClass",
+    "MissingClassError",
     "SimulationError",
     "RuntrajError",
     "SchedulerError",
-    "WorkerDied",
+    "WorkerDiedError",
 ]

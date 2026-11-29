@@ -214,7 +214,7 @@ def get_backend(name: str) -> Backend:
     ValueError
         If *name* is not a built-in backend and not an import path, or the
         class at the import path is not a :class:`Backend`.
-    MissingClass
+    MissingClassError
         If *name* is an import path that cannot be imported on this machine.
     """
     path = BACKENDS.get(name, name)

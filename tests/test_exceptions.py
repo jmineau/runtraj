@@ -9,11 +9,11 @@ from runtraj import exceptions
 from runtraj.exceptions import (
     HYSPLITNotFoundError,
     MeteorologyError,
-    MissingClass,
+    MissingClassError,
     RuntrajError,
     SchedulerError,
     SimulationError,
-    WorkerDied,
+    WorkerDiedError,
 )
 
 #: Each class and the parents it must have.
@@ -22,8 +22,8 @@ PARENTS = {
     SimulationError: (RuntrajError, RuntimeError),
     MeteorologyError: (SimulationError, FileNotFoundError),
     HYSPLITNotFoundError: (RuntrajError, FileNotFoundError),
-    MissingClass: (RuntrajError, ImportError),
-    WorkerDied: (RuntrajError, RuntimeError),
+    MissingClassError: (RuntrajError, ImportError),
+    WorkerDiedError: (RuntrajError, RuntimeError),
     SchedulerError: (RuntrajError, RuntimeError),
 }
 
@@ -75,5 +75,5 @@ def test_a_simulation_error_carries_its_reason():
 
 
 def test_a_missing_class_and_a_dead_worker_keep_their_builtins():
-    assert issubclass(MissingClass, ImportError)
-    assert issubclass(WorkerDied, RuntimeError)
+    assert issubclass(MissingClassError, ImportError)
+    assert issubclass(WorkerDiedError, RuntimeError)

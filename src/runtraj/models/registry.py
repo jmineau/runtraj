@@ -48,7 +48,7 @@ def get_model(name: str) -> TransportModel:
         If *name* is not a model runtraj supports and not an import path, or the
         class at the import path does not subclass :class:`TransportModel`
         or lacks one of its required members.
-    MissingClass
+    MissingClassError
         If *name* is an import path that cannot be imported on this machine
         (an :class:`ImportError`).
     """

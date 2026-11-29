@@ -24,7 +24,7 @@ from typer.testing import CliRunner
 from runtraj import Project
 from runtraj._transient import is_transient
 from runtraj.cli import _resolve_project, app
-from runtraj.exceptions import WorkerDied
+from runtraj.exceptions import WorkerDiedError
 from runtraj.execution.runner import _scattered
 from tests.fixtures.platform import not_on_windows
 
@@ -679,7 +679,7 @@ def test_run_whose_worker_died_exits_3(tmp_path, monkeypatch):
     project = _project(tmp_path)
 
     def died(self, **kwargs):
-        raise WorkerDied("a worker was killed")
+        raise WorkerDiedError("a worker was killed")
 
     monkeypatch.setattr("runtraj.cli.Project.run", died)
 
