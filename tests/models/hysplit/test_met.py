@@ -1078,20 +1078,12 @@ def test_downloaded_met_gets_the_next_file_in_the_last_hour_of_a_file(tmp_path):
 
     At 17:30 with 6-hour HRRR files (12-17, 18-23), HYSPLIT interpolates
     between 17:00 and 18:00, so the 18:00 file is needed. The local
-    path applies this rule (see the test below); the
-    download asks the archive for files through 18:00.
+    path applies this rule (see the test below).
     """
-    mock_archive = MagicMock(step=pd.Timedelta(hours=1))
-    mock_archive.fetch.return_value = [tmp_path / "file1"]
-    (tmp_path / "file1").touch()
-    met = _make_download_met(tmp_path)
-    met._archive = mock_archive
+    files = _archive_files(tmp_path, "hrrr", "2024-07-18 17:30", -24)
 
-    _run_files(met, "2024-07-18 17:30", -24)
-
-    start, end = mock_archive.fetch.call_args.args[:2]
-    assert start == pd.Timestamp("2024-07-17 17:30")
-    assert end == pd.Timestamp("2024-07-18 18:00")
+    assert files[0] == "20240717_12-17_hrrr"
+    assert files[-1] == "20240718_18-23_hrrr"
 
 
 def test_local_met_gets_the_next_file_in_the_last_hour_of_a_file(tmp_path):
@@ -1271,18 +1263,11 @@ def test_a_forward_run_missing_the_file_after_its_end_names_that_hour(tmp_path):
     ]
 
 
-def test_a_forward_download_asks_for_the_met_step_after_its_end(tmp_path):
-    mock_archive = MagicMock(step=pd.Timedelta(hours=1))
-    mock_archive.fetch.return_value = [tmp_path / "file1"]
-    (tmp_path / "file1").touch()
-    met = _make_download_met(tmp_path)
-    met._archive = mock_archive
+def test_a_forward_download_gets_the_file_of_the_met_step_after_its_end(tmp_path):
+    """A run ending at 23:31 needs the 00:00 step, in the next day's first file."""
+    files = _archive_files(tmp_path, "hrrr", "2021-01-14 20:31", 3)
 
-    _run_files(met, "2021-01-14 20:31", 3)
-
-    start, end = mock_archive.fetch.call_args.args[:2]
-    assert start == pd.Timestamp("2021-01-14 20:31")
-    assert end == pd.Timestamp("2021-01-15 00:00")
+    assert files == ["20210114_18-23_hrrr", "20210115_00-05_hrrr"]
 
 
 def _archive_files(tmp_path, download, release, hours):
