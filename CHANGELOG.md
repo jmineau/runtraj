@@ -7,6 +7,33 @@ All notable changes to runtraj are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0a7] - 2026-11-29
+
+### Added
+
+- `Bounds.from_bbox((west, south, east, north))` builds a `Bounds` from a bbox, and a four-item tuple or list is read as a bbox where runtraj takes a `Bounds`: the `subgrid_bounds` config field and `particles.runtraj.grid_exits`.
+
+### Changed
+
+- **Breaking:** `releases.csv` takes one name per column: `time`, `longitude`, `latitude`, `altitude`, `group` and `altitude_ref`, in lower case. A column under a name it used to accept (`long`, `lon`, `lati`, `lat`, `zagl`, `zmsl`, `z`, `height_ref`, or any upper case) is refused, naming the column to use. Release ids do not change.
+- **Breaking:** the dry deposition's surface layer depth has no default of 50 m. Unset, it is HYSPLIT's own rule: the highest internal level at or below 75 m of the internal grid the particles record, which is 50 m on HRRR's grid. Particles that record no grid are refused, asking for the depth. A stage that left the depth unset records nothing for it, so it gets a new settings folder.
+- **Breaking:** `sample_met` and `calc_pbl_height` follow the particles' transport model, named in `attrs["transport_model"]`. `sample_met`'s `z_top` defaults to `"auto"` (HYSPLIT's internal levels for HYSPLIT's particles, the met's own levels for another model's), and `calc_pbl_height`'s `method` defaults to `"hysplit"` for HYSPLIT's particles only. Particles that record no model are refused by default, naming `z_top=25000` or `method="hysplit"`, the old defaults.
+- **Breaking:** `FailureReason` is `runtraj.exceptions.FailureReason`, with every reason a simulation fails with, including the new `RELEASE_REFUSED` and `NO_RELEASE_ROWS`. `runtraj.models.hysplit.FailureReason` is gone. The values are unchanged, so failure records written before still read.
+- **Breaking:** `MissingClass` is `MissingClassError` and `WorkerDied` is `WorkerDiedError`, with no alias.
+- **Breaking:** HYSPLIT's `PARTICLES_ICHEM` and `PARTICLES_SETTINGS` are `PARTICLE_ICHEM` and `PARTICLE_SETTINGS`, and `run_hyts_std(workdir, timeout)` runs `hyts_std` while `run_hycs_std(workdir, timeout)` runs `hycs_std` only; it has no `program` argument.
+- **Breaking:** `runtraj.spatial.is_longlat` and `same_crs` are removed, and pyproj is no longer a required dependency (arlmet still installs it). Use `pyproj.CRS.from_user_input(crs).is_geographic`.
+- Maps draw country borders instead of US state lines, and `particles.runtraj.plot.map(color_by=...)` takes any numeric column.
+- `get_backend` raises `ValueError` for a class that is not a backend, as `get_model` and `get_stage` do; it was `TypeError`.
+- A particle file FLEXPART wrote that cannot be read fails the run with reason `NO_PARTICLE_DATA`, and `read_particles` raises `FileNotFoundError` ("No particle file at ...") for a missing file.
+- A Slurm submission folder holds `job.id`, the job array's id, as a PBS one does.
+- `Oxidation` recovers the temperature from `pres` and `dens` with the gas constant arlmet uses (287.04), 0.003 % from before, and the `lon` and `lat` of a concentration file carry `standard_name` and `axis`.
+
+### Fixed
+
+- A met folder's catalog table is arlmet's own: beside the files when the folder is writable (a hidden `.arlmet-catalog-recursive.csv`, which catalogs skip), else in `ARLMET_CACHE_DIR` or the platform's cache folder. runtraj no longer passes `cache_dir=` to `arlmet.catalog`, so the tables it kept in `subgrid_dir/catalogs` and `runtraj/met_catalogs` are no longer read; delete them.
+- A `varsiwant` that is set and holds `dswf` is refused on a `hycs_std` before 5.2.0, which fills `dswf` with 0 in every row. A run that sets no `varsiwant` leaves `dswf` out there.
+- `tout` away from 0 is refused outside `mode: trajectory`, where it changed a particle run's settings folder without changing the particles.
+
 ## [0.1.0a6] - 2026-11-27
 
 ### Added
