@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=0b297552"></script>
+    <script src="../../../../_static/documentation_options.js?v=596a450f"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a8.dev1+ga8748cbb1" />
+  <meta name="docsearch:version" content="0.1.0a8.dev3+g9675d20b7" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -732,23 +732,6 @@
 <span class="n">MAX_MET_FILES</span> <span class="o">=</span> <span class="mi">128</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_download_cover</span><span class="p">(</span>
-    <span class="n">window</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">step</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Return the first and last time downloaded files must cover for *window*.</span>
-
-<span class="sd">    HYSPLIT needs the met step at or after the window's end, so the end is</span>
-<span class="sd">    taken up to the next time step of the archive (*step*, from</span>
-<span class="sd">    ``Archive.step``), as the rule for local files has it. A run that ends</span>
-<span class="sd">    after the last step of a file gets the next file, such as the next</span>
-<span class="sd">    day's with 3-hourly steps in daily files, and one that ends on a step</span>
-<span class="sd">    gets that step's file and no more.</span>
-<span class="sd">    """</span>
-    <span class="n">earlier</span><span class="p">,</span> <span class="n">later</span> <span class="o">=</span> <span class="p">(</span><span class="n">_time</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">window</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">earlier</span><span class="p">,</span> <span class="n">_time</span><span class="p">(</span><span class="n">later</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">step</span><span class="o">.</span><span class="n">total_seconds</span><span class="p">())</span><span class="si">}</span><span class="s2">s"</span><span class="p">))</span>
-
-
 <div class="viewcode-block" id="Met">
 <a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.Met.html#runtraj.models.hysplit.Met">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Met</span><span class="p">:</span>
@@ -838,7 +821,9 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_download</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">window</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Path</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Return the files that cover *window* from the ARL archive, downloading any not yet in ``directory``."""</span>
         <span class="n">archive</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_archive</span><span class="p">()</span>
-        <span class="n">t_start</span><span class="p">,</span> <span class="n">t_end</span> <span class="o">=</span> <span class="n">_download_cover</span><span class="p">(</span><span class="n">window</span><span class="p">,</span> <span class="n">archive</span><span class="o">.</span><span class="n">step</span><span class="p">)</span>
+        <span class="c1"># arlmet widens the window to the met steps at or before its start and</span>
+        <span class="c1"># at or after its end, the ones HYSPLIT interpolates between.</span>
+        <span class="n">t_start</span><span class="p">,</span> <span class="n">t_end</span> <span class="o">=</span> <span class="p">(</span><span class="n">_time</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">window</span><span class="p">)</span>
 
         <span class="n">bbox</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bbox</span><span class="p">()</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">subgrid_enable</span> <span class="k">else</span> <span class="kc">None</span>
         <span class="n">levels</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_level_indices</span><span class="p">()</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">subgrid_enable</span> <span class="k">else</span> <span class="kc">None</span>
