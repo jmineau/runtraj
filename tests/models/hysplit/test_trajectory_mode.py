@@ -97,6 +97,26 @@ def test_another_mode_refuses_the_values_along_a_trajectory(mode):
         HysplitConfig(n_hours=6, mode=mode, tm_tpot=1, **extra)
 
 
+@pytest.mark.parametrize("mode", ["particle", "concentration"])
+def test_another_mode_refuses_an_output_interval_that_is_set(mode):
+    extra = (
+        {"pollutants": [{"name": "TRCA"}], "grids": [{"name": "g"}]}
+        if mode == "concentration"
+        else {}
+    )
+    with pytest.raises(ValidationError, match="tout are settings of HYSPLIT's mode"):
+        HysplitConfig(n_hours=6, mode=mode, tout=30, **extra)
+    assert HysplitConfig(n_hours=6, mode=mode, tout=0, **extra).tout == 0
+    assert _trajectory(tout=30).tout == 30
+
+
+def test_a_particles_folder_is_the_one_it_had_before_tout_was_refused():
+    # Taken on main: a block that serves a trajectory variant must not move it.
+    assert settings_hash(HysplitConfig(n_hours=-24).settings()) == (
+        "7d3b8cda4a7b3106973d9d0b2f41994174b01975e8d0ce3e48eb1707ee8e4944"
+    )
+
+
 def test_a_trajectory_run_refuses_pollutants():
     with pytest.raises(ValidationError, match="mode is trajectory"):
         _trajectory(pollutants=[{"name": "TRCA"}])
