@@ -200,6 +200,12 @@ crop box. Longitudes count modulo 360, so a box across 180° can be written
 ``xmin: 170``, ``xmax: 190`` or ``xmin: 170``, ``xmax: -170``, and a box
 360° wide or more holds every longitude (:meth:`Bounds.contains`).
 
+A ``bbox`` is the same box as a tuple, ``(west, south, east, north)``, the
+order every package uses for a crop; :meth:`Bounds.from_bbox` builds one, and
+a ``bbox`` is accepted wherever a :class:`Bounds` is taken
+(``subgrid_bounds``, :meth:`~runtraj.particles.ParticlesAccessor.grid_exits`).
+It is not the order of a map's ``extent``, ``(west, east, south, north)``.
+
 Config objects
 --------------
 
