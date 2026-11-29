@@ -34,6 +34,7 @@ from .driver import (
     read_internal_grid,
     read_particle_dat,
     run_hycs_std,
+    run_hyts_std,
     setting_refusals,
     version_at_least,
     without_unfilled_dswf,
@@ -287,7 +288,7 @@ class HysplitModel(TransportModel[HysplitConfig]):
         result: pd.DataFrame | xr.DataTree
         try:
             if config.mode == "trajectory":
-                run_hycs_std(workdir, timeout, program=program_name(config))
+                run_hyts_std(workdir, timeout)
                 result = _read_trajectories(workdir, len(release.coords()))
                 return ModelRun(
                     result=result, log=read_log(workdir / LOG_FILE), met_files=source

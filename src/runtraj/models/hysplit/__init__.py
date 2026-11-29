@@ -9,6 +9,7 @@ from .driver import (
     find_program,
     read_particle_dat,
     run_hycs_std,
+    run_hyts_std,
     write_inputs,
 )
 from .met import HysplitMetConfig, Met
@@ -33,5 +34,6 @@ __all__ = [
     "read_particle_dat",
     "read_tdump",
     "run_hycs_std",
+    "run_hyts_std",
     "write_inputs",
 ]

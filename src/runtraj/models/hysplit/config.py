@@ -65,7 +65,7 @@ FIXED_SETUP: dict[str, Any] = {"ichem": 8, "idsp": 2}
 
 #: The ``ICHEM`` of the particle mode, the only value with which
 #: ``hycs_std`` writes the particle file.
-PARTICLES_ICHEM = 8
+PARTICLE_ICHEM = 8
 
 #: The ``ICHEM`` values of a concentration run that runtraj writes and
 #: reads, and what each makes HYSPLIT do. The file has the same form with
@@ -124,7 +124,7 @@ PARTICLE_REQUIRED = [
 #: concentration mode each pollutant has its own ``hours``). A concentration
 #: run leaves them out: neither written nor recorded, so a ``hysplit`` block
 #: that sets them for its particle variants serves a concentration variant too.
-PARTICLES_SETTINGS = ("varsiwant", "outdt", "veght", "emisshrs")
+PARTICLE_SETTINGS = ("varsiwant", "outdt", "veght", "emisshrs")
 
 #: Settings only the concentration mode reads, and needs at least one of.
 CONCENTRATION_SETTINGS = ("pollutants", "grids")
@@ -501,7 +501,7 @@ class HysplitConfig(TransportConfig):
     are refused with the reason (:data:`ICHEM_REFUSED`), and so are the
     settings HYSPLIT would change, ignore or stop on with the one set. A concentration
     run leaves out the particle file's settings
-    (:data:`PARTICLES_SETTINGS`), which a ``hysplit`` block may set for
+    (:data:`PARTICLE_SETTINGS`), which a ``hysplit`` block may set for
     its particle variants; ``pollutants``, ``grids`` and ``conversions``
     without ``mode: concentration`` are refused. A particle-mode run
     records no ``mode``, ``pollutants`` or ``grids``, so its settings
@@ -1311,10 +1311,10 @@ class HysplitConfig(TransportConfig):
                 )
         if self.mode == "trajectory":
             self._validate_trajectory()
-        if self.mode == "particle" and self.ichem not in (None, PARTICLES_ICHEM):
+        if self.mode == "particle" and self.ichem not in (None, PARTICLE_ICHEM):
             raise ValueError(
                 f"ichem={self.ichem} is not a setting of mode: particle, "
-                f"which is HYSPLIT's ICHEM={PARTICLES_ICHEM}: with another "
+                f"which is HYSPLIT's ICHEM={PARTICLE_ICHEM}: with another "
                 "value HYSPLIT writes no particles. Set mode: concentration "
                 "on the variant that counts on a grid, with ichem there, or "
                 "leave ichem out."
@@ -1470,7 +1470,7 @@ class HysplitConfig(TransportConfig):
         A particle-mode record has no ``mode``, ``ichem``, ``pollutants``,
         ``grids``, ``conversions`` or ``tm_`` setting, so it is the record (and the settings folder) a
         run had before the modes existed. A concentration-mode record has
-        no :data:`PARTICLES_SETTINGS`, and a trajectory-mode record only
+        no :data:`PARTICLE_SETTINGS`, and a trajectory-mode record only
         :data:`TRAJECTORY_SETTINGS`.
         """
         record = super().settings()
@@ -1479,7 +1479,7 @@ class HysplitConfig(TransportConfig):
         drop = (
             ("mode", "ichem", *CONCENTRATION_ONLY_SETTINGS)
             if self.mode == "particle"
-            else PARTICLES_SETTINGS
+            else PARTICLE_SETTINGS
         )
         for name in (*drop, *TRAJECTORY_ONLY_SETTINGS):
             record.pop(name, None)
@@ -1642,7 +1642,7 @@ __all__ = [
     "CONCENTRATION_SETTINGS",
     "CPACK_READ",
     "ICHEM_REFUSED",
-    "PARTICLES_ICHEM",
+    "PARTICLE_ICHEM",
     "FIXED_SETUP",
     "FIXED_TRAJECTORY_SETUP",
     "TRAJECTORY_DEFAULTS",
@@ -1651,7 +1651,7 @@ __all__ = [
     "TRAJECTORY_ONLY_SETTINGS",
     "TRAJECTORY_SETTINGS",
     "TRAJECTORY_SETUP_SETTINGS",
-    "PARTICLES_SETTINGS",
+    "PARTICLE_SETTINGS",
     "PARTICLE_COLUMNS",
     "PARTICLE_REQUIRED",
     "SAMPLING_TYPES",

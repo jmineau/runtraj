@@ -34,7 +34,7 @@ from runtraj.models.hysplit.config import (
     FIXED_SETUP,
     FIXED_TRAJECTORY_SETUP,
     PARTICLE_COLUMNS,
-    PARTICLES_SETTINGS,
+    PARTICLE_SETTINGS,
     TRAJECTORY_ONLY_SETTINGS,
     TRAJECTORY_SETUP_SETTINGS,
     WIND_ERROR_SETTINGS,
@@ -451,7 +451,7 @@ def setup_entries(params: HysplitConfig) -> dict[str, Any]:
     Then every setting not in :data:`NOT_IN_SETUP`, in declaration order,
     under their own names (``DSWF`` in ``VARSIWANT`` in upper case, which
     ``hycs_std`` 5.2 and later needs to fill it); the concentration mode leaves out the particle
-    file's settings (:data:`PARTICLES_SETTINGS`), and its ``ICHEM`` is the
+    file's settings (:data:`PARTICLE_SETTINGS`), and its ``ICHEM`` is the
     config's ``ichem``, 0 unless set. The driver adds
     ``KMSL``, ``IVMAX`` (in the particle mode), and ``WINDERRTF``, and ``MAXPAR`` when ``maxpar``
     is unset, which depend on the release locations or follow from other
@@ -472,7 +472,7 @@ def setup_entries(params: HysplitConfig) -> dict[str, Any]:
         return entries
     particles = params.mode == "particle"
     entries = dict(FIXED_SETUP) if particles else {}
-    skip = NOT_IN_SETUP if particles else NOT_IN_SETUP | set(PARTICLES_SETTINGS)
+    skip = NOT_IN_SETUP if particles else NOT_IN_SETUP | set(PARTICLE_SETTINGS)
     entries.update(
         (name, getattr(params, name))
         for name in HysplitConfig.model_fields
@@ -1084,14 +1084,11 @@ def hysplit_environment() -> dict[str, str]:
     return {k: v for k, v in os.environ.items() if not k.startswith("HYSF_")}
 
 
-def run_hycs_std(
-    workdir: Path, timeout: int | None = None, program: str = HYCS_STD_FILE
-) -> None:
+def run_hycs_std(workdir: Path, timeout: int | None = None) -> None:
     """
     Run the ``hycs_std`` in *workdir*, writing its output to ``hysplit.log``.
 
-    *workdir* holds the inputs :func:`write_inputs` wrote. *program* names
-    another HYSPLIT program linked there, ``hyts_std`` for a trajectory run. With *timeout*
+    *workdir* holds the inputs :func:`write_inputs` wrote. With *timeout*
     seconds the run is stopped when it takes longer; without it, it may run
     as long as HYSPLIT does. If this process is interrupted while it waits
     (``KeyboardInterrupt`` or ``SystemExit``), the run is stopped too.
@@ -1100,15 +1097,35 @@ def run_hycs_std(
     ------
     SimulationError
         With ``reason`` ``TIMEOUT`` when the run exceeded *timeout*
-        seconds, the :class:`FailureReason` of a known failure message in
-        the log or HYSPLIT's ``WARNING`` file, such as ``no more
-        meteorology`` (``MET_COVERAGE``), or ``EXIT_STATUS`` when
+        seconds, the :class:`FailureReason` of a known
+        failure message in the log or HYSPLIT's ``WARNING`` file, such as
+        ``no more meteorology`` (``MET_COVERAGE``), or ``EXIT_STATUS`` when
         ``hycs_std`` ended with a non-zero exit status or was killed by a
         signal, such as the kernel's out-of-memory killer, and the log has
         no known message. Its log then ends with the last lines of
         HYSPLIT's ``MESSAGE`` file. Particles that all left the met's
         domain are not a failure.
     """
+    _run_program(workdir, timeout, HYCS_STD_FILE)
+
+
+def run_hyts_std(workdir: Path, timeout: int | None = None) -> None:
+    """
+    Run the ``hyts_std`` in *workdir*, writing its output to ``hysplit.log``.
+
+    As :func:`run_hycs_std`, for the trajectory program: *workdir* holds the
+    inputs :func:`write_inputs` wrote for ``mode: trajectory``.
+
+    Raises
+    ------
+    SimulationError
+        As :func:`run_hycs_std` does.
+    """
+    _run_program(workdir, timeout, HYTS_STD_FILE)
+
+
+def _run_program(workdir: Path, timeout: int | None, program: str) -> None:
+    """Run the HYSPLIT *program* linked in *workdir*, and raise what :func:`run_hycs_std` raises."""
     log_path = workdir / LOG_FILE
     try:
         status = run_program(
