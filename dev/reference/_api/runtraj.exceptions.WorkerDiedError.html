@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>runtraj.exceptions.MissingClass &#8212; runtraj dev</title>
+    <title>runtraj.exceptions.WorkerDiedError &#8212; runtraj dev</title>
   
   
   
@@ -42,13 +42,13 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=8f4128f5"></script>
+    <script src="../../_static/documentation_options.js?v=6ff2a335"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/_api/runtraj.exceptions.MissingClass';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/_api/runtraj.exceptions.WorkerDiedError';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
@@ -60,13 +60,13 @@
     <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="runtraj.exceptions.SchedulerError" href="runtraj.exceptions.SchedulerError.html" />
-    <link rel="prev" title="runtraj.exceptions.HYSPLITNotFoundError" href="runtraj.exceptions.HYSPLITNotFoundError.html" />
+    <link rel="next" title="runtraj.exceptions.HYSPLITNotFoundError" href="runtraj.exceptions.HYSPLITNotFoundError.html" />
+    <link rel="prev" title="runtraj.exceptions.FailureReason" href="runtraj.exceptions.FailureReason.html" />
   
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a7.dev8+gf0f0fdd91" />
+  <meta name="docsearch:version" content="0.1.0a7.dev9+g73c3a6a8e" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -75,7 +75,7 @@
   
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="runtraj">
-  <meta property="og:title" content="runtraj.exceptions.MissingClass">
+  <meta property="og:title" content="runtraj.exceptions.WorkerDiedError">
   <meta property="og:description" content="Run particle dispersion models at scale.">
   <meta property="og:image" content="https://raw.githubusercontent.com/jmineau/runtraj/main/docs/_static/social-preview.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -940,9 +940,9 @@
 <li class="toctree-l2"><a class="reference internal" href="runtraj.exceptions.SimulationError.html">runtraj.exceptions.SimulationError</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.exceptions.MeteorologyError.html">runtraj.exceptions.MeteorologyError</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.exceptions.FailureReason.html">runtraj.exceptions.FailureReason</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.exceptions.WorkerDied.html">runtraj.exceptions.WorkerDied</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">runtraj.exceptions.WorkerDiedError</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.exceptions.HYSPLITNotFoundError.html">runtraj.exceptions.HYSPLITNotFoundError</a></li>
-<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">runtraj.exceptions.MissingClass</a></li>
+<li class="toctree-l2"><a class="reference internal" href="runtraj.exceptions.MissingClassError.html">runtraj.exceptions.MissingClassError</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.exceptions.SchedulerError.html">runtraj.exceptions.SchedulerError</a></li>
 </ul>
 </details></li>
@@ -992,7 +992,7 @@
     
     <li class="breadcrumb-item"><a href="../exceptions.html" class="nav-link">Exceptions</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">runtraj.exceptions.MissingClass</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">runtraj.exceptions.WorkerDiedError</span></li>
   </ul>
 </nav>
 </div>
@@ -1009,17 +1009,18 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="runtraj-exceptions-missingclass">
-<h1>runtraj.exceptions.MissingClass<a class="headerlink" href="#runtraj-exceptions-missingclass" title="Link to this heading">#</a></h1>
+  <section id="runtraj-exceptions-workerdiederror">
+<h1>runtraj.exceptions.WorkerDiedError<a class="headerlink" href="#runtraj-exceptions-workerdiederror" title="Link to this heading">#</a></h1>
 <dl class="py exception">
-<dt class="sig sig-object py" id="runtraj.exceptions.MissingClass">
-<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">runtraj.exceptions.</span></span><span class="sig-name descname"><span class="pre">MissingClass</span></span><a class="reference internal" href="../../_modules/runtraj/exceptions.html#MissingClass"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#runtraj.exceptions.MissingClass" title="Link to this definition">#</a></dt>
-<dd><p>A class that <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> names cannot be imported here.</p>
-<p>A transport model or a stage in another package is named by its import
-path (<code class="docutils literal notranslate"><span class="pre">class:</span> <span class="pre">mypkg.models.MyModel</span></code>), and every machine that opens the
-project needs that package: a settings folder is named from the class’s
-own settings, defaults included. The message names the package to
-install. The <code class="docutils literal notranslate"><span class="pre">runtraj</span></code> commands end with exit code 2.</p>
+<dt class="sig sig-object py" id="runtraj.exceptions.WorkerDiedError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">runtraj.exceptions.</span></span><span class="sig-name descname"><span class="pre">WorkerDiedError</span></span><a class="reference internal" href="../../_modules/runtraj/exceptions.html#WorkerDiedError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#runtraj.exceptions.WorkerDiedError" title="Link to this definition">#</a></dt>
+<dd><p>A worker process died without Python’s say, and the run stopped.</p>
+<p>A run on <code class="docutils literal notranslate"><span class="pre">cpus</span></code> above 1 raises it when a worker is killed outright
+(<code class="docutils literal notranslate"><span class="pre">SIGKILL</span></code>, as the kernel’s out-of-memory killer sends). The pool
+cannot say which release the worker held, so the message names every
+release that was in progress. What finished is kept and nothing is marked
+failed: run again, and only what is missing runs. <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">run</span></code> ends
+with exit code 3.</p>
 </dd></dl>
 
 </section>
@@ -1035,20 +1036,20 @@ install. The <code class="docutils literal notranslate"><span class="pre">runtra
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="runtraj.exceptions.HYSPLITNotFoundError.html"
+       href="runtraj.exceptions.FailureReason.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">runtraj.exceptions.HYSPLITNotFoundError</p>
+        <p class="prev-next-title">runtraj.exceptions.FailureReason</p>
       </div>
     </a>
     <a class="right-next"
-       href="runtraj.exceptions.SchedulerError.html"
+       href="runtraj.exceptions.HYSPLITNotFoundError.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">runtraj.exceptions.SchedulerError</p>
+        <p class="prev-next-title">runtraj.exceptions.HYSPLITNotFoundError</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1071,14 +1072,14 @@ install. The <code class="docutils literal notranslate"><span class="pre">runtra
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#runtraj.exceptions.MissingClass"><code class="docutils literal notranslate"><span class="pre">MissingClass</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#runtraj.exceptions.WorkerDiedError"><code class="docutils literal notranslate"><span class="pre">WorkerDiedError</span></code></a></li>
 </ul>
   </nav></div>
 
   <div class="sidebar-secondary-item">
 
   <div class="tocsection sourcelink">
-    <a href="../../_sources/reference/_api/runtraj.exceptions.MissingClass.rst.txt">
+    <a href="../../_sources/reference/_api/runtraj.exceptions.WorkerDiedError.rst.txt">
       <i class="fa-solid fa-file-lines"></i> Show Source
     </a>
   </div>
