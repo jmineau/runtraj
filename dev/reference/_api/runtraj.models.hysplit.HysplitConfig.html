@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=26b35a37"></script>
+    <script src="../../_static/documentation_options.js?v=7eab2059"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a7.dev5+g914f70def" />
+  <meta name="docsearch:version" content="0.1.0a7.dev6+gc9c469690" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1348,7 +1348,7 @@ refused, since nothing in a trajectory run is random.</p>
 <td><p><code class="docutils literal notranslate"><span class="pre">0.1</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tout</span></code></p></td>
-<td><p>Trajectory output interval, in minutes: the time between the rows of a trajectory. Read only in <code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">trajectory</span></code>, where it is 60 by default, and under an hour must divide 60 (HYSPLIT lowers any other to one that does).</p></td>
+<td><p>Trajectory output interval, in minutes: the time between the rows of a trajectory. Read only in <code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">trajectory</span></code>, where it is 60 by default, and under an hour must divide 60 (HYSPLIT lowers any other to one that does). Another mode refuses it when set: that mode does not read it, and it would only change the settings folder.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tm_tpot</span></code></p></td>
@@ -1436,7 +1436,7 @@ refused, since nothing in a trajectory run is random.</p>
 <td><p><code class="docutils literal notranslate"><span class="pre">25000.0</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ziscale</span></code></p></td>
-<td><p>Factor applied to the mixed-layer height, written to HYSPLIT’s <code class="docutils literal notranslate"><span class="pre">ZICONTROL</span></code> file. 1.0 leaves it unscaled. A single value applies to every hour of the run. A list gives one factor per hour from the release (at most 150), and later hours are unscaled. HYSPLIT applies <code class="docutils literal notranslate"><span class="pre">kmix0</span></code> after the factor, so the mixed layer never drops below <code class="docutils literal notranslate"><span class="pre">kmix0</span></code>. A negative value uses the meteorology’s own PBL height where the met files carry one.</p></td>
+<td><p>Factor applied to the mixed-layer height, written to HYSPLIT’s <code class="docutils literal notranslate"><span class="pre">ZICONTROL</span></code> file. 1.0 leaves it unscaled. A single value applies to every hour of the run. A list gives one factor per hour from the release (at most 150), and later hours are unscaled. HYSPLIT applies <code class="docutils literal notranslate"><span class="pre">kmix0</span></code> after the factor, so the mixed layer never drops below <code class="docutils literal notranslate"><span class="pre">kmix0</span></code>. A negative value uses the meteorology’s own PBL height where the met files carry one. A number and a list of that number run alike but are two settings folders.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">siguverr</span></code></p></td>

@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=26b35a37"></script>
+    <script src="../../../../_static/documentation_options.js?v=7eab2059"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a7.dev5+g914f70def" />
+  <meta name="docsearch:version" content="0.1.0a7.dev6+gc9c469690" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -1507,7 +1507,9 @@
             <span class="s2">"Trajectory output interval, in minutes: the time between the "</span>
             <span class="s2">"rows of a trajectory. Read only in ``mode: trajectory``, where "</span>
             <span class="s2">"it is 60 by default, and under an hour must divide 60 (HYSPLIT "</span>
-            <span class="s2">"lowers any other to one that does)."</span>
+            <span class="s2">"lowers any other to one that does). Another mode refuses it when "</span>
+            <span class="s2">"set: that mode does not read it, and it would only change the "</span>
+            <span class="s2">"settings folder."</span>
         <span class="p">),</span>
     <span class="p">)</span>
     <span class="n">tm_tpot</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
@@ -1651,7 +1653,8 @@
             <span class="s2">"the release (at most 150), and later hours are unscaled. HYSPLIT "</span>
             <span class="s2">"applies ``kmix0`` after the factor, so the mixed layer never drops "</span>
             <span class="s2">"below ``kmix0``. A negative value uses the meteorology's own PBL "</span>
-            <span class="s2">"height where the met files carry one."</span>
+            <span class="s2">"height where the met files carry one. A number and a list of that "</span>
+            <span class="s2">"number run alike but are two settings folders."</span>
         <span class="p">),</span>
     <span class="p">)</span>
     <span class="n">siguverr</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
@@ -1740,7 +1743,9 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_validate_mode</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Refuse the settings of another mode, a concentration run without a pollutant or a grid, and a trajectory run HYSPLIT would change."""</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">!=</span> <span class="s2">"trajectory"</span><span class="p">:</span>
-            <span class="n">used</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">TRAJECTORY_ONLY_SETTINGS</span> <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">)]</span>
+            <span class="c1"># tout is not in TRAJECTORY_ONLY_SETTINGS: other modes record it (0), so it</span>
+            <span class="c1"># stays in their settings folder; it is refused only when set.</span>
+            <span class="n">used</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="o">*</span><span class="n">TRAJECTORY_ONLY_SETTINGS</span><span class="p">,</span> <span class="s2">"tout"</span><span class="p">)</span> <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">)]</span>
             <span class="k">if</span> <span class="n">used</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
                     <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">used</span><span class="p">)</span><span class="si">}</span><span class="s2"> are settings of HYSPLIT's mode: "</span>
