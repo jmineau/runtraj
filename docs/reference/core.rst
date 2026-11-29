@@ -124,12 +124,10 @@ Boxes
 -----
 
 A :class:`Bounds` is documented under :doc:`configuration`.
-:mod:`runtraj.spatial` has the CRS helpers.
+:mod:`runtraj.spatial` also names the horizontal dimensions of a gridded field.
 
 .. autosummary::
    :toctree: _api
    :nosignatures:
 
-   spatial.same_crs
-   spatial.is_longlat
    spatial.horizontal_dims

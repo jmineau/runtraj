@@ -1,5 +1,5 @@
 """
-Boxes and coordinate systems: a longitude/latitude box, and CRS helpers.
+Boxes and axes: a longitude/latitude box, axis names and attributes, distances.
 
 :class:`Bounds` is a longitude/latitude box, such as the crop box of a met
 or the domain whose edge :meth:`~runtraj.particles.ParticlesAccessor.grid_exits`
@@ -8,7 +8,6 @@ finds. This module does not need shapely, so any part of runtraj can use it.
 
 from __future__ import annotations
 
-import functools
 from typing import TYPE_CHECKING, Self
 
 import numpy as np
@@ -181,46 +180,6 @@ class Bounds(BaseModel):
         return np.asarray(in_longitude & in_latitude)
 
 
-# ---------------------------------------------------------------------------
-# CRS helpers
-# ---------------------------------------------------------------------------
-
-
-@functools.lru_cache(maxsize=64)
-def is_longlat(crs: str) -> bool:
-    """
-    Return whether ``crs`` is geographic (longitude/latitude degrees).
-
-    This is the one test runtraj uses, for grids, meshes, and plots alike.
-    ``+proj=longlat`` and the common names are read by eye; every other form,
-    such as ``+proj=latlong`` or ``EPSG:4326``, is left to pyproj.
-    """
-    if "+proj=longlat" in crs:
-        return True
-    if crs.upper() in {"EPSG:4326", "WGS84", "OGC:CRS84"}:
-        return True
-    try:
-        from pyproj import CRS
-
-        return bool(CRS.from_user_input(crs).is_geographic)
-    except Exception:  # not a CRS pyproj can read
-        return False
-
-
-def same_crs(a: str, b: str) -> bool:
-    """Return whether two CRS strings describe the same CRS, however they are spelled."""
-    if a == b:
-        return True
-    if is_longlat(a) and is_longlat(b):
-        return True
-    try:
-        from pyproj import CRS
-
-        return CRS.from_user_input(a) == CRS.from_user_input(b)
-    except Exception:  # not a CRS pyproj can read
-        return False
-
-
 def haversine_km(
     lon1: np.ndarray | float,
     lat1: np.ndarray | float,
@@ -242,6 +201,4 @@ __all__ = [
     "cf_axis_attrs",
     "haversine_km",
     "horizontal_dims",
-    "is_longlat",
-    "same_crs",
 ]

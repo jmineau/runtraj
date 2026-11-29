@@ -189,7 +189,6 @@ intersphinx_mapping = {
     "pandas": ("https://pandas.pydata.org/docs/", None),
     "pyarrow": ("https://arrow.apache.org/docs/", None),
     "pydantic": ("https://pydantic.dev/docs/validation/latest/", None),
-    "pyproj": ("https://pyproj4.github.io/pyproj/stable/", None),
     "shapely": ("https://shapely.readthedocs.io/en/stable/", None),
     "xarray": ("https://docs.xarray.dev/en/stable/", None),
 }
