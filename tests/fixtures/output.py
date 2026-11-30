@@ -56,7 +56,7 @@ def fake_particles(release: PointRelease, n: int = 50) -> pd.DataFrame:
 def write_one(out: Output, variant: Variant = VARIANT, release=None) -> Path:
     """Write one release's particles for *variant*, making its folder."""
     release = release if release is not None else release_at()
-    return out.write_particles(variant, release, fake_particles(release), [])
+    return out.write_result(variant, release, fake_particles(release), [])
 
 
 def as_written_before_the_rename(path: Path) -> Path:

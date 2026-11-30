@@ -57,7 +57,7 @@ result type, :attr:`runtraj.config.Variant.result`) or a stage's name, and
 the variant::
 
     out = Output("output")
-    out.write_particles(variant, release, frame, met_files)
+    out.write_result(variant, release, frame, met_files)
     out.path("particles", variant, release.id)  # one release's file
     out.present("footprint", variant, release_ids)  # which have the stage's file
     out.make_path("footprint", variant, release.id)  # where a stage writes
@@ -1178,33 +1178,6 @@ class Output:
 
     # -- writing -----------------------------------------------------------
 
-    def write_particles(
-        self,
-        variant: Variant,
-        release: Release,
-        particles: pd.DataFrame,
-        met_files: list[Path],
-        realization: int | None = None,
-    ) -> Path | UPath:
-        """
-        Write a release's particles (:func:`runtraj.particles.write_particles`).
-
-        The file records the run's settings, so it reads alone, and the
-        folder's settings hash, the runtraj version, and the realization.
-
-        Raises
-        ------
-        ValueError
-            If *particles* has no rows. A particle file makes its simulation
-            complete, and a run with no particles is a failure
-            (``NO_PARTICLE_DATA``).
-        """
-        if variant.result != "particles":
-            raise ValueError(
-                f"Variant {variant.name!r} makes {variant.result}, not particles."
-            )
-        return self.write_result(variant, release, particles, met_files, realization)
-
     def write_result(
         self,
         variant: Variant,
@@ -1216,9 +1189,10 @@ class Output:
         """
         Write a release's result of the type *variant* makes (:attr:`runtraj.config.Variant.result`).
 
-        Particles as :meth:`write_particles` writes them; another type as
-        the type writes its file (:mod:`runtraj.results`), with the same
-        record of the run's settings and the same stamp.
+        Particles as :func:`runtraj.particles.write_particles` writes them,
+        with the run's settings and the folder's settings hash, the runtraj
+        version and the realization in the file; another type as the type
+        writes its file (:mod:`runtraj.results`), with the same record.
 
         Raises
         ------

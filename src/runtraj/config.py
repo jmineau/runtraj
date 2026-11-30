@@ -1204,7 +1204,6 @@ def _check_keys(
 
 
 __all__ = [
-    "VARIANT_NAME_RE",
     "ProjectConfig",
     "Variant",
 ]

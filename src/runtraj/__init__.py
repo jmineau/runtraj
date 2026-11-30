@@ -9,7 +9,7 @@ without a project.
 
 from .config import ProjectConfig
 from .exceptions import RuntrajError
-from .execution import ExecutionConfig, task_share
+from .execution import ExecutionConfig
 from .identity import runtraj_version
 from .models import run_trajectories
 from .particles import read_particles
@@ -43,7 +43,6 @@ __all__ = [
     "Bounds",
     # One release, without a project
     "run_trajectories",
-    "task_share",
     # Result files
     "read_particles",
     # Exceptions (all of them live in runtraj.exceptions)
