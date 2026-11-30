@@ -45,6 +45,6 @@ Two things to know:
 
 - `AWS_ENDPOINT_URL` sends every S3 call to moto, NOAA's too, so the pods'
   met must be the mounted folder, never a `download:`.
-- runtraj reads the met's first file to name the results, so wherever
+- runtraj reads the met's file headers to name the results, so wherever
   `runtraj submit` or `status` runs, the met must be at the path
   `config.yaml` names: the workflow links the runner's folder to `/met`.

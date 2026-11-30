@@ -209,7 +209,7 @@ class Variant:
 
         For HYSPLIT, the weather product and the crop. Read on first use,
         once for all the variants of a met: the product comes from the
-        header of the met's first file. A met without a label records no
+        headers of the met's files. A met without a label records no
         ``label`` key, so its settings folders are the ones it had before
         labels existed.
 
