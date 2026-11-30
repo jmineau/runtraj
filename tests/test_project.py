@@ -243,6 +243,15 @@ def test_add_releases_appends_the_new_ones_and_returns_their_ids(tmp_path):
     assert project.add_releases(_release(14)) == []
 
 
+def test_add_releases_of_a_release_with_seconds_again_adds_nothing(tmp_path):
+    """The same release came back from releases.csv unequal and was refused as a second one (#142)."""
+    project = _project(tmp_path)
+    timed = make_release(dt.datetime(2023, 1, 1, 14, 0, 30))
+
+    assert project.add_releases(timed) == [timed.id]
+    assert Project(project.directory).add_releases(timed) == []
+
+
 def test_add_releases_that_stops_part_way_leaves_releases_csv_as_it_was(
     tmp_path, monkeypatch
 ):

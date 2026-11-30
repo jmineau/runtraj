@@ -18,6 +18,7 @@ import pandas as pd
 
 from .models import (
     _TIME_FORMS,
+    ID_TIME,
     ColumnRelease,
     MultiPointRelease,
     PointRelease,
@@ -281,7 +282,10 @@ def release_rows(frame: pd.DataFrame) -> pd.DataFrame:
         )
         for code, location in found.items():
             group_location[code] = location
-    stamps = time.iloc[first_rows].dt.strftime("%Y%m%d%H%M").to_numpy(dtype=object)
+    first = time.iloc[first_rows]
+    stamps = first.dt.strftime(ID_TIME[12]).to_numpy(dtype=object)
+    timed = (first.dt.second != 0).to_numpy()
+    stamps[timed] = first[timed].dt.strftime(ID_TIME[14]).to_numpy(dtype=object)
     group_ids = stamps + "_" + group_location
     location = group_location[codes]
     ids = group_ids[codes]
@@ -312,9 +316,10 @@ def _times(column: pd.Series, fail: Callable[[np.ndarray, str], None]) -> pd.Ser
     """
     Return a release table's times as naive UTC times, calling *fail* on a row that has none.
 
-    Text must be ISO 8601 or ``YYYYMMDDHHMM`` (:func:`_parse_time_text`);
-    datetimes are taken as they are, an aware one converted to UTC. Seconds
-    are dropped, as :func:`~runtraj.releases.models.parse_time` drops them.
+    Text must be ISO 8601 or ``YYYYMMDDHHMM[SS]`` (:func:`_parse_time_text`);
+    datetimes are taken as they are, an aware one converted to UTC. Anything
+    finer than a second is dropped, as
+    :func:`~runtraj.releases.models.parse_time` drops it.
     """
     if pd.api.types.is_numeric_dtype(column):
         fail(
@@ -333,7 +338,7 @@ def _times(column: pd.Series, fail: Callable[[np.ndarray, str], None]) -> pd.Ser
     else:
         time = pd.to_datetime(column, utc=True)
         fail(time.isna().to_numpy(), "time is empty.")
-    return time.dt.tz_localize(None).dt.floor("min")
+    return time.dt.tz_localize(None).dt.floor("s")
 
 
 def _build(

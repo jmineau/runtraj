@@ -244,7 +244,8 @@ or its own shell, a question about thousands of simulations is one query:
    GROUP BY release, particle;
 
    -- the time of each row, UTC: the release id starts with the release time
-   SELECT *, strptime(left(release, 12), '%Y%m%d%H%M') + to_seconds(age::INTEGER) AS time
+   SELECT *, strptime(split_part(release, '_', 1), ['%Y%m%d%H%M%S', '%Y%m%d%H%M'])
+             + to_seconds(age::INTEGER) AS time
    FROM read_parquet('output/particles/settings=hrrr-a3f9c2/date=2021-01-15/*.parquet');
 
 In R, the ``arrow`` package opens the same tree:
