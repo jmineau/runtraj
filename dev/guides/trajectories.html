@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=060b3672"></script>
+    <script src="../_static/documentation_options.js?v=6623f42b"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev5+ge04e4115d" />
+  <meta name="docsearch:version" content="0.1.0a9.dev6+gb437be37e" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -673,7 +673,7 @@ trajectory program does not read them. Run the project as any other, and
 read each type with its own verb:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">project</span> <span class="o">=</span> <span class="n">runtraj</span><span class="o">.</span><span class="n">Project</span><span class="p">(</span><span class="s2">"my_project"</span><span class="p">)</span>
 <span class="n">project</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
-<span class="n">project</span><span class="o">.</span><span class="n">trajectories</span><span class="p">()</span>                          <span class="c1"># every trajectory, with release and variant</span>
+<span class="n">project</span><span class="o">.</span><span class="n">trajectories</span><span class="p">()</span>                          <span class="c1"># every trajectory, with release, variant and realization</span>
 <span class="n">project</span><span class="o">.</span><span class="n">simulation</span><span class="p">(</span><span class="n">release_id</span><span class="p">,</span> <span class="s2">"traj"</span><span class="p">)</span><span class="o">.</span><span class="n">trajectories</span>
 <span class="n">project</span><span class="o">.</span><span class="n">particles</span><span class="p">()</span>                             <span class="c1"># the particles of the back variant</span>
 </pre></div>
@@ -681,7 +681,9 @@ read each type with its own verb:</p>
 <p><code class="docutils literal notranslate"><span class="pre">project.status()</span></code> gets a <code class="docutils literal notranslate"><span class="pre">trajectories</span></code> column, and the files are in
 <code class="docutils literal notranslate"><span class="pre">trajectories/</span></code> of the output directory, one Parquet file per release
 (<a class="reference internal" href="../reference/layout.html"><span class="doc">Output Layout</span></a>). A trajectory is told from another by
-<code class="docutils literal notranslate"><span class="pre">release</span></code>, <code class="docutils literal notranslate"><span class="pre">variant</span></code> and <code class="docutils literal notranslate"><span class="pre">trajectory</span></code> together.</p>
+<code class="docutils literal notranslate"><span class="pre">release</span></code>, <code class="docutils literal notranslate"><span class="pre">variant</span></code>, <code class="docutils literal notranslate"><span class="pre">realization</span></code> and <code class="docutils literal notranslate"><span class="pre">trajectory</span></code> together.
+<code class="docutils literal notranslate"><span class="pre">realization</span></code> is empty for a variant that runs once; HYSPLIT’s trajectory
+mode never makes an ensemble, but a transport model of another package may.</p>
 </section>
 <section id="what-this-mode-does-not-do">
 <h2>What this mode does not do<a class="headerlink" href="#what-this-mode-does-not-do" title="Link to this heading">#</a></h2>
