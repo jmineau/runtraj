@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=771fe0c8"></script>
+    <script src="../../_static/documentation_options.js?v=71b0d455"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev2+g9cae1b559" />
+  <meta name="docsearch:version" content="0.1.0a9.dev3+ga9dec2c24" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1017,14 +1017,15 @@
 <dt class="sig sig-object py" id="runtraj.releases.parse_release_id">
 <span class="sig-prename descclassname"><span class="pre">runtraj.releases.</span></span><span class="sig-name descname"><span class="pre">parse_release_id</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">release_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/runtraj/releases/models.html#parse_release_id"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#runtraj.releases.parse_release_id" title="Link to this definition">#</a></dt>
 <dd><p>Split a release id into its release time and location id.</p>
-<p>An id is <code class="docutils literal notranslate"><span class="pre">&quot;&lt;YYYYMMDDHHMM&gt;_&lt;location&gt;&quot;</span></code>, where the location is
+<p>An id is <code class="docutils literal notranslate"><span class="pre">&quot;&lt;YYYYMMDDHHMM&gt;_&lt;location&gt;&quot;</span></code>, with the seconds after the
+minute (<code class="docutils literal notranslate"><span class="pre">YYYYMMDDHHMMSS</span></code>) when the release time has any, where the location is
 <code class="docutils literal notranslate"><span class="pre">&quot;&lt;lon&gt;_&lt;lat&gt;_&lt;alt&gt;&quot;</span></code> for a point, <code class="docutils literal notranslate"><span class="pre">&quot;&lt;lon&gt;_&lt;lat&gt;_X&lt;bottom&gt;-&lt;top&gt;&quot;</span></code>
 for a column, and <code class="docutils literal notranslate"><span class="pre">&quot;multi_&lt;hash&gt;&quot;</span></code> for a multipoint release. Heights
 above mean sea level end the location with <code class="docutils literal notranslate"><span class="pre">msl</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <em>release_id</em> does not start with a <code class="docutils literal notranslate"><span class="pre">YYYYMMDDHHMM</span></code> time and an
-    underscore.</p>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <em>release_id</em> does not start with a <code class="docutils literal notranslate"><span class="pre">YYYYMMDDHHMM</span></code> or
+    <code class="docutils literal notranslate"><span class="pre">YYYYMMDDHHMMSS</span></code> time and an underscore.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">datetime</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]</span></p>

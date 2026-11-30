@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=771fe0c8"></script>
+    <script src="../../_static/documentation_options.js?v=71b0d455"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev2+g9cae1b559" />
+  <meta name="docsearch:version" content="0.1.0a9.dev3+ga9dec2c24" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1039,7 +1039,7 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">'point'</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">time</span></code></p></td>
-<td><p>Release time, UTC. A time-zone-aware value is converted to UTC and a naive one taken as UTC. A string must be ISO 8601 or <code class="docutils literal notranslate"><span class="pre">YYYYMMDDHHMM</span></code>; other forms, such as the day-first <code class="docutils literal notranslate"><span class="pre">05/07/2023</span></code>, are refused.</p></td>
+<td><p>Release time, UTC. A time-zone-aware value is converted to UTC and a naive one taken as UTC, kept to the second. A string must be ISO 8601 or <code class="docutils literal notranslate"><span class="pre">YYYYMMDDHHMM[SS]</span></code>; other forms, such as the day-first <code class="docutils literal notranslate"><span class="pre">05/07/2023</span></code>, are refused.</p></td>
 <td><p>Required</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">altitude_ref</span></code></p></td>

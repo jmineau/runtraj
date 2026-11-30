@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=771fe0c8"></script>
+    <script src="../_static/documentation_options.js?v=71b0d455"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev2+g9cae1b559" />
+  <meta name="docsearch:version" content="0.1.0a9.dev3+ga9dec2c24" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -764,7 +764,8 @@ or its own shell, a question about thousands of simulations is one query:</p>
 <span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">release</span><span class="p">,</span><span class="w"> </span><span class="n">particle</span><span class="p">;</span>
 
 <span class="c1">-- the time of each row, UTC: the release id starts with the release time</span>
-<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="n">strptime</span><span class="p">(</span><span class="k">left</span><span class="p">(</span><span class="n">release</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">),</span><span class="w"> </span><span class="s1">'%Y%m%d%H%M'</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">to_seconds</span><span class="p">(</span><span class="n">age</span><span class="p">::</span><span class="nb">INTEGER</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">time</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="n">strptime</span><span class="p">(</span><span class="n">split_part</span><span class="p">(</span><span class="n">release</span><span class="p">,</span><span class="w"> </span><span class="s1">'_'</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="p">[</span><span class="s1">'%Y%m%d%H%M%S'</span><span class="p">,</span><span class="w"> </span><span class="s1">'%Y%m%d%H%M'</span><span class="p">])</span>
+<span class="w">          </span><span class="o">+</span><span class="w"> </span><span class="n">to_seconds</span><span class="p">(</span><span class="n">age</span><span class="p">::</span><span class="nb">INTEGER</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">time</span>
 <span class="k">FROM</span><span class="w"> </span><span class="n">read_parquet</span><span class="p">(</span><span class="s1">'output/particles/settings=hrrr-a3f9c2/date=2021-01-15/*.parquet'</span><span class="p">);</span>
 </pre></div>
 </div>
