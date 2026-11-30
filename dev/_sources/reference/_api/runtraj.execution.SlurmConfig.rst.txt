@@ -27,6 +27,7 @@ Attributes
 
    ~SlurmConfig.options
    ~SlurmConfig.tasks
+   ~SlurmConfig.workers
 
 
 

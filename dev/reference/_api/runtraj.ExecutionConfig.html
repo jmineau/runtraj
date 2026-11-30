@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=9eba1859"></script>
+    <script src="../../_static/documentation_options.js?v=ba3edc7c"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a8.dev4+gf28cd33ab" />
+  <meta name="docsearch:version" content="0.1.0a9.dev1+g0ea53f2df" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -633,12 +633,14 @@
 <li class="toctree-l2 has-children"><a class="reference internal" href="runtraj.execution.SlurmConfig.html">runtraj.execution.SlurmConfig</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.execution.SlurmConfig.options.html">runtraj.execution.SlurmConfig.options</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.execution.SlurmConfig.tasks.html">runtraj.execution.SlurmConfig.tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="runtraj.execution.SlurmConfig.workers.html">runtraj.execution.SlurmConfig.workers</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.execution.SlurmConfig.check.html">runtraj.execution.SlurmConfig.check</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="runtraj.execution.PbsConfig.html">runtraj.execution.PbsConfig</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.execution.PbsConfig.resources.html">runtraj.execution.PbsConfig.resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.execution.PbsConfig.tasks.html">runtraj.execution.PbsConfig.tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="runtraj.execution.PbsConfig.workers.html">runtraj.execution.PbsConfig.workers</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.execution.PbsConfig.check.html">runtraj.execution.PbsConfig.check</a></li>
 </ul>
 </details></li>
@@ -1059,7 +1061,7 @@ change a result.</p>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pbs</span></code></p></td>
 <td><p>The job array of a PBS run (<code class="xref py py-class docutils literal notranslate"><span class="pre">PbsConfig</span></code>), and any other PBS resource by name. Read with <code class="docutils literal notranslate"><span class="pre">backend:</span> <span class="pre">pbs</span></code>.</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">PbsConfig(cpus=1,</span> <span class="pre">fetch=False,</span> <span class="pre">n_workers=1,</span> <span class="pre">n_tasks=None,</span> <span class="pre">walltime=None,</span> <span class="pre">mem=None,</span> <span class="pre">qu...</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PbsConfig(cpus=1,</span> <span class="pre">fetch=False,</span> <span class="pre">n_workers=None,</span> <span class="pre">n_tasks=None,</span> <span class="pre">walltime=None,</span> <span class="pre">mem=None,...</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">kubernetes</span></code></p></td>
 <td><p>The indexed Job of a Kubernetes run (<code class="xref py py-class docutils literal notranslate"><span class="pre">KubernetesConfig</span></code>). Read with <code class="docutils literal notranslate"><span class="pre">backend:</span> <span class="pre">kubernetes</span></code>.</p></td>

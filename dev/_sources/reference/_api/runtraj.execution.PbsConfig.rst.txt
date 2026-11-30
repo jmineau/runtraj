@@ -27,6 +27,7 @@ Attributes
 
    ~PbsConfig.resources
    ~PbsConfig.tasks
+   ~PbsConfig.workers
 
 
 

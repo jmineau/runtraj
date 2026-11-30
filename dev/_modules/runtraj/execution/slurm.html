@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=9eba1859"></script>
+    <script src="../../../_static/documentation_options.js?v=ba3edc7c"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a8.dev4+gf28cd33ab" />
+  <meta name="docsearch:version" content="0.1.0a9.dev1+g0ea53f2df" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -586,7 +586,7 @@
         <span class="s2">"job-name"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"runtraj-</span><span class="si">{</span><span class="n">_project_slug</span><span class="p">(</span><span class="n">project</span><span class="o">.</span><span class="n">directory</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
         <span class="c1"># At most n_workers tasks at once; Slurm starts the next as one ends.</span>
         <span class="s2">"array"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"0-</span><span class="si">{</span><span class="n">n_tasks</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span>
-        <span class="o">+</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"%</span><span class="si">{</span><span class="n">slurm</span><span class="o">.</span><span class="n">n_workers</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">slurm</span><span class="o">.</span><span class="n">n_workers</span> <span class="o">&lt;</span> <span class="n">n_tasks</span> <span class="k">else</span> <span class="s2">""</span><span class="p">),</span>
+        <span class="o">+</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"%</span><span class="si">{</span><span class="n">slurm</span><span class="o">.</span><span class="n">workers</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">slurm</span><span class="o">.</span><span class="n">workers</span> <span class="o">&lt;</span> <span class="n">n_tasks</span> <span class="k">else</span> <span class="s2">""</span><span class="p">),</span>
         <span class="s2">"cpus-per-task"</span><span class="p">:</span> <span class="n">slurm</span><span class="o">.</span><span class="n">cpus</span><span class="p">,</span>
         <span class="s2">"time"</span><span class="p">:</span> <span class="n">slurm</span><span class="o">.</span><span class="n">time</span><span class="p">,</span>
         <span class="s2">"mem"</span><span class="p">:</span> <span class="n">slurm</span><span class="o">.</span><span class="n">mem</span><span class="p">,</span>
