@@ -11,7 +11,7 @@ import pytest
 from pydantic import ValidationError
 
 from runtraj import _process
-from runtraj.exceptions import FailureReason, HYSPLITNotFoundError, SimulationError
+from runtraj.exceptions import FailureReason, ProgramNotFoundError, SimulationError
 from runtraj.models import run_model
 from runtraj.models.hysplit import (
     HysplitConfig,
@@ -1467,14 +1467,14 @@ def test_without_directory_or_hycs_std_on_path_says_what_to_set(
 ):
     """HYSPLIT is not included: the message names both places to put it."""
     monkeypatch.setenv("PATH", str(tmp_path))
-    with pytest.raises(HYSPLITNotFoundError, match="directory.*PATH"):
+    with pytest.raises(ProgramNotFoundError, match="directory.*PATH"):
         _inputs(tmp_path, point_release)
 
 
 def test_directory_without_exec_hycs_std_raises(tmp_path, point_release):
     empty = tmp_path / "empty"
     empty.mkdir()
-    with pytest.raises(HYSPLITNotFoundError, match="No exec/hycs_std in"):
+    with pytest.raises(ProgramNotFoundError, match="No exec/hycs_std in"):
         _inputs(tmp_path, point_release, _config(directory=empty))
 
 
@@ -1483,7 +1483,7 @@ def test_a_hycs_std_that_is_not_executable_says_so(tmp_path, point_release):
     """A HYSPLIT folder unpacked on Windows loses the executable bit."""
     build = _fake_build(tmp_path / "hysplit")
     (build / "exec" / "hycs_std").chmod(0o644)
-    with pytest.raises(HYSPLITNotFoundError, match="not executable.*chmod \\+x"):
+    with pytest.raises(ProgramNotFoundError, match="not executable.*chmod \\+x"):
         _inputs(tmp_path, point_release, _config(directory=build))
 
 
@@ -1530,7 +1530,7 @@ def test_hysplits_ascdata_cfg_is_written_to_read_the_tables_in_the_workdir(
 def test_a_missing_table_says_where_the_tables_go(tmp_path, point_release):
     build = _fake_build(tmp_path / "hysplit")
     (build / "bdyfiles" / "TERRAIN.ASC").unlink()
-    with pytest.raises(HYSPLITNotFoundError, match="No TERRAIN.ASC in"):
+    with pytest.raises(ProgramNotFoundError, match="No TERRAIN.ASC in"):
         _inputs(tmp_path, point_release, _config(directory=build))
 
 
@@ -1881,7 +1881,7 @@ def test_on_windows_a_hysplit_folder_holds_hycs_std_exe(tmp_path, monkeypatch):
     _windows(monkeypatch)
     assert driver.find_hycs_std(build) == build / "exec" / "hycs_std.exe"
     (build / "exec" / "hycs_std.exe").unlink()
-    with pytest.raises(HYSPLITNotFoundError, match="No exec/hycs_std in"):
+    with pytest.raises(ProgramNotFoundError, match="No exec/hycs_std in"):
         driver.find_hycs_std(build)
 
 

@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 
 from runtraj._process import read_log, run_program
-from runtraj.exceptions import FailureReason, SimulationError
+from runtraj.exceptions import FailureReason, ProgramNotFoundError, SimulationError
 from runtraj.models import ModelRun, TransportModel
 from runtraj.particles.table import column_release_rows
 from runtraj.releases import ColumnRelease, MultiPointRelease
@@ -64,14 +64,14 @@ class FlexpartModel(TransportModel[FlexpartConfig]):
 
         Raises
         ------
-        FileNotFoundError
+        ProgramNotFoundError
             If the checkout has no such executable.
         ValueError
             If ``config.directory`` is not set.
         """
         path = config.executable
         if not path.is_file():
-            raise FileNotFoundError(
+            raise ProgramNotFoundError(
                 f"No FLEXPART executable at {path}: build it in the checkout's "
                 f"src/ with make eta={'yes' if config.eta else 'no'}."
             )

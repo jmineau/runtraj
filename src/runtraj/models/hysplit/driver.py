@@ -28,7 +28,7 @@ import numpy as np
 import pandas as pd
 
 from runtraj._process import read_log, run_program
-from runtraj.exceptions import FailureReason, HYSPLITNotFoundError, SimulationError
+from runtraj.exceptions import FailureReason, ProgramNotFoundError, SimulationError
 from runtraj.models.hysplit.config import (
     CONCENTRATION_ONLY_SETTINGS,
     FIXED_SETUP,
@@ -175,20 +175,20 @@ def find_program(name: str, directory: str | Path | None = None) -> Path:
 
     Raises
     ------
-    HYSPLITNotFoundError
+    ProgramNotFoundError
         If *directory* has no ``exec/<name>``, or it is not executable;
         without *directory*, if no such program is on ``PATH``.
     """
     if directory is not None:
         exe = program_file(Path(directory) / EXEC_DIR, name)
         if not exe.is_file():
-            raise HYSPLITNotFoundError(
+            raise ProgramNotFoundError(
                 f"No {EXEC_DIR}/{exe.name} in {directory}. Set directory "
                 "(under models: hysplit: in config.yaml) to the HYSPLIT folder "
                 f"as unpacked, the one that holds {EXEC_DIR}/ and {BDYFILES_DIR}/."
             )
         if not os.access(exe, os.X_OK):
-            raise HYSPLITNotFoundError(
+            raise ProgramNotFoundError(
                 f"{exe} is not executable, so it cannot run. A HYSPLIT folder "
                 "unpacked on Windows, or copied from there, loses that permission; "
                 f"make it executable with: chmod +x {exe}"
@@ -196,7 +196,7 @@ def find_program(name: str, directory: str | Path | None = None) -> Path:
         return exe
     found = shutil.which(name)
     if found is None:
-        raise HYSPLITNotFoundError(
+        raise ProgramNotFoundError(
             f"No {name} on PATH. runtraj does not include HYSPLIT: get "
             "it from NOAA ARL (https://www.ready.noaa.gov/HYSPLIT.php), then set directory (under "
             "models: hysplit: in config.yaml) to the HYSPLIT folder, or put the "
@@ -241,7 +241,7 @@ def hysplit_version(
 
     Raises
     ------
-    HYSPLITNotFoundError
+    ProgramNotFoundError
         If there is no such program (:func:`find_program`).
     """
     return _printed_version(*_stamp(find_program(program, directory)))
@@ -289,7 +289,7 @@ def find_hycs_std(directory: str | Path | None = None) -> Path:
 
     Raises
     ------
-    HYSPLITNotFoundError
+    ProgramNotFoundError
         If *directory* has no ``exec/hycs_std``, or its ``hycs_std`` is not
         executable; without *directory*, if no ``hycs_std`` is on ``PATH``.
     """
@@ -313,7 +313,7 @@ def data_tables(
 
     Raises
     ------
-    HYSPLITNotFoundError
+    ProgramNotFoundError
         If the folder is missing or lacks one of the four tables, or,
         without *directory*, no *program* is on ``PATH``.
     """
@@ -323,7 +323,7 @@ def data_tables(
         folder = find_program(program).resolve().parent.parent / BDYFILES_DIR
     missing = [name for name in DATA_TABLES if not (folder / name).is_file()]
     if missing:
-        raise HYSPLITNotFoundError(
+        raise ProgramNotFoundError(
             f"No {', '.join(missing)} in {folder}. runtraj includes no HYSPLIT "
             f"data tables: they are in the {BDYFILES_DIR}/ folder of HYSPLIT's "
             f"download, beside its {EXEC_DIR}/. Set directory (under models: "
@@ -984,7 +984,7 @@ def write_inputs(
 
     Raises
     ------
-    HYSPLITNotFoundError
+    ProgramNotFoundError
         If there is no program to link (:func:`find_program`).
     """
     workdir = Path(workdir)

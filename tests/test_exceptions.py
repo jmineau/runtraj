@@ -8,9 +8,9 @@ import runtraj
 from runtraj import exceptions
 from runtraj.exceptions import (
     FailureReason,
-    HYSPLITNotFoundError,
     MeteorologyError,
     MissingClassError,
+    ProgramNotFoundError,
     RuntrajError,
     SchedulerError,
     SimulationError,
@@ -22,7 +22,7 @@ PARENTS = {
     RuntrajError: (Exception,),
     SimulationError: (RuntrajError, RuntimeError),
     MeteorologyError: (SimulationError, FileNotFoundError),
-    HYSPLITNotFoundError: (RuntrajError, FileNotFoundError),
+    ProgramNotFoundError: (RuntrajError, FileNotFoundError),
     MissingClassError: (RuntrajError, ImportError),
     WorkerDiedError: (RuntrajError, RuntimeError),
     SchedulerError: (RuntrajError, RuntimeError),
@@ -63,7 +63,7 @@ def test_simulation_error_keeps_its_reason_and_log():
 
 def test_hysplit_not_found_is_not_a_failed_run():
     """A missing executable is a setup problem, so a worker reports it as an error."""
-    assert not issubclass(HYSPLITNotFoundError, SimulationError)
+    assert not issubclass(ProgramNotFoundError, SimulationError)
 
 
 #: The reason strings failure records hold; a record written before is read as is.

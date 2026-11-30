@@ -90,15 +90,18 @@ class MeteorologyError(SimulationError, FileNotFoundError):
     reason = "MET_COVERAGE"
 
 
-class HYSPLITNotFoundError(RuntrajError, FileNotFoundError):
+class ProgramNotFoundError(RuntrajError, FileNotFoundError):
     """
-    The HYSPLIT executable (``hycs_std``) is missing, or cannot run.
+    A transport model's program is missing, or cannot run.
 
-    Raised when ``directory`` has no ``exec/hycs_std`` or it is not
-    executable, and, without ``directory``, when no ``hycs_std`` is on
-    ``PATH``. runtraj does not include HYSPLIT: get it and set ``directory``
-    (under ``models: hysplit:`` in ``config.yaml``) to the HYSPLIT folder,
-    or put the folder that holds ``hycs_std`` on ``PATH``.
+    HYSPLIT: raised when ``directory`` has no ``exec/hycs_std`` (or
+    ``hyts_std``) or it is not executable, and, without ``directory``, when
+    the program is not on ``PATH``. runtraj does not include HYSPLIT: get it
+    and set ``directory`` (under ``models: hysplit:`` in ``config.yaml``) to
+    the HYSPLIT folder, or put the folder that holds ``hycs_std`` on ``PATH``.
+
+    FLEXPART: raised when the checkout has not been built, so ``src/FLEXPART``
+    (``src/FLEXPART_ETA`` with ``eta``) is not there.
     """
 
 
@@ -141,9 +144,9 @@ class SchedulerError(RuntrajError, RuntimeError):
 
 __all__ = [
     "FailureReason",
-    "HYSPLITNotFoundError",
     "MeteorologyError",
     "MissingClassError",
+    "ProgramNotFoundError",
     "SimulationError",
     "RuntrajError",
     "SchedulerError",

@@ -13,7 +13,7 @@ import xarray as xr
 from pydantic import ValidationError
 
 import runtraj
-from runtraj.exceptions import MeteorologyError, SimulationError
+from runtraj.exceptions import MeteorologyError, ProgramNotFoundError, SimulationError
 from runtraj.models import get_model, run_model
 from runtraj.models.flexpart import FlexpartConfig, FlexpartMetConfig, FlexpartModel
 from runtraj.models.flexpart.config import flexpart_version
@@ -485,7 +485,7 @@ def test_sha256_is_the_executable_s(checkout):
 
 def test_eta_runs_the_eta_build(checkout):
     assert config(checkout, eta=True).executable == checkout / "src" / "FLEXPART_ETA"
-    with pytest.raises(FileNotFoundError, match="make eta=yes"):
+    with pytest.raises(ProgramNotFoundError, match="make eta=yes"):
         FlexpartModel().sha256(config(checkout, eta=True))
 
 
