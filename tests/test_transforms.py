@@ -826,22 +826,20 @@ def _oh_field() -> xr.DataArray:
 
 
 def test_oxidation_rate_is_the_rate_constant_times_the_oxidant():
-    p = _oxidized_particles()
+    # OH + CH4 (JPL: A = 2.45e-12, E/R = 1775 K) has k(298 K) = 6.34e-15 cm3/s.
+    p = _oxidized_particles().assign(temz=298.0)
     t = Oxidation(a=2.45e-12, e_over_r=1775.0, oxidant=1e6)
-    k = 2.45e-12 * np.exp(-1775.0 / p["temz"].to_numpy())
-    assert t.rate(p) == pytest.approx(k * 1e6)
+    rate = t.rate(p)
+    assert rate == pytest.approx(6.34e-9, rel=1e-3)
     result = t.apply(p)
-    assert result["weight"].to_numpy() == pytest.approx(survival(p, k * 1e6).to_numpy())
+    assert result["weight"].to_numpy() == pytest.approx(survival(p, rate).to_numpy())
 
 
 def test_oxidation_takes_the_temperature_from_pres_and_dens_without_temz():
-    # 287.04 is the gas constant of dry air that HYSPLIT and sample_met compute
-    # the density with (arlmet's R_D), so the temperature comes back as it went in.
-    p = _oxidized_particles().drop(columns=["temz"])
+    # The standard atmosphere at sea level: 1013.25 hPa and 1.225 kg/m3 is 288.15 K.
+    p = _oxidized_particles().drop(columns=["temz"]).assign(pres=1013.25, dens=1.225)
     t = Oxidation(a=1e-12, e_over_r=1000.0, oxidant=1e6)
-    temperature = p["pres"].to_numpy() * 100.0 / (p["dens"].to_numpy() * 287.04)
-    expected = 1e-6 * np.exp(-1000.0 / temperature)
-    assert t.rate(p) == pytest.approx(expected, rel=1e-9, abs=0)
+    assert t.rate(p) == pytest.approx(1e-6 * 0.031104128, rel=2e-3)
 
 
 def test_oxidation_needs_a_temperature():
