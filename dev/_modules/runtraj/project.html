@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=c1c25cf0"></script>
+    <script src="../../_static/documentation_options.js?v=41ab76ec"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev8+gb0259ca67" />
+  <meta name="docsearch:version" content="0.1.0a9.dev9+g7017a650a" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1604,10 +1604,18 @@
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return what would stop the project's simulations, found before any run.</span>
 
-<span class="sd">        Looks only at the inputs, and runs and downloads nothing. For each</span>
-<span class="sd">        variant it checks that:</span>
+<span class="sd">        Looks only at the inputs, and runs and downloads nothing. Each</span>
+<span class="sd">        finding has the name in parentheses below in its ``check`` column.</span>
+<span class="sd">        For each variant it checks that:</span>
 
 <span class="sd">        - the project has releases (``releases``);</span>
+<span class="sd">        - the transport model's executable is there, such as HYSPLIT's</span>
+<span class="sd">          ``hycs_std`` (``model``);</span>
+<span class="sd">        - the transport model can run each release, such as a HYSPLIT</span>
+<span class="sd">          multipoint release whose points share a location</span>
+<span class="sd">          (``release_refused``), and its settings, such as the settings a</span>
+<span class="sd">          HYSPLIT build older than the one that added them ignores</span>
+<span class="sd">          (``setting_refused``);</span>
 <span class="sd">        - the met's ``directory`` exists and holds a met file (``met_directory``);</span>
 <span class="sd">        - every met file each release's run needs is there, naming the</span>
 <span class="sd">          hours (``met_files``), and a run needs at most the 128 files</span>
@@ -1618,12 +1626,15 @@
 <span class="sd">        - each release is inside the grid of the met files its run starts</span>
 <span class="sd">          in, when the crop is off (``met_domain``), or inside the met's</span>
 <span class="sd">          crop box, ``subgrid_bounds``, when it is on (``met_crop``);</span>
+<span class="sd">        - no two mets of one transport model record the same settings,</span>
+<span class="sd">          which a run refuses too: give each a ``label`` (``met_label``);</span>
 <span class="sd">        - HYSPLIT's ``varsiwant`` holds ``zsfc`` when a release is above sea level</span>
 <span class="sd">          (``altitude_ref="msl"``) and a run reads it: the release heights</span>
 <span class="sd">          of a multipoint release whose points are less than 1 km apart and</span>
 <span class="sd">          at different altitudes, or what a stage says it reads (``zsfc``);</span>
 <span class="sd">        - what each stage of the project finds in its own settings and the</span>
-<span class="sd">          releases (:meth:`runtraj.stages.Stage.check`).</span>
+<span class="sd">          releases, under names the stage chooses</span>
+<span class="sd">          (:meth:`runtraj.stages.Stage.check`).</span>
 
 <span class="sd">        A met with ``download`` has no files to look for: they are fetched</span>
 <span class="sd">        when a run needs them, so only its crop is checked.</span>
