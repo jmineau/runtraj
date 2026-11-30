@@ -49,7 +49,7 @@ def model_runs(monkeypatch):
         particles["time"] = pd.Timestamp(sim.release.time) + pd.to_timedelta(
             particles["age"], unit="s"
         )
-        sim.output.write_particles(sim.variant, sim.release, particles, [])
+        sim.output.write_result(sim.variant, sim.release, particles, [])
         return particles
 
     monkeypatch.setattr(worker, "run_result", fake)

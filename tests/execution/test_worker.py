@@ -117,7 +117,7 @@ def sim(release, met_config, params, output) -> Simulation:
 def _write_particles(sim: Simulation) -> pd.DataFrame:
     """Put a small particle file for *sim* in the output directory."""
     particles = _particles(sim.release)
-    sim.output.write_particles(sim.variant, sim.release, particles, [])
+    sim.output.write_result(sim.variant, sim.release, particles, [])
     return particles
 
 

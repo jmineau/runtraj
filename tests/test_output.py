@@ -62,7 +62,7 @@ def test_an_empty_particle_table_is_not_written(tmp_path):
     empty = fake_particles(release).iloc[0:0]
 
     with pytest.raises(ValueError, match="No particles"):
-        out.write_particles(VARIANT, release, empty, [])
+        out.write_result(VARIANT, release, empty, [])
     assert out.present("particles", VARIANT) == set()
 
 
@@ -72,7 +72,7 @@ def test_particles_round_trip_in_date_folders(tmp_path):
     out = Output(tmp_path / "output")
     release = release_at()
     traj = fake_particles(release)
-    path = out.write_particles(VARIANT, release, traj, [])
+    path = out.write_result(VARIANT, release, traj, [])
     folder = out.folder("particles", VARIANT)
     assert path == folder / "date=2024-07-15" / f"{release.id}.parquet"
     assert path == out.path("particles", VARIANT, release.id)
@@ -109,7 +109,7 @@ def test_particle_files_name_their_release_in_a_column(tmp_path):
     out = Output(tmp_path / "output")
     releases = [release_at(hour=6), release_at(hour=18, day=16)]
     for release in releases:
-        out.write_particles(VARIANT, release, fake_particles(release, n=10), [])
+        out.write_result(VARIANT, release, fake_particles(release, n=10), [])
 
     scan = pads.dataset(out.folder("particles", VARIANT), format="parquet").to_table()
     counts = Counter(scan.column("release").to_pylist())
@@ -142,7 +142,7 @@ def test_particles_reject_fractional_time(tmp_path):
     traj = fake_particles(release)
     traj.loc[0, "age"] = -1.5
     with pytest.raises(ValueError, match="whole numbers"):
-        Output(tmp_path / "output").write_particles(VARIANT, release, traj, [])
+        Output(tmp_path / "output").write_result(VARIANT, release, traj, [])
 
 
 def test_particles_table_is_every_file_in_date_order(tmp_path):
@@ -167,8 +167,8 @@ def test_a_folder_of_float32_and_float64_files_reads_as_float64(
         {c: "float32" for c in ("lon", "lat", "zagl", "foot")}
     )
     wide = fake_particles(big, n=10)
-    out.write_particles(VARIANT, small, narrow, [])
-    out.write_particles(VARIANT, big, wide, [])
+    out.write_result(VARIANT, small, narrow, [])
+    out.write_result(VARIANT, big, wide, [])
     order = [small.id, big.id] if float32_first else [big.id, small.id]
 
     table = out.table("particles", VARIANT, release_ids=order).to_pandas()
@@ -470,9 +470,9 @@ def test_two_workers_writing_one_release_at_once_both_succeed(tmp_path, monkeypa
     other = Output(tmp_path / "output")
     out.write_log(VARIANT, release.id, "")  # both find the folder
     other.folder("particles", VARIANT)
-    _interleave(monkeypatch, lambda: other.write_particles(VARIANT, release, traj, []))
+    _interleave(monkeypatch, lambda: other.write_result(VARIANT, release, traj, []))
 
-    path = out.write_particles(VARIANT, release, traj, [])
+    path = out.write_result(VARIANT, release, traj, [])
 
     assert len(read_particles(path)) == len(traj)
     assert [p.name for p in path.parent.iterdir()] == [path.name]  # no stray files
@@ -604,7 +604,7 @@ def test_an_ensembles_realizations_are_partitions_of_one_folder(tmp_path):
     ensemble = replace(output_variant("err", krand=4), realizations=2)
     release = release_at()
     paths = [
-        out.write_particles(ensemble, release, fake_particles(release), [], k)
+        out.write_result(ensemble, release, fake_particles(release), [], k)
         for k in (0, 1)
     ]
     folder = out.folder("particles", ensemble)
@@ -679,7 +679,7 @@ def _counted(tmp_path, name="hrrr", **model):
 
 def _write_run(out, variant, release):
     """Write *release*'s particles and its ``count`` file, as a run does."""
-    out.write_particles(variant, release, fake_particles(release), [])
+    out.write_result(variant, release, fake_particles(release), [])
     path = out.make_path("count", variant, release.id)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("1")
