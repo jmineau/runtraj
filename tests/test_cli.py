@@ -26,6 +26,7 @@ from runtraj._transient import is_transient
 from runtraj.cli import _resolve_project, app
 from runtraj.exceptions import WorkerDiedError
 from runtraj.execution.runner import _scattered
+from runtraj.models.hysplit.met import _CATALOGS
 from tests.fixtures.platform import not_on_windows
 
 from .fixtures.factories import (
@@ -288,10 +289,11 @@ def test_status_without_the_met_counts_pending_until_there_are_results(
     _run(project)
     for path in (tmp_path / "met").iterdir():
         path.unlink()
+    _CATALOGS.clear()  # a new runtraj process has read no catalog yet
 
     after = _invoke("status", project=project)
 
-    assert after.exit_code == 2
+    assert after.exit_code == 2, after.output
     assert after.output.startswith("Error: ")
 
 

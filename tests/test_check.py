@@ -285,7 +285,7 @@ def test_a_missing_first_file_is_not_also_a_file_with_one_time_period(tmp_path):
 
 def test_a_file_cut_partway_through_a_time_step_is_named(tmp_path):
     """Its size is no whole number of time steps, which the header and the size show."""
-    _block_met(tmp_path, 6)
+    _block_met(tmp_path, 0, 6)  # block_00 is whole, so the met's source can be read
     project = _project(tmp_path, [_release(9)], files=False)
     block = (tmp_path / "met" / "block_06").resolve()
     block.write_bytes(block.read_bytes()[:-10])  # cut inside a record

@@ -1372,6 +1372,15 @@ def test_the_source_is_read_past_files_that_are_not_arl(tmp_path):
     assert _local(tmp_path).source() == "HRRR"
 
 
+def test_the_source_is_found_in_files_that_landed_after_the_folder_was_read(tmp_path):
+    """A notebook that read an empty met folder still finds files downloaded there later."""
+    with pytest.raises(FileNotFoundError, match="No ARL file"):
+        _local(tmp_path).source()
+    write_arl_file(tmp_path / "20240718_00", source="HRRR")
+
+    assert _local(tmp_path).source() == "HRRR"
+
+
 def test_a_met_with_no_arl_file_cannot_say_its_source(tmp_path):
     (tmp_path / "20240718_00").touch()
 

@@ -11,7 +11,7 @@ import hashlib
 import inspect
 import logging
 import os
-from collections.abc import Iterable, Iterator
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from itertools import pairwise
 from pathlib import Path
@@ -105,7 +105,7 @@ class HysplitMetConfig(MetConfig):
         description="Number of vertical levels to keep, counted from the surface. Unset keeps all.",
     )
 
-    # The source read from the first file, kept after the first read.
+    # The source read from the met's file headers, kept after the first read.
     _source: str | None = PrivateAttr(None)
 
     @model_validator(mode="before")
@@ -169,7 +169,7 @@ class HysplitMetConfig(MetConfig):
         """
         Return the source id of this met's files, such as ``HRRR``, as their headers carry it.
 
-        A local met's is read from its first file once, and kept.
+        A local met's is read once from its files' headers (arlmet's catalog of the folder), and kept.
         """
         if self.download is not None:
             from arlmet.archives import ARCHIVES
@@ -380,14 +380,7 @@ class Met:
 
     def _catalog(self, folder: Path) -> Catalog | None:
         """Return arlmet's catalog of *folder*, read once in this process, or ``None`` when the folder does not exist."""
-        from arlmet import catalog
-
-        if folder not in _CATALOGS:
-            try:
-                _CATALOGS[folder] = catalog(folder, recursive=True)
-            except FileNotFoundError:
-                _CATALOGS[folder] = None
-        return _CATALOGS[folder]
+        return _read_catalog(folder)
 
     @property
     def catalog(self) -> Catalog | None:
@@ -561,15 +554,15 @@ class Met:
         """
         found: list[tuple[str, str | None, str]] = []
         if self.config.download is None:
+            # Read now, and not again for a gap: the check lists each folder once.
+            folders = [self.directory, *([self.crop_dir] if self.crops else [])]
+            for folder in folders:
+                _CATALOGS.pop(folder, None)
+            self._refreshed.update(folders)
             problem = self._directory_problem()
             if problem is not None:
                 found.append(("met_directory", None, problem))
             else:
-                # Read now, and not again for a gap: the check lists each folder once.
-                folders = [self.directory, *([self.crop_dir] if self.crops else [])]
-                for folder in folders:
-                    _CATALOGS.pop(folder, None)
-                self._refreshed.update(folders)
                 found += self._file_problems(releases, n_hours)
         found += self._outside_crop(releases)
         return pd.DataFrame(found, columns=["check", "release", "message"])
@@ -1101,31 +1094,29 @@ def _one_period_message(path: Path) -> str:
     )
 
 
-def _arl_candidates(directory: Path) -> Iterator[Path]:
-    """Yield the files under *directory*, in name order, files before folders at each level."""
-    try:
-        entries = sorted(os.scandir(directory), key=lambda e: e.name)
-    except FileNotFoundError:
-        return
-    folders = []
-    for entry in entries:
-        if (
-            entry.name.startswith(".")
-            or entry.name.endswith(("~", ".partial", ".bad"))
-            or ".lock" in entry.name
-        ):
-            continue  # as arlmet.catalog skips them
-        if entry.is_dir():
-            folders.append(entry.path)
-        elif entry.is_file():
-            yield Path(entry.path)
-    for folder in folders:
-        yield from _arl_candidates(Path(folder))
+def _read_catalog(folder: Path) -> Catalog | None:
+    """Return arlmet's catalog of *folder*, read once in this process, or ``None`` when the folder does not exist."""
+    from arlmet import catalog
+
+    if folder not in _CATALOGS:
+        try:
+            _CATALOGS[folder] = catalog(folder, recursive=True)
+        except FileNotFoundError:
+            _CATALOGS[folder] = None
+    return _CATALOGS[folder]
+
+
+def _usable_sources(directory: Path) -> pd.Series | None:
+    """Return the source id of each readable file in the catalog of *directory*, or ``None`` when it does not exist."""
+    found = _read_catalog(directory)
+    if found is None:
+        return None
+    return found.table.loc[found.table["error"] == "", "source"]
 
 
 def _first_source(directory: Path) -> str:
     """
-    Return the source id in the header of the first ARL file under *directory*.
+    Return the source id of the ARL files under *directory*, from arlmet's catalog of it.
 
     Files that are not ARL files, such as a README, are skipped.
 
@@ -1134,20 +1125,19 @@ def _first_source(directory: Path) -> str:
     FileNotFoundError
         If *directory* does not exist, or no file under it is an ARL file.
     """
-    from arlmet.record import IndexRecord
-
-    if not directory.is_dir():
+    sources = _usable_sources(directory)
+    if sources is not None and sources.empty:
+        # Files may have landed since this process read the folder.
+        _CATALOGS.pop(directory, None)
+        sources = _usable_sources(directory)
+    if sources is None:
         raise FileNotFoundError(f"{directory} does not exist.")
-    for path in _arl_candidates(directory):
-        try:
-            with path.open("rb") as f:
-                return IndexRecord.from_position(f, 0).source
-        except (EOFError, OSError, ValueError):  # ARLFormatError is a ValueError
-            continue
-    raise FileNotFoundError(
-        f"No ARL file under {directory}. A met's weather product, which a "
-        "run records, is read from the header of the first file there."
-    )
+    if sources.empty:
+        raise FileNotFoundError(
+            f"No ARL file under {directory}. A met's weather product, which a "
+            "run records, is read from the headers of its files."
+        )
+    return str(sources.iloc[0])
 
 
 __all__ = ["Met", "HysplitMetConfig"]

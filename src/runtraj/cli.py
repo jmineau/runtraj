@@ -199,7 +199,7 @@ def _open(
     its releases from them, so ``releases.csv`` is not read.
 
     A variant's settings folder is named by its met's weather product, read
-    from the header of the met's first file. Without the file every command
+    from the headers of the met's files. Without them every command
     that counts or runs simulations would stop with a traceback;
     ``runtraj check`` lists the same problem as a finding.
     """
