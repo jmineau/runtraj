@@ -429,3 +429,8 @@ def test_the_toy_stages_and_model_import_only_public_names(fixture):
                 if a.name.startswith("runtraj") and "._" in a.name
             ]
     assert private == []
+
+
+def test_a_stage_must_be_named_by_an_import_path():
+    with pytest.raises(ValueError, match="import path of its class.*not 'footprint'"):
+        get_stage("footprint")

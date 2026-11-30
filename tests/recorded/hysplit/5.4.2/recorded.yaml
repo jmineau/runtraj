@@ -1,11 +1,11 @@
 # The HYSPLIT build and met files these cases were recorded with
 # (tests/fixtures/replay.py; CONTRIBUTING.md, 'Testing against real HYSPLIT').
-recorded: 2026-11-27
+recorded: 2026-11-30
 programs:
   hycs_std:
     version: hysplit.v5.4.2
     sha256: 323de51bd0367f0ce75a331b157faf125e765c8de7ddb742aabd7a38fbac7562
-    cases: 54
+    cases: 57
   hyts_std:
     version: hysplit.v5.4.2
     sha256: 2e7332834f7d70bb0e31b823e43ff7456809e2808aae1dbb1a2d9dd7577be4a8
