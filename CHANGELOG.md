@@ -7,6 +7,17 @@ All notable changes to runtraj are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0a8] - 2026-11-29
+
+### Changed
+
+- Requires arlmet 0.1.0b16 (`arlmet>=0.1.0b16,<0.2`). With 0.1.0a7 and arlmet 0.1.0b16, `sample_met` silently sampled the met on 25000 m levels where it should use the met's own.
+- Read HYSPLIT's message file as UTF-8, like every other text file.
+
+### Fixed
+
+- `sample_met` with `z_top=None`, and with `"auto"` for particles of a model other than HYSPLIT, samples on the met's own levels again, not on 25000 m levels.
+
 ## [0.1.0a7] - 2026-11-29
 
 ### Added
