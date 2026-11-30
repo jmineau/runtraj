@@ -43,8 +43,8 @@ the code.
 A config runs code
 ------------------
 
-A ``class`` in a model's or a stage's block, and a transform's ``kind``,
-name a Python object by its import path. runtraj imports that module and
+A ``class`` in a model's, a stage's or a transform's block
+names a Python object by its import path. runtraj imports that module and
 calls the object, which is how a project uses a model or a stage from any
 installed package. runtraj does not check what the path names: any
 installed module is imported and any callable is called, even by

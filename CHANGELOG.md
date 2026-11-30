@@ -9,6 +9,7 @@ All notable changes to runtraj are listed here. The format follows
 
 ### Changed
 
+- **Breaking:** a transform from another package is named by `class: mypkg.Class` in `config.yaml`, as a stage or a transport model is, where it was `kind: mypkg.Class`. `kind` names a built-in only, so a class may have a setting of that name. `dump_transform` writes `class` for it, and a missing package raises `MissingClassError`, with the package's name and exit code 2 from the commands, where it was a bare `ImportError`.
 - **Breaking:** `runtraj.task_share` is removed from the top level; it is `runtraj.execution.task_share`.
 - **Breaking:** `Output.write_particles` is removed; `Output.write_result` writes particles as it does any other result (`runtraj.particles.write_particles` still writes a particle file by path).
 - `runtraj.config.VARIANT_NAME_RE` is no longer in `runtraj.config.__all__`; it stays in the module.
