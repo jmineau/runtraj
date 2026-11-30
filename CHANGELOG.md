@@ -15,6 +15,7 @@ All notable changes to runtraj are listed here. The format follows
 - `runtraj.config.VARIANT_NAME_RE` is no longer in `runtraj.config.__all__`; it stays in the module.
 - `Project.trajectories()` returns a `realization` column after `release` and `variant`, as `Project.particles()` does. Before, the rows of every realization of an ensemble came back with nothing to tell them apart.
 - `Project.particles()` raises when no variant of the project makes particles, naming what to set, as `concentration()` and `trajectories()` do. It used to return an empty table.
+- **Breaking:** `HYSPLITNotFoundError` is `ProgramNotFoundError`, with no alias, and a FLEXPART checkout that has not been built raises it too, where it raised a plain `FileNotFoundError`. It is still a `FileNotFoundError`.
 
 ## [0.1.0a8] - 2026-11-29
 

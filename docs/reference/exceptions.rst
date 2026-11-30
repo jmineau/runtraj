@@ -15,7 +15,8 @@ Every exception runtraj raises is a :class:`runtraj.RuntrajError`, so one
 
 Each one also subclasses the builtin that describes it. A
 :class:`~runtraj.exceptions.SimulationError` is a ``RuntimeError``, and a
-:class:`~runtraj.exceptions.HYSPLITNotFoundError` is a ``FileNotFoundError``.
+:class:`~runtraj.exceptions.ProgramNotFoundError`, raised when HYSPLIT's or
+FLEXPART's program is not there, is a ``FileNotFoundError``.
 A :class:`~runtraj.exceptions.SchedulerError`, raised when ``sbatch``, ``qsub``
 or ``kubectl`` refuses a job or is missing, is a ``RuntimeError``.
 A :class:`~runtraj.exceptions.MeteorologyError`, raised when a met's files
@@ -91,6 +92,6 @@ install, and the ``runtraj`` commands exit with 2.
    :toctree: _api
    :nosignatures:
 
-   runtraj.exceptions.HYSPLITNotFoundError
    runtraj.exceptions.MissingClassError
+   runtraj.exceptions.ProgramNotFoundError
    runtraj.exceptions.SchedulerError

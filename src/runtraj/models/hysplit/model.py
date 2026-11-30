@@ -14,7 +14,7 @@ import xarray as xr
 
 from runtraj._process import read_log
 from runtraj.concentration import require_netcdf4
-from runtraj.exceptions import FailureReason, HYSPLITNotFoundError, SimulationError
+from runtraj.exceptions import FailureReason, ProgramNotFoundError, SimulationError
 from runtraj.models import ModelRun, TransportModel
 
 from .cdump import read_cdump
@@ -127,7 +127,7 @@ class HysplitModel(TransportModel[HysplitConfig]):
 
         Raises
         ------
-        HYSPLITNotFoundError
+        ProgramNotFoundError
             If there is no such program.
         """
         return _file_sha256(
@@ -149,7 +149,7 @@ class HysplitModel(TransportModel[HysplitConfig]):
 
         Raises
         ------
-        HYSPLITNotFoundError
+        ProgramNotFoundError
             If the tables cannot be found.
         """
         return {
@@ -210,7 +210,7 @@ class HysplitModel(TransportModel[HysplitConfig]):
                         columns=["check", "release", "message"],
                     )
                     refused = pd.concat([refused, both], ignore_index=True)
-        except HYSPLITNotFoundError:
+        except ProgramNotFoundError:
             pass
         return refused
 

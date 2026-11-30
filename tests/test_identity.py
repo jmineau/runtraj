@@ -6,7 +6,7 @@ import yaml
 
 import runtraj
 from runtraj.config import ProjectConfig, Variant
-from runtraj.exceptions import HYSPLITNotFoundError
+from runtraj.exceptions import ProgramNotFoundError
 from runtraj.identity import read_run_settings, run_settings, settings_hash, stage_hash
 from runtraj.models import ModelInfo
 from runtraj.models.hysplit import HysplitConfig, HysplitMetConfig
@@ -82,7 +82,7 @@ def test_hysplit_version_is_none_for_a_hycs_std_that_does_not_stop(
 
 def test_without_hycs_std_hysplit_version_says_what_to_set(monkeypatch, tmp_path):
     monkeypatch.setenv("PATH", str(tmp_path))
-    with pytest.raises(HYSPLITNotFoundError, match="directory.*PATH"):
+    with pytest.raises(ProgramNotFoundError, match="directory.*PATH"):
         hysplit_version()
 
 
@@ -310,7 +310,7 @@ def test_without_directory_the_tables_beside_the_hycs_std_on_path_are_used(
 def test_a_hysplit_folder_without_its_tables_says_where_they_go(tmp_path):
     folder = make_hysplit_dir(tmp_path / "hysplit", tables=False)
     variant = _variant(tmp_path, numpar=100, directory=folder)
-    with pytest.raises(HYSPLITNotFoundError, match="bdyfiles/ folder"):
+    with pytest.raises(ProgramNotFoundError, match="bdyfiles/ folder"):
         _ = variant.build
 
 
