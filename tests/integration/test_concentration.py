@@ -9,11 +9,12 @@ from runtraj import MultiPointRelease, PointRelease, Project
 from runtraj.models import run_model
 from runtraj.models.hysplit import HysplitConfig
 from runtraj.models.hysplit.driver import PARTICLE_FILE
+from tests.fixtures.platform import require
 
 from ..conftest import integration
 from .conftest import REFERENCE_TIME, reference_met
 
-pytest.importorskip("netCDF4")
+require("netCDF4")
 
 #: Two pollutants and two grids, as the reader's fixture files have.
 CONCENTRATION = {

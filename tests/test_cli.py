@@ -27,7 +27,7 @@ from runtraj.cli import _resolve_project, app
 from runtraj.exceptions import WorkerDiedError
 from runtraj.execution.runner import _scattered
 from runtraj.models.hysplit.met import _CATALOGS
-from tests.fixtures.platform import not_on_windows
+from tests.fixtures.platform import not_on_windows, require
 
 from .fixtures.factories import (
     make_met_config,
@@ -1424,7 +1424,7 @@ def test_an_error_raised_while_handling_a_connection_error_is_read_with_it():
 
 def test_s3fs_own_translation_is_sorted_by_status():
     """The real s3fs: every permanent code is 4 and a busy one 3, as the stand-ins above."""
-    translate = pytest.importorskip("s3fs.errors").translate_boto_error
+    translate = require("s3fs.errors").translate_boto_error
     for name, status, transient in [
         ("PermanentRedirect", 301, False),
         ("AuthorizationHeaderMalformed", 400, False),
@@ -1443,7 +1443,7 @@ def test_s3fs_own_translation_is_sorted_by_status():
 
 def test_real_botocore_errors_are_sorted_by_their_base_class():
     """Every network error botocore raises is 3 through a base class; these are the real ones."""
-    botocore = pytest.importorskip("botocore.exceptions")
+    botocore = require("botocore.exceptions")
     for error in (
         botocore.EndpointConnectionError(endpoint_url="u"),
         botocore.ProxyConnectionError(proxy_url="u"),
@@ -1459,7 +1459,7 @@ def test_real_botocore_errors_are_sorted_by_their_base_class():
 
 def test_real_aiohttp_errors_are_sorted_by_their_base_class():
     """A dropped connection or a body cut off is 3, whatever ``code`` the cause holds."""
-    aiohttp = pytest.importorskip("aiohttp")
+    aiohttp = require("aiohttp")
     for error in (
         aiohttp.ServerDisconnectedError(),
         aiohttp.ClientOSError(errno.ECONNRESET, "reset"),
@@ -1470,19 +1470,19 @@ def test_real_aiohttp_errors_are_sorted_by_their_base_class():
 
 def test_a_gcsfs_bad_gateway_is_a_connection_error():
     """A proxy's 502 reaches gcsfs through ``requests``, which raises ``ProxyError``."""
-    requests = pytest.importorskip("requests.exceptions")
+    requests = require("requests.exceptions")
     assert is_transient(requests.ProxyError("502 Bad Gateway"))
 
 
 def test_s3fs_busy_errno_decides_for_a_read_with_no_error_code():
     """A read's HEAD has no body, so botocore's code is the status; s3fs's errno still says busy."""
-    translate = pytest.importorskip("s3fs.errors").translate_boto_error
+    translate = require("s3fs.errors").translate_boto_error
     assert is_transient(translate(_client_error(409, "409")))
 
 
 def test_a_cloud_error_is_sorted_with_the_libraries_not_imported():
     """A botocore error is 3 and a denied one 4, as for the stand-ins above."""
-    botocore = pytest.importorskip("botocore.exceptions")
+    botocore = require("botocore.exceptions")
     refused = botocore.EndpointConnectionError(endpoint_url="http://127.0.0.1:9")
     denied = botocore.ClientError(
         {
@@ -1517,7 +1517,7 @@ def test_status_into_a_closed_pipe_is_quiet_and_exits_1(tmp_path):
 
 def test_an_unreachable_object_store_exits_3_not_1(tmp_path):
     """`runtraj run` with an output bucket nothing answers."""
-    pytest.importorskip("s3fs")
+    require("s3fs")
     _write_minimal_config(tmp_path)
     env = {
         **os.environ,

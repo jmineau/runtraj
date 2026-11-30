@@ -120,9 +120,9 @@ sync-floors extras="--all-extras":
     uv pip install --no-deps --editable .
     rm -f "$floors"
 
-# Run the unit tests with coverage (coverage.xml, junit.xml for Codecov)
+# Run the unit tests with coverage (coverage.xml, junit.xml for Codecov) and the 25 slowest tests' times
 cov *args:
-    just test --cov --cov-report=term --cov-report=xml --junitxml=junit.xml -o junit_family=legacy "$@"
+    just test --durations=25 --cov --cov-report=term --cov-report=xml --junitxml=junit.xml -o junit_family=legacy "$@"
 
 # Build the HTML docs, running every example, failing on warnings
 build-docs:

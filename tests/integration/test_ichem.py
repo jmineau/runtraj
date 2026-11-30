@@ -10,11 +10,12 @@ from runtraj import MultiPointRelease, PointRelease
 from runtraj.concentration import CONCENTRATION_DIMS
 from runtraj.models import run_model
 from runtraj.models.hysplit import HysplitConfig
+from tests.fixtures.platform import require
 
 from ..conftest import integration
 from .conftest import reference_met
 
-pytest.importorskip("netCDF4")
+require("netCDF4")
 
 TIME = dt.datetime(2021, 1, 15, 0, 30)
 GRID = {"name": "local", "levels": [0, 100]}

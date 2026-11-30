@@ -140,67 +140,30 @@ def _omp_threads_after_setup(script: str) -> str:
 
 
 @not_on_windows("Slurm and its job scripts are for Linux")
-def test_job_script_gives_each_worker_one_thread_of_the_tasks_cpus(tmp_path):
-    # Four workers on four CPUs: without this a worker's BLAS sizes its pool by the node.
+@pytest.mark.parametrize(
+    ("slurm", "threads"),
+    [
+        # Four workers on four CPUs: without this a worker's BLAS sizes its pool by the node.
+        pytest.param({"cpus": 4}, "1", id="one-per-worker"),
+        # 2 workers on 8 CPUs (cpus-per-task replaced in `slurm`): 4 threads each.
+        pytest.param({"cpus": 2, "cpus_per_task": 8}, "4", id="slurm-option-shared"),
+        # sbatch refuses the value; writing the script must not fail first.
+        pytest.param({"cpus_per_task": "many"}, "1", id="cpus-per-task-not-a-number"),
+        pytest.param(
+            {"cpus": 4, "setup": ["export OMP_NUM_THREADS=3"]}, "3", id="setup-line"
+        ),
+    ],
+)
+def test_job_script_sets_the_threads_of_each_worker(tmp_path, slurm, threads):
     script = job_script(
         _project_at(tmp_path, output=tmp_path / "out"),
         ExecutionConfig(
-            backend="slurm", slurm={"n_workers": 1, "time": "01:00:00", "cpus": 4}
+            backend="slurm", slurm={"n_workers": 1, "time": "01:00:00", **slurm}
         ),
         tmp_path,
         1,
     )
-    assert "export OMP_NUM_THREADS=1" in script.splitlines()
-    assert _omp_threads_after_setup(script) == "1"
-
-
-@not_on_windows("Slurm and its job scripts are for Linux")
-def test_job_script_shares_cpus_a_slurm_option_adds_among_the_workers(tmp_path):
-    # 2 workers on 8 CPUs (cpus-per-task replaced in `slurm`): 4 threads each.
-    script = job_script(
-        _project_at(tmp_path, output=tmp_path / "out"),
-        ExecutionConfig(
-            backend="slurm",
-            slurm={"n_workers": 1, "time": "01:00:00", "cpus": 2, "cpus_per_task": 8},
-        ),
-        tmp_path,
-        1,
-    )
-    assert _omp_threads_after_setup(script) == "4"
-
-
-@not_on_windows("Slurm and its job scripts are for Linux")
-def test_job_script_gives_one_thread_when_cpus_per_task_is_not_a_number(tmp_path):
-    # sbatch refuses the value; writing the script must not fail first.
-    script = job_script(
-        _project_at(tmp_path, output=tmp_path / "out"),
-        ExecutionConfig(
-            backend="slurm",
-            slurm={"n_workers": 1, "time": "01:00:00", "cpus_per_task": "many"},
-        ),
-        tmp_path,
-        1,
-    )
-    assert _omp_threads_after_setup(script) == "1"
-
-
-@not_on_windows("Slurm and its job scripts are for Linux")
-def test_job_script_leaves_the_thread_count_to_a_setup_line(tmp_path):
-    script = job_script(
-        _project_at(tmp_path, output=tmp_path / "out"),
-        ExecutionConfig(
-            backend="slurm",
-            slurm={
-                "n_workers": 1,
-                "time": "01:00:00",
-                "cpus": 4,
-                "setup": ["export OMP_NUM_THREADS=3"],
-            },
-        ),
-        tmp_path,
-        1,
-    )
-    assert _omp_threads_after_setup(script) == "3"
+    assert _omp_threads_after_setup(script) == threads
 
 
 @not_on_windows("Slurm and its job scripts are for Linux")

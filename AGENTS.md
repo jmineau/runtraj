@@ -208,6 +208,12 @@ in `tests.yml`:
   only (it needs Docker); its README says what it checks. Its HYSPLIT replays the
   runs in `tests/recorded/kubernetes/5.4.2/` (`just record-kubernetes`).
 
+A test file that needs an extra (netCDF4, s3fs, moto) imports it with `require`
+(`tests/fixtures/platform.py`): it skips without the extra, and in CI, where the
+dev group installs them, it fails, so a lost extra cannot hide a file of tests.
+Coverage is uploaded by the Linux unit leg (3.11) and the Linux 5.4.2 recorded
+leg; Codecov merges them. macOS and Windows run Python 3.11 and 3.14.
+
 Docstring examples (`>>>` lines under `src/`) run as tests too
 (`--doctest-modules`), so an example that stops matching the code fails
 `just test`. One that needs a HYSPLIT run, met files or the network gets

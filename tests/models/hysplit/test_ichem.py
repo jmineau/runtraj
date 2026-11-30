@@ -25,6 +25,7 @@ from runtraj.models.hysplit.driver import chemrate, setup_entries
 from runtraj.models.hysplit.model import _read_grids
 from runtraj.releases import ColumnRelease, MultiPointRelease
 from runtraj.testing import check_model
+from tests.fixtures.platform import require
 
 HERE = Path(__file__).parent / "cdump"
 GRID = {"name": "g", "levels": [0, 100]}
@@ -315,7 +316,7 @@ def test_a_matrix_is_a_concentration_result_and_is_stored(tmp_path):
     from runtraj.concentration import read_concentration, write_concentration
     from runtraj.releases import PointRelease
 
-    pytest.importorskip("netCDF4")
+    require("netCDF4")
     tree = xr.DataTree.from_dict(
         {
             "sources": read_cdump(HERE / "ichem1_3loc", ichem=1, pollutant="TRCA"),

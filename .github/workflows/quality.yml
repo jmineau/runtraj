@@ -65,3 +65,11 @@ jobs:
       - name: Docstring coverage
         if: ${{ !cancelled() }}
         run: uv run just docstr
+
+      # The hooks that read files (YAML, TOML, workflows, the lockfile) otherwise run
+      # only on a contributor's machine; ruff and pyrefly ran above.
+      - name: Pre-commit hooks
+        if: ${{ !cancelled() }}
+        env:
+          SKIP: ruff-check,ruff-format,pyrefly
+        run: uv run pre-commit run --all-files --show-diff-on-failure
