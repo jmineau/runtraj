@@ -224,6 +224,24 @@ def test_the_job_runs_one_share_per_pod_with_the_block_s_resources():
     assert "imagePullPolicy" not in container
 
 
+def test_the_pods_meet_the_restricted_pod_security_standard_and_cap_the_scratch_disk():
+    job = kubernetes.job_manifest(
+        "p", "/project", _execution(), 2, output="/out", input_hash="h"
+    )
+    cron = kubernetes.cron_job_manifest("p", "/project", _execution(), output="/out")
+    for spec in (job["spec"], cron["spec"]["jobTemplate"]["spec"]):
+        pod = spec["template"]["spec"]
+        [container] = pod["containers"]
+        assert pod["securityContext"]["runAsNonRoot"] is True
+        assert pod["securityContext"]["seccompProfile"] == {"type": "RuntimeDefault"}
+        assert container["securityContext"] == {
+            "allowPrivilegeEscalation": False,
+            "capabilities": {"drop": ["ALL"]},
+        }
+        [scratch] = [v for v in pod["volumes"] if v["name"] == "scratch"]
+        assert scratch["emptyDir"] == {"sizeLimit": kubernetes.SCRATCH_SIZE}
+
+
 def test_the_job_retries_a_task_only_on_exit_3_or_a_disruption():
     job = kubernetes.job_manifest(
         "p", "/project", _execution(), 2, output="/out", input_hash="h"
