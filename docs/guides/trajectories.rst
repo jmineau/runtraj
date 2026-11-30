@@ -181,14 +181,16 @@ read each type with its own verb:
 
    project = runtraj.Project("my_project")
    project.run()
-   project.trajectories()                          # every trajectory, with release and variant
+   project.trajectories()                          # every trajectory, with release, variant and realization
    project.simulation(release_id, "traj").trajectories
    project.particles()                             # the particles of the back variant
 
 ``project.status()`` gets a ``trajectories`` column, and the files are in
 ``trajectories/`` of the output directory, one Parquet file per release
 (:doc:`../reference/layout`). A trajectory is told from another by
-``release``, ``variant`` and ``trajectory`` together.
+``release``, ``variant``, ``realization`` and ``trajectory`` together.
+``realization`` is empty for a variant that runs once; HYSPLIT's trajectory
+mode never makes an ensemble, but a transport model of another package may.
 
 What this mode does not do
 --------------------------

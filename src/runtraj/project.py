@@ -108,6 +108,14 @@ def _rows(frame: pd.DataFrame) -> list[tuple[str, str, int | None]]:
     ]
 
 
+def _tagged(part: pd.DataFrame, variant: str, realization: int | None) -> pd.DataFrame:
+    """Return *part* with the ``variant`` and ``realization`` columns of the simulations it holds."""
+    return part.assign(
+        variant=variant,
+        realization=pd.array([realization], "Int64").repeat(len(part)),
+    )
+
+
 def _groups(frame: pd.DataFrame) -> Iterator[tuple[str, int | None, pd.DataFrame]]:
     """Yield the rows of each variant and realization in *frame*."""
     for key, rows in frame.groupby(
@@ -919,9 +927,11 @@ class Project:
         ValueError
             If a selected variant makes another type of result, such as
             concentration (:meth:`concentration`) or trajectories
-            (:meth:`trajectories`).
+            (:meth:`trajectories`), or no variant of the project makes
+            particles.
         """
         first = ["release", "variant", "realization"]
+        self._require_type("particles", "particle")
         with_time = columns is None or "time" in columns
         stored = None
         if columns is not None:
@@ -937,10 +947,7 @@ class Project:
             releases = [r for r in dict.fromkeys(rows["release"]) if r in present]
             table = self.output.table("particles", variant, releases, k, stored)
             if table.num_rows:
-                part = particles_from_table(table, with_time).assign(variant=name)
-                parts.append(
-                    part.assign(realization=pd.array([k], "Int64").repeat(len(part)))
-                )
+                parts.append(_tagged(particles_from_table(table, with_time), name, k))
         if not parts:
             return pd.DataFrame(columns=pd.Index(first))
         particles = pd.concat(parts, ignore_index=True)
@@ -1051,10 +1058,10 @@ class Project:
         -------
         pandas.DataFrame
             The trajectory table (:mod:`runtraj.trajectories`) with
-            ``release`` and ``variant`` first. A trajectory is told from
-            another by ``release``, ``variant`` and ``trajectory``
-            together. Simulations without a result are left out, and the
-            table is empty when none has one yet.
+            ``release``, ``variant`` and ``realization`` first. A trajectory
+            is told from another by ``release``, ``variant``, ``realization``
+            and ``trajectory`` together. Simulations without a result are
+            left out, and the table is empty when none has one yet.
 
         Raises
         ------
@@ -1069,7 +1076,7 @@ class Project:
         ...     "zagl"
         ... ].max()  # doctest: +SKIP
         """
-        first = ["release", "variant"]
+        first = ["release", "variant", "realization"]
         self._require_type("trajectories", "trajectory")
         frame = self._of_type("trajectories", sel)
         parts = []
@@ -1080,7 +1087,7 @@ class Project:
             releases = [r for r in dict.fromkeys(rows["release"]) if r in present]
             table = self.output.table("trajectories", variant, releases, k)
             if table.num_rows:
-                parts.append(trajectories_from_table(table).assign(variant=name))
+                parts.append(_tagged(trajectories_from_table(table), name, k))
         if not parts:
             return pd.DataFrame(columns=pd.Index(first))
         found = pd.concat(parts, ignore_index=True)

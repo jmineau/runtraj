@@ -521,3 +521,28 @@ def test_a_stage_version_makes_new_files_in_a_folder_of_its_own(tmp_path):
     assert before.stage_hashes["count"] == stage_hash(
         "count", before.stage_settings["count"], before.result_hash, {}
     )
+
+
+def test_trajectories_of_an_ensemble_tell_their_realizations_apart(tmp_path):
+    project = _project(
+        tmp_path,
+        [_release(12)],
+        toy={"seed": 7, "trajectories": True},
+        variants={"ens": {"realizations": 2}},
+    )
+    _run(project)
+
+    found = project.trajectories()
+    assert list(found.columns[:3]) == ["release", "variant", "realization"]
+    assert sorted(found["realization"].unique()) == [0, 1]
+    key = ["release", "variant", "realization", "trajectory"]
+    assert not found.duplicated([*key, "age"]).any()
+    # An empty table has the same first columns.
+    assert list(project.trajectories(project.simulations.iloc[:0]).columns) == key[:3]
+
+
+def test_particles_of_a_project_with_no_particle_variant_says_so(tmp_path):
+    # An empty table would hide a variant that was meant to make particles.
+    project = _project(tmp_path, toy={"trajectories": True})
+    with pytest.raises(ValueError, match="No variant of this project makes particles"):
+        project.particles()

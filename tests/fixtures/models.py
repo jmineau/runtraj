@@ -19,7 +19,10 @@ one differs from HYSPLIT wherever it can:
 - with ``counts: true`` it makes a concentration result
   (:mod:`runtraj.concentration`) instead of particles: the count of its
   particles on one small grid, its own way, as a model of another package
-  would.
+  would;
+- with ``trajectories: true`` it makes trajectories (its particles, each
+  one a trajectory), which a model of another package may do with
+  realizations.
 
 A config names it by import path, ``class: tests.fixtures.models.ToyModel``
 (:data:`TOY`), as it names a model in another package. Like such a model,
@@ -69,11 +72,16 @@ class ToyConfig(TransportConfig):
         description="Make a concentration result, the particles counted on a grid, in place of particles.",
     )
 
+    trajectories: bool = Field(
+        False, description="Make trajectories in place of particles."
+    )
+
     def settings(self) -> dict[str, Any]:
-        """Return the run's record: a particles run's names no ``counts``, as HYSPLIT's names no ``mode``."""
+        """Return the run's record: a particles run's names no ``counts`` or ``trajectories``, as HYSPLIT's names no ``mode``."""
         record = super().settings()
-        if not self.counts:
-            del record["counts"]
+        for name in ("counts", "trajectories"):
+            if not record[name]:
+                del record[name]
         return record
 
 
@@ -108,8 +116,10 @@ class ToyModel(TransportModel[ToyConfig]):
     needs_workdir = False
 
     def result(self, config: ToyConfig) -> str:
-        """The toy makes particles, or with ``counts`` a concentration result."""
-        return "concentration" if config.counts else "particles"
+        """The toy makes particles, or with ``counts`` a concentration result, or with ``trajectories`` trajectories."""
+        if config.counts:
+            return "concentration"
+        return "trajectories" if config.trajectories else "particles"
 
     def sha256(self, config: ToyConfig) -> None:
         """The toy runs no executable."""
@@ -152,6 +162,15 @@ class ToyModel(TransportModel[ToyConfig]):
         )
         if config.counts:
             return ModelRun(result=_counted(particles, release))
+        if config.trajectories:
+            time = pd.Timestamp(release.time, tz="UTC") + pd.to_timedelta(
+                particles["age"], "s"
+            )
+            return ModelRun(
+                result=particles.rename(columns={"particle": "trajectory"}).assign(
+                    time=time
+                )
+            )
         return ModelRun(result=particles)
 
     def release_rows(
