@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=6623f42b"></script>
+    <script src="../_static/documentation_options.js?v=b3251d82"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev6+gb437be37e" />
+  <meta name="docsearch:version" content="0.1.0a9.dev7+g68c348fce" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -1044,8 +1044,8 @@ Each page below lists its fields with their defaults and is generated from
 the code.</p>
 <section id="a-config-runs-code">
 <h2>A config runs code<a class="headerlink" href="#a-config-runs-code" title="Link to this heading">#</a></h2>
-<p>A <code class="docutils literal notranslate"><span class="pre">class</span></code> in a model’s or a stage’s block, and a transform’s <code class="docutils literal notranslate"><span class="pre">kind</span></code>,
-name a Python object by its import path. runtraj imports that module and
+<p>A <code class="docutils literal notranslate"><span class="pre">class</span></code> in a model’s, a stage’s or a transform’s block
+names a Python object by its import path. runtraj imports that module and
 calls the object, which is how a project uses a model or a stage from any
 installed package. runtraj does not check what the path names: any
 installed module is imported and any callable is called, even by
