@@ -47,7 +47,7 @@ def test_submit_writes_a_submission_and_hands_it_to_sbatch(pending, commands, tm
     execution = ExecutionConfig(
         backend="slurm",
         timeout=600,
-        slurm={"time": "01:00:00", "n_workers": 2},
+        slurm={"n_workers": 2, "time": "01:00:00"},
     )
     commands.answers["sbatch"] = [_out("777;cluster\n")]
 
@@ -78,7 +78,7 @@ def test_submit_uses_no_more_tasks_than_releases(pending, commands, tmp_path):
     runner.submit(
         project,
         execution=ExecutionConfig(
-            backend="slurm", slurm={"time": "01:00:00", "n_workers": 8}
+            backend="slurm", slurm={"n_workers": 8, "time": "01:00:00"}
         ),
     )
     assert (
@@ -90,7 +90,9 @@ def test_submit_with_nothing_to_do_submits_nothing(pending, commands, tmp_path):
     assert (
         runner.submit(
             _hourly_project(tmp_path, 1),
-            execution=ExecutionConfig(backend="slurm", slurm={"time": "01:00:00"}),
+            execution=ExecutionConfig(
+                backend="slurm", slurm={"n_workers": 1, "time": "01:00:00"}
+            ),
         )
         is None
     )
@@ -104,7 +106,9 @@ def test_submit_says_why_sbatch_refused(pending, commands, tmp_path):
     with pytest.raises(RuntimeError, match="Invalid account"):
         runner.submit(
             project,
-            execution=ExecutionConfig(backend="slurm", slurm={"time": "01:00:00"}),
+            execution=ExecutionConfig(
+                backend="slurm", slurm={"n_workers": 1, "time": "01:00:00"}
+            ),
         )
 
 
@@ -190,7 +194,8 @@ def test_a_job_on_another_cluster_is_followed_there(
     ]
     monkeypatch.setattr(runner.time, "sleep", lambda seconds: None)
     execution = ExecutionConfig(
-        backend="slurm", slurm={"time": "01:00:00", "clusters": "kingspeak"}
+        backend="slurm",
+        slurm={"n_workers": 1, "time": "01:00:00", "clusters": "kingspeak"},
     )
 
     runner.run(project, execution=execution)
@@ -218,7 +223,10 @@ def test_a_run_lists_once_more_when_the_files_look_late(
     commands.answers["sbatch"] = [_out("5\n")]
 
     table = runner.run(
-        project, execution=ExecutionConfig(backend="slurm", slurm={"time": "01:00:00"})
+        project,
+        execution=ExecutionConfig(
+            backend="slurm", slurm={"n_workers": 1, "time": "01:00:00"}
+        ),
     )
 
     assert slept == [runner.RELIST_SECONDS]
@@ -256,14 +264,14 @@ def test_time_limits_are_read_the_way_sbatch_reads_them(time, minutes):
 @pytest.mark.parametrize("time", ["soon", "1:2:3:4", "-5", "0", "00:00:00", "1-"])
 def test_a_time_limit_sbatch_would_not_take_is_an_error(time):
     with pytest.raises(ValueError, match="time limit"):
-        ExecutionConfig(slurm={"time": time})
+        ExecutionConfig(slurm={"n_workers": 1, "time": time})
 
 
 def test_a_slurm_run_needs_a_time_limit():
     with pytest.raises(ValueError, match="execution.slurm.time is required"):
-        ExecutionConfig(backend="slurm")
+        ExecutionConfig(backend="slurm", slurm={"n_workers": 1})
     ExecutionConfig()  # a local run has none
-    ExecutionConfig(backend="slurm", slurm={"time": "1-00"})
+    ExecutionConfig(backend="slurm", slurm={"n_workers": 1, "time": "1-00"})
     # A time written as null is no time limit, not a bad one.
     assert SlurmConfig(time=None, fetch={"time": None}).time is None
 
@@ -387,7 +395,9 @@ def test_a_run_refuses_two_mets_that_look_alike(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="label: wrf-mynn"):
         runner.submit(
             project,
-            execution=ExecutionConfig(backend="slurm", slurm={"time": "01:00:00"}),
+            execution=ExecutionConfig(
+                backend="slurm", slurm={"n_workers": 1, "time": "01:00:00"}
+            ),
         )
 
 
@@ -406,7 +416,9 @@ def test_a_task_runs_here_whatever_the_backend(tmp_path, monkeypatch, commands):
     table = runner.run(
         project,
         task=(1, 2),
-        execution=ExecutionConfig(backend="slurm", slurm={"time": "01:00:00"}),
+        execution=ExecutionConfig(
+            backend="slurm", slurm={"n_workers": 1, "time": "01:00:00"}
+        ),
     )
 
     assert commands.ran == []  # no sbatch
@@ -457,9 +469,19 @@ def test_fetch_false_turns_it_off_and_a_bad_fetch_setting_is_an_error():
         SlurmConfig.model_validate({"fetch": {"time": "soon"}})
 
 
+def test_a_slurm_run_needs_n_workers():
+    """Without it a job array ran one task at a time, which looked like a hang."""
+    with pytest.raises(ValueError, match=r"execution\.slurm\.n_workers is required"):
+        ExecutionConfig(backend="slurm", slurm={"time": "01:00:00"})
+    ExecutionConfig(slurm={"time": "01:00:00"})  # an unused block may leave it out
+
+
 def test_fetch_is_the_setting_of_the_backend_that_runs():
     """A local run's fetch is on or off; a Slurm run's also holds the fetch job's resources."""
-    settings = {"local": {"fetch": False}, "slurm": {"time": "01:00:00"}}
+    settings = {
+        "local": {"fetch": False},
+        "slurm": {"n_workers": 1, "time": "01:00:00"},
+    }
     assert ExecutionConfig.model_validate(settings).fetch is False
     slurm = ExecutionConfig.model_validate({"backend": "slurm", **settings})
     assert slurm.fetch == FetchConfig()
@@ -476,6 +498,7 @@ def test_submit_sends_a_fetch_job_first_and_the_array_waits_for_it(
         {
             "backend": "slurm",
             "slurm": {
+                "n_workers": 1,
                 "time": "01:00:00",
                 "account": "lin-np",
                 "partition": "lin-np",
@@ -528,7 +551,8 @@ def test_the_array_goes_to_the_cluster_its_fetch_job_went_to(
     project = _downloading_project(tmp_path, 1)
     pending.extend(project.releases["release"])
     execution = ExecutionConfig(
-        backend="slurm", slurm={"time": "01:00:00", "clusters": "kingspeak,notchpeak"}
+        backend="slurm",
+        slurm={"n_workers": 1, "time": "01:00:00", "clusters": "kingspeak,notchpeak"},
     )
     commands.answers["sbatch"] = [_out("41;kingspeak\n"), _out("42;kingspeak\n")]
 
@@ -548,7 +572,10 @@ def test_a_met_without_download_gets_no_fetch_job(pending, commands, tmp_path):
     commands.answers["sbatch"] = [_out("42\n")]
 
     runner.submit(
-        project, execution=ExecutionConfig(backend="slurm", slurm={"time": "01:00:00"})
+        project,
+        execution=ExecutionConfig(
+            backend="slurm", slurm={"n_workers": 1, "time": "01:00:00"}
+        ),
     )
 
     [array] = commands.ran
@@ -564,7 +591,7 @@ def test_fetch_false_sends_no_fetch_job(pending, commands, tmp_path):
     runner.submit(
         project,
         execution=ExecutionConfig(
-            backend="slurm", slurm={"time": "01:00:00", "fetch": False}
+            backend="slurm", slurm={"n_workers": 1, "time": "01:00:00", "fetch": False}
         ),
     )
 
@@ -640,6 +667,7 @@ def test_the_fetch_job_takes_the_arrays_resources_and_none_of_its_other_options(
     execution = ExecutionConfig(
         backend="slurm",
         slurm={
+            "n_workers": 1,
             "account": "lin-np",
             "partition": "lin-np",
             "time": "24:00:00",
@@ -679,7 +707,9 @@ def test_a_no_skip_submission_fetches_for_every_run_it_makes_again(
 
     runner.submit(
         project,
-        execution=ExecutionConfig(backend="slurm", slurm={"time": "01:00:00"}),
+        execution=ExecutionConfig(
+            backend="slurm", slurm={"n_workers": 1, "time": "01:00:00"}
+        ),
         skip_existing=False,
     )
 
@@ -697,7 +727,8 @@ def test_a_refused_array_cancels_its_fetch_job(pending, commands, tmp_path):
     project = _downloading_project(tmp_path, 1)
     pending.extend(project.releases["release"])
     execution = ExecutionConfig(
-        backend="slurm", slurm={"time": "01:00:00", "clusters": "kingspeak,notchpeak"}
+        backend="slurm",
+        slurm={"n_workers": 1, "time": "01:00:00", "clusters": "kingspeak,notchpeak"},
     )
     commands.answers["sbatch"] = [
         _out("41;notchpeak\n"),

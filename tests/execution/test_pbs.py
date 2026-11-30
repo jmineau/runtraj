@@ -29,7 +29,9 @@ def _pbs_lines(script: str) -> list[str]:
 
 
 def _execution(**pbs_settings) -> ExecutionConfig:
-    return ExecutionConfig(backend="pbs", pbs={"walltime": "01:00:00", **pbs_settings})
+    return ExecutionConfig(
+        backend="pbs", pbs={"n_workers": 1, "walltime": "01:00:00", **pbs_settings}
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -39,8 +41,14 @@ def _execution(**pbs_settings) -> ExecutionConfig:
 
 def test_a_pbs_run_needs_a_walltime():
     with pytest.raises(ValueError, match=r"execution\.pbs\.walltime is required"):
-        ExecutionConfig(backend="pbs")
+        ExecutionConfig(backend="pbs", pbs={"n_workers": 4})
     ExecutionConfig(pbs={"n_workers": 4})  # an unused block may leave it out
+
+
+def test_a_pbs_run_needs_n_workers():
+    with pytest.raises(ValueError, match=r"execution\.pbs\.n_workers is required"):
+        ExecutionConfig(backend="pbs", pbs={"walltime": "01:00:00"})
+    ExecutionConfig(pbs={"walltime": "01:00:00"})  # an unused block may leave it out
 
 
 @pytest.mark.parametrize(

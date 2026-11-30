@@ -92,7 +92,7 @@ def test_job_script_asks_for_what_the_execution_settings_say(tmp_path):
 def test_job_script_leaves_out_what_was_not_set(tmp_path):
     script = job_script(
         _project_at(tmp_path, output=tmp_path / "out"),
-        ExecutionConfig(backend="slurm", slurm={"time": "01:00:00"}),
+        ExecutionConfig(backend="slurm", slurm={"n_workers": 1, "time": "01:00:00"}),
         tmp_path,
         1,
     )
@@ -109,7 +109,7 @@ def test_job_script_runs_again_only_on_the_first_start_and_names_a_compute_root(
 ):
     script = job_script(
         _project_at(tmp_path, output=tmp_path / "out"),
-        ExecutionConfig(backend="slurm", slurm={"time": "01:00:00"}),
+        ExecutionConfig(backend="slurm", slurm={"n_workers": 1, "time": "01:00:00"}),
         tmp_path,
         2,
         skip_existing=False,
@@ -144,7 +144,9 @@ def test_job_script_gives_each_worker_one_thread_of_the_tasks_cpus(tmp_path):
     # Four workers on four CPUs: without this a worker's BLAS sizes its pool by the node.
     script = job_script(
         _project_at(tmp_path, output=tmp_path / "out"),
-        ExecutionConfig(backend="slurm", slurm={"time": "01:00:00", "cpus": 4}),
+        ExecutionConfig(
+            backend="slurm", slurm={"n_workers": 1, "time": "01:00:00", "cpus": 4}
+        ),
         tmp_path,
         1,
     )
@@ -158,7 +160,8 @@ def test_job_script_shares_cpus_a_slurm_option_adds_among_the_workers(tmp_path):
     script = job_script(
         _project_at(tmp_path, output=tmp_path / "out"),
         ExecutionConfig(
-            backend="slurm", slurm={"time": "01:00:00", "cpus": 2, "cpus_per_task": 8}
+            backend="slurm",
+            slurm={"n_workers": 1, "time": "01:00:00", "cpus": 2, "cpus_per_task": 8},
         ),
         tmp_path,
         1,
@@ -172,7 +175,8 @@ def test_job_script_gives_one_thread_when_cpus_per_task_is_not_a_number(tmp_path
     script = job_script(
         _project_at(tmp_path, output=tmp_path / "out"),
         ExecutionConfig(
-            backend="slurm", slurm={"time": "01:00:00", "cpus_per_task": "many"}
+            backend="slurm",
+            slurm={"n_workers": 1, "time": "01:00:00", "cpus_per_task": "many"},
         ),
         tmp_path,
         1,
@@ -187,6 +191,7 @@ def test_job_script_leaves_the_thread_count_to_a_setup_line(tmp_path):
         ExecutionConfig(
             backend="slurm",
             slurm={
+                "n_workers": 1,
                 "time": "01:00:00",
                 "cpus": 4,
                 "setup": ["export OMP_NUM_THREADS=3"],
@@ -205,7 +210,8 @@ def test_job_script_is_valid_bash(tmp_path):
         job_script(
             _project_at(tmp_path / "with space", output=tmp_path / "out"),
             ExecutionConfig(
-                backend="slurm", slurm={"time": "01:00:00", "setup": ["echo ready"]}
+                backend="slurm",
+                slurm={"n_workers": 1, "time": "01:00:00", "setup": ["echo ready"]},
             ),
             tmp_path / "with space" / "_slurm",
             3,
@@ -230,7 +236,7 @@ def test_job_script_is_valid_bash(tmp_path):
         pytest.param({"n_workers": 100, "cpus": 8}, 10_000, 625, id="whole-rounds"),
         pytest.param({"n_workers": 2, "cpus": 4}, 12, 3, id="no-one-release-tasks"),
         pytest.param({"n_tasks": 6, "cpus": 4}, 100, 6, id="n_tasks-as-given"),
-        pytest.param({}, 0, 1, id="at-least-one"),
+        pytest.param({"n_workers": 1}, 0, 1, id="at-least-one"),
     ],
 )
 def test_a_job_array_has_ten_tasks_per_worker_unless_told(settings, releases, tasks):
@@ -266,7 +272,7 @@ def test_the_array_limit_is_slurm_s_default_when_scontrol_does_not_say(
 
 def test_a_job_array_runs_at_most_n_workers_tasks_at_once(tmp_path):
     project = _project_at(tmp_path, output=tmp_path / "out")
-    four = ExecutionConfig(backend="slurm", slurm={"time": "01:00:00", "n_workers": 4})
+    four = ExecutionConfig(backend="slurm", slurm={"n_workers": 4, "time": "01:00:00"})
     assert _sbatch(job_script(project, four, tmp_path, 40))["array"] == "0-39%4"
     # As many workers as tasks: nothing to hold back.
     assert _sbatch(job_script(project, four, tmp_path, 3))["array"] == "0-2"
@@ -302,7 +308,7 @@ def _stand_in_job(tmp_path, task: str) -> tuple[Path, Path]:
     """Write a job script whose task is *task* (bash) and a fake ``scontrol``; return the script and the bin folder."""
     script = job_script(
         _project_at(tmp_path / "p", output=tmp_path / "out"),
-        ExecutionConfig(backend="slurm", slurm={"time": "01:00:00"}),
+        ExecutionConfig(backend="slurm", slurm={"n_workers": 1, "time": "01:00:00"}),
         tmp_path,
         1,
     )

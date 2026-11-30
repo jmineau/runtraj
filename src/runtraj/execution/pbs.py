@@ -79,7 +79,7 @@ def job_script(
     if n_tasks > 1:
         # At most n_workers subjobs at once; PBS starts the next as one ends.
         array = f"0-{n_tasks - 1}" + (
-            f"%{pbs.n_workers}" if pbs.n_workers < n_tasks else ""
+            f"%{pbs.workers}" if pbs.workers < n_tasks else ""
         )
     lines = [
         "#!/bin/bash",

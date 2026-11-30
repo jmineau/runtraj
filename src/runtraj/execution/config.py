@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import difflib
 import re
-from typing import Any, Literal, Self
+from typing import Any, ClassVar, Literal, Self
 
 from pydantic import (
     BaseModel,
@@ -173,7 +173,8 @@ class _ArrayConfig(BackendConfig):
     so that it keeps its place among the block's settings.
     """
 
-    n_workers: int
+    _block: ClassVar[str]
+    n_workers: int | None
     n_tasks: int | None
 
     @field_validator("setup", mode="before", check_fields=False)
@@ -185,11 +186,25 @@ class _ArrayConfig(BackendConfig):
     @property
     def tasks(self) -> int:
         """The most array tasks (subjobs on PBS): ``n_tasks``, or ten per worker when it is unset. An array has fewer when there are fewer releases (:func:`runtraj.execution.runner.array_size`)."""
-        return (
-            self.n_tasks
-            if self.n_tasks is not None
-            else TASKS_PER_WORKER * self.n_workers
-        )
+        if self.n_tasks is not None:
+            return self.n_tasks
+        return TASKS_PER_WORKER * self.workers
+
+    @property
+    def workers(self) -> int:
+        """``n_workers``, which :meth:`check` requires for the backend that runs."""
+        if self.n_workers is None:
+            raise ValueError(
+                f"execution.{self._block}.n_workers is required with backend: "
+                f"{self._block}: how many array tasks run at once, such as "
+                "n_workers: 20. Your cluster's docs say how many jobs one "
+                "user may run."
+            )
+        return self.n_workers
+
+    def check(self) -> None:
+        """Raise when ``n_workers`` is unset."""
+        _ = self.workers
 
 
 class SlurmConfig(_ArrayConfig):
@@ -216,13 +231,14 @@ class SlurmConfig(_ArrayConfig):
     """
 
     model_config = ConfigDict(extra="allow", frozen=True)
+    _block: ClassVar[str] = "slurm"
 
-    n_workers: int = Field(
-        1,
+    n_workers: int | None = Field(
+        None,
         ge=1,
         description=(
-            "Most array tasks running at once (``--array=0-999%100`` for 100). "
-            "Each task asks for ``cpus`` CPUs."
+            "Most array tasks running at once (``--array=0-999%100`` for 100), "
+            "required. Each task asks for ``cpus`` CPUs."
         ),
     )
     n_tasks: int | None = Field(
@@ -300,7 +316,8 @@ class SlurmConfig(_ArrayConfig):
         return dict(self.model_extra or {})
 
     def check(self) -> None:
-        """Raise when the array has no time limit."""
+        """Raise when ``n_workers`` is unset, or when the array has no time limit."""
+        super().check()
         if self.time is None:
             raise ValueError(
                 "execution.slurm.time is required with backend: slurm, such as "
@@ -344,11 +361,12 @@ class PbsConfig(_ArrayConfig):
     """
 
     model_config = ConfigDict(extra="allow", frozen=True)
+    _block: ClassVar[str] = "pbs"
 
-    n_workers: int = Field(
-        1,
+    n_workers: int | None = Field(
+        None,
         ge=1,
-        description="Most subjobs running at once (``-J 0-199%20`` for 20).",
+        description="Most subjobs running at once (``-J 0-199%20`` for 20), required.",
     )
     n_tasks: int | None = Field(
         None,
@@ -413,7 +431,8 @@ class PbsConfig(_ArrayConfig):
         return dict(self.model_extra or {})
 
     def check(self) -> None:
-        """Raise when the subjobs have no walltime."""
+        """Raise when ``n_workers`` is unset, or when the subjobs have no walltime."""
+        super().check()
         if self.walltime is None:
             raise ValueError(
                 "execution.pbs.walltime is required with backend: pbs, such as "
