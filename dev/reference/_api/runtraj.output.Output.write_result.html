@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=3732ad16"></script>
+    <script src="../../_static/documentation_options.js?v=060b3672"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,12 +61,12 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="runtraj.output.completed" href="runtraj.output.completed.html" />
-    <link rel="prev" title="runtraj.output.Output.write_particles" href="runtraj.output.Output.write_particles.html" />
+    <link rel="prev" title="runtraj.output.Output.write_log" href="runtraj.output.Output.write_log.html" />
   
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev4+gd137c5f6c" />
+  <meta name="docsearch:version" content="0.1.0a9.dev5+ge04e4115d" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -881,7 +881,6 @@
 <li class="toctree-l3"><a class="reference internal" href="runtraj.output.Output.record_failure.html">runtraj.output.Output.record_failure</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.output.Output.table.html">runtraj.output.Output.table</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.output.Output.write_log.html">runtraj.output.Output.write_log</a></li>
-<li class="toctree-l3"><a class="reference internal" href="runtraj.output.Output.write_particles.html">runtraj.output.Output.write_particles</a></li>
 <li class="toctree-l3 current active"><a aria-current="page" class="current reference internal" href="#">runtraj.output.Output.write_result</a></li>
 </ul>
 </details></li>
@@ -1020,9 +1019,10 @@
 <dt class="sig sig-object py" id="runtraj.output.Output.write_result">
 <span class="sig-prename descclassname"><span class="pre">Output.</span></span><span class="sig-name descname"><span class="pre">write_result</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">variant</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">release</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">result</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">met_files</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">realization</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/runtraj/output.html#Output.write_result"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#runtraj.output.Output.write_result" title="Link to this definition">#</a></dt>
 <dd><p>Write a release’s result of the type <em>variant</em> makes (<a class="reference internal" href="runtraj.config.Variant.result.html#runtraj.config.Variant.result" title="runtraj.config.Variant.result"><code class="xref py py-attr docutils literal notranslate"><span class="pre">runtraj.config.Variant.result</span></code></a>).</p>
-<p>Particles as <a class="reference internal" href="runtraj.output.Output.write_particles.html#runtraj.output.Output.write_particles" title="runtraj.output.Output.write_particles"><code class="xref py py-meth docutils literal notranslate"><span class="pre">write_particles()</span></code></a> writes them; another type as
-the type writes its file (<code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.results</span></code>), with the same
-record of the run’s settings and the same stamp.</p>
+<p>Particles as <a class="reference internal" href="runtraj.particles.write_particles.html#runtraj.particles.write_particles" title="runtraj.particles.write_particles"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.particles.write_particles()</span></code></a> writes them,
+with the run’s settings and the folder’s settings hash, the runtraj
+version and the realization in the file; another type as the type
+writes its file (<code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.results</span></code>), with the same record.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <em>result</em> is not one of the type, or holds nothing: its file
@@ -1056,12 +1056,12 @@ record of the run’s settings and the same stamp.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="runtraj.output.Output.write_particles.html"
+       href="runtraj.output.Output.write_log.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">runtraj.output.Output.write_particles</p>
+        <p class="prev-next-title">runtraj.output.Output.write_log</p>
       </div>
     </a>
     <a class="right-next"
