@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=b3251d82"></script>
+    <script src="../../_static/documentation_options.js?v=c1c25cf0"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev7+g68c348fce" />
+  <meta name="docsearch:version" content="0.1.0a9.dev8+gb0259ca67" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -552,17 +552,20 @@
 
 
 
-<div class="viewcode-block" id="HYSPLITNotFoundError">
-<a class="viewcode-back" href="../../reference/_api/runtraj.exceptions.HYSPLITNotFoundError.html#runtraj.HYSPLITNotFoundError">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">HYSPLITNotFoundError</span><span class="p">(</span><span class="n">RuntrajError</span><span class="p">,</span> <span class="ne">FileNotFoundError</span><span class="p">):</span>
+<div class="viewcode-block" id="ProgramNotFoundError">
+<a class="viewcode-back" href="../../reference/_api/runtraj.exceptions.ProgramNotFoundError.html#runtraj.ProgramNotFoundError">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ProgramNotFoundError</span><span class="p">(</span><span class="n">RuntrajError</span><span class="p">,</span> <span class="ne">FileNotFoundError</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    The HYSPLIT executable (``hycs_std``) is missing, or cannot run.</span>
+<span class="sd">    A transport model's program is missing, or cannot run.</span>
 
-<span class="sd">    Raised when ``directory`` has no ``exec/hycs_std`` or it is not</span>
-<span class="sd">    executable, and, without ``directory``, when no ``hycs_std`` is on</span>
-<span class="sd">    ``PATH``. runtraj does not include HYSPLIT: get it and set ``directory``</span>
-<span class="sd">    (under ``models: hysplit:`` in ``config.yaml``) to the HYSPLIT folder,</span>
-<span class="sd">    or put the folder that holds ``hycs_std`` on ``PATH``.</span>
+<span class="sd">    HYSPLIT: raised when ``directory`` has no ``exec/hycs_std`` (or</span>
+<span class="sd">    ``hyts_std``) or it is not executable, and, without ``directory``, when</span>
+<span class="sd">    the program is not on ``PATH``. runtraj does not include HYSPLIT: get it</span>
+<span class="sd">    and set ``directory`` (under ``models: hysplit:`` in ``config.yaml``) to</span>
+<span class="sd">    the HYSPLIT folder, or put the folder that holds ``hycs_std`` on ``PATH``.</span>
+
+<span class="sd">    FLEXPART: raised when the checkout has not been built, so ``src/FLEXPART``</span>
+<span class="sd">    (``src/FLEXPART_ETA`` with ``eta``) is not there.</span>
 <span class="sd">    """</span></div>
 
 
@@ -615,9 +618,9 @@
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
     <span class="s2">"FailureReason"</span><span class="p">,</span>
-    <span class="s2">"HYSPLITNotFoundError"</span><span class="p">,</span>
     <span class="s2">"MeteorologyError"</span><span class="p">,</span>
     <span class="s2">"MissingClassError"</span><span class="p">,</span>
+    <span class="s2">"ProgramNotFoundError"</span><span class="p">,</span>
     <span class="s2">"SimulationError"</span><span class="p">,</span>
     <span class="s2">"RuntrajError"</span><span class="p">,</span>
     <span class="s2">"SchedulerError"</span><span class="p">,</span>

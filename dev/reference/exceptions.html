@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=b3251d82"></script>
+    <script src="../_static/documentation_options.js?v=c1c25cf0"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev7+g68c348fce" />
+  <meta name="docsearch:version" content="0.1.0a9.dev8+gb0259ca67" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -942,8 +942,8 @@
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.exceptions.MeteorologyError.html">runtraj.exceptions.MeteorologyError</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.exceptions.FailureReason.html">runtraj.exceptions.FailureReason</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.exceptions.WorkerDiedError.html">runtraj.exceptions.WorkerDiedError</a></li>
-<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.exceptions.HYSPLITNotFoundError.html">runtraj.exceptions.HYSPLITNotFoundError</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.exceptions.MissingClassError.html">runtraj.exceptions.MissingClassError</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.exceptions.ProgramNotFoundError.html">runtraj.exceptions.ProgramNotFoundError</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.exceptions.SchedulerError.html">runtraj.exceptions.SchedulerError</a></li>
 </ul>
 </details></li>
@@ -1021,7 +1021,8 @@
 </div>
 <p>Each one also subclasses the builtin that describes it. A
 <a class="reference internal" href="_api/runtraj.exceptions.SimulationError.html#runtraj.exceptions.SimulationError" title="runtraj.exceptions.SimulationError"><code class="xref py py-class docutils literal notranslate"><span class="pre">SimulationError</span></code></a> is a <code class="docutils literal notranslate"><span class="pre">RuntimeError</span></code>, and a
-<a class="reference internal" href="_api/runtraj.exceptions.HYSPLITNotFoundError.html#runtraj.exceptions.HYSPLITNotFoundError" title="runtraj.exceptions.HYSPLITNotFoundError"><code class="xref py py-class docutils literal notranslate"><span class="pre">HYSPLITNotFoundError</span></code></a> is a <code class="docutils literal notranslate"><span class="pre">FileNotFoundError</span></code>.
+<a class="reference internal" href="_api/runtraj.exceptions.ProgramNotFoundError.html#runtraj.exceptions.ProgramNotFoundError" title="runtraj.exceptions.ProgramNotFoundError"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProgramNotFoundError</span></code></a>, raised when HYSPLIT’s or
+FLEXPART’s program is not there, is a <code class="docutils literal notranslate"><span class="pre">FileNotFoundError</span></code>.
 A <a class="reference internal" href="_api/runtraj.exceptions.SchedulerError.html#runtraj.exceptions.SchedulerError" title="runtraj.exceptions.SchedulerError"><code class="xref py py-class docutils literal notranslate"><span class="pre">SchedulerError</span></code></a>, raised when <code class="docutils literal notranslate"><span class="pre">sbatch</span></code>, <code class="docutils literal notranslate"><span class="pre">qsub</span></code>
 or <code class="docutils literal notranslate"><span class="pre">kubectl</span></code> refuses a job or is missing, is a <code class="docutils literal notranslate"><span class="pre">RuntimeError</span></code>.
 A <a class="reference internal" href="_api/runtraj.exceptions.MeteorologyError.html#runtraj.exceptions.MeteorologyError" title="runtraj.exceptions.MeteorologyError"><code class="xref py py-class docutils literal notranslate"><span class="pre">MeteorologyError</span></code></a>, raised when a met’s files
@@ -1100,11 +1101,11 @@ model or a stage in another package. The message names the package to
 install, and the <code class="docutils literal notranslate"><span class="pre">runtraj</span></code> commands exit with 2.</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.exceptions.HYSPLITNotFoundError.html#runtraj.exceptions.HYSPLITNotFoundError" title="runtraj.exceptions.HYSPLITNotFoundError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.exceptions.HYSPLITNotFoundError</span></code></a></p></td>
-<td><p>The HYSPLIT executable (<code class="docutils literal notranslate"><span class="pre">hycs_std</span></code>) is missing, or cannot run.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.exceptions.MissingClassError.html#runtraj.exceptions.MissingClassError" title="runtraj.exceptions.MissingClassError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.exceptions.MissingClassError</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.exceptions.MissingClassError.html#runtraj.exceptions.MissingClassError" title="runtraj.exceptions.MissingClassError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.exceptions.MissingClassError</span></code></a></p></td>
 <td><p>A class that <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> names cannot be imported here.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.exceptions.ProgramNotFoundError.html#runtraj.exceptions.ProgramNotFoundError" title="runtraj.exceptions.ProgramNotFoundError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.exceptions.ProgramNotFoundError</span></code></a></p></td>
+<td><p>A transport model's program is missing, or cannot run.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.exceptions.SchedulerError.html#runtraj.exceptions.SchedulerError" title="runtraj.exceptions.SchedulerError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.exceptions.SchedulerError</span></code></a></p></td>
 <td><p>A scheduler refused a job, could not be reached, or stopped answering.</p></td>

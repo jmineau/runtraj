@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>runtraj.exceptions.HYSPLITNotFoundError &#8212; runtraj dev</title>
+    <title>runtraj.exceptions.ProgramNotFoundError &#8212; runtraj dev</title>
   
   
   
@@ -42,13 +42,13 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=b3251d82"></script>
+    <script src="../../_static/documentation_options.js?v=c1c25cf0"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/_api/runtraj.exceptions.HYSPLITNotFoundError';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/_api/runtraj.exceptions.ProgramNotFoundError';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
@@ -60,13 +60,13 @@
     <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="runtraj.exceptions.MissingClassError" href="runtraj.exceptions.MissingClassError.html" />
-    <link rel="prev" title="runtraj.exceptions.WorkerDiedError" href="runtraj.exceptions.WorkerDiedError.html" />
+    <link rel="next" title="runtraj.exceptions.SchedulerError" href="runtraj.exceptions.SchedulerError.html" />
+    <link rel="prev" title="runtraj.exceptions.MissingClassError" href="runtraj.exceptions.MissingClassError.html" />
   
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev7+g68c348fce" />
+  <meta name="docsearch:version" content="0.1.0a9.dev8+gb0259ca67" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -75,7 +75,7 @@
   
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="runtraj">
-  <meta property="og:title" content="runtraj.exceptions.HYSPLITNotFoundError">
+  <meta property="og:title" content="runtraj.exceptions.ProgramNotFoundError">
   <meta property="og:description" content="Run particle dispersion models at scale.">
   <meta property="og:image" content="https://raw.githubusercontent.com/jmineau/runtraj/main/docs/_static/social-preview.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -942,8 +942,8 @@
 <li class="toctree-l2"><a class="reference internal" href="runtraj.exceptions.MeteorologyError.html">runtraj.exceptions.MeteorologyError</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.exceptions.FailureReason.html">runtraj.exceptions.FailureReason</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.exceptions.WorkerDiedError.html">runtraj.exceptions.WorkerDiedError</a></li>
-<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">runtraj.exceptions.HYSPLITNotFoundError</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.exceptions.MissingClassError.html">runtraj.exceptions.MissingClassError</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">runtraj.exceptions.ProgramNotFoundError</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.exceptions.SchedulerError.html">runtraj.exceptions.SchedulerError</a></li>
 </ul>
 </details></li>
@@ -993,7 +993,7 @@
     
     <li class="breadcrumb-item"><a href="../exceptions.html" class="nav-link">Exceptions</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">runtraj.exceptions.HYSPLITNotFoundError</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">runtraj.exceptions.ProgramNotFoundError</span></li>
   </ul>
 </nav>
 </div>
@@ -1010,17 +1010,19 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="runtraj-exceptions-hysplitnotfounderror">
-<h1>runtraj.exceptions.HYSPLITNotFoundError<a class="headerlink" href="#runtraj-exceptions-hysplitnotfounderror" title="Link to this heading">#</a></h1>
+  <section id="runtraj-exceptions-programnotfounderror">
+<h1>runtraj.exceptions.ProgramNotFoundError<a class="headerlink" href="#runtraj-exceptions-programnotfounderror" title="Link to this heading">#</a></h1>
 <dl class="py exception">
-<dt class="sig sig-object py" id="runtraj.exceptions.HYSPLITNotFoundError">
-<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">runtraj.exceptions.</span></span><span class="sig-name descname"><span class="pre">HYSPLITNotFoundError</span></span><a class="reference internal" href="../../_modules/runtraj/exceptions.html#HYSPLITNotFoundError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#runtraj.exceptions.HYSPLITNotFoundError" title="Link to this definition">#</a></dt>
-<dd><p>The HYSPLIT executable (<code class="docutils literal notranslate"><span class="pre">hycs_std</span></code>) is missing, or cannot run.</p>
-<p>Raised when <code class="docutils literal notranslate"><span class="pre">directory</span></code> has no <code class="docutils literal notranslate"><span class="pre">exec/hycs_std</span></code> or it is not
-executable, and, without <code class="docutils literal notranslate"><span class="pre">directory</span></code>, when no <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code> is on
-<code class="docutils literal notranslate"><span class="pre">PATH</span></code>. runtraj does not include HYSPLIT: get it and set <code class="docutils literal notranslate"><span class="pre">directory</span></code>
-(under <code class="docutils literal notranslate"><span class="pre">models:</span> <span class="pre">hysplit:</span></code> in <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>) to the HYSPLIT folder,
-or put the folder that holds <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code> on <code class="docutils literal notranslate"><span class="pre">PATH</span></code>.</p>
+<dt class="sig sig-object py" id="runtraj.exceptions.ProgramNotFoundError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">runtraj.exceptions.</span></span><span class="sig-name descname"><span class="pre">ProgramNotFoundError</span></span><a class="reference internal" href="../../_modules/runtraj/exceptions.html#ProgramNotFoundError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#runtraj.exceptions.ProgramNotFoundError" title="Link to this definition">#</a></dt>
+<dd><p>A transport model’s program is missing, or cannot run.</p>
+<p>HYSPLIT: raised when <code class="docutils literal notranslate"><span class="pre">directory</span></code> has no <code class="docutils literal notranslate"><span class="pre">exec/hycs_std</span></code> (or
+<code class="docutils literal notranslate"><span class="pre">hyts_std</span></code>) or it is not executable, and, without <code class="docutils literal notranslate"><span class="pre">directory</span></code>, when
+the program is not on <code class="docutils literal notranslate"><span class="pre">PATH</span></code>. runtraj does not include HYSPLIT: get it
+and set <code class="docutils literal notranslate"><span class="pre">directory</span></code> (under <code class="docutils literal notranslate"><span class="pre">models:</span> <span class="pre">hysplit:</span></code> in <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>) to
+the HYSPLIT folder, or put the folder that holds <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code> on <code class="docutils literal notranslate"><span class="pre">PATH</span></code>.</p>
+<p>FLEXPART: raised when the checkout has not been built, so <code class="docutils literal notranslate"><span class="pre">src/FLEXPART</span></code>
+(<code class="docutils literal notranslate"><span class="pre">src/FLEXPART_ETA</span></code> with <code class="docutils literal notranslate"><span class="pre">eta</span></code>) is not there.</p>
 </dd></dl>
 
 </section>
@@ -1036,20 +1038,20 @@ or put the folder that holds <code class="docutils literal notranslate"><span cl
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="runtraj.exceptions.WorkerDiedError.html"
+       href="runtraj.exceptions.MissingClassError.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">runtraj.exceptions.WorkerDiedError</p>
+        <p class="prev-next-title">runtraj.exceptions.MissingClassError</p>
       </div>
     </a>
     <a class="right-next"
-       href="runtraj.exceptions.MissingClassError.html"
+       href="runtraj.exceptions.SchedulerError.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">runtraj.exceptions.MissingClassError</p>
+        <p class="prev-next-title">runtraj.exceptions.SchedulerError</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1072,14 +1074,14 @@ or put the folder that holds <code class="docutils literal notranslate"><span cl
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#runtraj.exceptions.HYSPLITNotFoundError"><code class="docutils literal notranslate"><span class="pre">HYSPLITNotFoundError</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#runtraj.exceptions.ProgramNotFoundError"><code class="docutils literal notranslate"><span class="pre">ProgramNotFoundError</span></code></a></li>
 </ul>
   </nav></div>
 
   <div class="sidebar-secondary-item">
 
   <div class="tocsection sourcelink">
-    <a href="../../_sources/reference/_api/runtraj.exceptions.HYSPLITNotFoundError.rst.txt">
+    <a href="../../_sources/reference/_api/runtraj.exceptions.ProgramNotFoundError.rst.txt">
       <i class="fa-solid fa-file-lines"></i> Show Source
     </a>
   </div>
