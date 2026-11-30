@@ -97,8 +97,9 @@ named as the grid is in ``config.yaml``. Each grid is a Dataset over
 The file of one release is NetCDF 4, a group per grid, which
 :func:`xarray.open_datatree` opens, as do ``ncdump`` and R's ``ncdf4``. Its
 root attributes say what made it: ``release`` (the release id),
-``runtraj:settings`` and ``runtraj:met_files`` (JSON, as a particle file's
-metadata), ``runtraj:hash`` and ``runtraj:version``, and, in an ensemble,
+``runtraj:release`` (the whole release as JSON, which the id of a
+multipoint release cannot give back), ``runtraj:settings`` and
+``runtraj:met_files`` (JSON, as a particle file's metadata), ``runtraj:hash`` and ``runtraj:version``, and, in an ensemble,
 ``runtraj:realization``. Writing and reading it needs ``netCDF4``, which
 ``pip install 'runtraj[concentration]'`` installs.
 

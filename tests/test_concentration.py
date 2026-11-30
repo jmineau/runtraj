@@ -1,10 +1,13 @@
 """The concentration result's file: written compressed, read back whole."""
 
+import datetime as dt
+
 import netCDF4
 import numpy as np
 import pandas as pd
 import xarray as xr
 
+from runtraj import MultiPointRelease, Release
 from runtraj.concentration import (
     describe_grid,
     read_concentration,
@@ -33,6 +36,19 @@ def test_a_concentration_file_is_compressed_and_reads_back(tmp_path, point_relea
         assert nc.groups["local"].variables["SO2"].filters()["zlib"]
     back = read_concentration(path)
     assert float(back["local"]["SO2"].sum()) == 3.0
+
+
+def test_a_concentration_file_gives_its_release_back(tmp_path):
+    release = MultiPointRelease(
+        time=dt.datetime(2024, 1, 1),
+        longitudes=[-111.85, -111.86],
+        latitudes=[40.77, 40.78],
+        altitudes=[5.0, 10.0],
+    )
+    path = write_concentration(tmp_path / "r.nc", _tree(), release, {}, [])
+    back = read_concentration(path)
+    assert back.attrs["release"] == release.id  # a hash of the points
+    assert Release.from_json(back.attrs["runtraj:release"]) == release
 
 
 def test_a_grids_longitude_and_latitude_carry_the_cf_attributes_of_an_axis():
