@@ -1,17 +1,8 @@
 """
 The check before a run: what would stop a project's simulations, found without running one.
 
-:func:`check_project` looks at the inputs of a project, never at its results:
-that it has releases, that the transport model's
-executable is there (HYSPLIT's ``hycs_std``), that the model can run each
-release (HYSPLIT refuses a multipoint release whose points share a
-location) and its settings (HYSPLIT refuses ``krand`` 10 to 13 on a build
-older than 5.1.0), the met files each release needs,
-whether each release is inside the met's domain (or its crop, when it has
-one), whether HYSPLIT's ``varsiwant`` holds ``zsfc`` where the run needs it, what each stage of a variant finds
-wrong with its own inputs (:meth:`runtraj.stages.Stage.check`), and
-whether two mets of one transport model record the same settings
-(:func:`look_alike_mets`), which a run refuses too.
+:func:`check_project` looks at the inputs of a project, never at its results.
+The checks are listed in :meth:`runtraj.Project.check`.
 ``Project.check`` and ``runtraj check`` call it.
 """
 

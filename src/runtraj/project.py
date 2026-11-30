@@ -1099,10 +1099,18 @@ class Project:
         """
         Return what would stop the project's simulations, found before any run.
 
-        Looks only at the inputs, and runs and downloads nothing. For each
-        variant it checks that:
+        Looks only at the inputs, and runs and downloads nothing. Each
+        finding has the name in parentheses below in its ``check`` column.
+        For each variant it checks that:
 
         - the project has releases (``releases``);
+        - the transport model's executable is there, such as HYSPLIT's
+          ``hycs_std`` (``model``);
+        - the transport model can run each release, such as a HYSPLIT
+          multipoint release whose points share a location
+          (``release_refused``), and its settings, such as the settings a
+          HYSPLIT build older than the one that added them ignores
+          (``setting_refused``);
         - the met's ``directory`` exists and holds a met file (``met_directory``);
         - every met file each release's run needs is there, naming the
           hours (``met_files``), and a run needs at most the 128 files
@@ -1113,12 +1121,15 @@ class Project:
         - each release is inside the grid of the met files its run starts
           in, when the crop is off (``met_domain``), or inside the met's
           crop box, ``subgrid_bounds``, when it is on (``met_crop``);
+        - no two mets of one transport model record the same settings,
+          which a run refuses too: give each a ``label`` (``met_label``);
         - HYSPLIT's ``varsiwant`` holds ``zsfc`` when a release is above sea level
           (``altitude_ref="msl"``) and a run reads it: the release heights
           of a multipoint release whose points are less than 1 km apart and
           at different altitudes, or what a stage says it reads (``zsfc``);
         - what each stage of the project finds in its own settings and the
-          releases (:meth:`runtraj.stages.Stage.check`).
+          releases, under names the stage chooses
+          (:meth:`runtraj.stages.Stage.check`).
 
         A met with ``download`` has no files to look for: they are fetched
         when a run needs them, so only its crop is checked.

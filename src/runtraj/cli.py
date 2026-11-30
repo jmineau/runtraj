@@ -258,19 +258,8 @@ def check(project: str | None = _PROJECT_ARG) -> None:
     """
     List what would stop a project's runs, before any run.
 
-    For each variant, checks that the transport model can run each release
-    (HYSPLIT refuses a multipoint release whose points share a location),
-    that the met's directory exists and holds met files, that every met file each release's run needs is there (naming
-    the hours), that the first of them holds more than one time period,
-    which HYSPLIT needs, and that each ends on a whole time step, that each
-    release is inside the grid of the met files its run starts in (or inside
-    the crop box, when the met is cropped), that HYSPLIT's ``varsiwant`` holds ``zsfc``
-    when releases above sea level need it, that no two mets of one
-    transport model record the same settings (give each a label), and what
-    each stage finds in its own settings.
-    Nothing is run or downloaded. It opens only a met file or two, for
-    their time periods and grid: a run that passes can still fail as
-    MET_COVERAGE, when a met file is damaged.
+    The checks are listed under Project.check in the API reference.
+    Nothing is run or downloaded.
     Exits with 0 when it finds nothing, 1 when it lists anything, and 2 when
     the command line is wrong or the project's files are invalid.
     """
