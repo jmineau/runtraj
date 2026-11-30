@@ -1108,8 +1108,9 @@ class Project:
           ``hycs_std`` (``model``);
         - the transport model can run each release, such as a HYSPLIT
           multipoint release whose points share a location
-          (``release_refused``), and its settings, such as ``krand`` 10 to
-          13 on a HYSPLIT build older than 5.1.0 (``setting_refused``);
+          (``release_refused``), and its settings, such as the settings a
+          HYSPLIT build older than the one that added them ignores
+          (``setting_refused``);
         - the met's ``directory`` exists and holds a met file (``met_directory``);
         - every met file each release's run needs is there, naming the
           hours (``met_files``), and a run needs at most the 128 files
