@@ -130,10 +130,10 @@ def _date_dir(release_id: str) -> str:
     rejects raises its error.
     """
     rid = str(release_id)
-    stamp = rid[:12]  # YYYYMMDDHHMM
+    stamp = rid[:12]  # YYYYMMDDHHMM, then _ or the seconds
     if (
         len(rid) > 13
-        and rid[12] == "_"
+        and (rid[12] == "_" or (rid[12:14].isdigit() and rid[14:15] == "_"))
         and stamp.isascii()
         and stamp.isdigit()
         and stamp[8:10] < "24"

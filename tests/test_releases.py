@@ -15,6 +15,7 @@ from runtraj.releases import (
     MultiPointRelease,
     PointRelease,
     Release,
+    parse_release_id,
     read_releases,
     write_releases,
 )
@@ -357,7 +358,7 @@ def test_read_releases_refuses_an_empty_time():
         )
 
 
-def test_release_time_is_cut_to_the_minute():
+def test_release_time_keeps_its_seconds_and_drops_anything_finer():
     # satellite readers give nanosecond times (OCO-2: float seconds since 1970)
     r = PointRelease(
         time=pd.Timestamp("2026-02-08T19:37:37.282009602"),
@@ -365,14 +366,43 @@ def test_release_time_is_cut_to_the_minute():
         latitude=29.22,
         altitude=5.0,
     )
-    assert r.time == dt.datetime(2026, 2, 8, 19, 37)
+    assert r.time == dt.datetime(2026, 2, 8, 19, 37, 37)
+
+
+def test_a_release_id_has_seconds_only_when_its_time_does():
+    """An id on the minute is the one it always was; seconds add two digits."""
+    on_minute = PointRelease(
+        time="2024-07-18 12:00", longitude=-111.8, latitude=40.7, altitude=5
+    )
+    later = PointRelease(
+        time="2024-07-18 12:00:40", longitude=-111.8, latitude=40.7, altitude=5
+    )
+
+    assert on_minute.id == "202407181200_-111.8_40.7_5"
+    assert later.id == "20240718120040_-111.8_40.7_5"
+    # The id dates the particles, so it must give back the release's own time.
+    assert parse_release_id(later.id) == (later.time, "-111.8_40.7_5")
+    assert (
+        PointRelease(time="20240718120040", longitude=0, latitude=0, altitude=1).time
+        == later.time
+    )
+
+
+def test_two_releases_seconds_apart_at_one_place_are_two_releases():
+    table = io.StringIO(
+        "time,longitude,latitude,altitude\n"
+        "2024-07-18 12:00:00,-111.8,40.7,5\n"
+        "2024-07-18 12:00:40,-111.8,40.7,5\n"
+    )
+    assert len({r.id for r in read_releases(table)}) == 2
 
 
 def test_a_release_with_seconds_reads_back_from_csv_as_it_was_made():
-    """The CSV holds whole seconds, so a time below the minute came back unequal."""
+    """The CSV holds whole seconds, so a time with a fraction of a second came back unequal."""
     r = PointRelease(
         time="2023-07-15T18:00:30.5", longitude=-111.85, latitude=40.77, altitude=5
     )
+    assert r.time == dt.datetime(2023, 7, 15, 18, 0, 30)
     assert read_releases(io.StringIO(releases_to_csv([r]))) == [r]
     table = io.StringIO(
         "time,longitude,latitude,altitude\n2023-07-15T18:00:30.5,-111.85,40.77,5\n"

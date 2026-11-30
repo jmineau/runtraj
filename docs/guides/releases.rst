@@ -48,9 +48,11 @@ the release type that matches how your instrument samples the air.
      - ``longitudes``, ``latitudes``, ``altitudes`` (arrays)
 
 Every release also needs a ``time`` in UTC. A timezone-aware time is
-converted to UTC. A time is kept to the minute, and its seconds are
-dropped: HYSPLIT starts a run on the minute, and the release id names the
-minute. Altitudes are in meters above ground level. Pass
+converted to UTC. A time is kept to the second, so soundings or 1 Hz
+measurements seconds apart are separate releases; anything finer is
+dropped. HYSPLIT takes its start time to the minute, so it starts a release
+at 12:00:40 at 12:00, and two releases 40 s apart at one place run the same
+way there; FLEXPART starts on the second. Altitudes are in meters above ground level. Pass
 ``altitude_ref="msl"`` to give them above mean sea level instead.
 
 PointRelease
@@ -152,7 +154,8 @@ form has one row per point release:
    2023-07-15 19:00:00,-111.848,40.766,10
 
 Write times in ISO 8601, such as ``2023-07-15 18:00:00`` or
-``2023-07-15T18:00:00Z``, or as ``YYYYMMDDHHMM``, such as ``202307151800``.
+``2023-07-15T18:00:00Z``, or as ``YYYYMMDDHHMM``, such as ``202307151800``
+(``YYYYMMDDHHMMSS`` with seconds).
 A time with an offset, such as ``2023-07-15T12:00:00-06:00``, is converted
 to UTC; one without is taken as UTC. Other forms are refused, naming the
 row: ``05/07/2023`` could be 5 July or 7 May.
@@ -297,7 +300,8 @@ Shared interface
 All three classes have these members:
 
 ``release.id``
-   A string of the form ``YYYYMMDDHHMM_{location}``. It names the release's
+   A string of the form ``YYYYMMDDHHMM_{location}``, or
+   ``YYYYMMDDHHMMSS_{location}`` when the time has seconds. It names the release's
    result files (:doc:`../reference/layout`), so two different releases may
    not share one. For a point or column release it spells out the time,
    position, and heights, with ``msl`` at the end for heights above sea

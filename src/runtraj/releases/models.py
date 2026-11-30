@@ -73,7 +73,7 @@ VerticalReference: TypeAlias = Literal["agl", "msl"]
 #: The forms a release time may take as text, for messages.
 _TIME_FORMS = (
     "ISO 8601, such as '2023-07-15 18:00' or '2023-07-15T18:00:00Z', "
-    "or YYYYMMDDHHMM, such as '202307151800'"
+    "or YYYYMMDDHHMM[SS], such as '202307151800'"
 )
 
 
@@ -81,18 +81,21 @@ def _parse_time_text(text: pd.Series) -> pd.Series:
     """
     Read release times written as text, and return them as UTC times.
 
-    Each value is ISO 8601 or ``YYYYMMDDHHMM``. A time with an offset is
+    Each value is ISO 8601, ``YYYYMMDDHHMM`` or ``YYYYMMDDHHMMSS``. A time with an offset is
     converted to UTC; one without is taken as UTC. A value in any other
     form gives ``NaT``, as does a missing one: the day-first
     ``05/07/2023 18:00`` could also be read month-first, and pandas' words
     ``now`` and ``today`` are no fixed time.
     """
     text = text.astype("string").str.strip()
-    compact = text.str.fullmatch(r"\d{12}").fillna(False).to_numpy(dtype=bool)
+    minutes = text.str.fullmatch(r"\d{12}").fillna(False).to_numpy(dtype=bool)
+    seconds = text.str.fullmatch(r"\d{14}").fillna(False).to_numpy(dtype=bool)
+    compact = minutes | seconds
     word = text.str.lower().isin(["now", "today"]).to_numpy(dtype=bool)
     times = pd.Series(pd.NaT, index=text.index, dtype="datetime64[ns, UTC]")
-    if compact.any():
-        times[compact] = pd.to_datetime(text[compact], format="%Y%m%d%H%M", utc=True)
+    for rows, form in ((minutes, "%Y%m%d%H%M"), (seconds, "%Y%m%d%H%M%S")):
+        if rows.any():
+            times[rows] = pd.to_datetime(text[rows], format=form, utc=True)
     iso = ~compact & ~word
     if iso.any():
         times[iso] = pd.to_datetime(
@@ -101,16 +104,21 @@ def _parse_time_text(text: pd.Series) -> pd.Series:
     return times
 
 
+#: How a release id writes its time, by the stamp's length: the seconds only
+#: when the time has some, so an id on the minute is the same as before.
+ID_TIME = {12: "%Y%m%d%H%M", 14: "%Y%m%d%H%M%S"}
+
+
 def parse_time(time: TimeLike) -> dt.datetime:
     """
     Return *time* as a naive UTC datetime.
 
     Accepts datetimes (aware ones are converted to UTC), pandas and numpy
-    times, and text in ISO 8601 or the compact ``"YYYYMMDDHHMM"`` form
-    (:func:`_parse_time_text`). Other text, such as the day-first
-    ``"05/07/2023 18:00"``, is refused, since it could be read either way.
-    Seconds are dropped: a release starts on the minute, as the transport
-    model is told and as the release id names it.
+    times, and text in ISO 8601 or the compact ``"YYYYMMDDHHMM"`` or
+    ``"YYYYMMDDHHMMSS"`` form (:func:`_parse_time_text`). Other text, such as
+    the day-first ``"05/07/2023 18:00"``, is refused, since it could be read
+    either way. The time is kept to the second, as ``releases.csv`` writes
+    it; anything finer, such as a satellite's nanoseconds, is dropped.
     """
     if time is None:
         raise ValueError("'time' must be provided for all release types.")
@@ -133,8 +141,8 @@ def parse_time(time: TimeLike) -> dt.datetime:
         raise ValueError("Release time cannot be NaT.")
     if parsed.tzinfo is not None:
         parsed = parsed.tz_convert("UTC").tz_localize(None)
-    # HYSPLIT's CONTROL and the release id are to the minute, so the time is too.
-    parsed = parsed.floor("min")
+    # releases.csv and the release id hold whole seconds, so the time does too.
+    parsed = parsed.floor("s")
     return cast(dt.datetime, parsed.to_pydatetime()).replace(tzinfo=None)
 
 
@@ -142,7 +150,8 @@ def parse_release_id(release_id: str) -> tuple[dt.datetime, str]:
     """
     Split a release id into its release time and location id.
 
-    An id is ``"<YYYYMMDDHHMM>_<location>"``, where the location is
+    An id is ``"<YYYYMMDDHHMM>_<location>"``, with the seconds after the
+    minute (``YYYYMMDDHHMMSS``) when the release time has any, where the location is
     ``"<lon>_<lat>_<alt>"`` for a point, ``"<lon>_<lat>_X<bottom>-<top>"``
     for a column, and ``"multi_<hash>"`` for a multipoint release. Heights
     above mean sea level end the location with ``msl``.
@@ -150,18 +159,18 @@ def parse_release_id(release_id: str) -> tuple[dt.datetime, str]:
     Raises
     ------
     ValueError
-        If *release_id* does not start with a ``YYYYMMDDHHMM`` time and an
-        underscore.
+        If *release_id* does not start with a ``YYYYMMDDHHMM`` or
+        ``YYYYMMDDHHMMSS`` time and an underscore.
     """
     stamp, _, location = str(release_id).partition("_")
     try:
-        if len(stamp) != 12 or not stamp.isdigit() or not location:
+        if len(stamp) not in (12, 14) or not stamp.isdigit() or not location:
             raise ValueError
-        time = dt.datetime.strptime(stamp, "%Y%m%d%H%M")
+        time = dt.datetime.strptime(stamp, ID_TIME[len(stamp)])
     except ValueError:
         raise ValueError(
             f"Release id {release_id!r} is not of the form "
-            "'{YYYYMMDDHHMM}_{location_id}'."
+            "'{YYYYMMDDHHMM}_{location_id}' or '{YYYYMMDDHHMMSS}_{location_id}'."
         ) from None
     return time, location
 
@@ -291,8 +300,8 @@ class Release(BaseModel):
     time: dt.datetime = Field(
         description=(
             "Release time, UTC. A time-zone-aware value is converted to UTC and "
-            "a naive one taken as UTC. A string must be ISO 8601 or "
-            "``YYYYMMDDHHMM``; other forms, such as the day-first "
+            "a naive one taken as UTC, kept to the second. A string must be "
+            "ISO 8601 or ``YYYYMMDDHHMM[SS]``; other forms, such as the day-first "
             "``05/07/2023``, are refused."
         )
     )
@@ -334,8 +343,10 @@ class Release(BaseModel):
 
     @property
     def id(self) -> str:
-        """Release id, the release time followed by the location id."""
-        return f"{self.time:%Y%m%d%H%M}_{self.location_id}"
+        """Release id, the release time (with its seconds when it has any) followed by the location id."""
+        return (
+            f"{self.time:{ID_TIME[14 if self.time.second else 12]}}_{self.location_id}"
+        )
 
     def coords(self) -> list[tuple[float, float, float]]:
         """Return ``(lon, lat, alt)`` of each release point, the order ``from_points`` takes."""
