@@ -45,9 +45,10 @@ A transform of your own is any object with
 particle table, the release the particles were released from, and the
 directory a relative file name in its settings starts from (the
 project's). It changes how much a row counts through ``weight``
-(:func:`weigh`), and may add columns. A ``kind`` containing a dot is its
-import path, and the class must be a pydantic model so its settings can
-be written back.
+(:func:`weigh`), and may add columns. A config names it by ``class``, its
+import path (``- class: mypkg.transforms.MyTransform``, where a built-in
+has a ``kind``), and the class must be a pydantic model so its settings
+can be written back.
 
 Two optional parts let a stage check a project before it runs: a
 ``check(releases, directory)`` method that returns what is wrong with the
@@ -58,14 +59,14 @@ reads ``zsfc`` for a release above sea level.
 
 from __future__ import annotations
 
-import importlib
 from collections.abc import Sequence
 from pathlib import Path
-from typing import TYPE_CHECKING, Annotated, Any
+from typing import TYPE_CHECKING, Annotated, Any, get_args
 
 import pandas as pd
 from pydantic import Field, TypeAdapter
 
+from runtraj._plugins import import_class
 from runtraj.transforms._common import WEIGHT, release_coordinate, weigh
 from runtraj.transforms.averaging_kernel import (
     AveragingKernel,
@@ -89,28 +90,18 @@ BuiltinTransform = Annotated[
     Field(discriminator="kind"),
 ]
 _BUILTIN_ADAPTER: TypeAdapter[Any] = TypeAdapter(BuiltinTransform)
+_BUILTINS = get_args(get_args(BuiltinTransform)[0])
 
 
 # -- loading and dumping ------------------------------------------------------------
 
 
 def transform_kind(transform: Any) -> str:
-    """Return the ``kind`` that declares a transform in a config."""
-    kind = getattr(transform, "kind", None)
-    if isinstance(kind, str):
-        return kind
+    """Return the name that declares a transform in a config: a built-in's ``kind``, else its import path (``class``)."""
+    if isinstance(transform, _BUILTINS):
+        return transform.kind
     cls = type(transform)
     return f"{cls.__module__}.{cls.__qualname__}"
-
-
-def _import_kind(kind: str) -> type:
-    """Import and return the class named by a ``module.Class`` string."""
-    module_name, _, attr = kind.rpartition(".")
-    module = importlib.import_module(module_name)
-    try:
-        return getattr(module, attr)
-    except AttributeError as exc:
-        raise ImportError(f"{module_name} has no attribute {attr!r}") from exc
 
 
 def load_transform(spec: Any) -> Any:
@@ -118,52 +109,50 @@ def load_transform(spec: Any) -> Any:
     Return the transform for one config entry.
 
     ``spec`` is either a transform already (any object with ``apply``) or a
-    mapping with a ``kind``. The ``kind`` is a built-in name or the import
-    path of a pydantic model class, which is validated from the remaining
-    keys. Only a pydantic model can be written back to ``config.yaml``.
+    mapping with a ``kind`` (a built-in's name) or a ``class`` (the import
+    path of a pydantic model class, validated from the remaining keys).
+    Only a pydantic model can be written back to ``config.yaml``.
 
     Raises
     ------
-    ImportError
-        If ``kind`` names a class that cannot be imported on this machine.
+    MissingClassError
+        If ``class`` names a class that cannot be imported on this machine
+        (an ``ImportError``).
     """
     if hasattr(spec, "apply"):
         return spec
     if not isinstance(spec, dict):
         raise TypeError(
-            f"Transform entries must be mappings with a 'kind' or objects with "
-            f"apply(); got {type(spec).__name__}."
+            f"Transform entries must be mappings with a 'kind' or a 'class', or "
+            f"objects with apply(); got {type(spec).__name__}."
         )
-    kind = spec.get("kind")
-    if not isinstance(kind, str):
-        raise ValueError("Transform entries require a string 'kind'.")
-    if "." not in kind:
+    path = spec.get("class")
+    if path is None:
+        if not isinstance(spec.get("kind"), str):
+            raise ValueError(
+                "Transform entries require a string 'kind' (a built-in) or "
+                "'class' (the import path of your own)."
+            )
         return _BUILTIN_ADAPTER.validate_python(spec)
 
-    fields = {k: v for k, v in spec.items() if k != "kind"}
-    try:
-        cls = _import_kind(kind)
-    except ImportError as exc:
-        raise ImportError(
-            f"Transform {kind!r} could not be imported ({exc}). Install the "
-            "package that defines it on this machine."
-        ) from exc
+    cls = import_class(path)
     if not callable(getattr(cls, "apply", None)):
-        raise TypeError(f"{kind} does not define an apply() method.")
+        raise TypeError(f"{path} does not define an apply() method.")
     if not hasattr(cls, "model_validate"):
         raise TypeError(
-            f"{kind} is not a pydantic model. A transform named in a config "
+            f"{path} is not a pydantic model. A transform named in a config "
             "must be one so its settings can be written back."
         )
-    return cls.model_validate(fields)
+    return cls.model_validate({k: v for k, v in spec.items() if k != "class"})
 
 
 def dump_transform(transform: Any) -> dict[str, Any]:
     """
     Return the config mapping for one transform, the inverse of :func:`load_transform`.
 
-    A mapping is returned as it is: a result read from a file keeps a
-    transform it cannot import that way.
+    A built-in is written with its ``kind``, any other transform with its
+    import path as ``class``. A mapping is returned as it is: a result read
+    from a file keeps a transform it cannot import that way.
     """
     if isinstance(transform, dict):
         return dict(transform)
@@ -174,8 +163,10 @@ def dump_transform(transform: Any) -> dict[str, Any]:
             f"{type(transform).__qualname__} cannot be written to config: transforms "
             "declared in config.yaml must be pydantic models."
         )
-    data.pop("kind", None)
-    return {"kind": transform_kind(transform), **data}
+    if isinstance(transform, _BUILTINS):
+        data.pop("kind", None)
+        return {"kind": transform.kind, **data}
+    return {"class": transform_kind(transform), **data}
 
 
 def apply_transforms(

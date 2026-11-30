@@ -8,6 +8,7 @@ import pytest
 import xarray as xr
 from pydantic import BaseModel, ConfigDict, ValidationError
 
+from runtraj.exceptions import MissingClassError
 from runtraj.transforms import (
     AveragingKernel,
     DryDeposition,
@@ -41,6 +42,15 @@ class ScaleWeight(BaseModel):
         return weigh(particles, self.factor)
 
 
+class HasKind(BaseModel):
+    """A pydantic user transform with a setting called ``kind``."""
+
+    kind: str = ""
+
+    def apply(self, particles, release=None, directory=None):
+        return particles
+
+
 class PlainScale:
     """A plain (non-pydantic) user transform built from keyword arguments."""
 
@@ -58,6 +68,7 @@ class NotATransform:
 SCALE_WEIGHT_KIND = f"{__name__}.ScaleWeight"
 PLAIN_SCALE_KIND = f"{__name__}.PlainScale"
 NOT_A_TRANSFORM_KIND = f"{__name__}.NotATransform"
+KIND_SETTING = f"{__name__}.HasKind"
 MISSING_KIND = "no_such_pkg_for_runtraj_tests.transforms.MyKernel"
 
 
@@ -1124,33 +1135,33 @@ def test_load_transform_passes_through_object_with_apply():
         assert load_transform(obj) is obj
 
 
-def test_load_transform_dotted_kind_pydantic_class():
-    t = load_transform({"kind": SCALE_WEIGHT_KIND, "factor": 2.5})
+def test_load_transform_class_pydantic_class():
+    t = load_transform({"class": SCALE_WEIGHT_KIND, "factor": 2.5})
     assert isinstance(t, ScaleWeight)
     assert t.factor == pytest.approx(2.5)
     result = t.apply(_make_particles(n=3))
     assert result["weight"].tolist() == pytest.approx([2.5] * 3)
 
 
-def test_load_transform_dotted_kind_must_be_a_pydantic_model():
+def test_load_transform_class_must_be_a_pydantic_model():
     """A plain class could be loaded but never written back to config.yaml."""
     with pytest.raises(TypeError, match="pydantic"):
-        load_transform({"kind": PLAIN_SCALE_KIND, "factor": 4.0})
+        load_transform({"class": PLAIN_SCALE_KIND, "factor": 4.0})
 
 
 def test_load_transform_nonexistent_module_raises():
-    with pytest.raises(ImportError, match="could not be imported"):
-        load_transform({"kind": MISSING_KIND, "levels": [0.0, 1.0]})
+    with pytest.raises(MissingClassError, match="no_such_pkg_for_runtraj_tests is not"):
+        load_transform({"class": MISSING_KIND, "levels": [0.0, 1.0]})
 
 
 def test_load_transform_nonexistent_attribute_raises():
     with pytest.raises(ImportError, match="NoSuchClass"):
-        load_transform({"kind": f"{__name__}.NoSuchClass"})
+        load_transform({"class": f"{__name__}.NoSuchClass"})
 
 
 def test_load_transform_class_without_apply_raises():
     with pytest.raises(TypeError, match="apply"):
-        load_transform({"kind": NOT_A_TRANSFORM_KIND})
+        load_transform({"class": NOT_A_TRANSFORM_KIND})
 
 
 def test_load_transform_rejects_non_mapping_entry():
@@ -1160,11 +1171,24 @@ def test_load_transform_rejects_non_mapping_entry():
         load_transform("averaging_kernel")
 
 
-def test_load_transform_requires_kind():
+def test_load_transform_requires_kind_or_class():
     with pytest.raises(ValueError, match="kind"):
         load_transform({"levels": [0.0], "values": [1.0]})
     with pytest.raises(ValueError, match="kind"):
         load_transform({"kind": 3})
+
+
+def test_a_class_may_have_a_kind_setting_of_its_own():
+    """``kind`` names only a built-in, so a class's field of that name is its own."""
+    t = load_transform({"class": KIND_SETTING, "kind": "mine"})
+    assert t.kind == "mine"
+    assert dump_transform(t) == {"class": KIND_SETTING, "kind": "mine"}
+    assert transform_kind(t) == KIND_SETTING
+
+
+def test_a_dotted_kind_is_not_a_built_in():
+    with pytest.raises(ValidationError):
+        load_transform({"kind": SCALE_WEIGHT_KIND, "factor": 2.5})
 
 
 def test_load_transform_unknown_builtin_kind_raises():
@@ -1185,26 +1209,28 @@ def test_load_transform_builtin_validates_fields():
 
 
 @pytest.mark.parametrize(
-    ("transform", "kind"),
+    ("transform", "key", "name"),
     [
         (
             AveragingKernel(levels=[0.0, 1000.0], values=[0.2, 0.8], coordinate="pres"),
+            "kind",
             "averaging_kernel",
         ),
-        (PressureWeighting(surface_pressure=900.0), "pressure_weighting"),
+        (PressureWeighting(surface_pressure=900.0), "kind", "pressure_weighting"),
         (
             FirstOrderLifetime(lifetime_hours=2.0),
+            "kind",
             "first_order_lifetime",
         ),
-        (DryDeposition(velocity=0.01), "dry_deposition"),
-        (ScaleWeight(factor=1.5), SCALE_WEIGHT_KIND),
+        (DryDeposition(velocity=0.01), "kind", "dry_deposition"),
+        (ScaleWeight(factor=1.5), "class", SCALE_WEIGHT_KIND),
     ],
     ids=["ak", "pwf", "lifetime", "dry_deposition", "user_pydantic"],
 )
-def test_dump_transform_round_trips(transform, kind):
+def test_dump_transform_round_trips(transform, key, name):
     dumped = dump_transform(transform)
-    assert dumped["kind"] == kind
-    assert next(iter(dumped)) == "kind"
+    assert dumped[key] == name
+    assert next(iter(dumped)) == key
     assert load_transform(dumped) == transform
 
 
@@ -1224,15 +1250,15 @@ def test_dump_transform_builtin_contents():
     }
 
 
-def test_dump_transform_user_pydantic_uses_dotted_path():
+def test_dump_transform_user_pydantic_is_named_by_class():
     assert dump_transform(ScaleWeight(factor=1.5)) == {
-        "kind": SCALE_WEIGHT_KIND,
+        "class": SCALE_WEIGHT_KIND,
         "factor": 1.5,
     }
 
 
 def test_dump_transform_returns_a_mapping_unchanged():
-    spec = {"kind": MISSING_KIND, "levels": [0.0]}
+    spec = {"class": MISSING_KIND, "levels": [0.0]}
     assert dump_transform(spec) == spec
 
 
