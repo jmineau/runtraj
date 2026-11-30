@@ -134,7 +134,7 @@ def job_script(
         "job-name": f"runtraj-{_project_slug(project.directory)}",
         # At most n_workers tasks at once; Slurm starts the next as one ends.
         "array": f"0-{n_tasks - 1}"
-        + (f"%{slurm.n_workers}" if slurm.n_workers < n_tasks else ""),
+        + (f"%{slurm.workers}" if slurm.workers < n_tasks else ""),
         "cpus-per-task": slurm.cpus,
         "time": slurm.time,
         "mem": slurm.mem,

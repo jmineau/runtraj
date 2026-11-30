@@ -606,7 +606,7 @@ def test_run_on_slurm_submits_and_waits(tmp_path, monkeypatch):
     project = _project(
         tmp_path,
         [_release(12)],
-        execution={"backend": "slurm", "slurm": {"time": "01:00:00"}},
+        execution={"backend": "slurm", "slurm": {"n_workers": 1, "time": "01:00:00"}},
     )
     submitted, waited, slept = [], [], []
 

@@ -53,7 +53,7 @@ def _write_minimal_config(tmp_path):
     cfg = make_project_config(
         tmp_path,
         # Local, with the time limit a Slurm run of it needs.
-        execution={"slurm": {"time": "01:00:00"}},
+        execution={"slurm": {"n_workers": 1, "time": "01:00:00"}},
     )
     cfg.to_yaml(tmp_path / "config.yaml")
     (tmp_path / "releases.csv").write_text(
@@ -87,7 +87,7 @@ def _project(
         mets={"hrrr": met},
         models={"hysplit": {"n_hours": -3}},
         output=str(tmp_path / "out"),
-        execution={"slurm": {"time": "01:00:00"}},
+        execution={"slurm": {"n_workers": 1, "time": "01:00:00"}},
         **settings,
     )
 
@@ -645,7 +645,7 @@ def test_run_takes_its_execution_settings_from_a_file(tmp_path, calls):
 def test_an_execution_file_keeps_an_unquoted_time_as_text(tmp_path, calls):
     project = _project(tmp_path)
     settings = tmp_path / "execution.yaml"
-    settings.write_text("backend: slurm\nslurm:\n  time: 12:00:00\n")
+    settings.write_text("backend: slurm\nslurm:\n  n_workers: 1\n  time: 12:00:00\n")
     calls.states = ["complete"]
 
     result = _run(project, "--execution", settings)

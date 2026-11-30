@@ -188,7 +188,8 @@ def test_an_unquoted_clock_time_stays_text(text, key):
     """``time: 12:00:00`` is 12 hours, not the base-60 integer 43200 (30 days)."""
     block, setting = key.split(".")
     raw = yaml.load(
-        f"backend: {block}\n{block}:\n  {setting}: {text}\n", Loader=_UniqueKeyLoader
+        f"backend: {block}\n{block}:\n  n_workers: 1\n  {setting}: {text}\n",
+        Loader=_UniqueKeyLoader,
     )
     value = getattr(getattr(ExecutionConfig.model_validate(raw), block), setting)
     assert value == text.strip("'")
@@ -232,7 +233,7 @@ def test_execution_defaults_to_one_local_process(tmp_path):
         variants={"hrrr": {}},
     ).execution
     assert (execution.backend, execution.cpus) == ("local", 1)
-    assert (execution.slurm.n_workers, execution.slurm.cpus) == (1, 1)
+    assert (execution.slurm.n_workers, execution.slurm.cpus) == (None, 1)
     assert (
         "execution:"
         not in ProjectConfig(

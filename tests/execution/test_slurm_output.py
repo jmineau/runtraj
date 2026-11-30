@@ -68,7 +68,7 @@ def test_a_job_that_was_not_preempted_does_not_look_preempted_to_the_script(tmp_
     project = _project_at(tmp_path / "proj", output=tmp_path / "out")
     script = job_script(
         project,
-        ExecutionConfig(backend="slurm", slurm={"time": "01:00:00"}),
+        ExecutionConfig(backend="slurm", slurm={"n_workers": 1, "time": "01:00:00"}),
         tmp_path,
         2,
     )
