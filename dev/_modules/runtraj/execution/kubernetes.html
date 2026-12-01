@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=41ab76ec"></script>
+    <script src="../../../_static/documentation_options.js?v=1fcccac6"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev9+g7017a650a" />
+  <meta name="docsearch:version" content="0.1.0a9.dev10+g735c2bbb9" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -519,6 +519,9 @@
 <span class="c1">#: The group that owns the pods' volumes, so a new volume, which a cloud</span>
 <span class="c1">#: makes owned by root, is writable by an image that runs as another user.</span>
 <span class="n">FS_GROUP</span> <span class="o">=</span> <span class="mi">10001</span>
+<span class="c1">#: The most a pod's ``emptyDir`` scratch disk may hold; a pod that writes more</span>
+<span class="c1">#: is evicted, instead of filling its node's disk for the other pods on it.</span>
+<span class="n">SCRATCH_SIZE</span> <span class="o">=</span> <span class="s2">"20Gi"</span>
 <span class="c1">#: The name of the container that runs ``runtraj``.</span>
 <span class="n">CONTAINER</span> <span class="o">=</span> <span class="s2">"runtraj"</span>
 <span class="c1">#: When a schedule's pod starts: 15 minutes past each hour, in UTC.</span>
@@ -637,8 +640,10 @@
 
 <span class="sd">    Each pod gets the resources, volumes, secrets and service account of</span>
 <span class="sd">    *execution*'s ``kubernetes`` block, an ``emptyDir`` at :data:`SCRATCH`</span>
-<span class="sd">    as its ``TMPDIR`` and one thread per worker (``OMP_NUM_THREADS=1``).</span>
-<span class="sd">    The exit code rules are in this module's docstring.</span>
+<span class="sd">    of at most :data:`SCRATCH_SIZE` as its ``TMPDIR`` and one thread per</span>
+<span class="sd">    worker (``OMP_NUM_THREADS=1``), and the settings the "restricted" Pod</span>
+<span class="sd">    Security Standard asks for. The exit code rules are in this module's</span>
+<span class="sd">    docstring.</span>
 <span class="sd">    """</span>
     <span class="n">kube</span> <span class="o">=</span> <span class="n">execution</span><span class="o">.</span><span class="n">kubernetes</span>
     <span class="k">if</span> <span class="n">kube</span><span class="o">.</span><span class="n">image</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -656,6 +661,11 @@
             <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"OMP_NUM_THREADS"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="s2">"1"</span><span class="p">},</span>
         <span class="p">],</span>
         <span class="s2">"resources"</span><span class="p">:</span> <span class="n">resources</span><span class="p">,</span>
+        <span class="c1"># What the "restricted" Pod Security Standard asks of a container.</span>
+        <span class="s2">"securityContext"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"allowPrivilegeEscalation"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+            <span class="s2">"capabilities"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"drop"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"ALL"</span><span class="p">]},</span>
+        <span class="p">},</span>
         <span class="s2">"volumeMounts"</span><span class="p">:</span> <span class="p">[{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"scratch"</span><span class="p">,</span> <span class="s2">"mountPath"</span><span class="p">:</span> <span class="n">SCRATCH</span><span class="p">}]</span>
         <span class="o">+</span> <span class="p">[</span>
             <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"volume-</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"mountPath"</span><span class="p">:</span> <span class="n">v</span><span class="o">.</span><span class="n">mount_path</span><span class="p">,</span> <span class="s2">"readOnly"</span><span class="p">:</span> <span class="n">v</span><span class="o">.</span><span class="n">read_only</span><span class="p">}</span>
@@ -670,7 +680,7 @@
     <span class="n">pod</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
         <span class="s2">"restartPolicy"</span><span class="p">:</span> <span class="s2">"Never"</span><span class="p">,</span>
         <span class="s2">"containers"</span><span class="p">:</span> <span class="p">[</span><span class="n">container</span><span class="p">],</span>
-        <span class="s2">"volumes"</span><span class="p">:</span> <span class="p">[{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"scratch"</span><span class="p">,</span> <span class="s2">"emptyDir"</span><span class="p">:</span> <span class="p">{}}]</span>
+        <span class="s2">"volumes"</span><span class="p">:</span> <span class="p">[{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"scratch"</span><span class="p">,</span> <span class="s2">"emptyDir"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"sizeLimit"</span><span class="p">:</span> <span class="n">SCRATCH_SIZE</span><span class="p">}}]</span>
         <span class="o">+</span> <span class="p">[</span>
             <span class="p">{</span>
                 <span class="s2">"name"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"volume-</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
@@ -679,10 +689,14 @@
             <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">kube</span><span class="o">.</span><span class="n">volumes</span><span class="p">)</span>
         <span class="p">],</span>
         <span class="c1"># The volume is given to FS_GROUP once (OnRootMismatch), not on</span>
-        <span class="c1"># every pod start, which would walk a whole met archive.</span>
+        <span class="c1"># every pod start, which would walk a whole met archive. The rest is</span>
+        <span class="c1"># what the "restricted" Pod Security Standard asks of a pod; the</span>
+        <span class="c1"># image must run as a non-root user with a numeric ``USER``.</span>
         <span class="s2">"securityContext"</span><span class="p">:</span> <span class="p">{</span>
             <span class="s2">"fsGroup"</span><span class="p">:</span> <span class="n">FS_GROUP</span><span class="p">,</span>
             <span class="s2">"fsGroupChangePolicy"</span><span class="p">:</span> <span class="s2">"OnRootMismatch"</span><span class="p">,</span>
+            <span class="s2">"runAsNonRoot"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+            <span class="s2">"seccompProfile"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"RuntimeDefault"</span><span class="p">},</span>
         <span class="p">},</span>
     <span class="p">}</span>
     <span class="k">if</span> <span class="n">kube</span><span class="o">.</span><span class="n">service_account</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -1295,6 +1309,7 @@
     <span class="s2">"RETRIES"</span><span class="p">,</span>
     <span class="s2">"SCHEDULE"</span><span class="p">,</span>
     <span class="s2">"SCRATCH"</span><span class="p">,</span>
+    <span class="s2">"SCRATCH_SIZE"</span><span class="p">,</span>
     <span class="s2">"TICK_DEADLINE"</span><span class="p">,</span>
     <span class="s2">"cron_job_manifest"</span><span class="p">,</span>
     <span class="s2">"count_indexes"</span><span class="p">,</span>

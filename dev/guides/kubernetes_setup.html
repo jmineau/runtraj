@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=41ab76ec"></script>
+    <script src="../_static/documentation_options.js?v=1fcccac6"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev9+g7017a650a" />
+  <meta name="docsearch:version" content="0.1.0a9.dev10+g735c2bbb9" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -533,7 +533,10 @@ an S3 one. <code class="docutils literal notranslate"><span class="pre">tini</sp
 <code class="docutils literal notranslate"><span class="pre">runtraj</span></code> (which exits with 3 and is retried) and reaps the finished
 HYSPLIT processes. The image runs as user 10001 rather than root, the group
 runtraj gives the pods’ volumes (<code class="docutils literal notranslate"><span class="pre">fsGroup</span></code>), so a new volume is writable
-without further setup. Add the package of each stage your project names, and pin the
+without further setup. The pods meet the “restricted” Pod Security Standard
+that some clusters enforce (<code class="docutils literal notranslate"><span class="pre">runAsNonRoot</span></code>, no privilege escalation, no
+capabilities, the runtime’s default seccomp profile), so the image must run
+as a non-root user given by number (<code class="docutils literal notranslate"><span class="pre">USER</span> <span class="pre">10001</span></code>, not a name). Add the package of each stage your project names, and pin the
 versions you ran with. Then build it, and push it to a registry the cluster
 can pull from:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>us-central1-docker.pkg.dev/my-project/runs/runtraj-hysplit:1<span class="w"> </span>.

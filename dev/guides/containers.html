@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=41ab76ec"></script>
+    <script src="../_static/documentation_options.js?v=1fcccac6"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev9+g7017a650a" />
+  <meta name="docsearch:version" content="0.1.0a9.dev10+g735c2bbb9" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -580,7 +580,9 @@ ending with a letter or digit); and each volume’s <code class="docutils litera
 <code class="docutils literal notranslate"><span class="pre">:</span></code> (set <code class="docutils literal notranslate"><span class="pre">read_only</span></code> rather than writing <code class="docutils literal notranslate"><span class="pre">/met:ro</span></code>), is not <code class="docutils literal notranslate"><span class="pre">/</span></code> or
 <code class="docutils literal notranslate"><span class="pre">/scratch</span></code>, and is not another volume’s.</p>
 <p>Each pod gets an <code class="docutils literal notranslate"><span class="pre">emptyDir</span></code> at <code class="docutils literal notranslate"><span class="pre">/scratch</span></code> as its <code class="docutils literal notranslate"><span class="pre">TMPDIR</span></code>, where its
-copy of the inputs and its workdirs go, and one thread per worker. The Job
+copy of the inputs and its workdirs go, limited to 20 GiB so that a pod
+cannot fill its node’s disk (it is evicted instead; a met that large goes
+on a volume), and one thread per worker. The Job
 retries a pod from its exit code (<a class="reference internal" href="any_scheduler.html#exit-codes"><span class="std std-ref">Exit codes</span></a>): 3 is retried up to
 three times per task, 1 and 4 fail that task only, 2 fails the whole Job,
 and a pod evicted or preempted is retried without counting. Each pod is

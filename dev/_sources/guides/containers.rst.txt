@@ -92,7 +92,9 @@ ending with a letter or digit); and each volume's ``mount_path`` has no
 ``/scratch``, and is not another volume's.
 
 Each pod gets an ``emptyDir`` at ``/scratch`` as its ``TMPDIR``, where its
-copy of the inputs and its workdirs go, and one thread per worker. The Job
+copy of the inputs and its workdirs go, limited to 20 GiB so that a pod
+cannot fill its node's disk (it is evicted instead; a met that large goes
+on a volume), and one thread per worker. The Job
 retries a pod from its exit code (:ref:`exit-codes`): 3 is retried up to
 three times per task, 1 and 4 fail that task only, 2 fails the whole Job,
 and a pod evicted or preempted is retried without counting. Each pod is
