@@ -174,8 +174,9 @@ def write_concentration(
     """
     Write a concentration result to a NetCDF file that :func:`read_concentration` reads alone.
 
-    Each grid is a group of the file. The release id, the run's settings
-    and the met files go in the file's attributes, with *metadata*, such as
+    Each grid is a group of the file. The release id, the release itself
+    (as JSON, as a particle file records it), the run's settings and the met
+    files go in the file's attributes, with *metadata*, such as
     the settings hash.
 
     Parameters
@@ -204,6 +205,7 @@ def write_concentration(
     tree = result.copy()
     tree.attrs = {
         "release": str(release.id),
+        "runtraj:release": release.to_json(),
         "runtraj:settings": json.dumps(dict(settings)),
         "runtraj:met_files": json.dumps([str(p) for p in met_files]),
         **{k.decode(): v.decode() for k, v in (metadata or {}).items()},
@@ -233,7 +235,9 @@ def read_concentration(path: str | Path | UPath) -> xr.DataTree:
 
     The whole file is read into memory, so the file is closed when this
     returns. Its attributes say which release and settings it is of
-    (``release``, ``runtraj:settings``, ``runtraj:met_files``).
+    (``release``, ``runtraj:release``, ``runtraj:settings``,
+    ``runtraj:met_files``); ``Release.from_json(tree.attrs["runtraj:release"])``
+    gives the release back, which its id cannot do for a multipoint release.
 
     Raises
     ------
