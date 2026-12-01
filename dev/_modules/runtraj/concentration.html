@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=1fcccac6"></script>
+    <script src="../../_static/documentation_options.js?v=bcf688ad"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev10+g735c2bbb9" />
+  <meta name="docsearch:version" content="0.1.0a9.dev11+g93bda3b6d" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -632,8 +632,9 @@
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Write a concentration result to a NetCDF file that :func:`read_concentration` reads alone.</span>
 
-<span class="sd">    Each grid is a group of the file. The release id, the run's settings</span>
-<span class="sd">    and the met files go in the file's attributes, with *metadata*, such as</span>
+<span class="sd">    Each grid is a group of the file. The release id, the release itself</span>
+<span class="sd">    (as JSON, as a particle file records it), the run's settings and the met</span>
+<span class="sd">    files go in the file's attributes, with *metadata*, such as</span>
 <span class="sd">    the settings hash.</span>
 
 <span class="sd">    Parameters</span>
@@ -662,6 +663,7 @@
     <span class="n">tree</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
     <span class="n">tree</span><span class="o">.</span><span class="n">attrs</span> <span class="o">=</span> <span class="p">{</span>
         <span class="s2">"release"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">release</span><span class="o">.</span><span class="n">id</span><span class="p">),</span>
+        <span class="s2">"runtraj:release"</span><span class="p">:</span> <span class="n">release</span><span class="o">.</span><span class="n">to_json</span><span class="p">(),</span>
         <span class="s2">"runtraj:settings"</span><span class="p">:</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">settings</span><span class="p">)),</span>
         <span class="s2">"runtraj:met_files"</span><span class="p">:</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">met_files</span><span class="p">]),</span>
         <span class="o">**</span><span class="p">{</span><span class="n">k</span><span class="o">.</span><span class="n">decode</span><span class="p">():</span> <span class="n">v</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="p">(</span><span class="n">metadata</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">items</span><span class="p">()},</span>
@@ -694,7 +696,9 @@
 
 <span class="sd">    The whole file is read into memory, so the file is closed when this</span>
 <span class="sd">    returns. Its attributes say which release and settings it is of</span>
-<span class="sd">    (``release``, ``runtraj:settings``, ``runtraj:met_files``).</span>
+<span class="sd">    (``release``, ``runtraj:release``, ``runtraj:settings``,</span>
+<span class="sd">    ``runtraj:met_files``); ``Release.from_json(tree.attrs["runtraj:release"])``</span>
+<span class="sd">    gives the release back, which its id cannot do for a multipoint release.</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>

@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=1fcccac6"></script>
+    <script src="../../_static/documentation_options.js?v=bcf688ad"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev10+g735c2bbb9" />
+  <meta name="docsearch:version" content="0.1.0a9.dev11+g93bda3b6d" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1016,8 +1016,9 @@
 <dt class="sig sig-object py" id="runtraj.concentration.write_concentration">
 <span class="sig-prename descclassname"><span class="pre">runtraj.concentration.</span></span><span class="sig-name descname"><span class="pre">write_concentration</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">result</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">release</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">settings</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">met_files</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metadata</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/runtraj/concentration.html#write_concentration"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#runtraj.concentration.write_concentration" title="Link to this definition">#</a></dt>
 <dd><p>Write a concentration result to a NetCDF file that <a class="reference internal" href="runtraj.concentration.read_concentration.html#runtraj.concentration.read_concentration" title="runtraj.concentration.read_concentration"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_concentration()</span></code></a> reads alone.</p>
-<p>Each grid is a group of the file. The release id, the run’s settings
-and the met files go in the file’s attributes, with <em>metadata</em>, such as
+<p>Each grid is a group of the file. The release id, the release itself
+(as JSON, as a particle file records it), the run’s settings and the met
+files go in the file’s attributes, with <em>metadata</em>, such as
 the settings hash.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>

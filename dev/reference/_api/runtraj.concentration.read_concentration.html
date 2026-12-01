@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=1fcccac6"></script>
+    <script src="../../_static/documentation_options.js?v=bcf688ad"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev10+g735c2bbb9" />
+  <meta name="docsearch:version" content="0.1.0a9.dev11+g93bda3b6d" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1018,7 +1018,9 @@
 <dd><p>Read a concentration file <a class="reference internal" href="runtraj.concentration.write_concentration.html#runtraj.concentration.write_concentration" title="runtraj.concentration.write_concentration"><code class="xref py py-func docutils literal notranslate"><span class="pre">write_concentration()</span></code></a> wrote.</p>
 <p>The whole file is read into memory, so the file is closed when this
 returns. Its attributes say which release and settings it is of
-(<code class="docutils literal notranslate"><span class="pre">release</span></code>, <code class="docutils literal notranslate"><span class="pre">runtraj:settings</span></code>, <code class="docutils literal notranslate"><span class="pre">runtraj:met_files</span></code>).</p>
+(<code class="docutils literal notranslate"><span class="pre">release</span></code>, <code class="docutils literal notranslate"><span class="pre">runtraj:release</span></code>, <code class="docutils literal notranslate"><span class="pre">runtraj:settings</span></code>,
+<code class="docutils literal notranslate"><span class="pre">runtraj:met_files</span></code>); <code class="docutils literal notranslate"><span class="pre">Release.from_json(tree.attrs[&quot;runtraj:release&quot;])</span></code>
+gives the release back, which its id cannot do for a multipoint release.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
