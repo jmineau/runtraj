@@ -41,7 +41,10 @@ an S3 one. ``tini`` runs as process 1, passes Kubernetes' stop signal on to
 ``runtraj`` (which exits with 3 and is retried) and reaps the finished
 HYSPLIT processes. The image runs as user 10001 rather than root, the group
 runtraj gives the pods' volumes (``fsGroup``), so a new volume is writable
-without further setup. Add the package of each stage your project names, and pin the
+without further setup. The pods meet the "restricted" Pod Security Standard
+that some clusters enforce (``runAsNonRoot``, no privilege escalation, no
+capabilities, the runtime's default seccomp profile), so the image must run
+as a non-root user given by number (``USER 10001``, not a name). Add the package of each stage your project names, and pin the
 versions you ran with. Then build it, and push it to a registry the cluster
 can pull from:
 

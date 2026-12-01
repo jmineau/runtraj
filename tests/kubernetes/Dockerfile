@@ -10,3 +10,7 @@ RUN pip install --no-cache-dir /tmp/dist/*.whl s3fs && rm -rf /tmp/dist
 COPY replay/ /opt/replay/
 COPY hysplit/ /opt/hysplit/
 ENV PATH=/opt/hysplit/exec:$PATH
+# A pod must run as a non-root user (numeric), as the namespace enforces the
+# "restricted" Pod Security Standard (.github/workflows/kubernetes.yml).
+RUN useradd --create-home --uid 10001 runtraj
+USER 10001

@@ -69,6 +69,9 @@ PROJECT_ANNOTATION = "runtraj/project-url"
 #: The group that owns the pods' volumes, so a new volume, which a cloud
 #: makes owned by root, is writable by an image that runs as another user.
 FS_GROUP = 10001
+#: The most a pod's ``emptyDir`` scratch disk may hold; a pod that writes more
+#: is evicted, instead of filling its node's disk for the other pods on it.
+SCRATCH_SIZE = "20Gi"
 #: The name of the container that runs ``runtraj``.
 CONTAINER = "runtraj"
 #: When a schedule's pod starts: 15 minutes past each hour, in UTC.
@@ -187,8 +190,10 @@ def _job_spec(
 
     Each pod gets the resources, volumes, secrets and service account of
     *execution*'s ``kubernetes`` block, an ``emptyDir`` at :data:`SCRATCH`
-    as its ``TMPDIR`` and one thread per worker (``OMP_NUM_THREADS=1``).
-    The exit code rules are in this module's docstring.
+    of at most :data:`SCRATCH_SIZE` as its ``TMPDIR`` and one thread per
+    worker (``OMP_NUM_THREADS=1``), and the settings the "restricted" Pod
+    Security Standard asks for. The exit code rules are in this module's
+    docstring.
     """
     kube = execution.kubernetes
     if kube.image is None:
@@ -206,6 +211,11 @@ def _job_spec(
             {"name": "OMP_NUM_THREADS", "value": "1"},
         ],
         "resources": resources,
+        # What the "restricted" Pod Security Standard asks of a container.
+        "securityContext": {
+            "allowPrivilegeEscalation": False,
+            "capabilities": {"drop": ["ALL"]},
+        },
         "volumeMounts": [{"name": "scratch", "mountPath": SCRATCH}]
         + [
             {"name": f"volume-{i}", "mountPath": v.mount_path, "readOnly": v.read_only}
@@ -220,7 +230,7 @@ def _job_spec(
     pod: dict[str, Any] = {
         "restartPolicy": "Never",
         "containers": [container],
-        "volumes": [{"name": "scratch", "emptyDir": {}}]
+        "volumes": [{"name": "scratch", "emptyDir": {"sizeLimit": SCRATCH_SIZE}}]
         + [
             {
                 "name": f"volume-{i}",
@@ -229,10 +239,14 @@ def _job_spec(
             for i, v in enumerate(kube.volumes)
         ],
         # The volume is given to FS_GROUP once (OnRootMismatch), not on
-        # every pod start, which would walk a whole met archive.
+        # every pod start, which would walk a whole met archive. The rest is
+        # what the "restricted" Pod Security Standard asks of a pod; the
+        # image must run as a non-root user with a numeric ``USER``.
         "securityContext": {
             "fsGroup": FS_GROUP,
             "fsGroupChangePolicy": "OnRootMismatch",
+            "runAsNonRoot": True,
+            "seccompProfile": {"type": "RuntimeDefault"},
         },
     }
     if kube.service_account is not None:
@@ -812,6 +826,7 @@ __all__ = [
     "RETRIES",
     "SCHEDULE",
     "SCRATCH",
+    "SCRATCH_SIZE",
     "TICK_DEADLINE",
     "cron_job_manifest",
     "count_indexes",
