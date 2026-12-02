@@ -10,9 +10,11 @@ from arlmet.archives import HRRRArchive
 from typer.testing import CliRunner
 
 from runtraj import models
+from runtraj.cli import app
 from runtraj.models.hysplit import HysplitMetConfig, Met
 from runtraj.project import Project
 from tests.fixtures.factories import blocks
+from tests.fixtures.output import fake_particles
 
 from .fixtures.factories import (
     make_met_config,
@@ -321,3 +323,187 @@ def test_met_fetch_errors_other_than_a_missing_file_are_not_swallowed(
 # ---------------------------------------------------------------------------
 # runtraj fetch
 # ---------------------------------------------------------------------------
+
+
+def _finish(project: Project, release) -> None:
+    """Write particles for *release*, which completes its simulation."""
+    sim = project.simulation(release.id, "hrrr")
+    project.output.write_result(sim.variant, release, fake_particles(release), [])
+
+
+def _fetch(project: Project, *args):
+    """Run ``runtraj fetch`` on *project*."""
+    return runner.invoke(app, ["fetch", str(project.directory), *map(str, args)])
+
+
+def test_fetch_prints_the_files_and_exits_with_0(tmp_path, archive):
+    project = _project(tmp_path, RELEASES, n_hours=-6)
+
+    result = _fetch(project)
+
+    assert result.exit_code == 0, result.output
+    assert "Met hrrr: 7 files ready" in result.output
+    assert len(archive.downloaded) == 7
+
+
+def test_fetch_exits_with_1_when_a_file_could_not_be_had(tmp_path, archive):
+    project = _project(tmp_path, RELEASES, n_hours=-6)
+    archive.missing = {"20240709"}
+
+    result = _fetch(project)
+
+    assert result.exit_code == 1
+    assert "Met hrrr: 5 files ready" in result.output
+    assert "could not get the files for these times" in result.output
+    assert "2024-07-08 19:00 to 2024-07-09 01:00" in result.output
+
+
+def _s3_answer(status, code):
+    """Return what s3fs raises for S3's answer with this status and error code."""
+    translate = pytest.importorskip("s3fs.errors").translate_boto_error
+    botocore = pytest.importorskip("botocore.exceptions")
+    answer = {"ResponseMetadata": {"HTTPStatusCode": status}, "Error": {"Code": code}}
+    return translate(botocore.ClientError(answer, "GetObject"))
+
+
+def _botocore(name):
+    """Return botocore's error of this name, as a failed connection raises it."""
+    return getattr(pytest.importorskip("botocore.exceptions"), name)(endpoint_url="u")
+
+
+def _http_failed(status):
+    """Return what fsspec's HTTP filesystem raises for any failure: ``FileNotFoundError``, from the error."""
+    answered = RuntimeError("the server answered")
+    answered.status = status
+    error = FileNotFoundError("http://archive/file")
+    error.__cause__ = answered
+    return error
+
+
+@pytest.mark.parametrize(
+    ("make_error", "code"),
+    [
+        # The archive does not have the file: a retry would not help.
+        pytest.param(lambda: _s3_answer(404, "NoSuchKey"), 1, id="NoSuchKey 404"),
+        pytest.param(lambda: _http_failed(404), 1, id="http 404"),
+        pytest.param(lambda: FileNotFoundError("gone"), 1, id="file not found"),
+        # The archive is busy or the connection failed: run it again.
+        pytest.param(lambda: _s3_answer(503, "SlowDown"), 3, id="SlowDown 503"),
+        pytest.param(
+            lambda: _s3_answer(500, "InternalError"), 3, id="InternalError 500"
+        ),
+        pytest.param(lambda: _http_failed(503), 3, id="http 503"),
+        pytest.param(lambda: _http_failed(429), 3, id="http 429"),
+        pytest.param(lambda: ConnectionResetError("reset"), 3, id="reset"),
+        pytest.param(lambda: _botocore("ReadTimeoutError"), 3, id="read timeout"),
+        pytest.param(lambda: _botocore("ConnectTimeoutError"), 3, id="connect timeout"),
+        pytest.param(lambda: _botocore("EndpointConnectionError"), 3, id="refused"),
+        # Anything else is not "the file is missing": the command group sorts it.
+        pytest.param(lambda: PermissionError("denied"), 4, id="denied"),
+        pytest.param(lambda: _s3_answer(403, "AccessDenied"), 4, id="AccessDenied 403"),
+    ],
+)
+def test_fetch_exits_with_1_only_for_a_file_the_archive_lacks(
+    tmp_path, archive, make_error, code
+):
+    project = _project(tmp_path, RELEASES[:1])
+    archive.error = make_error()
+
+    result = _fetch(project)
+
+    assert result.exit_code == code, result.output
+    if code == 1:
+        assert "could not get the files for these times" in result.output
+
+
+def test_a_busy_archive_stops_a_fetch_at_the_first_window(tmp_path, archive):
+    """A throttled archive is asked once, not once for each window."""
+    project = _project(tmp_path, RELEASES, n_hours=-6)
+    archive.error = _s3_answer(503, "SlowDown")
+
+    result = _fetch(project)
+
+    assert result.exit_code == 3
+    assert len(archive.requests) == 1
+
+
+def test_fetch_exits_with_2_for_a_met_it_cannot_read(tmp_path):
+    project = Project.init(
+        tmp_path / "proj",
+        releases=[_release(2, 3)],
+        **blocks(
+            mets={"hrrr": make_met_config(tmp_path / "met")},
+            n_hours=-3,
+            variants={"hrrr": {}},
+        ),
+    )
+    (tmp_path / "met" / "header.arl").unlink()
+
+    assert _fetch(project).exit_code == 2
+
+
+def test_fetch_exits_with_2_for_a_directory_that_is_not_a_project(tmp_path):
+    assert runner.invoke(app, ["fetch", str(tmp_path)]).exit_code == 2
+
+
+def test_fetch_exits_with_3_when_interrupted(tmp_path, monkeypatch):
+    project = _project(tmp_path, RELEASES[:1])
+
+    def interrupt(self, sel=None, **_):
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(Project, "fetch", interrupt)
+
+    result = _fetch(project)
+
+    assert result.exit_code == 3
+    assert "Interrupted" in result.output
+
+
+def test_fetch_uses_the_output_directory_it_is_given(tmp_path, archive):
+    project = _project(tmp_path, RELEASES[:1])
+    other = tmp_path / "other_output"
+    _finish(project, RELEASES[0])  # finished in the project's own output
+
+    assert "No unfinished simulation" in _fetch(project).output
+    result = _fetch(project, "--output", other)
+
+    assert result.exit_code == 0, result.output
+    assert "ready" in result.output  # nothing is finished in the other one
+
+
+def test_fetch_gets_only_the_releases_it_is_given(tmp_path, archive):
+    project = _project(tmp_path, RELEASES, n_hours=-6)
+    ids = tmp_path / "ids.txt"
+    ids.write_text(RELEASES[-1].id + "\n")
+
+    result = _fetch(project, "--releases", ids)
+
+    assert result.exit_code == 0, result.output
+    assert "releases=1" in result.output
+    assert len(archive.downloaded) == 2  # 8 July 18-23 and 9 July 00-05
+    assert not any("20240702" in name for name in archive.downloaded)
+
+
+def test_fetch_reads_a_submissions_releases_parquet(tmp_path, archive):
+    """The fetch job of ``runtraj submit`` reads the rows the array reads."""
+    project = _project(tmp_path, RELEASES, n_hours=-6)
+    parquet = tmp_path / "releases.parquet"
+    project._rows_of([RELEASES[-1].id]).to_parquet(parquet, index=False)
+
+    result = _fetch(project, "--releases", parquet)
+
+    assert result.exit_code == 0, result.output
+    assert len(archive.downloaded) == 2
+
+
+def test_fetch_no_skip_fetches_for_runs_whose_particles_exist(tmp_path, archive):
+    project = _project(tmp_path, RELEASES, n_hours=-6)
+    for release in RELEASES:
+        _finish(project, release)
+
+    assert _fetch(project).exit_code == 0
+    assert archive.downloaded == []
+    result = _fetch(project, "--no-skip")
+    assert result.exit_code == 0, result.output
+    assert archive.downloaded
