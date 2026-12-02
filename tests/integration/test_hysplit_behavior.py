@@ -71,12 +71,12 @@ def test_the_dswf_runtraj_writes_is_filled(tmp_path, met_dir, hysplit_build, req
 def test_a_lower_case_dswf_gives_the_column_of_upper_case(
     tmp_path, met_dir, hysplit_build, request
 ):
-    # From 5.2.0 hycs_std turns on the flux by a case-sensitive comparison
-    # with 'DSWF', so runtraj writes it in upper case.
+    # From 5.2.0 to 5.4.2 hycs_std turns on the flux by a case-sensitive
+    # comparison with 'DSWF', so runtraj writes it in upper case.
     request.applymarker(
         pytest.mark.xfail(
-            since(hysplit_build, (5, 2, 0)),
-            reason="HYSPLIT 5.2.0 and later fill dswf only for 'DSWF'",
+            since(hysplit_build, (5, 2, 0)) and hysplit_build != "dev",
+            reason="HYSPLIT 5.2.0 to 5.4.2 fill dswf only for 'DSWF'",
             strict=True,
         )
     )
@@ -128,12 +128,12 @@ def test_the_wind_falls_to_zero_below_the_first_level(
     tmp_path, met_dir, hysplit_build, request
 ):
     # Up to 5.2.3 a particle below the first internal level (10 m here) gets
-    # the level-1 wind scaled down to 0 at the ground; from 5.3.0 it gets the
-    # full level-1 wind.
+    # the level-1 wind scaled down to 0 at the ground; from 5.3.0 to 5.4.2 it
+    # gets the full level-1 wind.
     request.applymarker(
         pytest.mark.xfail(
-            since(hysplit_build, (5, 3, 0)),
-            reason="HYSPLIT 5.3.0 and later give the full level-1 wind below it",
+            since(hysplit_build, (5, 3, 0)) and hysplit_build != "dev",
+            reason="HYSPLIT 5.3.0 to 5.4.2 give the full level-1 wind below it",
             strict=True,
         )
     )

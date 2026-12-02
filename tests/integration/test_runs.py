@@ -250,7 +250,8 @@ def test_a_forward_column_run_ages_forward_and_keeps_each_particle_in_its_slab(
         numpar=100, krand=2, seed=7,
     )  # fmt: skip
 
-    assert (particles["age"] > 0).all()
+    # 0 is a release row, which HYSPLIT writes from 5.5.
+    assert (particles["age"] >= 0).all()
     assert particles["age"].max() == 7200  # seconds
     # A row's time is the release time plus its age.
     elapsed = (particles["time"] - pd.Timestamp(REFERENCE_TIME)) / pd.Timedelta("1s")
