@@ -13,15 +13,15 @@ from runtraj.models.hysplit.driver import run_hycs_std
 
 
 def _write_stand_in(workdir: Path) -> None:
-    """Write a ``hycs_std`` that writes ``started``, waits about 3 s, then writes ``finished``."""
+    """Write a ``hycs_std`` that writes ``started``, waits about 2 s, then writes ``finished``."""
     if sys.platform == "win32":
         (workdir / "hycs_std.cmd").write_text(
-            "@echo off\r\necho.>started\r\nping -n 4 127.0.0.1 >nul\r\necho.>finished\r\n",
+            "@echo off\r\necho.>started\r\nping -n 3 127.0.0.1 >nul\r\necho.>finished\r\n",
             newline="",
         )
         return
     exe = workdir / "hycs_std"
-    exe.write_text("#!/bin/sh\ntouch started\nsleep 3\ntouch finished\n")
+    exe.write_text("#!/bin/sh\ntouch started\nsleep 2\ntouch finished\n")
     exe.chmod(0o755)
 
 
@@ -42,7 +42,7 @@ def test_stopping_the_pool_ends_the_transport_model_its_worker_started(tmp_path)
     _wait_for_start(tmp_path)
 
     worker._stop_workers(executor)
-    time.sleep(5)  # longer than the stand-in waits
+    time.sleep(3)  # longer than the stand-in waits
 
     assert not (tmp_path / "finished").exists()
 
@@ -69,7 +69,7 @@ def test_a_worker_killed_outright_ends_the_transport_model_it_started(tmp_path):
 
     process.kill()  # SIGKILL; TerminateProcess on Windows
     process.join()
-    time.sleep(5)  # longer than the stand-in waits
+    time.sleep(3)  # longer than the stand-in waits
 
     assert not (tmp_path / "finished").exists()
 

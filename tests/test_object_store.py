@@ -13,16 +13,17 @@ import uuid
 
 import pytest
 
-pytest.importorskip("s3fs")
-moto_server = pytest.importorskip("moto.server")
+from runtraj.output import Output
 
-from runtraj.output import Output  # noqa: E402
-
-from ..fixtures.output import (  # noqa: E402
+from .fixtures.output import (
     VARIANT,
     release_at,
     write_one,
 )
+from .fixtures.platform import require
+
+require("s3fs")
+moto_server = require("moto.server")
 
 BUCKET = "runtraj-test"
 

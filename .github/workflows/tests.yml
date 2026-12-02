@@ -22,8 +22,15 @@ jobs:
       fail-fast: false
       matrix:
         # HYSPLIT runs on Linux, macOS and Windows. The unit tests need no hycs_std.
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest]
         python-version: ["3.11", "3.12", "3.13", "3.14"]
+        # What differs by system does not differ by Python version, and Linux runs all four:
+        # macOS and Windows run the oldest and the newest.
+        include:
+          - {os: macos-latest, python-version: "3.11"}
+          - {os: macos-latest, python-version: "3.14"}
+          - {os: windows-latest, python-version: "3.11"}
+          - {os: windows-latest, python-version: "3.14"}
     env:
       UV_NO_SYNC: "1"  # `just` recipes run in the environment synced below
     defaults:
@@ -47,10 +54,8 @@ jobs:
       - name: Unit tests
         run: uv run just cov
 
-      # A job that runs tests this one skips (say, one with optional extras
-      # installed) should upload its own coverage.xml the same way: Codecov merges
-      # the uploads, and a line run in either job counts as covered. Without it,
-      # the modules behind the extras show as untested.
+      # The integration job uploads its own coverage.xml the same way: Codecov merges
+      # the uploads, and a line run in either job counts as covered.
       - name: Upload coverage to Codecov
         if: ${{ matrix.os == 'ubuntu-latest' && matrix.python-version == '3.11' && !cancelled() }}
         uses: codecov/codecov-action@v7
@@ -160,7 +165,16 @@ jobs:
           RUNTRAJ_TEST_MET_DIR: ${{ github.workspace }}/tests/met_cache
         # One worker per core (4 on ubuntu-latest, 3 on macos-latest);
         # conftest.py groups the tests that share a HYSPLIT run.
-        run: uv run just test-replay ${{ matrix.hysplit }} -v
+        run: uv run just test-replay ${{ matrix.hysplit }} -v --cov --cov-report=xml
+
+      # The recorded runs cover code the unit tests do not (the HYSPLIT model, the
+      # concentration and trajectory readers); Codecov merges this upload with the unit one.
+      - name: Upload coverage to Codecov
+        if: ${{ matrix.os == 'ubuntu-latest' && matrix.hysplit == '5.4.2' && !cancelled() }}
+        uses: codecov/codecov-action@v7
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: coverage.xml
 
   package:
     name: Package smoke test

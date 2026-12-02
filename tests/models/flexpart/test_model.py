@@ -672,8 +672,8 @@ def test_run_on_windows_says_flexpart_does_not_run_there(checkout, era5, tmp_pat
         )
 
 
-#: A stand-in FLEXPART that says it started, waits about 3 s, then says it finished.
-SLOW = "#!/bin/sh\ntouch started\nsleep 3\ntouch finished\n"
+#: A stand-in FLEXPART that says it started, waits about 2 s, then says it finished.
+SLOW = "#!/bin/sh\ntouch started\nsleep 2\ntouch finished\n"
 
 
 def _run_slow_stand_in(root: str, workdir: str) -> None:
@@ -701,6 +701,6 @@ def test_a_worker_killed_outright_ends_the_flexpart_it_started(checkout, tmp_pat
 
     process.kill()
     process.join()
-    time.sleep(5)  # longer than the stand-in waits
+    time.sleep(3)  # longer than the stand-in waits
 
     assert not (workdir / "finished").exists()
