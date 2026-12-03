@@ -1254,7 +1254,7 @@ class Output:
         leave_out: Collection[str] = (),
     ) -> Path | UPath:
         """
-        Copy a run's working directory to :meth:`kept_workdir`, replacing an earlier copy.
+        Copy a run's working directory to :meth:`~runtraj.output.Output.kept_workdir`, replacing an earlier copy.
 
         A failed run's is kept, so CONTROL, SETUP.CFG, and the model's own
         output can be read after the job ends. The files named in

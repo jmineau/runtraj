@@ -397,22 +397,22 @@ class Release(BaseModel):
     # -- dicts -------------------------------------------------------------
 
     def to_dict(self) -> dict[str, Any]:
-        """Return this release as a plain dict that :meth:`from_dict` reads back."""
+        """Return this release as a plain dict that :meth:`~runtraj.Release.from_dict` reads back."""
         return self.model_dump(mode="json")
 
     def to_json(self) -> str:
-        """Return this release as JSON, as result files record it; :meth:`from_json` reads it back."""
+        """Return this release as JSON, as result files record it; :meth:`~runtraj.Release.from_json` reads it back."""
         return json.dumps(self.to_dict())
 
     @classmethod
     def from_json(cls, text: str | bytes) -> Release:
-        """Build a release from the JSON :meth:`to_json` wrote."""
+        """Build a release from the JSON :meth:`~runtraj.Release.to_json` wrote."""
         return cls.from_dict(json.loads(text))
 
     @classmethod
     def from_dict(cls, d: Mapping[str, Any]) -> Release:
         """
-        Build a release of the right type from a dict made by :meth:`to_dict`.
+        Build a release of the right type from a dict made by :meth:`~runtraj.Release.to_dict`.
 
         Raises
         ------

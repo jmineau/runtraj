@@ -43,7 +43,7 @@ The float columns, ``lon``, ``lat``, ``zagl``, and any others a model adds, are
 float32 or float64, as the transport model computed them, and a particle
 file stores them that way: HYSPLIT's are float64 (rounding positions
 to float32 can move a particle across a grid-cell edge), FLEXPART's float32.
-:func:`~runtraj.particles.read_particles` and
+:func:`~runtraj.read_particles` and
 :meth:`~runtraj.output.Output.table` give every float column back as
 float64, whatever a file stores, so a table does not depend on which
 file was read first; ``particle`` and ``age`` are int32 in a file and in a

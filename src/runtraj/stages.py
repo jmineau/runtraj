@@ -65,7 +65,7 @@ COLUMN_NAMES = frozenset(
     }
 )
 
-#: Names a stage may not take: those of :data:`COLUMN_NAMES`, and the output
+#: Names a stage may not take, those of ``COLUMN_NAMES`` and the output
 #: directory's own folders.
 RESERVED_NAMES = COLUMN_NAMES | {"logs", "scratch"}
 
@@ -144,7 +144,8 @@ class Stage(ABC, Generic[C]):
 
         Called once for each variant when a project reads its variants. This
         is where the stage reads the files its settings name, and where it
-        refuses a transport model whose particles it cannot use.
+        refuses a transport model whose particles it cannot use. Here
+        *config* is returned as it is.
 
         Parameters
         ----------
@@ -162,8 +163,6 @@ class Stage(ABC, Generic[C]):
         ValueError
             If the settings do not fit the model, or name a file that
             cannot be used.
-
-        Here *config* is returned as it is.
         """
         return config
 

@@ -1,7 +1,7 @@
 """
 The release table: one row per release point, as ``releases.csv`` holds it.
 
-:func:`release_rows` checks a table quickly, without building releases,
+``release_rows`` checks a table quickly, without building releases,
 and the functions here convert between tables, CSV files, and releases.
 """
 
@@ -142,7 +142,7 @@ def _refuse_misnamed_altitude_ref(frame: pd.DataFrame) -> None:
             )
 
 
-#: Columns :func:`release_rows` adds; a releases file may not use these names.
+#: Columns ``release_rows`` adds; a releases file may not use these names.
 ROW_COLUMNS = ("release", "kind", "location")
 
 
@@ -152,7 +152,7 @@ def release_rows(frame: pd.DataFrame) -> pd.DataFrame:
 
     The table has a row per release point, as ``releases.csv`` does, with
     ``time``, ``longitude``, ``latitude``, and ``altitude`` columns (see
-    :func:`releases_from_frame`). The result has ``altitude_ref`` and three
+    :func:`~runtraj.releases.releases_from_frame`). The result has ``altitude_ref`` and three
     more columns:
     ``release`` (the id), ``kind`` (``point``, ``column``, or
     ``multipoint``), and ``location`` (the location id). A release listed
@@ -168,7 +168,7 @@ def release_rows(frame: pd.DataFrame) -> pd.DataFrame:
         differ in time or altitude reference, a column whose two heights are
         equal, or two different releases with one id. Also for a release
         column under another name, such as ``lat``, and a misnamed
-        ``altitude_ref`` column (:func:`releases_from_frame`).
+        ``altitude_ref`` column (:func:`~runtraj.releases.releases_from_frame`).
     """
     _check_column_names(frame.columns)
     required = ("time", "longitude", "latitude", "altitude")
@@ -354,7 +354,7 @@ def _build(
     """
     Return the release of one group of checked rows, given as plain values.
 
-    The rows passed :func:`release_rows`, which runs every check a release
+    The rows passed ``release_rows``, which runs every check a release
     runs, so the release is built without running them again.
     """
     if kind == "point":
@@ -388,7 +388,7 @@ def _build(
 
 def releases_from_rows(rows: pd.DataFrame) -> list[Release]:
     """
-    Build the releases of a table that :func:`release_rows` checked.
+    Build the releases of a table that ``release_rows`` checked.
 
     The rows are not checked again. Each release's labels (``attrs``) are
     the other columns of its first row.
@@ -432,10 +432,10 @@ def releases_from_frame(frame: pd.DataFrame) -> list[Release]:
     Check a table with a row per release point and build its releases.
 
     The table needs ``time``, ``longitude``, ``latitude``, and ``altitude``
-    columns. Each row is one :class:`PointRelease`, unless a ``group``
+    columns. Each row is one :class:`~runtraj.PointRelease`, unless a ``group``
     column groups rows into one release: a group of two rows at one
-    location is a :class:`ColumnRelease`, any other group a
-    :class:`MultiPointRelease`.
+    location is a :class:`~runtraj.ColumnRelease`, any other group a
+    :class:`~runtraj.MultiPointRelease`.
 
     The columns are ``time``, ``longitude``, ``latitude``, ``altitude`` (m),
     ``group``, and ``altitude_ref`` (``agl`` or ``msl``), each by that name
@@ -455,7 +455,7 @@ def releases_from_frame(frame: pd.DataFrame) -> list[Release]:
     Raises
     ------
     ValueError
-        As :func:`release_rows` raises.
+        As ``release_rows`` raises.
     """
     return releases_from_rows(release_rows(frame))
 
@@ -521,7 +521,7 @@ def read_releases(path: str | Path | IO[str]) -> list[Release]:
 
     The file needs columns for time, longitude, latitude, and altitude, and
     may group rows into one release with ``group``. See
-    :func:`releases_from_frame` for the rules and the column names.
+    :func:`~runtraj.releases.releases_from_frame` for the rules and the column names.
 
     Parameters
     ----------
@@ -545,12 +545,12 @@ def _csv_frame(releases: Iterable[Release]) -> pd.DataFrame:
 
 
 def releases_to_csv(releases: Iterable[Release]) -> str:
-    """Return releases as CSV text that :func:`read_releases` reads back."""
+    """Return releases as CSV text that :func:`~runtraj.read_releases` reads back."""
     return _csv_frame(releases).to_csv(index=False, lineterminator="\n")
 
 
 def write_releases(releases: Iterable[Release], path: str | Path) -> Path:
-    """Write releases to a CSV file that :func:`read_releases` reads, and return its path."""
+    """Write releases to a CSV file that :func:`~runtraj.read_releases` reads, and return its path."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(releases_to_csv(releases), encoding="utf-8")

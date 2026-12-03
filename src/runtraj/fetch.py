@@ -18,7 +18,7 @@ from runtraj.models import run_window
 if TYPE_CHECKING:
     from runtraj.project import Project
 
-#: The columns of the table :func:`fetch_project` returns.
+#: The columns of the table :func:`~runtraj.fetch.fetch_project` returns.
 FETCH_COLUMNS = ("met", "file", "message")
 
 

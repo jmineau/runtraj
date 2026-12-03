@@ -56,6 +56,15 @@ extensions = [
 ]
 
 templates_path = ["_templates"]
+
+# Every cross-reference must find its target (with -W, a broken one fails the build).
+nitpicky = True
+nitpick_ignore = [
+    # Private classes of runtraj.testing, which ReplayModel.run's parameters are typed with.
+    ("py:class", "runtraj.testing.ReplayConfig"),
+    ("py:class", "runtraj.testing.ReplayMet"),
+]
+
 exclude_patterns = [
     "_build",
     "Thumbs.db",

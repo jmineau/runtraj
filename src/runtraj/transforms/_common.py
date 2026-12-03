@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 from numpy.typing import ArrayLike
 
-#: The particle column the transforms multiply: how much each row counts.
+#: The particle column the transforms multiply, how much each row counts.
 WEIGHT = "weight"
 
 

@@ -445,7 +445,7 @@ class Project:
         Add releases to ``releases.csv`` and return the ids of the new ones.
 
         The file is created if needed, and otherwise only appended to, in its
-        own columns (:func:`runtraj.releases.table.append_releases_csv`). Releases
+        own columns (``append_releases_csv``). Releases
         it already holds are skipped. The new file replaces the old one in one
         step, so a program reading it, or a stop part way, never sees half a
         file. A ``releases.csv`` that is a link to another file is left a link,
@@ -773,14 +773,14 @@ class Project:
             are ``True`` when the result exists, ``False`` when it is
             missing, and ``NA`` when the variant does not make it. ``state``
             is ``complete`` when every expected result exists
-            (:attr:`runtraj.simulation.Simulation.is_complete`), ``failed`` when the last
+            (:attr:`runtraj.Simulation.is_complete`), ``failed`` when the last
             run failed, ``interrupted`` when a run of its particles started
             and stopped before it finished (a time limit, preemption, or a
             killed process), and ``pending`` when nothing has run.
             ``stage`` (``particles``, the other result type, or the stage
             that failed), ``reason``,
             and ``message`` say why a failed simulation failed
-            (:attr:`runtraj.simulation.Simulation.failure`), and are ``NA`` for the
+            (:attr:`runtraj.Simulation.failure`), and are ``NA`` for the
             others.
 
         Examples
@@ -843,7 +843,7 @@ class Project:
         A simulation without the model's result is explained by that
         result's record. One with it is explained by the record of the first
         stage, in the order they run, that has no file where what it reads
-        exists and that has a record (:attr:`runtraj.simulation.Simulation.failure`).
+        exists and that has a record (:attr:`runtraj.Simulation.failure`).
         Only those releases' date folders are listed, and only the records
         found are read.
         """
