@@ -10,6 +10,10 @@ for conventions and for how to write the docs, and open issues on
    How the code is organized, how a run goes from a project to result files,
    and how runtraj knows which work is finished.
 
+:doc:`plugins`
+   How to write a transport model, a stage, or a backend in a package of
+   your own.
+
 Use of AI coding agents
 -----------------------
 
@@ -45,3 +49,4 @@ Common tasks:
    :hidden:
 
    architecture
+   plugins

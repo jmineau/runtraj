@@ -86,7 +86,7 @@ src/runtraj/
 that each run `runtraj run --task i/N`, which rebuild the project in another
 process (so a worker needs nothing outside the project and output directory). A
 backend's differences live in its class, never in a branch on its name
-(CONTRIBUTING.md, "Changing how work is run"). The unit of work is a release:
+(`docs/development/plugins.rst`, "Changing how work is run"). The unit of work is a release:
 one model run per run-settings hash, then each missing stage file, after the
 stages it `reads` (`run_release`, `run_stages`).
 
@@ -172,7 +172,7 @@ message the line a user would read: a pull request leaves `CHANGELOG.md` alone.
 - **A failure record** (`<release id>.failure.yaml`) is a note completion never reads.
 - **A stage's `config_class` reads back what its `settings` wrote** (a stored
   folder is found that way; `check_stage`), and its file is written at a
-  temporary path (CONTRIBUTING.md, "Adding a stage").
+  temporary path (`docs/development/plugins.rst`, "Adding a stage").
 - **Met that ran out is a failure; a domain exit is not.** HYSPLIT's warnings
   are unreliable, so `Met.check` stops a run on missing or damaged met first,
   and `check_met_stop` fails one that stopped early well inside the domain.
