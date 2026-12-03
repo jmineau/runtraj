@@ -17,7 +17,6 @@ import numpy as np
 import pytest
 
 import runtraj
-from runtraj.exceptions import SimulationError
 from runtraj.models.hysplit import HysplitConfig
 from runtraj.releases import MultiPointRelease, PointRelease
 
@@ -52,17 +51,9 @@ def test_which_versions_write_release_rows(tmp_path, met_dir, hysplit_build):
         assert released.empty
 
 
-def test_a_release_over_half_an_hour_runs(tmp_path, met_dir, hysplit_build, request):
-    # The development branch's release rows read met flags that its initdat.f
-    # never sets, and some runs crash at the start; this one on every build tried.
-    request.applymarker(
-        pytest.mark.xfail(
-            hysplit_build == "dev",
-            reason="the development branch's release rows crash some runs",
-            raises=SimulationError,
-            strict=True,
-        )
-    )
+def test_a_release_over_half_an_hour_runs(tmp_path, met_dir):
+    # The release rows first read met flags that initdat.f never set, and this
+    # run crashed at the start.
     release = PointRelease(
         time=dt.datetime(2021, 1, 15, 6), longitude=-112.0, latitude=40.5, altitude=5.0
     )
@@ -74,19 +65,11 @@ def test_a_release_over_half_an_hour_runs(tmp_path, met_dir, hysplit_build, requ
 
 
 def test_a_release_row_is_one_step_before_its_particles_first_row(
-    tmp_path, met_dir, hysplit_build, request
+    tmp_path, met_dir, hysplit_build
 ):
-    # Every release row says age 0, even for a particle released minutes
-    # later. runtraj finds release rows at age 0, so a fix here needs a change
-    # in runtraj too.
+    # A particle released minutes into the release has its release row then,
+    # not at age 0.
     _rows_only(hysplit_build)
-    request.applymarker(
-        pytest.mark.xfail(
-            hysplit_build == "dev",
-            reason="HYSPLIT writes every release row at age 0",
-            strict=True,
-        )
-    )
     release = MultiPointRelease(
         time=REFERENCE_TIME,
         longitudes=[-112.0, -111.5],
