@@ -171,18 +171,8 @@ results.
 A met without ``download`` is only checked: ``runtraj fetch`` reports the
 files it lacks, as ``runtraj check`` does, and does not make them.
 
-It exits with:
-
-- 0 when every file is there
-- 1 when the archive does not have some files; it prints the times of the
-  runs that need them
-- 2 when the command line is wrong or a met directory cannot be read
-- 3 when it was stopped (Ctrl-C, or the SIGTERM that Kubernetes and Slurm
-  send), or the archive was busy or could not be reached, which a retry may
-  get past
-- 4 for any other unexpected error (:ref:`exit-codes`)
-
-Run it again to get the missing files or to finish after a stop: the files
+When the archive does not have some files, it prints the times of the runs
+that need them and exits with 1 (:ref:`exit-codes`). Run it again to get the missing files or to finish after a stop: the files
 it got are kept. A stop removes the file being downloaded. A process killed
 with SIGKILL, which cannot be caught, leaves a hidden
 ``.<name>.<random>.partial`` file in the met directory; delete it.
@@ -202,17 +192,14 @@ Commands
 ``runtraj check <project>``
    List what would stop the project's runs, before any run starts, such as
    met files a release's run needs that are not there, a release outside
-   the met's crop, or what a stage finds missing. Nothing is run or downloaded. It exits with 0 when it finds
-   nothing and 1 when it lists anything.
+   the met's crop, or what a stage finds missing. Nothing is run or downloaded.
 
 ``runtraj fetch <project>``
    Get the met files the unfinished simulations need, then exit. A met with
    ``download`` downloads what is missing, cropped to its subgrid, so the
    runs that follow download nothing; a met without it is only checked for
    missing files. ``--releases FILE`` and ``--output DIR`` are as for
-   ``runtraj run``. It exits with 0 when every file is there, 1 when the
-   archive lacks some, and 3 when it was stopped (Ctrl-C or SIGTERM) or the
-   archive was busy or unreachable (:ref:`fetch-once`).
+   ``runtraj run`` (:ref:`fetch-once`).
 
    ``runtraj submit`` and ``runtraj run`` fetch first on their own: on Slurm in
    a job the array waits for (:ref:`slurm-fetch`), on Kubernetes in each pod
@@ -258,10 +245,10 @@ Commands
    With ``backend: kubernetes``, it lists the project's Jobs too
    (:ref:`kubernetes-submit`).
 
-Every command exits with 0 when all went well, 1 when some simulations
-failed or ``runtraj check`` found something, and 3 when a run was stopped
-before it finished, so a script can rerun on 3 (:ref:`exit-codes` lists
-every code).
+:doc:`../reference/cli` has every option of each command, and the exit
+codes: 0 when all went well, 1 when some simulations failed or ``runtraj
+check`` found something, and 3 when a run was stopped before it finished,
+so a script can rerun on 3.
 
 When a simulation fails
 -----------------------
