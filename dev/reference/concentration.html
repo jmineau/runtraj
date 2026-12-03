@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=1215f1f8"></script>
+    <script src="../_static/documentation_options.js?v=ebde2c18"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev27+ga712fd4f2" />
+  <meta name="docsearch:version" content="0.1.0a9.dev28+gda11e3ca3" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -1073,7 +1073,7 @@ particles, so a variant that makes another type has no stages.</p>
 </div>
 <section id="a-concentration-result">
 <h2>A concentration result<a class="headerlink" href="#a-concentration-result" title="Link to this heading">#</a></h2>
-<p>One release’s result is an <a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.DataTree.html#xarray.DataTree" title="(in xarray v2026.9.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">xarray.DataTree</span></code></a> with a child per grid,
+<p>One release’s result is an <a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.DataTree.html#xarray.DataTree" title="(in xarray v2026.12.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">xarray.DataTree</span></code></a> with a child per grid,
 named as the grid is in <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>. Each grid is a Dataset over
 <a class="reference internal" href="_api/runtraj.concentration.CONCENTRATION_DIMS.html#runtraj.concentration.CONCENTRATION_DIMS" title="runtraj.concentration.CONCENTRATION_DIMS"><code class="xref py py-data docutils literal notranslate"><span class="pre">CONCENTRATION_DIMS</span></code></a>:</p>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -1131,7 +1131,7 @@ emission started.</p></td>
 </table>
 </div>
 <p>The file of one release is NetCDF 4, a group per grid, which
-<a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.open_datatree.html#xarray.open_datatree" title="(in xarray v2026.9.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">xarray.open_datatree()</span></code></a> opens, as do <code class="docutils literal notranslate"><span class="pre">ncdump</span></code> and R’s <code class="docutils literal notranslate"><span class="pre">ncdf4</span></code>. Its
+<a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.open_datatree.html#xarray.open_datatree" title="(in xarray v2026.12.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">xarray.open_datatree()</span></code></a> opens, as do <code class="docutils literal notranslate"><span class="pre">ncdump</span></code> and R’s <code class="docutils literal notranslate"><span class="pre">ncdf4</span></code>. Its
 root attributes say what made it: <code class="docutils literal notranslate"><span class="pre">release</span></code> (the release id),
 <code class="docutils literal notranslate"><span class="pre">runtraj:release</span></code> (the whole release as JSON, which the id of a
 multipoint release cannot give back), <code class="docutils literal notranslate"><span class="pre">runtraj:settings</span></code> and
