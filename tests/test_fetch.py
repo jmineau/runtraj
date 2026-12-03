@@ -331,6 +331,27 @@ def _finish(project: Project, release) -> None:
     project.output.write_result(sim.variant, release, fake_particles(release), [])
 
 
+def test_a_finished_simulation_needs_no_met(tmp_path, archive):
+    project = _project(tmp_path, RELEASES, n_hours=-6)
+    _finish(project, RELEASES[-1])  # the only release of 9 July
+
+    files = project.fetch()
+
+    assert len(files) == 5
+    assert not any("20240709" in name for name in archive.downloaded)
+
+
+def test_a_project_with_nothing_left_to_run_fetches_nothing(tmp_path, archive):
+    project = _project(tmp_path, RELEASES[:1])
+    _finish(project, RELEASES[0])
+
+    files = project.fetch()
+
+    assert files.empty
+    assert list(files.columns) == ["met", "file", "message"]
+    assert archive.requests == []
+
+
 def _fetch(project: Project, *args):
     """Run ``runtraj fetch`` on *project*."""
     return runner.invoke(app, ["fetch", str(project.directory), *map(str, args)])

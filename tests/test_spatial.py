@@ -1,8 +1,10 @@
 import numpy as np
 import pandas as pd
 import pytest
+import xarray as xr
 
 from runtraj import Bounds
+from runtraj.spatial import horizontal_dims
 
 # ---------------------------------------------------------------------------
 # Bounds.contains: longitudes count modulo 360
@@ -125,3 +127,12 @@ def test_from_bbox_is_the_box_of_west_south_east_north():
 def test_from_bbox_refuses_what_bounds_refuses(bbox, message):
     with pytest.raises(ValueError, match=message):
         Bounds.from_bbox(bbox)
+
+
+def test_horizontal_dims_lonlat_and_projected():
+    lonlat = xr.DataArray(np.zeros((2, 2)), dims=["lat", "lon"])
+    assert horizontal_dims(lonlat) == ("lat", "lon")
+    projected = xr.DataArray(np.zeros((2, 2)), dims=["y", "x"])
+    assert horizontal_dims(projected) == ("y", "x")
+    with pytest.raises(ValueError, match="Expected"):
+        horizontal_dims(xr.DataArray(np.zeros((2, 2)), dims=["a", "b"]))

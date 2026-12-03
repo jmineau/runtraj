@@ -343,6 +343,13 @@ def test_a_float_with_a_fraction_names_its_own_settings_folder():
     assert settings_hash({"numpar": 1000.5}) != settings_hash({"numpar": 1000})
 
 
+def test_key_order_does_not_change_the_settings_folder():
+    a = {"numpar": 1000, "ziscale": 1.0, "grid": {"xres": 0.01, "yres": 0.01}}
+    b = {"grid": {"yres": 0.01, "xres": 0.01}, "ziscale": 1, "numpar": 1000.0}
+    assert settings_hash(a) == settings_hash(b)
+    assert settings_hash(a) != settings_hash({**a, "ziscale": 0.8})
+
+
 # -- stored hashes do not move --------------------------------------------------
 
 _STORED_BUILD = ModelInfo(

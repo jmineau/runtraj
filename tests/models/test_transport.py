@@ -222,6 +222,29 @@ def _met(tmp_path) -> dict:
     return make_met_config(tmp_path)
 
 
+def test_run_trajectories_returns_the_particles_and_removes_its_workdir(
+    tmp_path, point_release, echo
+):
+    from runtraj import run_trajectories
+
+    particles = run_trajectories(
+        point_release, _met(tmp_path), model="echo", n_hours=-24, numpar=50, timeout=9
+    )
+
+    assert particles["particle"].unique().tolist() == [1]
+    # time is the release time plus age, as a table read from a file has.
+    expected = pd.Timestamp(point_release.time) + pd.to_timedelta(
+        particles["age"], unit="s"
+    )
+    pd.testing.assert_series_equal(particles["time"], expected, check_names=False)
+    assert echo.seen["config"].numpar == 50
+    assert echo.seen["timeout"] == 9
+    assert echo.seen["met"].directory == tmp_path.resolve()
+    assert echo.seen["workdir"] is None  # the model makes its own when it needs one
+    start, end = echo.seen["window"]
+    assert end == point_release.time and (end - start).total_seconds() == 24 * 3600
+
+
 def test_run_trajectories_keeps_a_workdir_it_was_given(tmp_path, point_release, echo):
     from runtraj import run_trajectories
 

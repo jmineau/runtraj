@@ -569,3 +569,44 @@ def test_logs_and_scratch_are_not_kinds(tmp_path, release, model_runs):
     _run(project, release)
     with pytest.raises(ValueError, match="kind is a result type .* or a stage's name"):
         project.output.hashes("logs")
+
+
+def test_a_tree_this_layout_did_not_write_is_listed_as_it_records_itself(
+    tmp_path, release, model_runs
+):
+    project = _project(tmp_path, release)
+    _run(project, release)
+    old = project.output.directory / "zones" / "settings=hrrr-abc123"
+    old.mkdir(parents=True)
+    record = {"name": "hrrr", "hash": "abc123def", "particles": "hrrr-000000"}
+    (old / "_settings.yaml").write_text(yaml.safe_dump({**record, "settings": {}}))
+
+    output = Project(project.directory).output
+
+    assert output.kinds() == ["particles", "count", "double", "zones"]
+    assert output.hashes("zones") == {"hrrr-abc123": "abc123def"}
+    folders = Project(project.directory).folders()
+    row = folders[folders["kind"] == "zones"].iloc[0]
+    assert (row["variant"], row["differs"]) == ("", "the variant has no zones stage")
+
+
+def test_a_variant_without_stages_needs_no_result_hash_to_say_so(tmp_path, release):
+    """Asking about a stage a variant does not use reads neither the met nor the model's build."""
+    from runtraj.config import Variant
+    from runtraj.models.hysplit import HysplitConfig, HysplitMetConfig
+    from runtraj.output import Output
+
+    variant = Variant(
+        name="hrrr",
+        met="hrrr",
+        met_config=HysplitMetConfig(directory=str(tmp_path / "no_such_met")),
+        transport=HysplitConfig(n_hours=-24),
+        model="hysplit",
+    )
+    with pytest.raises(FileNotFoundError):
+        _ = variant.result_hash  # the met's files are not here
+    assert variant.stage_hashes == {}
+    output = Output(tmp_path / "output")
+    assert output.path("count", variant, str(release.id)) is None
+    assert output.present("count", variant) == frozenset()
+    assert output.folder("count", variant) is None

@@ -1,20 +1,25 @@
 """Tests for runtraj.project: the project directory, its tables, its results, and running it."""
 
 import datetime as dt
+from dataclasses import replace
 from pathlib import Path
 
 import matplotlib
 import pandas as pd
 import pytest
+import yaml
 
 import runtraj.output
 from runtraj import Project
 from runtraj.config import ProjectConfig
+from runtraj.execution.config import ExecutionConfig
+from runtraj.execution.runner import resolve_compute_root
 from runtraj.models.hysplit import HysplitMetConfig
 from runtraj.output import Output
 from runtraj.releases import PointRelease
 
 from .fixtures.factories import make_met_config, make_release
+from .fixtures.output import fake_particles
 from .fixtures.platform import not_on_windows
 
 matplotlib.use("Agg")
@@ -64,6 +69,20 @@ def _settings(tmp_path) -> dict:
 
 def _run(project: Project, **kwargs) -> pd.DataFrame:
     return project.run(compute_root=project.directory.parent / "compute", **kwargs)
+
+
+def _write_particles(
+    project: Project, release, variant="hrrr", realization=None
+) -> Path:
+    """Write one simulation's particles into the output directory, as its run does."""
+    sim = project.simulation(release.id, variant, realization)
+    return project.output.write_result(
+        sim.variant, sim.release, fake_particles(sim.release), [], realization
+    )
+
+
+def _pairs(frame: pd.DataFrame) -> list[tuple[str, str]]:
+    return list(zip(frame["release"], frame["variant"], strict=True))
 
 
 def _particles() -> pd.DataFrame:
@@ -225,9 +244,101 @@ def test_a_project_without_releases_has_no_simulations(tmp_path):
 # ---------------------------------------------------------------------------
 
 
+def test_output_defaults_to_the_projects_output_directory(tmp_path):
+    project = Project.init(tmp_path / "proj", **_settings(tmp_path))
+
+    assert isinstance(project.output, Output)
+    assert project.output.directory == tmp_path / "proj" / "output"
+    assert not project.output.directory.exists()  # nothing is made by looking
+
+
+def test_output_is_relative_to_the_project_unless_absolute(tmp_path):
+    relative = Project.init(tmp_path / "a", output="../results", **_settings(tmp_path))
+    absolute = Project.init(
+        tmp_path / "b", output=str(tmp_path / "abs"), **_settings(tmp_path)
+    )
+
+    assert relative.output.directory == (tmp_path / "results").resolve()
+    assert absolute.output.directory == tmp_path / "abs"
+
+
+def test_output_can_be_shared_between_projects(tmp_path, point_release):
+    shared = str(tmp_path / "shared")
+    a = Project.init(
+        tmp_path / "a", point_release, output=shared, **_settings(tmp_path)
+    )
+    b = Project.init(
+        tmp_path / "b", point_release, output=shared, **_settings(tmp_path)
+    )
+
+    _write_particles(a, point_release)
+
+    rid = point_release.id
+    assert a.output.directory == b.output.directory
+    assert b.simulation(rid, "hrrr").has_particles
+    assert (
+        a.simulation(rid, "hrrr").particles_path
+        == b.simulation(rid, "hrrr").particles_path
+    )
+
+
 # ---------------------------------------------------------------------------
 # Releases
 # ---------------------------------------------------------------------------
+
+
+def test_releases_are_a_table_with_the_files_labels(tmp_path):
+    a, b = _release(12, site="WBB"), _release(13, longitude=-112.0, site="UOU")
+    project = _project(tmp_path, [a, b])
+
+    frame = project.releases
+
+    assert list(frame.columns) == ["release", "time", "kind", "location", "site"]
+    assert frame["release"].tolist() == [a.id, b.id]
+    assert frame["kind"].tolist() == ["point", "point"]
+    assert frame["location"].tolist() == [a.location_id, b.location_id]
+    assert str(frame["time"].dtype).startswith("datetime64")
+    assert frame["site"].tolist() == ["WBB", "UOU"]
+    assert project.release(b.id) == b
+
+
+def test_add_releases_takes_releases_or_a_csv(tmp_path):
+    project = _project(tmp_path)
+    with pytest.raises(TypeError, match="Release"):
+        project.add_releases([1, 2])
+
+
+def test_releases_are_built_only_when_asked_for(tmp_path, monkeypatch):
+    import runtraj.project
+
+    a, b = _release(12, site="WBB"), _release(13, site="UOU")
+    project = Project(_project(tmp_path, [a, b]).directory)
+    built = []
+    build = runtraj.project.releases_from_rows
+
+    def counting(rows):
+        releases = build(rows)
+        built.extend(r.id for r in releases)
+        return releases
+
+    monkeypatch.setattr(runtraj.project, "releases_from_rows", counting)
+
+    assert len(project.releases) == 2
+    project.status()
+    assert built == []  # listing, selecting, and status build nothing
+
+    assert project.release(b.id) == b
+    assert built == [b.id]
+
+
+def test_a_bad_releases_file_fails_when_the_project_is_read(tmp_path):
+    project = _project(tmp_path)
+    project.releases_path.write_text(
+        "time,longitude,latitude,altitude\n2023-01-01 12:00:00,-111.85,95.0,5\n"
+    )
+
+    with pytest.raises(ValueError, match="latitude must be a number within"):
+        _ = Project(project.directory).releases
 
 
 def test_add_releases_appends_the_new_ones_and_returns_their_ids(tmp_path):
@@ -459,6 +570,93 @@ def test_a_folder_no_variant_uses_says_how_it_differs(tmp_path, transport_runs):
     assert "n_hours" in folders["differs"].iloc[0]
 
 
+def _with_met_at(project: Project, directory, **variant) -> Project:
+    """Open *project* again with its met at *directory* and the settings *variant* in its variant."""
+    settings = yaml.safe_load(project.config_path.read_text())
+    settings["mets"]["hrrr"]["directory"] = str(directory)
+    settings["variants"]["hrrr"] = variant
+    project.config_path.write_text(yaml.safe_dump(settings))
+    return Project(project.directory)
+
+
+def test_status_without_a_readable_met_is_pending_when_no_folder_can_hold_results(
+    tmp_path, point_release
+):
+    """The weather product is the only part of the hash that needs the met."""
+    project = _project(tmp_path, [point_release])
+    _write_particles(project, point_release)
+
+    # The settings differ from the folder's in more than the met: nothing is there.
+    unread = _with_met_at(project, tmp_path / "no-such-met", ziscale=0.8)
+    status = unread.status()
+    assert list(status["state"]) == ["pending"]
+    assert list(status["particles"]) == [False]
+    assert unread.incomplete().shape[0] == 1
+    assert list(unread.folders()["variant"]) == [""]
+    assert "ziscale" in unread.folders().loc[0, "differs"]
+
+
+def test_status_without_a_readable_met_raises_when_a_folder_may_hold_results(
+    tmp_path, point_release
+):
+    """Same settings but the met's: the folder, whatever it is named, may be this variant's."""
+    project = _project(tmp_path, [point_release])
+    sim = project.simulation(point_release.id, "hrrr")
+    renamed = replace(sim.variant, name="renamed")
+    project.output.write_result(renamed, sim.release, fake_particles(sim.release), [])
+
+    unread = _with_met_at(project, tmp_path / "no-such-met")
+
+    with pytest.raises(FileNotFoundError, match="Met 'hrrr'"):
+        unread.status()
+    with pytest.raises(FileNotFoundError, match="Met 'hrrr'"):
+        unread.folders()
+
+
+def test_status_without_a_readable_met_and_an_empty_output_is_pending(
+    tmp_path, point_release
+):
+    project = _project(tmp_path, [point_release])
+
+    unread = _with_met_at(project, tmp_path / "no-such-met")
+
+    assert list(unread.status()["state"]) == ["pending"]
+    assert unread.folders().empty
+
+
+def _without_hycs_std(project: Project, monkeypatch, tmp_path) -> Project:
+    """Open *project* again on a machine with no hycs_std, as one that only reports status."""
+    monkeypatch.setenv("PATH", str(tmp_path / "no-hysplit"))
+    return Project(project.directory)
+
+
+def test_status_without_hycs_std_finds_the_folder_the_variant_made(
+    tmp_path, point_release, monkeypatch
+):
+    """The build is the only part of the hash that needs hycs_std; the variant's name settles the rest."""
+    project = _project(tmp_path, [point_release])
+    _write_particles(project, point_release)
+
+    status = _without_hycs_std(project, monkeypatch, tmp_path)
+    with pytest.raises(FileNotFoundError, match="hycs_std"):
+        _ = status.variants["hrrr"].result_hash
+    assert list(status.status()["state"]) == ["complete"]
+    assert list(status.folders()["variant"]) == ["hrrr"]
+
+
+def test_status_without_hycs_std_leaves_a_folder_another_variant_made(
+    tmp_path, point_release, monkeypatch
+):
+    project = _project(tmp_path, [point_release])
+    sim = project.simulation(point_release.id, "hrrr")
+    other = replace(sim.variant, name="other")
+    project.output.write_result(other, sim.release, fake_particles(sim.release), [])
+
+    status = _without_hycs_std(project, monkeypatch, tmp_path)
+    assert list(status.status()["state"]) == ["pending"]
+    assert list(status.folders()["variant"]) == [""]
+
+
 # ---------------------------------------------------------------------------
 # Loading results
 # ---------------------------------------------------------------------------
@@ -574,6 +772,73 @@ def ran(monkeypatch):
 
     monkeypatch.setattr("runtraj.execution.worker.run_releases", run_releases)
     return calls
+
+
+def test_run_hands_the_incomplete_releases_to_the_workers(tmp_path, ran):
+    done, todo = _release(12), _release(13)
+    project = _project(tmp_path, [done, todo], execution={"local": {"cpus": 3}})
+    _write_particles(project, done)
+
+    status = project.run()
+
+    assert list(status["release"]) == [todo.id]  # what ran, and where it stands
+    assert list(status["state"]) == ["pending"]  # the fake ran nothing
+    [call] = ran
+    assert call["ids"] == [todo.id]
+    assert call["project"] is project
+    assert call["execution"] == project.config.execution
+    assert call["execution"].cpus == 3
+    # The runner works out the compute root before handing it over.
+    assert call["compute_root"] == resolve_compute_root(project)
+    assert call["skip_existing"] is True
+
+
+def test_run_takes_execution_settings_in_place_of_the_configs(tmp_path, ran):
+    project = _project(tmp_path, [_release(12)], execution={"local": {"cpus": 3}})
+
+    override = ExecutionConfig(local={"cpus": 8}, timeout=600, keep_workdir=True)
+    _run(project, execution=override)
+
+    # The whole override reaches the workers, not only its cpus.
+    assert ran[0]["execution"] == override
+
+
+def test_run_after_adding_a_variant_runs_the_release_again(
+    tmp_path, ran, point_release
+):
+    """A finished project grows a variant: only that variant is incomplete."""
+    project = _project(tmp_path, [point_release])
+    _write_particles(project, point_release)
+    assert _run(project).empty
+    assert ran == []  # nothing to do starts nothing
+
+    # The user adds a variant to config.yaml.
+    settings = yaml.safe_load(project.config_path.read_text())
+    settings["variants"]["zi08"] = {"ziscale": 0.8}
+    project.config_path.write_text(yaml.safe_dump(settings))
+    grown = Project(project.directory)
+    assert _pairs(grown.incomplete()) == [(point_release.id, "zi08")]
+
+    _run(grown)
+
+    assert ran[0]["ids"] == [point_release.id]
+
+
+def test_run_finds_a_missing_realization(tmp_path, ran, point_release):
+    project = _project(
+        tmp_path,
+        [point_release],
+        variants={"hrrr": {}, "err": {**_XYERR, "realizations": 2, "krand": 4}},
+    )
+    _write_particles(project, point_release)
+    _write_particles(project, point_release, "err", 0)
+
+    _run(project)
+
+    assert ran[0]["ids"] == [point_release.id]
+    missing = project.incomplete()
+    assert _pairs(missing) == [(point_release.id, "err")]
+    assert missing["realization"].tolist() == [1]
 
 
 def test_run_runs_the_releases_it_is_given_in_this_process(tmp_path, ran):

@@ -21,6 +21,7 @@ from runtraj.testing import check_model
 
 from ..fixtures.factories import make_met_config
 from ..fixtures.models import TOY, ToyConfig, ToyMet, ToyModel
+from ..fixtures.stages import COUNT
 
 #: The repository, whose ``tests`` package holds the toy model.
 REPOSITORY = Path(__file__).parents[2]
@@ -72,6 +73,23 @@ def test_each_models_block_holds_its_own_defaults(tmp_path, toy):
                 models={"toy": {hysplits_own: 2}},
                 variants={"hrrr": {}},
             )
+
+
+def test_a_variant_of_another_model_gets_the_same_stages_and_its_own_folder(
+    tmp_path, toy
+):
+    config = ProjectConfig(
+        mets=_mets(tmp_path),
+        models={"hysplit": {"n_hours": -24}, "toy": {"n_hours": -24}},
+        stages={"count": {"class": COUNT}},
+        variants={"hrrr": {"model": "hysplit"}, "toy": {"model": "toy", "met": "hrrr"}},
+    )
+    variants = config.resolve()
+    hrrr, other = variants["hrrr"], variants["toy"]
+
+    assert other.stages["count"] == hrrr.stages["count"]
+    assert other.result_hash != hrrr.result_hash
+    assert other.run_settings["model"]["name"] == "toy"
 
 
 def test_a_variant_names_its_model_when_there_are_several(tmp_path, toy):
