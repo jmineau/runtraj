@@ -13,20 +13,29 @@ each hour's pod adds to ``releases.csv``, holds :func:`lock` while it does.
 
 from __future__ import annotations
 
+import atexit
 import contextlib
 import hashlib
 import logging
 import os
+import shutil
 import socket
+import tempfile
 import threading
 import time
 import uuid
 from collections.abc import Iterator
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import fsspec
 import fsspec.implementations.local
+
+from runtraj.execution.config import check_url
+
+if TYPE_CHECKING:
+    from runtraj.project import Project
 
 logger = logging.getLogger(__name__)
 
@@ -232,6 +241,58 @@ def pull(url: str, directory: str | Path) -> Path:
         raise OSError(f"cannot read {url}: {error}") from error
     logger.info("Copied the inputs at %s to %s", url, directory)
     return directory
+
+
+def copy_inputs(url: str) -> Path:
+    """
+    Return a copy of the inputs of the project at *url*, in a folder of this process's own.
+
+    The inputs (``config.yaml``, ``releases.csv``, ``tables/``,
+    ``sites.csv``) are copied to ``$TMPDIR/runtraj-inputs/<random>/<name>``,
+    removed when this process exits: two tasks on one machine, or two
+    projects of one name, never read each other's copy, and a file the URL
+    no longer has is never read.
+
+    Raises
+    ------
+    ValueError
+        If *url* is not a location runtraj reads inputs from.
+    FileNotFoundError
+        If there is no project at *url*.
+    OSError
+        If *url* cannot be read, which a retry may get past.
+    """
+    check_url(url)
+    name = url.rstrip("/").rsplit("/", 1)[-1]  # the project's name, as its folder's
+    inputs = Path(tempfile.gettempdir()) / "runtraj-inputs"
+    inputs.mkdir(parents=True, exist_ok=True)
+    own = tempfile.mkdtemp(dir=inputs)
+    atexit.register(shutil.rmtree, own, ignore_errors=True)
+    return pull(url, Path(own) / name)
+
+
+def check_output_outside_copy(project: Project) -> None:
+    """
+    Raise when a run of *project*, a copy of a URL's inputs, would write its results into that copy.
+
+    The copy (:func:`copy_inputs`) is removed when this process exits. A
+    relative ``output`` starts from the project folder, which is that copy,
+    so the results would go with it. A met's relative ``subgrid_dir`` is
+    allowed: it holds crops and tables that are made again when missing.
+
+    Raises
+    ------
+    ValueError
+        If the output directory is inside the copy.
+    """
+    output = project.output.directory
+    if isinstance(output, Path) and output.is_relative_to(project.directory.parent):
+        raise ValueError(
+            f"The output directory {output} is inside the copy of the project's "
+            "inputs, which is removed when runtraj exits. For a project on a "
+            "URL, set output in config.yaml to a bucket or an absolute path, "
+            "or give --output s3://..."
+        )
 
 
 def has_file(url: str, name: str) -> bool:
@@ -533,6 +594,8 @@ __all__ = [
     "RELEASES",
     "SITES",
     "TABLES",
+    "check_output_outside_copy",
+    "copy_inputs",
     "get",
     "has_file",
     "hash_inputs",

@@ -233,4 +233,42 @@ def get_backend(name: str) -> Backend:
     return found()
 
 
-__all__ = ["BACKENDS", "Backend", "get_backend", "not_waited"]
+def apply_options(
+    settings: dict[str, Any],
+    *,
+    backend: str | None = None,
+    n_workers: int | None = None,
+    cpus: int | None = None,
+) -> None:
+    """
+    Put the command line's ``--backend``, ``--n-workers`` and ``--cpus`` into execution *settings*.
+
+    Each option replaces its setting in the block of the backend it is for:
+    *backend* replaces ``backend``, and *n_workers* and *cpus* go in the
+    block of the backend *settings* then names (``local`` when none).
+
+    Raises
+    ------
+    ValueError
+        If *n_workers* is given for a backend without workers, or the
+        backend cannot be found (:func:`get_backend`).
+    MissingClassError
+        If the backend is an import path that cannot be imported here.
+    """
+    if backend is not None:
+        settings["backend"] = backend
+    if n_workers is not None:
+        found = get_backend(settings.get("backend", "local"))
+        if "n_workers" not in found.config_class.model_fields:
+            raise ValueError(
+                f"--n-workers is for a backend with workers, slurm or pbs; "
+                f"the backend is {found.name!r}."
+            )
+        block = found.name
+        settings[block] = {**(settings.get(block) or {}), "n_workers": n_workers}
+    if cpus is not None:
+        block = get_backend(settings.get("backend", "local")).name
+        settings[block] = {**(settings.get(block) or {}), "cpus": cpus}
+
+
+__all__ = ["BACKENDS", "Backend", "apply_options", "get_backend", "not_waited"]
