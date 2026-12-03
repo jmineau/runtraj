@@ -34,7 +34,7 @@ work underneath.
   run their stages on the particles in memory. A failure is recorded
   with the simulation (:attr:`runtraj.Simulation.failure`). Workers are
   always handed releases.
-- :func:`~runtraj.execution.worker.run_releases` runs a list of releases, in this
+- :func:`~runtraj.execution.pool.run_releases` runs a list of releases, in this
   process or in a process pool.
 
 On Slurm each task of the job array runs one share of the releases
@@ -71,7 +71,7 @@ Internal: importable from their modules, and free to change.
    runtraj.execution.worker.run_stage
    runtraj.execution.worker.run_stages
    runtraj.execution.worker.run_release
-   runtraj.execution.worker.run_releases
+   runtraj.execution.pool.run_releases
 
 .. _execution-backends:
 

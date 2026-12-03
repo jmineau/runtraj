@@ -12,9 +12,10 @@ from runtraj import Project
 from runtraj.cli import app
 from runtraj.config import ProjectConfig
 from runtraj.exceptions import MeteorologyError, SimulationError, WorkerDiedError
-from runtraj.execution import worker
+from runtraj.execution import pool, worker
 from runtraj.execution.config import ExecutionConfig
-from runtraj.execution.worker import run_release, run_releases
+from runtraj.execution.pool import run_releases
+from runtraj.execution.worker import run_release
 from runtraj.models import ModelRun, TransportModel
 from runtraj.models.hysplit import HysplitConfig, Met
 from runtraj.output import Output
@@ -505,10 +506,10 @@ def test_run_releases_inline_runs_in_order_and_logs_progress(
     ids = [str(r.id) for r in (point_release, other_release)]
     calls: list[dict] = []
     monkeypatch.setattr(
-        worker, "run_release", _fake_run_release(calls, {ids[0]: "failed"})
+        pool, "run_release", _fake_run_release(calls, {ids[0]: "failed"})
     )
 
-    with caplog.at_level("INFO", logger="runtraj.execution.worker"):
+    with caplog.at_level("INFO", logger="runtraj.execution"):
         run_releases(
             model,
             ids,
@@ -527,7 +528,7 @@ def test_run_releases_inline_runs_in_order_and_logs_progress(
 def test_run_releases_empty_ids_runs_nothing(tmp_path, point_release, monkeypatch):
     model = _model(tmp_path, [point_release])
     monkeypatch.setattr(
-        worker, "run_release", lambda *a, **k: pytest.fail("must not run")
+        pool, "run_release", lambda *a, **k: pytest.fail("must not run")
     )
     run_releases(
         model,
@@ -542,7 +543,7 @@ def test_run_releases_inline_skips_existing_by_default(
 ):
     model = _model(tmp_path, [point_release])
     calls: list[dict] = []
-    monkeypatch.setattr(worker, "run_release", _fake_run_release(calls))
+    monkeypatch.setattr(pool, "run_release", _fake_run_release(calls))
 
     run_releases(
         model,
@@ -568,7 +569,7 @@ def test_run_releases_inline_stops_after_interrupt(
     ids = [str(r.id) for r in (point_release, other_release)]
     calls: list[dict] = []
     monkeypatch.setattr(
-        worker, "run_release", _fake_run_release(calls, {ids[0]: "interrupted"})
+        pool, "run_release", _fake_run_release(calls, {ids[0]: "interrupted"})
     )
 
     run_releases(
@@ -623,13 +624,13 @@ class _FakeExecutor:
 def fake_pool(monkeypatch):
     """Patch the executor and keep the worker's module-level pool state isolated."""
     _FakeExecutor.instances = []
-    monkeypatch.setattr(worker, "ProcessPoolExecutor", _FakeExecutor)
-    monkeypatch.setattr(worker, "_check_workers_can_start", lambda cpus: None)
+    monkeypatch.setattr(pool, "ProcessPoolExecutor", _FakeExecutor)
+    monkeypatch.setattr(pool, "_check_workers_can_start", lambda cpus: None)
     # The initializer installs a SIGTERM handler; keep it out of the test process.
-    monkeypatch.setattr(worker.signal, "signal", lambda *a, **k: None)
-    monkeypatch.setattr(worker, "_POOL_PROJECT", None)
-    monkeypatch.setattr(worker, "_POOL_COMPUTE_ROOT", None)
-    monkeypatch.setattr(worker, "_POOL_SKIP", True)
+    monkeypatch.setattr(pool.signal, "signal", lambda *a, **k: None)
+    monkeypatch.setattr(pool, "_POOL_PROJECT", None)
+    monkeypatch.setattr(pool, "_POOL_COMPUTE_ROOT", None)
+    monkeypatch.setattr(pool, "_POOL_SKIP", True)
     return _FakeExecutor
 
 
@@ -639,7 +640,7 @@ def test_run_releases_pool_rebuilds_the_project_in_each_worker(
     model = _model(tmp_path, [point_release, other_release])
     ids = list(model.releases["release"])
     calls: list[dict] = []
-    monkeypatch.setattr(worker, "run_release", _fake_run_release(calls))
+    monkeypatch.setattr(pool, "run_release", _fake_run_release(calls))
 
     run_releases(
         model,
@@ -649,17 +650,17 @@ def test_run_releases_pool_rebuilds_the_project_in_each_worker(
         skip_existing=False,
     )
 
-    [pool] = fake_pool.instances
-    assert pool.max_workers == 2
+    [executor] = fake_pool.instances
+    assert executor.max_workers == 2
     # A normal finish waits for the workers to exit on their own.
-    assert pool.shutdowns == [{"wait": True, "cancel_futures": False}]
+    assert executor.shutdowns == [{"wait": True, "cancel_futures": False}]
     # The initializer opened the project again from its directory.
-    assert worker._POOL_PROJECT is not None
-    assert worker._POOL_PROJECT is not model
-    assert worker._POOL_PROJECT.directory == model.directory
-    assert tmp_path / "scratch" == worker._POOL_COMPUTE_ROOT
-    assert worker._POOL_SKIP is False
-    assert ExecutionConfig(local={"cpus": 2}) == worker._POOL_EXECUTION
+    assert pool._POOL_PROJECT is not None
+    assert pool._POOL_PROJECT is not model
+    assert pool._POOL_PROJECT.directory == model.directory
+    assert tmp_path / "scratch" == pool._POOL_COMPUTE_ROOT
+    assert pool._POOL_SKIP is False
+    assert ExecutionConfig(local={"cpus": 2}) == pool._POOL_EXECUTION
     assert sorted(c["release"] for c in calls) == sorted(ids)
     assert [c["skip_existing"] for c in calls] == [False, False]
 
@@ -669,11 +670,9 @@ def test_run_releases_pool_logs_every_release_once(
 ):
     model = _model(tmp_path, [point_release, other_release])
     ids = list(model.releases["release"])
-    monkeypatch.setattr(
-        worker, "run_release", _fake_run_release([], {ids[0]: "failed"})
-    )
+    monkeypatch.setattr(pool, "run_release", _fake_run_release([], {ids[0]: "failed"}))
 
-    with caplog.at_level("INFO", logger="runtraj.execution.worker"):
+    with caplog.at_level("INFO", logger="runtraj.execution"):
         run_releases(
             model,
             ids,
@@ -699,10 +698,10 @@ def test_run_releases_pool_stops_its_workers_and_says_how_far_it_got(
     # The fake runs each release as it is submitted, so the second is stopped
     # before the first one's result is read.
     monkeypatch.setattr(
-        worker, "run_release", _fake_run_release(calls, {ids[1]: "interrupted"})
+        pool, "run_release", _fake_run_release(calls, {ids[1]: "interrupted"})
     )
 
-    with caplog.at_level("INFO", logger="runtraj.execution.worker"):
+    with caplog.at_level("INFO", logger="runtraj.execution"):
         run_releases(
             model,
             ids,
@@ -710,9 +709,9 @@ def test_run_releases_pool_stops_its_workers_and_says_how_far_it_got(
             execution=ExecutionConfig(local={"cpus": 2}),
         )
 
-    [pool] = fake_pool.instances
+    [executor] = fake_pool.instances
     # The workers are stopped, and what has not started is cancelled.
-    assert pool.shutdowns == [{"wait": False, "cancel_futures": True}]
+    assert executor.shutdowns == [{"wait": False, "cancel_futures": True}]
     assert [c["release"] for c in calls] == ids
     assert "stopped after 0 of 2 releases; the rest did not run" in caplog.text
 
@@ -726,12 +725,12 @@ def test_a_pool_worker_exits_on_sigterm_and_ignores_ctrl_c(
     model = _model(tmp_path, [point_release])
     handlers: dict[int, object] = {}
     monkeypatch.setattr(
-        worker.signal,
+        pool.signal,
         "signal",
         lambda signum, handler: handlers.update({signum: handler}),
     )
 
-    worker._init_pool_worker(
+    pool._init_pool_worker(
         str(model.directory),
         str(model.output.directory),
         str(tmp_path / "scratch"),
@@ -758,7 +757,7 @@ def test_run_releases_pool_dead_worker_stops_the_run_and_names_what_was_running(
     def kill(*args, **kwargs):
         raise BrokenProcessPool("a process was terminated abruptly")
 
-    monkeypatch.setattr(worker, "run_release", kill)
+    monkeypatch.setattr(pool, "run_release", kill)
 
     with pytest.raises(WorkerDiedError) as stopped:
         run_releases(
@@ -772,8 +771,8 @@ def test_run_releases_pool_dead_worker_stops_the_run_and_names_what_was_running(
     assert all(rid in message for rid in ids)
     assert "memory" in message
     assert "run it again" in message
-    [pool] = fake_pool.instances
-    assert pool.shutdowns == [{"wait": False, "cancel_futures": True}]
+    [executor] = fake_pool.instances
+    assert executor.shutdowns == [{"wait": False, "cancel_futures": True}]
 
 
 #: The repository, whose ``tests`` package holds the toy model pool workers import by path.
@@ -900,7 +899,7 @@ def test_a_dead_pool_worker_is_found_by_looking_at_the_workers(alive, died):
     }
     executor = SimpleNamespace(_processes=processes)
 
-    assert worker._a_worker_died(executor) is died
+    assert pool._a_worker_died(executor) is died
 
 
 # ---------------------------------------------------------------------------
@@ -911,24 +910,24 @@ def test_a_dead_pool_worker_is_found_by_looking_at_the_workers(alive, died):
 def test_a_pool_worker_gets_its_share_of_the_cpus_as_omp_num_threads(monkeypatch):
     monkeypatch.setenv("OMP_NUM_THREADS", "unset below")
     monkeypatch.delenv("OMP_NUM_THREADS")
-    monkeypatch.setattr(worker, "_available_cpus", lambda: 16)
-    worker._share_threads(4)
-    assert worker.os.environ["OMP_NUM_THREADS"] == "4"
+    monkeypatch.setattr(pool, "_available_cpus", lambda: 16)
+    pool._share_threads(4)
+    assert pool.os.environ["OMP_NUM_THREADS"] == "4"
 
 
 def test_a_pool_worker_gets_one_thread_when_workers_outnumber_the_cpus(monkeypatch):
     monkeypatch.setenv("OMP_NUM_THREADS", "unset below")
     monkeypatch.delenv("OMP_NUM_THREADS")
-    monkeypatch.setattr(worker, "_available_cpus", lambda: 2)
-    worker._share_threads(8)
-    assert worker.os.environ["OMP_NUM_THREADS"] == "1"
+    monkeypatch.setattr(pool, "_available_cpus", lambda: 2)
+    pool._share_threads(8)
+    assert pool.os.environ["OMP_NUM_THREADS"] == "1"
 
 
 def test_a_pool_worker_keeps_the_omp_num_threads_the_run_set(monkeypatch):
     monkeypatch.setenv("OMP_NUM_THREADS", "3")
-    monkeypatch.setattr(worker, "_available_cpus", lambda: 16)
-    worker._share_threads(4)
-    assert worker.os.environ["OMP_NUM_THREADS"] == "3"
+    monkeypatch.setattr(pool, "_available_cpus", lambda: 16)
+    pool._share_threads(4)
+    assert pool.os.environ["OMP_NUM_THREADS"] == "3"
 
 
 def test_the_pool_initializer_shares_the_cpus(
@@ -937,12 +936,12 @@ def test_the_pool_initializer_shares_the_cpus(
     model = _model(tmp_path, [point_release])
     monkeypatch.setenv("OMP_NUM_THREADS", "unset below")
     monkeypatch.delenv("OMP_NUM_THREADS")
-    monkeypatch.setattr(worker, "_available_cpus", lambda: 8)
-    worker._init_pool_worker(
+    monkeypatch.setattr(pool, "_available_cpus", lambda: 8)
+    pool._init_pool_worker(
         str(model.directory),
         str(model.output.directory),
         str(tmp_path / "scratch"),
         ExecutionConfig(local={"cpus": 2}),
         True,
     )
-    assert worker.os.environ["OMP_NUM_THREADS"] == "4"
+    assert pool.os.environ["OMP_NUM_THREADS"] == "4"

@@ -402,7 +402,7 @@ def test_a_run_refuses_two_mets_that_look_alike(tmp_path, monkeypatch):
 
 
 def test_a_task_runs_here_whatever_the_backend(tmp_path, monkeypatch, commands):
-    from runtraj.execution import worker
+    from runtraj.execution import pool
 
     monkeypatch.delenv("SLURM_JOB_ID", raising=False)
 
@@ -410,7 +410,7 @@ def test_a_task_runs_here_whatever_the_backend(tmp_path, monkeypatch, commands):
     every = sorted(set(project.simulations["release"]), key=runner._scattered)
     ran: list[list[str]] = []
     monkeypatch.setattr(
-        worker, "run_releases", lambda project, ids, **kw: ran.append(ids)
+        pool, "run_releases", lambda project, ids, **kw: ran.append(ids)
     )
 
     table = runner.run(
@@ -607,7 +607,7 @@ def test_a_local_run_on_several_cpus_fetches_before_the_workers_start(
 ):
     import pandas as pd
 
-    from runtraj.execution import worker
+    from runtraj.execution import pool
 
     project = _downloading_project(tmp_path, 3)
     steps: list[str] = []
@@ -618,7 +618,7 @@ def test_a_local_run_on_several_cpus_fetches_before_the_workers_start(
 
     monkeypatch.setattr(runner, "fetch_project", fetch)
     monkeypatch.setattr(
-        worker, "run_releases", lambda project, ids, **_: steps.append("run")
+        pool, "run_releases", lambda project, ids, **_: steps.append("run")
     )
     monkeypatch.setattr(
         runner, "_status", lambda project, ids: pd.DataFrame({"state": ["pending"]})
@@ -638,7 +638,7 @@ def test_a_local_fetch_that_cannot_reach_the_archive_lets_the_run_go(
 ):
     import pandas as pd
 
-    from runtraj.execution import worker
+    from runtraj.execution import pool
 
     project = _downloading_project(tmp_path, 1)
     ran: list[str] = []
@@ -648,7 +648,7 @@ def test_a_local_fetch_that_cannot_reach_the_archive_lets_the_run_go(
 
     monkeypatch.setattr(runner, "fetch_project", fetch)
     monkeypatch.setattr(
-        worker, "run_releases", lambda project, ids, **_: ran.append("run")
+        pool, "run_releases", lambda project, ids, **_: ran.append("run")
     )
     monkeypatch.setattr(
         runner, "_status", lambda project, ids: pd.DataFrame({"state": ["pending"]})
@@ -745,7 +745,7 @@ def test_a_refused_array_cancels_its_fetch_job(pending, commands, tmp_path):
 
 
 def test_a_local_fetch_raises_an_error_a_retry_would_repeat(tmp_path, monkeypatch):
-    from runtraj.execution import worker
+    from runtraj.execution import pool
 
     project = _downloading_project(tmp_path, 1)
     ran: list[str] = []
@@ -755,7 +755,7 @@ def test_a_local_fetch_raises_an_error_a_retry_would_repeat(tmp_path, monkeypatc
 
     monkeypatch.setattr(runner, "fetch_project", fetch)
     monkeypatch.setattr(
-        worker, "run_releases", lambda project, ids, **_: ran.append("run")
+        pool, "run_releases", lambda project, ids, **_: ran.append("run")
     )
 
     with pytest.raises(PermissionError):
@@ -771,7 +771,7 @@ def test_a_local_fetch_lets_the_run_go_after_a_dropped_ftp_connection(
 
     import pandas as pd
 
-    from runtraj.execution import worker
+    from runtraj.execution import pool
 
     project = _downloading_project(tmp_path, 1)
     ran: list[str] = []
@@ -783,7 +783,7 @@ def test_a_local_fetch_lets_the_run_go_after_a_dropped_ftp_connection(
 
     monkeypatch.setattr(runner, "fetch_project", fetch)
     monkeypatch.setattr(
-        worker, "run_releases", lambda project, ids, **_: ran.append("run")
+        pool, "run_releases", lambda project, ids, **_: ran.append("run")
     )
     monkeypatch.setattr(
         runner, "_status", lambda project, ids: pd.DataFrame({"state": ["pending"]})

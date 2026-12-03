@@ -11,7 +11,8 @@ Where they run is a :class:`Backend`, which ``execution.backend`` names
 The Slurm backend is
 :mod:`runtraj.execution.slurm`, the PBS one :mod:`runtraj.execution.pbs` and
 the Kubernetes one :mod:`runtraj.execution.kubernetes`; the workers are in
-:mod:`runtraj.execution.worker`.
+:mod:`runtraj.execution.worker`, and their process pool in
+:mod:`runtraj.execution.pool`.
 """
 
 from .backends import Backend, get_backend

@@ -579,7 +579,7 @@ def run_here(
     compute_root: str | Path | None,
 ) -> None:
     """Run *release_ids* in this process, ``cpus`` at a time, so Ctrl-C and SIGTERM stop the workers and progress prints as it happens."""
-    from .worker import run_releases
+    from .pool import run_releases
 
     logger.info("run(%s): %d releases", ", ".join(project.variants), len(release_ids))
     run_releases(

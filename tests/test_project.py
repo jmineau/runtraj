@@ -767,7 +767,7 @@ def ran(monkeypatch):
     def run_releases(project, release_ids, **kwargs):
         calls.append({"project": project, "ids": list(release_ids), **kwargs})
 
-    monkeypatch.setattr("runtraj.execution.worker.run_releases", run_releases)
+    monkeypatch.setattr("runtraj.execution.pool.run_releases", run_releases)
     return calls
 
 
