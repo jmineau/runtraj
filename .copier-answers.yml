@@ -12,6 +12,7 @@ docs_intersphinx:
     pyarrow: https://arrow.apache.org/docs/
     pydantic: https://pydantic.dev/docs/validation/latest/
     shapely: https://shapely.readthedocs.io/en/stable/
+    upath: https://universal-pathlib.readthedocs.io/en/stable/
     xarray: https://docs.xarray.dev/en/stable/
 docs_notebooks: false
 email: jameskmineau@gmail.com

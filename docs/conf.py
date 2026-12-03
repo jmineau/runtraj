@@ -152,13 +152,13 @@ autodoc_default_options = {
 }
 autoclass_content = "class"
 autodoc_class_signature = "mixed"
-autodoc_typehints = "description"
+autodoc_typehints = "none"
 
 autodoc_mock_imports = ["cartopy"]
 
 autodoc_type_aliases = {
     "ProjectConfig": "runtraj.config.ProjectConfig",
-    "Release": "runtraj.releases.Release",
+    "Release": "runtraj.Release",
     "Project": "runtraj.Project",
     "Simulation": "runtraj.Simulation",
 }
@@ -193,10 +193,13 @@ intersphinx_mapping = {
     "pyarrow": ("https://arrow.apache.org/docs/", None),
     "pydantic": ("https://pydantic.dev/docs/validation/latest/", None),
     "shapely": ("https://shapely.readthedocs.io/en/stable/", None),
+    "upath": ("https://universal-pathlib.readthedocs.io/en/stable/", None),
     "xarray": ("https://docs.xarray.dev/en/stable/", None),
 }
 
 typehints_fully_qualified = False
+# The types of the parameters a docstring leaves out too; autodoc's own are off above.
+always_document_param_types = True
 
 
 def skip_pydantic_members(

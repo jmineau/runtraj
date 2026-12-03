@@ -1,6 +1,8 @@
 Result Types and Concentration
 ==============================
 
+.. module:: runtraj.results
+
 .. currentmodule:: runtraj
 
 A transport model makes one type of result per run, and every model that
@@ -49,7 +51,7 @@ particles, so a variant that makes another type has no stages.
 A concentration result
 ----------------------
 
-.. currentmodule:: runtraj.concentration
+.. module:: runtraj.concentration
 
 One release's result is an :class:`xarray.DataTree` with a child per grid,
 named as the grid is in ``config.yaml``. Each grid is a Dataset over

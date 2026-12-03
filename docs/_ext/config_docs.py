@@ -226,15 +226,22 @@ class ClassSignatureDirective(SphinxDirective):
         obj = _resolve_object(self.arguments[0])
         module_name, _, attr = self.arguments[0].rpartition(".")
         try:
-            signature = str(inspect.signature(obj))
+            # Without annotations, as autodoc's signatures are: the Parameters show the types.
+            sig = inspect.signature(obj)
+            params = [p.replace(annotation=p.empty) for p in sig.parameters.values()]
+            signature = str(sig.replace(parameters=params, return_annotation=sig.empty))
         except (TypeError, ValueError):
             signature = "()"
 
         source = [f".. py:class:: {attr}{signature}"]
         if module_name:
-            source.extend([f"   :module: {module_name}", ""])
-        else:
-            source.append("")
+            source.append(f"   :module: {module_name}")
+        # Annotations name a class where it is defined; the canonical name makes
+        # those links find the page of the name the docs use.
+        canonical = f"{obj.__module__}.{obj.__qualname__}"
+        if canonical != self.arguments[0]:
+            source.append(f"   :canonical: {canonical}")
+        source.append("")
         for line in _docstring_summary(obj):
             source.append(f"   {line}" if line else "")
 

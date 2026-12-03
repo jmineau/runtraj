@@ -1,7 +1,7 @@
 Trajectories
 ============
 
-.. currentmodule:: runtraj.trajectories
+.. module:: runtraj.trajectories
 
 A transport model in a trajectory mode, such as HYSPLIT's ``mode:
 trajectory`` (:doc:`../guides/trajectories`), follows single air parcels

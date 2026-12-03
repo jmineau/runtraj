@@ -1,6 +1,13 @@
 HYSPLIT Integration
 ===================
 
+.. A module target for :mod: links. In the py: form autosummary ignores it, and
+   currentmodule None keeps the full names below from being read relative to it.
+
+.. py:module:: runtraj.models.hysplit
+
+.. py:currentmodule:: None
+
 A variant whose model block is ``hysplit`` runs `HYSPLIT
 <https://www.ready.noaa.gov/HYSPLIT.php>`_. The worker gets it as
 :class:`runtraj.models.hysplit.HysplitModel` (see :doc:`plugins`), which
