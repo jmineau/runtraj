@@ -73,51 +73,19 @@ Internal: importable from their modules, and free to change.
    runtraj.execution.worker.run_release
    runtraj.execution.pool.run_releases
 
-.. _execution-backends:
-
 Backends
 --------
 
 Where the releases run is a backend, which ``execution.backend`` names:
 ``local`` runs them in this process, ``slurm`` as one Slurm job array,
 ``pbs`` as one PBS job array, ``kubernetes`` as one Kubernetes indexed Job.
-Each is a
-:class:`~runtraj.execution.Backend`, and its block under ``execution`` is
-its ``config_class``, a :class:`~runtraj.execution.BackendConfig`.
-:func:`~runtraj.execution.run` and :func:`~runtraj.execution.submit` find
-it with :func:`~runtraj.execution.get_backend` and hand it the releases
-whose results are missing.
-
-A scheduler runtraj does not have can be a backend in a package of your
-own, named by the import path of its class, as a transport model or a
-stage is:
-
-.. code-block:: yaml
-
-   execution:
-     backend: mypkg.backends.QueueBackend
-     myqueue:            # the class's name
-       queue: short
-       cpus: 4
-
-Its :meth:`~runtraj.execution.Backend.submit` starts the tasks, each of
-which runs ``runtraj run <project> --task i/N`` with ``i`` from the
-scheduler (``$SLURM_ARRAY_TASK_ID`` in a Slurm array), and returns what
-names them. A backend that sets ``waits`` and writes
-:meth:`~runtraj.execution.Backend.run` waits for them, so ``runtraj run``
-can use it; one that writes :meth:`~runtraj.execution.Backend.jobs` lists
-them in ``runtraj status``. The tasks need nothing else: every task splits
-the releases the same way (:func:`~runtraj.execution.pending`), skips
-what is complete, and exits with a code that says whether to try it again
-(:ref:`exit-codes`).
+A backend of your own subclasses :class:`~runtraj.execution.Backend`
+(:ref:`plugin-backends`).
 
 .. autosummary::
    :toctree: _api
    :nosignatures:
 
-   runtraj.execution.Backend
-   runtraj.execution.BackendConfig
-   runtraj.execution.get_backend
    runtraj.execution.backends.apply_options
    runtraj.execution.runner.LocalBackend
    runtraj.execution.slurm.SlurmBackend
@@ -194,54 +162,3 @@ Running every hour
    runtraj.execution.inputs.lock
    runtraj.execution.inputs.get
    runtraj.execution.inputs.put
-
-Transport model
-----------------
-
-The worker runs a simulation through the transport model its settings name.
-runtraj supports HYSPLIT 5.0 and later (:doc:`hysplit`) and FLEXPART 11 (:doc:`flexpart`),
-and has no default: ``config.yaml`` names the model in its
-``models`` block. CONTRIBUTING describes how to add another, named by its import path.
-A model fails a run that its meteorology does not cover, as
-``MET_COVERAGE``. Particles that all leave the met's domain before the end
-of the run are a complete run. Use :func:`~runtraj.testing.check_model` in
-the tests of a model of your own.
-
-.. autosummary::
-   :toctree: _api
-   :nosignatures:
-
-   runtraj.models.TransportModel
-   runtraj.models.TransportConfig
-   runtraj.models.ModelRun
-   runtraj.models.get_model
-   runtraj.models.run_model
-   runtraj.models.MetConfig
-   runtraj.testing.check_model
-   runtraj.models.hysplit.HysplitModel
-   runtraj.models.flexpart.FlexpartModel
-   runtraj.models.flexpart.read_partoutput
-
-Stages
-------
-
-A stage makes one file per release from a simulation's results, after the
-transport model runs. PYSTILT's footprint is one
-(``stilt.footprint.FootprintStage``). A ``stages`` block of
-``config.yaml`` names its stage's class by import path, so a stage in a
-package of your own needs no registration, and CONTRIBUTING describes how to
-write one. In its tests, :func:`~runtraj.stages.check_stage` checks its
-settings record, and :func:`~runtraj.testing.run_stage` runs it end to end
-in a project of one release, on particles you give it and with no transport
-model installed (:class:`~runtraj.testing.ReplayModel`).
-
-.. autosummary::
-   :toctree: _api
-   :nosignatures:
-
-   runtraj.stages.Stage
-   runtraj.stages.get_stage
-   runtraj.stages.ordered
-   runtraj.stages.check_stage
-   runtraj.testing.run_stage
-   runtraj.testing.ReplayModel

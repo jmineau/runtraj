@@ -93,7 +93,7 @@ and install the model yourself. runtraj supports two:
 
 A model from another package gets a block of any name with ``class:`` and
 the import path of its class, such as ``class: mypkg.models.MyModel``
-(:doc:`../reference/execution`, "Transport model"). A ``config.yaml`` without a
+(:doc:`../reference/plugins`). A ``config.yaml`` without a
 ``models`` block is refused with a message that lists these.
 
 The same project in Python

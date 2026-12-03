@@ -37,7 +37,12 @@ to do something, start with the :doc:`../guides/index` instead.
    Finding, downloading, and cropping meteorology files.
 
 :doc:`execution`
-   Running simulations locally or on a scheduler, transport models, and stages.
+   Running simulations locally or on a scheduler: run, submit, the workers,
+   and the backends.
+
+:doc:`plugins`
+   The classes a transport model, a stage or a backend of your own
+   subclasses, and the functions that test one.
 
 :doc:`hysplit`
    The low-level HYSPLIT driver.
@@ -61,6 +66,7 @@ to do something, start with the :doc:`../guides/index` instead.
    cli
    meteorology
    execution
+   plugins
    hysplit
    flexpart
    exceptions
