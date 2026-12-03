@@ -96,13 +96,28 @@ class Backend(ABC):
         """
         Start the tasks that run *releases*, and return what names them, such as a job id.
 
-        *releases* are the ids of the releases with missing results, in
-        project order. Tasks given them (``runtraj run --releases``) share
-        them in this order (:func:`runtraj.execution.task_share`); tasks
-        given none share every release of the project in the order of a
-        hash of their ids (:func:`runtraj.execution.pending`).
-        ``execution.block`` is this backend's block. *compute_root* is
-        where the workdirs go, or ``None`` for each task's own.
+        Tasks given *releases* (``runtraj run --releases``) share them in
+        this order (:func:`runtraj.execution.task_share`); tasks given none
+        share every release of the project in the order of a hash of their
+        ids (:func:`runtraj.execution.pending`).
+
+        Parameters
+        ----------
+        project : Project
+            The project to run.
+        releases : list of str
+            The ids of the releases with missing results, in project order.
+        execution : ExecutionConfig
+            The execution settings; ``execution.block`` is this backend's block.
+        skip_existing : bool
+            Whether the tasks skip simulations whose results all exist.
+        compute_root : str or Path or None
+            Where the workdirs go, or ``None`` for each task's own.
+
+        Returns
+        -------
+        str
+            What names the tasks, such as a job id.
         """
 
     def run(
@@ -117,6 +132,15 @@ class Backend(ABC):
         """
         Run *releases* and wait for them, then return their status table (:meth:`runtraj.Project.status`).
 
+        Parameters
+        ----------
+        project, releases, execution, skip_existing, compute_root
+            As for :meth:`submit`.
+
+        Returns
+        -------
+        pandas.DataFrame
+
         Raises
         ------
         ValueError
@@ -130,9 +154,19 @@ class Backend(ABC):
         """
         Return the project's jobs for ``runtraj status``, oldest first, or ``None`` when it lists none.
 
-        Each job is a dict with ``name``, ``state``, ``reason``, ``created``,
-        ``tasks``, ``done``, ``failed``, ``failed_tasks`` and ``running``
-        (:func:`runtraj.execution.kubernetes.job_summary`).
+        Parameters
+        ----------
+        project : Project
+            The project whose jobs to list.
+        execution : ExecutionConfig
+            The execution settings; ``execution.block`` is this backend's block.
+
+        Returns
+        -------
+        list of dict or None
+            Each job is a dict with ``name``, ``state``, ``reason``,
+            ``created``, ``tasks``, ``done``, ``failed``, ``failed_tasks`` and
+            ``running`` (:func:`runtraj.execution.kubernetes.job_summary`).
 
         Raises
         ------

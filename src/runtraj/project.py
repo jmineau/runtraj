@@ -592,6 +592,20 @@ class Project:
         output directory, so it is cheap. It knows where its results are and
         loads them.
 
+        Parameters
+        ----------
+        release_id : str
+            The release's id, from ``releases.csv``.
+        variant : str
+            The variant's name, from ``config.yaml``.
+        realization : int, optional
+            Which realization of an ensemble variant (``realizations: N``),
+            from ``0`` to ``N - 1``; ``None`` for a variant that runs once.
+
+        Returns
+        -------
+        Simulation
+
         Raises
         ------
         KeyError
@@ -1248,8 +1262,18 @@ class Project:
         """
         Run every simulation that has not finished, and wait for it.
 
-        Shorthand for :func:`runtraj.execution.run`, which documents the
-        parameters. Use :meth:`submit` to submit to a scheduler and return at once.
+        Shorthand for :func:`runtraj.execution.run`. Use :meth:`submit` to
+        submit to a scheduler and return at once.
+
+        Parameters
+        ----------
+        skip_existing, compute_root, execution, releases, task
+            As for :func:`runtraj.execution.run`.
+
+        Returns
+        -------
+        pandas.DataFrame
+            The status table of the simulations that ran.
         """
         from runtraj.execution import run
 
@@ -1273,9 +1297,18 @@ class Project:
         """
         Submit every simulation that has not finished to the scheduler ``execution.backend`` names, and return at once.
 
-        Shorthand for :func:`runtraj.execution.submit`, which documents the
-        parameters. Returns the scheduler's job id (the Kubernetes Job's name),
-        or ``None`` when nothing needs to run.
+        Shorthand for :func:`runtraj.execution.submit`.
+
+        Parameters
+        ----------
+        skip_existing, compute_root, execution, releases
+            As for :func:`runtraj.execution.submit`.
+
+        Returns
+        -------
+        str or None
+            The scheduler's job id (the Kubernetes Job's name), or ``None``
+            when nothing needs to run.
         """
         from runtraj.execution import submit
 

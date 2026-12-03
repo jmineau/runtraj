@@ -12,6 +12,7 @@ from docutils.statemachine import StringList
 from pydantic import BaseModel
 from pydantic.fields import PydanticUndefined
 from sphinx.util.docutils import SphinxDirective
+from sphinx.util.nodes import nested_parse_with_titles
 from sphinx.util.typing import stringify_annotation
 
 
@@ -244,14 +245,32 @@ class ClassSignatureDirective(SphinxDirective):
 
 
 class ClassParametersDirective(SphinxDirective):
-    """Render the raw NumPy-style Parameters section for one class."""
+    """
+    Render one class's parameters: a pydantic model's fields, or the docstring's section.
+
+    A pydantic model gets a Parameters section holding the ``config-model``
+    table; any other class, the NumPy-style Parameters section of its docstring.
+    """
 
     required_arguments = 1
     has_content = False
 
     def run(self) -> list[nodes.Node]:
-        """Return the class's Parameters section, parsed as reST."""
-        section = _docstring_section(_resolve_object(self.arguments[0]), "Parameters")
+        """Return the class's parameters, parsed as reST."""
+        obj = _resolve_object(self.arguments[0])
+        if isinstance(obj, type) and issubclass(obj, BaseModel):
+            content = StringList(
+                [
+                    "Parameters",
+                    "----------",
+                    "",
+                    f".. config-model:: {self.arguments[0]}",
+                ]
+            )
+            node = nodes.Element()
+            nested_parse_with_titles(self.state, content, node, self.content_offset)
+            return node.children
+        section = _docstring_section(obj, "Parameters")
         if not section:
             return []
 

@@ -238,12 +238,22 @@ class MetConfig(BaseModel):
         """
         Return what would stop the runs of *releases* on this met, found before any starts; nothing here.
 
-        ``runtraj check`` calls it. *releases* is a table with one row per
-        release point (``release``, ``time``, ``longitude``, ``latitude``),
-        and *n_hours* the length of the runs. It returns a DataFrame with
-        ``check`` (a short name, such as ``met_files``), ``release`` (the id,
-        or ``NA`` for a problem of the met itself), and ``message`` columns,
-        one row for each problem. It runs and downloads nothing.
+        ``runtraj check`` calls it. It runs and downloads nothing.
+
+        Parameters
+        ----------
+        releases : pandas.DataFrame
+            One row per release point: ``release``, ``time``, ``longitude``,
+            ``latitude``.
+        n_hours : int
+            The length of the runs, in hours.
+
+        Returns
+        -------
+        pandas.DataFrame
+            ``check`` (a short name, such as ``met_files``), ``release`` (the
+            id, or ``NA`` for a problem of the met itself), and ``message``
+            columns, one row for each problem.
         """
         return pd.DataFrame(columns=list(CHECK_COLUMNS))
 
@@ -283,9 +293,20 @@ class MetConfig(BaseModel):
         such as an arlmet converter's output, cropped to *bounds* (a
         :class:`runtraj.Bounds`, or ``None`` for the whole grid). Either can
         be passed to :func:`runtraj.sampling.sample_met` and
-        :func:`runtraj.sampling.calc_pbl_height`. The files are a run's
-        ``met_files`` (:class:`ModelRun`, or
-        :func:`runtraj.particles.particles_metadata`).
+        :func:`runtraj.sampling.calc_pbl_height`.
+
+        Parameters
+        ----------
+        files : iterable of str or path-like
+            A run's ``met_files`` (:class:`ModelRun`, or
+            :func:`runtraj.particles.particles_metadata`).
+        bounds : Bounds, optional
+            The area to crop to, for a met that returns a dataset; ``None``
+            for the whole grid.
+
+        Returns
+        -------
+        list of Path or xarray.Dataset
 
         Examples
         --------
@@ -444,12 +465,7 @@ class TransportModel(ABC, Generic[C]):
         """
         Return the releases the model cannot run with *config*, one row each; none here.
 
-        *releases* is a table with one row per release point (``release``,
-        ``kind``, ``time``, ``longitude``, ``latitude``, ``altitude``,
-        ``altitude_ref``). It returns a DataFrame with ``check``,
-        ``release`` and ``message`` columns, in that order, one row for each
-        release it cannot run; a row whose ``release`` is ``NA`` is about the
-        settings, and refuses every release. ``runtraj check`` lists them, and
+        ``runtraj check`` lists them, and
         :func:`run_model` fails them with the reason ``RELEASE_REFUSED``
         before the model runs, so :meth:`run` never gets such a release. HYSPLIT refuses a
         multipoint release whose points share a horizontal location, which
@@ -458,6 +474,21 @@ class TransportModel(ABC, Generic[C]):
         its ``hycs_std`` would ignore (HYSPLIT's ``krand`` 10 to 13 before
         5.1.0, HYSPLIT's ``dswf`` in ``varsiwant`` before 5.2.0, the wind
         error in the concentration mode from 5.3.0).
+
+        Parameters
+        ----------
+        releases : pandas.DataFrame
+            One row per release point: ``release``, ``kind``, ``time``,
+            ``longitude``, ``latitude``, ``altitude``, ``altitude_ref``.
+        config : TransportConfig
+            The model's config, of its ``config_class``.
+
+        Returns
+        -------
+        pandas.DataFrame
+            ``check``, ``release`` and ``message`` columns, in that order, one
+            row for each release it cannot run; a row whose ``release`` is
+            ``NA`` is about the settings, and refuses every release.
         """
         return pd.DataFrame(columns=list(CHECK_COLUMNS))
 
@@ -467,12 +498,25 @@ class TransportModel(ABC, Generic[C]):
         """
         Return where each particle of a column or multipoint release started, ``None`` here.
 
-        For a model that writes no row at ``age = 0``: one row per particle
-        with ``particle``, ``lon``, ``lat``, and ``height`` in the release's
-        vertical reference (:func:`runtraj.particles.add_release_heights`),
-        from the particles and the *config* of the run that made them.
-        A model that writes release rows needs none; one that writes
-        neither cannot run a column or multipoint release.
+        For a model that writes no row at ``age = 0``. A model that writes
+        release rows needs none; one that writes neither cannot run a column
+        or multipoint release.
+
+        Parameters
+        ----------
+        particles : pandas.DataFrame
+            The particles of the run.
+        release : Release
+            The release the run followed.
+        config : TransportConfig
+            The config of the run that made them.
+
+        Returns
+        -------
+        pandas.DataFrame or None
+            One row per particle with ``particle``, ``lon``, ``lat``, and
+            ``height`` in the release's vertical reference
+            (:func:`runtraj.particles.add_release_heights`).
         """
         return None
 

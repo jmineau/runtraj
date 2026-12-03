@@ -184,12 +184,23 @@ class Stage(ABC, Generic[C]):
         """
         Return what would stop this stage for the project's releases, found without running anything.
 
-        ``project.check()`` and ``runtraj check`` call it. *releases* has one
-        row per release point (``release``, ``time``, ``longitude``,
-        ``latitude``, ``altitude``, ``altitude_ref``, ``kind``). Each thing
-        found is a tuple of a short name for the check, the release id (or
-        ``None`` when it is not about one release), and a message. Nothing
-        here.
+        ``project.check()`` and ``runtraj check`` call it. Nothing here.
+
+        Parameters
+        ----------
+        config : pydantic.BaseModel
+            The stage's config, of its :attr:`config_class`.
+        releases : pandas.DataFrame
+            One row per release point: ``release``, ``time``, ``longitude``,
+            ``latitude``, ``altitude``, ``altitude_ref``, ``kind``.
+        directory : Path or None
+            The project's directory, or ``None`` outside a project.
+
+        Returns
+        -------
+        list of tuple of (str, str or None, str)
+            For each thing found: a short name for the check, the release id
+            (or ``None`` when it is not about one release), and a message.
         """
         return []
 
