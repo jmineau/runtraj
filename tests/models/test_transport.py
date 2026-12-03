@@ -241,7 +241,10 @@ def test_run_trajectories_returns_the_particles_and_removes_its_workdir(
     assert echo.seen["config"].numpar == 50
     assert echo.seen["timeout"] == 9
     assert echo.seen["met"].directory == tmp_path.resolve()
-    assert echo.seen["workdir"] is None  # the model makes its own when it needs one
+    # The model ran in a temporary workdir (it wrote CONTROL there), removed after.
+    workdir = echo.seen["workdir"]
+    assert workdir.name.startswith("runtraj-")
+    assert not workdir.exists()
     start, end = echo.seen["window"]
     assert end == point_release.time and (end - start).total_seconds() == 24 * 3600
 
