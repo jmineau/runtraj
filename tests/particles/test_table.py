@@ -15,6 +15,8 @@ from runtraj.identity import run_settings, transport_from_settings
 from runtraj.models import ModelInfo
 from runtraj.models.hysplit import HysplitConfig, HysplitModel
 from runtraj.particles import (
+    PARTICLE_SCHEMA,
+    check_particles,
     particles_from_table,
     particles_metadata,
     read_particles,
@@ -173,6 +175,15 @@ def test_particles_from_table_of_no_rows_is_empty():
 def test_particles_from_table_rejects_an_id_it_cannot_time():
     with pytest.raises(ValueError, match="is not of the form"):
         particles_from_table(_file_table("not_a_release_id", [-60]))
+
+
+def test_check_particles_names_the_missing_columns():
+    table = pd.DataFrame({name: [1.0] for name in PARTICLE_SCHEMA.names})
+    check_particles(table)
+    with pytest.raises(ValueError, match="no 'foot' column"):
+        check_particles(table, need=("foot",))
+    with pytest.raises(ValueError, match="no 'lon', 'lat' columns"):
+        check_particles(table.drop(columns=["lon", "lat"]))
 
 
 def test_a_missing_particle_file_says_so(tmp_path):
