@@ -105,63 +105,52 @@ def _bounded_flux(starts, ends, values=None):
     )
 
 
-def test_sample_field_step_starts_reads_cf_time_bounds_when_present():
-    starts = pd.to_datetime(
-        ["2023-01-01 00:00", "2023-01-01 01:00", "2023-01-01 02:00"]
-    )
-    ends = starts + pd.Timedelta("1h")
-    flux = _bounded_flux(starts, ends)
+@pytest.mark.parametrize(
+    ("starts", "times", "expected"),
+    [
+        pytest.param(
+            ["2023-01-01 00:00", "2023-01-01 01:00", "2023-01-01 02:00"],
+            [
+                "2022-12-31 23:00",  # before the first bound
+                "2023-01-01 00:30",  # inside step 0
+                "2023-01-01 01:30",  # inside step 1
+                "2023-01-01 02:59",  # inside step 2
+                "2023-01-01 03:00",  # at the last bound's end: outside, unlike the no-bounds rule
+            ],
+            [0.0, 1.0, 2.0, 3.0, 0.0],
+            id="cf-time-bounds",
+        ),
+        # The bounds, not the (here middle-of-step) label, decide which step a time falls in.
+        pytest.param(
+            ["2023-01-01 00:00", "2023-01-01 01:00"],
+            ["2023-01-01 00:45", "2023-01-01 01:45"],
+            [1.0, 2.0],
+            id="label-disagrees",
+        ),
+        pytest.param(
+            ["2023-01-01 00:00", "2023-01-01 02:00"],  # a missing hour
+            ["2023-01-01 01:30"],
+            [0.0],
+            id="gap-between-bounds",
+        ),
+    ],
+)
+def test_sample_field_step_starts_reads_the_time_bounds(starts, times, expected):
+    starts = pd.to_datetime(starts)
+    flux = _bounded_flux(starts, starts + pd.Timedelta("1h"))
+    assert (
+        flux.indexes["time"].left == starts
+    ).all()  # the interval carries both edges
 
-    times = [
-        "2022-12-31 23:00",  # before the first bound
-        "2023-01-01 00:30",  # inside step 0
-        "2023-01-01 01:30",  # inside step 1
-        "2023-01-01 02:59",  # inside step 2
-        "2023-01-01 03:00",  # at the last bound's end: outside, unlike the no-bounds rule
-    ]
     sampled = sample_field(
         flux,
-        x=[-111.0] * 5,
-        y=[40.0] * 5,
+        x=[-111.0] * len(times),
+        y=[40.0] * len(times),
         times=times,
         fill_value=0.0,
         step_starts=True,
     )
-    assert sampled.tolist() == [0.0, 1.0, 2.0, 3.0, 0.0]
-
-
-def test_sample_field_step_starts_reads_bounds_even_when_the_label_disagrees():
-    # the bounds, not the (here middle-of-step) label, decide which step a time falls in
-    starts = pd.to_datetime(["2023-01-01 00:00", "2023-01-01 01:00"])
-    ends = starts + pd.Timedelta("1h")
-    flux = _bounded_flux(starts, ends)
-    assert flux.indexes["time"][0].left == starts[0]  # the interval carries both edges
-
-    sampled = sample_field(
-        flux,
-        x=[-111.0, -111.0],
-        y=[40.0, 40.0],
-        times=["2023-01-01 00:45", "2023-01-01 01:45"],
-        fill_value=0.0,
-        step_starts=True,
-    )
-    assert sampled.tolist() == [1.0, 2.0]
-
-
-def test_sample_field_step_starts_a_gap_between_bounds_gets_zero():
-    starts = pd.to_datetime(["2023-01-01 00:00", "2023-01-01 02:00"])  # a missing hour
-    ends = starts + pd.Timedelta("1h")
-    flux = _bounded_flux(starts, ends)
-
-    sampled = sample_field(
-        flux,
-        x=[-111.0],
-        y=[40.0],
-        times=["2023-01-01 01:30"],
-        fill_value=0.0,
-        step_starts=True,
-    )
-    assert sampled.tolist() == [0.0]
+    assert sampled.tolist() == expected
 
 
 def test_sample_field_step_starts_refuses_overlapping_bounds():

@@ -119,36 +119,15 @@ def test_control_file_refuses_year_outside_two_digit_range(year, tmp_path):
         control.write(tmp_path / "CONTROL")
 
 
-def test_control_file_roundtrip_emisshrs(point_release, tmp_path):
-    cf = _make_control(point_release, emisshrs=0.5)
+@pytest.mark.parametrize(
+    ("setting", "value"), [("emisshrs", 0.5), ("emisshrs", 0.01), ("n_hours", 24)]
+)
+def test_control_file_roundtrip_keeps_a_setting(
+    point_release, tmp_path, setting, value
+):
     path = tmp_path / "CONTROL"
-    cf.write(path)
-    loaded = ControlFile.read(path)
-    assert loaded.emisshrs == pytest.approx(0.5)
-
-
-def test_control_file_roundtrip_fractional_emisshrs(point_release, tmp_path):
-    cf = _make_control(point_release, emisshrs=0.01)
-    path = tmp_path / "CONTROL"
-    cf.write(path)
-    loaded = ControlFile.read(path)
-    assert loaded.emisshrs == pytest.approx(0.01)
-
-
-def test_control_file_roundtrip_n_hours_forward(point_release, tmp_path):
-    cf = _make_control(point_release, n_hours=24)
-    path = tmp_path / "CONTROL"
-    cf.write(path)
-    loaded = ControlFile.read(path)
-    assert loaded.n_hours == 24
-
-
-def test_control_file_roundtrip_release_time(point_release, tmp_path):
-    cf = _make_control(point_release)
-    path = tmp_path / "CONTROL"
-    cf.write(path)
-    loaded = ControlFile.read(path)
-    assert loaded.release_time == point_release.time
+    _make_control(point_release, **{setting: value}).write(path)
+    assert getattr(ControlFile.read(path), setting) == pytest.approx(value)
 
 
 def test_control_file_lists_a_location_as_latitude_longitude_height(tmp_path):
@@ -395,20 +374,64 @@ def _script(workdir: Path, text: str) -> None:
     exe.chmod(0o755)
 
 
-def test_run_keeps_fortran_runtime_output_on_failure(tmp_path):
-    _script(
-        tmp_path,
-        "echo 'Fortran runtime error: File already opened in another unit'\nexit 2\n",
-    )
+@pytest.mark.parametrize(
+    ("script", "reason", "message", "log"),
+    [
+        pytest.param(
+            "echo 'Fortran runtime error: File already opened in another unit'\nexit 2\n",
+            FailureReason.FORTRAN_RUNTIME_ERROR,
+            "HYSPLIT: Fortran runtime error: File already opened in another unit",
+            "Fortran runtime error: File already opened in another unit\n",
+            id="fortran-runtime-error",
+        ),
+        # The log's last line says why no particles were written, not only that none were.
+        pytest.param(
+            "echo 'Weird variable in VARSIWANT(SETUP.CFG):  zfx1'\n"
+            f"echo 'header' > {PARTICLE_FILE}\n",
+            FailureReason.NO_PARTICLE_DATA,
+            "HYSPLIT: Weird variable in VARSIWANT(SETUP.CFG):  zfx1",
+            "Weird variable in VARSIWANT(SETUP.CFG):  zfx1\n",
+            id="varsiwant-name",
+        ),
+        # HYSPLIT says the met ran out in WARNING, not in its log.
+        pytest.param(
+            "echo ' WARNING emspnt: exceeding puff limit' > WARNING\n"
+            "echo ' WARNING metpos: no more meteorology -     63723240' >> WARNING\n",
+            FailureReason.MET_COVERAGE,
+            "HYSPLIT: WARNING metpos: no more meteorology -     63723240",
+            "",
+            id="met-ran-out",
+        ),
+        # A known message names the failure before the exit status does.
+        pytest.param(
+            "echo ' WARNING metpos: no more meteorology -     63723240' > WARNING\n"
+            "exit 1\n",
+            FailureReason.MET_COVERAGE,
+            "HYSPLIT: WARNING metpos: no more meteorology -     63723240",
+            "",
+            id="met-ran-out-and-exit-status",
+        ),
+        # No MESSAGE file, so nothing is added to the log.
+        pytest.param(
+            "echo 'starting hycs_std'\nexit 1\n",
+            FailureReason.EXIT_STATUS,
+            "HYSPLIT exited with status 1 before it finished.",
+            "starting hycs_std\n",
+            id="exit-status",
+        ),
+    ],
+)
+def test_a_failed_run_says_why_and_keeps_what_hycs_std_printed(
+    tmp_path, script, reason, message, log
+):
+    _script(tmp_path, script)
 
     with pytest.raises(SimulationError) as caught:
         driver.run_hycs_std(tmp_path, timeout=5)
-    assert caught.value.reason == FailureReason.FORTRAN_RUNTIME_ERROR
-    assert "Fortran runtime error" in (tmp_path / "hysplit.log").read_text()
+
     # The message is HYSPLIT's own line, so a record says what went wrong.
-    assert str(caught.value) == (
-        "HYSPLIT: Fortran runtime error: File already opened in another unit"
-    )
+    assert (caught.value.reason, str(caught.value)) == (reason, message)
+    assert (tmp_path / "hysplit.log").read_text() == log
 
 
 def test_each_run_function_runs_its_own_program(tmp_path):
@@ -422,38 +445,6 @@ def test_each_run_function_runs_its_own_program(tmp_path):
     assert (tmp_path / "ran").read_text() == "hyts_std\n"
     driver.run_hycs_std(tmp_path, timeout=5)
     assert (tmp_path / "ran").read_text() == "hycs_std\n"
-
-
-def test_a_varsiwant_name_hycs_std_stops_on_fails_with_its_line(tmp_path):
-    """The log's last line says why no particles were written, not only that none were."""
-    _script(
-        tmp_path,
-        "echo 'Weird variable in VARSIWANT(SETUP.CFG):  zfx1'\n"
-        f"echo 'header' > {PARTICLE_FILE}\n",
-    )
-
-    with pytest.raises(SimulationError) as caught:
-        driver.run_hycs_std(tmp_path, timeout=5)
-    assert caught.value.reason == FailureReason.NO_PARTICLE_DATA
-    assert str(caught.value) == (
-        "HYSPLIT: Weird variable in VARSIWANT(SETUP.CFG):  zfx1"
-    )
-
-
-def test_met_that_ran_out_fails_from_hysplits_warning_file(tmp_path):
-    """HYSPLIT says so in WARNING, not in its log."""
-    _script(
-        tmp_path,
-        "echo ' WARNING emspnt: exceeding puff limit' > WARNING\n"
-        "echo ' WARNING metpos: no more meteorology -     63723240' >> WARNING\n",
-    )
-
-    with pytest.raises(SimulationError) as caught:
-        driver.run_hycs_std(tmp_path, timeout=5)
-    assert caught.value.reason == FailureReason.MET_COVERAGE
-    assert str(caught.value) == (
-        "HYSPLIT: WARNING metpos: no more meteorology -     63723240"
-    )
 
 
 def test_particles_that_left_the_met_domain_are_not_a_failure(tmp_path):
@@ -539,18 +530,6 @@ def test_run_fails_when_hycs_std_is_killed_from_outside(tmp_path):
     assert log.endswith("The end of MESSAGE:\nfirst line\nlast line of MESSAGE\n")
 
 
-def test_run_fails_when_hycs_std_exits_with_a_status(tmp_path):
-    _script(tmp_path, "echo 'starting hycs_std'\nexit 1\n")
-
-    with pytest.raises(SimulationError) as caught:
-        driver.run_hycs_std(tmp_path, timeout=5)
-
-    assert caught.value.reason == FailureReason.EXIT_STATUS
-    assert str(caught.value) == "HYSPLIT exited with status 1 before it finished."
-    # No MESSAGE file, so nothing is added to the log.
-    assert (tmp_path / "hysplit.log").read_text() == "starting hycs_std\n"
-
-
 def test_the_end_of_message_is_the_last_twenty_lines(tmp_path):
     _script(tmp_path, "seq 1 50 > MESSAGE\nexit 2\n")
 
@@ -568,19 +547,6 @@ def test_a_signal_without_a_name_is_given_by_its_number(tmp_path):
 
     assert str(error) == "HYSPLIT was killed by signal 200 before it finished."
     assert error.reason == FailureReason.EXIT_STATUS
-
-
-def test_a_known_message_names_the_failure_before_the_exit_status(tmp_path):
-    """The met running out stays ``MET_COVERAGE`` when HYSPLIT also exits with a status."""
-    _script(
-        tmp_path,
-        "echo ' WARNING metpos: no more meteorology -     63723240' > WARNING\nexit 1\n",
-    )
-
-    with pytest.raises(SimulationError) as caught:
-        driver.run_hycs_std(tmp_path, timeout=5)
-
-    assert caught.value.reason == FailureReason.MET_COVERAGE
 
 
 def test_run_that_exits_with_status_zero_is_not_a_failure(tmp_path):

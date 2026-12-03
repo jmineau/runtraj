@@ -32,6 +32,7 @@ from tests.fixtures.platform import not_on_windows, require
 from .fixtures.factories import (
     make_met_config,
     make_met_files,
+    make_project,
     make_project_config,
     make_release,
 )
@@ -81,12 +82,11 @@ def _project(
     met = make_met_config(met_dir)
     if met_files:
         make_met_files(met_dir, NOON, -3)
-    settings.setdefault("variants", {"hrrr": {}})
-    return Project.init(
-        tmp_path / "proj",
+    return make_project(
+        tmp_path,
         [_release(12), _release(13)] if releases is None else releases,
         mets={"hrrr": met},
-        models={"hysplit": {"n_hours": -3}},
+        n_hours=-3,
         output=str(tmp_path / "out"),
         execution={"slurm": {"n_workers": 1, "time": "01:00:00"}},
         **settings,

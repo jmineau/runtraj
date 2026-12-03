@@ -566,61 +566,40 @@ def test_the_array_goes_to_the_cluster_its_fetch_job_went_to(
     assert array[2:4] == ["--dependency=afterany:41", "--clusters=kingspeak"]
 
 
-def test_a_met_without_download_gets_no_fetch_job(pending, commands, tmp_path):
-    project = _hourly_project(tmp_path, 2)
+@pytest.mark.parametrize(
+    ("make_project", "slurm", "made"),
+    [
+        pytest.param(_hourly_project, {}, False, id="met-without-download"),
+        pytest.param(_downloading_project, {"fetch": False}, False, id="fetch-false"),
+        # Stage files left to make need no met.
+        pytest.param(_downloading_project, {}, True, id="particles-there"),
+    ],
+)
+def test_no_fetch_job_is_sent(
+    pending, commands, tmp_path, monkeypatch, make_project, slurm, made
+):
+    import pandas as pd
+
+    project = make_project(tmp_path, 2)
     pending.extend(project.releases["release"])
+    if made:
+        monkeypatch.setattr(
+            Project,
+            "_unrun",
+            lambda self, sel=None, **_: pd.DataFrame(columns=["release"]),
+        )
     commands.answers["sbatch"] = [_out("42\n")]
 
     runner.submit(
         project,
         execution=ExecutionConfig(
-            backend="slurm", slurm={"n_workers": 1, "time": "01:00:00"}
+            backend="slurm", slurm={"n_workers": 1, "time": "01:00:00", **slurm}
         ),
     )
 
     [array] = commands.ran
     assert Path(array[-1]).name == "job.sh"
     assert not (Path(array[-1]).parent / "fetch.sh").exists()
-
-
-def test_fetch_false_sends_no_fetch_job(pending, commands, tmp_path):
-    project = _downloading_project(tmp_path, 2)
-    pending.extend(project.releases["release"])
-    commands.answers["sbatch"] = [_out("42\n")]
-
-    runner.submit(
-        project,
-        execution=ExecutionConfig(
-            backend="slurm", slurm={"n_workers": 1, "time": "01:00:00", "fetch": False}
-        ),
-    )
-
-    [array] = commands.ran
-    assert Path(array[-1]).name == "job.sh"
-
-
-def test_no_fetch_job_when_the_particles_are_there(
-    pending, commands, tmp_path, monkeypatch
-):
-    """Stage files left to make need no met."""
-    import pandas as pd
-
-    project = _downloading_project(tmp_path, 2)
-    pending.extend(project.releases["release"])
-    monkeypatch.setattr(
-        Project, "_unrun", lambda self, sel=None, **_: pd.DataFrame(columns=["release"])
-    )
-    commands.answers["sbatch"] = [_out("42\n")]
-
-    runner.submit(
-        project,
-        execution=ExecutionConfig(
-            backend="slurm", slurm={"n_workers": 1, "time": "01:00:00"}
-        ),
-    )
-
-    [array] = commands.ran
-    assert Path(array[-1]).name == "job.sh"
 
 
 def test_a_local_run_on_several_cpus_fetches_before_the_workers_start(

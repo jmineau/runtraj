@@ -31,16 +31,6 @@ from ..fixtures.models import TOY
 
 
 @pytest.fixture
-def release() -> Release:
-    return PointRelease(
-        time=dt.datetime(2023, 1, 1, 12),
-        longitude=-111.85,
-        latitude=40.77,
-        altitude=5.0,
-    )
-
-
-@pytest.fixture
 def other_release() -> Release:
     return PointRelease(
         time=dt.datetime(2023, 1, 1, 13),
@@ -103,10 +93,10 @@ def _model(tmp_path, releases, **config_kwargs) -> Project:
 
 
 @pytest.fixture
-def sim(release, met_config, params, output) -> Simulation:
+def sim(point_release, met_config, params, output) -> Simulation:
     """A simulation of the first release under one variant."""
     variant = make_variant("hrrr", transport=params, met_config=met_config)
-    return Simulation(release, variant, output)
+    return Simulation(point_release, variant, output)
 
 
 def _write_particles(sim: Simulation) -> pd.DataFrame:
@@ -138,22 +128,42 @@ def test_run_particles_starts_in_an_empty_directory(
     assert seen == [[]]
 
 
-def test_a_run_stopped_partway_leaves_its_start_in_the_log(
-    sim, met, compute_root, monkeypatch
+@pytest.mark.parametrize(
+    ("error", "started"),
+    [
+        pytest.param(
+            KeyboardInterrupt(), True, id="stopped-partway"
+        ),  # SIGTERM from Slurm
+        pytest.param(RuntimeError("a bug in the model"), True, id="unexpected"),
+        pytest.param(
+            SimulationError("stop here", reason="TIMEOUT"), False, id="failed"
+        ),
+    ],
+)
+def test_the_started_line_stays_only_on_a_run_that_was_cut_off(
+    sim, met, compute_root, monkeypatch, error, started
 ):
-    """The log is written when the run starts, so a cut-off run reads as interrupted."""
+    """
+    The log is written when the run starts, so a cut-off run reads as interrupted.
+
+    A run that failed as a run, without a model log, has no log at all.
+    """
 
     class _Model(TransportModel):
         name = "hysplit"
 
         def run(self, release, params, met, window, workdir=None, timeout=None):
-            raise KeyboardInterrupt  # SIGTERM from Slurm, mid-run
+            raise error
 
     monkeypatch.setattr("runtraj.models.run.get_model", lambda name: _Model())
-    with pytest.raises(KeyboardInterrupt):
+    with pytest.raises(type(error)):
         worker.run_result(sim, workdir=compute_root / "w")
 
-    assert "runtraj started this run" in sim.log
+    if started:
+        assert "runtraj started this run" in sim.log
+    else:
+        with pytest.raises(FileNotFoundError, match="No log"):
+            sim.log  # noqa: B018
     assert not sim.has_particles and sim.failure is None
 
 
@@ -213,39 +223,6 @@ def test_run_particles_without_particles_is_a_simulation_error(
     assert caught.value.reason == "NO_PARTICLE_DATA"
 
 
-def test_a_run_that_fails_without_a_model_log_leaves_no_started_line(
-    sim, met, compute_root, monkeypatch
-):
-    class _Model(TransportModel):
-        name = "hysplit"
-
-        def run(self, release, params, met, window, workdir=None, timeout=None):
-            raise SimulationError("stop here", reason="TIMEOUT")
-
-    monkeypatch.setattr("runtraj.models.run.get_model", lambda name: _Model())
-    with pytest.raises(SimulationError):
-        worker.run_result(sim, workdir=compute_root / "w")
-
-    with pytest.raises(FileNotFoundError, match="No log"):
-        sim.log  # noqa: B018
-
-
-def test_a_run_that_fails_unexpectedly_without_a_model_log_keeps_its_started_line(
-    sim, met, compute_root, monkeypatch
-):
-    class _Model(TransportModel):
-        name = "hysplit"
-
-        def run(self, release, params, met, window, workdir=None, timeout=None):
-            raise RuntimeError("a bug in the model")
-
-    monkeypatch.setattr("runtraj.models.run.get_model", lambda name: _Model())
-    with pytest.raises(RuntimeError):
-        worker.run_result(sim, workdir=compute_root / "w")
-
-    assert "runtraj started this run" in sim.log
-
-
 # ---------------------------------------------------------------------------
 # run_release: variants that share particles run as one group
 # ---------------------------------------------------------------------------
@@ -258,10 +235,10 @@ def _run_release(project, release, **kwargs):
 
 
 def test_a_release_leaves_no_folders_under_the_compute_root(
-    tmp_path, release, monkeypatch
+    tmp_path, point_release, monkeypatch
 ):
     project = _model(
-        tmp_path, [release], krand=4, variants={"hrrr": {"realizations": 2}}
+        tmp_path, [point_release], krand=4, variants={"hrrr": {"realizations": 2}}
     )
     compute_root = project.directory / "scratch"
 
@@ -274,17 +251,17 @@ def test_a_release_leaves_no_folders_under_the_compute_root(
 
     monkeypatch.setattr("runtraj.models.run.get_model", lambda name: _Model())
 
-    assert len(_run_release(project, release)) == 2  # both realizations failed
+    assert len(_run_release(project, point_release)) == 2  # both realizations failed
     assert list(compute_root.iterdir()) == []
 
 
 @pytest.mark.parametrize("numpar", [200, 100], ids=["other-settings", "same-settings"])
 def test_runs_that_share_a_compute_root_never_share_a_workdir(
-    tmp_path, release, monkeypatch, numpar
+    tmp_path, point_release, monkeypatch, numpar
 ):
     """Two projects run the same release and variant name at once in one compute root."""
-    first = _model(tmp_path / "a", [release], numpar=100)
-    second = _model(tmp_path / "b", [release], numpar=numpar)
+    first = _model(tmp_path / "a", [point_release], numpar=100)
+    second = _model(tmp_path / "b", [point_release], numpar=numpar)
     compute_root = tmp_path / "compute"
     ended: dict[str, str | None] = {}
 
@@ -303,7 +280,7 @@ def test_runs_that_share_a_compute_root_never_share_a_workdir(
             raise RuntimeError("stop here")
 
     monkeypatch.setattr("runtraj.models.run.get_model", lambda name: _Model())
-    run_release(first, str(release.id), compute_root=compute_root)
+    run_release(first, str(point_release.id), compute_root=compute_root)
 
     # Each run finds its own input in its workdir when it ends.
     assert ended == {"run 0": "run 0", "run 1": "run 1"}
@@ -311,10 +288,10 @@ def test_runs_that_share_a_compute_root_never_share_a_workdir(
 
 
 def test_each_run_gets_a_new_workdir_named_after_its_simulation(
-    tmp_path, release, monkeypatch
+    tmp_path, point_release, monkeypatch
 ):
     project = _model(
-        tmp_path, [release], krand=4, variants={"hrrr": {"realizations": 2}}
+        tmp_path, [point_release], krand=4, variants={"hrrr": {"realizations": 2}}
     )
     compute_root = tmp_path / "compute"
     workdirs: list = []
@@ -325,17 +302,19 @@ def test_each_run_gets_a_new_workdir_named_after_its_simulation(
 
     monkeypatch.setattr(worker, "run_result", fake)
     for _ in range(2):  # the same simulations again
-        run_release(project, str(release.id), compute_root=compute_root)
+        run_release(project, str(point_release.id), compute_root=compute_root)
 
     assert len(set(workdirs)) == 4
     assert {w.parent for w in workdirs} == {compute_root}
     names = sorted(w.name.rsplit("_", 1)[0] for w in workdirs)
-    assert names == [f"{release.id}_hrrr_{k}" for k in (0, 0, 1, 1)]
+    assert names == [f"{point_release.id}_hrrr_{k}" for k in (0, 0, 1, 1)]
 
 
-def test_the_execution_settings_given_reach_the_run(tmp_path, release, monkeypatch):
+def test_the_execution_settings_given_reach_the_run(
+    tmp_path, point_release, monkeypatch
+):
     """An override passed in, not config.yaml's, sets the timeout and keep_workdir."""
-    project = _model(tmp_path, [release])
+    project = _model(tmp_path, [point_release])
     seen: dict = {}
 
     def fake(sim, **kwargs):
@@ -344,16 +323,16 @@ def test_the_execution_settings_given_reach_the_run(tmp_path, release, monkeypat
 
     monkeypatch.setattr(worker, "run_result", fake)
     override = ExecutionConfig(timeout=42, keep_workdir=True)
-    _run_release(project, release, execution=override)
+    _run_release(project, point_release, execution=override)
 
     assert (seen["timeout"], seen["keep_workdir"]) == (42, True)
 
 
 def test_run_release_takes_timeout_and_keep_workdir_from_execution(
-    tmp_path, release, monkeypatch
+    tmp_path, point_release, monkeypatch
 ):
     project = _model(
-        tmp_path, [release], execution={"timeout": 120, "keep_workdir": True}
+        tmp_path, [point_release], execution={"timeout": 120, "keep_workdir": True}
     )
     seen: list[dict] = []
 
@@ -362,17 +341,17 @@ def test_run_release_takes_timeout_and_keep_workdir_from_execution(
         return _write_particles(sim)
 
     monkeypatch.setattr(worker, "run_result", fake)
-    _run_release(project, release)
+    _run_release(project, point_release)
 
     assert seen and all(k["timeout"] == 120 and k["keep_workdir"] for k in seen)
 
 
 def test_run_release_stops_on_preemption_with_what_finished_written(
-    tmp_path, release, monkeypatch
+    tmp_path, point_release, monkeypatch
 ):
     project = _model(
         tmp_path,
-        [release],
+        [point_release],
         variants={"hrrr": {}, "hrrr-s2": {"numpar": 50}, "zi08": {"ziscale": 0.8}},
     )
 
@@ -384,7 +363,7 @@ def test_run_release_stops_on_preemption_with_what_finished_written(
     monkeypatch.setattr(worker, "run_result", fake)
 
     with pytest.raises(KeyboardInterrupt):
-        _run_release(project, release)
+        _run_release(project, point_release)
 
     st = project.status()
     assert dict(zip(st.variant, st.state, strict=True)) == {
@@ -428,24 +407,24 @@ def _fails_with(error):
 
 
 def test_an_earlier_record_that_cannot_be_removed_does_not_stop_the_run(
-    tmp_path, release, other_release, monkeypatch
+    tmp_path, point_release, other_release, monkeypatch
 ):
     """With the output unreachable the old record stays, and the run goes on to the next release."""
-    project = _model(tmp_path, [release, other_release])
+    project = _model(tmp_path, [point_release, other_release])
     monkeypatch.setattr(worker, "run_result", _fails_with(ConnectionError("down")))
     monkeypatch.setattr(
         Output, "clear_failure", _fails_with(ConnectionError("down too"))
     )
 
-    for each in (release, other_release):
+    for each in (point_release, other_release):
         problems = _run_release(project, each)
         assert "did not finish" in problems[0]
 
 
 def test_runtraj_run_still_exits_1_for_a_simulation_that_failed(
-    tmp_path, release, monkeypatch
+    tmp_path, point_release, monkeypatch
 ):
-    project = _model(tmp_path, [release])
+    project = _model(tmp_path, [point_release])
     (tmp_path / "met").mkdir(exist_ok=True)
     monkeypatch.setattr(
         worker, "run_result", _fails_with(MeteorologyError("No met file."))
@@ -455,10 +434,10 @@ def test_runtraj_run_still_exits_1_for_a_simulation_that_failed(
 
 
 def test_a_failed_run_keeps_its_log_and_working_directory(
-    tmp_path, release, monkeypatch
+    tmp_path, point_release, monkeypatch
 ):
-    project = _model(tmp_path, [release])
-    sim = project.simulation(str(release.id), "hrrr")
+    project = _model(tmp_path, [point_release])
+    sim = project.simulation(str(point_release.id), "hrrr")
 
     class _Model(TransportModel):
         name = "hysplit"
@@ -472,7 +451,7 @@ def test_a_failed_run_keeps_its_log_and_working_directory(
             )
 
     monkeypatch.setattr("runtraj.models.run.get_model", lambda name: _Model())
-    _run_release(project, release)
+    _run_release(project, point_release)
 
     failure = sim.failure
     assert failure is not None and failure["reason"] == "FORTRAN_RUNTIME_ERROR"
@@ -520,10 +499,10 @@ def _fake_run_release(calls: list[dict], status=None):
 
 
 def test_run_releases_inline_runs_in_order_and_logs_progress(
-    tmp_path, release, other_release, monkeypatch, caplog
+    tmp_path, point_release, other_release, monkeypatch, caplog
 ):
-    model = _model(tmp_path, [release, other_release])
-    ids = [str(r.id) for r in (release, other_release)]
+    model = _model(tmp_path, [point_release, other_release])
+    ids = [str(r.id) for r in (point_release, other_release)]
     calls: list[dict] = []
     monkeypatch.setattr(
         worker, "run_release", _fake_run_release(calls, {ids[0]: "failed"})
@@ -545,8 +524,8 @@ def test_run_releases_inline_runs_in_order_and_logs_progress(
     ]
 
 
-def test_run_releases_empty_ids_runs_nothing(tmp_path, release, monkeypatch):
-    model = _model(tmp_path, [release])
+def test_run_releases_empty_ids_runs_nothing(tmp_path, point_release, monkeypatch):
+    model = _model(tmp_path, [point_release])
     monkeypatch.setattr(
         worker, "run_release", lambda *a, **k: pytest.fail("must not run")
     )
@@ -558,20 +537,22 @@ def test_run_releases_empty_ids_runs_nothing(tmp_path, release, monkeypatch):
     )
 
 
-def test_run_releases_inline_skips_existing_by_default(tmp_path, release, monkeypatch):
-    model = _model(tmp_path, [release])
+def test_run_releases_inline_skips_existing_by_default(
+    tmp_path, point_release, monkeypatch
+):
+    model = _model(tmp_path, [point_release])
     calls: list[dict] = []
     monkeypatch.setattr(worker, "run_release", _fake_run_release(calls))
 
     run_releases(
         model,
-        [str(release.id)],
+        [str(point_release.id)],
         compute_root=tmp_path / "scratch",
         execution=ExecutionConfig(local={"cpus": 1}),
     )
     run_releases(
         model,
-        [str(release.id)],
+        [str(point_release.id)],
         compute_root=tmp_path / "scratch",
         execution=ExecutionConfig(local={"cpus": 1}),
         skip_existing=False,
@@ -581,10 +562,10 @@ def test_run_releases_inline_skips_existing_by_default(tmp_path, release, monkey
 
 
 def test_run_releases_inline_stops_after_interrupt(
-    tmp_path, release, other_release, monkeypatch
+    tmp_path, point_release, other_release, monkeypatch
 ):
-    model = _model(tmp_path, [release, other_release])
-    ids = [str(r.id) for r in (release, other_release)]
+    model = _model(tmp_path, [point_release, other_release])
+    ids = [str(r.id) for r in (point_release, other_release)]
     calls: list[dict] = []
     monkeypatch.setattr(
         worker, "run_release", _fake_run_release(calls, {ids[0]: "interrupted"})
@@ -653,9 +634,9 @@ def fake_pool(monkeypatch):
 
 
 def test_run_releases_pool_rebuilds_the_project_in_each_worker(
-    tmp_path, release, other_release, monkeypatch, fake_pool
+    tmp_path, point_release, other_release, monkeypatch, fake_pool
 ):
-    model = _model(tmp_path, [release, other_release])
+    model = _model(tmp_path, [point_release, other_release])
     ids = list(model.releases["release"])
     calls: list[dict] = []
     monkeypatch.setattr(worker, "run_release", _fake_run_release(calls))
@@ -684,9 +665,9 @@ def test_run_releases_pool_rebuilds_the_project_in_each_worker(
 
 
 def test_run_releases_pool_logs_every_release_once(
-    tmp_path, release, other_release, monkeypatch, fake_pool, caplog
+    tmp_path, point_release, other_release, monkeypatch, fake_pool, caplog
 ):
-    model = _model(tmp_path, [release, other_release])
+    model = _model(tmp_path, [point_release, other_release])
     ids = list(model.releases["release"])
     monkeypatch.setattr(
         worker, "run_release", _fake_run_release([], {ids[0]: "failed"})
@@ -710,9 +691,9 @@ def test_run_releases_pool_logs_every_release_once(
 
 
 def test_run_releases_pool_stops_its_workers_and_says_how_far_it_got(
-    tmp_path, release, other_release, monkeypatch, fake_pool, caplog
+    tmp_path, point_release, other_release, monkeypatch, fake_pool, caplog
 ):
-    model = _model(tmp_path, [release, other_release])
+    model = _model(tmp_path, [point_release, other_release])
     ids = list(model.releases["release"])
     calls: list[dict] = []
     # The fake runs each release as it is submitted, so the second is stopped
@@ -737,12 +718,12 @@ def test_run_releases_pool_stops_its_workers_and_says_how_far_it_got(
 
 
 def test_a_pool_worker_exits_on_sigterm_and_ignores_ctrl_c(
-    tmp_path, release, monkeypatch, fake_pool
+    tmp_path, point_release, monkeypatch, fake_pool
 ):
     """A worker that survived SIGTERM would keep the stop waiting for ever."""
     import signal
 
-    model = _model(tmp_path, [release])
+    model = _model(tmp_path, [point_release])
     handlers: dict[int, object] = {}
     monkeypatch.setattr(
         worker.signal,
@@ -766,12 +747,12 @@ def test_a_pool_worker_exits_on_sigterm_and_ignores_ctrl_c(
 
 
 def test_run_releases_pool_dead_worker_stops_the_run_and_names_what_was_running(
-    tmp_path, release, other_release, monkeypatch, fake_pool
+    tmp_path, point_release, other_release, monkeypatch, fake_pool
 ):
     """A worker killed outright breaks the pool: stop, and name the releases in progress."""
     from concurrent.futures.process import BrokenProcessPool
 
-    model = _model(tmp_path, [release, other_release])
+    model = _model(tmp_path, [point_release, other_release])
     ids = list(model.releases["release"])
 
     def kill(*args, **kwargs):
@@ -951,9 +932,9 @@ def test_a_pool_worker_keeps_the_omp_num_threads_the_run_set(monkeypatch):
 
 
 def test_the_pool_initializer_shares_the_cpus(
-    tmp_path, release, monkeypatch, fake_pool
+    tmp_path, point_release, monkeypatch, fake_pool
 ):
-    model = _model(tmp_path, [release])
+    model = _model(tmp_path, [point_release])
     monkeypatch.setenv("OMP_NUM_THREADS", "unset below")
     monkeypatch.delenv("OMP_NUM_THREADS")
     monkeypatch.setattr(worker, "_available_cpus", lambda: 8)

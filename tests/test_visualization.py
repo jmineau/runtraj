@@ -13,7 +13,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # must come after use("Agg")
 from matplotlib.layout_engine import ConstrainedLayoutEngine
 
-from runtraj.releases import ColumnRelease, MultiPointRelease, PointRelease
+from runtraj.releases import ColumnRelease, MultiPointRelease
 from runtraj.spatial import Bounds
 from runtraj.visualization import ProjectPlotAccessor, _draw_bounds_box, _make_ax
 
@@ -29,16 +29,6 @@ def close_figures():
     """Close all matplotlib figures after each test to avoid resource leaks."""
     yield
     plt.close("all")
-
-
-@pytest.fixture
-def release():
-    return PointRelease(
-        time=dt.datetime(2023, 1, 1, 12),
-        longitude=-111.85,
-        latitude=40.77,
-        altitude=5.0,
-    )
 
 
 @pytest.fixture
@@ -68,7 +58,7 @@ def box():
 
 
 @pytest.fixture
-def minimal_trajectories(release):
+def minimal_trajectories(point_release):
     data = pd.DataFrame(
         {
             "age": [-60.0, -30.0, 0.0],
@@ -148,8 +138,8 @@ def test_draw_bounds_box_adds_patch(box):
 # ---------------------------------------------------------------------------
 
 
-def test_release_map_point_returns_axes(release):
-    ax = release.plot.map()
+def test_release_map_point_returns_axes(point_release):
+    ax = point_release.plot.map()
     assert ax is not None
 
 
@@ -163,7 +153,7 @@ def test_release_map_multipoint_returns_axes(multi_release):
     assert ax is not None
 
 
-def test_release_map_legend_has_a_fixed_place(release, monkeypatch):
+def test_release_map_legend_has_a_fixed_place(point_release, monkeypatch):
     """
     The legend sits in a corner instead of searching for the emptiest spot.
 
@@ -177,7 +167,7 @@ def test_release_map_legend_has_a_fixed_place(release, monkeypatch):
 
     monkeypatch.setattr(matplotlib.legend.Legend, "_find_best_position", search)
     fig, ax = plt.subplots()
-    release.plot.map(ax=ax)
+    point_release.plot.map(ax=ax)
     fig.canvas.draw()  # the legend is placed at draw time
 
 
@@ -198,19 +188,19 @@ def test_release_map_multipoint_names_its_height_reference(multi_release):
         plt.close("all")
 
 
-def test_release_map_with_domain(release, box):
-    ax = release.plot.map(domain=box)
+def test_release_map_with_domain(point_release, box):
+    ax = point_release.plot.map(domain=box)
     assert ax is not None
 
 
-def test_release_map_met_bounds(release, box):
-    ax = release.plot.map(met_bounds=box)
+def test_release_map_met_bounds(point_release, box):
+    ax = point_release.plot.map(met_bounds=box)
     assert ax is not None
 
 
-def test_release_map_reuses_ax(release):
+def test_release_map_reuses_ax(point_release):
     _, existing = plt.subplots()
-    ax = release.plot.map(ax=existing)
+    ax = point_release.plot.map(ax=existing)
     assert ax is existing
 
 
@@ -277,11 +267,11 @@ def test_project_availability_empty():
     assert ax is not None
 
 
-def test_project_availability_with_sims(tmp_path, release):
+def test_project_availability_with_sims(tmp_path, point_release):
     from runtraj import Project
 
     config = make_project_config(tmp_path)
-    project = Project.init(tmp_path, config=config, releases=[release])
+    project = Project.init(tmp_path, config=config, releases=[point_release])
     assert len(project.simulations) == 1
 
     ax = project.plot.availability()
@@ -290,10 +280,10 @@ def test_project_availability_with_sims(tmp_path, release):
     assert len(bars.get_paths()) == 1
 
 
-def test_project_availability_bins_releases_by_day_and_location(release):
+def test_project_availability_bins_releases_by_day_and_location(point_release):
     from unittest.mock import MagicMock
 
-    t = pd.Timestamp(release.time)
+    t = pd.Timestamp(point_release.time)
     project = MagicMock()
     project.releases = pd.DataFrame(
         {
@@ -320,7 +310,7 @@ def test_project_availability_reuses_ax():
     assert ax is existing
 
 
-def test_project_availability_formats_the_figure_of_the_given_ax(release):
+def test_project_availability_formats_the_figure_of_the_given_ax(point_release):
     """The dates are formatted on the ax's figure, not the current figure."""
     from unittest.mock import MagicMock
 
@@ -329,7 +319,7 @@ def test_project_availability_formats_the_figure_of_the_given_ax(release):
     default_bottom = other.subplotpars.bottom
     project = MagicMock()
     project.releases = pd.DataFrame(
-        {"location": [release.location_id], "time": [release.time]}
+        {"location": [point_release.location_id], "time": [point_release.time]}
     )
 
     ProjectPlotAccessor(project).availability(ax=existing)
@@ -338,13 +328,16 @@ def test_project_availability_formats_the_figure_of_the_given_ax(release):
     assert other.subplotpars.bottom == default_bottom
 
 
-def test_project_availability_figure_keeps_long_location_labels(release):
+def test_project_availability_figure_keeps_long_location_labels(point_release):
     """A label of any length stays inside the figure, so a saved figure has it whole."""
     from unittest.mock import MagicMock
 
     project = MagicMock()
     project.releases = pd.DataFrame(
-        {"location": ["-111.848_40.766_10-with-a-long-name"], "time": [release.time]}
+        {
+            "location": ["-111.848_40.766_10-with-a-long-name"],
+            "time": [point_release.time],
+        }
     )
 
     ax = ProjectPlotAccessor(project).availability()
@@ -356,12 +349,12 @@ def test_project_availability_figure_keeps_long_location_labels(release):
         assert text.get_window_extent(renderer).x0 >= 0
 
 
-def test_project_availability_rotates_the_dates_of_its_own_figure(release):
+def test_project_availability_rotates_the_dates_of_its_own_figure(point_release):
     from unittest.mock import MagicMock
 
     project = MagicMock()
     project.releases = pd.DataFrame(
-        {"location": [release.location_id], "time": [release.time]}
+        {"location": [point_release.location_id], "time": [point_release.time]}
     )
 
     ax = ProjectPlotAccessor(project).availability()
