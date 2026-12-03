@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=c5366233"></script>
+    <script src="../../../_static/documentation_options.js?v=bee5785e"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev29+gf874991de" />
+  <meta name="docsearch:version" content="0.1.0a9.dev30+gb52d71abb" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -701,7 +701,48 @@
 
 
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"BACKENDS"</span><span class="p">,</span> <span class="s2">"Backend"</span><span class="p">,</span> <span class="s2">"get_backend"</span><span class="p">,</span> <span class="s2">"not_waited"</span><span class="p">]</span>
+<div class="viewcode-block" id="apply_options">
+<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.backends.apply_options.html#runtraj.execution.apply_options">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">apply_options</span><span class="p">(</span>
+    <span class="n">settings</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">backend</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">n_workers</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">cpus</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Put the command line's ``--backend``, ``--n-workers`` and ``--cpus`` into execution *settings*.</span>
+
+<span class="sd">    Each option replaces its setting in the block of the backend it is for:</span>
+<span class="sd">    *backend* replaces ``backend``, and *n_workers* and *cpus* go in the</span>
+<span class="sd">    block of the backend *settings* then names (``local`` when none).</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If *n_workers* is given for a backend without workers, or the</span>
+<span class="sd">        backend cannot be found (:func:`get_backend`).</span>
+<span class="sd">    MissingClassError</span>
+<span class="sd">        If the backend is an import path that cannot be imported here.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">backend</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">settings</span><span class="p">[</span><span class="s2">"backend"</span><span class="p">]</span> <span class="o">=</span> <span class="n">backend</span>
+    <span class="k">if</span> <span class="n">n_workers</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="n">get_backend</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"backend"</span><span class="p">,</span> <span class="s2">"local"</span><span class="p">))</span>
+        <span class="k">if</span> <span class="s2">"n_workers"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">found</span><span class="o">.</span><span class="n">config_class</span><span class="o">.</span><span class="n">model_fields</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"--n-workers is for a backend with workers, slurm or pbs; "</span>
+                <span class="sa">f</span><span class="s2">"the backend is </span><span class="si">{</span><span class="n">found</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2">."</span>
+            <span class="p">)</span>
+        <span class="n">block</span> <span class="o">=</span> <span class="n">found</span><span class="o">.</span><span class="n">name</span>
+        <span class="n">settings</span><span class="p">[</span><span class="n">block</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">block</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}),</span> <span class="s2">"n_workers"</span><span class="p">:</span> <span class="n">n_workers</span><span class="p">}</span>
+    <span class="k">if</span> <span class="n">cpus</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">block</span> <span class="o">=</span> <span class="n">get_backend</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"backend"</span><span class="p">,</span> <span class="s2">"local"</span><span class="p">))</span><span class="o">.</span><span class="n">name</span>
+        <span class="n">settings</span><span class="p">[</span><span class="n">block</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">block</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}),</span> <span class="s2">"cpus"</span><span class="p">:</span> <span class="n">cpus</span><span class="p">}</span></div>
+
+
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"BACKENDS"</span><span class="p">,</span> <span class="s2">"Backend"</span><span class="p">,</span> <span class="s2">"apply_options"</span><span class="p">,</span> <span class="s2">"get_backend"</span><span class="p">,</span> <span class="s2">"not_waited"</span><span class="p">]</span>
 </pre></div>
 
                 </article>

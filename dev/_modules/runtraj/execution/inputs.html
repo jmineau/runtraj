@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=c5366233"></script>
+    <script src="../../../_static/documentation_options.js?v=bee5785e"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev29+gf874991de" />
+  <meta name="docsearch:version" content="0.1.0a9.dev30+gb52d71abb" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -463,20 +463,29 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
+<span class="kn">import</span><span class="w"> </span><span class="nn">atexit</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">contextlib</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">socket</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">uuid</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterator</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">UTC</span><span class="p">,</span> <span class="n">datetime</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">fsspec</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">fsspec.implementations.local</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_url</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.project</span><span class="w"> </span><span class="kn">import</span> <span class="n">Project</span>
 
 <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
 
@@ -690,6 +699,64 @@
         <span class="k">raise</span> <span class="ne">OSError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"cannot read </span><span class="si">{</span><span class="n">url</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
     <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Copied the inputs at </span><span class="si">%s</span><span class="s2"> to </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">url</span><span class="p">,</span> <span class="n">directory</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">directory</span></div>
+
+
+
+<div class="viewcode-block" id="copy_inputs">
+<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.inputs.copy_inputs.html#runtraj.execution.inputs.copy_inputs">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">copy_inputs</span><span class="p">(</span><span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return a copy of the inputs of the project at *url*, in a folder of this process's own.</span>
+
+<span class="sd">    The inputs (``config.yaml``, ``releases.csv``, ``tables/``,</span>
+<span class="sd">    ``sites.csv``) are copied to ``$TMPDIR/runtraj-inputs/&lt;random&gt;/&lt;name&gt;``,</span>
+<span class="sd">    removed when this process exits: two tasks on one machine, or two</span>
+<span class="sd">    projects of one name, never read each other's copy, and a file the URL</span>
+<span class="sd">    no longer has is never read.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If *url* is not a location runtraj reads inputs from.</span>
+<span class="sd">    FileNotFoundError</span>
+<span class="sd">        If there is no project at *url*.</span>
+<span class="sd">    OSError</span>
+<span class="sd">        If *url* cannot be read, which a retry may get past.</span>
+<span class="sd">    """</span>
+    <span class="n">check_url</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="n">url</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">"/"</span><span class="p">)</span><span class="o">.</span><span class="n">rsplit</span><span class="p">(</span><span class="s2">"/"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>  <span class="c1"># the project's name, as its folder's</span>
+    <span class="n">inputs</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">tempfile</span><span class="o">.</span><span class="n">gettempdir</span><span class="p">())</span> <span class="o">/</span> <span class="s2">"runtraj-inputs"</span>
+    <span class="n">inputs</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">own</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">(</span><span class="nb">dir</span><span class="o">=</span><span class="n">inputs</span><span class="p">)</span>
+    <span class="n">atexit</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">,</span> <span class="n">own</span><span class="p">,</span> <span class="n">ignore_errors</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">pull</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">Path</span><span class="p">(</span><span class="n">own</span><span class="p">)</span> <span class="o">/</span> <span class="n">name</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="check_output_outside_copy">
+<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.inputs.check_output_outside_copy.html#runtraj.execution.inputs.check_output_outside_copy">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">check_output_outside_copy</span><span class="p">(</span><span class="n">project</span><span class="p">:</span> <span class="n">Project</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Raise when a run of *project*, a copy of a URL's inputs, would write its results into that copy.</span>
+
+<span class="sd">    The copy (:func:`copy_inputs`) is removed when this process exits. A</span>
+<span class="sd">    relative ``output`` starts from the project folder, which is that copy,</span>
+<span class="sd">    so the results would go with it. A met's relative ``subgrid_dir`` is</span>
+<span class="sd">    allowed: it holds crops and tables that are made again when missing.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If the output directory is inside the copy.</span>
+<span class="sd">    """</span>
+    <span class="n">output</span> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">directory</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">output</span><span class="p">,</span> <span class="n">Path</span><span class="p">)</span> <span class="ow">and</span> <span class="n">output</span><span class="o">.</span><span class="n">is_relative_to</span><span class="p">(</span><span class="n">project</span><span class="o">.</span><span class="n">directory</span><span class="o">.</span><span class="n">parent</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"The output directory </span><span class="si">{</span><span class="n">output</span><span class="si">}</span><span class="s2"> is inside the copy of the project's "</span>
+            <span class="s2">"inputs, which is removed when runtraj exits. For a project on a "</span>
+            <span class="s2">"URL, set output in config.yaml to a bucket or an absolute path, "</span>
+            <span class="s2">"or give --output s3://..."</span>
+        <span class="p">)</span></div>
 
 
 
@@ -1001,6 +1068,8 @@
     <span class="s2">"RELEASES"</span><span class="p">,</span>
     <span class="s2">"SITES"</span><span class="p">,</span>
     <span class="s2">"TABLES"</span><span class="p">,</span>
+    <span class="s2">"check_output_outside_copy"</span><span class="p">,</span>
+    <span class="s2">"copy_inputs"</span><span class="p">,</span>
     <span class="s2">"get"</span><span class="p">,</span>
     <span class="s2">"has_file"</span><span class="p">,</span>
     <span class="s2">"hash_inputs"</span><span class="p">,</span>

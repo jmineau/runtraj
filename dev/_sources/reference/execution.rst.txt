@@ -118,6 +118,7 @@ what is complete, and exits with a code that says whether to try it again
    runtraj.execution.Backend
    runtraj.execution.BackendConfig
    runtraj.execution.get_backend
+   runtraj.execution.backends.apply_options
    runtraj.execution.runner.LocalBackend
    runtraj.execution.slurm.SlurmBackend
    runtraj.execution.pbs.PbsBackend
@@ -171,6 +172,8 @@ Kubernetes indexed Jobs
    runtraj.execution.runner.fetch_shared
    runtraj.execution.inputs.push
    runtraj.execution.inputs.pull
+   runtraj.execution.inputs.copy_inputs
+   runtraj.execution.inputs.check_output_outside_copy
    runtraj.execution.inputs.hash_inputs
 
 Running every hour
