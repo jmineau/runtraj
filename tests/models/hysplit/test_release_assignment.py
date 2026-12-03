@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
-from runtraj.meteorology import run_window
+from runtraj.models import run_window
 from runtraj.models.hysplit import (
     HysplitConfig,
     Met,

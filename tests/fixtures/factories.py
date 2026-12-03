@@ -120,7 +120,7 @@ def make_met_files(directory: Path, time: Any, n_hours: int) -> list[Path]:
     """
     import pandas as pd
 
-    from runtraj.meteorology import run_window
+    from runtraj.models import run_window
 
     start, end = run_window(time, n_hours)
     hours = pd.date_range(

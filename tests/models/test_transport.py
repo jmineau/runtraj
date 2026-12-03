@@ -8,8 +8,7 @@ import pytest
 from runtraj.config import ProjectConfig
 from runtraj.exceptions import SimulationError
 from runtraj.execution.worker import run_result
-from runtraj.meteorology import run_window
-from runtraj.models import ModelRun, TransportModel, get_model
+from runtraj.models import ModelRun, TransportModel, get_model, run_window
 from runtraj.models.hysplit import HysplitConfig, HysplitMetConfig, HysplitModel, Met
 from runtraj.models.hysplit.driver import PARTICLE_FILE
 from runtraj.output import Output

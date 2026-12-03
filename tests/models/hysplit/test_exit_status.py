@@ -9,7 +9,7 @@ import pytest
 from runtraj import Project
 from runtraj.config import ProjectConfig
 from runtraj.exceptions import FailureReason, SimulationError
-from runtraj.meteorology import run_window
+from runtraj.models import run_window
 from runtraj.models.hysplit import HysplitConfig, HysplitModel
 from runtraj.models.hysplit.driver import PARTICLE_FILE
 from runtraj.releases import PointRelease
