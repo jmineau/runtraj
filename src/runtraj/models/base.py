@@ -28,6 +28,26 @@ if TYPE_CHECKING:
     from runtraj.spatial import Bounds
 
 
+def _time(value: Any) -> pd.Timestamp:
+    """Return *value* as a Timestamp, raising for a missing time."""
+    time = pd.Timestamp(value)
+    if not isinstance(time, pd.Timestamp):  # NaT
+        raise ValueError(f"Not a time: {value!r}")
+    return time
+
+
+def run_window(r_time: Any, n_hours: int) -> tuple[pd.Timestamp, pd.Timestamp]:
+    """
+    Return the time a run covers, ``(start, end)`` in time order.
+
+    From the release time *r_time* to *n_hours* later, or earlier for a
+    backward run. This is what a transport model's meteorology must cover.
+    """
+    start = _time(r_time)
+    other = _time(start + pd.Timedelta(hours=n_hours))
+    return min(start, other), max(start, other)
+
+
 @dataclass(frozen=True)
 class ModelRun:
     """
@@ -232,7 +252,7 @@ class MetConfig(BaseModel):
         Get the files runs of *windows* need before any starts, and return what was got; nothing here.
 
         ``runtraj fetch`` calls it, with the time each run covers
-        (:func:`runtraj.meteorology.run_window`). It gets the files a run of
+        (:func:`runtraj.models.run_window`). It gets the files a run of
         those windows would ask for, downloading what the met downloads, and
         returns a DataFrame with ``file`` and ``message`` columns: a row for
         each file, then a row for each window whose files could not be had.
@@ -359,7 +379,7 @@ class TransportModel(ABC, Generic[C]):
             project its directories are absolute.
         window : tuple of datetime
             The time the run covers, ``(start, end)`` in time order
-            (:func:`runtraj.meteorology.run_window`).
+            (:func:`runtraj.models.run_window`).
         workdir : Path, optional
             An empty directory for the run's files, kept when the run fails,
             or a temporary one. ``None`` for a model that does not need one

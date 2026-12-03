@@ -644,7 +644,7 @@ def _ending_at(minute: int) -> list[list[float]]:
 
 
 def _run(tmp_path, release, config=None):
-    from runtraj.meteorology import run_window
+    from runtraj.models import run_window
 
     config = config or _config()
     make_met_files(tmp_path / "met", release.time, config.n_hours)

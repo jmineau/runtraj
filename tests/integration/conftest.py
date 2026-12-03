@@ -14,7 +14,7 @@ import pandas as pd
 import pytest
 
 from runtraj.config import ProjectConfig
-from runtraj.meteorology import run_window
+from runtraj.models import run_window
 from runtraj.models.hysplit import (
     HysplitConfig,
     HysplitMetConfig,

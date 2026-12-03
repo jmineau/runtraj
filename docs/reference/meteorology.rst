@@ -14,7 +14,7 @@ when asked. See :doc:`../guides/meteorology` for how to set it up.
 
    runtraj.models.hysplit.HysplitMetConfig
    runtraj.models.hysplit.Met
-   runtraj.meteorology.run_window
+   runtraj.models.run_window
 
 How a met finds its files
 -------------------------

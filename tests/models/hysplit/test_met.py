@@ -10,7 +10,7 @@ import pandas as pd
 import pytest
 
 from runtraj.exceptions import MeteorologyError
-from runtraj.meteorology import run_window
+from runtraj.models import run_window
 from runtraj.models.hysplit import HysplitMetConfig, Met
 from runtraj.models.hysplit.met import MAX_MET_FILES, _holds_as
 from runtraj.spatial import Bounds

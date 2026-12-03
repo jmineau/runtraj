@@ -1,41 +1,20 @@
 """
-Meteorology for any transport model: the time a run covers (:func:`run_window`), and wind-error statistics.
+Wind-error statistics for any transport model: variograms of the differences between analyzed and observed winds.
 
 A transport model reads its meteorology itself, from a met config of its
-own: HYSPLIT's is :class:`runtraj.models.hysplit.HysplitMetConfig`.
+own: HYSPLIT's is :class:`runtraj.models.hysplit.HysplitMetConfig`. The
+time a run covers is :func:`runtraj.models.run_window`.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
 
 import numpy as np
 import pandas as pd
 from numpy.typing import ArrayLike
 
 from runtraj.spatial import haversine_km
-
-
-def _time(value: Any) -> pd.Timestamp:
-    """Return *value* as a Timestamp, raising for a missing time."""
-    time = pd.Timestamp(value)
-    if not isinstance(time, pd.Timestamp):  # NaT
-        raise ValueError(f"Not a time: {value!r}")
-    return time
-
-
-def run_window(r_time: Any, n_hours: int) -> tuple[pd.Timestamp, pd.Timestamp]:
-    """
-    Return the time a run covers, ``(start, end)`` in time order.
-
-    From the release time *r_time* to *n_hours* later, or earlier for a
-    backward run. This is what a transport model's meteorology must cover.
-    """
-    start = _time(r_time)
-    other = _time(start + pd.Timedelta(hours=n_hours))
-    return min(start, other), max(start, other)
-
 
 # ---------------------------------------------------------------------------
 # Wind-error statistics
@@ -281,6 +260,5 @@ def fit_variogram(
 __all__ = [
     "VariogramFit",
     "fit_variogram",
-    "run_window",
     "variogram",
 ]

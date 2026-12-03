@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING, Any
 
 import pandas as pd
 
-from runtraj.meteorology import run_window
+from runtraj.models import run_window
 
 if TYPE_CHECKING:
     from runtraj.project import Project

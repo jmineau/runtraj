@@ -25,8 +25,8 @@ from runtraj._paths import absolute, atomic_path
 from runtraj._transient import is_transient
 from runtraj.exceptions import MeteorologyError
 from runtraj.identity import settings_hash
-from runtraj.meteorology import _time, run_window
-from runtraj.models import MetConfig
+from runtraj.models import MetConfig, run_window
+from runtraj.models.base import _time
 from runtraj.spatial import Bounds
 
 if TYPE_CHECKING:
@@ -232,7 +232,7 @@ class HysplitMetConfig(MetConfig):
         Parameters
         ----------
         windows : iterable of tuple of datetime
-            The time each run covers (:func:`runtraj.meteorology.run_window`).
+            The time each run covers (:func:`runtraj.models.run_window`).
 
         Returns
         -------

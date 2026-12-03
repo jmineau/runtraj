@@ -14,7 +14,6 @@ from pydantic import BaseModel
 
 from runtraj._process import read_log
 from runtraj.exceptions import FailureReason, SimulationError
-from runtraj.meteorology import run_window
 from runtraj.particles import (
     add_release_heights,
     check_particles,
@@ -24,7 +23,7 @@ from runtraj.results import model_result, result_type
 
 if TYPE_CHECKING:
     from runtraj.releases import Release
-from runtraj.models.base import ModelRun, TransportConfig, TransportModel
+from runtraj.models.base import ModelRun, TransportConfig, TransportModel, run_window
 from runtraj.models.registry import get_model
 
 
