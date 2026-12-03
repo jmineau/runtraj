@@ -23,7 +23,7 @@ if TYPE_CHECKING:
     import xarray as xr
     from upath import UPath
 
-    from runtraj.config import Variant
+    from runtraj.variant import Variant
 
 logger = logging.getLogger(__name__)
 
@@ -119,7 +119,7 @@ class Simulation:
         Return the path of this simulation's file of *kind* in the output directory.
 
         *kind* is a result type, ``"particles"`` for most variants
-        (:attr:`runtraj.config.Variant.result`), or the name of a stage,
+        (:attr:`runtraj.variant.Variant.result`), or the name of a stage,
         such as ``"footprint"``. ``None`` before the variant's folder of
         that kind exists, for a stage the variant does not use, and for a
         result type it does not make. The file may not
@@ -154,7 +154,7 @@ class Simulation:
 
         The particle file for a variant that makes particles
         (:attr:`particles_path`), the concentration file for one that makes
-        concentration: the type of :attr:`runtraj.config.Variant.result`.
+        concentration: the type of :attr:`runtraj.variant.Variant.result`.
         """
         return self.path(self.variant.result)
 
@@ -293,7 +293,7 @@ class Simulation:
 
         :attr:`particles` for a variant that makes particles,
         :attr:`concentration` for one that makes concentration
-        (:attr:`runtraj.config.Variant.result`). It is that attribute, so
+        (:attr:`runtraj.variant.Variant.result`). It is that attribute, so
         the file is read once whichever name reads it.
 
         Raises

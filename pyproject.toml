@@ -153,6 +153,7 @@ layers = [
     "check | fetch",
     "simulation",
     "output",
+    "variant",
     "stages",
     "identity : meteorology : models",
     "results",
@@ -198,14 +199,14 @@ ignore_imports = [
 
 # Config classes do no I/O when they validate, so a config.yaml loads
 # offline. Asking a transport model its build, or a stage to read the files
-# its settings name, happens on request, in ProjectConfig.resolve. The config
-# never reads results or runs anything. It shares a layer with the project
-# and the execution package, which import each other, so this is its own
-# contract.
+# its settings name, happens on request, in ProjectConfig.resolve and the
+# Variant it makes. The config never reads results or runs anything. It
+# shares a layer with the project and the execution package, which import
+# each other, so this is its own contract.
 [[tool.importlinter.contracts]]
 name = "The project config reads no results and runs nothing"
 type = "forbidden"
-source_modules = ["runtraj.config"]
+source_modules = ["runtraj.config", "runtraj.variant"]
 forbidden_modules = [
     "runtraj.execution.kubernetes",
     "runtraj.execution.runner",

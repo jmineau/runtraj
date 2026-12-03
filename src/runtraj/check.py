@@ -18,8 +18,8 @@ from runtraj.models import get_model
 from runtraj.particles.table import needs_height_to_match
 
 if TYPE_CHECKING:
-    from runtraj.config import Variant
     from runtraj.project import Project
+    from runtraj.variant import Variant
 
 #: The columns of the table :func:`check_project` returns.
 CHECK_COLUMNS = ("check", "variant", "release", "message")

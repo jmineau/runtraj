@@ -383,7 +383,7 @@ def run_stages(
     """
     Run the stages of the simulations of one release that share particles, and return what failed.
 
-    Each variant's stages run in the order :attr:`runtraj.config.Variant.stage_order`
+    Each variant's stages run in the order :attr:`runtraj.variant.Variant.stage_order`
     gives, a stage after the ones it reads. A stage file that exists is
     kept, unless something it is made from was made again in this call:
     the particles (*remade*), or the file of a stage it reads. Then the old

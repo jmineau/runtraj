@@ -70,7 +70,7 @@ Release objects
 Simulation objects
 ------------------
 
-A :class:`~runtraj.config.Variant` is one variant of a project, resolved: its configs, its
+A :class:`~runtraj.variant.Variant` is one variant of a project, resolved: its configs, its
 met, the transport model build, and the hashes that find its results.
 ``project.variants`` holds them, and :meth:`ProjectConfig.resolve` makes
 them from a config. :class:`Simulation` is one release under one variant,
@@ -81,7 +81,7 @@ which ``project.simulation(release_id, variant)`` returns.
    :nosignatures:
 
    Simulation
-   config.Variant
+   variant.Variant
 
 Settings and their hashes
 -------------------------

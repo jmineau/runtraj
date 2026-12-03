@@ -13,9 +13,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from runtraj.config import Variant
 from runtraj.output import Output
 from runtraj.releases import PointRelease
+from runtraj.variant import Variant
 
 from .factories import MET, make_release, make_variant
 
