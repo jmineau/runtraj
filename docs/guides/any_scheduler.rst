@@ -173,7 +173,7 @@ A scheduler you use often
 To make ``runtraj submit`` and ``runtraj run`` start the tasks themselves,
 write a backend: a class that subclasses ``runtraj.execution.Backend``, in
 a package of your own, named in ``execution.backend`` by its import path
-(:ref:`the reference <execution-backends>`).
+(:ref:`the reference <plugin-backends>`).
 
 Exit codes
 ----------

@@ -3,7 +3,7 @@ FLEXPART Integration
 
 A variant with ``model: flexpart`` runs `FLEXPART 11
 <https://www.flexpart.eu>`_ instead of HYSPLIT. The worker gets it as
-:class:`runtraj.models.flexpart.FlexpartModel` (see :doc:`execution`), which
+:class:`runtraj.models.flexpart.FlexpartModel` (see :doc:`plugins`), which
 picks the GRIB files a release needs, writes FLEXPART's input files, runs
 the executable you built, and reads the particles it writes. How to build
 FLEXPART, which met it runs on, and how its threads change a result are in
@@ -96,6 +96,8 @@ API
    :toctree: _api
    :nosignatures:
 
+   runtraj.models.flexpart.FlexpartModel
    runtraj.models.flexpart.FlexpartConfig
    runtraj.models.flexpart.FlexpartMetConfig
    runtraj.models.flexpart.flexpart_version
+   runtraj.models.flexpart.read_partoutput
