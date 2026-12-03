@@ -18,14 +18,7 @@
 {% else %}
 .. class-signature:: {{ fullname }}
 
-{% if objname.endswith('Config') or objname.endswith('GeometrySpec') or objname in ('Bounds', 'Mesh') or objname.endswith('Release') %}
-Parameters
-----------
-
-.. config-model:: {{ fullname }}
-{% else %}
 .. class-parameters:: {{ fullname }}
-{% endif %}
 
 {% if attrs %}
 Attributes
