@@ -4,9 +4,7 @@ Plug-in Protocol
 The classes a transport model, a met, a stage or a backend of your own
 subclasses, and the functions that test one. ``config.yaml`` names each by
 the import path of its class, so a plug-in in a package of your own needs no
-registration. `CONTRIBUTING.md
-<https://github.com/jmineau/runtraj/blob/main/CONTRIBUTING.md>`_ says how to
-write one.
+registration. :doc:`../development/plugins` says how to write one.
 
 Transport models
 ----------------
