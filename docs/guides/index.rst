@@ -25,11 +25,10 @@ word in the :doc:`../getting_started/glossary`.
   stands, and find out why one failed
 - :doc:`slurm`: run thousands of simulations on an HPC cluster
 - :doc:`pbs`: the same on a PBS Pro or OpenPBS cluster
-- :doc:`containers`: run with Kubernetes
+- :doc:`kubernetes`: run with Kubernetes, once or every hour, and set up
+  the image, a cluster and a bucket, on your computer or on Google Cloud
 - :doc:`any_scheduler`: run on any other scheduler (LSF, HTCondor, GNU
   parallel, a Kubernetes Job you write), and what each task's exit code means
-- :doc:`kubernetes_setup`: the image, a cluster and a bucket for Kubernetes,
-  on your computer or on Google Cloud
 
 **Results**
 
@@ -67,9 +66,8 @@ word in the :doc:`../getting_started/glossary`.
    checking
    slurm
    pbs
-   containers
+   kubernetes
    any_scheduler
-   kubernetes_setup
 
 .. toctree::
    :hidden:
