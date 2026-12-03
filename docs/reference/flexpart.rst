@@ -1,6 +1,13 @@
 FLEXPART Integration
 ====================
 
+.. A module target for :mod: links. In the py: form autosummary ignores it, and
+   currentmodule None keeps the full names below from being read relative to it.
+
+.. py:module:: runtraj.models.flexpart
+
+.. py:currentmodule:: None
+
 A variant with ``model: flexpart`` runs `FLEXPART 11
 <https://www.flexpart.eu>`_ instead of HYSPLIT. The worker gets it as
 :class:`runtraj.models.flexpart.FlexpartModel` (see :doc:`plugins`), which

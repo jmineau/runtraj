@@ -9,6 +9,13 @@ registration. :doc:`../development/plugins` says how to write one.
 Transport models
 ----------------
 
+.. A module target for :mod: links. In the py: form autosummary ignores it, and
+   currentmodule None keeps the full names below from being read relative to it.
+
+.. py:module:: runtraj.models
+
+.. py:currentmodule:: None
+
 The worker runs a simulation through the transport model its settings name.
 runtraj supports HYSPLIT 5.0 and later (:doc:`hysplit`) and FLEXPART 11 (:doc:`flexpart`),
 and has no default: ``config.yaml`` names the model in its

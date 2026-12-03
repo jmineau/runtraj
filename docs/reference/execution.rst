@@ -1,6 +1,13 @@
 Execution
 =========
 
+.. A module target for :mod: links. In the py: form autosummary ignores it, and
+   currentmodule None keeps the full names below from being read relative to it.
+
+.. py:module:: runtraj.execution
+
+.. py:currentmodule:: None
+
 Most users only need ``project.run()``, ``project.submit()``, or
 ``runtraj run`` (:doc:`../guides/running`). The functions below do the
 work underneath.
@@ -96,6 +103,10 @@ A backend of your own subclasses :class:`~runtraj.execution.Backend`
 Slurm job arrays
 ----------------
 
+.. py:module:: runtraj.execution.slurm
+
+.. py:currentmodule:: None
+
 The Slurm backend is :mod:`runtraj.execution.slurm`: it writes the job
 array and fetch scripts, submits them with ``sbatch``, follows the tasks
 with ``sacct`` (``squeue`` where it does not answer). The job array script requeues a task that Slurm stops
@@ -118,6 +129,10 @@ near its time limit or preempts; the worker only stops, and exits with 3.
 PBS job arrays
 --------------
 
+.. py:module:: runtraj.execution.pbs
+
+.. py:currentmodule:: None
+
 The PBS backend is :mod:`runtraj.execution.pbs`: it writes the job array
 script, submits it with ``qsub``, and follows it with ``qstat``.
 
@@ -139,6 +154,10 @@ script, submits it with ``qsub``, and follows it with ``qstat``.
 
 Kubernetes indexed Jobs
 -----------------------
+
+.. py:module:: runtraj.execution.kubernetes
+
+.. py:currentmodule:: None
 
 .. autosummary::
    :toctree: _api
@@ -178,6 +197,10 @@ Kubernetes indexed Jobs
 
 Running every hour
 ------------------
+
+.. py:module:: runtraj.execution.schedule
+
+.. py:currentmodule:: None
 
 .. autosummary::
    :toctree: _api
