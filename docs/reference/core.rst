@@ -3,7 +3,8 @@ Core Objects
 
 .. currentmodule:: runtraj
 
-The project, its releases, the simulations it runs, and their particles.
+The project, its output directory, its releases, the simulations it runs,
+and their particles.
 
 One release, without a project
 -------------------------------
@@ -34,6 +35,20 @@ model, and each stage the project lists, and reads the results.
    :nosignatures:
 
    Project
+
+Output directory
+----------------
+
+A project's results go to the output directory that ``config.yaml`` names,
+one tree per kind of result with a folder per set of settings
+(:doc:`layout`). ``project.output`` is its :class:`~runtraj.output.Output`.
+
+.. autosummary::
+   :toctree: _api
+   :nosignatures:
+
+   output.Output
+   output.completed
 
 Release objects
 ----------------

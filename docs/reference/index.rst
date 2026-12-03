@@ -5,7 +5,8 @@ Every public class and function, grouped by what it is for. To find out how
 to do something, start with the :doc:`../guides/index` instead.
 
 :doc:`core`
-   ``Project``, releases, simulations, particles, and grids.
+   ``Project``, the output directory, releases, simulations, particles, and
+   grids.
 
 :doc:`particles`
    The particle table a transport model run gives: its columns and units,
@@ -38,9 +39,6 @@ to do something, start with the :doc:`../guides/index` instead.
 :doc:`execution`
    Running simulations locally or on a scheduler, transport models, and stages.
 
-:doc:`project`
-   The project, its simulations, and the output directory.
-
 :doc:`hysplit`
    The low-level HYSPLIT driver.
 
@@ -63,7 +61,6 @@ to do something, start with the :doc:`../guides/index` instead.
    cli
    meteorology
    execution
-   project
    hysplit
    flexpart
    exceptions
