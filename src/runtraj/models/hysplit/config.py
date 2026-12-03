@@ -116,7 +116,7 @@ PARTICLE_REQUIRED = [
 ]
 
 
-#: Settings only the particle mode reads: the particle file's variables
+#: Settings only the particle mode reads, the particle file's variables
 #: and interval, the height of ``foot`` (``veght``), and the release's length (in the
 #: concentration mode each pollutant has its own ``hours``). A concentration
 #: run leaves them out: neither written nor recorded, so a ``hysplit`` block
@@ -126,7 +126,7 @@ PARTICLE_SETTINGS = ("varsiwant", "outdt", "veght", "emisshrs")
 #: Settings only the concentration mode reads, and needs at least one of.
 CONCENTRATION_SETTINGS = ("pollutants", "grids")
 
-#: Settings only the concentration mode reads: :data:`CONCENTRATION_SETTINGS`
+#: Settings only the concentration mode reads, :data:`~runtraj.models.hysplit.config.CONCENTRATION_SETTINGS`
 #: and the conversions of ``ichem: 2``. Another mode refuses one that is
 #: set, and records none.
 CONCENTRATION_ONLY_SETTINGS = (*CONCENTRATION_SETTINGS, "conversions")
@@ -146,7 +146,7 @@ TRAJECTORY_DIAGNOSTICS = (
     ("tm_dswf", "SUN_FLUX", "dswf"),
 )
 
-#: Settings only the trajectory mode reads: which values are written along a
+#: Settings only the trajectory mode reads, which values are written along a
 #: trajectory. Another mode refuses one that is set, and records none.
 TRAJECTORY_ONLY_SETTINGS = tuple(name for name, _, _ in TRAJECTORY_DIAGNOSTICS)
 
@@ -168,8 +168,8 @@ TRAJECTORY_SETUP_SETTINGS = (
     "wbwr",
 )
 
-#: Every setting a trajectory run records: its mode, what goes to
-#: ``CONTROL``, and :data:`TRAJECTORY_SETUP_SETTINGS`. A setting of the
+#: Every setting a trajectory run records, its mode, what goes to
+#: ``CONTROL``, and :data:`~runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS`. A setting of the
 #: other modes, such as ``numpar``, is neither written nor recorded, so a
 #: ``hysplit`` block that sets it for its particle variants serves a
 #: trajectory variant too.
@@ -229,7 +229,7 @@ class HysplitConfig(TransportConfig):
     ``IDSP=2``, so a run there is refused.
 
     In the particle mode runtraj always writes ``ICHEM=8`` and ``IDSP=2``
-    (:data:`FIXED_SETUP`), the only values with which HYSPLIT writes
+    (:data:`~runtraj.models.hysplit.config.FIXED_SETUP`), the only values with which HYSPLIT writes
     particles: ``idsp`` is not a setting, and ``ichem`` may be 8 or left
     out there. Some settings act only together with
     another: the puff settings (``conage``, ``kpuff``, ``kspl``, ``krnd``,
@@ -250,11 +250,11 @@ class HysplitConfig(TransportConfig):
     HYSPLIT's own concentration grids, one grid of each of
     ``grids`` with a variable for each of ``pollutants``. There ``ichem``
     (0 unless set, and recorded) picks one of the other things HYSPLIT can
-    count (:data:`CONCENTRATION_ICHEM`); the values runtraj does not run
-    are refused with the reason (:data:`ICHEM_REFUSED`), and so are the
+    count (:data:`~runtraj.models.hysplit.config.CONCENTRATION_ICHEM`); the values runtraj does not run
+    are refused with the reason (:data:`~runtraj.models.hysplit.config.ICHEM_REFUSED`), and so are the
     settings HYSPLIT would change, ignore or stop on with the one set. A concentration
     run leaves out the particle file's settings
-    (:data:`PARTICLE_SETTINGS`), which a ``hysplit`` block may set for
+    (:data:`~runtraj.models.hysplit.config.PARTICLE_SETTINGS`), which a ``hysplit`` block may set for
     its particle variants; ``pollutants``, ``grids`` and ``conversions``
     without ``mode: concentration`` are refused. A particle-mode run
     records no ``mode``, ``pollutants`` or ``grids``, so its settings
@@ -264,12 +264,12 @@ class HysplitConfig(TransportConfig):
     follows one air parcel from each release location with the mean wind
     and no turbulence, and gives the trajectory table
     (:mod:`runtraj.trajectories`). It reads few settings
-    (:data:`TRAJECTORY_SETTINGS`): the run's length, vertical motion and
+    (:data:`~runtraj.models.hysplit.config.TRAJECTORY_SETTINGS`): the run's length, vertical motion and
     top, ``tout``, the ``tm_`` settings that add a column each, and a
     handful ``hyts_std`` shares with ``hycs_std``. Every other setting,
     such as ``numpar``, is left out of a trajectory run, neither written
     nor recorded. ``tout`` is 60 and ``kmix0`` is 0 unless set, the
-    defaults of ``hyts_std`` (:data:`TRAJECTORY_DEFAULTS`). Heights are
+    defaults of ``hyts_std`` (:data:`~runtraj.models.hysplit.config.TRAJECTORY_DEFAULTS`). Heights are
     always above ground (``KAGL=1``), and ``realizations`` above 1 are
     refused, since nothing in a trajectory run is random.
     """
@@ -1014,7 +1014,7 @@ class HysplitConfig(TransportConfig):
     @model_validator(mode="before")
     @classmethod
     def _trajectory_defaults(cls, data: Any) -> Any:
-        """Give a trajectory config the defaults of ``hyts_std`` where it sets none (:data:`TRAJECTORY_DEFAULTS`)."""
+        """Give a trajectory config the defaults of ``hyts_std`` where it sets none (:data:`~runtraj.models.hysplit.config.TRAJECTORY_DEFAULTS`)."""
         if isinstance(data, dict) and data.get("mode") == "trajectory":
             return {**TRAJECTORY_DEFAULTS, **data}
         return data
@@ -1223,8 +1223,8 @@ class HysplitConfig(TransportConfig):
         A particle-mode record has no ``mode``, ``ichem``, ``pollutants``,
         ``grids``, ``conversions`` or ``tm_`` setting, so it is the record (and the settings folder) a
         run had before the modes existed. A concentration-mode record has
-        no :data:`PARTICLE_SETTINGS`, and a trajectory-mode record only
-        :data:`TRAJECTORY_SETTINGS`.
+        no :data:`~runtraj.models.hysplit.config.PARTICLE_SETTINGS`, and a trajectory-mode record only
+        :data:`~runtraj.models.hysplit.config.TRAJECTORY_SETTINGS`.
         """
         record = super().settings()
         if self.mode == "trajectory":

@@ -269,9 +269,9 @@ class Met:
     With ``download`` set to an ARL archive name, arlmet downloads the files,
     cropping them as it goes when subgridding is on. Local files are cropped with
     ``arlmet.extract_subset`` into :attr:`crop_dir`
-    (:func:`~runtraj.models.hysplit.crop.crop_files`), which all simulations
+    (``crop_files``), which all simulations
     share, and the crops there are found by their headers too
-    (:attr:`crops`).
+    (``crops``).
 
     Parameters
     ----------
@@ -384,7 +384,7 @@ class Met:
 
     @property
     def catalog(self) -> Catalog | None:
-        """What the files under :attr:`directory` hold, read from their headers (:func:`arlmet.catalog`)."""
+        """What the files under ``directory`` hold, read from their headers (:func:`arlmet.catalog`)."""
         return self._catalog(self.directory)
 
     def _held(self, folder: Path, earlier: pd.Timestamp, later: pd.Timestamp) -> _Cover:
@@ -457,7 +457,7 @@ class Met:
         Parameters
         ----------
         window : tuple of datetime-like
-            The time to cover (:func:`run_window`).
+            The time to cover (:func:`~runtraj.models.run_window`).
 
         Returns
         -------
@@ -503,7 +503,7 @@ class Met:
         Parameters
         ----------
         window : tuple of datetime-like
-            The time to cover (:func:`run_window`).
+            The time to cover (:func:`~runtraj.models.run_window`).
 
         Returns
         -------
@@ -523,7 +523,7 @@ class Met:
         every release at once: the met's ``directory`` exists and holds an
         ARL file, and every file a run needs is there, holds at least two
         time periods, and ends on a whole time step, and a run needs at most
-        :data:`MAX_MET_FILES` files. A release outside the
+        ``MAX_MET_FILES`` files. A release outside the
         files is listed too, since HYSPLIT cannot start a particle there:
         outside ``subgrid_bounds`` with the crop on, else outside the grid of
         the first file its run reads. A met with ``download``
@@ -717,14 +717,14 @@ class Met:
         files : list of Path
             The files the transport model will read (:meth:`readable`).
         window : tuple of datetime-like
-            The time the run covers (:func:`run_window`).
+            The time the run covers (:func:`~runtraj.models.run_window`).
 
         Raises
         ------
         MeteorologyError
             Naming the damaged file and its first problem, a file that holds
             one time period, or the times the files do not hold; or when
-            there are more than :data:`MAX_MET_FILES` files.
+            there are more than ``MAX_MET_FILES`` files.
         """
         if len(files) > MAX_MET_FILES:
             raise MeteorologyError(_too_many_files_message(len(files)))
@@ -804,7 +804,7 @@ class Met:
         Parameters
         ----------
         windows : iterable of tuple of datetime-like
-            The times to cover, each as :func:`run_window` returns it.
+            The times to cover, each as :func:`~runtraj.models.run_window` returns it.
 
         Returns
         -------

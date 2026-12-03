@@ -197,7 +197,7 @@ class FlexpartConfig(TransportConfig):
 
     @property
     def executable(self) -> Path:
-        """The FLEXPART build this config runs: ``src/FLEXPART_ETA`` with ``eta``, else ``src/FLEXPART``."""
+        """The FLEXPART build this config runs, ``src/FLEXPART_ETA`` with ``eta`` and else ``src/FLEXPART``."""
         return self.checkout / "src" / ("FLEXPART_ETA" if self.eta else "FLEXPART")
 
 

@@ -91,7 +91,7 @@ class FlexpartModel(TransportModel[FlexpartConfig]):
         Return the multipoint releases with more points than ``config.numpar``, which FLEXPART stops on.
 
         ``RELEASES`` gives each point at least one particle
-        (:func:`~runtraj.models.flexpart.inputs.split`), so a point past
+        (``split``), so a point past
         ``numpar`` is written with ``PARTS=0``, and FLEXPART stops with
         "RELEASES file is corrupt" (``readoptions_mod.f90``).
         """
@@ -208,7 +208,7 @@ def run_flexpart(
     processes on one node would each bind to the same cores. If this process is interrupted while it waits,
     FLEXPART is stopped too, and if it is killed outright, as by the
     out-of-memory killer, a watchdog ends FLEXPART
-    (:func:`runtraj._process.ended_if_this_process_dies`).
+    (``ended_if_this_process_dies``).
 
     Raises
     ------

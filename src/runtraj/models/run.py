@@ -49,7 +49,7 @@ def run_model(
     Parameters
     ----------
     name : str
-        The transport model (:data:`MODELS`).
+        The transport model (:data:`~runtraj.models.MODELS`).
     release : Release
         Where and when particles are released.
     config : TransportConfig
@@ -240,7 +240,7 @@ def run_trajectories(
         the folder of its files, and a relative folder starts from the
         working directory.
     model : str
-        The transport model: one runtraj supports (:data:`MODELS`, such as
+        The transport model: one runtraj supports (:data:`~runtraj.models.MODELS`, such as
         ``"hysplit"``) or the import path of a model class. There is no
         default.
     workdir : str or Path, optional

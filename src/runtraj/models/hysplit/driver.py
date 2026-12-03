@@ -259,13 +259,13 @@ def write_inputs(
     Write everything ``hycs_std`` reads for one run into *workdir*, or ``hyts_std`` in the trajectory mode.
 
     Links the program (from ``config.directory``, or else ``PATH``:
-    :func:`~runtraj.models.hysplit.build.find_program`) and HYSPLIT's data tables
-    (:func:`~runtraj.models.hysplit.build.data_tables`), and writes ``CONTROL`` and ``SETUP.CFG``, plus
+    :func:`~runtraj.models.hysplit.find_program`) and HYSPLIT's data tables
+    (:func:`~runtraj.models.hysplit.data_tables`), and writes ``CONTROL`` and ``SETUP.CFG``, plus
     ``ZICONTROL``, ``WINDERR``, and ``ZIERR`` when the settings call for
     them. *workdir* is created if needed, and should be empty. With
     ``ziscale`` set, ``WINDERRTF`` depends on the version the program
-    prints (:func:`winderrtf`), which is read once per program. It does
-    not check the settings a version refuses (:func:`~runtraj.models.hysplit.build.setting_refusals`):
+    prints (``winderrtf``), which is read once per program. It does
+    not check the settings a version refuses (``setting_refusals``):
     :meth:`HysplitModel.check_releases
     <runtraj.models.hysplit.HysplitModel.check_releases>` does, before a
     run gets here.
@@ -290,7 +290,7 @@ def write_inputs(
     Raises
     ------
     ProgramNotFoundError
-        If there is no program to link (:func:`~runtraj.models.hysplit.build.find_program`).
+        If there is no program to link (:func:`~runtraj.models.hysplit.find_program`).
     """
     workdir = Path(workdir)
     workdir.mkdir(parents=True, exist_ok=True)
@@ -392,7 +392,7 @@ def run_hycs_std(workdir: Path, timeout: int | None = None) -> None:
     ------
     SimulationError
         With ``reason`` ``TIMEOUT`` when the run exceeded *timeout*
-        seconds, the :class:`FailureReason` of a known
+        seconds, the :class:`~runtraj.exceptions.FailureReason` of a known
         failure message in the log or HYSPLIT's ``WARNING`` file, such as
         ``no more meteorology`` (``MET_COVERAGE``), or ``EXIT_STATUS`` when
         ``hycs_std`` ended with a non-zero exit status or was killed by a

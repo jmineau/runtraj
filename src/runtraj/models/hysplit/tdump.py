@@ -51,7 +51,7 @@ def read_tdump(path: str | Path) -> pd.DataFrame:
         ``trajectory``, ``time`` (UTC), ``age`` (seconds since the
         trajectory's first row, which is where it started), ``lon``,
         ``lat``, ``zagl``, ``pres`` (hPa), and a column for each other
-        value the run wrote (:data:`TDUMP_COLUMNS`). Its ``attrs`` hold
+        value the run wrote (:data:`~runtraj.models.hysplit.tdump.TDUMP_COLUMNS`). Its ``attrs`` hold
         the file's header: ``trajectories``, how many the run followed,
         ``direction`` (``FORWARD`` or ``BACKWARD``) and
         ``vertical_motion``, HYSPLIT's name for the method.

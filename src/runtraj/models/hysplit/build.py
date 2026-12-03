@@ -177,7 +177,7 @@ def hysplit_version(
     Raises
     ------
     ProgramNotFoundError
-        If there is no such program (:func:`find_program`).
+        If there is no such program (:func:`~runtraj.models.hysplit.find_program`).
     """
     return _printed_version(*_stamp(find_program(program, directory)))
 
