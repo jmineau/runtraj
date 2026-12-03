@@ -12,7 +12,7 @@ import fsspec
 import pytest
 import yaml
 
-from runtraj.execution import inputs, kubernetes, schedule
+from runtraj.execution import _lock, inputs, kubernetes, schedule
 from runtraj.execution.config import ExecutionConfig
 from runtraj.execution.inputs import pull, push, put
 from runtraj.project import Project
@@ -343,7 +343,7 @@ def test_a_tick_needs_sites(tmp_path):
 def test_overlapping_ticks_keep_both_ticks_releases(tmp_path, bucket, monkeypatch):
     """A tick run by hand while the hourly one is between its copy and its put waits for it."""
     push(_project(tmp_path).directory, bucket, releases=False)
-    monkeypatch.setattr(inputs, "LOCK_POLL_SECONDS", 0.01)
+    monkeypatch.setattr(_lock, "LOCK_POLL_SECONDS", 0.01)
     paused, resume = threading.Event(), threading.Event()
 
     def slow_put(*args):
@@ -384,7 +384,7 @@ def test_overlapping_ticks_keep_both_ticks_releases(tmp_path, bucket, monkeypatc
 
 @pytest.mark.parametrize("where", ["bucket", "folder"])
 def test_the_lock_lets_one_holder_in_at_a_time(where, bucket, tmp_path, monkeypatch):
-    monkeypatch.setattr(inputs, "LOCK_POLL_SECONDS", 0.01)
+    monkeypatch.setattr(_lock, "LOCK_POLL_SECONDS", 0.01)
     url = bucket if where == "bucket" else str(tmp_path)
     fs, root = fsspec.core.url_to_fs(url)
     order = []
@@ -417,8 +417,8 @@ def test_the_lock_is_let_go_when_the_block_raises(bucket):
 
 def test_a_stale_lock_is_taken_over(bucket, monkeypatch, caplog):
     """A holder that crashed leaves its lock; the next one takes it over."""
-    monkeypatch.setattr(inputs, "LOCK_POLL_SECONDS", 0.01)
-    monkeypatch.setattr(inputs, "LOCK_STALE_SECONDS", 0.05)
+    monkeypatch.setattr(_lock, "LOCK_POLL_SECONDS", 0.01)
+    monkeypatch.setattr(_lock, "LOCK_STALE_SECONDS", 0.05)
     fs, root = fsspec.core.url_to_fs(bucket)
     fs.pipe_file(f"{root}/.releases.csv.lock", b"a pod that crashed")
     with inputs.lock(bucket, "releases.csv"):
@@ -439,7 +439,7 @@ def test_a_lock_is_removed_when_a_waiter_has_it_open_for_a_moment(
     bucket, monkeypatch, caplog
 ):
     """Windows refuses to remove a file another program has open; the holder tries again."""
-    monkeypatch.setattr(inputs, "LOCK_BUSY_WAIT_SECONDS", 0)
+    monkeypatch.setattr(_lock, "LOCK_BUSY_WAIT_SECONDS", 0)
     fs, root = fsspec.core.url_to_fs(bucket)
     remove, refusals = fs.rm_file, []
 
@@ -461,8 +461,8 @@ def test_a_waiter_tries_again_when_the_lock_file_is_refused_for_a_moment(
     bucket, monkeypatch
 ):
     """Windows refuses to open a file that is being removed; the waiter looks again."""
-    monkeypatch.setattr(inputs, "LOCK_POLL_SECONDS", 0.01)
-    monkeypatch.setattr(inputs, "LOCK_BUSY_WAIT_SECONDS", 0)
+    monkeypatch.setattr(_lock, "LOCK_POLL_SECONDS", 0.01)
+    monkeypatch.setattr(_lock, "LOCK_BUSY_WAIT_SECONDS", 0)
     fs, root = fsspec.core.url_to_fs(bucket)
     fs.pipe_file(f"{root}/.releases.csv.lock", b"a holder")
     read, refusals = fs.read_text, []
@@ -483,7 +483,7 @@ def test_a_waiter_tries_again_when_the_lock_file_is_refused_for_a_moment(
 
 def test_a_refusal_that_lasts_is_raised(bucket, monkeypatch):
     """A lock file that stays refused (a read-only folder) fails, not waits."""
-    monkeypatch.setattr(inputs, "LOCK_BUSY_WAIT_SECONDS", 0)
+    monkeypatch.setattr(_lock, "LOCK_BUSY_WAIT_SECONDS", 0)
     fs, root = fsspec.core.url_to_fs(bucket)
     fs.pipe_file(f"{root}/.releases.csv.lock", b"a holder")
 
@@ -502,7 +502,7 @@ def test_a_lock_that_cannot_be_made_is_an_os_error(bucket, monkeypatch):
     def refuse(*args):
         raise RuntimeError("the store went away")
 
-    monkeypatch.setattr(inputs, "_acquire", refuse)
+    monkeypatch.setattr(_lock, "_acquire", refuse)
     with (
         pytest.raises(
             OSError, match=r"cannot lock releases.csv at memory://.*went away"

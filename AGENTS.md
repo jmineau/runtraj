@@ -75,7 +75,7 @@ src/runtraj/
   results.py      the result types: suffix, check, write, read; particles/, concentration.py, trajectories.py
   models/         base (the contract), registry (MODELS, get_model), run (run_model); hysplit/, flexpart/
   execution/      ExecutionConfig, backends (get_backend), runner, arrays (what Slurm and PBS arrays share),
-                  worker, pool, slurm, pbs, kubernetes, inputs (bucket copies, lock), schedule (hourly releases)
+                  worker, pool, slurm, pbs, kubernetes, inputs (bucket copies), _lock, schedule
   transforms/     particle transforms, each multiplying the `weight` column
   sampling/       field (sample_field), met (sample_met), mixed_layer (calc_pbl_height)
   meteorology.py, spatial.py, visualization.py, exceptions.py, _paths.py
