@@ -17,6 +17,7 @@ All notable changes to runtraj are listed here. The format follows
 - `Project.particles()` raises when no variant of the project makes particles, naming what to set, as `concentration()` and `trajectories()` do. It used to return an empty table.
 - **Breaking:** `HYSPLITNotFoundError` is `ProgramNotFoundError`, with no alias, and a FLEXPART checkout that has not been built raises it too, where it raised a plain `FileNotFoundError`. It is still a `FileNotFoundError`.
 - A concentration file records its release as JSON (`runtraj:release`), as a particle file does, beside the release id. The id of a multipoint release is a hash, so the file could not give its release back. Files written before still read; they lack the attribute.
+- `read_particles`, `Project.particles()` and `Output.table` give `age` and `particle` back as int32, as the file stores them and as a trajectory table's `age` and `trajectory` read. They came back as float64, so code written for one result type tripped on the other.
 
 ## [0.1.0a8] - 2026-11-29
 

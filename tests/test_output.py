@@ -82,8 +82,12 @@ def test_particles_round_trip_in_date_folders(tmp_path):
     meta = particles_metadata(path)
     assert meta.release == release
     assert meta.settings == VARIANT.run_settings
+    # The integers come back as stored: int32, where the fake model's are floats.
     pd.testing.assert_frame_equal(
-        back[traj.columns], traj, check_dtype=True, check_like=True
+        back[traj.columns],
+        traj.astype({"age": "int32", "particle": "int32"}),
+        check_dtype=True,
+        check_like=True,
     )
 
 
@@ -134,7 +138,11 @@ def test_particle_file_without_a_release_column_still_reads(tmp_path):
     old = table.drop_columns(["release"]).replace_schema_metadata(table.schema.metadata)
     pq.write_table(old, path)
     back = read_particles(path)
-    pd.testing.assert_frame_equal(back[traj.columns], traj, check_like=True)
+    pd.testing.assert_frame_equal(
+        back[traj.columns],
+        traj.astype({"age": "int32", "particle": "int32"}),
+        check_like=True,
+    )
 
 
 def test_particles_reject_fractional_time(tmp_path):

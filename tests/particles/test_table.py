@@ -135,7 +135,7 @@ def test_particles_from_table_gives_every_row_its_release_and_time():
     assert got["release"].tolist() == [_SECOND] * 3 + [_FIRST] * 2
     assert not isinstance(got["release"].dtype, pd.CategoricalDtype)
     assert all(isinstance(r, str) for r in got["release"].unique())
-    assert got["age"].dtype == got["particle"].dtype == "float64"
+    assert got["age"].dtype == got["particle"].dtype == "int32"
     start = {_FIRST: pd.Timestamp("2023-01-01 12:00"), _SECOND: "2023-01-01 13:00"}
     want = [
         pd.Timestamp(start[r]) + pd.Timedelta(seconds=a)
@@ -240,6 +240,8 @@ def test_a_float32_file_reads_as_float64_and_keeps_its_attrs(point_release, tmp_
     assert pq.read_schema(path).field("lon").type == pa.float32()
     back = read_particles(path)
     assert (back[["lon", "lat", "zagl"]].dtypes == "float64").all()
+    # The integers come back as stored, as a trajectory file's do.
+    assert back["age"].dtype == back["particle"].dtype == "int32"
     assert back.attrs["internal_grid"] == (11, 2.5, 2.5, 0.0)
 
 

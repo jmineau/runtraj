@@ -236,8 +236,9 @@ def read_particles(
     Read a particle file.
 
     It needs nothing but the file: the release time in its metadata gives
-    the ``time`` column (UTC) back, from ``age``. ``age``, ``particle``, and any
-    float32 column come back as float64, whatever the model stored.
+    the ``time`` column (UTC) back, from ``age``. ``age`` and ``particle`` come
+    back as int32, as stored, and any float32 column as float64, whatever
+    the model stored.
     :func:`particles_metadata` reads the release and settings. The name of
     the transport model that made them comes back in
     ``attrs["transport_model"]``, and a HYSPLIT run's internal grid, which
@@ -283,9 +284,6 @@ def read_particles(
             read.append("age")  # time is built from it
         stored_table = pf.read(columns=read)
         data = stored_table.cast(float64_schema(stored_table.schema)).to_pandas()
-    for name in _INT_COLUMNS:
-        if name in data.columns:
-            data[name] = data[name].astype("float64")
     if b"runtraj:settings" in meta:
         model = json.loads(meta[b"runtraj:settings"]).get("model", {}).get("name")
         if model is not None:
@@ -306,7 +304,7 @@ def particles_from_table(table: pa.Table, time: bool = True) -> pd.DataFrame:
 
     The table is what :meth:`runtraj.output.Output.table` reads: a
     ``release`` column, the stored particle columns, and ``date``. The
-    result has ``release`` first, ``age`` and ``particle`` as float64, and
+    result has ``release`` first, ``age`` and ``particle`` as stored (int32), and
     ``time`` (UTC) rebuilt from each release's time and ``age`` (unless
     *time* is false, or there is no ``age``); ``date`` is dropped.
     """
@@ -323,9 +321,6 @@ def particles_from_table(table: pa.Table, time: bool = True) -> pd.DataFrame:
     ids = release.cat.categories.astype(str)
     codes = release.cat.codes.to_numpy()
     data["release"] = ids.take(codes)
-    for name in _INT_COLUMNS:
-        if name in data.columns:
-            data[name] = data[name].astype("float64")
     if time and "age" in data.columns:
         release_time = pd.to_datetime([parse_release_id(r)[0] for r in ids])
         data["time"] = pd.Series(
