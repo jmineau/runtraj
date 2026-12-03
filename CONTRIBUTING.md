@@ -234,7 +234,17 @@ xarray and MetPy user guides, and Herbie's tutorials.
 - **Use the reader's words.** Release, particles, meteorology.
   Internal names (store key, publish, resolve) belong only on pages about
   internals. Describe a config's fields (its parameters) in plain English,
-  naming no class or module. `AGENTS.md` has the table of words to use.
+  naming no class or module. Words to use:
+
+  | Say (user-facing) | Not |
+  |---|---|
+  | settings folder | key, hash, identity |
+  | transport model (in full) | model, when the weather model or a modeled value is near |
+  | particles (the table); run (the verb); trajectory (one particle's path) | run as a noun for the result |
+  | workdir (one simulation's folder); compute root (where workdirs are made) | scratch, except the output's `scratch/` folder |
+  | log, met files | provenance |
+  | release id; simulation (a release under a variant) | simulation ID as a folder |
+  | the settings of a variant | resolve, record, `model_copy`, frame, handle |
 - **Say it plainly.** No metaphors ("a dial worth turning"), no selling
   ("powerful", "seamless"), no filler ("note that", "it's worth noting").
   Use American spelling (meters, modeled, center).
