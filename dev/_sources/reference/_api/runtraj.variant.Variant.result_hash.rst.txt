@@ -1,0 +1,6 @@
+runtraj.variant.Variant.result\_hash
+====================================
+
+.. currentmodule:: runtraj.variant
+
+.. autoproperty:: Variant.result_hash

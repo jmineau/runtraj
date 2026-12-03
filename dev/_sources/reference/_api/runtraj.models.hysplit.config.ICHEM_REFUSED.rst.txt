@@ -1,0 +1,6 @@
+﻿runtraj.models.hysplit.config.ICHEM\_REFUSED
+============================================
+
+.. currentmodule:: runtraj.models.hysplit.config
+
+.. autodata:: ICHEM_REFUSED

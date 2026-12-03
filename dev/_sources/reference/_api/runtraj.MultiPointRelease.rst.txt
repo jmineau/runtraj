@@ -10,12 +10,7 @@
 
 .. class-signature:: runtraj.MultiPointRelease
 
-
-Parameters
-----------
-
-.. config-model:: runtraj.MultiPointRelease
-
+.. class-parameters:: runtraj.MultiPointRelease
 
 
 Attributes

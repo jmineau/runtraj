@@ -121,8 +121,8 @@ rest of that file, and FLEXPART's other input files, for each release.
 .. config-model:: runtraj.models.flexpart.FlexpartConfig
 
 FLEXPART reads GRIB files, not ARL: a met for it is a directory of ERA5
-files from flex_extract, found by their valid times. :doc:`flexpart` says how to build
-FLEXPART, which met to use, and what its particles hold.
+files from flex_extract, found by their valid times. :doc:`../guides/flexpart` says how to build
+FLEXPART and which met to use; :doc:`flexpart` says what its particles hold.
 
 .. config-model:: runtraj.models.flexpart.FlexpartMetConfig
 
@@ -210,7 +210,7 @@ Config objects
 --------------
 
 A config is what you write. ``project.variants`` turns each declared
-variant into a :class:`runtraj.config.Variant`: its transport settings
+variant into a :class:`runtraj.variant.Variant`: its transport settings
 checked by the model's config class, and what the file alone does not
 say, such as the transport model build. A variant with ``realizations: N``
 stays one variant.

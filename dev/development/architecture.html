@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=abb8705b"></script>
+    <script src="../_static/documentation_options.js?v=398d68cd"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -60,12 +60,13 @@
     <link rel="icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Writing a Plug-in" href="plugins.html" />
     <link rel="prev" title="Development" href="index.html" />
   
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev31+gffc7169ac" />
+  <meta name="docsearch:version" content="0.1.0a9.dev49+g9b6549ca8" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -411,6 +412,7 @@
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plugins.html">Writing a Plug-in</a></li>
 </ul>
 </div>
 </nav></div>
@@ -483,7 +485,7 @@ the rules a change must keep.</p>
 inputs (<a class="reference internal" href="../reference/_api/runtraj.Project.html#runtraj.Project" title="runtraj.Project"><code class="xref py py-class docutils literal notranslate"><span class="pre">runtraj.Project</span></code></a>: <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> and <code class="docutils literal notranslate"><span class="pre">releases.csv</span></code>) and
 an output directory (<a class="reference internal" href="../reference/_api/runtraj.output.Output.html#runtraj.output.Output" title="runtraj.output.Output"><code class="xref py py-class docutils literal notranslate"><span class="pre">runtraj.output.Output</span></code></a>) that <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>
 names and several projects can share. Its simulations are its releases
-crossed with its variants. Each <a class="reference internal" href="../reference/_api/runtraj.config.Variant.html#runtraj.config.Variant" title="runtraj.config.Variant"><code class="xref py py-class docutils literal notranslate"><span class="pre">Variant</span></code></a> has run
+crossed with its variants. Each <a class="reference internal" href="../reference/_api/runtraj.variant.Variant.html#runtraj.variant.Variant" title="runtraj.variant.Variant"><code class="xref py py-class docutils literal notranslate"><span class="pre">Variant</span></code></a> has run
 settings, whose hash names its particles folder, and the settings of each
 stage it uses, hashed with what the stage reads (<code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.identity</span></code>).
 Variants with equal run settings share one run per release, and a changed
@@ -558,6 +560,15 @@ a new folder beside the old.</p>
         <p class="prev-next-subtitle">previous</p>
         <p class="prev-next-title">Development</p>
       </div>
+    </a>
+    <a class="right-next"
+       href="plugins.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Writing a Plug-in</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
     </a>
 </div>
                 </footer>

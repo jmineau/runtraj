@@ -10,12 +10,7 @@
 
 .. class-signature:: runtraj.execution.LocalConfig
 
-
-Parameters
-----------
-
-.. config-model:: runtraj.execution.LocalConfig
-
+.. class-parameters:: runtraj.execution.LocalConfig
 
 
 

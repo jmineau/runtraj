@@ -10,9 +10,7 @@
 
 .. class-signature:: runtraj.Simulation
 
-
 .. class-parameters:: runtraj.Simulation
-
 
 
 Attributes

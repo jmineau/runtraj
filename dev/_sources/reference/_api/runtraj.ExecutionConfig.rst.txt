@@ -10,12 +10,7 @@
 
 .. class-signature:: runtraj.ExecutionConfig
 
-
-Parameters
-----------
-
-.. config-model:: runtraj.ExecutionConfig
-
+.. class-parameters:: runtraj.ExecutionConfig
 
 
 Attributes

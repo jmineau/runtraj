@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=abb8705b"></script>
+    <script src="../../_static/documentation_options.js?v=398d68cd"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev31+gffc7169ac" />
+  <meta name="docsearch:version" content="0.1.0a9.dev49+g9b6549ca8" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -449,46 +449,22 @@
                   
   <h1>Source code for runtraj.meteorology</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
-<span class="sd">Meteorology for any transport model: the time a run covers (:func:`run_window`), and wind-error statistics.</span>
+<span class="sd">Wind-error statistics for any transport model: variograms of the differences between analyzed and observed winds.</span>
 
 <span class="sd">A transport model reads its meteorology itself, from a met config of its</span>
-<span class="sd">own: HYSPLIT's is :class:`runtraj.models.hysplit.HysplitMetConfig`.</span>
+<span class="sd">own: HYSPLIT's is :class:`runtraj.models.hysplit.HysplitMetConfig`. The</span>
+<span class="sd">time a run covers is :func:`runtraj.models.run_window`.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArrayLike</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.spatial</span><span class="w"> </span><span class="kn">import</span> <span class="n">haversine_km</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_time</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Return *value* as a Timestamp, raising for a missing time."""</span>
-    <span class="n">time</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">):</span>  <span class="c1"># NaT</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Not a time: </span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">time</span>
-
-
-<div class="viewcode-block" id="run_window">
-<a class="viewcode-back" href="../../reference/_api/runtraj.meteorology.run_window.html#runtraj.meteorology.run_window">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">run_window</span><span class="p">(</span><span class="n">r_time</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">n_hours</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Return the time a run covers, ``(start, end)`` in time order.</span>
-
-<span class="sd">    From the release time *r_time* to *n_hours* later, or earlier for a</span>
-<span class="sd">    backward run. This is what a transport model's meteorology must cover.</span>
-<span class="sd">    """</span>
-    <span class="n">start</span> <span class="o">=</span> <span class="n">_time</span><span class="p">(</span><span class="n">r_time</span><span class="p">)</span>
-    <span class="n">other</span> <span class="o">=</span> <span class="n">_time</span><span class="p">(</span><span class="n">start</span> <span class="o">+</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">hours</span><span class="o">=</span><span class="n">n_hours</span><span class="p">))</span>
-    <span class="k">return</span> <span class="nb">min</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">other</span><span class="p">),</span> <span class="nb">max</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">other</span><span class="p">)</span></div>
-
-
 
 <span class="c1"># ---------------------------------------------------------------------------</span>
 <span class="c1"># Wind-error statistics</span>
@@ -746,7 +722,6 @@
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
     <span class="s2">"VariogramFit"</span><span class="p">,</span>
     <span class="s2">"fit_variogram"</span><span class="p">,</span>
-    <span class="s2">"run_window"</span><span class="p">,</span>
     <span class="s2">"variogram"</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>

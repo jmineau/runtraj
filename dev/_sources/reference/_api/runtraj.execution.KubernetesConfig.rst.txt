@@ -10,12 +10,7 @@
 
 .. class-signature:: runtraj.execution.KubernetesConfig
 
-
-Parameters
-----------
-
-.. config-model:: runtraj.execution.KubernetesConfig
-
+.. class-parameters:: runtraj.execution.KubernetesConfig
 
 
 Attributes

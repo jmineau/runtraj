@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=abb8705b"></script>
+    <script src="../../_static/documentation_options.js?v=398d68cd"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev31+gffc7169ac" />
+  <meta name="docsearch:version" content="0.1.0a9.dev49+g9b6549ca8" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -474,6 +474,8 @@
 <span class="c1"># ---------------------------------------------------------------------------</span>
 
 
+<div class="viewcode-block" id="cf_axis_attrs">
+<a class="viewcode-back" href="../../reference/_api/runtraj.spatial.cf_axis_attrs.html#runtraj.cf_axis_attrs">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">cf_axis_attrs</span><span class="p">(</span><span class="n">dim</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return the CF attributes for one coordinate axis: ``lon``, ``lat``, ``x`` or ``y``.</span>
@@ -506,7 +508,8 @@
             <span class="s2">"units"</span><span class="p">:</span> <span class="s2">"m"</span><span class="p">,</span>
             <span class="s2">"axis"</span><span class="p">:</span> <span class="s2">"Y"</span><span class="p">,</span>
         <span class="p">},</span>
-    <span class="p">}[</span><span class="n">dim</span><span class="p">]</span>
+    <span class="p">}[</span><span class="n">dim</span><span class="p">]</span></div>
+
 
 
 <span class="n">_HORIZONTAL_DIMS</span> <span class="o">=</span> <span class="p">((</span><span class="s2">"lat"</span><span class="p">,</span> <span class="s2">"lon"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"y"</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">))</span>
@@ -694,6 +697,8 @@
 
 
 
+<div class="viewcode-block" id="haversine_km">
+<a class="viewcode-back" href="../../reference/_api/runtraj.spatial.haversine_km.html#runtraj.haversine_km">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">haversine_km</span><span class="p">(</span>
     <span class="n">lon1</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">lat1</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="nb">float</span><span class="p">,</span>
@@ -707,7 +712,8 @@
         <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">d_lat</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
         <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">lat1</span><span class="p">))</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">lat2</span><span class="p">))</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">d_lon</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
     <span class="p">)</span>
-    <span class="k">return</span> <span class="mf">6371.0</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">arcsin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">a</span><span class="p">))</span>
+    <span class="k">return</span> <span class="mf">6371.0</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">arcsin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">a</span><span class="p">))</span></div>
+
 
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>

@@ -10,9 +10,7 @@
 
 .. class-signature:: runtraj.transforms.DryDeposition
 
-
 .. class-parameters:: runtraj.transforms.DryDeposition
-
 
 
 

@@ -1,0 +1,6 @@
+﻿runtraj.models.hysplit.config.HYSPLIT\_VARSIWANT
+================================================
+
+.. currentmodule:: runtraj.models.hysplit.config
+
+.. autodata:: HYSPLIT_VARSIWANT

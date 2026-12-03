@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=abb8705b"></script>
+    <script src="../../../_static/documentation_options.js?v=398d68cd"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev31+gffc7169ac" />
+  <meta name="docsearch:version" content="0.1.0a9.dev49+g9b6549ca8" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -550,13 +550,28 @@
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Start the tasks that run *releases*, and return what names them, such as a job id.</span>
 
-<span class="sd">        *releases* are the ids of the releases with missing results, in</span>
-<span class="sd">        project order. Tasks given them (``runtraj run --releases``) share</span>
-<span class="sd">        them in this order (:func:`runtraj.execution.task_share`); tasks</span>
-<span class="sd">        given none share every release of the project in the order of a</span>
-<span class="sd">        hash of their ids (:func:`runtraj.execution.pending`).</span>
-<span class="sd">        ``execution.block`` is this backend's block. *compute_root* is</span>
-<span class="sd">        where the workdirs go, or ``None`` for each task's own.</span>
+<span class="sd">        Tasks given *releases* (``runtraj run --releases``) share them in</span>
+<span class="sd">        this order (:func:`runtraj.execution.task_share`); tasks given none</span>
+<span class="sd">        share every release of the project in the order of a hash of their</span>
+<span class="sd">        ids (:func:`runtraj.execution.pending`).</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        project : Project</span>
+<span class="sd">            The project to run.</span>
+<span class="sd">        releases : list of str</span>
+<span class="sd">            The ids of the releases with missing results, in project order.</span>
+<span class="sd">        execution : ExecutionConfig</span>
+<span class="sd">            The execution settings; ``execution.block`` is this backend's block.</span>
+<span class="sd">        skip_existing : bool</span>
+<span class="sd">            Whether the tasks skip simulations whose results all exist.</span>
+<span class="sd">        compute_root : str or Path or None</span>
+<span class="sd">            Where the workdirs go, or ``None`` for each task's own.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        str</span>
+<span class="sd">            What names the tasks, such as a job id.</span>
 <span class="sd">        """</span></div>
 
 
@@ -574,6 +589,15 @@
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Run *releases* and wait for them, then return their status table (:meth:`runtraj.Project.status`).</span>
 
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        project, releases, execution, skip_existing, compute_root</span>
+<span class="sd">            As for :meth:`submit`.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        pandas.DataFrame</span>
+
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
 <span class="sd">        ValueError</span>
@@ -590,9 +614,19 @@
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the project's jobs for ``runtraj status``, oldest first, or ``None`` when it lists none.</span>
 
-<span class="sd">        Each job is a dict with ``name``, ``state``, ``reason``, ``created``,</span>
-<span class="sd">        ``tasks``, ``done``, ``failed``, ``failed_tasks`` and ``running``</span>
-<span class="sd">        (:func:`runtraj.execution.kubernetes.job_summary`).</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        project : Project</span>
+<span class="sd">            The project whose jobs to list.</span>
+<span class="sd">        execution : ExecutionConfig</span>
+<span class="sd">            The execution settings; ``execution.block`` is this backend's block.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        list of dict or None</span>
+<span class="sd">            Each job is a dict with ``name``, ``state``, ``reason``,</span>
+<span class="sd">            ``created``, ``tasks``, ``done``, ``failed``, ``failed_tasks`` and</span>
+<span class="sd">            ``running`` (:func:`runtraj.execution.kubernetes.job_summary`).</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
@@ -614,13 +648,16 @@
 
 
 
+<div class="viewcode-block" id="not_waited">
+<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.backends.not_waited.html#runtraj.execution.not_waited">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">not_waited</span><span class="p">(</span><span class="n">backend</span><span class="p">:</span> <span class="n">Backend</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Return why ``run()`` refuses a backend that does not wait for its tasks."""</span>
     <span class="k">return</span> <span class="p">(</span>
         <span class="sa">f</span><span class="s2">"run() waits for its runs, and runtraj does not wait for the tasks of "</span>
         <span class="sa">f</span><span class="s2">"backend </span><span class="si">{</span><span class="n">backend</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2">. Use submit() (runtraj submit), and runtraj "</span>
         <span class="s2">"status to follow it."</span>
-    <span class="p">)</span>
+    <span class="p">)</span></div>
+
 
 
 <span class="c1">#: How long a backend's ``wait`` goes on when the scheduler gives no answer</span>

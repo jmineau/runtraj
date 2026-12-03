@@ -1,0 +1,6 @@
+﻿runtraj.execution.kubernetes.pull\_policy
+=========================================
+
+.. currentmodule:: runtraj.execution.kubernetes
+
+.. autofunction:: pull_policy

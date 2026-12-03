@@ -10,9 +10,7 @@
 
 .. class-signature:: runtraj.models.TransportModel
 
-
 .. class-parameters:: runtraj.models.TransportModel
-
 
 
 Attributes

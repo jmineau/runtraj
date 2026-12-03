@@ -10,9 +10,7 @@
 
 .. class-signature:: runtraj.models.ModelInfo
 
-
 .. class-parameters:: runtraj.models.ModelInfo
-
 
 
 

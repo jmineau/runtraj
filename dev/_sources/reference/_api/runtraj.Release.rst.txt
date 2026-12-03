@@ -10,12 +10,7 @@
 
 .. class-signature:: runtraj.Release
 
-
-Parameters
-----------
-
-.. config-model:: runtraj.Release
-
+.. class-parameters:: runtraj.Release
 
 
 Attributes

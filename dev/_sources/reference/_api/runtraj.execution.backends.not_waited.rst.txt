@@ -1,0 +1,6 @@
+﻿runtraj.execution.backends.not\_waited
+======================================
+
+.. currentmodule:: runtraj.execution.backends
+
+.. autofunction:: not_waited

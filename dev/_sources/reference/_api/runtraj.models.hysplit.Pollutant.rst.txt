@@ -10,9 +10,7 @@
 
 .. class-signature:: runtraj.models.hysplit.Pollutant
 
-
 .. class-parameters:: runtraj.models.hysplit.Pollutant
-
 
 
 

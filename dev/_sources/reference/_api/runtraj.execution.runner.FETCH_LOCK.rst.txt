@@ -1,0 +1,6 @@
+﻿runtraj.execution.runner.FETCH\_LOCK
+====================================
+
+.. currentmodule:: runtraj.execution.runner
+
+.. autodata:: FETCH_LOCK

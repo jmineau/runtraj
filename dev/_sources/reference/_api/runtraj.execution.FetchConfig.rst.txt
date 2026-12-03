@@ -10,12 +10,7 @@
 
 .. class-signature:: runtraj.execution.FetchConfig
 
-
-Parameters
-----------
-
-.. config-model:: runtraj.execution.FetchConfig
-
+.. class-parameters:: runtraj.execution.FetchConfig
 
 
 

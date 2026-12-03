@@ -10,9 +10,7 @@
 
 .. class-signature:: runtraj.execution.Backend
 
-
 .. class-parameters:: runtraj.execution.Backend
-
 
 
 Attributes

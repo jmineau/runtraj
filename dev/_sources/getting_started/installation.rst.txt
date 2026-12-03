@@ -38,7 +38,7 @@ Extras add optional features. List them in the brackets, for example
    * - ``concentration``
      - Running in the concentration mode (:doc:`../guides/concentration`), whose result is a NetCDF file.
    * - ``flexpart``
-     - Reading GRIB meteorology, to run FLEXPART (:doc:`../reference/flexpart`).
+     - Reading GRIB meteorology, to run FLEXPART (:doc:`../guides/flexpart`).
    * - ``complete``
      - Everything above.
 
@@ -83,5 +83,35 @@ load it.
 ``runtraj check`` says when a project can find no ``hycs_std``, or one that
 cannot run. :doc:`../guides/hysplit_build` has more on choosing a download
 and on using more than one build.
+
+.. _get-flexpart:
+
+Get FLEXPART
+------------
+
+runtraj includes no FLEXPART, which is GPL-3. Build FLEXPART 11 from its
+source as its own documentation describes, and set ``directory`` to the
+checkout:
+
+.. code-block:: yaml
+
+   models:
+     flexpart:
+       directory: /path/to/flexpart
+
+runtraj runs ``src/FLEXPART`` (``make eta=no``), or ``src/FLEXPART_ETA``
+(``make eta=yes``) with ``eta: true``, and reads the land-use, surface and
+species files from the checkout's ``options/`` folder. Install the
+``flexpart`` extra too (``pip install "runtraj[flexpart]"``): it adds
+eccodes, which reads the valid time of each GRIB file, and cfgrib, which
+opens them for :func:`runtraj.sampling.sample_met`.
+
+The SHA-256 of the executable is part of each run's settings, so a rebuilt
+FLEXPART gets a new settings folder. The checkout's version is recorded
+beside it: a ``version`` file in the checkout if you put one there, else
+its git commit.
+
+:doc:`../guides/flexpart` says which met FLEXPART runs on, and how its
+threads change a result.
 
 Next: :doc:`quickstart`.

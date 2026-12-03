@@ -10,12 +10,7 @@
 
 .. class-signature:: runtraj.models.hysplit.HysplitConfig
 
-
-Parameters
-----------
-
-.. config-model:: runtraj.models.hysplit.HysplitConfig
-
+.. class-parameters:: runtraj.models.hysplit.HysplitConfig
 
 
 Attributes
@@ -36,7 +31,6 @@ Methods
    :toctree:
 
    ~HysplitConfig.hourly_ziscale
-   ~HysplitConfig.maxpar_for
    ~HysplitConfig.realizations
    ~HysplitConfig.settings
 

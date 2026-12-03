@@ -10,12 +10,7 @@
 
 .. class-signature:: runtraj.ColumnRelease
 
-
-Parameters
-----------
-
-.. config-model:: runtraj.ColumnRelease
-
+.. class-parameters:: runtraj.ColumnRelease
 
 
 Attributes

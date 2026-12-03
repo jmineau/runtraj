@@ -1,0 +1,6 @@
+runtraj.variant.Variant.build
+=============================
+
+.. currentmodule:: runtraj.variant
+
+.. autoproperty:: Variant.build

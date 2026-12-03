@@ -10,9 +10,7 @@
 
 .. class-signature:: runtraj.output.Output
 
-
 .. class-parameters:: runtraj.output.Output
-
 
 
 

@@ -34,7 +34,7 @@ work underneath.
   run their stages on the particles in memory. A failure is recorded
   with the simulation (:attr:`runtraj.Simulation.failure`). Workers are
   always handed releases.
-- :func:`~runtraj.execution.worker.run_releases` runs a list of releases, in this
+- :func:`~runtraj.execution.pool.run_releases` runs a list of releases, in this
   process or in a process pool.
 
 On Slurm each task of the job array runs one share of the releases
@@ -56,11 +56,12 @@ Running
    runtraj.execution.submit
    runtraj.execution.pending
    runtraj.execution.task_share
+   runtraj.execution.runner.run_here
+   runtraj.execution.runner.NOTHING_TO_SUBMIT
+   runtraj.execution.config.TASKS_PER_WORKER
 
 Workers
 -------
-
-Internal: importable from their modules, and free to change.
 
 .. autosummary::
    :toctree: _api
@@ -71,9 +72,7 @@ Internal: importable from their modules, and free to change.
    runtraj.execution.worker.run_stage
    runtraj.execution.worker.run_stages
    runtraj.execution.worker.run_release
-   runtraj.execution.worker.run_releases
-
-.. _execution-backends:
+   runtraj.execution.pool.run_releases
 
 Backends
 --------
@@ -81,43 +80,13 @@ Backends
 Where the releases run is a backend, which ``execution.backend`` names:
 ``local`` runs them in this process, ``slurm`` as one Slurm job array,
 ``pbs`` as one PBS job array, ``kubernetes`` as one Kubernetes indexed Job.
-Each is a
-:class:`~runtraj.execution.Backend`, and its block under ``execution`` is
-its ``config_class``, a :class:`~runtraj.execution.BackendConfig`.
-:func:`~runtraj.execution.run` and :func:`~runtraj.execution.submit` find
-it with :func:`~runtraj.execution.get_backend` and hand it the releases
-whose results are missing.
-
-A scheduler runtraj does not have can be a backend in a package of your
-own, named by the import path of its class, as a transport model or a
-stage is:
-
-.. code-block:: yaml
-
-   execution:
-     backend: mypkg.backends.QueueBackend
-     myqueue:            # the class's name
-       queue: short
-       cpus: 4
-
-Its :meth:`~runtraj.execution.Backend.submit` starts the tasks, each of
-which runs ``runtraj run <project> --task i/N`` with ``i`` from the
-scheduler (``$SLURM_ARRAY_TASK_ID`` in a Slurm array), and returns what
-names them. A backend that sets ``waits`` and writes
-:meth:`~runtraj.execution.Backend.run` waits for them, so ``runtraj run``
-can use it; one that writes :meth:`~runtraj.execution.Backend.jobs` lists
-them in ``runtraj status``. The tasks need nothing else: every task splits
-the releases the same way (:func:`~runtraj.execution.pending`), skips
-what is complete, and exits with a code that says whether to try it again
-(:ref:`exit-codes`).
+A backend of your own subclasses :class:`~runtraj.execution.Backend`
+(:ref:`plugin-backends`).
 
 .. autosummary::
    :toctree: _api
    :nosignatures:
 
-   runtraj.execution.Backend
-   runtraj.execution.BackendConfig
-   runtraj.execution.get_backend
    runtraj.execution.backends.apply_options
    runtraj.execution.runner.LocalBackend
    runtraj.execution.slurm.SlurmBackend
@@ -140,6 +109,11 @@ near its time limit or preempts; the worker only stops, and exits with 3.
    runtraj.execution.slurm.fetch_script
    runtraj.execution.slurm.wait
    runtraj.execution.slurm.submit_array
+   runtraj.execution.slurm.max_array_size
+   runtraj.execution.slurm.SLURM_MAX_ARRAY_SIZE
+   runtraj.execution.slurm.MAX_REQUEUES
+   runtraj.execution.slurm.NOTICE_SECONDS
+   runtraj.execution.config.slurm_minutes
 
 PBS job arrays
 --------------
@@ -155,8 +129,13 @@ script, submits it with ``qsub``, and follows it with ``qstat``.
    runtraj.execution.pbs.submit_array
    runtraj.execution.pbs.wait
    runtraj.execution.pbs.max_array_size
-   runtraj.execution.runner.write_submission
-   runtraj.execution.runner.array_size
+   runtraj.execution.pbs.PBS_MAX_ARRAY_SIZE
+   runtraj.execution.arrays.write_submission
+   runtraj.execution.arrays.array_size
+   runtraj.execution.arrays.submission_folder
+   runtraj.execution.arrays.task_command
+   runtraj.execution.arrays.status_after_job
+   runtraj.execution.arrays.RELIST_SECONDS
 
 Kubernetes indexed Jobs
 -----------------------
@@ -175,6 +154,27 @@ Kubernetes indexed Jobs
    runtraj.execution.inputs.copy_inputs
    runtraj.execution.inputs.check_output_outside_copy
    runtraj.execution.inputs.hash_inputs
+   runtraj.execution.kubernetes.pod_args
+   runtraj.execution.kubernetes.project_key
+   runtraj.execution.kubernetes.label_value
+   runtraj.execution.kubernetes.pull_policy
+   runtraj.execution.kubernetes.count_indexes
+   runtraj.execution.kubernetes.kubectl_apply
+   runtraj.execution.kubernetes.kubectl_create
+   runtraj.execution.kubernetes.PROJECT_LABEL
+   runtraj.execution.kubernetes.PROJECT_ANNOTATION
+   runtraj.execution.kubernetes.RETRIES
+   runtraj.execution.kubernetes.KEEP_FINISHED
+   runtraj.execution.kubernetes.FS_GROUP
+   runtraj.execution.config.SCRATCH
+   runtraj.execution.kubernetes.SCRATCH_SIZE
+   runtraj.execution.config.check_url
+   runtraj.execution.runner.FETCH_LOCK
+   runtraj.execution.inputs.has_file
+   runtraj.execution.inputs.INPUT_FILES
+   runtraj.execution.inputs.RELEASES
+   runtraj.execution.inputs.SITES
+   runtraj.execution.inputs.TABLES
 
 Running every hour
 ------------------
@@ -186,62 +186,19 @@ Running every hour
    runtraj.execution.kubernetes.schedule_job
    runtraj.execution.kubernetes.cron_job_manifest
    runtraj.execution.kubernetes.cron_job_name
+   runtraj.execution.kubernetes.tick_args
+   runtraj.execution.kubernetes.SCHEDULE
+   runtraj.execution.kubernetes.TICK_DEADLINE
    runtraj.execution.schedule.add_due_releases
    runtraj.execution.schedule.due_hours
    runtraj.execution.schedule.read_sites
    runtraj.execution.schedule.hourly_releases
    runtraj.execution.schedule.check_now
+   runtraj.execution.schedule.SITE_COLUMNS
+   runtraj.execution.schedule.WINDOW_HOURS
+   runtraj.execution.schedule.DELAY_HOURS
+   runtraj.execution.schedule.MAX_DELAY_HOURS
+   runtraj.execution.schedule.MAX_BACKFILL_HOURS
    runtraj.execution.inputs.lock
    runtraj.execution.inputs.get
    runtraj.execution.inputs.put
-
-Transport model
-----------------
-
-The worker runs a simulation through the transport model its settings name.
-runtraj supports HYSPLIT 5.0 and later (:doc:`hysplit`) and FLEXPART 11 (:doc:`flexpart`),
-and has no default: ``config.yaml`` names the model in its
-``models`` block. CONTRIBUTING describes how to add another, named by its import path.
-A model fails a run that its meteorology does not cover, as
-``MET_COVERAGE``. Particles that all leave the met's domain before the end
-of the run are a complete run. Use :func:`~runtraj.testing.check_model` in
-the tests of a model of your own.
-
-.. autosummary::
-   :toctree: _api
-   :nosignatures:
-
-   runtraj.models.TransportModel
-   runtraj.models.TransportConfig
-   runtraj.models.ModelRun
-   runtraj.models.get_model
-   runtraj.models.run_model
-   runtraj.models.MetConfig
-   runtraj.testing.check_model
-   runtraj.models.hysplit.HysplitModel
-   runtraj.models.flexpart.FlexpartModel
-   runtraj.models.flexpart.read_partoutput
-
-Stages
-------
-
-A stage makes one file per release from a simulation's results, after the
-transport model runs. PYSTILT's footprint is one
-(``stilt.footprint.FootprintStage``). A ``stages`` block of
-``config.yaml`` names its stage's class by import path, so a stage in a
-package of your own needs no registration, and CONTRIBUTING describes how to
-write one. In its tests, :func:`~runtraj.stages.check_stage` checks its
-settings record, and :func:`~runtraj.testing.run_stage` runs it end to end
-in a project of one release, on particles you give it and with no transport
-model installed (:class:`~runtraj.testing.ReplayModel`).
-
-.. autosummary::
-   :toctree: _api
-   :nosignatures:
-
-   runtraj.stages.Stage
-   runtraj.stages.get_stage
-   runtraj.stages.ordered
-   runtraj.stages.check_stage
-   runtraj.testing.run_stage
-   runtraj.testing.ReplayModel

@@ -1,5 +1,0 @@
-runtraj.config.Variant.check\_realization
-=========================================
-
-.. currentmodule:: runtraj.config
-.. automethod:: Variant.check_realization

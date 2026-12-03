@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=abb8705b"></script>
+    <script src="../../../_static/documentation_options.js?v=398d68cd"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev31+gffc7169ac" />
+  <meta name="docsearch:version" content="0.1.0a9.dev49+g9b6549ca8" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -476,15 +476,15 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">SchedulerError</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.backends</span><span class="w"> </span><span class="kn">import</span> <span class="n">Backend</span><span class="p">,</span> <span class="n">check_scheduler_answered</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExecutionConfig</span><span class="p">,</span> <span class="n">PbsConfig</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.runner</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">_project_slug</span><span class="p">,</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.arrays</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">array_size</span><span class="p">,</span>
     <span class="n">status_after_job</span><span class="p">,</span>
     <span class="n">task_command</span><span class="p">,</span>
     <span class="n">write_submission</span><span class="p">,</span>
 <span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.backends</span><span class="w"> </span><span class="kn">import</span> <span class="n">Backend</span><span class="p">,</span> <span class="n">check_scheduler_answered</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExecutionConfig</span><span class="p">,</span> <span class="n">PbsConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.runner</span><span class="w"> </span><span class="kn">import</span> <span class="n">_project_slug</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
@@ -630,7 +630,7 @@
 <span class="sd">    Write a submission folder for *pending* releases, submit its job array, and return its job id.</span>
 
 <span class="sd">    The folder is ``_pbs/&lt;date_time&gt;_&lt;id&gt;/`` in the project</span>
-<span class="sd">    (:func:`runtraj.execution.runner.write_submission`), with ``job.sh``,</span>
+<span class="sd">    (:func:`runtraj.execution.arrays.write_submission`), with ``job.sh``,</span>
 <span class="sd">    the script given to ``qsub``, and ``job.id``, the job's id.</span>
 <span class="sd">    """</span>
     <span class="n">n_tasks</span> <span class="o">=</span> <span class="n">array_size</span><span class="p">(</span><span class="n">execution</span><span class="o">.</span><span class="n">pbs</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">pending</span><span class="p">),</span> <span class="n">max_array_size</span><span class="p">())</span>
@@ -709,7 +709,7 @@
 
 <span class="sd">    ``runtraj run`` waits for the array with ``qstat`` (:func:`wait`) and</span>
 <span class="sd">    then lists the results, once more a minute later when some look</span>
-<span class="sd">    unfinished (:func:`runtraj.execution.runner.status_after_job`).</span>
+<span class="sd">    unfinished (:func:`runtraj.execution.arrays.status_after_job`).</span>
 <span class="sd">    """</span>
 
     <span class="n">name</span> <span class="o">=</span> <span class="s2">"pbs"</span>

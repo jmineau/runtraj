@@ -10,9 +10,7 @@
 
 .. class-signature:: runtraj.models.hysplit.ControlFile
 
-
 .. class-parameters:: runtraj.models.hysplit.ControlFile
-
 
 
 

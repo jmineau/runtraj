@@ -10,9 +10,7 @@
 
 .. class-signature:: runtraj.execution.pbs.PbsBackend
 
-
 .. class-parameters:: runtraj.execution.pbs.PbsBackend
-
 
 
 Attributes

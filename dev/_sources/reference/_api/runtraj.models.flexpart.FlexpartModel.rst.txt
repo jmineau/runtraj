@@ -10,9 +10,7 @@
 
 .. class-signature:: runtraj.models.flexpart.FlexpartModel
 
-
 .. class-parameters:: runtraj.models.flexpart.FlexpartModel
-
 
 
 Attributes

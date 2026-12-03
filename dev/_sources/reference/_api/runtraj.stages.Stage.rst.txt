@@ -10,9 +10,7 @@
 
 .. class-signature:: runtraj.stages.Stage
 
-
 .. class-parameters:: runtraj.stages.Stage
-
 
 
 Attributes

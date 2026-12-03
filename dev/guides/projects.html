@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=abb8705b"></script>
+    <script src="../_static/documentation_options.js?v=398d68cd"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev31+gffc7169ac" />
+  <meta name="docsearch:version" content="0.1.0a9.dev49+g9b6549ca8" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -415,6 +415,7 @@
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Projects And Variants</a></li>
 <li class="toctree-l1"><a class="reference internal" href="releases.html">Releases</a></li>
 <li class="toctree-l1"><a class="reference internal" href="meteorology.html">Meteorology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="flexpart.html">FLEXPART</a></li>
 <li class="toctree-l1"><a class="reference internal" href="choosing_settings.html">Choosing Settings</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Running</span></p>
@@ -423,9 +424,8 @@
 <li class="toctree-l1"><a class="reference internal" href="checking.html">Checking A Run</a></li>
 <li class="toctree-l1"><a class="reference internal" href="slurm.html">On An HPC Cluster (Slurm)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="pbs.html">On A PBS Cluster</a></li>
-<li class="toctree-l1"><a class="reference internal" href="containers.html">In Containers (Kubernetes)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="kubernetes.html">Kubernetes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="any_scheduler.html">On Any Scheduler</a></li>
-<li class="toctree-l1"><a class="reference internal" href="kubernetes_setup.html">Setting Up Kubernetes</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Results</span></p>
 <ul class="nav bd-sidenav">
@@ -594,7 +594,7 @@ Vienna’s open-source Lagrangian model, on ERA5 GRIB files.</p></td>
 </div>
 <p>A model from another package gets a block of any name with <code class="docutils literal notranslate"><span class="pre">class:</span></code> and
 the import path of its class, such as <code class="docutils literal notranslate"><span class="pre">class:</span> <span class="pre">mypkg.models.MyModel</span></code>
-(<a class="reference internal" href="../reference/execution.html"><span class="doc">Execution</span></a>, “Transport model”). A <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> without a
+(<a class="reference internal" href="../reference/plugins.html"><span class="doc">Plug-in Protocol</span></a>). A <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> without a
 <code class="docutils literal notranslate"><span class="pre">models</span></code> block is refused with a message that lists these.</p>
 </section>
 <section id="the-same-project-in-python">
@@ -699,6 +699,13 @@ be made again. Raising <code class="docutils literal notranslate"><span class="p
 <dt><code class="docutils literal notranslate"><span class="pre">model</span></code></dt><dd><p>Which block under <code class="docutils literal notranslate"><span class="pre">models</span></code> it runs. You need it only when <code class="docutils literal notranslate"><span class="pre">models</span></code>
 has more than one entry.</p>
 </dd>
+<dt><code class="docutils literal notranslate"><span class="pre">stages</span></code></dt><dd><p>The settings of a stage this variant changes, under the stage’s name,
+or null for a variant without that stage (<a class="reference internal" href="#stages">Stages</a>).</p>
+</dd>
+<dt>Any other key</dt><dd><p>A setting of the variant’s transport model (<code class="docutils literal notranslate"><span class="pre">numpar</span></code>, <code class="docutils literal notranslate"><span class="pre">ziscale</span></code>,
+<code class="docutils literal notranslate"><span class="pre">n_hours</span></code>), which replaces the model block’s value for this variant
+only.</p>
+</dd>
 </dl>
 <p>Here one project runs every release twice, under HYSPLIT on HRRR and under
 FLEXPART on ERA5, each variant naming its model and its met:</p>
@@ -725,15 +732,6 @@ FLEXPART on ERA5, each variant naming its model and its met:</p>
 <p>Each block names its model’s folder. HYSPLIT can do without it when its
 <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code> is on <code class="docutils literal notranslate"><span class="pre">PATH</span></code> (<a class="reference internal" href="../getting_started/installation.html"><span class="doc">Installation</span></a>);
 FLEXPART needs it.</p>
-<dl class="simple">
-<dt><code class="docutils literal notranslate"><span class="pre">stages</span></code></dt><dd><p>The settings of a stage this variant changes, under the stage’s name,
-or null for a variant without that stage (<a class="reference internal" href="#stages">Stages</a>).</p>
-</dd>
-<dt>Any other key</dt><dd><p>A setting of the variant’s transport model (<code class="docutils literal notranslate"><span class="pre">numpar</span></code>, <code class="docutils literal notranslate"><span class="pre">ziscale</span></code>,
-<code class="docutils literal notranslate"><span class="pre">n_hours</span></code>), which replaces the model block’s value for this variant
-only.</p>
-</dd>
-</dl>
 <p>Variant names may use lowercase letters, digits, and hyphens, and must
 start with a letter or digit, because they become folder names. Met names
 follow the same rule.</p>

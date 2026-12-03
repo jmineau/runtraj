@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>runtraj.models.flexpart.inputs &#8212; runtraj dev</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=a2d71c7f" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../../_static/documentation_options.js?v=398d68cd"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/runtraj/models/flexpart/inputs';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.0a9.dev49+g9b6549ca8" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="runtraj">
+  <meta property="og:title" content="runtraj.models.flexpart.inputs">
+  <meta property="og:description" content="Run particle dispersion models at scale.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/jmineau/runtraj/main/docs/_static/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">runtraj is in alpha: names and options may change between releases.</div>
+</aside>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/logo.svg" class="logo__image only-light" alt="runtraj"/>
+    <img src="../../../../_static/logo_dark.svg" class="logo__image only-dark pst-js-only" alt="runtraj"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../getting_started/index.html">
+    Getting Started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../guides/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../reference/index.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../development/index.html">
+    Development
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jmineau/runtraj" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../getting_started/index.html">
+    Getting Started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../guides/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../reference/index.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../development/index.html">
+    Development
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jmineau/runtraj" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">runtraj.models.flexpart.inputs</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for runtraj.models.flexpart.inputs</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""</span>
+<span class="sd">FLEXPART's input files for one release: ``COMMAND``, ``RELEASES``, ``PARTOPTIONS``, ``OUTGRID``, ``AVAILABLE``, and ``pathnames``.</span>
+
+<span class="sd">FLEXPART keeps each path in 120 characters, so it runs inside the workdir</span>
+<span class="sd">with relative paths, and the met files a run reads are linked into</span>
+<span class="sd">``met/`` there.</span>
+
+<span class="sd">The layout of a workdir::</span>
+
+<span class="sd">    pathnames        ./options/  ./output/  ./met/  ./AVAILABLE</span>
+<span class="sd">    AVAILABLE        the met files by valid time</span>
+<span class="sd">    options/         COMMAND, RELEASES, PARTOPTIONS, OUTGRID, SPECIES/SPECIES_001,</span>
+<span class="sd">                     and links to the checkout's land-use and surface tables</span>
+<span class="sd">    met/             links to the met files</span>
+<span class="sd">    output/          where FLEXPART writes partoutput_*.nc</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.releases</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColumnRelease</span><span class="p">,</span> <span class="n">MultiPointRelease</span><span class="p">,</span> <span class="n">PointRelease</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.met</span><span class="w"> </span><span class="kn">import</span> <span class="n">nxshift</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.releases</span><span class="w"> </span><span class="kn">import</span> <span class="n">Release</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">FlexpartConfig</span><span class="p">,</span> <span class="n">FlexpartMetConfig</span>
+
+<span class="c1">#: The data files FLEXPART reads from ``options/`` on every run, linked from the checkout.</span>
+<span class="n">DATA_FILES</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"IGBP_int1.dat"</span><span class="p">,</span> <span class="s2">"sfcdata.t"</span><span class="p">,</span> <span class="s2">"sfcdepo.t"</span><span class="p">)</span>
+
+<span class="c1">#: The species every release carries: a passive air tracer, from the checkout.</span>
+<span class="n">SPECIES_FILE</span> <span class="o">=</span> <span class="s2">"SPECIES_AIRTRACER"</span>
+
+<span class="c1">#: The PARTOPTIONS fields runtraj turns on: position, and the met at each</span>
+<span class="c1">#: particle that a stage may read (``mlht``, ``dens``, ``pres``, ``zsfc``,</span>
+<span class="c1">#: ``temp``, ``sphu``). Every other field is off.</span>
+<span class="n">PARTOPTIONS_ON</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"LONGITUDE"</span><span class="p">,</span>
+    <span class="s2">"LATITUDE"</span><span class="p">,</span>
+    <span class="s2">"HEIGHT"</span><span class="p">,</span>
+    <span class="s2">"MIXINGHEIGHT"</span><span class="p">,</span>
+    <span class="s2">"DENSITY"</span><span class="p">,</span>
+    <span class="s2">"PRESSURE"</span><span class="p">,</span>
+    <span class="s2">"TOPOGRAPHY"</span><span class="p">,</span>
+    <span class="s2">"TEMPERATURE"</span><span class="p">,</span>
+    <span class="s2">"QV"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1">#: Every field PARTOPTIONS can turn on, in FLEXPART's order.</span>
+<span class="n">PARTOPTIONS_ALL</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"LONGITUDE"</span><span class="p">,</span>
+    <span class="s2">"LONGITUDE_AVERAGE"</span><span class="p">,</span>
+    <span class="s2">"LATITUDE"</span><span class="p">,</span>
+    <span class="s2">"LATITUDE_AVERAGE"</span><span class="p">,</span>
+    <span class="s2">"HEIGHT"</span><span class="p">,</span>
+    <span class="s2">"HEIGHT_AVERAGE"</span><span class="p">,</span>
+    <span class="s2">"PV"</span><span class="p">,</span>
+    <span class="s2">"PV_AVERAGE"</span><span class="p">,</span>
+    <span class="s2">"QV"</span><span class="p">,</span>
+    <span class="s2">"QV_AVERAGE"</span><span class="p">,</span>
+    <span class="s2">"DENSITY"</span><span class="p">,</span>
+    <span class="s2">"DENSITY_AVERAGE"</span><span class="p">,</span>
+    <span class="s2">"TEMPERATURE"</span><span class="p">,</span>
+    <span class="s2">"TEMPERATURE_AVERAGE"</span><span class="p">,</span>
+    <span class="s2">"PRESSURE"</span><span class="p">,</span>
+    <span class="s2">"PRESSURE_AVERAGE"</span><span class="p">,</span>
+    <span class="s2">"MIXINGHEIGHT"</span><span class="p">,</span>
+    <span class="s2">"MIXINGHEIGHT_AVERAGE"</span><span class="p">,</span>
+    <span class="s2">"TROPOPAUSE"</span><span class="p">,</span>
+    <span class="s2">"TROPOPAUSE_AVERAGE"</span><span class="p">,</span>
+    <span class="s2">"TOPOGRAPHY"</span><span class="p">,</span>
+    <span class="s2">"TOPOGRAPHY_AVERAGE"</span><span class="p">,</span>
+    <span class="s2">"MASS"</span><span class="p">,</span>
+    <span class="s2">"MASS_AVERAGE"</span><span class="p">,</span>
+    <span class="s2">"U"</span><span class="p">,</span>
+    <span class="s2">"U_AVERAGE"</span><span class="p">,</span>
+    <span class="s2">"V"</span><span class="p">,</span>
+    <span class="s2">"V_AVERAGE"</span><span class="p">,</span>
+    <span class="s2">"W"</span><span class="p">,</span>
+    <span class="s2">"W_AVERAGE"</span><span class="p">,</span>
+    <span class="s2">"VSETTLING"</span><span class="p">,</span>
+    <span class="s2">"VSETTLING_AVERAGE"</span><span class="p">,</span>
+    <span class="s2">"WETDEPOSITION"</span><span class="p">,</span>
+    <span class="s2">"DRYDEPOSITION"</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">namelist</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">entries</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return a Fortran namelist group, one ``KEY=value,`` per line."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">value</span><span class="p">(</span><span class="n">v</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+            <span class="k">return</span> <span class="s2">".true."</span> <span class="k">if</span> <span class="n">v</span> <span class="k">else</span> <span class="s2">".false."</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+            <span class="k">return</span> <span class="sa">f</span><span class="s1">'"</span><span class="si">{</span><span class="n">v</span><span class="si">}</span><span class="s1">"'</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">v</span><span class="si">}</span><span class="s2">"</span>
+
+    <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"&amp;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span>
+    <span class="n">lines</span> <span class="o">+=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">" </span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="n">value</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="si">}</span><span class="s2">,"</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">entries</span><span class="o">.</span><span class="n">items</span><span class="p">()]</span>
+    <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">" /"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_date</span><span class="p">(</span><span class="n">t</span><span class="p">:</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return *t*'s date as FLEXPART's ``YYYYMMDD``."""</span>
+    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y%m</span><span class="si">%d</span><span class="s2">"</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_time</span><span class="p">(</span><span class="n">t</span><span class="p">:</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return *t*'s time of day as FLEXPART's ``HHMISS``, an integer (06:00 is 60000)."""</span>
+    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%H%M%S"</span><span class="p">))</span>
+
+
+<div class="viewcode-block" id="command">
+<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.inputs.command.html#runtraj.models.flexpart.inputs.command">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">command</span><span class="p">(</span>
+    <span class="n">config</span><span class="p">:</span> <span class="n">FlexpartConfig</span><span class="p">,</span>
+    <span class="n">window</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">,</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">],</span>
+    <span class="n">nxshift</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return the ``COMMAND`` file for a run over *window*.</span>
+
+<span class="sd">    The run goes backward when ``n_hours`` is negative. Particles are</span>
+<span class="sd">    written every ``loutstep`` seconds (``IPOUT`` 1); there is no gridded</span>
+<span class="sd">    output (``IOUT`` 0), no restart file, and no domain filling.</span>
+<span class="sd">    """</span>
+    <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="n">window</span>
+    <span class="k">return</span> <span class="n">namelist</span><span class="p">(</span>
+        <span class="s2">"COMMAND"</span><span class="p">,</span>
+        <span class="p">{</span>
+            <span class="s2">"LDIRECT"</span><span class="p">:</span> <span class="o">-</span><span class="mi">1</span> <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">n_hours</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">1</span><span class="p">,</span>
+            <span class="s2">"IBDATE"</span><span class="p">:</span> <span class="n">_date</span><span class="p">(</span><span class="n">start</span><span class="p">),</span>
+            <span class="s2">"IBTIME"</span><span class="p">:</span> <span class="n">_time</span><span class="p">(</span><span class="n">start</span><span class="p">),</span>
+            <span class="s2">"IEDATE"</span><span class="p">:</span> <span class="n">_date</span><span class="p">(</span><span class="n">end</span><span class="p">),</span>
+            <span class="s2">"IETIME"</span><span class="p">:</span> <span class="n">_time</span><span class="p">(</span><span class="n">end</span><span class="p">),</span>
+            <span class="s2">"LOUTSTEP"</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">loutstep</span><span class="p">,</span>
+            <span class="s2">"LOUTAVER"</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">loutstep</span><span class="p">,</span>
+            <span class="s2">"LOUTSAMPLE"</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">lsynctime</span><span class="p">,</span>
+            <span class="s2">"LOUTRESTART"</span><span class="p">:</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>
+            <span class="s2">"LRECOUTSTEP"</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">loutstep</span><span class="p">,</span>
+            <span class="s2">"LRECOUTAVER"</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">loutstep</span><span class="p">,</span>
+            <span class="s2">"LRECOUTSAMPLE"</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">lsynctime</span><span class="p">,</span>
+            <span class="s2">"LSYNCTIME"</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">lsynctime</span><span class="p">,</span>
+            <span class="s2">"CTL"</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">ctl</span><span class="p">,</span>
+            <span class="s2">"IFINE"</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">ifine</span><span class="p">,</span>
+            <span class="s2">"IOUT"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="s2">"IPOUT"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+            <span class="s2">"LSUBGRID"</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">lsubgrid</span><span class="p">,</span>
+            <span class="s2">"LCONVECTION"</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">lconvection</span><span class="p">,</span>
+            <span class="s2">"LTURBULENCE"</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">lturbulence</span><span class="p">,</span>
+            <span class="s2">"LTURBULENCE_MESO"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="s2">"LAGESPECTRA"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="s2">"IPIN"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="c1"># FLEXPART refuses a backward run without it.</span>
+            <span class="s2">"IOUTPUTFOREACHRELEASE"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+            <span class="s2">"IFLUX"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="s2">"MDOMAINFILL"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="s2">"IND_SOURCE"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+            <span class="s2">"IND_RECEPTOR"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+            <span class="s2">"MQUASILAG"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="s2">"NESTED_OUTPUT"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="s2">"LNETCDFOUT"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+            <span class="s2">"LINIT_COND"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="s2">"SFC_ONLY"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="s2">"CBLFLAG"</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">cblflag</span><span class="p">,</span>
+            <span class="s2">"NXSHIFT"</span><span class="p">:</span> <span class="n">nxshift</span><span class="p">,</span>
+            <span class="s2">"MAXTHREADGRID"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+            <span class="s2">"MAXFILESIZE"</span><span class="p">:</span> <span class="mi">10000</span><span class="p">,</span>
+            <span class="s2">"LOGVERTINTERP"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="s2">"LCMOUTPUT"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+        <span class="p">},</span>
+    <span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">split</span><span class="p">(</span><span class="n">numpar</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return how many of *numpar* particles each of *n* release points gets: as even as they go, the first points taking any extra.</span>
+
+<span class="sd">    &gt;&gt;&gt; split(10, 3)</span>
+<span class="sd">    [4, 3, 3]</span>
+<span class="sd">    """</span>
+    <span class="n">share</span><span class="p">,</span> <span class="n">extra</span> <span class="o">=</span> <span class="nb">divmod</span><span class="p">(</span><span class="n">numpar</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">share</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span> <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">extra</span> <span class="k">else</span> <span class="mi">0</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span>
+
+
+<div class="viewcode-block" id="releases">
+<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.inputs.releases.html#runtraj.models.flexpart.inputs.releases">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">releases</span><span class="p">(</span><span class="n">release</span><span class="p">:</span> <span class="n">Release</span><span class="p">,</span> <span class="n">numpar</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return the ``RELEASES`` file for *release*: where and when its particles start.</span>
+
+<span class="sd">    Every release is at the release's time. A point is one release. A</span>
+<span class="sd">    column is ``numpar`` releases of one particle each, in slabs of equal</span>
+<span class="sd">    depth from the bottom up: FLEXPART numbers particles in release order,</span>
+<span class="sd">    so particle *k* starts in slab *k*. A multipoint release is one</span>
+<span class="sd">    release per point, the particles split as evenly as they go</span>
+<span class="sd">    (:func:`split`). FLEXPART writes no release row, so</span>
+<span class="sd">    :meth:`~runtraj.models.flexpart.FlexpartModel.release_rows` reads where</span>
+<span class="sd">    each particle started from its number. Heights are above ground (``ZKIND`` 1) or above sea level</span>
+<span class="sd">    (``ZKIND`` 2), as the release's ``altitude_ref`` says.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    TypeError</span>
+<span class="sd">        If *release* is not a point, column, or multipoint release.</span>
+<span class="sd">    """</span>
+    <span class="n">zkind</span> <span class="o">=</span> <span class="mi">2</span> <span class="k">if</span> <span class="n">release</span><span class="o">.</span><span class="n">altitude_ref</span> <span class="o">==</span> <span class="s2">"msl"</span> <span class="k">else</span> <span class="mi">1</span>
+    <span class="n">boxes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">release</span><span class="p">,</span> <span class="n">PointRelease</span><span class="p">):</span>
+        <span class="n">boxes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="p">(</span>
+                <span class="n">release</span><span class="o">.</span><span class="n">longitude</span><span class="p">,</span>
+                <span class="n">release</span><span class="o">.</span><span class="n">latitude</span><span class="p">,</span>
+                <span class="n">release</span><span class="o">.</span><span class="n">altitude</span><span class="p">,</span>
+                <span class="n">release</span><span class="o">.</span><span class="n">altitude</span><span class="p">,</span>
+                <span class="n">numpar</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">release</span><span class="p">,</span> <span class="n">ColumnRelease</span><span class="p">):</span>
+        <span class="n">step</span> <span class="o">=</span> <span class="p">(</span><span class="n">release</span><span class="o">.</span><span class="n">top</span> <span class="o">-</span> <span class="n">release</span><span class="o">.</span><span class="n">bottom</span><span class="p">)</span> <span class="o">/</span> <span class="n">numpar</span>
+        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">numpar</span><span class="p">):</span>
+            <span class="n">bottom</span> <span class="o">=</span> <span class="n">release</span><span class="o">.</span><span class="n">bottom</span> <span class="o">+</span> <span class="n">k</span> <span class="o">*</span> <span class="n">step</span>
+            <span class="n">boxes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="p">(</span><span class="n">release</span><span class="o">.</span><span class="n">longitude</span><span class="p">,</span> <span class="n">release</span><span class="o">.</span><span class="n">latitude</span><span class="p">,</span> <span class="n">bottom</span><span class="p">,</span> <span class="n">bottom</span> <span class="o">+</span> <span class="n">step</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">release</span><span class="p">,</span> <span class="n">MultiPointRelease</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">lon</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">alt</span><span class="p">,</span> <span class="n">parts</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span>
+            <span class="n">release</span><span class="o">.</span><span class="n">longitudes</span><span class="p">,</span>
+            <span class="n">release</span><span class="o">.</span><span class="n">latitudes</span><span class="p">,</span>
+            <span class="n">release</span><span class="o">.</span><span class="n">altitudes</span><span class="p">,</span>
+            <span class="n">split</span><span class="p">(</span><span class="n">numpar</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">release</span><span class="o">.</span><span class="n">longitudes</span><span class="p">)),</span>
+            <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="p">):</span>
+            <span class="n">boxes</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">lon</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">alt</span><span class="p">,</span> <span class="n">alt</span><span class="p">,</span> <span class="n">parts</span><span class="p">))</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"FLEXPART cannot release from a </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">release</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+
+    <span class="n">text</span> <span class="o">=</span> <span class="n">namelist</span><span class="p">(</span><span class="s2">"RELEASES_CTRL"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"NSPEC"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"SPECNUM_REL"</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">lon</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">z1</span><span class="p">,</span> <span class="n">z2</span><span class="p">,</span> <span class="n">parts</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">boxes</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+        <span class="n">text</span> <span class="o">+=</span> <span class="n">namelist</span><span class="p">(</span>
+            <span class="s2">"RELEASE"</span><span class="p">,</span>
+            <span class="p">{</span>
+                <span class="s2">"IDATE1"</span><span class="p">:</span> <span class="n">_date</span><span class="p">(</span><span class="n">release</span><span class="o">.</span><span class="n">time</span><span class="p">),</span>
+                <span class="s2">"ITIME1"</span><span class="p">:</span> <span class="n">_time</span><span class="p">(</span><span class="n">release</span><span class="o">.</span><span class="n">time</span><span class="p">),</span>
+                <span class="s2">"IDATE2"</span><span class="p">:</span> <span class="n">_date</span><span class="p">(</span><span class="n">release</span><span class="o">.</span><span class="n">time</span><span class="p">),</span>
+                <span class="s2">"ITIME2"</span><span class="p">:</span> <span class="n">_time</span><span class="p">(</span><span class="n">release</span><span class="o">.</span><span class="n">time</span><span class="p">),</span>
+                <span class="s2">"LON1"</span><span class="p">:</span> <span class="n">lon</span><span class="p">,</span>
+                <span class="s2">"LON2"</span><span class="p">:</span> <span class="n">lon</span><span class="p">,</span>
+                <span class="s2">"LAT1"</span><span class="p">:</span> <span class="n">lat</span><span class="p">,</span>
+                <span class="s2">"LAT2"</span><span class="p">:</span> <span class="n">lat</span><span class="p">,</span>
+                <span class="s2">"Z1"</span><span class="p">:</span> <span class="n">z1</span><span class="p">,</span>
+                <span class="s2">"Z2"</span><span class="p">:</span> <span class="n">z2</span><span class="p">,</span>
+                <span class="s2">"ZKIND"</span><span class="p">:</span> <span class="n">zkind</span><span class="p">,</span>
+                <span class="s2">"MASS"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
+                <span class="s2">"PARTS"</span><span class="p">:</span> <span class="n">parts</span><span class="p">,</span>
+                <span class="s2">"COMMENT"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"RELEASE </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="p">},</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">text</span></div>
+
+
+
+<div class="viewcode-block" id="partoptions">
+<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.inputs.partoptions.html#runtraj.models.flexpart.inputs.partoptions">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">partoptions</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return the ``PARTOPTIONS`` file: the fields of :data:`PARTOPTIONS_ON` on, every other off."""</span>
+    <span class="k">return</span> <span class="n">namelist</span><span class="p">(</span>
+        <span class="s2">"PARTOPTIONS"</span><span class="p">,</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">PARTOPTIONS_ON</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">PARTOPTIONS_ALL</span><span class="p">}</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="outgrid">
+<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.inputs.outgrid.html#runtraj.models.flexpart.inputs.outgrid">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">outgrid</span><span class="p">(</span><span class="n">release</span><span class="p">:</span> <span class="n">Release</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return an ``OUTGRID`` file of one cell at the release.</span>
+
+<span class="sd">    FLEXPART reads the file even with gridded output off (``IOUT`` 0), and</span>
+<span class="sd">    the grid must lie inside the met's domain.</span>
+<span class="sd">    """</span>
+    <span class="n">lon</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">release</span><span class="o">.</span><span class="n">coords</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">namelist</span><span class="p">(</span>
+        <span class="s2">"OUTGRID"</span><span class="p">,</span>
+        <span class="p">{</span>
+            <span class="s2">"OUTLON0"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">lon</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
+            <span class="s2">"OUTLAT0"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">lat</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">,</span> <span class="o">-</span><span class="mf">89.0</span><span class="p">),</span> <span class="mf">88.0</span><span class="p">),</span> <span class="mi">4</span><span class="p">),</span>
+            <span class="s2">"NUMXGRID"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+            <span class="s2">"NUMYGRID"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+            <span class="s2">"DXOUT"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
+            <span class="s2">"DYOUT"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
+            <span class="s2">"OUTHEIGHTS"</span><span class="p">:</span> <span class="mf">100.0</span><span class="p">,</span>
+        <span class="p">},</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="available">
+<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.inputs.available.html#runtraj.models.flexpart.inputs.available">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">available</span><span class="p">(</span><span class="n">met_files</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">,</span> <span class="n">Path</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return the ``AVAILABLE`` file: three header lines, then each met file's valid time and name.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If a file's name has a space in it: FLEXPART reads the name up to</span>
+<span class="sd">        the first space, and would not find the file.</span>
+<span class="sd">    """</span>
+    <span class="n">spaced</span> <span class="o">=</span> <span class="p">[</span><span class="n">path</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">met_files</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">if</span> <span class="s2">" "</span> <span class="ow">in</span> <span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">spaced</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"FLEXPART reads a met file's name up to its first space, so it "</span>
+            <span class="sa">f</span><span class="s2">"cannot read </span><span class="si">{</span><span class="n">spaced</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">!r}</span><span class="s2">: rename the file."</span>
+        <span class="p">)</span>
+    <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="s2">"XXXXXX EMPTY LINES XXXXXXXXX"</span><span class="p">,</span>
+        <span class="s2">"XXXXXX EMPTY LINES XXXXXXXX"</span><span class="p">,</span>
+        <span class="s2">"YYYYMMDD HHMMSS   name of the file(up to 80 characters)"</span><span class="p">,</span>
+    <span class="p">]</span>
+    <span class="n">lines</span> <span class="o">+=</span> <span class="p">[</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">t</span><span class="si">:</span><span class="s2">%Y%m%d %H%M%S</span><span class="si">}</span><span class="s2">      </span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">    ON DISK"</span>
+        <span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">path</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">met_files</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
+    <span class="p">]</span>
+    <span class="k">return</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span></div>
+
+
+
+<div class="viewcode-block" id="write_inputs">
+<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.inputs.write_inputs.html#runtraj.models.flexpart.inputs.write_inputs">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">write_inputs</span><span class="p">(</span>
+    <span class="n">workdir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">release</span><span class="p">:</span> <span class="n">Release</span><span class="p">,</span>
+    <span class="n">config</span><span class="p">:</span> <span class="n">FlexpartConfig</span><span class="p">,</span>
+    <span class="n">met</span><span class="p">:</span> <span class="n">FlexpartMetConfig</span><span class="p">,</span>
+    <span class="n">window</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">,</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">],</span>
+    <span class="n">met_files</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">,</span> <span class="n">Path</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Write FLEXPART's input files for *release* into *workdir* (the layout in this module's notes).</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    FileNotFoundError</span>
+<span class="sd">        If the checkout lacks a data file or the species file.</span>
+<span class="sd">    """</span>
+    <span class="n">checkout</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">checkout</span> <span class="o">/</span> <span class="s2">"options"</span>
+    <span class="n">options</span> <span class="o">=</span> <span class="n">workdir</span> <span class="o">/</span> <span class="s2">"options"</span>
+    <span class="p">(</span><span class="n">options</span> <span class="o">/</span> <span class="s2">"SPECIES"</span><span class="p">)</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="p">(</span><span class="n">workdir</span> <span class="o">/</span> <span class="s2">"output"</span><span class="p">)</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="p">(</span><span class="n">workdir</span> <span class="o">/</span> <span class="s2">"met"</span><span class="p">)</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">DATA_FILES</span><span class="p">:</span>
+        <span class="n">source</span> <span class="o">=</span> <span class="n">checkout</span> <span class="o">/</span> <span class="n">name</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">source</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"The FLEXPART checkout has no options/</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">symlink</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">options</span> <span class="o">/</span> <span class="n">name</span><span class="p">)</span>
+    <span class="n">species</span> <span class="o">=</span> <span class="n">checkout</span> <span class="o">/</span> <span class="s2">"SPECIES"</span> <span class="o">/</span> <span class="n">SPECIES_FILE</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">species</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"The FLEXPART checkout has no options/SPECIES/</span><span class="si">{</span><span class="n">SPECIES_FILE</span><span class="si">}</span><span class="s2">."</span>
+        <span class="p">)</span>
+    <span class="n">shutil</span><span class="o">.</span><span class="n">copyfile</span><span class="p">(</span><span class="n">species</span><span class="p">,</span> <span class="n">options</span> <span class="o">/</span> <span class="s2">"SPECIES"</span> <span class="o">/</span> <span class="s2">"SPECIES_001"</span><span class="p">)</span>
+    <span class="n">first</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">met_files</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span>
+    <span class="p">(</span><span class="n">options</span> <span class="o">/</span> <span class="s2">"COMMAND"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
+        <span class="n">command</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">window</span><span class="p">,</span> <span class="n">nxshift</span><span class="p">(</span><span class="n">met</span><span class="o">.</span><span class="n">source</span><span class="p">(),</span> <span class="n">first</span><span class="p">)),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span>
+    <span class="p">)</span>
+    <span class="p">(</span><span class="n">options</span> <span class="o">/</span> <span class="s2">"RELEASES"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
+        <span class="n">releases</span><span class="p">(</span><span class="n">release</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">numpar</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span>
+    <span class="p">)</span>
+    <span class="p">(</span><span class="n">options</span> <span class="o">/</span> <span class="s2">"PARTOPTIONS"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">partoptions</span><span class="p">(),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+    <span class="p">(</span><span class="n">options</span> <span class="o">/</span> <span class="s2">"OUTGRID"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">outgrid</span><span class="p">(</span><span class="n">release</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">met_files</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">symlink</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">(),</span> <span class="n">workdir</span> <span class="o">/</span> <span class="s2">"met"</span> <span class="o">/</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="p">(</span><span class="n">workdir</span> <span class="o">/</span> <span class="s2">"AVAILABLE"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">available</span><span class="p">(</span><span class="n">met_files</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+    <span class="p">(</span><span class="n">workdir</span> <span class="o">/</span> <span class="s2">"pathnames"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
+        <span class="s2">"./options/</span><span class="se">\n</span><span class="s2">./output/</span><span class="se">\n</span><span class="s2">./met/</span><span class="se">\n</span><span class="s2">./AVAILABLE</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span>
+    <span class="p">)</span></div>
+
+
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"available"</span><span class="p">,</span> <span class="s2">"command"</span><span class="p">,</span> <span class="s2">"outgrid"</span><span class="p">,</span> <span class="s2">"partoptions"</span><span class="p">,</span> <span class="s2">"releases"</span><span class="p">,</span> <span class="s2">"write_inputs"</span><span class="p">]</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, James Mineau.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

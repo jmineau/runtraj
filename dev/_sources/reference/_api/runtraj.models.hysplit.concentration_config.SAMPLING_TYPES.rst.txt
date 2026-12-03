@@ -1,0 +1,6 @@
+﻿runtraj.models.hysplit.concentration\_config.SAMPLING\_TYPES
+============================================================
+
+.. currentmodule:: runtraj.models.hysplit.concentration_config
+
+.. autodata:: SAMPLING_TYPES

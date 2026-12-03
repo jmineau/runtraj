@@ -24,7 +24,7 @@ minutes there, and move it to Slurm once the results look right.
    * - :doc:`pbs`
      - Your HPC cluster uses PBS Pro or OpenPBS.
      - An ``execution`` section with your queue and account
-   * - :doc:`containers`
+   * - :doc:`kubernetes`
      - You run many containers at once, such as a Kubernetes Job.
      - A volume the containers share, and ``runtraj run --task``
    * - :doc:`any_scheduler`
@@ -141,27 +141,69 @@ the new releases, every variant of each, give their ids:
 ``runtraj run --releases ids.txt`` does the same from a file with one id
 per line.
 
+.. _fetch-once:
+
+Getting the met once
+--------------------
+
+With ``download`` set, a run downloads the met files its hours need into the
+met ``directory``. Many tasks whose releases fall on the same days, started
+together, each download and crop the same files, even when they share the
+met directory: none finds a file another is still getting.
+
+``runtraj submit`` gets them once for you: on Slurm with one fetch job
+before the array (:ref:`slurm-fetch`), on Kubernetes in each pod in turn
+with ``fetch: true`` (:ref:`kubernetes-fetch`). Anywhere else, ``runtraj
+fetch`` gets the files once, before the tasks start:
+
+.. code-block:: bash
+
+   runtraj fetch /project
+
+For each met it gets the files that cover the time of every simulation that
+has yet to run, cropped to the met's subgrid. They are the files ``runtraj
+run`` would ask for, so a run that follows finds them all and downloads
+nothing. Run it on one machine, with the met ``directory`` where the tasks
+then read it. Simulations that are finished need no met and are
+left out; ``--output`` is as for ``runtraj run``, so it reads the same
+results.
+
+A met without ``download`` is only checked: ``runtraj fetch`` reports the
+files it lacks, as ``runtraj check`` does, and does not make them.
+
+When the archive does not have some files, it prints the times of the runs
+that need them and exits with 1 (:ref:`exit-codes`). Run it again to get the missing files or to finish after a stop: the files
+it got are kept. A stop removes the file being downloaded. A process killed
+with SIGKILL, which cannot be caught, leaves a hidden
+``.<name>.<random>.partial`` file in the met directory; delete it.
+
+Fetches can overlap. Several ``runtraj fetch`` processes, or a fetch beside
+runs, can share one met directory: each file is written under a temporary
+name and renamed into place when it is whole, so no one reads half a file.
+Two that start the same file both download it, and the second to finish
+replaces the first with the same contents.
+
+In Python, ``project.fetch()`` does the same and returns the files, one row
+each, with the times it could not get files for.
+
 Commands
 --------
 
 ``runtraj check <project>``
    List what would stop the project's runs, before any run starts, such as
    met files a release's run needs that are not there, a release outside
-   the met's crop, or what a stage finds missing. Nothing is run or downloaded. It exits with 0 when it finds
-   nothing and 1 when it lists anything.
+   the met's crop, or what a stage finds missing. Nothing is run or downloaded.
 
 ``runtraj fetch <project>``
    Get the met files the unfinished simulations need, then exit. A met with
    ``download`` downloads what is missing, cropped to its subgrid, so the
    runs that follow download nothing; a met without it is only checked for
    missing files. ``--releases FILE`` and ``--output DIR`` are as for
-   ``runtraj run``. It exits with 0 when every file is there, 1 when the
-   archive lacks some, and 3 when it was stopped (Ctrl-C or SIGTERM) or the
-   archive was busy or unreachable (:ref:`fetch-once`).
+   ``runtraj run`` (:ref:`fetch-once`).
 
    ``runtraj submit`` and ``runtraj run`` fetch first on their own: on Slurm in
    a job the array waits for (:ref:`slurm-fetch`), on Kubernetes in each pod
-   in turn with ``fetch: true`` (:ref:`fetch-once`), and locally before the
+   in turn with ``fetch: true`` (:ref:`kubernetes-fetch`), and locally before the
    workers start when ``cpus`` is above 1. Run ``runtraj fetch`` yourself to
    see whether the archive has every file before you submit, or before you
    start tasks with ``runtraj run --task`` from another scheduler, which does
@@ -187,7 +229,7 @@ Commands
 
 ``runtraj submit <project>``
    Submit the unfinished simulations as a job array, and return as soon as
-   it is submitted (:doc:`slurm`, :doc:`pbs`, :doc:`containers`). It goes to the scheduler ``--backend``
+   it is submitted (:doc:`slurm`, :doc:`pbs`, :doc:`kubernetes`). It goes to the scheduler ``--backend``
    names, or ``execution.backend`` in ``config.yaml``; with neither,
    ``submit`` is an error.
 
@@ -203,10 +245,10 @@ Commands
    With ``backend: kubernetes``, it lists the project's Jobs too
    (:ref:`kubernetes-submit`).
 
-Every command exits with 0 when all went well, 1 when some simulations
-failed or ``runtraj check`` found something, and 3 when a run was stopped
-before it finished, so a script can rerun on 3 (:ref:`exit-codes` lists
-every code).
+:doc:`../reference/cli` has every option of each command, and the exit
+codes: 0 when all went well, 1 when some simulations failed or ``runtraj
+check`` found something, and 3 when a run was stopped before it finished,
+so a script can rerun on 3.
 
 When a simulation fails
 -----------------------

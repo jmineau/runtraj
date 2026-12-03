@@ -10,9 +10,7 @@
 
 .. class-signature:: runtraj.transforms.PressureWeighting
 
-
 .. class-parameters:: runtraj.transforms.PressureWeighting
-
 
 
 Attributes

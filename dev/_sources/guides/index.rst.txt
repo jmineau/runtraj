@@ -12,21 +12,23 @@ word in the :doc:`../getting_started/glossary`.
 - :doc:`releases`: releases, the times and places particles start from
   (a point, a vertical column, or many points at once)
 - :doc:`meteorology`: use your own ARL files or download them from NOAA
+- :doc:`flexpart`: run FLEXPART 11 on ERA5, its met files, threads, and
+  repeating a run
 - :doc:`choosing_settings`: how long to run, how many particles, random
   numbers, and what HYSPLIT chooses for you
 
 **Running**
 
-- :doc:`running`: run on your computer, and the commands
+- :doc:`running`: run on your computer, get the met files once, and the
+  commands
 - :doc:`checking`: find problems before a run, see where each simulation
   stands, and find out why one failed
 - :doc:`slurm`: run thousands of simulations on an HPC cluster
 - :doc:`pbs`: the same on a PBS Pro or OpenPBS cluster
-- :doc:`containers`: run with Kubernetes
+- :doc:`kubernetes`: run with Kubernetes, once or every hour, and set up
+  the image, a cluster and a bucket, on your computer or on Google Cloud
 - :doc:`any_scheduler`: run on any other scheduler (LSF, HTCondor, GNU
-  parallel), and what each task's exit code means
-- :doc:`kubernetes_setup`: the image, a cluster and a bucket for Kubernetes,
-  on your computer or on Google Cloud
+  parallel, a Kubernetes Job you write), and what each task's exit code means
 
 **Results**
 
@@ -53,6 +55,7 @@ word in the :doc:`../getting_started/glossary`.
    projects
    releases
    meteorology
+   flexpart
    choosing_settings
 
 .. toctree::
@@ -63,9 +66,8 @@ word in the :doc:`../getting_started/glossary`.
    checking
    slurm
    pbs
-   containers
+   kubernetes
    any_scheduler
-   kubernetes_setup
 
 .. toctree::
    :hidden:

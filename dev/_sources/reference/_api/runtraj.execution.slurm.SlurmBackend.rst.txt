@@ -10,9 +10,7 @@
 
 .. class-signature:: runtraj.execution.slurm.SlurmBackend
 
-
 .. class-parameters:: runtraj.execution.slurm.SlurmBackend
-
 
 
 Attributes

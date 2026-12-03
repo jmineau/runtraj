@@ -1,0 +1,6 @@
+﻿runtraj.execution.arrays.status\_after\_job
+===========================================
+
+.. currentmodule:: runtraj.execution.arrays
+
+.. autofunction:: status_after_job

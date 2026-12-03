@@ -1,0 +1,6 @@
+﻿runtraj.particles.particles\_from\_table
+========================================
+
+.. currentmodule:: runtraj.particles
+
+.. autofunction:: particles_from_table

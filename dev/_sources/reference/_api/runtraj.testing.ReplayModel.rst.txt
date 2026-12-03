@@ -10,9 +10,7 @@
 
 .. class-signature:: runtraj.testing.ReplayModel
 
-
 .. class-parameters:: runtraj.testing.ReplayModel
-
 
 
 Attributes

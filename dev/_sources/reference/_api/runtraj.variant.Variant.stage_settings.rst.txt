@@ -1,0 +1,6 @@
+runtraj.variant.Variant.stage\_settings
+=======================================
+
+.. currentmodule:: runtraj.variant
+
+.. autoproperty:: Variant.stage_settings

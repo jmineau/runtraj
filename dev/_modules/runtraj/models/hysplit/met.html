@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=abb8705b"></script>
+    <script src="../../../../_static/documentation_options.js?v=398d68cd"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev31+gffc7169ac" />
+  <meta name="docsearch:version" content="0.1.0a9.dev49+g9b6549ca8" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -454,10 +454,8 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">contextlib</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">functools</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">inspect</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
@@ -471,12 +469,13 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConfigDict</span><span class="p">,</span> <span class="n">Field</span><span class="p">,</span> <span class="n">PrivateAttr</span><span class="p">,</span> <span class="n">model_validator</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj._paths</span><span class="w"> </span><span class="kn">import</span> <span class="n">absolute</span><span class="p">,</span> <span class="n">atomic_path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj._paths</span><span class="w"> </span><span class="kn">import</span> <span class="n">absolute</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj._transient</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_transient</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">MeteorologyError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.identity</span><span class="w"> </span><span class="kn">import</span> <span class="n">settings_hash</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.meteorology</span><span class="w"> </span><span class="kn">import</span> <span class="n">_time</span><span class="p">,</span> <span class="n">run_window</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">MetConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">MetConfig</span><span class="p">,</span> <span class="n">run_window</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">_time</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models.hysplit.crop</span><span class="w"> </span><span class="kn">import</span> <span class="n">crop_files</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.spatial</span><span class="w"> </span><span class="kn">import</span> <span class="n">Bounds</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
@@ -698,7 +697,7 @@
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        windows : iterable of tuple of datetime</span>
-<span class="sd">            The time each run covers (:func:`runtraj.meteorology.run_window`).</span>
+<span class="sd">            The time each run covers (:func:`runtraj.models.run_window`).</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -742,7 +741,8 @@
 <span class="sd">    headers say they hold (:func:`arlmet.catalog`).</span>
 <span class="sd">    With ``download`` set to an ARL archive name, arlmet downloads the files,</span>
 <span class="sd">    cropping them as it goes when subgridding is on. Local files are cropped with</span>
-<span class="sd">    ``arlmet.extract_subset`` into :attr:`crop_dir`, which all simulations</span>
+<span class="sd">    ``arlmet.extract_subset`` into :attr:`crop_dir`</span>
+<span class="sd">    (:func:`~runtraj.models.hysplit.crop.crop_files`), which all simulations</span>
 <span class="sd">    share, and the crops there are found by their headers too</span>
 <span class="sd">    (:attr:`crops`).</span>
 
@@ -1261,87 +1261,18 @@
 <span class="sd">        one ``wrfout_d02.arl`` per day, are different files and are all read.</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">crops</span><span class="p">:</span>
-            <span class="n">files</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_crop_local_files</span><span class="p">(</span><span class="n">files</span><span class="p">)</span>
+            <span class="n">files</span> <span class="o">=</span> <span class="n">crop_files</span><span class="p">(</span>
+                <span class="n">files</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">crop_dir</span><span class="p">,</span>
+                <span class="n">bbox</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_bbox</span><span class="p">(),</span>
+                <span class="n">levels</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_level_indices</span><span class="p">(),</span>
+                <span class="n">directory</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">directory</span><span class="p">,</span>
+            <span class="p">)</span>
         <span class="n">kept</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Path</span><span class="p">,</span> <span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">files</span><span class="p">:</span>
             <span class="n">kept</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">resolve</span><span class="p">(),</span> <span class="n">path</span><span class="p">)</span>
         <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">kept</span><span class="o">.</span><span class="n">values</span><span class="p">())</span></div>
 
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">_crop_local_files</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">files</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Path</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Path</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Crop local files into :attr:`crop_dir`, reusing crops that already exist.</span>
-
-<span class="sd">        A file already in :attr:`crop_dir` is a crop and is kept as it is.</span>
-<span class="sd">        A crop of another file is named as its source (:meth:`_crop_name`),</span>
-<span class="sd">        and is reused only</span>
-<span class="sd">        when its header says it holds the source's time steps</span>
-<span class="sd">        (:func:`_holds_as`): a crop with that name that holds fewer, or</span>
-<span class="sd">        cannot be read, is made again. Each crop is written to a temporary</span>
-<span class="sd">        name and then renamed, so a worker never reads a half-written file.</span>
-<span class="sd">        Two workers cropping the same file at once both finish, and the</span>
-<span class="sd">        first crop is kept: the second worker reads it, since on Windows a</span>
-<span class="sd">        rename onto a crop that a run has open fails. A crop that holds</span>
-<span class="sd">        fewer time steps is replaced. When the replace is refused, as on</span>
-<span class="sd">        Windows while a run reads the short crop, the new crop is kept</span>
-<span class="sd">        beside it under a hidden name (:func:`_spare`) that catalogs skip,</span>
-<span class="sd">        and is read in its place by every run that needs the hours it</span>
-<span class="sd">        lacks.</span>
-<span class="sd">        """</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">arlmet</span><span class="w"> </span><span class="kn">import</span> <span class="n">extract_subset</span>
-
-        <span class="n">crop_dir</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">crop_dir</span>
-        <span class="n">crop_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-        <span class="n">inside</span> <span class="o">=</span> <span class="n">crop_dir</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
-        <span class="n">bbox</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bbox</span><span class="p">()</span>
-        <span class="n">levels</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_level_indices</span><span class="p">()</span>
-
-        <span class="k">def</span><span class="w"> </span><span class="nf">crop</span><span class="p">(</span><span class="n">src</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">replace</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">with</span> <span class="n">atomic_path</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="n">replace</span><span class="p">)</span> <span class="k">as</span> <span class="n">tmp</span><span class="p">:</span>
-                <span class="n">extract_subset</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">tmp</span><span class="p">,</span> <span class="n">bbox</span><span class="o">=</span><span class="n">bbox</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="n">levels</span><span class="p">)</span>
-
-        <span class="n">subsetted</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">for</span> <span class="n">src</span> <span class="ow">in</span> <span class="n">files</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">src</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">is_relative_to</span><span class="p">(</span><span class="n">inside</span><span class="p">):</span>
-                <span class="n">subsetted</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">src</span><span class="p">)</span>
-                <span class="k">continue</span>
-            <span class="n">cache_path</span> <span class="o">=</span> <span class="n">crop_dir</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">_crop_name</span><span class="p">(</span><span class="n">src</span><span class="p">)</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="n">_holds_as</span><span class="p">(</span><span class="n">cache_path</span><span class="p">,</span> <span class="n">src</span><span class="p">):</span>
-                <span class="n">spare</span> <span class="o">=</span> <span class="n">_spare</span><span class="p">(</span><span class="n">cache_path</span><span class="p">,</span> <span class="n">src</span><span class="p">)</span> <span class="k">if</span> <span class="n">cache_path</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span> <span class="k">else</span> <span class="kc">None</span>
-                <span class="k">if</span> <span class="n">spare</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">_holds_as</span><span class="p">(</span><span class="n">spare</span><span class="p">,</span> <span class="n">src</span><span class="p">):</span>
-                    <span class="n">subsetted</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">spare</span><span class="p">)</span>  <span class="c1"># made when the short crop was open</span>
-                    <span class="k">continue</span>
-                <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Subsetting </span><span class="si">%s</span><span class="s2"> → </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">src</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">cache_path</span><span class="p">)</span>
-                <span class="k">try</span><span class="p">:</span>
-                    <span class="k">try</span><span class="p">:</span>
-                        <span class="c1"># A crop no worker has made yet is written once.</span>
-                        <span class="n">crop</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">cache_path</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="n">cache_path</span><span class="o">.</span><span class="n">exists</span><span class="p">())</span>
-                    <span class="k">except</span> <span class="ne">FileExistsError</span><span class="p">:</span>
-                        <span class="c1"># Another worker's crop landed first; it is used</span>
-                        <span class="c1"># unless it holds fewer time steps than the source.</span>
-                        <span class="k">if</span> <span class="ow">not</span> <span class="n">_holds_as</span><span class="p">(</span><span class="n">cache_path</span><span class="p">,</span> <span class="n">src</span><span class="p">):</span>
-                            <span class="n">crop</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">cache_path</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-                <span class="k">except</span> <span class="ne">PermissionError</span><span class="p">:</span>
-                    <span class="c1"># Windows refuses a rename onto a crop a run has open.</span>
-                    <span class="n">cache_path</span> <span class="o">=</span> <span class="n">_spare</span><span class="p">(</span><span class="n">cache_path</span><span class="p">,</span> <span class="n">src</span><span class="p">)</span>
-                    <span class="c1"># A spare another worker made holds the same time steps.</span>
-                    <span class="k">with</span> <span class="n">contextlib</span><span class="o">.</span><span class="n">suppress</span><span class="p">(</span><span class="ne">FileExistsError</span><span class="p">):</span>
-                        <span class="n">crop</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">cache_path</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-            <span class="n">subsetted</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">cache_path</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">subsetted</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">_crop_name</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">src</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Return the name of *src*'s crop: its own name, with a short hash of its folder when that is below :attr:`directory`.</span>
-
-<span class="sd">        Files in different folders can share a name (one ``wrfout_d02.arl``</span>
-<span class="sd">        per day), and their crops must not. A crop is found by the times its</span>
-<span class="sd">        header holds, not by its name.</span>
-<span class="sd">        """</span>
-        <span class="k">if</span> <span class="n">src</span><span class="o">.</span><span class="n">parent</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">directory</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">src</span><span class="o">.</span><span class="n">name</span>
-        <span class="n">folder</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">src</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">))</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">src</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">folder</span><span class="p">[:</span><span class="mi">8</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
 
 <div class="viewcode-block" id="Met.fetch">
 <a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.Met.fetch.html#runtraj.models.hysplit.Met.fetch">[docs]</a>
@@ -1533,39 +1464,6 @@
     <span class="k">if</span> <span class="ow">not</span> <span class="n">grid</span><span class="o">.</span><span class="n">wraps_lon</span><span class="p">:</span>
         <span class="n">inside</span> <span class="o">&amp;=</span> <span class="p">(</span><span class="n">x</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">x</span> <span class="o">&lt;=</span> <span class="n">grid</span><span class="o">.</span><span class="n">nx</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">inside</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_holds_as</span><span class="p">(</span><span class="n">crop</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Whether the ARL file *crop* holds the time steps *source* holds, whole.</span>
-
-<span class="sd">    Each is known by its first two index records (:func:`arlmet.probe`). A</span>
-<span class="sd">    missing or unreadable *crop* holds nothing.</span>
-<span class="sd">    """</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">arlmet</span><span class="w"> </span><span class="kn">import</span> <span class="n">ARLFormatError</span><span class="p">,</span> <span class="n">probe</span>
-
-    <span class="k">try</span><span class="p">:</span>
-        <span class="n">made</span><span class="p">,</span> <span class="n">wanted</span> <span class="o">=</span> <span class="n">probe</span><span class="p">(</span><span class="n">crop</span><span class="p">),</span> <span class="n">probe</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
-    <span class="k">except</span> <span class="p">(</span><span class="n">ARLFormatError</span><span class="p">,</span> <span class="ne">EOFError</span><span class="p">,</span> <span class="ne">OSError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
-        <span class="k">return</span> <span class="kc">False</span>
-    <span class="k">return</span> <span class="n">made</span><span class="o">.</span><span class="n">whole</span> <span class="ow">and</span> <span class="p">(</span><span class="n">made</span><span class="o">.</span><span class="n">first</span><span class="p">,</span> <span class="n">made</span><span class="o">.</span><span class="n">step</span><span class="p">,</span> <span class="n">made</span><span class="o">.</span><span class="n">n_steps</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span>
-        <span class="n">wanted</span><span class="o">.</span><span class="n">first</span><span class="p">,</span>
-        <span class="n">wanted</span><span class="o">.</span><span class="n">step</span><span class="p">,</span>
-        <span class="n">wanted</span><span class="o">.</span><span class="n">n_steps</span><span class="p">,</span>
-    <span class="p">)</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_spare</span><span class="p">(</span><span class="n">crop</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Return where a crop of *source* goes when its short *crop* cannot be replaced.</span>
-
-<span class="sd">    It is beside *crop*, hidden by a leading dot so that catalogs skip it,</span>
-<span class="sd">    and named by the number of time steps *source* holds, so one name always</span>
-<span class="sd">    holds the same time steps.</span>
-<span class="sd">    """</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">arlmet</span><span class="w"> </span><span class="kn">import</span> <span class="n">probe</span>
-
-    <span class="k">return</span> <span class="n">crop</span><span class="o">.</span><span class="n">with_name</span><span class="p">(</span><span class="sa">f</span><span class="s2">".</span><span class="si">{</span><span class="n">crop</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">probe</span><span class="p">(</span><span class="n">source</span><span class="p">)</span><span class="o">.</span><span class="n">n_steps</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_too_many_files_message</span><span class="p">(</span><span class="n">n_files</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>

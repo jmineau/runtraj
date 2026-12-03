@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=abb8705b"></script>
+    <script src="../../../_static/documentation_options.js?v=398d68cd"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev31+gffc7169ac" />
+  <meta name="docsearch:version" content="0.1.0a9.dev49+g9b6549ca8" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -469,19 +469,15 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">socket</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">uuid</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterator</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">UTC</span><span class="p">,</span> <span class="n">datetime</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">fsspec</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">fsspec.implementations.local</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution._lock</span><span class="w"> </span><span class="kn">import</span> <span class="n">lock</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_url</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
@@ -503,18 +499,6 @@
 <span class="n">TABLES</span> <span class="o">=</span> <span class="s2">"tables"</span>
 <span class="c1">#: The places a schedule adds a release at each hour, copied when present.</span>
 <span class="n">SITES</span> <span class="o">=</span> <span class="s2">"sites.csv"</span>
-<span class="c1">#: Seconds a lock may stay the same before a program waiting for it takes it over.</span>
-<span class="n">LOCK_STALE_SECONDS</span> <span class="o">=</span> <span class="mi">300</span>
-<span class="c1">#: Seconds between a waiting program's looks at a lock.</span>
-<span class="n">LOCK_POLL_SECONDS</span> <span class="o">=</span> <span class="mi">2</span>
-<span class="c1">#: Seconds between a holder's rewrites of its lock, which keep it from</span>
-<span class="c1">#: looking stale while the holder works for longer than :data:`LOCK_STALE_SECONDS`.</span>
-<span class="n">LOCK_REFRESH_SECONDS</span> <span class="o">=</span> <span class="mi">60</span>
-<span class="c1">#: Times in a row a program tries again when the system refuses it the lock file,</span>
-<span class="c1">#: and the seconds between tries. Windows refuses to remove a file another program</span>
-<span class="c1">#: has open, and to open one that is being removed; both pass within moments.</span>
-<span class="n">LOCK_BUSY_TRIES</span> <span class="o">=</span> <span class="mi">10</span>
-<span class="n">LOCK_BUSY_WAIT_SECONDS</span> <span class="o">=</span> <span class="mf">0.05</span>
 
 
 <div class="viewcode-block" id="hash_inputs">
@@ -760,6 +744,8 @@
 
 
 
+<div class="viewcode-block" id="has_file">
+<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.inputs.has_file.html#runtraj.execution.inputs.has_file">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">has_file</span><span class="p">(</span><span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Whether the project at *url* has the file *name*, such as ``releases.csv``.</span>
@@ -770,7 +756,8 @@
 <span class="sd">        If *url* cannot be read; a missing file is ``False``, not an error.</span>
 <span class="sd">    """</span>
     <span class="n">fs</span><span class="p">,</span> <span class="n">root</span> <span class="o">=</span> <span class="n">fsspec</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">url_to_fs</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">_exists</span><span class="p">(</span><span class="n">fs</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">root</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s1">'/'</span><span class="p">)</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_exists</span><span class="p">(</span><span class="n">fs</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">root</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s1">'/'</span><span class="p">)</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
+
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">read_text</span><span class="p">(</span><span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
@@ -861,206 +848,6 @@
     <span class="n">fs</span><span class="o">.</span><span class="n">get_file</span><span class="p">(</span><span class="n">remote</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">local</span><span class="p">))</span>
     <span class="k">return</span> <span class="kc">True</span></div>
 
-
-
-<div class="viewcode-block" id="lock">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.inputs.lock.html#runtraj.execution.inputs.lock">[docs]</a>
-<span class="nd">@contextlib</span><span class="o">.</span><span class="n">contextmanager</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">lock</span><span class="p">(</span><span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="kc">None</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Hold a lock on the file *name* at *url* while the ``with`` block runs.</span>
-
-<span class="sd">    Hold it around reading a file, changing it and writing it back, so a</span>
-<span class="sd">    second program doing the same waits for the first instead of writing</span>
-<span class="sd">    over its change. Each hour's pod of a schedule holds it on</span>
-<span class="sd">    ``releases.csv`` while it copies the file (:func:`get`), adds its hours,</span>
-<span class="sd">    and copies it back (:func:`put`).</span>
-
-<span class="sd">    The lock is a small file ``.&lt;name&gt;.lock`` next to *name*, made only if</span>
-<span class="sd">    it is not there (``open(..., "x")``: ``If-None-Match`` on S3,</span>
-<span class="sd">    ``ifGenerationMatch=0`` on Google Cloud Storage, ``O_EXCL`` on a</span>
-<span class="sd">    folder), and deleted at the end of the block. It says which host and</span>
-<span class="sd">    process holds it. While the block runs, the holder rewrites it every</span>
-<span class="sd">    :data:`LOCK_REFRESH_SECONDS`, so a long hold (a pod downloading the met)</span>
-<span class="sd">    still looks alive. A program that finds it waits, and takes it over if</span>
-<span class="sd">    it has not changed for :data:`LOCK_STALE_SECONDS` by its own clock, so</span>
-<span class="sd">    a holder that crashed does not stop every later one.</span>
-
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    url : str</span>
-<span class="sd">        Where the project's inputs are: a URL, or a folder.</span>
-<span class="sd">    name : str</span>
-<span class="sd">        The file to lock, relative to the project folder.</span>
-
-<span class="sd">    Raises</span>
-<span class="sd">    ------</span>
-<span class="sd">    OSError</span>
-<span class="sd">        If the lock cannot be made or read, such as a refused connection or</span>
-<span class="sd">        expired credentials.</span>
-
-<span class="sd">    Notes</span>
-<span class="sd">    -----</span>
-<span class="sd">    A store that ignores ``If-None-Match`` (some older S3-compatible ones)</span>
-<span class="sd">    lets two programs make the lock at once, so it does not protect there.</span>
-<span class="sd">    A holder that stops rewriting its lock for :data:`LOCK_STALE_SECONDS`</span>
-<span class="sd">    (a process paused that long) can be taken over; it then logs a warning</span>
-<span class="sd">    when it finishes.</span>
-
-<span class="sd">    Examples</span>
-<span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; import fsspec</span>
-<span class="sd">    &gt;&gt;&gt; fs = fsspec.filesystem("memory")</span>
-<span class="sd">    &gt;&gt;&gt; with lock("memory://lock-example/project", "releases.csv"):</span>
-<span class="sd">    ...     fs.exists("/lock-example/project/.releases.csv.lock")</span>
-<span class="sd">    True</span>
-<span class="sd">    &gt;&gt;&gt; fs.exists("/lock-example/project/.releases.csv.lock")</span>
-<span class="sd">    False</span>
-<span class="sd">    """</span>
-    <span class="n">fs</span><span class="p">,</span> <span class="n">root</span> <span class="o">=</span> <span class="n">fsspec</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">url_to_fs</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
-    <span class="n">path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">root</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s1">'/'</span><span class="p">)</span><span class="si">}</span><span class="s2">/.</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.lock"</span>
-    <span class="n">stamp</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="n">UTC</span><span class="p">)</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y-%m-</span><span class="si">%d</span><span class="s2">T%H:%M:%SZ"</span><span class="p">)</span>
-    <span class="n">token</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">socket</span><span class="o">.</span><span class="n">gethostname</span><span class="p">()</span><span class="si">}</span><span class="s2"> pid </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">getpid</span><span class="p">()</span><span class="si">}</span><span class="s2"> since </span><span class="si">{</span><span class="n">stamp</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">()</span><span class="o">.</span><span class="n">hex</span><span class="si">}</span><span class="s2">"</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="n">_acquire</span><span class="p">(</span><span class="n">fs</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">token</span><span class="p">)</span>
-    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">OSError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"cannot lock </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> at </span><span class="si">{</span><span class="n">url</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
-    <span class="n">held</span> <span class="o">=</span> <span class="n">_KeepAlive</span><span class="p">(</span><span class="n">fs</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">token</span><span class="p">)</span>
-    <span class="n">held</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="k">yield</span>
-    <span class="k">finally</span><span class="p">:</span>
-        <span class="n">held</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
-        <span class="k">try</span><span class="p">:</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="n">_release</span><span class="p">(</span><span class="n">fs</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">held</span><span class="o">.</span><span class="n">token</span><span class="p">):</span>
-                <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                    <span class="s2">"</span><span class="si">%s</span><span class="s2"> was taken over while this program held it, so another "</span>
-                    <span class="s2">"may have written </span><span class="si">%s</span><span class="s2"> at the same time."</span><span class="p">,</span>
-                    <span class="n">path</span><span class="p">,</span>
-                    <span class="n">name</span><span class="p">,</span>
-                <span class="p">)</span>
-        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-            <span class="c1"># What the block wrote is written; a lock left behind is taken over later.</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                <span class="s2">"Could not remove </span><span class="si">%s</span><span class="s2">; it is taken over after </span><span class="si">%d</span><span class="s2"> s."</span><span class="p">,</span>
-                <span class="n">path</span><span class="p">,</span>
-                <span class="n">LOCK_STALE_SECONDS</span><span class="p">,</span>
-                <span class="n">exc_info</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-            <span class="p">)</span></div>
-
-
-
-<span class="k">class</span><span class="w"> </span><span class="nc">_KeepAlive</span><span class="p">(</span><span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Rewrite a held lock every :data:`LOCK_REFRESH_SECONDS`, so waiters see it change.</span>
-
-<span class="sd">    Each rewrite holds a new token (the first with a count after it);</span>
-<span class="sd">    :attr:`token` is the latest, which the holder removes at the end. It</span>
-<span class="sd">    stops when the lock no longer holds its token, which means another</span>
-<span class="sd">    program took it over.</span>
-<span class="sd">    """</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">fs</span><span class="p">:</span> <span class="n">fsspec</span><span class="o">.</span><span class="n">AbstractFileSystem</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">token</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"keep </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">daemon</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">fs</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">token</span> <span class="o">=</span> <span class="n">fs</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">token</span><span class="p">,</span> <span class="n">token</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_done</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Event</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_turn</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Lock</span><span class="p">()</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Rewrite the lock until :meth:`stop`, or until it was taken over."""</span>
-        <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
-        <span class="k">while</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_done</span><span class="o">.</span><span class="n">wait</span><span class="p">(</span><span class="n">LOCK_REFRESH_SECONDS</span><span class="p">):</span>
-            <span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
-            <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_turn</span><span class="p">:</span>
-                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_done</span><span class="o">.</span><span class="n">is_set</span><span class="p">():</span>
-                    <span class="k">return</span>
-                <span class="k">try</span><span class="p">:</span>
-                    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">fs</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">token</span><span class="p">:</span>
-                        <span class="k">return</span>  <span class="c1"># taken over; the holder warns when it finishes</span>
-                    <span class="n">token</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">base</span><span class="si">}</span><span class="s2"> refresh </span><span class="si">{</span><span class="n">count</span><span class="si">}</span><span class="s2">"</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">fs</span><span class="o">.</span><span class="n">pipe_file</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="n">token</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">token</span> <span class="o">=</span> <span class="n">token</span>
-                <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-                    <span class="c1"># A missed rewrite is retried at the next; waiters take</span>
-                    <span class="c1"># over only after LOCK_STALE_SECONDS without one.</span>
-                    <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Could not rewrite </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="n">exc_info</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">stop</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Stop rewriting, and wait for a rewrite under way to end."""</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_done</span><span class="o">.</span><span class="n">set</span><span class="p">()</span>
-        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_turn</span><span class="p">:</span>
-            <span class="k">pass</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_acquire</span><span class="p">(</span><span class="n">fs</span><span class="p">:</span> <span class="n">fsspec</span><span class="o">.</span><span class="n">AbstractFileSystem</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">token</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Make the lock file *path* holding *token*, waiting while another holds it.</span>
-
-<span class="sd">    A lock is stale when it reads the same for :data:`LOCK_STALE_SECONDS` on</span>
-<span class="sd">    this program's own clock (``time.monotonic``), so no two clocks have to</span>
-<span class="sd">    agree; a stale lock is removed and made again. A ``PermissionError`` is</span>
-<span class="sd">    tried again up to :data:`LOCK_BUSY_TRIES` times in a row, because Windows</span>
-<span class="sd">    raises it for a lock file that is being removed.</span>
-<span class="sd">    """</span>
-    <span class="n">fs</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">rpartition</span><span class="p">(</span><span class="s2">"/"</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="n">seen</span><span class="p">,</span> <span class="n">since</span><span class="p">,</span> <span class="n">refused</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mi">0</span>
-    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
-        <span class="k">try</span><span class="p">:</span>
-            <span class="k">try</span><span class="p">:</span>
-                <span class="k">with</span> <span class="n">fs</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
-                    <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
-                <span class="k">return</span>
-            <span class="k">except</span> <span class="ne">FileExistsError</span><span class="p">:</span>
-                <span class="k">pass</span>
-            <span class="k">try</span><span class="p">:</span>
-                <span class="n">held</span> <span class="o">=</span> <span class="n">fs</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
-            <span class="k">except</span> <span class="ne">FileNotFoundError</span><span class="p">:</span>
-                <span class="k">continue</span>  <span class="c1"># released while we looked: try again</span>
-        <span class="k">except</span> <span class="ne">PermissionError</span><span class="p">:</span>
-            <span class="c1"># Windows refuses a file that is being removed; a few tries in a</span>
-            <span class="c1"># row pass, and a refusal that lasts is a real one.</span>
-            <span class="n">refused</span> <span class="o">+=</span> <span class="mi">1</span>
-            <span class="k">if</span> <span class="n">refused</span> <span class="o">&gt;=</span> <span class="n">LOCK_BUSY_TRIES</span><span class="p">:</span>
-                <span class="k">raise</span>
-            <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="n">LOCK_BUSY_WAIT_SECONDS</span><span class="p">)</span>
-            <span class="k">continue</span>
-        <span class="n">refused</span> <span class="o">=</span> <span class="mi">0</span>
-        <span class="k">if</span> <span class="n">held</span> <span class="o">!=</span> <span class="n">seen</span><span class="p">:</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Waiting for </span><span class="si">%s</span><span class="s2">, held by </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">held</span><span class="p">)</span>
-            <span class="n">seen</span><span class="p">,</span> <span class="n">since</span> <span class="o">=</span> <span class="n">held</span><span class="p">,</span> <span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">()</span>
-        <span class="k">elif</span> <span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">()</span> <span class="o">-</span> <span class="n">since</span> <span class="o">&gt;=</span> <span class="n">LOCK_STALE_SECONDS</span><span class="p">:</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                <span class="s2">"Taking over </span><span class="si">%s</span><span class="s2">, the same for </span><span class="si">%d</span><span class="s2"> s: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">LOCK_STALE_SECONDS</span><span class="p">,</span> <span class="n">held</span>
-            <span class="p">)</span>
-            <span class="n">_release</span><span class="p">(</span><span class="n">fs</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">held</span><span class="p">)</span>
-            <span class="n">seen</span> <span class="o">=</span> <span class="kc">None</span>
-            <span class="k">continue</span>
-        <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="n">LOCK_POLL_SECONDS</span><span class="p">)</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_release</span><span class="p">(</span><span class="n">fs</span><span class="p">:</span> <span class="n">fsspec</span><span class="o">.</span><span class="n">AbstractFileSystem</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">token</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Remove the lock file *path* if it still holds *token*; return whether it did.</span>
-
-<span class="sd">    Reading first keeps a program from removing a lock another has taken</span>
-<span class="sd">    over since. Windows refuses to remove a file while a waiting program has</span>
-<span class="sd">    it open to read, so a refusal is tried again a few times</span>
-<span class="sd">    (:data:`LOCK_BUSY_TRIES`) before it is raised.</span>
-<span class="sd">    """</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">fs</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="o">!=</span> <span class="n">token</span><span class="p">:</span>
-            <span class="k">return</span> <span class="kc">False</span>
-        <span class="k">for</span> <span class="n">attempt</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">LOCK_BUSY_TRIES</span><span class="p">):</span>
-            <span class="k">try</span><span class="p">:</span>
-                <span class="n">fs</span><span class="o">.</span><span class="n">rm_file</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
-                <span class="k">break</span>
-            <span class="k">except</span> <span class="ne">PermissionError</span><span class="p">:</span>
-                <span class="k">if</span> <span class="n">attempt</span> <span class="o">==</span> <span class="n">LOCK_BUSY_TRIES</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span>
-                    <span class="k">raise</span>
-                <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="n">LOCK_BUSY_WAIT_SECONDS</span><span class="p">)</span>
-    <span class="k">except</span> <span class="ne">FileNotFoundError</span><span class="p">:</span>
-        <span class="k">return</span> <span class="kc">False</span>
-    <span class="k">return</span> <span class="kc">True</span>
 
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>

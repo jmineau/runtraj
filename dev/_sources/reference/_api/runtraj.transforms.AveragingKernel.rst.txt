@@ -10,9 +10,7 @@
 
 .. class-signature:: runtraj.transforms.AveragingKernel
 
-
 .. class-parameters:: runtraj.transforms.AveragingKernel
-
 
 
 

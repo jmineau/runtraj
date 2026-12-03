@@ -10,12 +10,7 @@
 
 .. class-signature:: runtraj.execution.SlurmConfig
 
-
-Parameters
-----------
-
-.. config-model:: runtraj.execution.SlurmConfig
-
+.. class-parameters:: runtraj.execution.SlurmConfig
 
 
 Attributes

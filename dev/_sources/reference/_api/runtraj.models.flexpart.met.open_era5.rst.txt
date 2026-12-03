@@ -1,0 +1,6 @@
+﻿runtraj.models.flexpart.met.open\_era5
+======================================
+
+.. currentmodule:: runtraj.models.flexpart.met
+
+.. autofunction:: open_era5

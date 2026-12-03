@@ -10,9 +10,7 @@
 
 .. class-signature:: runtraj.models.hysplit.HysplitModel
 
-
 .. class-parameters:: runtraj.models.hysplit.HysplitModel
-
 
 
 Attributes

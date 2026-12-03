@@ -1,0 +1,6 @@
+﻿runtraj.releases.VerticalReference
+==================================
+
+.. currentmodule:: runtraj.releases
+
+.. autodata:: VerticalReference
