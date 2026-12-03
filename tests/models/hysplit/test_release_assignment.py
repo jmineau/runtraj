@@ -15,7 +15,7 @@ from runtraj.models.hysplit import (
     run_hycs_std,
     write_inputs,
 )
-from runtraj.models.hysplit.driver import PARTICLE_FILE
+from runtraj.models.hysplit.particle import PARTICLE_FILE
 from runtraj.releases import ColumnRelease, MultiPointRelease
 
 from ...conftest import integration

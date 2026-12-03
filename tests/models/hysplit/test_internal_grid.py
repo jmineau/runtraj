@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from runtraj.models.hysplit.driver import read_internal_grid
+from runtraj.models.hysplit.particle import read_internal_grid
 
 RECORDED = Path(__file__).parents[2] / "recorded" / "hysplit"
 

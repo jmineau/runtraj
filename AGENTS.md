@@ -144,7 +144,7 @@ Never commit met files.
   a profile shows the cost; HYSPLIT and I/O dominate real runs.
 - **Windows is tested.** Text files use `encoding="utf-8"`; HYSPLIT's inputs
   also `newline="\n"` and `as_posix()` paths. Programs are `.exe` there
-  (`driver.program_file`), stand-ins `.cmd` (`program_path`); a POSIX-only test
+  (`build.program_file`), stand-ins `.cmd` (`program_path`); a POSIX-only test
   gets `@not_on_windows("why")`. Windows refuses a rename onto an open file, so
   `_settings.yaml` uses `atomic_path(path, replace=False)` and a met crop that
   cannot be replaced gets a hidden sibling (`met._spare`).

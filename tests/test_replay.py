@@ -7,12 +7,12 @@ from pathlib import Path
 
 import pytest
 
-from runtraj.models.hysplit import driver
+from runtraj.models.hysplit import driver, particle
 from tests.fixtures import replay
 from tests.fixtures.platform import not_on_windows
 
 #: HYSPLIT's particle file.
-PARTICLES = driver.PARTICLE_FILE
+PARTICLES = particle.PARTICLE_FILE
 
 #: A ``CONTROL`` with a met folder, as runtraj writes one (shortened).
 CONTROL = "21 01 15 06 00\n1\n40.5 -112.0 5.0\n-6\n0\n10000.0\n1 1\n{met}/\nhrrr.arl\n"

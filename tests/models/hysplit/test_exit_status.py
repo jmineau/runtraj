@@ -11,7 +11,7 @@ from runtraj.config import ProjectConfig
 from runtraj.exceptions import FailureReason, SimulationError
 from runtraj.models import run_window
 from runtraj.models.hysplit import HysplitConfig, HysplitModel
-from runtraj.models.hysplit.driver import PARTICLE_FILE
+from runtraj.models.hysplit.particle import PARTICLE_FILE
 from runtraj.releases import PointRelease
 from tests.fixtures.factories import blocks
 from tests.fixtures.platform import not_on_windows

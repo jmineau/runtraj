@@ -1096,7 +1096,7 @@ def test_a_failed_runs_kept_workdir_leaves_out_its_particle_file(
 ):
     from runtraj.exceptions import SimulationError
     from runtraj.execution import ExecutionConfig
-    from runtraj.models.hysplit.driver import PARTICLE_FILE
+    from runtraj.models.hysplit.particle import PARTICLE_FILE
 
     def fail(model, release, transport, met, workdir, **kwargs):
         (workdir / "CONTROL").write_text("inputs")
