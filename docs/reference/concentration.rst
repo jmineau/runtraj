@@ -28,7 +28,7 @@ makes a type follows its one schema (:mod:`runtraj.results`):
 
 A model says which type a config makes with ``result(config)``
 (:class:`~runtraj.models.TransportModel`), and makes particles when it does
-not say. :attr:`runtraj.config.Variant.result` is the variant's type, and the
+not say. :attr:`runtraj.variant.Variant.result` is the variant's type, and the
 name of its tree in the output directory. ``project.status()`` has a column
 for each type a variant makes, and each type has its own read:
 :meth:`Project.particles` and ``sim.particles``,

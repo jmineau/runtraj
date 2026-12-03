@@ -5,13 +5,14 @@ import pytest
 import yaml
 
 import runtraj
-from runtraj.config import ProjectConfig, Variant
+from runtraj.config import ProjectConfig
 from runtraj.exceptions import ProgramNotFoundError
 from runtraj.identity import read_run_settings, run_settings, settings_hash, stage_hash
 from runtraj.models import ModelInfo
 from runtraj.models.hysplit import HysplitConfig, HysplitMetConfig
 from runtraj.models.hysplit.model import hysplit_version
 from runtraj.output import Output
+from runtraj.variant import Variant
 from tests.fixtures.factories import blocks
 
 from .conftest import STAND_IN_VERSION

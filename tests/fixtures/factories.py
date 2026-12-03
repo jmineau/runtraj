@@ -3,7 +3,7 @@ Small objects many tests need, built in one place.
 
 A test that needs a met config, a project config, a resolved variant, or a
 release calls these, so a change to :class:`runtraj.models.hysplit.HysplitMetConfig`,
-:class:`runtraj.config.Variant`, or the release types is one edit here, not
+:class:`runtraj.variant.Variant`, or the release types is one edit here, not
 one in every test module.
 """
 
@@ -16,10 +16,11 @@ from pathlib import Path
 from typing import Any
 
 from runtraj import Project
-from runtraj.config import ProjectConfig, Variant
+from runtraj.config import ProjectConfig
 from runtraj.models import TransportConfig
 from runtraj.models.hysplit import HysplitConfig, HysplitMetConfig
 from runtraj.releases import PointRelease
+from runtraj.variant import Variant
 
 #: The source id the ARL files these factories write carry.
 SOURCE = "HRRR"

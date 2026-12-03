@@ -13,7 +13,7 @@ The design in brief
 inputs (:class:`runtraj.Project`: ``config.yaml`` and ``releases.csv``) and
 an output directory (:class:`runtraj.output.Output`) that ``config.yaml``
 names and several projects can share. Its simulations are its releases
-crossed with its variants. Each :class:`~runtraj.config.Variant` has run
+crossed with its variants. Each :class:`~runtraj.variant.Variant` has run
 settings, whose hash names its particles folder, and the settings of each
 stage it uses, hashed with what the stage reads (:mod:`runtraj.identity`).
 Variants with equal run settings share one run per release, and a changed

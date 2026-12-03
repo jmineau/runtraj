@@ -53,7 +53,7 @@ simulation is complete is read from the results trees alone
 
 Start from :class:`Output` and a resolved variant (``project.variants``).
 Every function takes the kind of result, ``"particles"`` (or another
-result type, :attr:`runtraj.config.Variant.result`) or a stage's name, and
+result type, :attr:`runtraj.variant.Variant.result`) or a stage's name, and
 the variant::
 
     out = Output("output")
@@ -101,7 +101,7 @@ from runtraj.stages import get_stage
 if TYPE_CHECKING:
     from upath import UPath
 
-    from runtraj.config import Variant
+    from runtraj.variant import Variant
 
 logger = logging.getLogger(__name__)
 
@@ -1187,7 +1187,7 @@ class Output:
         realization: int | None = None,
     ) -> Path | UPath:
         """
-        Write a release's result of the type *variant* makes (:attr:`runtraj.config.Variant.result`).
+        Write a release's result of the type *variant* makes (:attr:`runtraj.variant.Variant.result`).
 
         Particles as :func:`runtraj.particles.write_particles` writes them,
         with the run's settings and the folder's settings hash, the runtraj

@@ -604,9 +604,9 @@ def test_a_variant_without_stages_needs_no_result_hash_to_say_so(
     tmp_path, point_release
 ):
     """Asking about a stage a variant does not use reads neither the met nor the model's build."""
-    from runtraj.config import Variant
     from runtraj.models.hysplit import HysplitConfig, HysplitMetConfig
     from runtraj.output import Output
+    from runtraj.variant import Variant
 
     variant = Variant(
         name="hrrr",

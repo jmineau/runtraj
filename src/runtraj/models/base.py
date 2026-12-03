@@ -204,7 +204,7 @@ class MetConfig(BaseModel):
     of files overrides the ones its files need.
 
     Every met has :attr:`label`, which a run records beside :meth:`settings`
-    when it is set (:attr:`runtraj.config.Variant.met_settings`).
+    when it is set (:attr:`runtraj.variant.Variant.met_settings`).
     """
 
     label: str | None = Field(
@@ -479,7 +479,7 @@ class TransportModel(ABC, Generic[C]):
 
 #: Keys a run's settings record holds beside the transport model's own
 #: settings (:func:`runtraj.identity.run_settings`), or a variant reads as its
-#: own (:class:`runtraj.config.Variant`): a model's config may not use them.
+#: own (:class:`runtraj.variant.Variant`): a model's config may not use them.
 RESERVED_SETTINGS = frozenset(
     {"met", "model", "ensemble", "realization", "realizations", "stages"}
 )

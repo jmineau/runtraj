@@ -210,7 +210,7 @@ Config objects
 --------------
 
 A config is what you write. ``project.variants`` turns each declared
-variant into a :class:`runtraj.config.Variant`: its transport settings
+variant into a :class:`runtraj.variant.Variant`: its transport settings
 checked by the model's config class, and what the file alone does not
 say, such as the transport model build. A variant with ``realizations: N``
 stays one variant.

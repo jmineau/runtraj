@@ -392,7 +392,7 @@ def write_particles(
         Release the particles were released from.
     settings : mapping
         The run's settings, as its folder records them
-        (:attr:`runtraj.config.Variant.run_settings`).
+        (:attr:`runtraj.variant.Variant.run_settings`).
     met_files : list of Path
         Meteorology files the run used.
     metadata : dict, optional

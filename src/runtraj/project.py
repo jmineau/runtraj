@@ -31,7 +31,7 @@ import pyarrow as pa
 
 from runtraj._paths import absolute, atomic_path, location, write_parquet
 from runtraj.check import check_project
-from runtraj.config import ProjectConfig, Variant
+from runtraj.config import ProjectConfig
 from runtraj.execution.config import ExecutionConfig
 from runtraj.fetch import fetch_project
 from runtraj.output import Output, completed
@@ -51,6 +51,7 @@ from runtraj.results import RESULT_TYPES
 from runtraj.simulation import Simulation
 from runtraj.stages import COLUMN_NAMES, FAILURE_COLUMNS, SIMULATION_COLUMNS
 from runtraj.trajectories import trajectories_from_table
+from runtraj.variant import Variant
 
 if TYPE_CHECKING:
     import xarray as xr

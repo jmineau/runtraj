@@ -68,7 +68,7 @@ src/runtraj/
   check.py, fetch.py  check_project (what would stop the runs), fetch_project (met the unfinished need)
   output.py       Output: the output directory; `completed`, the completion rule
   simulation.py   Simulation: a frozen (release, variant, output) value
-  config.py       ProjectConfig and Variant;  identity.py  settings records, hashes
+  config.py       ProjectConfig;  variant.py  Variant;  identity.py  settings records, hashes
   stages.py       the Stage base class, get_stage, check_stage;  _plugins.py  a class by import path
   testing.py      run_stage (a stage end to end on the replay model), check_model (a model's promises)
   releases/       release classes, releases.csv, shared validation
