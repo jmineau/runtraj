@@ -929,7 +929,7 @@ class ExecutionConfig(BaseModel):
         Whether the met files are got first: ``fetch`` of the block ``backend`` names.
 
         On Kubernetes each pod gets them before its share runs, one pod at a
-        time (:ref:`fetch-once`).
+        time (:ref:`kubernetes-fetch`).
         """
         return self.block.fetch
 

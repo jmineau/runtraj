@@ -325,7 +325,7 @@ The met
 With ``download: hrrr``, the met comes from NOAA's archive, which is
 public. Keep it on a volume every pod mounts, so each file is downloaded
 once, and set ``fetch`` so the pods get it in turn before they run
-(:ref:`fetch-once`). The pods run on many nodes at once, so the volume must
+(:ref:`kubernetes-fetch`). The pods run on many nodes at once, so the volume must
 be one that many nodes can mount and write (``ReadWriteMany``). On Google
 Cloud that is Filestore, whose driver the cluster above has:
 
