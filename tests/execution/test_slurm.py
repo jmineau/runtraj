@@ -398,14 +398,14 @@ def test_a_stopped_task_raises_and_runs_no_slurm_command(
     tmp_path, monkeypatch, commands
 ):
     """The worker knows no scheduler: it stops, and runtraj run exits with 3."""
-    from runtraj.execution import worker
+    from runtraj.execution import pool
 
     monkeypatch.setenv("SLURM_JOB_ID", "4321")
 
     def stopped(*args, **kwargs):
         raise KeyboardInterrupt  # what the worker raises on SIGTERM
 
-    monkeypatch.setattr(worker, "run_releases", stopped)
+    monkeypatch.setattr(pool, "run_releases", stopped)
     with pytest.raises(KeyboardInterrupt):
         runner.run(_hourly_project(tmp_path, 1), task=(0, 1))
     assert commands.ran == []

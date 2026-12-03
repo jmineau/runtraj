@@ -74,7 +74,7 @@ src/runtraj/
   releases/       release classes, releases.csv, shared validation
   results.py      the result types: suffix, check, write, read; particles/, concentration.py, trajectories.py
   models/         base (the contract), registry (MODELS, get_model), run (run_model); hysplit/, flexpart/
-  execution/      ExecutionConfig, backends (get_backend), runner, worker, slurm, pbs, kubernetes,
+  execution/      ExecutionConfig, backends (get_backend), runner, worker, pool, slurm, pbs, kubernetes,
                   inputs (bucket copies, lock), schedule (hourly releases)
   transforms/     particle transforms, each multiplying the `weight` column
   sampling/       field (sample_field), met (sample_met), mixed_layer (calc_pbl_height)

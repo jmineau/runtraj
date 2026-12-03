@@ -8,7 +8,7 @@ import sys
 
 import pytest
 
-from runtraj.execution import worker
+from runtraj.execution import pool
 
 from ..fixtures.models import TOY
 from .test_worker import REPOSITORY
@@ -101,13 +101,13 @@ def test_a_guarded_script_runs(tmp_path, method):
 
 def test_fork_skips_the_check(monkeypatch):
     """Fork runs no script again, so no worker is started to try it."""
-    monkeypatch.setattr(worker.multiprocessing, "get_start_method", lambda: "fork")
+    monkeypatch.setattr(pool.multiprocessing, "get_start_method", lambda: "fork")
     monkeypatch.setattr(
-        worker.multiprocessing,
+        pool.multiprocessing,
         "Process",
         lambda *a, **k: pytest.fail("a worker was started"),
     )
-    worker._check_workers_can_start(2)
+    pool._check_workers_can_start(2)
 
 
 class _FakeWorker:
@@ -135,22 +135,22 @@ class _FakeWorker:
 )
 def test_a_worker_that_cannot_start_raises_with_the_guard(monkeypatch, worker_kwargs):
     """A failed start (an exit code, or the error forkserver raises) shows the guard."""
-    monkeypatch.setattr(worker.multiprocessing, "get_start_method", lambda: "spawn")
+    monkeypatch.setattr(pool.multiprocessing, "get_start_method", lambda: "spawn")
     monkeypatch.setattr(
-        worker.multiprocessing,
+        pool.multiprocessing,
         "Process",
         lambda *a, **k: _FakeWorker(**worker_kwargs),
     )
     with pytest.raises(RuntimeError, match=r'if __name__ == "__main__":'):
-        worker._check_workers_can_start(2)
+        pool._check_workers_can_start(2)
 
 
 def test_a_worker_that_starts_lets_the_run_go_on(monkeypatch):
     """A worker that exits with 0 means the script can run again in a worker."""
-    monkeypatch.setattr(worker.multiprocessing, "get_start_method", lambda: "spawn")
+    monkeypatch.setattr(pool.multiprocessing, "get_start_method", lambda: "spawn")
     monkeypatch.setattr(
-        worker.multiprocessing,
+        pool.multiprocessing,
         "Process",
         lambda *a, **k: _FakeWorker(exitcode=0),
     )
-    worker._check_workers_can_start(2)
+    pool._check_workers_can_start(2)

@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from runtraj.execution import worker
+from runtraj.execution import pool
 from runtraj.models.hysplit.driver import run_hycs_std
 
 
@@ -29,7 +29,7 @@ def _write_stand_in(workdir: Path) -> None:
 
 def _run_in_worker(workdir: str) -> None:
     """Run the stand-in in a pool worker, which stops on SIGTERM as runtraj's do (``_pool_run``)."""
-    signal.signal(signal.SIGTERM, worker._exit_worker)
+    signal.signal(signal.SIGTERM, pool._exit_worker)
     try:
         run_hycs_std(Path(workdir))
     except SystemExit:
@@ -43,7 +43,7 @@ def test_stopping_the_pool_ends_the_transport_model_its_worker_started(tmp_path)
     executor.submit(_run_in_worker, str(tmp_path))
     _wait_for_start(tmp_path)
 
-    worker._stop_workers(executor)
+    pool._stop_workers(executor)
     time.sleep(3)  # longer than the stand-in waits
 
     assert not (tmp_path / "finished").exists()
