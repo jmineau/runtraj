@@ -29,7 +29,7 @@ repos:
 
   # Security audit of the GitHub Actions workflows (policy in .github/zizmor.yml).
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
-    rev: v1.32.0
+    rev: v1.33.1
     hooks:
       - id: zizmor
 
