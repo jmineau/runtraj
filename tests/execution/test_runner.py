@@ -599,6 +599,30 @@ def test_fetch_false_sends_no_fetch_job(pending, commands, tmp_path):
     assert Path(array[-1]).name == "job.sh"
 
 
+def test_no_fetch_job_when_the_particles_are_there(
+    pending, commands, tmp_path, monkeypatch
+):
+    """Stage files left to make need no met."""
+    import pandas as pd
+
+    project = _downloading_project(tmp_path, 2)
+    pending.extend(project.releases["release"])
+    monkeypatch.setattr(
+        Project, "_unrun", lambda self, sel=None, **_: pd.DataFrame(columns=["release"])
+    )
+    commands.answers["sbatch"] = [_out("42\n")]
+
+    runner.submit(
+        project,
+        execution=ExecutionConfig(
+            backend="slurm", slurm={"n_workers": 1, "time": "01:00:00"}
+        ),
+    )
+
+    [array] = commands.ran
+    assert Path(array[-1]).name == "job.sh"
+
+
 def test_a_local_run_on_several_cpus_fetches_before_the_workers_start(
     tmp_path, monkeypatch
 ):

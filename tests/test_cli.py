@@ -323,6 +323,17 @@ def test_check_names_the_stages_of_each_variant(tmp_path):
     assert "Variants: hrrr (met hrrr, count, double)" in result.output
 
 
+def test_check_lists_a_missing_hycs_std(tmp_path, monkeypatch):
+    project = _project(tmp_path, [_release(12)], met_files=True)
+    monkeypatch.setenv("PATH", str(tmp_path / "no-hysplit"))
+
+    result = _invoke("check", project=project)
+
+    assert result.exit_code == 1, result.output
+    row = next(line for line in result.output.splitlines() if line.startswith("model"))
+    assert "No hycs_std on PATH" in row
+
+
 def test_check_lists_what_it_finds_as_a_table_and_exits_1(tmp_path):
     project = _project(tmp_path, [_release(12), _release(16)], met_files=True)
 
@@ -713,6 +724,54 @@ def test_run_ends_an_error_it_did_not_expect_in_an_exit_code(
 
     assert result.exit_code == code
     assert said in result.output
+
+
+def test_a_value_error_of_the_run_is_still_2(tmp_path, monkeypatch):
+    """The run's own refusals (a release that is not in the project) are the command line's."""
+    project = _project(tmp_path)
+
+    def run(self, **kwargs):
+        raise ValueError("no such release")
+
+    monkeypatch.setattr("runtraj.cli.Project.run", run)
+
+    result = _run(project)
+
+    assert result.exit_code == 2
+    assert "Error: no such release" in result.output
+
+
+def test_submit_without_a_time_limit_says_so(tmp_path, calls):
+    project = _project(tmp_path)
+    settings = yaml.safe_load(project.config_path.read_text())
+    del settings["execution"]
+    project.config_path.write_text(yaml.safe_dump(settings))
+
+    result = _invoke("submit", "--backend", "slurm", "--n-workers", 1, project=project)
+
+    assert result.exit_code == 2
+    assert "execution.slurm.time is required with backend: slurm" in result.output
+    assert "Traceback" not in result.output
+    assert calls == []
+
+
+def test_run_writes_to_the_output_given(tmp_path, calls, monkeypatch):
+    project = _project(tmp_path)
+    opened = []
+    real = Project.__init__
+
+    def record(self, path, *, output=None):
+        opened.append(output)
+        real(self, path, output=output)
+
+    monkeypatch.setattr(Project, "__init__", record)
+
+    elsewhere = str(tmp_path / "elsewhere")
+    result = _run(project, "--output", elsewhere)
+
+    assert result.exit_code == 0, result.output
+    assert elsewhere in opened
+    assert f"Output: {elsewhere}" in result.output
 
 
 def test_run_on_slurm_submits_and_waits(tmp_path, calls):
