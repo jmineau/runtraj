@@ -1016,7 +1016,7 @@ def test_a_bucket_that_cannot_be_read_exits_with_3(tmp_path, calls, monkeypatch)
     def refused(url, directory):
         raise ConnectionRefusedError("connection refused")
 
-    monkeypatch.setattr("runtraj.cli.pull", refused)
+    monkeypatch.setattr("runtraj.execution.inputs.pull", refused)
 
     result = _invoke("run", "s3://bucket/projects/proj", "--task", "0/1")
 

@@ -46,12 +46,9 @@ any other (a bug in runtraj or the project, a bucket in the wrong region, a
 
 from __future__ import annotations
 
-import atexit
 import json
 import logging
 import re
-import shutil
-import tempfile
 import traceback
 from collections import Counter
 from collections.abc import Iterable
@@ -70,9 +67,13 @@ from runtraj._transient import is_transient
 from runtraj.config import _UniqueKeyLoader
 from runtraj.exceptions import MissingClassError, SchedulerError, WorkerDiedError
 from runtraj.execution import schedule as schedules
-from runtraj.execution.backends import Backend, get_backend
-from runtraj.execution.config import ExecutionConfig, check_url
-from runtraj.execution.inputs import hash_inputs, pull
+from runtraj.execution.backends import Backend, apply_options, get_backend
+from runtraj.execution.config import ExecutionConfig
+from runtraj.execution.inputs import (
+    check_output_outside_copy,
+    copy_inputs,
+    hash_inputs,
+)
 from runtraj.execution.kubernetes import schedule_job
 from runtraj.execution.runner import fetch_shared, pending, resolve_compute_root
 from runtraj.execution.worker import _stop_once
@@ -354,31 +355,16 @@ _INPUTS_HASH = typer.Option(
 
 def _local_inputs(project: str | None) -> str | None:
     """
-    Return the project folder to open: *project*, or a copy of its inputs when it is a URL.
+    Return the project folder to open: *project*, or a copy of its inputs when it is a URL (:func:`~runtraj.execution.inputs.copy_inputs`).
 
-    A URL's inputs (``config.yaml``, ``releases.csv``, ``tables/``,
-    ``sites.csv``) are copied to ``$TMPDIR/runtraj-inputs/<random>/<name>``,
-    a folder of this process's own, removed when it exits: two tasks on one
-    machine, or two projects of one name, never read each other's copy, and
-    a file the URL no longer has is never read. Exits with 2 when there is
-    no project there, and with 3 when the URL cannot be read, which a retry
-    may get past.
+    Exits with 2 when there is no project there, and with 3 when the URL
+    cannot be read, which a retry may get past.
     """
     if project is None or not is_url(project):
         return project
     try:
-        check_url(project)
-    except ValueError as error:
-        _fail(str(error))
-    name = project.rstrip("/").rsplit("/", 1)[-1]  # the project's name, as its folder's
-    inputs = Path(tempfile.gettempdir()) / "runtraj-inputs"
-    inputs.mkdir(parents=True, exist_ok=True)
-    own = tempfile.mkdtemp(dir=inputs)
-    atexit.register(shutil.rmtree, own, ignore_errors=True)
-    directory = Path(own) / name
-    try:
-        return str(pull(project, directory))
-    except FileNotFoundError as error:
+        return str(copy_inputs(project))
+    except (ValueError, FileNotFoundError) as error:
         _fail(str(error))
     except OSError as error:
         typer.echo(f"runtraj exits with 3: cannot copy the inputs: {error}", err=True)
@@ -426,22 +412,11 @@ def _exit_code(table: pd.DataFrame) -> int:
 
 
 def _require_outside_copy(project: Project) -> None:
-    """
-    Exit with 2 when a run of a URL's project would write its results into the copy of its inputs.
-
-    The copy (:func:`_local_inputs`) is removed when this process exits. A
-    relative ``output`` starts from the project folder, which is that copy,
-    so the results would go with it. A met's relative ``subgrid_dir`` is
-    allowed: it holds crops and tables that are made again when missing.
-    """
-    output = project.output.directory
-    if isinstance(output, Path) and output.is_relative_to(project.directory.parent):
-        _fail(
-            f"The output directory {output} is inside the copy of the project's "
-            "inputs, which is removed when runtraj exits. For a project on a "
-            "URL, set output in config.yaml to a bucket or an absolute path, "
-            "or give --output s3://..."
-        )
+    """Exit with 2 when a run of a URL's project would write its results into the copy of its inputs (:func:`~runtraj.execution.inputs.check_output_outside_copy`)."""
+    try:
+        check_output_outside_copy(project)
+    except ValueError as error:
+        _fail(str(error))
 
 
 def _start(
@@ -494,21 +469,10 @@ def _start(
     logging.basicConfig(level=logging.WARNING, format="%(message)s")
     logging.getLogger("runtraj.execution").setLevel(logging.INFO)
 
-    # Each option replaces its setting in the block of the backend it is for.
-    if backend is not None:
-        settings["backend"] = backend
-    if n_workers is not None:
-        found = _backend(settings.get("backend", "local"))
-        if "n_workers" not in found.config_class.model_fields:
-            _fail(
-                f"--n-workers is for a backend with workers, slurm or pbs; "
-                f"the backend is {found.name!r}."
-            )
-        block = found.name
-        settings[block] = {**(settings.get(block) or {}), "n_workers": n_workers}
-    if cpus is not None:
-        block = _backend(settings.get("backend", "local")).name
-        settings[block] = {**(settings.get(block) or {}), "cpus": cpus}
+    try:
+        apply_options(settings, backend=backend, n_workers=n_workers, cpus=cpus)
+    except (MissingClassError, ValueError) as error:
+        _fail(str(error))
     try:
         execution = ExecutionConfig.model_validate(settings)
     except ValidationError as error:
