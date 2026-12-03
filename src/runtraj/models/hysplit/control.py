@@ -5,7 +5,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, Field
 
-from runtraj.models.hysplit.config import (
+from runtraj.models.hysplit.concentration_config import (
     SAMPLING_TYPES,
     ConcentrationGrid,
     Pollutant,

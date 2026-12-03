@@ -19,6 +19,7 @@ import pandas as pd
 from runtraj.exceptions import FailureReason, SimulationError
 from runtraj.models.hysplit.config import PARTICLE_COLUMNS, HysplitConfig
 from runtraj.models.hysplit.failures import PARTICLE_LIMIT_PHRASE
+from runtraj.models.hysplit.releases import maxpar_for
 from runtraj.releases.table import _EXACT_FLOATS
 
 if TYPE_CHECKING:
@@ -176,7 +177,7 @@ def check_release(
             "Raise maxpar or leave it unset." if config.maxpar else "Set maxpar higher."
         )
         raise SimulationError(
-            f"HYSPLIT stopped releasing at maxpar = {config.maxpar_for(count)} "
+            f"HYSPLIT stopped releasing at maxpar = {maxpar_for(config, count)} "
             f"before each of the {count} release locations got its share of "
             f"numpar = {config.numpar}. {fix}",
             reason=FailureReason.PARTICLE_LIMIT,

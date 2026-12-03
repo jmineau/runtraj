@@ -17,6 +17,7 @@ from runtraj.models.hysplit import (
 )
 from runtraj.models.hysplit.control import cdump_name
 from runtraj.models.hysplit.driver import setup_entries
+from runtraj.models.hysplit.releases import maxpar_for
 from runtraj.testing import check_model
 
 GRID = {"name": "local", "spacing_lat": 0.05, "spacing_lon": 0.05, "levels": [0, 100]}
@@ -340,10 +341,10 @@ def test_a_concentration_run_gets_particles_for_every_step_and_cycle():
     # location over an hour, and 2070 from three; with MAXPAR at numpar it
     # stops before the end of the emission, and before a second cycle.
     one = _concentration(numpar=2000)
-    assert one.maxpar_for(1) >= 2010
-    assert one.maxpar_for(3) >= 2070
-    assert _concentration(numpar=2000, qcycle=1.0).maxpar_for(1) == 4 * one.maxpar_for(
-        1
+    assert maxpar_for(one, 1) >= 2010
+    assert maxpar_for(one, 3) >= 2070
+    assert maxpar_for(_concentration(numpar=2000, qcycle=1.0), 1) == 4 * maxpar_for(
+        one, 1
     )
-    assert _concentration(numpar=2000, maxpar=5000).maxpar_for(3) == 5000
+    assert maxpar_for(_concentration(numpar=2000, maxpar=5000), 3) == 5000
     assert one.settings()["maxpar"] is None

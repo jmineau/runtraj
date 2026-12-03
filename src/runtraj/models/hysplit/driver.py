@@ -55,6 +55,7 @@ from runtraj.models.hysplit.particle import (
     WARNING_FILE,
     release_locations,
 )
+from runtraj.models.hysplit.releases import maxpar_for
 
 logger = logging.getLogger(__name__)
 
@@ -333,7 +334,7 @@ def write_inputs(
         setup.update(entries)
         setup.write(workdir / SETUP_FILE)
         return
-    entries["maxpar"] = config.maxpar_for(release_locations(locations))
+    entries["maxpar"] = maxpar_for(config, release_locations(locations))
     if config.mode == "particle":
         entries["ivmax"] = len(config.varsiwant)  # number of output variables
     entries["winderrtf"] = winderrtf(config, version)

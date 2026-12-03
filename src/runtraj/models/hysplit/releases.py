@@ -192,6 +192,61 @@ def release_rows(
     raise ValueError(f"A {release.kind} release needs no release rows.")
 
 
+def maxpar_for(config: HysplitConfig, locations: int) -> int:
+    """
+    Return the ``MAXPAR`` HYSPLIT gets for a release of *config* from *locations* horizontal locations.
+
+    HYSPLIT gives each location ``numpar // locations`` particles, which
+    its rounding often raises by one, and stops releasing when it reaches
+    ``MAXPAR``. A set ``maxpar`` is used as given. Unset, one location
+    gets ``numpar`` (HYSPLIT may ask for one more and keeps ``numpar``),
+    and several get what each releases over the ``emisshrs`` of the
+    release, every one-minute time step of it (at least
+    ``numpar // locations + 1``), so the last locations are not left short.
+
+    A concentration run releases over many time steps, each pollutant
+    for its ``hours``, and again every ``qcycle`` hours. HYSPLIT
+    rounds the particles of an hour and of a time step up, for each
+    pollutant at each location, so it asks for more than ``numpar``
+    in a cycle: such a run gets ``numpar`` and one particle a minute
+    and one an hour for each pollutant at each location, times the
+    number of cycles. With less, HYSPLIT stops releasing before the
+    end of the emission and the grids hold less than was released.
+
+    Examples
+    --------
+    >>> from runtraj.models.hysplit import HysplitConfig
+    >>> maxpar_for(HysplitConfig(n_hours=-24, numpar=1000), 40)
+    1040
+    >>> maxpar_for(HysplitConfig(n_hours=-24, numpar=1000), 1)
+    1000
+    >>> maxpar_for(
+    ...     HysplitConfig(
+    ...         n_hours=4,
+    ...         numpar=1000,
+    ...         mode="concentration",
+    ...         pollutants=[{"name": "TRCA", "hours": 1}],
+    ...         grids=[{"name": "g"}],
+    ...     ),
+    ...     2,
+    ... )
+    1124
+    """
+    if config.maxpar is not None:
+        return config.maxpar
+    if config.mode == "concentration":
+        rounding = sum(math.ceil(61 * p.hours) + 1 for p in config.pollutants)
+        cycles = (
+            math.ceil(abs(config.n_hours) / config.qcycle) if config.qcycle > 0 else 1
+        )
+        return cycles * (config.numpar + max(locations, 1) * rounding)
+    if locations <= 1:
+        return config.numpar
+    steps = max(1, math.ceil(config.emisshrs * 60))
+    each = steps * config.nbptyp * particles_per_step(config, locations)
+    return locations * max(config.numpar // locations + 1, each)
+
+
 def particles_per_step(config: HysplitConfig, locations: int = 1) -> int:
     """
     Return how many particles HYSPLIT releases from one location in one block of a time step of a particle run.

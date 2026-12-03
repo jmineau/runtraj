@@ -197,7 +197,7 @@ each hour and each time step up, for each pollutant at each location, so
 it asks for more than ``numpar`` (2010 for 2000 from one location over an
 hour, 2070 from three). With ``maxpar`` unset a concentration run gets
 ``numpar`` and that rounding for every cycle
-(:meth:`~runtraj.models.hysplit.HysplitConfig.maxpar_for`), so the grids
+(:func:`~runtraj.models.hysplit.releases.maxpar_for`), so the grids
 hold all that was released. Set ``maxpar`` only above that.
 
 ``ichem`` is recorded in a concentration run's settings, 0 when unset. No

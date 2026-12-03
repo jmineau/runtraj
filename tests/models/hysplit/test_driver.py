@@ -40,6 +40,7 @@ from runtraj.models.hysplit.particle import (
     cells_from_edge,
     check_met_stop,
 )
+from runtraj.models.hysplit.releases import maxpar_for
 from runtraj.models.run import _release_points
 from tests.fixtures.platform import not_on_windows
 
@@ -1544,29 +1545,29 @@ def test_unset_maxpar_gives_every_location_its_rounded_up_share():
     """HYSPLIT gives each of n locations ``numpar // n``, often plus one."""
     p = HysplitConfig(n_hours=-24, numpar=1000)
     assert p.maxpar is None
-    assert p.maxpar_for(1) == 1000  # one location keeps numpar
-    assert p.maxpar_for(3) == 3 * 334
-    assert p.maxpar_for(40) == 40 * 26
-    assert p.maxpar_for(56) == 56 * 18
+    assert maxpar_for(p, 1) == 1000  # one location keeps numpar
+    assert maxpar_for(p, 3) == 3 * 334
+    assert maxpar_for(p, 40) == 40 * 26
+    assert maxpar_for(p, 56) == 56 * 18
     assert (
-        HysplitConfig(n_hours=-24, numpar=10).maxpar_for(40) == 40
+        maxpar_for(HysplitConfig(n_hours=-24, numpar=10), 40) == 40
     )  # at least one each
 
 
 def test_unset_maxpar_covers_every_time_step_of_a_long_release():
     """HYSPLIT rounds each location's share up at each step: 12 x 3 x 30 particles."""
     p = HysplitConfig(n_hours=-6, numpar=1000, emisshrs=0.5)
-    assert p.maxpar_for(1) == 1000  # one location keeps numpar
-    assert p.maxpar_for(3) == 12 * 3 * 30
+    assert maxpar_for(p, 1) == 1000  # one location keeps numpar
+    assert maxpar_for(p, 3) == 12 * 3 * 30
     two_sizes = HysplitConfig(n_hours=-6, numpar=1000, emisshrs=0.5, nbptyp=2)
-    assert two_sizes.maxpar_for(3) == 6 * 2 * 3 * 30  # the size bins share numpar
+    assert maxpar_for(two_sizes, 3) == 6 * 2 * 3 * 30  # the size bins share numpar
     capped = HysplitConfig(n_hours=-6, numpar=1000, emisshrs=0.5, maxpar=900)
-    assert capped.maxpar_for(3) == 900
+    assert maxpar_for(capped, 3) == 900
 
 
 def test_a_set_maxpar_is_used_as_given():
     p = HysplitConfig(n_hours=-24, numpar=1000, maxpar=800)
-    assert p.maxpar_for(1) == p.maxpar_for(40) == 800
+    assert maxpar_for(p, 1) == maxpar_for(p, 40) == 800
     assert setup_entries(p)["maxpar"] == 800
     assert "maxpar" not in setup_entries(HysplitConfig(n_hours=-24, numpar=1000))
 
