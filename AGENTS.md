@@ -147,7 +147,7 @@ Never commit met files.
   (`build.program_file`), stand-ins `.cmd` (`program_path`); a POSIX-only test
   gets `@not_on_windows("why")`. Windows refuses a rename onto an open file, so
   `_settings.yaml` uses `atomic_path(path, replace=False)` and a met crop that
-  cannot be replaced gets a hidden sibling (`met._spare`).
+  cannot be replaced gets a hidden sibling (`crop._spare`).
 - Python 3.11+, no backports. NumPy-style docstrings, summary on the second
   line (`D213`). Fix types at the source, not with `typing.cast`; for an error in
   a library's stubs, `# pyrefly: ignore[<code>]` on the line above, after a

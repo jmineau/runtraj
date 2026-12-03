@@ -4,10 +4,8 @@ HYSPLIT's meteorology: the met config (:class:`HysplitMetConfig`), and finding, 
 
 from __future__ import annotations
 
-import contextlib
 import datetime as dt
 import functools
-import hashlib
 import inspect
 import logging
 import os
@@ -21,12 +19,13 @@ import numpy as np
 import pandas as pd
 from pydantic import ConfigDict, Field, PrivateAttr, model_validator
 
-from runtraj._paths import absolute, atomic_path
+from runtraj._paths import absolute
 from runtraj._transient import is_transient
 from runtraj.exceptions import MeteorologyError
 from runtraj.identity import settings_hash
 from runtraj.models import MetConfig, run_window
 from runtraj.models.base import _time
+from runtraj.models.hysplit.crop import crop_files
 from runtraj.spatial import Bounds
 
 if TYPE_CHECKING:
@@ -269,7 +268,8 @@ class Met:
     headers say they hold (:func:`arlmet.catalog`).
     With ``download`` set to an ARL archive name, arlmet downloads the files,
     cropping them as it goes when subgridding is on. Local files are cropped with
-    ``arlmet.extract_subset`` into :attr:`crop_dir`, which all simulations
+    ``arlmet.extract_subset`` into :attr:`crop_dir`
+    (:func:`~runtraj.models.hysplit.crop.crop_files`), which all simulations
     share, and the crops there are found by their headers too
     (:attr:`crops`).
 
@@ -774,86 +774,17 @@ class Met:
         one ``wrfout_d02.arl`` per day, are different files and are all read.
         """
         if self.crops:
-            files = self._crop_local_files(files)
+            files = crop_files(
+                files,
+                self.crop_dir,
+                bbox=self._bbox(),
+                levels=self._level_indices(),
+                directory=self.directory,
+            )
         kept: dict[Path, Path] = {}
         for path in files:
             kept.setdefault(path.resolve(), path)
         return list(kept.values())
-
-    def _crop_local_files(self, files: list[Path]) -> list[Path]:
-        """
-        Crop local files into :attr:`crop_dir`, reusing crops that already exist.
-
-        A file already in :attr:`crop_dir` is a crop and is kept as it is.
-        A crop of another file is named as its source (:meth:`_crop_name`),
-        and is reused only
-        when its header says it holds the source's time steps
-        (:func:`_holds_as`): a crop with that name that holds fewer, or
-        cannot be read, is made again. Each crop is written to a temporary
-        name and then renamed, so a worker never reads a half-written file.
-        Two workers cropping the same file at once both finish, and the
-        first crop is kept: the second worker reads it, since on Windows a
-        rename onto a crop that a run has open fails. A crop that holds
-        fewer time steps is replaced. When the replace is refused, as on
-        Windows while a run reads the short crop, the new crop is kept
-        beside it under a hidden name (:func:`_spare`) that catalogs skip,
-        and is read in its place by every run that needs the hours it
-        lacks.
-        """
-        from arlmet import extract_subset
-
-        crop_dir = self.crop_dir
-        crop_dir.mkdir(parents=True, exist_ok=True)
-        inside = crop_dir.resolve()
-        bbox = self._bbox()
-        levels = self._level_indices()
-
-        def crop(src: Path, path: Path, replace: bool) -> None:
-            with atomic_path(path, replace=replace) as tmp:
-                extract_subset(src, tmp, bbox=bbox, levels=levels)
-
-        subsetted: list[Path] = []
-        for src in files:
-            if src.resolve().is_relative_to(inside):
-                subsetted.append(src)
-                continue
-            cache_path = crop_dir / self._crop_name(src)
-            if not _holds_as(cache_path, src):
-                spare = _spare(cache_path, src) if cache_path.exists() else None
-                if spare is not None and _holds_as(spare, src):
-                    subsetted.append(spare)  # made when the short crop was open
-                    continue
-                logger.info("Subsetting %s → %s", src.name, cache_path)
-                try:
-                    try:
-                        # A crop no worker has made yet is written once.
-                        crop(src, cache_path, replace=cache_path.exists())
-                    except FileExistsError:
-                        # Another worker's crop landed first; it is used
-                        # unless it holds fewer time steps than the source.
-                        if not _holds_as(cache_path, src):
-                            crop(src, cache_path, replace=True)
-                except PermissionError:
-                    # Windows refuses a rename onto a crop a run has open.
-                    cache_path = _spare(cache_path, src)
-                    # A spare another worker made holds the same time steps.
-                    with contextlib.suppress(FileExistsError):
-                        crop(src, cache_path, replace=False)
-            subsetted.append(cache_path)
-        return subsetted
-
-    def _crop_name(self, src: Path) -> str:
-        """
-        Return the name of *src*'s crop: its own name, with a short hash of its folder when that is below :attr:`directory`.
-
-        Files in different folders can share a name (one ``wrfout_d02.arl``
-        per day), and their crops must not. A crop is found by the times its
-        header holds, not by its name.
-        """
-        if src.parent == self.directory:
-            return src.name
-        folder = hashlib.sha256(str(src.parent).encode("utf-8")).hexdigest()
-        return f"{src.name}.{folder[:8]}"
 
     def fetch(self, windows: Iterable[tuple[Any, Any]]) -> pd.DataFrame:
         """
@@ -1041,39 +972,6 @@ def _on_grid(path: Path, points: pd.DataFrame) -> np.ndarray:
     if not grid.wraps_lon:
         inside &= (x >= 0) & (x <= grid.nx - 1)
     return inside
-
-
-def _holds_as(crop: Path, source: Path) -> bool:
-    """
-    Whether the ARL file *crop* holds the time steps *source* holds, whole.
-
-    Each is known by its first two index records (:func:`arlmet.probe`). A
-    missing or unreadable *crop* holds nothing.
-    """
-    from arlmet import ARLFormatError, probe
-
-    try:
-        made, wanted = probe(crop), probe(source)
-    except (ARLFormatError, EOFError, OSError, ValueError):
-        return False
-    return made.whole and (made.first, made.step, made.n_steps) == (
-        wanted.first,
-        wanted.step,
-        wanted.n_steps,
-    )
-
-
-def _spare(crop: Path, source: Path) -> Path:
-    """
-    Return where a crop of *source* goes when its short *crop* cannot be replaced.
-
-    It is beside *crop*, hidden by a leading dot so that catalogs skip it,
-    and named by the number of time steps *source* holds, so one name always
-    holds the same time steps.
-    """
-    from arlmet import probe
-
-    return crop.with_name(f".{crop.name}.{probe(source).n_steps}")
 
 
 def _too_many_files_message(n_files: int) -> str:

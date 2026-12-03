@@ -12,7 +12,8 @@ import pytest
 from runtraj.exceptions import MeteorologyError
 from runtraj.models import run_window
 from runtraj.models.hysplit import HysplitMetConfig, Met
-from runtraj.models.hysplit.met import MAX_MET_FILES, _holds_as
+from runtraj.models.hysplit.crop import _holds_as
+from runtraj.models.hysplit.met import MAX_MET_FILES
 from runtraj.spatial import Bounds
 
 from ...fixtures.factories import write_arl_file
