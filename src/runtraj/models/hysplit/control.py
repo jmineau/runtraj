@@ -201,7 +201,7 @@ class ControlFile(BaseModel):
     @classmethod
     def read(cls, path: str | Path) -> "ControlFile":
         """
-        Read a ``CONTROL`` file written by :meth:`write`.
+        Read a ``CONTROL`` file written by :meth:`~runtraj.models.hysplit.ControlFile.write`.
 
         Parameters
         ----------

@@ -121,7 +121,7 @@ class HysplitModel(TransportModel[HysplitConfig]):
         Return the SHA-256 of the program *config* runs, which tells its build from any other.
 
         The ``hycs_std`` of ``config.directory``, or else on ``PATH``
-        (:func:`find_program`); ``hyts_std`` in the trajectory mode. Read
+        (:func:`~runtraj.models.hysplit.find_program`); ``hyts_std`` in the trajectory mode. Read
         once per file.
 
         Raises
@@ -134,7 +134,7 @@ class HysplitModel(TransportModel[HysplitConfig]):
         )
 
     def version(self, config: HysplitConfig) -> str | None:
-        """Return the version the program *config* runs prints when it starts (:func:`hysplit_version`)."""
+        """Return the version the program *config* runs prints when it starts (:func:`~runtraj.models.hysplit.model.hysplit_version`)."""
         return hysplit_version(config.directory, program_name(config))
 
     def data_files(self, config: HysplitConfig) -> dict[str, str]:
@@ -179,7 +179,7 @@ class HysplitModel(TransportModel[HysplitConfig]):
         one row with no release (``setting_refused``), which refuses every
         release: ``krand`` 10 to 13 before HYSPLIT 5.1.0, a ``varsiwant`` that
         asks for ``dswf`` before 5.2.0, and the wind error in the
-        concentration mode from 5.3.0 (:func:`setting_refusals`).
+        concentration mode from 5.3.0 (``setting_refusals``).
         """
         trajectory = config.mode == "trajectory"
         refused = check_releases(

@@ -198,7 +198,7 @@ def releases(release: Release, numpar: int) -> str:
     depth from the bottom up: FLEXPART numbers particles in release order,
     so particle *k* starts in slab *k*. A multipoint release is one
     release per point, the particles split as evenly as they go
-    (:func:`split`). FLEXPART writes no release row, so
+    (``split``). FLEXPART writes no release row, so
     :meth:`~runtraj.models.flexpart.FlexpartModel.release_rows` reads where
     each particle started from its number. Heights are above ground (``ZKIND`` 1) or above sea level
     (``ZKIND`` 2), as the release's ``altitude_ref`` says.
@@ -264,7 +264,7 @@ def releases(release: Release, numpar: int) -> str:
 
 
 def partoptions() -> str:
-    """Return the ``PARTOPTIONS`` file: the fields of :data:`PARTOPTIONS_ON` on, every other off."""
+    """Return the ``PARTOPTIONS`` file: the fields of ``PARTOPTIONS_ON`` on, every other off."""
     return namelist(
         "PARTOPTIONS", {name: name in PARTOPTIONS_ON for name in PARTOPTIONS_ALL}
     )

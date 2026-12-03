@@ -162,7 +162,7 @@ def release_rows(
     """
     Return where each particle of a HYSPLIT run started, from its number and its first row.
 
-    The columns are :data:`runtraj.particles.table.RELEASE_ROW_COLUMNS`. A
+    The columns are ``RELEASE_ROW_COLUMNS``. A
     column's particles are released bottom to top in ``particle`` order,
     :func:`particles_per_step` of them at each one-minute time step of the
     release (``emisshrs``), each a column of its own: particle ``k`` starts

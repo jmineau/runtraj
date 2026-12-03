@@ -166,7 +166,7 @@ class TransportConfig(BaseModel):
     )
 
     def settings(self) -> dict[str, Any]:
-        """Return what a run records of this config: every field but the :attr:`UNRECORDED` ones."""
+        """Return what a run records of this config: every field but the :attr:`~runtraj.models.TransportConfig.UNRECORDED` ones."""
         return self.model_dump(mode="json", exclude=set(self.UNRECORDED))
 
     def realizations(self, n: int) -> list[Self]:
@@ -203,7 +203,7 @@ class MetConfig(BaseModel):
     downloaded, and ARL files when the met is read at the particles. A met
     of files overrides the ones its files need.
 
-    Every met has :attr:`label`, which a run records beside :meth:`settings`
+    Every met has ``label``, which a run records beside :meth:`settings`
     when it is set (:attr:`runtraj.variant.Variant.met_settings`).
     """
 
@@ -230,7 +230,7 @@ class MetConfig(BaseModel):
         Never where its files are kept or how they are named, so that moving
         them changes no settings folder. Plain values (mappings, lists,
         strings, numbers). HYSPLIT's are the source id in the ARL headers
-        and the crop. The run adds :attr:`label` when it is set, so a
+        and the crop. The run adds ``label`` when it is set, so a
         subclass leaves it out.
         """
 
@@ -330,7 +330,7 @@ class TransportModel(ABC, Generic[C]):
     differently: HYSPLIT (:class:`runtraj.models.hysplit.HysplitModel`)
     overrides most, a model in Python that reads no files few. runtraj calls
     each member directly, so a misspelled one (``release_row``) is never
-    called; :func:`check_model` reports it.
+    called; :func:`~runtraj.testing.check_model` reports it.
 
     It is generic in its config: ``class MyModel(TransportModel[MyConfig])``
     gives :meth:`run` and the other members a ``MyConfig``. It is made with
@@ -363,13 +363,13 @@ class TransportModel(ABC, Generic[C]):
     #: under ``mets:`` and checks, gets and opens its files. HYSPLIT's is
     #: :class:`runtraj.models.hysplit.HysplitMetConfig`.
     met_config_class: type[MetConfig]
-    #: Whether :meth:`run` is handed an empty directory for its files, a
+    #: Whether :meth:`~runtraj.models.TransportModel.run` is handed an empty directory for its files, a
     #: temporary one when the caller gives none. A model that writes no
     #: files sets it False, and gets ``None``.
     needs_workdir: bool = True
     #: The file in the workdir the model writes its log to, such as
     #: HYSPLIT's ``hysplit.log``, or ``None``. runtraj reads it in as the
-    #: run's log (:attr:`ModelRun.log`), or as the log of the
+    #: run's log (``log`` of :class:`~runtraj.models.ModelRun`), or as the log of the
     #: :class:`~runtraj.exceptions.SimulationError` a failed run raised.
     log_file: str | None = None
 

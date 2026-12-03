@@ -85,8 +85,8 @@ def read_particle_dat(path: str | Path, columns: Sequence[str]) -> pd.DataFrame:
 
     The ``varsiwant`` codes ``indx``, ``time``, ``long``, and ``lati``
     become the particle table's ``particle``, ``age``, ``lon``, and ``lat``
-    (:data:`PARTICLE_COLUMNS`). HYSPLIT writes ``time`` and ``samt`` in
-    minutes; they are read as seconds (:data:`MINUTE_COLUMNS`), the particle
+    (:data:`~runtraj.models.hysplit.config.PARTICLE_COLUMNS`). HYSPLIT writes ``time`` and ``samt`` in
+    minutes; they are read as seconds (``MINUTE_COLUMNS``), the particle
     table's one time unit.
 
     Parameters
