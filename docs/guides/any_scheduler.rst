@@ -2,7 +2,7 @@ On Any Scheduler
 ================
 
 runtraj submits a project to Slurm (:doc:`slurm`), PBS (:doc:`pbs`) and
-Kubernetes (:doc:`containers`) itself. Any other scheduler that can start
+Kubernetes (:doc:`kubernetes`) itself. Any other scheduler that can start
 one command many times, each with its own number, can run a project too:
 LSF, HTCondor, a cloud batch service, or GNU parallel on one big machine.
 Each start runs one task, and the tasks need nothing from each other.
@@ -110,7 +110,7 @@ with 3, and ``-Q "3"`` puts it back in the queue to finish its share. The
 A Kubernetes indexed Job
 ------------------------
 
-``runtraj submit`` makes the Job for you (:doc:`containers`); one you
+``runtraj submit`` makes the Job for you (:doc:`kubernetes`); one you
 write yourself looks like this. An indexed Job gives each pod its index in
 ``JOB_COMPLETION_INDEX``, which is the task number:
 

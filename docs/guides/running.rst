@@ -24,7 +24,7 @@ minutes there, and move it to Slurm once the results look right.
    * - :doc:`pbs`
      - Your HPC cluster uses PBS Pro or OpenPBS.
      - An ``execution`` section with your queue and account
-   * - :doc:`containers`
+   * - :doc:`kubernetes`
      - You run many containers at once, such as a Kubernetes Job.
      - A volume the containers share, and ``runtraj run --task``
    * - :doc:`any_scheduler`
@@ -242,7 +242,7 @@ Commands
 
 ``runtraj submit <project>``
    Submit the unfinished simulations as a job array, and return as soon as
-   it is submitted (:doc:`slurm`, :doc:`pbs`, :doc:`containers`). It goes to the scheduler ``--backend``
+   it is submitted (:doc:`slurm`, :doc:`pbs`, :doc:`kubernetes`). It goes to the scheduler ``--backend``
    names, or ``execution.backend`` in ``config.yaml``; with neither,
    ``submit`` is an error.
 
