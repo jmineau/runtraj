@@ -303,7 +303,7 @@ def submit_array(
 
     The cluster is the one ``sbatch`` sent the job to when it is not the
     default (``clusters`` in the Slurm options), else ``None``. When the
-    met files are got first (:func:`runtraj.execution.runner._to_fetch`), the fetch job is
+    met files are got first, the fetch job is
     submitted before the array, which waits for it, and cancelled if
     ``sbatch`` refuses the array.
     """
@@ -468,7 +468,7 @@ def wait(
     task it goes on waiting, and when it lists none the job has ended and
     this returns ``{}``, the status table saying what finished. When
     neither answers for
-    :data:`~runtraj.execution.backends.SILENT_SCHEDULER_SECONDS` it stops
+    ``SILENT_SCHEDULER_SECONDS`` it stops
     waiting with an error; the job itself runs on.
 
     Parameters
@@ -492,7 +492,7 @@ def wait(
     ------
     SchedulerError
         If neither ``sacct`` nor ``squeue`` gave an answer about the job for
-        :data:`~runtraj.execution.backends.SILENT_SCHEDULER_SECONDS`.
+        ``SILENT_SCHEDULER_SECONDS``.
     """
     answered = time.monotonic()
     states = _task_states(job_id, cluster)
@@ -524,7 +524,7 @@ def wait(
 
 class SlurmBackend(Backend):
     """
-    The ``slurm`` backend: the releases as the tasks of one Slurm job array (:func:`submit_array`).
+    The ``slurm`` backend: the releases as the tasks of one Slurm job array (:func:`~runtraj.execution.slurm.submit_array`).
 
     ``runtraj run`` waits for the array with ``sacct`` (:func:`wait`), and
     when some simulations look unfinished after it ends, lists their

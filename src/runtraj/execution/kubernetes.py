@@ -61,7 +61,7 @@ logger = logging.getLogger(__name__)
 
 #: Retries per task for a pod that exits with 3 or crashes.
 RETRIES = 3
-#: Seconds a finished Job, and its pods' logs, stay on the cluster: a week.
+#: Seconds a finished Job, and its pods' logs, stay on the cluster (a week).
 KEEP_FINISHED = 7 * 24 * 3600
 #: The label every Job and pod of a project carries, with the project's name.
 PROJECT_LABEL = "runtraj/project"
@@ -75,7 +75,7 @@ FS_GROUP = 10001
 SCRATCH_SIZE = "20Gi"
 #: The name of the container that runs ``runtraj``.
 CONTAINER = "runtraj"
-#: When a schedule's pod starts: 15 minutes past each hour, in UTC.
+#: When a schedule's pod starts, 15 minutes past each hour in UTC.
 SCHEDULE = "15 * * * *"
 #: Seconds a schedule's pod may run before its Job fails, unless
 #: ``active_deadline_seconds`` is set: a pod that hangs (a stalled download,
@@ -190,7 +190,7 @@ def _job_spec(
     Return the ``spec`` of an indexed Job whose pods run *args*.
 
     Each pod gets the resources, volumes, secrets and service account of
-    *execution*'s ``kubernetes`` block, an ``emptyDir`` at :data:`SCRATCH`
+    *execution*'s ``kubernetes`` block, an ``emptyDir`` at :data:`~runtraj.execution.config.SCRATCH`
     of at most :data:`SCRATCH_SIZE` as its ``TMPDIR`` and one thread per
     worker (``OMP_NUM_THREADS=1``), and the settings the "restricted" Pod
     Security Standard asks for. The exit code rules are in this module's
@@ -300,7 +300,7 @@ def job_manifest(
     Its name is ``runtraj-<name>-`` and a suffix Kubernetes picks, so a
     project can be submitted again. Each pod runs :func:`pod_args`, with
     the resources, volumes, secrets and service account of *execution*'s
-    ``kubernetes`` block, an ``emptyDir`` at :data:`SCRATCH` as its
+    ``kubernetes`` block, an ``emptyDir`` at :data:`~runtraj.execution.config.SCRATCH` as its
     ``TMPDIR`` and one thread per worker (``OMP_NUM_THREADS=1``). The exit
     code rules are in this module's docstring.
 
@@ -620,7 +620,7 @@ def job_summary(job: dict[str, Any]) -> dict[str, Any]:
 
 def project_jobs(project: Project, execution: ExecutionConfig) -> list[dict[str, Any]]:
     """
-    Return the summaries of a project's Jobs on the cluster, oldest first (:func:`job_summary`).
+    Return the summaries of a project's Jobs on the cluster, oldest first (:func:`~runtraj.execution.kubernetes.job_summary`).
 
     These are the indexed Jobs of ``runtraj submit`` and the hourly Jobs of
     ``runtraj schedule``, in the namespace of *execution*'s ``kubernetes``
@@ -730,7 +730,7 @@ def submit_job(project: Project, pending: list[str], execution: ExecutionConfig)
 
 class KubernetesBackend(Backend):
     """
-    The ``kubernetes`` backend: the releases as the pods of one indexed Job (:func:`submit_job`).
+    The ``kubernetes`` backend: the releases as the pods of one indexed Job (:func:`~runtraj.execution.kubernetes.submit_job`).
 
     ``runtraj submit`` makes the Job and returns; ``runtraj status`` lists
     the project's Jobs (:func:`project_jobs`). A pod that Kubernetes

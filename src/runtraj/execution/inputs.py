@@ -174,7 +174,7 @@ def _exists(fs: fsspec.AbstractFileSystem, path: str, kind: str = "file") -> boo
 
 def pull(url: str, directory: str | Path) -> Path:
     """
-    Copy a project's inputs from *url* into *directory*, the reverse of :func:`push`.
+    Copy a project's inputs from *url* into *directory*, the reverse of :func:`~runtraj.execution.inputs.push`.
 
     A ``releases.csv`` is not required: a project run every hour has none
     until its first hour is added. ``sites.csv`` is copied when present.
@@ -357,7 +357,7 @@ def put(directory: str | Path, url: str, name: str) -> None:
 
 def get(url: str, directory: str | Path, name: str) -> bool:
     """
-    Copy one file from *url* into a project folder, the reverse of :func:`put`.
+    Copy one file from *url* into a project folder, the reverse of :func:`~runtraj.execution.inputs.put`.
 
     Returns whether *url* has the file. When it has none, the folder's own
     copy is removed, so an old copy cannot stand in for it.

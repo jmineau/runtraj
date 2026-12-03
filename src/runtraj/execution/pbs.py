@@ -227,7 +227,7 @@ def wait(job_id: str, poll: float = 30.0) -> None:
     ------
     SchedulerError
         If ``qstat`` gave no answer about the job for
-        :data:`~runtraj.execution.backends.SILENT_SCHEDULER_SECONDS`, as
+        ``SILENT_SCHEDULER_SECONDS``, as
         one that does not take ``-F json`` gives none. The job runs on.
     """
     answered = time.monotonic()
@@ -241,7 +241,7 @@ def wait(job_id: str, poll: float = 30.0) -> None:
 
 class PbsBackend(Backend):
     """
-    The ``pbs`` backend: the releases as the subjobs of one PBS job array (:func:`submit_array`).
+    The ``pbs`` backend: the releases as the subjobs of one PBS job array (:func:`~runtraj.execution.pbs.submit_array`).
 
     ``runtraj run`` waits for the array with ``qstat`` (:func:`wait`) and
     then lists the results, once more a minute later when some look

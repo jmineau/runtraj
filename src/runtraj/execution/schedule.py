@@ -46,7 +46,7 @@ from runtraj.releases import PointRelease
 
 logger = logging.getLogger(__name__)
 
-#: Hours between an hour and the tick that first adds it: the met's lag.
+#: Hours between an hour and the tick that first adds it, the met's lag.
 DELAY_HOURS = 8
 #: Hours back a tick adds, and runs again if they are not finished.
 WINDOW_HOURS = 24
