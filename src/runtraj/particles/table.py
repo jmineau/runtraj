@@ -239,7 +239,7 @@ def read_particles(
     the ``time`` column (UTC) back, from ``age``. ``age`` and ``particle`` come
     back as int32, as stored, and any float32 column as float64, whatever
     the model stored.
-    :func:`particles_metadata` reads the release and settings. The name of
+    :func:`~runtraj.particles.particles_metadata` reads the release and settings. The name of
     the transport model that made them comes back in
     ``attrs["transport_model"]``, and a HYSPLIT run's internal grid, which
     the file records, in ``attrs["internal_grid"]`` (``(nlvl, aa, bb,
@@ -372,7 +372,7 @@ def write_particles(
     metadata: dict[bytes, bytes] | None = None,
 ) -> Path | UPath:
     """
-    Write a particle table to a Parquet file that :func:`read_particles` reads alone.
+    Write a particle table to a Parquet file that :func:`~runtraj.read_particles` reads alone.
 
     ``age`` and ``particle`` are stored as int32, and ``time`` is left out
     since it is the release time plus ``age``. Float columns are stored as
@@ -380,7 +380,7 @@ def write_particles(
     the release id, so a scan of many files can tell releases apart. The
     release, the run's settings, and the met files go in the file's
     metadata, so the file reads alone, and so does ``particles.attrs["internal_grid"]``
-    when it is there (a HYSPLIT run's, :func:`read_particles`).
+    when it is there (a HYSPLIT run's, :func:`~runtraj.read_particles`).
 
     Parameters
     ----------
@@ -535,7 +535,7 @@ def add_release_heights(
         The release the particles started from.
     release_rows : callable, optional
         ``release_rows(particles, release)``, which returns a table with
-        :data:`RELEASE_ROW_COLUMNS`, one row per particle released: where it
+        ``RELEASE_ROW_COLUMNS``, one row per particle released: where it
         started, its ``height`` in the release's vertical reference. It
         holds each particle of *particles* once, and may hold particles
         released but not in *particles*. Used for a column always, and for
@@ -572,7 +572,7 @@ def _started(
     release: Release,
     release_rows: Callable[[pd.DataFrame, Release], pd.DataFrame | None] | None,
 ) -> pd.DataFrame:
-    """Return each particle's release row, with :data:`RELEASE_ROW_COLUMNS`."""
+    """Return each particle's release row, with ``RELEASE_ROW_COLUMNS``."""
     # A column's slab is its particle's number, which the model's release_rows
     # knows; a row at age = 0 is only near the height the model chose.
     if isinstance(release, ColumnRelease) and release_rows is not None:

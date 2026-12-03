@@ -102,7 +102,7 @@ def dry_deposition_survival(
     ------
     ValueError
         If a column is missing, a particle's rows are more than
-        :data:`MAX_STEP_SECONDS` apart, or *surface_layer_depth* is unset and
+        ``MAX_STEP_SECONDS`` apart, or *surface_layer_depth* is unset and
         the particles record no internal grid.
 
     Notes

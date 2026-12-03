@@ -175,7 +175,7 @@ def variogram(
 @dataclass(frozen=True)
 class VariogramFit:
     """
-    Exponential variogram ``σ² (1 − exp(−h / l))``, returned by :func:`fit_variogram`.
+    Exponential variogram ``σ² (1 − exp(−h / l))``, returned by :func:`~runtraj.meteorology.fit_variogram`.
 
     Call it with separations to evaluate the model.
 

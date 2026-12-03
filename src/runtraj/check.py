@@ -21,7 +21,7 @@ if TYPE_CHECKING:
     from runtraj.project import Project
     from runtraj.variant import Variant
 
-#: The columns of the table :func:`check_project` returns.
+#: The columns of the table :func:`~runtraj.check.check_project` returns.
 CHECK_COLUMNS = ("check", "variant", "release", "message")
 
 #: One thing found, a tuple of its check, the release it is about (``None`` when it is not about one), and what is wrong.

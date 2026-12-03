@@ -113,7 +113,7 @@ class Variant:
     @cached_property
     def met_settings(self) -> dict[str, Any]:
         """
-        What a run records of the met: its config's ``settings()``, and its ``label`` when it has one.
+        What a run records of the met, its config's ``settings()`` and its ``label`` when it has one.
 
         For HYSPLIT, the weather product and the crop. Read on first use,
         once for all the variants of a met: the product comes from the
@@ -175,7 +175,7 @@ class Variant:
         ``met`` is left out when the met's files cannot be read, and
         ``model`` keeps only its ``name`` when the model's executable cannot
         be found. What can be compared with a stored folder when
-        :attr:`run_settings` cannot be made; equal to it when it can.
+        :attr:`~runtraj.variant.Variant.run_settings` cannot be made; equal to it when it can.
         """
         try:
             met: dict[str, Any] | None = self.met_settings
@@ -200,7 +200,7 @@ class Variant:
     @cached_property
     def result_hash(self) -> str:
         """
-        Hash of :attr:`run_settings`, which finds the folder of the transport model's result.
+        Hash of :attr:`~runtraj.variant.Variant.run_settings`, which finds the folder of the transport model's result.
 
         The particles folder, or the folder of the variant's other type of
         result (:attr:`result`).
@@ -220,7 +220,7 @@ class Variant:
 
     def stage(self, name: str) -> Stage:
         """
-        Return the stage called *name*, one of :attr:`stages`.
+        Return the stage called *name*, one of ``stages``.
 
         Raises
         ------
