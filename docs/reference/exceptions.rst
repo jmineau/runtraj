@@ -39,24 +39,10 @@ A worker records a :class:`~runtraj.exceptions.SimulationError` as a failed
 simulation (:attr:`runtraj.Simulation.failure`). Its ``reason`` is a short
 name for the cause, one of :class:`~runtraj.exceptions.FailureReason` for
 every transport model, such as ``MET_COVERAGE``, ``NO_PARTICLE_DATA``, or
-``TIMEOUT``. A run that the meteorology does not cover fails as
-``MET_COVERAGE``. HYSPLIT's reasons, with what to do about each, are in the
-failure table of :doc:`hysplit`.
-
-Two reasons come from runtraj itself, for any transport model:
-
-``RELEASE_REFUSED``
-   The transport model cannot run the release, and said so in its
-   ``check_releases`` before the run; ``runtraj check`` lists it too. HYSPLIT's
-   refusals are in the failure table of :doc:`hysplit`; the usual one is a
-   multipoint release whose points share a horizontal location: use a
-   :class:`~runtraj.ColumnRelease` for a column, or one
-   :class:`~runtraj.PointRelease` per height.
-``NO_RELEASE_ROWS``
-   Where the particles of a column or multipoint release started is not
-   known: the model wrote no row at ``age = 0`` and gives no
-   ``release_rows``, or its ``release_rows`` left out a particle. A model
-   should write a release row at ``age = 0`` (:doc:`particles`).
+``TIMEOUT``. Every reason, with what to do about it, is in the failure
+table of :doc:`hysplit`. Two of them come from runtraj itself and can end a
+run of any transport model: ``RELEASE_REFUSED``, a release the model's
+``check_releases`` refused before the run, and ``NO_RELEASE_ROWS``.
 
 .. autosummary::
    :toctree: _api

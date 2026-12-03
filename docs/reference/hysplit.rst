@@ -464,6 +464,13 @@ Each reason, what happened, and what to do:
    * - ``NO_TRAJECTORIES_DATA``
      - A trajectory run wrote no ``tdump`` file, or one with no row. Read
        the log.
+   * - ``NO_RELEASE_ROWS``
+     - Where the particles of a column or multipoint release started is
+       not known. HYSPLIT writes no row at ``age = 0``, so runtraj works it
+       out (:func:`~runtraj.models.hysplit.releases.release_rows`), and a
+       particle it cannot place fails the run; the message says why.
+       Another transport model fails this way when it writes no row at
+       ``age = 0`` and gives no ``release_rows`` (:doc:`particles`).
    * - ``FORTRAN_RUNTIME_ERROR``
      - HYSPLIT stopped with a Fortran error, which the message names. Read
        the log and the kept workdir's ``MESSAGE`` file.
