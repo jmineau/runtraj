@@ -237,7 +237,7 @@ def test_nearest_level_matches_the_distance_matrix(levels):
     coords = np.asarray(levels)
     with np.errstate(invalid="ignore"):
         expected = np.abs(coords[None, :] - z[:, None]).argmin(axis=1)
-    got = sampling._nearest_level(xr.DataArray(coords, dims="lev"), z)
+    got = sampling.field._nearest_level(xr.DataArray(coords, dims="lev"), z)
     assert got.tolist() == expected.tolist()
 
 
@@ -439,10 +439,10 @@ def test_sample_met_is_nan_below_the_ground_and_off_the_grid(tmp_path):
 
 def test_sample_mets_default_top_is_a_runs_default_top():
     """runtraj.sampling does not import HYSPLIT's package, so a test keeps the two equal."""
-    assert HysplitConfig.model_fields["z_top"].default == sampling._DEFAULT_Z_TOP
+    assert HysplitConfig.model_fields["z_top"].default == sampling.met._DEFAULT_Z_TOP
 
 
-@pytest.mark.parametrize("z_top", [sampling._DEFAULT_Z_TOP, 10000.0, None])
+@pytest.mark.parametrize("z_top", [sampling.met._DEFAULT_Z_TOP, 10000.0, None])
 def test_a_terrain_following_file_is_read_with_the_runs_top(tmp_path, z_top):
     met = _met_file(tmp_path / "met.arl")
     particles = _particles_at([_T0], [100.0])
@@ -621,7 +621,7 @@ def _richardson_column(heat: float, theta_top: float | None = None):
     lowest level (10 m) is g (θ − θ₁)(z − 10) / (θ₁ · 25), which passes 0.25
     at about 1019 m.
     """
-    from runtraj.sampling import _richardson_mixed_layer
+    from runtraj.sampling.mixed_layer import _richardson_mixed_layer
 
     zz = np.arange(10.0, 3001.0, 10.0)[None, :]
     theta = 300.0 + 0.01 * np.clip(zz - 1000.0, 0.0, None)
@@ -706,7 +706,7 @@ def _flexpart_inputs(heat: float, lapse_above: float = 0.0, below_ground: bool =
 
 
 def _flexpart_column(heat: float, lapse_above: float = 0.0, below_ground: bool = False):
-    from runtraj.sampling import _flexpart_mixed_layer
+    from runtraj.sampling.mixed_layer import _flexpart_mixed_layer
 
     return _flexpart_mixed_layer(*_flexpart_inputs(heat, lapse_above, below_ground))
 
@@ -732,7 +732,7 @@ def test_flexpart_mixed_layer_without_a_top_is_nan():
 
 
 def test_flexpart_mixed_layer_is_at_least_100_m():
-    from runtraj.sampling import _flexpart_mixed_layer
+    from runtraj.sampling.mixed_layer import _flexpart_mixed_layer
 
     # Stable from the first level: the top is in the lowest layer.
     pres = np.array([[99000.0, 98000.0, 97000.0]])
@@ -757,7 +757,7 @@ def test_flexpart_mixed_layer_is_at_least_100_m():
 
 
 def test_temperature_mixed_layer_is_the_highest_level_within_2_k_of_the_lowest():
-    from runtraj.sampling import _temperature_mixed_layer
+    from runtraj.sampling.mixed_layer import _temperature_mixed_layer
 
     zz = np.array([[10.0, 100.0, 500.0, 900.0, 1500.0]])
     theta = np.array([[301.0, 300.0, 301.5, 302.5, 305.0]])
@@ -773,7 +773,7 @@ def test_grid_points_read_are_the_nearest_or_the_four_around(
     tmp_path, around, expected
 ):
     """FLEXPART takes the greatest height of the four grid points around a particle."""
-    from runtraj.sampling import _grid_points_read
+    from runtraj.sampling.mixed_layer import _grid_points_read
 
     met = arlmet.open_dataset(_met_file(tmp_path / "met.arl"))
     t = np.array([_T0.to_datetime64()])
@@ -849,12 +849,12 @@ def _flexpart_through_sampling(source: str, shtf: float) -> np.ndarray:
     )
     columns = pd.DataFrame({"lon": [25.5], "lat": [-5.0], "time": [_T0]})
     with patch("arlmet.sample_points", sample_points):
-        return sampling._flexpart_columns([], columns, header, "PRES")
+        return sampling.mixed_layer._flexpart_columns([], columns, header, "PRES")
 
 
 def test_flexpart_columns_give_the_met_in_pascals_to_the_mixed_layer():
     """A dropped ``100 *`` on the pressures moves the height by hundreds of meters."""
-    expected = sampling._flexpart_mixed_layer(*_flexpart_inputs(200.0))
+    expected = sampling.mixed_layer._flexpart_mixed_layer(*_flexpart_inputs(200.0))
 
     np.testing.assert_allclose(_flexpart_through_sampling("TEST", 200.0), expected)
     assert np.isfinite(expected).all()
@@ -862,7 +862,7 @@ def test_flexpart_columns_give_the_met_in_pascals_to_the_mixed_layer():
 
 def test_flexpart_columns_flip_the_heat_flux_of_a_nam_met():
     """NAM's flux is positive downward: -200 there is the 200 of the unstable column above."""
-    expected = sampling._flexpart_mixed_layer(*_flexpart_inputs(200.0))
+    expected = sampling.mixed_layer._flexpart_mixed_layer(*_flexpart_inputs(200.0))
 
     np.testing.assert_allclose(_flexpart_through_sampling("ETA", -200.0), expected)
 
@@ -889,8 +889,8 @@ def test_calc_pbl_height_takes_the_friction_velocity_from_the_momentum_fluxes(tm
         seen.update(density=density, ustar=ustar, ks=ks)
         return real(zz, theta, uu, vv, density, ustar, heat, ks)
 
-    real = sampling._richardson_mixed_layer
-    with patch.object(sampling, "_richardson_mixed_layer", spy):
+    real = sampling.mixed_layer._richardson_mixed_layer
+    with patch.object(sampling.mixed_layer, "_richardson_mixed_layer", spy):
         sampling.calc_pbl_height(_particles_at([_T0], [100.0]), [met])
 
     # The density of the lowest level above the first; UMOF = VMOF, so the

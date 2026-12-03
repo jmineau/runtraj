@@ -15,7 +15,8 @@ import pandas as pd
 import xarray as xr
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from runtraj.sampling import _utc, sample_field, vertical_dim
+from runtraj.sampling import sample_field, vertical_dim
+from runtraj.sampling.field import _utc
 from runtraj.transforms._common import weigh
 from runtraj.transforms.lifetime import survival
 
