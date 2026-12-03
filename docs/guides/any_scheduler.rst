@@ -107,6 +107,66 @@ with 3, and ``-Q "3"`` puts it back in the queue to finish its share. The
    [ "$code" -gt 128 ] && { wait "$pid"; code=$?; }
    exit "$code"
 
+A Kubernetes indexed Job
+------------------------
+
+``runtraj submit`` makes the Job for you (:doc:`containers`); one you
+write yourself looks like this. An indexed Job gives each pod its index in
+``JOB_COMPLETION_INDEX``, which is the task number:
+
+.. code-block:: yaml
+
+   apiVersion: batch/v1
+   kind: Job
+   metadata:
+     name: runtraj-my-project
+   spec:
+     completionMode: Indexed
+     completions: 20          # N, the number of tasks
+     parallelism: 20          # pods running at once
+     backoffLimit: 6
+     template:
+       spec:
+         restartPolicy: Never
+         containers:
+           - name: runtraj
+             image: my-registry/runtraj:latest   # any image with runtraj
+             command: ["sh", "-c"]
+             args: ["exec runtraj run /project --task $JOB_COMPLETION_INDEX/20 --cpus 4"]
+             env:
+               - name: RUNTRAJ_COMPUTE_ROOT
+                 value: /scratch
+             resources:
+               requests:
+                 cpu: "4"
+                 memory: 8Gi
+             volumeMounts:
+               - {name: project, mountPath: /project}
+               - {name: met, mountPath: /met, readOnly: true}
+               - {name: scratch, mountPath: /scratch}
+         volumes:
+           - name: project
+             persistentVolumeClaim: {claimName: runtraj-project}
+           - name: met
+             persistentVolumeClaim: {claimName: hrrr-arl}
+           - name: scratch
+             emptyDir: {}
+
+The met ``directory`` in ``config.yaml`` must be the path inside the
+container (``/met`` here). ``completions`` and the ``N`` in ``--task`` must
+match. ``--cpus 4`` runs four releases at once in each pod. ``exec`` makes
+``runtraj`` the process that receives Kubernetes' stop signal, so a stopped
+pod stops its runs cleanly and exits with code 3, within a few seconds of
+the signal and so inside Kubernetes' default 30 s grace period. That holds
+for ``--cpus`` above 1 too: the pod's workers and HYSPLIT runs stop with it.
+
+Each pod's exit code says whether to retry it (`Exit codes`_): a
+``podFailurePolicy`` that retries on 3 and fails the task on 1 and 4
+follows from that table. When the Job is done, ``runtraj status /project``
+counts the finished and failed simulations of the whole project. ``runtraj status /project --json``
+gives the same counts, per state and variant, as JSON for the program
+that drives the Job.
+
 A scheduler you use often
 -------------------------
 

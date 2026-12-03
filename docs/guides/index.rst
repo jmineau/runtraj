@@ -19,14 +19,15 @@ word in the :doc:`../getting_started/glossary`.
 
 **Running**
 
-- :doc:`running`: run on your computer, and the commands
+- :doc:`running`: run on your computer, get the met files once, and the
+  commands
 - :doc:`checking`: find problems before a run, see where each simulation
   stands, and find out why one failed
 - :doc:`slurm`: run thousands of simulations on an HPC cluster
 - :doc:`pbs`: the same on a PBS Pro or OpenPBS cluster
 - :doc:`containers`: run with Kubernetes
 - :doc:`any_scheduler`: run on any other scheduler (LSF, HTCondor, GNU
-  parallel), and what each task's exit code means
+  parallel, a Kubernetes Job you write), and what each task's exit code means
 - :doc:`kubernetes_setup`: the image, a cluster and a bucket for Kubernetes,
   on your computer or on Google Cloud
 

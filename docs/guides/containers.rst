@@ -3,9 +3,10 @@ In Containers (Kubernetes)
 
 A project can run in many containers at once, such as the pods of a
 Kubernetes Job, without Slurm. ``runtraj submit`` makes that Job for you
-(:ref:`kubernetes-submit`); the rest of this page is what each pod does,
-for a Job you write yourself or another scheduler. :doc:`kubernetes_setup`
-makes the image, the cluster and the bucket.
+(:ref:`kubernetes-submit`), and runs a project every hour
+(:ref:`kubernetes-schedule`); a Job you write yourself is in
+:doc:`any_scheduler`. :doc:`kubernetes_setup` makes the image, the cluster
+and the bucket.
 
 Each container runs one share of the releases, ``runtraj run /project
 --task 3/20``, as a task on any scheduler does (:doc:`any_scheduler`:
@@ -107,7 +108,7 @@ A Job runs every unfinished release of the project and skips the complete
 ones, so ``runtraj submit`` on Kubernetes takes no ``--releases`` and no
 ``--no-skip``. With a met that downloads, set ``fetch: true`` in the
 block when the pods share the met volume, so the files are downloaded once
-(:ref:`fetch-once`).
+(:ref:`kubernetes-fetch`).
 Afterwards ``runtraj status`` counts the project's simulations, as for any
 run, and lists the project's Jobs on the cluster ``kubectl`` points at:
 
@@ -198,17 +199,15 @@ named for the project and where its inputs are. The manifest is kept in
 ``kubectl delete cronjob <name>`` stops the schedule. ``runtraj status``
 lists each hour's Job with the others.
 
-.. _fetch-once:
+.. _kubernetes-fetch:
 
 Fetching the meteorology once
 -----------------------------
 
-With ``download`` set, a run downloads the met files its hours need into the
-met ``directory``. 50 pods whose releases fall on the same days, started
-together, each download and crop the same files, even when they share the
-met directory on one volume: none finds a file another is still getting.
-
-On Kubernetes, put the met ``directory`` on a volume every pod mounts
+50 pods whose releases fall on the same days, started together, each
+download and crop the same files, even when they share the met directory on
+one volume: none finds a file another is still getting (:ref:`fetch-once`).
+Put the met ``directory`` on a volume every pod mounts
 (read-write, such as a ``ReadWriteMany`` claim) and set ``fetch``:
 
 .. code-block:: yaml
@@ -234,111 +233,3 @@ note when it makes the next Job. The lock is rewritten every minute while
 it is held, so a long download keeps it. Pods with their own met directories gain nothing from waiting, so
 leave ``fetch`` off for them. With no met that downloads, the pods get no
 ``--fetch``.
-
-``runtraj submit`` does the same for you on Slurm, with one fetch job
-before the array (:ref:`slurm-fetch`). Anywhere else, ``runtraj fetch``
-gets the files once, before the tasks start:
-
-.. code-block:: bash
-
-   runtraj fetch /project
-
-For each met it gets the files that cover the time of every simulation that
-has yet to run, cropped to the met's subgrid. They are the files ``runtraj
-run`` would ask for, so a run that follows finds them all and downloads
-nothing. Run it on one pod, with the met ``directory`` on the volume the
-Job's pods then mount. Simulations that are finished need no met and are
-left out; ``--output`` is as for ``runtraj run``, so it reads the same
-results.
-
-A met without ``download`` is only checked: ``runtraj fetch`` reports the
-files it lacks, as ``runtraj check`` does, and does not make them.
-
-It exits with:
-
-- 0 when every file is there
-- 1 when the archive does not have some files; it prints the times of the
-  runs that need them
-- 2 when the command line is wrong or a met directory cannot be read
-- 3 when it was stopped (Ctrl-C, or the SIGTERM that Kubernetes and Slurm
-  send), or the archive was busy or could not be reached, which a retry may
-  get past
-- 4 for any other unexpected error (:ref:`exit-codes`)
-
-Run it again to get the missing files or to finish after a stop: the files
-it got are kept. A stop removes the file being downloaded. A process killed
-with SIGKILL, which cannot be caught, leaves a hidden
-``.<name>.<random>.partial`` file in the met directory; delete it.
-
-Fetches can overlap. Several ``runtraj fetch`` processes, or a fetch beside
-runs, can share one met directory: each file is written under a temporary
-name and renamed into place when it is whole, so no one reads half a file.
-Two that start the same file both download it, and the second to finish
-replaces the first with the same contents.
-
-In Python, ``project.fetch()`` does the same and returns the files, one row
-each, with the times it could not get files for.
-
-A Kubernetes indexed Job
-------------------------
-
-An indexed Job gives each pod its index in ``JOB_COMPLETION_INDEX``, which
-is the task number:
-
-.. code-block:: yaml
-
-   apiVersion: batch/v1
-   kind: Job
-   metadata:
-     name: runtraj-my-project
-   spec:
-     completionMode: Indexed
-     completions: 20          # N, the number of tasks
-     parallelism: 20          # pods running at once
-     backoffLimit: 6
-     template:
-       spec:
-         restartPolicy: Never
-         containers:
-           - name: runtraj
-             image: my-registry/runtraj:latest   # any image with runtraj
-             command: ["sh", "-c"]
-             args: ["exec runtraj run /project --task $JOB_COMPLETION_INDEX/20 --cpus 4"]
-             env:
-               - name: RUNTRAJ_COMPUTE_ROOT
-                 value: /scratch
-             resources:
-               requests:
-                 cpu: "4"
-                 memory: 8Gi
-             volumeMounts:
-               - {name: project, mountPath: /project}
-               - {name: met, mountPath: /met, readOnly: true}
-               - {name: scratch, mountPath: /scratch}
-         volumes:
-           - name: project
-             persistentVolumeClaim: {claimName: runtraj-project}
-           - name: met
-             persistentVolumeClaim: {claimName: hrrr-arl}
-           - name: scratch
-             emptyDir: {}
-
-The met ``directory`` in ``config.yaml`` must be the path inside the
-container (``/met`` here). ``completions`` and the ``N`` in ``--task`` must
-match. ``--cpus 4`` runs four releases at once in each pod. ``exec`` makes
-``runtraj`` the process that receives Kubernetes' stop signal, so a stopped
-pod stops its runs cleanly and exits with code 3, within a few seconds of
-the signal and so inside Kubernetes' default 30 s grace period. That holds
-for ``--cpus`` above 1 too: the pod's workers and HYSPLIT runs stop with it.
-
-Exit codes
-----------
-
-Each pod's exit code says whether to retry it (:ref:`exit-codes`). For a
-Kubernetes indexed Job, a ``podFailurePolicy`` that retries on 3 and fails
-the task on 1 and 4 follows from that table.
-
-When the Job is done, ``runtraj status /project`` counts the finished and
-failed simulations of the whole project. ``runtraj status /project --json``
-gives the same counts, per state and variant, as JSON for the program
-that drives the Job.
