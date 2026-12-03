@@ -25,10 +25,6 @@ All notable changes to runtraj are listed here. The format follows
 
 - A Ctrl-C or SIGTERM that came just as HYSPLIT or FLEXPART started could end the worker and leave the model running on to the end. The stop now waits until the model has started, then ends it.
 
-### Fixed
-
-- A Ctrl-C or SIGTERM that came just as HYSPLIT or FLEXPART started could end the worker and leave the model running on to the end. The stop now waits until the model has started, then ends it.
-
 ## [0.1.0a8] - 2026-11-29
 
 ### Changed
