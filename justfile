@@ -42,9 +42,9 @@ imports:
 docstr:
     uv run docstr-coverage src/runtraj --skip-magic --skip-init --fail-under 95
 
-# Run the unit tests in parallel (up to 8 workers; `-n 0` for serial)
+# Run the unit tests in parallel (up to 8 workers, idle ones steal queued tests so a few slow tests do not pile up on one worker; `-n 0` for serial)
 test *args:
-    uv run pytest -n auto --maxprocesses=8 -m "{{ unit }}" "$@"
+    uv run pytest -n auto --maxprocesses=8 --dist worksteal -m "{{ unit }}" "$@"
 
 # The integration tests on the runs recorded on HYSPLIT VERSION (tests/recorded/hysplit/): no HYSPLIT needed, only the test met files
 test-replay version *args:
