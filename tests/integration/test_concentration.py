@@ -8,7 +8,7 @@ import pytest
 from runtraj import MultiPointRelease, PointRelease, Project
 from runtraj.models import run_model
 from runtraj.models.hysplit import HysplitConfig
-from runtraj.models.hysplit.driver import PARTICLE_FILE
+from runtraj.models.hysplit.particle import PARTICLE_FILE
 from tests.fixtures.platform import require
 
 from ..conftest import integration

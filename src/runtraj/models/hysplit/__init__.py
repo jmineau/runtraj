@@ -1,20 +1,14 @@
 """HYSPLIT, the transport model: its config and its met config, writing its input files, running ``hycs_std`` or ``hyts_std``, and reading what it writes."""
 
+from .build import data_tables, find_hycs_std, find_program
 from .cdump import read_cdump
 from .config import ConcentrationGrid, Conversion, HysplitConfig, Pollutant
 from .control import ControlFile
-from .driver import (
-    data_tables,
-    find_hycs_std,
-    find_program,
-    read_particle_dat,
-    run_hycs_std,
-    run_hyts_std,
-    write_inputs,
-)
+from .driver import run_hycs_std, run_hyts_std, write_inputs
 from .met import HysplitMetConfig, Met
 from .model import HysplitModel
 from .namelist import read_namelist
+from .particle import read_particle_dat
 from .tdump import read_tdump
 
 __all__ = [

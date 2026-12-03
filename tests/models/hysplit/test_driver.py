@@ -16,24 +16,29 @@ from runtraj.models import run_model
 from runtraj.models.hysplit import (
     HysplitConfig,
     HysplitModel,
+    build,
     driver,
+    find_hycs_std,
     model,
+    particle,
     read_particle_dat,
     write_inputs,
 )
+from runtraj.models.hysplit.build import version_at_least
 from runtraj.models.hysplit.config import FIXED_SETUP, HYSPLIT_VARSIWANT
 from runtraj.models.hysplit.control import ControlFile
 from runtraj.models.hysplit.driver import (
+    setup_entries,
+    setup_seed,
+    winderrtf,
+    zicontroltf,
+    ziscale_factors,
+)
+from runtraj.models.hysplit.particle import (
     MET_STOP_CELLS,
     PARTICLE_FILE,
     cells_from_edge,
     check_met_stop,
-    setup_entries,
-    setup_seed,
-    version_at_least,
-    winderrtf,
-    zicontroltf,
-    ziscale_factors,
 )
 from runtraj.models.run import _release_points
 from tests.fixtures.platform import not_on_windows
@@ -1421,10 +1426,8 @@ def test_directory_comes_before_path(tmp_path, monkeypatch):
     build = _fake_build(tmp_path / "hysplit")
     elsewhere = _fake_build(tmp_path / "elsewhere")
     monkeypatch.setenv("PATH", str(elsewhere / "exec"))
-    assert driver.find_hycs_std(build) == program_path(build / "exec")
-    assert (
-        driver.find_hycs_std().resolve() == program_path(elsewhere / "exec").resolve()
-    )
+    assert find_hycs_std(build) == program_path(build / "exec")
+    assert find_hycs_std().resolve() == program_path(elsewhere / "exec").resolve()
 
 
 def test_without_directory_or_hycs_std_on_path_says_what_to_set(
@@ -1577,7 +1580,9 @@ def test_setup_cfg_maxpar_follows_the_releases_locations(
         (column_release, 10),
         (multipoint_release, 12),
     ]:
-        assert driver.release_locations(release.coords()) == (3 if maxpar == 12 else 1)
+        assert particle.release_locations(release.coords()) == (
+            3 if maxpar == 12 else 1
+        )
         assert f"maxpar={maxpar}," in _setup_cfg(tmp_path / release.kind, release)
     set_maxpar = _config(maxpar=10)
     assert "maxpar=10," in _setup_cfg(tmp_path / "set", multipoint_release, set_maxpar)
@@ -1823,20 +1828,21 @@ def test_the_driver_names_only_real_settings_outside_setup_cfg():
 
 # -- Windows -------------------------------------------------------------------
 # These run on every platform: a stand-in for ``sys`` says it is Windows to the
-# driver only, so the Linux and macOS jobs test what the Windows job runs.
+# driver and the build finder only, so the Linux and macOS jobs test what the Windows job runs.
 
 
 def _windows(monkeypatch) -> None:
-    """Make the driver, and only the driver, see Windows."""
-    monkeypatch.setattr(driver, "sys", SimpleNamespace(platform="win32"))
+    """Make the driver and the build finder, and only them, see Windows."""
+    for module in (build, driver):
+        monkeypatch.setattr(module, "sys", SimpleNamespace(platform="win32"))
     monkeypatch.setenv("PATHEXT", ".COM;.EXE;.BAT;.CMD")
 
 
 def test_on_windows_a_program_is_found_by_its_extension(tmp_path, monkeypatch):
     _windows(monkeypatch)
     (tmp_path / "hycs_std.exe").write_text("")
-    assert driver.program_file(tmp_path, "hycs_std") == tmp_path / "hycs_std.exe"
-    assert driver.program_file(tmp_path, "hyts_std") == tmp_path / "hyts_std"
+    assert build.program_file(tmp_path, "hycs_std") == tmp_path / "hycs_std.exe"
+    assert build.program_file(tmp_path, "hyts_std") == tmp_path / "hyts_std"
 
 
 @not_on_windows("the test renames the stand-in program to a .exe")
@@ -1844,10 +1850,10 @@ def test_on_windows_a_hysplit_folder_holds_hycs_std_exe(tmp_path, monkeypatch):
     build = make_hysplit_dir(tmp_path / "hysplit")
     (build / "exec" / "hycs_std").rename(build / "exec" / "hycs_std.exe")
     _windows(monkeypatch)
-    assert driver.find_hycs_std(build) == build / "exec" / "hycs_std.exe"
+    assert find_hycs_std(build) == build / "exec" / "hycs_std.exe"
     (build / "exec" / "hycs_std.exe").unlink()
     with pytest.raises(ProgramNotFoundError, match="No exec/hycs_std in"):
-        driver.find_hycs_std(build)
+        find_hycs_std(build)
 
 
 @not_on_windows("the test renames the stand-in program to a .exe")

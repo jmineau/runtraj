@@ -10,7 +10,7 @@ from runtraj.exceptions import FailureReason
 #: ran out. HYSPLIT writes only the first such warning of a run. It writes
 #: ``off spatial domain of all grids`` when every particle left the met's
 #: domain, which is not a failure, and also when the met ran out, so that
-#: line tells nothing; ``check_met_stop`` in the driver reads where the
+#: line tells nothing; ``check_met_stop`` (``particle.py``) reads where the
 #: particles stopped instead.
 FAILURE_PHRASES: dict[str, FailureReason] = {
     "start point not within (x,y,t) any data file": FailureReason.MET_COVERAGE,

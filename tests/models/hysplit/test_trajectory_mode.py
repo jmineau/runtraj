@@ -20,11 +20,12 @@ from runtraj.models.hysplit import (
     read_tdump,
     write_inputs,
 )
+from runtraj.models.hysplit.build import find_program
 from runtraj.models.hysplit.config import (
     TRAJECTORY_ONLY_SETTINGS,
     TRAJECTORY_SETTINGS,
 )
-from runtraj.models.hysplit.driver import find_program, setup_entries
+from runtraj.models.hysplit.driver import setup_entries
 from runtraj.models.hysplit.model import _read_trajectories
 from tests.fixtures.factories import (
     blocks,

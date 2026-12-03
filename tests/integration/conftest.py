@@ -23,12 +23,9 @@ from runtraj.models.hysplit import (
     run_hycs_std,
     write_inputs,
 )
-from runtraj.models.hysplit.driver import (
-    PARTICLE_FILE,
-    SETUP_FILE,
-    hysplit_version,
-    version_at_least,
-)
+from runtraj.models.hysplit.build import hysplit_version, version_at_least
+from runtraj.models.hysplit.driver import SETUP_FILE
+from runtraj.models.hysplit.particle import PARTICLE_FILE
 from runtraj.releases import ColumnRelease, MultiPointRelease, PointRelease, Release
 from tests.fixtures.factories import blocks, make_met_config
 

@@ -16,7 +16,7 @@ import numpy as np
 import pytest
 
 from runtraj.models.hysplit import HysplitConfig
-from runtraj.models.hysplit.driver import hysplit_version
+from runtraj.models.hysplit.build import hysplit_version
 from runtraj.releases import MultiPointRelease, PointRelease
 
 from ..conftest import integration

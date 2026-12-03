@@ -12,7 +12,7 @@ from runtraj import MultiPointRelease, PointRelease, Project
 from runtraj.exceptions import SimulationError
 from runtraj.models import run_model
 from runtraj.models.hysplit import HysplitConfig, HysplitModel, read_tdump
-from runtraj.models.hysplit.driver import TRAJECTORY_FULL_HOURS, version_at_least
+from runtraj.models.hysplit.build import TRAJECTORY_FULL_HOURS, version_at_least
 
 from ..conftest import integration
 from .conftest import reference_met

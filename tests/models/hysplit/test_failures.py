@@ -2,8 +2,8 @@
 
 import pytest
 
-from runtraj.models.hysplit.driver import PARTICLE_FILE
 from runtraj.models.hysplit.failures import failure_in
+from runtraj.models.hysplit.particle import PARTICLE_FILE
 
 
 @pytest.mark.parametrize(

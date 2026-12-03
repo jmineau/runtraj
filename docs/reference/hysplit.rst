@@ -121,7 +121,7 @@ the input files of a run. A project run then adds the release heights
        run_hycs_std,
        write_inputs,
    )
-   from runtraj.models.hysplit.driver import PARTICLE_FILE
+   from runtraj.models.hysplit.particle import PARTICLE_FILE
 
    config = HysplitConfig(n_hours=-24, numpar=200)
    write_inputs(

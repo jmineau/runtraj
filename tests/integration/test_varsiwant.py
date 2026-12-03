@@ -13,11 +13,8 @@ from typing import get_args
 
 from runtraj.models import run_model
 from runtraj.models.hysplit import HysplitConfig, HysplitModel
-from runtraj.models.hysplit.driver import (
-    DSWF_FILLED,
-    PARTICLE_COLUMNS,
-    version_at_least,
-)
+from runtraj.models.hysplit.build import DSWF_FILLED, version_at_least
+from runtraj.models.hysplit.config import PARTICLE_COLUMNS
 from runtraj.releases import PointRelease
 
 from ..conftest import integration
