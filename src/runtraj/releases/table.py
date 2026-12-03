@@ -23,6 +23,7 @@ from .models import (
     MultiPointRelease,
     PointRelease,
     Release,
+    VerticalReference,
     _column_location,
     _multipoint_locations,
     _parse_time_text,
@@ -344,7 +345,7 @@ def _times(column: pd.Series, fail: Callable[[np.ndarray, str], None]) -> pd.Ser
 def _build(
     kind: str,
     time: dt.datetime,
-    altitude_ref: str,
+    altitude_ref: VerticalReference,
     attrs: dict[str, Any],
     lon: np.ndarray,
     lat: np.ndarray,
@@ -356,13 +357,14 @@ def _build(
     The rows passed :func:`release_rows`, which runs every check a release
     runs, so the release is built without running them again.
     """
-    common = {"time": time, "altitude_ref": altitude_ref, "attrs": attrs}
     if kind == "point":
         return PointRelease.model_construct(
             longitude=float(lon[0]),
             latitude=float(lat[0]),
             altitude=float(alt[0]),
-            **common,
+            time=time,
+            altitude_ref=altitude_ref,
+            attrs=attrs,
         )
     if kind == "column":
         return ColumnRelease.model_construct(
@@ -370,13 +372,17 @@ def _build(
             latitude=float(lat[0]),
             bottom=float(alt.min()),
             top=float(alt.max()),
-            **common,
+            time=time,
+            altitude_ref=altitude_ref,
+            attrs=attrs,
         )
     return MultiPointRelease.model_construct(
         longitudes=tuple(lon.tolist()),
         latitudes=tuple(lat.tolist()),
         altitudes=tuple(alt.tolist()),
-        **common,
+        time=time,
+        altitude_ref=altitude_ref,
+        attrs=attrs,
     )
 
 
@@ -411,7 +417,7 @@ def releases_from_rows(rows: pd.DataFrame) -> list[Release]:
             _build(
                 str(kind[i]),
                 times[i],
-                str(ref[i]),
+                "msl" if ref[i] == "msl" else "agl",  # the rows are checked: agl or msl
                 attrs,
                 lon[idx],
                 lat[idx],
