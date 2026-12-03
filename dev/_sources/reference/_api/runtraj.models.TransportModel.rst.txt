@@ -23,6 +23,7 @@ Attributes
    :nosignatures:
 
    ~TransportModel.config_class
+   ~TransportModel.log_file
    ~TransportModel.met_config_class
    ~TransportModel.name
    ~TransportModel.needs_workdir

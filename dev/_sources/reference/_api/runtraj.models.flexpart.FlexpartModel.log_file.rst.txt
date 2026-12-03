@@ -1,0 +1,6 @@
+runtraj.models.flexpart.FlexpartModel.log\_file
+===============================================
+
+.. currentmodule:: runtraj.models.flexpart
+
+.. autoattribute:: FlexpartModel.log_file

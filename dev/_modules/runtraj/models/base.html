@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=cd01b70e"></script>
+    <script src="../../../_static/documentation_options.js?v=c1c59ab3"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev21+g8039074b8" />
+  <meta name="docsearch:version" content="0.1.0a9.dev23+ga31a99455" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -807,9 +807,15 @@
     <span class="c1">#: under ``mets:`` and checks, gets and opens its files. HYSPLIT's is</span>
     <span class="c1">#: :class:`runtraj.models.hysplit.HysplitMetConfig`.</span>
     <span class="n">met_config_class</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">MetConfig</span><span class="p">]</span>
-    <span class="c1">#: Whether :meth:`run` is handed an empty directory for its files. A</span>
-    <span class="c1">#: model that writes no files sets it False, and gets ``None``.</span>
+    <span class="c1">#: Whether :meth:`run` is handed an empty directory for its files, a</span>
+    <span class="c1">#: temporary one when the caller gives none. A model that writes no</span>
+    <span class="c1">#: files sets it False, and gets ``None``.</span>
     <span class="n">needs_workdir</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="c1">#: The file in the workdir the model writes its log to, such as</span>
+    <span class="c1">#: HYSPLIT's ``hysplit.log``, or ``None``. runtraj reads it in as the</span>
+    <span class="c1">#: run's log (:attr:`ModelRun.log`), or as the log of the</span>
+    <span class="c1">#: :class:`~runtraj.exceptions.SimulationError` a failed run raised.</span>
+    <span class="n">log_file</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 
 <div class="viewcode-block" id="TransportModel.run">
 <a class="viewcode-back" href="../../../reference/_api/runtraj.models.TransportModel.run.html#runtraj.models.TransportModel.run">[docs]</a>
@@ -842,8 +848,9 @@
 <span class="sd">            The time the run covers, ``(start, end)`` in time order</span>
 <span class="sd">            (:func:`runtraj.meteorology.run_window`).</span>
 <span class="sd">        workdir : Path, optional</span>
-<span class="sd">            An empty directory for the run's files, kept when the run fails.</span>
-<span class="sd">            ``None`` for a model that does not need one (:attr:`needs_workdir`).</span>
+<span class="sd">            An empty directory for the run's files, kept when the run fails,</span>
+<span class="sd">            or a temporary one. ``None`` for a model that does not need one</span>
+<span class="sd">            (:attr:`needs_workdir`).</span>
 <span class="sd">        timeout : int, optional</span>
 <span class="sd">            Time limit in seconds, for a model that runs a program.</span>
 <span class="sd">            ``None`` waits indefinitely.</span>
@@ -851,7 +858,8 @@
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
 <span class="sd">        SimulationError</span>
-<span class="sd">            When the run fails, with the model's log in ``log``.</span>
+<span class="sd">            When the run fails, with the model's log in ``log`` (read from</span>
+<span class="sd">            :attr:`log_file` when the model names one).</span>
 <span class="sd">        """</span></div>
 
 
