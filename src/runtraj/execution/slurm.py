@@ -25,16 +25,15 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from runtraj.exceptions import SchedulerError
-from runtraj.execution.backends import Backend, check_scheduler_answered
-from runtraj.execution.config import ExecutionConfig, FetchConfig, SlurmConfig
-from runtraj.execution.runner import (
-    _project_slug,
-    _to_fetch,
+from runtraj.execution.arrays import (
     array_size,
     status_after_job,
     task_command,
     write_submission,
 )
+from runtraj.execution.backends import Backend, check_scheduler_answered
+from runtraj.execution.config import ExecutionConfig, FetchConfig, SlurmConfig
+from runtraj.execution.runner import _project_slug, _to_fetch
 
 if TYPE_CHECKING:
     import pandas as pd
@@ -529,7 +528,7 @@ class SlurmBackend(Backend):
 
     ``runtraj run`` waits for the array with ``sacct`` (:func:`wait`), and
     when some simulations look unfinished after it ends, lists their
-    results once more :data:`runtraj.execution.runner.RELIST_SECONDS`
+    results once more :data:`runtraj.execution.arrays.RELIST_SECONDS`
     later, since a network filesystem can show this node new files late.
     """
 

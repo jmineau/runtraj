@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from runtraj.execution import backends, pbs, runner
+from runtraj.execution import arrays, backends, pbs, runner
 from runtraj.execution.config import ExecutionConfig, PbsConfig
 from runtraj.execution.pbs import job_script, max_array_size
 from tests.fixtures.platform import not_on_windows
@@ -298,13 +298,13 @@ def test_run_on_pbs_submits_waits_and_lists_the_results(
     commands.answers["qsub"] = [_out("13[].pbs-server\n")]
     commands.answers["qstat"] = [_qstat("F")]
     slept: list[float] = []
-    monkeypatch.setattr(runner.time, "sleep", slept.append)
+    monkeypatch.setattr(arrays.time, "sleep", slept.append)
 
     table = runner.run(project, execution=_execution())
 
     assert [args[0] for args in commands.ran] == ["qsub", "qstat"]
     assert set(table["state"]) == {"pending"}  # nothing ran: qsub is a fake
-    assert slept == [runner.RELIST_SECONDS]  # unfinished, so listed again
+    assert slept == [arrays.RELIST_SECONDS]  # unfinished, so listed again
 
 
 def test_the_array_limit_is_the_server_s_max_array_size(commands):

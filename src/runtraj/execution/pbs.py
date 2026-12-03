@@ -26,15 +26,15 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from runtraj.exceptions import SchedulerError
-from runtraj.execution.backends import Backend, check_scheduler_answered
-from runtraj.execution.config import ExecutionConfig, PbsConfig
-from runtraj.execution.runner import (
-    _project_slug,
+from runtraj.execution.arrays import (
     array_size,
     status_after_job,
     task_command,
     write_submission,
 )
+from runtraj.execution.backends import Backend, check_scheduler_answered
+from runtraj.execution.config import ExecutionConfig, PbsConfig
+from runtraj.execution.runner import _project_slug
 
 if TYPE_CHECKING:
     import pandas as pd
@@ -172,7 +172,7 @@ def submit_array(
     Write a submission folder for *pending* releases, submit its job array, and return its job id.
 
     The folder is ``_pbs/<date_time>_<id>/`` in the project
-    (:func:`runtraj.execution.runner.write_submission`), with ``job.sh``,
+    (:func:`runtraj.execution.arrays.write_submission`), with ``job.sh``,
     the script given to ``qsub``, and ``job.id``, the job's id.
     """
     n_tasks = array_size(execution.pbs, len(pending), max_array_size())
@@ -245,7 +245,7 @@ class PbsBackend(Backend):
 
     ``runtraj run`` waits for the array with ``qstat`` (:func:`wait`) and
     then lists the results, once more a minute later when some look
-    unfinished (:func:`runtraj.execution.runner.status_after_job`).
+    unfinished (:func:`runtraj.execution.arrays.status_after_job`).
     """
 
     name = "pbs"
