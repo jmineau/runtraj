@@ -16,7 +16,8 @@ import os
 import signal
 import subprocess
 import sys
-from collections.abc import Callable, Iterator
+import threading
+from collections.abc import Callable, Generator, Iterator
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
@@ -57,10 +58,13 @@ def run_program(
     ``SystemExit``), it is stopped (:func:`terminate`) and the exception is
     raised: ``subprocess.TimeoutExpired`` for the timeout. No signal reached
     a program in a session of its own, so it would otherwise run on, unseen.
+    A Ctrl-C or SIGTERM that comes while the program starts waits until it
+    has (:func:`_stops_held`).
     """
     with (
         log_path.open("w", encoding="utf-8") as handle,
         ended_if_this_process_dies() as watch,
+        _stops_held() as release,
         subprocess.Popen(
             args,
             cwd=cwd,
@@ -73,10 +77,44 @@ def run_program(
     ):
         watch(proc)
         try:
+            release()
             return proc.wait(timeout=timeout)
         except BaseException:
             terminate(proc)
             raise
+
+
+@contextmanager
+def _stops_held() -> Generator[Callable[[], None]]:
+    """
+    Hold SIGINT and SIGTERM until the yielded call, which raises them where it is made.
+
+    A stop that lands between a model's start and the ``try`` that stops it
+    would end this process and leave the model running on in its own
+    session, so :func:`run_program` holds them while it starts the model and
+    releases them inside that ``try``. Handlers can only be set from the
+    main thread, so in any other thread this holds nothing.
+    """
+    held: list[int] = []
+    previous = {}
+    if threading.current_thread() is threading.main_thread():
+        # A handler set outside Python (getsignal gives None) cannot be put back.
+        previous = {
+            sig: signal.signal(sig, lambda signum, frame: held.append(signum))
+            for sig in (signal.SIGINT, signal.SIGTERM)
+            if signal.getsignal(sig) is not None
+        }
+
+    def release() -> None:
+        while previous:
+            signal.signal(*previous.popitem())
+        while held:
+            signal.raise_signal(held.pop(0))  # its handler runs here
+
+    try:
+        yield release
+    finally:
+        release()
 
 
 def read_log(path: Path) -> str:

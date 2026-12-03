@@ -8,6 +8,8 @@ import time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
+import pytest
+
 from runtraj.execution import worker
 from runtraj.models.hysplit.driver import run_hycs_std
 
@@ -42,6 +44,34 @@ def test_stopping_the_pool_ends_the_transport_model_its_worker_started(tmp_path)
     _wait_for_start(tmp_path)
 
     worker._stop_workers(executor)
+    time.sleep(3)  # longer than the stand-in waits
+
+    assert not (tmp_path / "finished").exists()
+
+
+def _stopped_as_it_starts(workdir: str) -> None:
+    """Run the stand-in in a worker that gets SIGTERM the moment ``hycs_std`` has started."""
+    import subprocess
+
+    class Popen(subprocess.Popen):
+        def __init__(self, args, *rest, **kwargs):
+            super().__init__(args, *rest, **kwargs)
+            if Path(args[0]).name == "hycs_std":  # not the watchdog
+                os.kill(os.getpid(), signal.SIGTERM)
+
+    subprocess.Popen = Popen
+    _run_in_worker(workdir)
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="no SIGTERM to send on Windows")
+def test_a_stop_that_lands_as_the_transport_model_starts_ends_it(tmp_path):
+    """A SIGTERM between the model's start and the wait for it used to leave the model running on."""
+    _write_stand_in(tmp_path)
+    process = multiprocessing.get_context("spawn").Process(
+        target=_stopped_as_it_starts, args=(str(tmp_path),)
+    )
+    process.start()
+    process.join()
     time.sleep(3)  # longer than the stand-in waits
 
     assert not (tmp_path / "finished").exists()

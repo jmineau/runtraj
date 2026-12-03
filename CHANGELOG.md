@@ -19,6 +19,10 @@ All notable changes to runtraj are listed here. The format follows
 - A concentration file records its release as JSON (`runtraj:release`), as a particle file does, beside the release id. The id of a multipoint release is a hash, so the file could not give its release back. Files written before still read; they lack the attribute.
 - `read_particles`, `Project.particles()` and `Output.table` give `age` and `particle` back as int32, as the file stores them and as a trajectory table's `age` and `trajectory` read. They came back as float64, so code written for one result type tripped on the other.
 
+### Fixed
+
+- A Ctrl-C or SIGTERM that came just as HYSPLIT or FLEXPART started could end the worker and leave the model running on to the end. The stop now waits until the model has started, then ends it.
+
 ## [0.1.0a8] - 2026-11-29
 
 ### Changed
