@@ -28,6 +28,8 @@ the tests of a model of your own.
    runtraj.models.MetConfig
    runtraj.models.get_model
    runtraj.models.run_model
+   runtraj.models.MODELS
+   runtraj.models.RESERVED_SETTINGS
    runtraj.testing.check_model
 
 Stages
@@ -50,6 +52,7 @@ model installed (:class:`~runtraj.testing.ReplayModel`).
    runtraj.stages.get_stage
    runtraj.stages.ordered
    runtraj.stages.check_stage
+   runtraj.stages.RESERVED_NAMES
    runtraj.testing.run_stage
    runtraj.testing.ReplayModel
 
@@ -95,3 +98,5 @@ what is complete, and exits with a code that says whether to try it again
    runtraj.execution.Backend
    runtraj.execution.BackendConfig
    runtraj.execution.get_backend
+   runtraj.execution.backends.BACKENDS
+   runtraj.execution.backends.not_waited

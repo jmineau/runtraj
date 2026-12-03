@@ -44,6 +44,7 @@ particles, so a variant that makes another type has no stages.
    results.ResultType
    results.result_type
    results.model_result
+   results.write_result
 
 A concentration result
 ----------------------
@@ -113,4 +114,5 @@ multipoint release cannot give back), ``runtraj:settings`` and
    describe_grid
    read_concentration
    write_concentration
+   CONCENTRATION_SUFFIX
    require_netcdf4

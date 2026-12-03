@@ -117,3 +117,4 @@ column that holds the release id. Its metadata is a particle file's:
    read_trajectories
    write_trajectories
    trajectories_from_table
+   TRAJECTORIES_SUFFIX

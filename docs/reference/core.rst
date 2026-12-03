@@ -35,6 +35,11 @@ model, and each stage the project lists, and reads the results.
    :nosignatures:
 
    Project
+   check.check_project
+   check.CHECK_COLUMNS
+   fetch.fetch_project
+   fetch.FETCH_COLUMNS
+   fetch.downloads
 
 Output directory
 ----------------
@@ -66,6 +71,7 @@ Release objects
    releases.releases_to_frame
    releases.releases_from_frame
    releases.parse_release_id
+   releases.VerticalReference
 
 Simulation objects
 ------------------
@@ -103,6 +109,8 @@ a default, still matches.
    identity.stage_hash
    identity.settings_hash
    identity.file_stamp
+   identity.canonical
+   identity.runtraj_version
    models.ModelInfo
 
 Particles
@@ -120,6 +128,8 @@ functions below read and write particle files without a project.
    particles.particles_metadata
    particles.write_particles
    particles.ParticlesAccessor
+   particles.ParticleMetadata
+   particles.particles_from_table
 
 Simulation tables
 -----------------
@@ -146,3 +156,5 @@ A :class:`Bounds` is documented under :doc:`configuration`.
    :nosignatures:
 
    spatial.horizontal_dims
+   spatial.cf_axis_attrs
+   spatial.haversine_km
