@@ -19,6 +19,7 @@ from tests.fixtures.output import fake_particles
 from .fixtures.factories import (
     make_met_config,
     make_met_files,
+    make_project,
     make_release,
 )
 
@@ -83,11 +84,7 @@ def _project(tmp_path: Path, releases, *, n_hours: int = -3, **met) -> Project:
         "subgrid_levels": 4,
         **met,
     }
-    return Project.init(
-        tmp_path / "proj",
-        releases=releases,
-        **blocks(mets={"hrrr": fields}, n_hours=n_hours, variants={"hrrr": {}}),
-    )
+    return make_project(tmp_path, releases, mets={"hrrr": fields}, n_hours=n_hours)
 
 
 class _Stop(Exception):

@@ -20,6 +20,7 @@ from .fixtures.factories import (
     make_hysplit_dir,
     make_met_config,
     make_met_files,
+    make_project,
     make_release,
     write_arl_file,
 )
@@ -60,11 +61,12 @@ def _project(
         make_met_files(met_dir, NOON, n_hours)
     if met is not None:
         config = met
-    settings.setdefault("variants", {"hrrr": {}})
-    return Project.init(
-        tmp_path / "proj",
-        releases=[_release()] if releases is None else releases,
-        **blocks(mets={"hrrr": config}, n_hours=n_hours, **settings),
+    return make_project(
+        tmp_path,
+        [_release()] if releases is None else releases,
+        mets={"hrrr": config},
+        n_hours=n_hours,
+        **settings,
     )
 
 

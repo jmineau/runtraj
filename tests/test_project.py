@@ -18,7 +18,7 @@ from runtraj.models.hysplit import HysplitMetConfig
 from runtraj.output import Output
 from runtraj.releases import PointRelease
 
-from .fixtures.factories import make_met_config, make_release
+from .fixtures.factories import make_met_config, make_project, make_release
 from .fixtures.output import fake_particles
 from .fixtures.platform import not_on_windows
 
@@ -47,12 +47,9 @@ def _release(hour: int, longitude: float = -111.85, **attrs) -> PointRelease:
 
 def _project(tmp_path, releases=None, **settings) -> Project:
     """Make a project of particles only, whose met is one ARL file and whose output is ``tmp_path / "out"``."""
-    settings.setdefault("variants", {"hrrr": {}})
-    return Project.init(
-        tmp_path / "proj",
+    return make_project(
+        tmp_path,
         [_release(12), _release(13)] if releases is None else releases,
-        mets={"hrrr": _met(tmp_path)},
-        models={"hysplit": {"n_hours": -24}},
         output=str(tmp_path / "out"),
         **settings,
     )

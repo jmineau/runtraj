@@ -15,6 +15,7 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
+from runtraj import Project
 from runtraj.config import ProjectConfig, Variant
 from runtraj.models import TransportConfig
 from runtraj.models.hysplit import HysplitConfig, HysplitMetConfig
@@ -169,6 +170,25 @@ def make_project_config(tmp_path: Path, **settings: Any) -> ProjectConfig:
     settings.setdefault("mets", {"hrrr": make_met_config(tmp_path / "met")})
     settings.setdefault("variants", {"hrrr": {}})
     return ProjectConfig(**blocks(**settings))
+
+
+def make_project(tmp_path: Path, releases: Any = None, **settings: Any) -> Project:
+    """
+    Make a project of particles only in ``tmp_path / "proj"`` and return it.
+
+    One release at noon unless *releases* are given. The met and the variant
+    are :func:`make_project_config`'s unless *settings* name ``mets`` or
+    ``variants``; *settings* are sorted into the config's blocks by
+    :func:`blocks`.
+    """
+    if "mets" not in settings:  # the default met writes a file into ``met/``
+        settings["mets"] = {"hrrr": make_met_config(tmp_path / "met")}
+    settings.setdefault("variants", {"hrrr": {}})
+    return Project.init(
+        tmp_path / "proj",
+        [make_release()] if releases is None else releases,
+        **blocks(**settings),
+    )
 
 
 #: A met that reads no file: an archive's, enough for a variant's settings.
