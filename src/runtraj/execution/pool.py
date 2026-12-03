@@ -327,7 +327,7 @@ def run_releases(
     record for each simulation that failed; a run that was cut off leaves only its log line, so it is
     ``interrupted`` in :meth:`runtraj.Project.status`.
 
-    An error that escapes a release's own handling (:func:`run_release` records a failure
+    An error that escapes a release's own handling (:func:`~runtraj.execution.worker.run_release` records a failure
     for one and goes on; this is anything outside that, such as a shared resource that stops
     answering) stops the batch too: the pool is terminated and the error raised to the caller.
 

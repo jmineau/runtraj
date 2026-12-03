@@ -224,7 +224,7 @@ def _fetch_here(
     return True
 
 
-#: The lock a task holds where the inputs are while it gets the met files (:func:`fetch_shared`).
+#: The lock a task holds where the inputs are while it gets the met files (:func:`~runtraj.execution.runner.fetch_shared`).
 FETCH_LOCK = "fetch"
 
 
@@ -239,7 +239,7 @@ def fetch_shared(project: Project, location: str) -> None:
     (:func:`runtraj.execution.inputs.lock`), so the first downloads the
     files and the others, waiting their turn, find them and download
     nothing. A task that got every file writes
-    :data:`~runtraj.execution.inputs.FETCH_DONE` there, holding the hash of
+    ``FETCH_DONE`` there, holding the hash of
     the inputs (:func:`runtraj.execution.inputs.hash_inputs`), and a task
     that finds it, before the lock or once it holds it, does not list the
     project again. New inputs, such as more releases, hash to another value
@@ -332,7 +332,7 @@ def run(
         simulation again.
     compute_root : str or Path, optional
         Directory the workdirs are made in, a new one for each run
-        (:func:`resolve_compute_root`). On Slurm it is resolved on the
+        (:func:`~runtraj.execution.runner.resolve_compute_root`). On Slurm it is resolved on the
         compute node unless given here.
 
     Returns
@@ -348,7 +348,7 @@ def run(
         If a release id is not in the project, *task* is not from 0 to
         ``n - 1``, the backend is not waited for, or two mets of one
         transport model record the same settings, so that their variants
-        would share one run (:func:`runtraj.check.look_alike_mets`).
+        would share one run (``look_alike_mets``).
 
     Notes
     -----
@@ -411,7 +411,7 @@ def run_here(
     )
 
 
-#: Why :func:`submit` refuses the ``local`` backend.
+#: Why :func:`~runtraj.execution.submit` refuses the ``local`` backend.
 NOTHING_TO_SUBMIT = (
     "submit sends work to a scheduler, and this run's backend is 'local'. "
     "Use run(), or set execution.backend to slurm, pbs or kubernetes."

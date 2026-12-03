@@ -53,7 +53,7 @@ class FetchConfig(BaseModel):
     The Slurm resources of the job that gets the met files before a job array.
 
     Each setting left unset is the array's (``partition``, ``account``,
-    ``qos``, ``time``, ``mem`` of :class:`SlurmConfig`). Set them to send
+    ``qos``, ``time``, ``mem`` of :class:`~runtraj.execution.SlurmConfig`). Set them to send
     the fetch to a data-transfer partition, where a cluster has one, and
     give ``time`` room for the downloads: a fetch job that runs out of time
     keeps the files it got, and the array then downloads the rest.
@@ -99,12 +99,13 @@ class BackendConfig(BaseModel):
     """
     A backend's block under ``execution``: the settings of one place a project runs.
 
-    :class:`LocalConfig`, :class:`SlurmConfig` and :class:`KubernetesConfig`
+    :class:`~runtraj.execution.LocalConfig`, :class:`~runtraj.execution.SlurmConfig` and
+    :class:`~runtraj.execution.KubernetesConfig`
     subclass it, and so does the block of a backend in another package
     (:class:`runtraj.execution.Backend`). Every block has ``cpus``, the
     releases a task runs at once, and ``fetch``, whether the met files are
     got once before the releases run. ``tasks`` is how many tasks share the
-    releases, and :meth:`check` refuses a block its backend cannot run with.
+    releases, and :meth:`~runtraj.execution.BackendConfig.check` refuses a block its backend cannot run with.
 
     Examples
     --------
@@ -129,7 +130,7 @@ class BackendConfig(BaseModel):
         """
         Raise ``ValueError`` when the block lacks a setting its backend needs.
 
-        :class:`ExecutionConfig` calls it on the block ``backend`` names
+        :class:`~runtraj.ExecutionConfig` calls it on the block ``backend`` names
         only, so a block that is not used may leave such a setting out.
         """
 
@@ -185,14 +186,14 @@ class _ArrayConfig(BackendConfig):
 
     @property
     def tasks(self) -> int:
-        """The most array tasks (subjobs on PBS): ``n_tasks``, or ten per worker when it is unset. An array has fewer when there are fewer releases (:func:`runtraj.execution.arrays.array_size`)."""
+        """The most array tasks (subjobs on PBS), ``n_tasks`` or ten per worker when it is unset. An array has fewer when there are fewer releases (:func:`runtraj.execution.arrays.array_size`)."""
         if self.n_tasks is not None:
             return self.n_tasks
         return TASKS_PER_WORKER * self.workers
 
     @property
     def workers(self) -> int:
-        """``n_workers``, which :meth:`check` requires for the backend that runs."""
+        """``n_workers``, which :meth:`~runtraj.execution.BackendConfig.check` requires for the backend that runs."""
         if self.n_workers is None:
             raise ValueError(
                 f"execution.{self._block}.n_workers is required with backend: "
@@ -213,7 +214,7 @@ class SlurmConfig(_ArrayConfig):
 
     The releases are split among ``n_tasks`` array tasks, at most
     ``n_workers`` of them running at once, and each task runs ``cpus`` of
-    them at once. Unset, ``n_tasks`` is :data:`TASKS_PER_WORKER` per worker,
+    them at once. Unset, ``n_tasks`` is :data:`~runtraj.execution.config.TASKS_PER_WORKER` per worker,
     so that a worker whose tasks run fast takes on more of them and one slow
     task does not hold up the run. Any key that is not a setting below is an
     ``sbatch`` option by its name, such as ``exclude: node1`` or
@@ -281,7 +282,7 @@ class SlurmConfig(_ArrayConfig):
         description=(
             "Get the met files a met with ``download`` lacks once, in a job of "
             "its own that the array waits for, with these resources "
-            "(:class:`FetchConfig`). ``false`` leaves each run to download "
+            "(:class:`~runtraj.execution.FetchConfig`). ``false`` leaves each run to download "
             "what it needs, as when something else fills the met directory."
         ),
     )
@@ -427,7 +428,7 @@ class PbsConfig(_ArrayConfig):
 
     @property
     def resources(self) -> dict[str, Any]:
-        """The other PBS resources, by name: every key of the block that is not one of its settings."""
+        """The other PBS resources by name, every key of the block that is not one of its settings."""
         return dict(self.model_extra or {})
 
     def check(self) -> None:
@@ -445,7 +446,7 @@ class PbsConfig(_ArrayConfig):
 _K8S_MEMORY = r"\d+(\.\d+)?(Ki|Mi|Gi|Ti|Pi|Ei)"
 
 
-#: Where each pod keeps its copy of the inputs and its runs' workdirs: an ``emptyDir``.
+#: Where each pod keeps its copy of the inputs and its runs' workdirs, an ``emptyDir``.
 SCRATCH = "/scratch"
 _DNS_LABEL = r"[a-z0-9]([-a-z0-9]*[a-z0-9])?"
 _DNS_SUBDOMAIN = rf"{_DNS_LABEL}(\.{_DNS_LABEL})*"
@@ -601,7 +602,7 @@ class KubernetesConfig(BackendConfig):
     volumes: list[Volume] = Field(
         default_factory=list,
         description=(
-            "PersistentVolumeClaims mounted in every pod (:class:`Volume`), "
+            "PersistentVolumeClaims mounted in every pod (:class:`~runtraj.execution.Volume`), "
             "such as the met archive."
         ),
     )
@@ -772,11 +773,11 @@ class ExecutionConfig(BaseModel):
 
     ``backend`` names the place, and every setting of that place is in the
     block of its name. With ``backend: local`` the releases run on this
-    machine as one task (:class:`LocalConfig`). With ``backend: slurm``
+    machine as one task (:class:`~runtraj.execution.LocalConfig`). With ``backend: slurm``
     they are split among the tasks of one Slurm job array
-    (:class:`SlurmConfig`), with ``backend: pbs`` among the subjobs of one
-    PBS job array (:class:`PbsConfig`), and with ``backend: kubernetes``
-    among the pods of one indexed Job (:class:`KubernetesConfig`). A backend in another
+    (:class:`~runtraj.execution.SlurmConfig`), with ``backend: pbs`` among the subjobs of one
+    PBS job array (:class:`~runtraj.execution.PbsConfig`), and with ``backend: kubernetes``
+    among the pods of one indexed Job (:class:`~runtraj.execution.KubernetesConfig`). A backend in another
     package is named by the import path of its class
     (:class:`runtraj.execution.Backend`), and its block is under the
     class's ``name``. Only the block ``backend`` names is read, so a config
@@ -811,26 +812,26 @@ class ExecutionConfig(BaseModel):
     )
     local: LocalConfig = Field(
         default_factory=LocalConfig,
-        description="How a local run goes (:class:`LocalConfig`). Read with ``backend: local``.",
+        description="How a local run goes (:class:`~runtraj.execution.LocalConfig`). Read with ``backend: local``.",
     )
     slurm: SlurmConfig = Field(
         default_factory=SlurmConfig,
         description=(
-            "The job array of a Slurm run (:class:`SlurmConfig`), and any "
+            "The job array of a Slurm run (:class:`~runtraj.execution.SlurmConfig`), and any "
             "other ``sbatch`` option by name. Read with ``backend: slurm``."
         ),
     )
     pbs: PbsConfig = Field(
         default_factory=PbsConfig,
         description=(
-            "The job array of a PBS run (:class:`PbsConfig`), and any other "
+            "The job array of a PBS run (:class:`~runtraj.execution.PbsConfig`), and any other "
             "PBS resource by name. Read with ``backend: pbs``."
         ),
     )
     kubernetes: KubernetesConfig = Field(
         default_factory=KubernetesConfig,
         description=(
-            "The indexed Job of a Kubernetes run (:class:`KubernetesConfig`). "
+            "The indexed Job of a Kubernetes run (:class:`~runtraj.execution.KubernetesConfig`). "
             "Read with ``backend: kubernetes``."
         ),
     )
@@ -920,13 +921,13 @@ class ExecutionConfig(BaseModel):
 
     @property
     def cpus(self) -> int:
-        """Releases a task runs at once: ``cpus`` of the block ``backend`` names."""
+        """Releases a task runs at once, ``cpus`` of the block ``backend`` names."""
         return self.block.cpus
 
     @property
     def fetch(self) -> bool | FetchConfig:
         """
-        Whether the met files are got first: ``fetch`` of the block ``backend`` names.
+        Whether the met files are got first, ``fetch`` of the block ``backend`` names.
 
         On Kubernetes each pod gets them before its share runs, one pod at a
         time (:ref:`kubernetes-fetch`).

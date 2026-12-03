@@ -74,11 +74,11 @@ class Backend(ABC):
     name: ClassVar[str]
     #: The class of its block, a :class:`runtraj.execution.BackendConfig`.
     config_class: ClassVar[type[BackendConfig]]
-    #: Whether :meth:`run` waits for the tasks, so ``runtraj run`` can use it.
+    #: Whether :meth:`~runtraj.execution.Backend.run` waits for the tasks, so ``runtraj run`` can use it.
     waits: ClassVar[bool] = False
     #: Whether the releases run in this process, with no tasks to start.
     here: ClassVar[bool] = False
-    #: Whether :meth:`submit` takes a list of releases and ``skip_existing=False``.
+    #: Whether :meth:`~runtraj.execution.Backend.submit` takes a list of releases and ``skip_existing=False``.
     #: A backend whose tasks are retried runs every unfinished release and
     #: skips the complete ones, so it takes neither.
     takes_releases: ClassVar[bool] = True
@@ -233,7 +233,7 @@ def get_backend(name: str) -> Backend:
     """
     Return the backend *name* names.
 
-    *name* is a built-in backend (:data:`BACKENDS`, such as ``slurm``) or
+    *name* is a built-in backend (:data:`~runtraj.execution.backends.BACKENDS`, such as ``slurm``) or
     the import path of a :class:`Backend` subclass, such as
     ``mypkg.backends.MyBackend``, which is imported and made with no
     arguments.
@@ -285,7 +285,7 @@ def apply_options(
     ------
     ValueError
         If *n_workers* is given for a backend without workers, or the
-        backend cannot be found (:func:`get_backend`).
+        backend cannot be found (:func:`~runtraj.execution.get_backend`).
     MissingClassError
         If the backend is an import path that cannot be imported here.
     """

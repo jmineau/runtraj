@@ -28,7 +28,7 @@ LOCK_STALE_SECONDS = 300
 #: Seconds between a waiting program's looks at a lock.
 LOCK_POLL_SECONDS = 2
 #: Seconds between a holder's rewrites of its lock, which keep it from
-#: looking stale while the holder works for longer than :data:`LOCK_STALE_SECONDS`.
+#: looking stale while the holder works for longer than ``LOCK_STALE_SECONDS``.
 LOCK_REFRESH_SECONDS = 60
 #: Times in a row a program tries again when the system refuses it the lock file,
 #: and the seconds between tries. Windows refuses to remove a file another program
@@ -54,9 +54,9 @@ def lock(url: str, name: str) -> Iterator[None]:
     ``ifGenerationMatch=0`` on Google Cloud Storage, ``O_EXCL`` on a
     folder), and deleted at the end of the block. It says which host and
     process holds it. While the block runs, the holder rewrites it every
-    :data:`LOCK_REFRESH_SECONDS`, so a long hold (a pod downloading the met)
+    ``LOCK_REFRESH_SECONDS``, so a long hold (a pod downloading the met)
     still looks alive. A program that finds it waits, and takes it over if
-    it has not changed for :data:`LOCK_STALE_SECONDS` by its own clock, so
+    it has not changed for ``LOCK_STALE_SECONDS`` by its own clock, so
     a holder that crashed does not stop every later one.
 
     Parameters
@@ -76,7 +76,7 @@ def lock(url: str, name: str) -> Iterator[None]:
     -----
     A store that ignores ``If-None-Match`` (some older S3-compatible ones)
     lets two programs make the lock at once, so it does not protect there.
-    A holder that stops rewriting its lock for :data:`LOCK_STALE_SECONDS`
+    A holder that stops rewriting its lock for ``LOCK_STALE_SECONDS``
     (a process paused that long) can be taken over; it then logs a warning
     when it finishes.
 
@@ -124,7 +124,7 @@ def lock(url: str, name: str) -> Iterator[None]:
 
 class _KeepAlive(threading.Thread):
     """
-    Rewrite a held lock every :data:`LOCK_REFRESH_SECONDS`, so waiters see it change.
+    Rewrite a held lock every ``LOCK_REFRESH_SECONDS``, so waiters see it change.
 
     Each rewrite holds a new token (the first with a count after it);
     :attr:`token` is the latest, which the holder removes at the end. It
@@ -168,7 +168,7 @@ def _acquire(fs: fsspec.AbstractFileSystem, path: str, token: str) -> None:
     """
     Make the lock file *path* holding *token*, waiting while another holds it.
 
-    A lock is stale when it reads the same for :data:`LOCK_STALE_SECONDS` on
+    A lock is stale when it reads the same for ``LOCK_STALE_SECONDS`` on
     this program's own clock (``time.monotonic``), so no two clocks have to
     agree; a stale lock is removed and made again. A ``PermissionError`` is
     tried again up to :data:`LOCK_BUSY_TRIES` times in a row, because Windows
