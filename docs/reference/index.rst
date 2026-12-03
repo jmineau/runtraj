@@ -42,7 +42,7 @@ to do something, start with the :doc:`../guides/index` instead.
    The low-level HYSPLIT driver.
 
 :doc:`flexpart`
-   Running FLEXPART 11: its build, its met, and its particles.
+   The files runtraj writes for FLEXPART 11, and its particles.
 
 :doc:`exceptions`
    The exceptions runtraj raises.

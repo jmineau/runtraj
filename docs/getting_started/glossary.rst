@@ -49,7 +49,7 @@ Glossary
       `The University of Vienna's open-source particle dispersion model
       <https://www.flexpart.eu>`_, written in Fortran, one of the
       :term:`transport models <transport model>` runtraj supports
-      (:doc:`../reference/flexpart`). runtraj runs FLEXPART 11 from its
+      (:doc:`../guides/flexpart`). runtraj runs FLEXPART 11 from its
       source checkout and includes none of it.
 
    meteorology

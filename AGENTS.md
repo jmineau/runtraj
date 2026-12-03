@@ -179,7 +179,7 @@ message the line a user would read: a pull request leaves `CHANGELOG.md` alone.
 - **HYSPLIT's and FLEXPART's own behavior** explains code that looks odd
   (`read_cdump` told the `ICHEM`, a trajectory run's short `SETUP.CFG`, line
   sources, `MAXPAR`, FLEXPART's exit status 0): `docs/reference/hysplit.rst`
-  and `flexpart.rst` say what each run showed. Keep them current with the code.
+  and FLEXPART's two pages (`docs/guides/flexpart.rst`, `docs/reference/flexpart.rst`) say what each run showed. Keep them current with the code.
 - **Realizations are an axis**: one variant, `realization=k/` partitions, `seed + k`.
 - **Release heights come from the `age = 0` row**, or from the model's
   `release_rows` when it writes none, as HYSPLIT does; with neither, a column

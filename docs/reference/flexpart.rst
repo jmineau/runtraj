@@ -5,79 +5,9 @@ A variant with ``model: flexpart`` runs `FLEXPART 11
 <https://www.flexpart.eu>`_ instead of HYSPLIT. The worker gets it as
 :class:`runtraj.models.flexpart.FlexpartModel` (see :doc:`execution`), which
 picks the GRIB files a release needs, writes FLEXPART's input files, runs
-the executable you built, and reads the particles it writes.
-
-.. code-block:: yaml
-
-   models:
-     flexpart:
-       directory: /path/to/flexpart
-       n_hours: -24
-       numpar: 1000
-   mets:
-     era5: /path/to/era5
-
-FLEXPART support is new, and two things about FLEXPART 11 itself limit
-what you can use it for today: it runs on ERA5 only (on GFS it derives
-the surface fluxes near zero), and a run with several threads does not
-repeat exactly. Read `Meteorology`_ and
-`Repeating a run`_ before you rely on a result.
-
-The FLEXPART build
-------------------
-
-runtraj includes no FLEXPART, which is GPL-3. Build it from its source as
-its own documentation describes, and set ``directory`` to the checkout:
-runtraj runs ``src/FLEXPART`` (``make eta=no``), or ``src/FLEXPART_ETA``
-(``make eta=yes``) with ``eta: true``, and reads the land-use, surface and
-species files from the checkout's ``options/`` folder.
-
-The SHA-256 of the executable is part of each run's settings, so a rebuilt
-FLEXPART gets a new settings folder. The checkout's version is recorded
-beside it: a ``version`` file in the checkout if you put one there, else
-its git commit.
-
-Install the ``flexpart`` extra (``pip install "runtraj[flexpart]"``). It
-adds eccodes, which reads the valid time of each GRIB file, and cfgrib,
-which opens them for :func:`runtraj.sampling.sample_met`.
-
-Meteorology
------------
-
-A met for FLEXPART is a directory of GRIB files, one for each time. runtraj
-reads each file's valid time from its first message, so the files can have
-any names, except that a name cannot hold a space: FLEXPART reads a name up
-to its first space. Other files in the directory, such as the index cfgrib
-writes beside a GRIB file, are left out.
-
-You don't say which weather model the files come from: runtraj reads it
-from the first file's first message, as it reads an ARL file's header for
-HYSPLIT. A GRIB message names the center that made it (``centre``), and
-ECMWF's name their MARS class too.
-
-ERA5 (``centre`` ``ecmf``, class ``ea``)
-   ECMWF's ERA5 on model levels, as `flex_extract
-   <https://flexpart.img.univie.ac.at/flexextract/index.html>`_ writes it.
-   Both builds read it. We run it with ``eta: true``, the build FLEXPART's
-   documentation intends for ECMWF data, which keeps particles on the
-   model's own levels. flex_extract writes three precipitation fields,
-   which FLEXPART reads only when it was built with ``numpf = 3`` in
-   ``src/par_mod.f90``.
-
-GFS (``centre`` ``kwbc``) is refused, because on current GFS ``pgrb2``
-files FLEXPART 11 derives the surface heat flux and stress near zero, so
-particles released near the ground stay near it. NCEP's ``pgrb2`` files
-hold no surface fluxes, so FLEXPART derives them from the 2 m and 10 m
-values against its lowest level, which GFS diagnoses from that same layer.
-At a mountain site at midday the heat flux came out at 0 W m\ :sup:`-2`
-where ERA5 has -228, and particles released near the ground stayed at a
-median 8 m in a 1000 m mixed layer. GFS comes back once FLEXPART reads GFS's own fluxes. Any
-other GRIB, such as ECMWF's operational analysis (class ``od``), is refused
-too, naming what its first file says it is.
-
-``runtraj check`` and ``runtraj fetch`` do nothing for a FLEXPART met yet.
-A run still stops before FLEXPART starts when the files do not cover it or
-one in between is missing.
+the executable you built, and reads the particles it writes. How to build
+FLEXPART, which met it runs on, and how its threads change a result are in
+:doc:`../guides/flexpart`; this page lists the files and the particles.
 
 What a run does
 ---------------
@@ -98,31 +28,6 @@ of points (``runtraj check`` lists a release that has more).
 FLEXPART ends some failed runs with exit status 0, so a run counts as
 complete only when its output ends with FLEXPART's closing line. Its
 output is the simulation's log.
-
-Threads
-~~~~~~~
-
-Each release runs FLEXPART with ``threads`` OpenMP threads, whatever
-``OMP_NUM_THREADS`` is set to. runtraj runs ``cpus`` releases at once, so
-ask for ``cpus`` times ``threads`` cores.
-
-FLEXPART runs with its stack limit raised as far as the system allows, as
-its documentation asks (``ulimit -s unlimited``). runtraj does not set
-``OMP_PLACES`` or ``OMP_PROC_BIND``, which that documentation also
-suggests: several FLEXPART processes on one node would each bind to the
-same cores.
-
-Repeating a run
-~~~~~~~~~~~~~~~
-
-FLEXPART has no seed setting, so ``seed`` is refused. It seeds each
-thread's random numbers with a fixed number, which is why ``threads``
-is part of a run's settings. A run with one thread repeats exactly; a
-run with several repeats only in distribution. Two runs 24 hours back on
-ERA5 with the eta build and 1000 particles were identical at every output
-time with ``threads: 1``. With ``threads: 8`` every particle differed from
-the first output on, and the median heights over the first three hours
-were 1285 m and 1314 m.
 
 The particles
 -------------

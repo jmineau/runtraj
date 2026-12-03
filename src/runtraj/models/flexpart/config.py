@@ -258,7 +258,7 @@ class FlexpartMetConfig(MetConfig):
     files on model levels) runs, and GFS is refused, because on current GFS
     ``pgrb2`` files FLEXPART 11 derives the surface heat flux and stress near
     zero, so particles released near the ground stay near it
-    (:doc:`/reference/flexpart`).
+    (:doc:`/guides/flexpart`).
 
     A string in ``config.yaml`` is the ``directory``: ``era5: /path/to/era5``.
     """
