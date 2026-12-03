@@ -185,7 +185,7 @@ class _ArrayConfig(BackendConfig):
 
     @property
     def tasks(self) -> int:
-        """The most array tasks (subjobs on PBS): ``n_tasks``, or ten per worker when it is unset. An array has fewer when there are fewer releases (:func:`runtraj.execution.runner.array_size`)."""
+        """The most array tasks (subjobs on PBS): ``n_tasks``, or ten per worker when it is unset. An array has fewer when there are fewer releases (:func:`runtraj.execution.arrays.array_size`)."""
         if self.n_tasks is not None:
             return self.n_tasks
         return TASKS_PER_WORKER * self.workers

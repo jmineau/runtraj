@@ -155,8 +155,8 @@ script, submits it with ``qsub``, and follows it with ``qstat``.
    runtraj.execution.pbs.submit_array
    runtraj.execution.pbs.wait
    runtraj.execution.pbs.max_array_size
-   runtraj.execution.runner.write_submission
-   runtraj.execution.runner.array_size
+   runtraj.execution.arrays.write_submission
+   runtraj.execution.arrays.array_size
 
 Kubernetes indexed Jobs
 -----------------------

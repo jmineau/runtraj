@@ -39,6 +39,7 @@ import yaml
 
 from runtraj._paths import is_url
 from runtraj.exceptions import SchedulerError
+from runtraj.execution.arrays import submission_folder
 from runtraj.execution.backends import Backend
 from runtraj.execution.config import SCRATCH, ExecutionConfig, KubernetesConfig
 from runtraj.execution.inputs import (
@@ -49,7 +50,7 @@ from runtraj.execution.inputs import (
     push,
     remove_file,
 )
-from runtraj.execution.runner import slug, submission_folder
+from runtraj.execution.runner import slug
 from runtraj.execution.schedule import DELAY_HOURS, read_sites
 from runtraj.fetch import downloads
 

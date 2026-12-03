@@ -9,7 +9,7 @@ from types import SimpleNamespace
 import pytest
 import yaml
 
-from runtraj.execution import backends, runner, slurm
+from runtraj.execution import arrays, backends, runner, slurm
 from runtraj.execution.config import (
     ExecutionConfig,
     FetchConfig,
@@ -185,14 +185,14 @@ def test_a_job_on_another_cluster_is_followed_there(
     project = _hourly_project(tmp_path, 2)
     pending.extend(project.releases["release"])
     monkeypatch.setattr(
-        runner, "_status", lambda project, ids: pd.DataFrame({"state": ["complete"]})
+        arrays, "_status", lambda project, ids: pd.DataFrame({"state": ["complete"]})
     )
     commands.answers["sbatch"] = [_out("777;kingspeak\n")]
     commands.answers["sacct"] = [
         _out("777_0|RUNNING|0:0\n"),
         _out("777_0|COMPLETED|0:0\n"),
     ]
-    monkeypatch.setattr(runner.time, "sleep", lambda seconds: None)
+    monkeypatch.setattr(arrays.time, "sleep", lambda seconds: None)
     execution = ExecutionConfig(
         backend="slurm",
         slurm={"n_workers": 1, "time": "01:00:00", "clusters": "kingspeak"},
@@ -215,11 +215,11 @@ def test_a_run_lists_once_more_when_the_files_look_late(
     pending.extend(project.releases["release"])
     listings = iter([["pending"], ["complete"]])
     monkeypatch.setattr(
-        runner, "_status", lambda project, ids: pd.DataFrame({"state": next(listings)})
+        arrays, "_status", lambda project, ids: pd.DataFrame({"state": next(listings)})
     )
     monkeypatch.setattr(slurm, "wait", lambda job_id, cluster=None: {})
     slept: list[float] = []
-    monkeypatch.setattr(runner.time, "sleep", slept.append)
+    monkeypatch.setattr(arrays.time, "sleep", slept.append)
     commands.answers["sbatch"] = [_out("5\n")]
 
     table = runner.run(
@@ -229,7 +229,7 @@ def test_a_run_lists_once_more_when_the_files_look_late(
         ),
     )
 
-    assert slept == [runner.RELIST_SECONDS]
+    assert slept == [arrays.RELIST_SECONDS]
     assert table["state"].tolist() == ["complete"]
 
 
