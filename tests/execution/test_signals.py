@@ -5,62 +5,49 @@ import os
 import signal
 import subprocess
 import sys
-import threading
 import time
 
 import pytest
 
-from runtraj.execution.worker import _sigterm_as_interrupt
+from runtraj.execution.worker import _stop_once
+from tests.fixtures.platform import not_on_windows
 
 
-def test_sigterm_as_interrupt_restores_handler():
-    """Original SIGTERM handler is restored after the context exits."""
-    original = signal.getsignal(signal.SIGTERM)
-    with _sigterm_as_interrupt():
-        assert signal.getsignal(signal.SIGTERM) != original
-    assert signal.getsignal(signal.SIGTERM) == original
+@pytest.fixture
+def sigterm():
+    """Put SIGTERM back as it was: ``_stop_once`` leaves it ignored after a stop."""
+    before = signal.getsignal(signal.SIGTERM)
+    yield before
+    signal.signal(signal.SIGTERM, before)
 
 
-def test_sigterm_as_interrupt_raises_keyboard_interrupt():
-    """SIGTERM delivered inside the context raises KeyboardInterrupt."""
-    with pytest.raises(KeyboardInterrupt), _sigterm_as_interrupt():
+def test_a_sigterm_only_block_leaves_ctrl_c_alone(sigterm):
+    """``run_releases`` takes SIGTERM only: Ctrl-C keeps Python's own handler."""
+    before = signal.getsignal(signal.SIGINT)
+    with _stop_once((signal.SIGTERM,)):
+        assert signal.getsignal(signal.SIGTERM) is not sigterm
+        assert signal.getsignal(signal.SIGINT) is before
+    assert signal.getsignal(signal.SIGTERM) is sigterm
+
+
+@not_on_windows("the test sends POSIX signals to its own process")
+def test_a_stopped_sigterm_only_block_ignores_the_next_sigterm(sigterm):
+    ctrl_c = signal.getsignal(signal.SIGINT)
+    with pytest.raises(KeyboardInterrupt), _stop_once((signal.SIGTERM,)):
         signal.raise_signal(signal.SIGTERM)
 
-
-def test_sigterm_as_interrupt_restores_after_exception():
-    """Handler is restored even when an exception interrupts the block."""
-    original = signal.getsignal(signal.SIGTERM)
-    with pytest.raises(KeyboardInterrupt), _sigterm_as_interrupt():
-        signal.raise_signal(signal.SIGTERM)
-    assert signal.getsignal(signal.SIGTERM) == original
+    signal.raise_signal(signal.SIGTERM)  # ignored: this would end the test
+    assert signal.getsignal(signal.SIGTERM) is signal.SIG_IGN
+    assert signal.getsignal(signal.SIGINT) is ctrl_c
 
 
-def test_sigterm_as_interrupt_is_noop_outside_main_thread():
-    """Called from a non-main thread, the SIGTERM handler is left untouched."""
-    original = signal.getsignal(signal.SIGTERM)
-    seen: dict[str, object] = {}
-
-    def _worker() -> None:
-        with _sigterm_as_interrupt():
-            seen["inside"] = signal.getsignal(signal.SIGTERM)
-        seen["after"] = signal.getsignal(signal.SIGTERM)
-
-    thread = threading.Thread(target=_worker)
-    thread.start()
-    thread.join()
-
-    assert seen["inside"] == original
-    assert seen["after"] == original
-    assert signal.getsignal(signal.SIGTERM) == original
-
-
-def test_sigterm_as_interrupt_leaves_an_existing_handler_alone():
+def test_stop_once_leaves_an_existing_handler_alone():
     """A SIGTERM handler the caller set stays in charge."""
     seen: list[int] = []
     previous = signal.signal(signal.SIGTERM, lambda signum, frame: seen.append(signum))
     try:
         handler = signal.getsignal(signal.SIGTERM)
-        with _sigterm_as_interrupt():
+        with _stop_once():
             assert signal.getsignal(signal.SIGTERM) is handler
             signal.raise_signal(signal.SIGTERM)  # no KeyboardInterrupt
         assert seen == [signal.SIGTERM]

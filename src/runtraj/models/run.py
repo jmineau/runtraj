@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import tempfile
 from collections.abc import Iterable, Mapping
 from dataclasses import replace
 from functools import partial
@@ -11,6 +12,7 @@ from typing import TYPE_CHECKING, Any
 import pandas as pd
 from pydantic import BaseModel
 
+from runtraj._process import read_log
 from runtraj.exceptions import FailureReason, SimulationError
 from runtraj.meteorology import run_window
 from runtraj.particles import (
@@ -56,8 +58,8 @@ def run_model(
     met : BaseModel
         The meteorology, of the model's ``met_config_class``.
     workdir : Path, optional
-        An empty directory for the run's files. ``None`` lets the model make
-        its own.
+        An empty directory for the run's files. ``None`` runs a model that
+        needs one in a temporary directory, removed after.
     timeout : int, optional
         Time limit in seconds.
 
@@ -81,12 +83,31 @@ def _run_one(
     workdir: Path | None,
     timeout: int | None,
 ) -> ModelRun:
-    """Run *model* for *release* as :func:`run_model` does: refuse, run, finish."""
+    """
+    Run *model* for *release* as :func:`run_model` does: refuse, run, finish.
+
+    A model that needs a workdir and is given none runs in a temporary
+    directory, removed after. Its ``log_file``, if it names one, is read in
+    as the log of the run, or of the :class:`SimulationError` it raised.
+    """
+    if workdir is None and model.needs_workdir:
+        with tempfile.TemporaryDirectory(prefix="runtraj-") as tmp:
+            return _run_one(model, release, config, met, Path(tmp), timeout)
     refused = _refused(model, [release], config).get(str(release.id))
     if refused is not None:
         raise refused
     window = run_window(release.time, config.n_hours)
-    run = _returned(model.run(release, config, met, window, workdir, timeout=timeout))
+    log = workdir / model.log_file if workdir is not None and model.log_file else None
+    try:
+        run = _returned(
+            model.run(release, config, met, window, workdir, timeout=timeout)
+        )
+    except SimulationError as error:
+        if log is not None:
+            error.log = read_log(log)
+        raise
+    if log is not None:
+        run = replace(run, log=read_log(log))
     return _finish(run, release, model, config)
 
 

@@ -533,7 +533,11 @@ it.
   executable cannot be found; the project still opens, and its status
   compares stored folders without the build.
 - **`needs_workdir = False`** is for a model that writes no files; it is
-  handed `workdir=None`.
+  handed `workdir=None`. Otherwise `run` always gets an empty directory:
+  runtraj makes a temporary one when the caller gives none.
+- **`log_file`** names the file in the workdir the model writes its log
+  to (HYSPLIT's `hysplit.log`). runtraj reads it in as the run's log, or
+  the log of the `SimulationError` a failed run raised, so `run` need not.
 
 The toy transport model in `tests/fixtures/models.py` stands for a model in
 another package, and is made unlike HYSPLIT: it runs no program, needs no

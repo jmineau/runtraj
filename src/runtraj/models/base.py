@@ -322,9 +322,15 @@ class TransportModel(ABC, Generic[C]):
     #: under ``mets:`` and checks, gets and opens its files. HYSPLIT's is
     #: :class:`runtraj.models.hysplit.HysplitMetConfig`.
     met_config_class: type[MetConfig]
-    #: Whether :meth:`run` is handed an empty directory for its files. A
-    #: model that writes no files sets it False, and gets ``None``.
+    #: Whether :meth:`run` is handed an empty directory for its files, a
+    #: temporary one when the caller gives none. A model that writes no
+    #: files sets it False, and gets ``None``.
     needs_workdir: bool = True
+    #: The file in the workdir the model writes its log to, such as
+    #: HYSPLIT's ``hysplit.log``, or ``None``. runtraj reads it in as the
+    #: run's log (:attr:`ModelRun.log`), or as the log of the
+    #: :class:`~runtraj.exceptions.SimulationError` a failed run raised.
+    log_file: str | None = None
 
     @abstractmethod
     def run(
@@ -355,8 +361,9 @@ class TransportModel(ABC, Generic[C]):
             The time the run covers, ``(start, end)`` in time order
             (:func:`runtraj.meteorology.run_window`).
         workdir : Path, optional
-            An empty directory for the run's files, kept when the run fails.
-            ``None`` for a model that does not need one (:attr:`needs_workdir`).
+            An empty directory for the run's files, kept when the run fails,
+            or a temporary one. ``None`` for a model that does not need one
+            (:attr:`needs_workdir`).
         timeout : int, optional
             Time limit in seconds, for a model that runs a program.
             ``None`` waits indefinitely.
@@ -364,7 +371,8 @@ class TransportModel(ABC, Generic[C]):
         Raises
         ------
         SimulationError
-            When the run fails, with the model's log in ``log``.
+            When the run fails, with the model's log in ``log`` (read from
+            :attr:`log_file` when the model names one).
         """
 
     def result(self, config: C) -> str:

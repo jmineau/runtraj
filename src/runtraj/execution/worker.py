@@ -53,43 +53,53 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-def _raise_interrupt(signum: int, frame: object) -> None:
-    """Turn a signal into KeyboardInterrupt so cleanup runs."""
-    raise KeyboardInterrupt
-
-
 def _exit_worker(signum: int, frame: object) -> None:
     """Stop a pool worker: its ``finally`` blocks run, then the process exits."""
     raise SystemExit(1)
 
 
 @contextlib.contextmanager
-def _sigterm_as_interrupt():
+def _stop_once(
+    signals: tuple[int, ...] = (signal.SIGINT, signal.SIGTERM),
+) -> Iterator[None]:
     """
-    Make SIGTERM raise ``KeyboardInterrupt`` inside the ``with`` block.
+    Turn the first of *signals* into ``KeyboardInterrupt`` inside the block, and ignore any after it.
 
-    Slurm sends SIGTERM on preemption or when a job reaches its time limit.
-    Python's default action ends the process without running ``finally``
-    blocks, so pool workers would be left running.
+    Slurm, PBS and Kubernetes stop a task with SIGTERM, which ends Python at
+    once and skips the ``finally`` blocks that stop the transport model runs
+    and remove a download's partial file; this makes it raise instead. A
+    second signal while that cleanup runs would raise again and could skip
+    it, so after the first the rest stay ignored, through the exit.
 
-    It does nothing when SIGTERM is already handled: a handler the caller
-    set stays in charge. Signal handlers can only be set from the main
-    thread, so in any other thread this does nothing either.
+    A signal that already has a handler of the caller's (a Python function
+    other than Python's own Ctrl-C one) keeps it: the outermost block is in
+    charge. Handlers can be set only from the main thread; elsewhere this
+    does nothing.
     """
     if threading.current_thread() is not threading.main_thread():
         yield
         return
 
-    previous = signal.getsignal(signal.SIGTERM)
-    if previous is not signal.SIG_DFL:
-        yield
-        return
+    stopped = False
+    previous: dict[int, Any] = {}
 
-    signal.signal(signal.SIGTERM, _raise_interrupt)
+    def stop(signum: int, frame: object) -> None:
+        nonlocal stopped
+        stopped = True
+        for sig in previous:
+            signal.signal(sig, signal.SIG_IGN)
+        raise KeyboardInterrupt
+
+    for sig in signals:
+        handler = signal.getsignal(sig)
+        if not callable(handler) or handler is signal.default_int_handler:
+            previous[sig] = signal.signal(sig, stop)
     try:
         yield
     finally:
-        signal.signal(signal.SIGTERM, previous)
+        if not stopped:
+            for sig, handler in previous.items():
+                signal.signal(sig, handler)
 
 
 # -- failure records ---------------------------------------------------------
@@ -779,7 +789,7 @@ def _run_in_pool(
     waiting = enumerate(release_ids)
     running: dict[Future[tuple[int, list[str]]], int] = {}  # each one's index
     done = 0
-    with _sigterm_as_interrupt():
+    with _stop_once((signal.SIGTERM,)):
         try:
             while True:
                 while len(running) < execution.cpus:
@@ -879,7 +889,7 @@ def run_releases(
     total = len(release_ids)
 
     if execution.cpus <= 1:
-        with _sigterm_as_interrupt():
+        with _stop_once((signal.SIGTERM,)):
             for i, release_id in enumerate(release_ids, 1):
                 try:
                     problems = run_release(

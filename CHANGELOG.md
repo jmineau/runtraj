@@ -18,6 +18,12 @@ All notable changes to runtraj are listed here. The format follows
 - **Breaking:** `HYSPLITNotFoundError` is `ProgramNotFoundError`, with no alias, and a FLEXPART checkout that has not been built raises it too, where it raised a plain `FileNotFoundError`. It is still a `FileNotFoundError`.
 - A concentration file records its release as JSON (`runtraj:release`), as a particle file does, beside the release id. The id of a multipoint release is a hash, so the file could not give its release back. Files written before still read; they lack the attribute.
 - `read_particles`, `Project.particles()` and `Output.table` give `age` and `particle` back as int32, as the file stores them and as a trajectory table's `age` and `trajectory` read. They came back as float64, so code written for one result type tripped on the other.
+- **Breaking:** a transport model with `needs_workdir` is always handed a workdir: `run_model` makes a temporary one when it is given none, where each model made its own. A model can name the file it writes its log to (`TransportModel.log_file`), and runtraj reads it in as the run's log or the failed run's `SimulationError.log`. HYSPLIT's and FLEXPART's `run` now need a workdir and return no log of their own: call them through `run_model`.
+- `Project.run()` and `run_releases`, stopped by SIGTERM, ignore a second SIGTERM while they stop, as `runtraj run` does, so the cleanup that ends the transport model runs is not cut short.
+
+### Fixed
+
+- A Ctrl-C or SIGTERM that came just as HYSPLIT or FLEXPART started could end the worker and leave the model running on to the end. The stop now waits until the model has started, then ends it.
 
 ### Fixed
 
