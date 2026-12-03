@@ -18,30 +18,10 @@ Examples::
     runtraj tick                        # add the hours now due for the sites, and run them
     runtraj status                      # count finished simulations; list the settings folders
 
-``runtraj run`` exits with 0 when every simulation it ran is complete, 1 when
-some failed, and 3 when some did not finish because the run was
-interrupted (Ctrl-C, or SIGTERM from a scheduler), a worker process was killed
-(often for memory), or a connection or I/O error
-stopped them (an output bucket that stopped answering while a simulation wrote). ``runtraj check`` exits
-with 0 when it finds nothing and 1 when it lists anything. ``runtraj fetch``
-exits with 0 when every met file the runs need is there, 1 when the archive
-lacks some, and 3 when it was stopped (Ctrl-C or SIGTERM) or the archive was
-busy or unreachable. Every command
-exits with 2 when its command line is wrong (an unknown option, a bad value,
-or a directory that is not a project) or the project's files are invalid
-(``config.yaml`` that is not valid YAML or has a misspelled setting, a bad
-row in ``releases.csv``). ``runtraj run`` and ``runtraj submit`` also
-exit with 2 when a met directory does not exist or holds no met file, which
-``runtraj check`` lists, and when the scheduler refuses the job or is not
-installed (the message is the scheduler's own). ``runtraj status`` does too, unless the output holds no
-result the project could own: then it counts every simulation as pending.
-
-An error the command did not expect ends it too, after its traceback: with
-3 when the error is a connection or an I/O error (a bucket that cannot be
-reached or is busy, a stale disk), which a retry may get past, and with 4 for
-any other (a bug in runtraj or the project, a bucket in the wrong region, a
-403 or a 404, which a retry will repeat).
-``is_transient`` sorts them.
+Each command exits with one of the ``EXIT_*`` codes below; the command-line
+reference in the documentation has the table. An error the command did not
+expect ends with 3 when a retry may get past it and 4 otherwise
+(``is_transient`` sorts them).
 """
 
 from __future__ import annotations

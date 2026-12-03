@@ -29,6 +29,9 @@ to do something, start with the :doc:`../guides/index` instead.
 :doc:`configuration`
    Every ``config.yaml`` option.
 
+:doc:`cli`
+   The ``runtraj`` commands, their options, and the exit codes.
+
 :doc:`meteorology`
    Finding, downloading, and cropping meteorology files.
 
@@ -57,6 +60,7 @@ to do something, start with the :doc:`../guides/index` instead.
    transforms
    layout
    configuration
+   cli
    meteorology
    execution
    project

@@ -39,6 +39,7 @@ version_match = "dev" if (".dev" in release or "+" in release) else release
 
 extensions = [
     "config_docs",
+    "cli_docs",  # _ext/cli_docs.py: the runtraj commands, from their help
     "sphinx.ext.autodoc",
     "sphinx.ext.autosummary",
     "sphinx.ext.napoleon",
