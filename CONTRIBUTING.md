@@ -206,7 +206,11 @@ built from docstrings, and the table of every `config.yaml` key, made by the
 `config-model` directive in `docs/_ext/`), and `development/`
 (architecture). A user-facing change updates the docs: the guide
 when what the user does changes, the reference otherwise. `just build-docs`
-must pass, and warnings are errors. The Documentation workflow builds the
+must pass, and warnings are errors. The build is nitpicky, so every
+cross-reference must find a page: name an object as its page does
+(`` :class:`~runtraj.execution.SlurmConfig` ``, not `SlurmConfig`, in a docstring
+that other pages show, such as a summary or a field description), and write a
+name that has no page as plain code. The Documentation workflow builds the
 docs on every pull request and publishes `main` as `dev/` and each release
 under its version.
 
