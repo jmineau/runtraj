@@ -77,7 +77,8 @@ src/runtraj/
   execution/      ExecutionConfig, backends (get_backend), runner, worker, slurm, pbs, kubernetes,
                   inputs (bucket copies, lock), schedule (hourly releases)
   transforms/     particle transforms, each multiplying the `weight` column
-  sampling.py, meteorology.py, spatial.py, visualization.py, exceptions.py, _paths.py
+  sampling/       field (sample_field), met (sample_met), mixed_layer (calc_pbl_height)
+  meteorology.py, spatial.py, visualization.py, exceptions.py, _paths.py
   _process.py     a model's program in a session of its own, stopped and watched
 ```
 
