@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=c01cfae2"></script>
+    <script src="../_static/documentation_options.js?v=db9ff731"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev51+g18eefffe0" />
+  <meta name="docsearch:version" content="0.1.0a9.dev55+g810c8b978" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -1116,7 +1116,7 @@
                   
   <section id="flexpart-integration">
 <h1>FLEXPART Integration<a class="headerlink" href="#flexpart-integration" title="Link to this heading">#</a></h1>
-<p>A variant with <code class="docutils literal notranslate"><span class="pre">model:</span> <span class="pre">flexpart</span></code> runs <a class="reference external" href="https://www.flexpart.eu">FLEXPART 11</a> instead of HYSPLIT. The worker gets it as
+<p id="module-runtraj.models.flexpart">A variant with <code class="docutils literal notranslate"><span class="pre">model:</span> <span class="pre">flexpart</span></code> runs <a class="reference external" href="https://www.flexpart.eu">FLEXPART 11</a> instead of HYSPLIT. The worker gets it as
 <a class="reference internal" href="_api/runtraj.models.flexpart.FlexpartModel.html#runtraj.models.flexpart.FlexpartModel" title="runtraj.models.flexpart.FlexpartModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">runtraj.models.flexpart.FlexpartModel</span></code></a> (see <a class="reference internal" href="plugins.html"><span class="doc">Plug-in Protocol</span></a>), which
 picks the GRIB files a release needs, writes FLEXPART’s input files, runs
 the executable you built, and reads the particles it writes. How to build
@@ -1246,7 +1246,7 @@ about 792 hPa.</p></li>
 <td><p>Return an <code class="docutils literal notranslate"><span class="pre">OUTGRID</span></code> file of one cell at the release.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.models.flexpart.inputs.partoptions.html#runtraj.models.flexpart.inputs.partoptions" title="runtraj.models.flexpart.inputs.partoptions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.flexpart.inputs.partoptions</span></code></a></p></td>
-<td><p>Return the <code class="docutils literal notranslate"><span class="pre">PARTOPTIONS</span></code> file: the fields of <code class="xref py py-data docutils literal notranslate"><span class="pre">PARTOPTIONS_ON</span></code> on, every other off.</p></td>
+<td><p>Return the <code class="docutils literal notranslate"><span class="pre">PARTOPTIONS</span></code> file: the fields of <code class="docutils literal notranslate"><span class="pre">PARTOPTIONS_ON</span></code> on, every other off.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.models.flexpart.inputs.available.html#runtraj.models.flexpart.inputs.available" title="runtraj.models.flexpart.inputs.available"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.flexpart.inputs.available</span></code></a></p></td>
 <td><p>Return the <code class="docutils literal notranslate"><span class="pre">AVAILABLE</span></code> file: three header lines, then each met file's valid time and name.</p></td>

@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=c01cfae2"></script>
+    <script src="../../_static/documentation_options.js?v=db9ff731"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev51+g18eefffe0" />
+  <meta name="docsearch:version" content="0.1.0a9.dev55+g810c8b978" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1121,14 +1121,14 @@
 <h1>runtraj.Simulation<a class="headerlink" href="#runtraj-simulation" title="Link to this heading">#</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="runtraj.Simulation">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">runtraj.</span></span><span class="sig-name descname"><span class="pre">Simulation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">release</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'Release'</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variant</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'Variant'</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'Output'</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">directory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'Path</span> <span class="pre">|</span> <span class="pre">None'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">realization</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'int</span> <span class="pre">|</span> <span class="pre">None'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../../_modules/runtraj/simulation.html#Simulation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#runtraj.Simulation" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">runtraj.</span></span><span class="sig-name descname"><span class="pre">Simulation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">release</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variant</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">directory</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">realization</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/runtraj/simulation.html#Simulation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#runtraj.Simulation" title="Link to this definition">#</a></dt>
 <dd><p>One release run under one variant, as one realization of an ensemble or alone.</p>
 <p>A simulation is a value: its release, its variant, and the output
 directory its results are in. From those it knows where the transport
 model’s result (its particles, or another type: <a class="reference internal" href="runtraj.Simulation.result_path.html#runtraj.Simulation.result_path" title="runtraj.Simulation.result_path"><code class="xref py py-attr docutils literal notranslate"><span class="pre">result_path</span></code></a>),
 the file of each stage (<a class="reference internal" href="runtraj.Simulation.path.html#runtraj.Simulation.path" title="runtraj.Simulation.path"><code class="xref py py-meth docutils literal notranslate"><span class="pre">path()</span></code></a>), and its log are, whether they
 exist (<a class="reference internal" href="runtraj.Simulation.has.html#runtraj.Simulation.has" title="runtraj.Simulation.has"><code class="xref py py-meth docutils literal notranslate"><span class="pre">has()</span></code></a>, <a class="reference internal" href="runtraj.Simulation.is_complete.html#runtraj.Simulation.is_complete" title="runtraj.Simulation.is_complete"><code class="xref py py-attr docutils literal notranslate"><span class="pre">is_complete</span></code></a>), and how to read them. It runs
-nothing itself; the workers in <code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.execution</span></code> run the transport
+nothing itself; the workers in <a class="reference internal" href="../execution.html#module-runtraj.execution" title="runtraj.execution"><code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.execution</span></code></a> run the transport
 model and the stages.</p>
 <p>You rarely build one yourself. Get it from a project instead, as in
 <code class="docutils literal notranslate"><span class="pre">project.simulation(release_id,</span> <span class="pre">&quot;hrrr&quot;)</span></code>.</p>
@@ -1156,7 +1156,7 @@ the working directory.</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="runtraj.Simulation.concentration.html#runtraj.Simulation.concentration" title="runtraj.Simulation.concentration"><code class="xref py py-obj docutils literal notranslate"><span class="pre">concentration</span></code></a></p></td>
-<td><p>The concentration result, a child per grid (<code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.concentration</span></code>).</p></td>
+<td><p>The concentration result, a child per grid (<a class="reference internal" href="../concentration.html#module-runtraj.concentration" title="runtraj.concentration"><code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.concentration</span></code></a>).</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="runtraj.Simulation.failure.html#runtraj.Simulation.failure" title="runtraj.Simulation.failure"><code class="xref py py-obj docutils literal notranslate"><span class="pre">failure</span></code></a></p></td>
 <td><p>Why this simulation is not complete, as the worker recorded it, or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></td>
@@ -1195,7 +1195,7 @@ the working directory.</p>
 <td><p>Path of the transport model's result in the output directory, or <code class="docutils literal notranslate"><span class="pre">None</span></code> before its folder exists.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="runtraj.Simulation.trajectories.html#runtraj.Simulation.trajectories" title="runtraj.Simulation.trajectories"><code class="xref py py-obj docutils literal notranslate"><span class="pre">trajectories</span></code></a></p></td>
-<td><p>The trajectory table, one row per trajectory per output time (<code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.trajectories</span></code>).</p></td>
+<td><p>The trajectory table, one row per trajectory per output time (<a class="reference internal" href="../trajectories.html#module-runtraj.trajectories" title="runtraj.trajectories"><code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.trajectories</span></code></a>).</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="runtraj.Simulation.transport.html#runtraj.Simulation.transport" title="runtraj.Simulation.transport"><code class="xref py py-obj docutils literal notranslate"><span class="pre">transport</span></code></a></p></td>
 <td><p>The transport config this simulation runs with.</p></td>

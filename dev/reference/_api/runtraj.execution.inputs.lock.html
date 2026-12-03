@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=c01cfae2"></script>
+    <script src="../../_static/documentation_options.js?v=db9ff731"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev51+g18eefffe0" />
+  <meta name="docsearch:version" content="0.1.0a9.dev55+g810c8b978" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1134,9 +1134,9 @@ it is not there (<code class="docutils literal notranslate"><span class="pre">op
 <code class="docutils literal notranslate"><span class="pre">ifGenerationMatch=0</span></code> on Google Cloud Storage, <code class="docutils literal notranslate"><span class="pre">O_EXCL</span></code> on a
 folder), and deleted at the end of the block. It says which host and
 process holds it. While the block runs, the holder rewrites it every
-<code class="xref py py-data docutils literal notranslate"><span class="pre">LOCK_REFRESH_SECONDS</span></code>, so a long hold (a pod downloading the met)
+<code class="docutils literal notranslate"><span class="pre">LOCK_REFRESH_SECONDS</span></code>, so a long hold (a pod downloading the met)
 still looks alive. A program that finds it waits, and takes it over if
-it has not changed for <code class="xref py py-data docutils literal notranslate"><span class="pre">LOCK_STALE_SECONDS</span></code> by its own clock, so
+it has not changed for <code class="docutils literal notranslate"><span class="pre">LOCK_STALE_SECONDS</span></code> by its own clock, so
 a holder that crashed does not stop every later one.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1156,7 +1156,7 @@ a holder that crashed does not stop every later one.</p>
 <p class="rubric">Notes</p>
 <p>A store that ignores <code class="docutils literal notranslate"><span class="pre">If-None-Match</span></code> (some older S3-compatible ones)
 lets two programs make the lock at once, so it does not protect there.
-A holder that stops rewriting its lock for <code class="xref py py-data docutils literal notranslate"><span class="pre">LOCK_STALE_SECONDS</span></code>
+A holder that stops rewriting its lock for <code class="docutils literal notranslate"><span class="pre">LOCK_STALE_SECONDS</span></code>
 (a process paused that long) can be taken over; it then logs a warning
 when it finishes.</p>
 <p class="rubric">Examples</p>

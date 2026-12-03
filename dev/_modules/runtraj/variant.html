@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=c01cfae2"></script>
+    <script src="../../_static/documentation_options.js?v=db9ff731"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev51+g18eefffe0" />
+  <meta name="docsearch:version" content="0.1.0a9.dev55+g810c8b978" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -573,7 +573,7 @@
     <span class="nd">@cached_property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">met_settings</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        What a run records of the met: its config's ``settings()``, and its ``label`` when it has one.</span>
+<span class="sd">        What a run records of the met, its config's ``settings()`` and its ``label`` when it has one.</span>
 
 <span class="sd">        For HYSPLIT, the weather product and the crop. Read on first use,</span>
 <span class="sd">        once for all the variants of a met: the product comes from the</span>
@@ -644,7 +644,7 @@
 <span class="sd">        ``met`` is left out when the met's files cannot be read, and</span>
 <span class="sd">        ``model`` keeps only its ``name`` when the model's executable cannot</span>
 <span class="sd">        be found. What can be compared with a stored folder when</span>
-<span class="sd">        :attr:`run_settings` cannot be made; equal to it when it can.</span>
+<span class="sd">        :attr:`~runtraj.variant.Variant.run_settings` cannot be made; equal to it when it can.</span>
 <span class="sd">        """</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">met</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">met_settings</span>
@@ -672,7 +672,7 @@
     <span class="nd">@cached_property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">result_hash</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Hash of :attr:`run_settings`, which finds the folder of the transport model's result.</span>
+<span class="sd">        Hash of :attr:`~runtraj.variant.Variant.run_settings`, which finds the folder of the transport model's result.</span>
 
 <span class="sd">        The particles folder, or the folder of the variant's other type of</span>
 <span class="sd">        result (:attr:`result`).</span>
@@ -698,7 +698,7 @@
 <a class="viewcode-back" href="../../reference/_api/runtraj.variant.Variant.stage.html#runtraj.variant.Variant.stage">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">stage</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Stage</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Return the stage called *name*, one of :attr:`stages`.</span>
+<span class="sd">        Return the stage called *name*, one of ``stages``.</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>

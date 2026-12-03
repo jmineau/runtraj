@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=c01cfae2"></script>
+    <script src="../../_static/documentation_options.js?v=db9ff731"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev51+g18eefffe0" />
+  <meta name="docsearch:version" content="0.1.0a9.dev55+g810c8b978" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1131,7 +1131,7 @@ Slurm’s accounting database, it asks <code class="docutils literal notranslate
 task it goes on waiting, and when it lists none the job has ended and
 this returns <code class="docutils literal notranslate"><span class="pre">{}</span></code>, the status table saying what finished. When
 neither answers for
-<code class="xref py py-data docutils literal notranslate"><span class="pre">SILENT_SCHEDULER_SECONDS</span></code> it stops
+<code class="docutils literal notranslate"><span class="pre">SILENT_SCHEDULER_SECONDS</span></code> it stops
 waiting with an error; the job itself runs on.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1152,7 +1152,7 @@ answered.</p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
 <dd class="field-even"><p><a class="reference internal" href="runtraj.exceptions.SchedulerError.html#runtraj.exceptions.SchedulerError" title="runtraj.exceptions.SchedulerError"><strong>SchedulerError</strong></a> – If neither <code class="docutils literal notranslate"><span class="pre">sacct</span></code> nor <code class="docutils literal notranslate"><span class="pre">squeue</span></code> gave an answer about the job for
-    <code class="xref py py-data docutils literal notranslate"><span class="pre">SILENT_SCHEDULER_SECONDS</span></code>.</p>
+    <code class="docutils literal notranslate"><span class="pre">SILENT_SCHEDULER_SECONDS</span></code>.</p>
 </dd>
 </dl>
 </dd></dl>

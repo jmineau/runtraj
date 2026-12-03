@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=c01cfae2"></script>
+    <script src="../_static/documentation_options.js?v=db9ff731"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev51+g18eefffe0" />
+  <meta name="docsearch:version" content="0.1.0a9.dev55+g810c8b978" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -1149,13 +1149,13 @@ model, and each stage the project lists, and reads the results.</p>
 <td><p>Return what would stop the simulations of <em>project</em>, one row for each thing found.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.check.CHECK_COLUMNS.html#runtraj.check.CHECK_COLUMNS" title="runtraj.check.CHECK_COLUMNS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check.CHECK_COLUMNS</span></code></a></p></td>
-<td><p>The columns of the table <code class="xref py py-func docutils literal notranslate"><span class="pre">check_project()</span></code> returns.</p></td>
+<td><p>The columns of the table <a class="reference internal" href="_api/runtraj.check.check_project.html#runtraj.check.check_project" title="runtraj.check.check_project"><code class="xref py py-func docutils literal notranslate"><span class="pre">check_project()</span></code></a> returns.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.fetch.fetch_project.html#runtraj.fetch.fetch_project" title="runtraj.fetch.fetch_project"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fetch.fetch_project</span></code></a></p></td>
 <td><p>Return the met files the simulations in <em>unrun</em> need, after getting them.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.fetch.FETCH_COLUMNS.html#runtraj.fetch.FETCH_COLUMNS" title="runtraj.fetch.FETCH_COLUMNS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fetch.FETCH_COLUMNS</span></code></a></p></td>
-<td><p>The columns of the table <code class="xref py py-func docutils literal notranslate"><span class="pre">fetch_project()</span></code> returns.</p></td>
+<td><p>The columns of the table <a class="reference internal" href="_api/runtraj.fetch.fetch_project.html#runtraj.fetch.fetch_project" title="runtraj.fetch.fetch_project"><code class="xref py py-func docutils literal notranslate"><span class="pre">fetch_project()</span></code></a> returns.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.fetch.downloads.html#runtraj.fetch.downloads" title="runtraj.fetch.downloads"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fetch.downloads</span></code></a></p></td>
 <td><p>Whether the met of one of <em>variants</em> downloads its files.</p></td>
@@ -1238,9 +1238,9 @@ which <code class="docutils literal notranslate"><span class="pre">project.simul
 </table>
 </div>
 </section>
-<section id="settings-and-their-hashes">
-<h2>Settings and their hashes<a class="headerlink" href="#settings-and-their-hashes" title="Link to this heading">#</a></h2>
-<p><code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.identity</span></code> records what a run was made with, as its folder’s
+<section id="module-runtraj.identity">
+<span id="settings-and-their-hashes"></span><h2>Settings and their hashes<a class="headerlink" href="#module-runtraj.identity" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="#module-runtraj.identity" title="runtraj.identity"><code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.identity</span></code></a> records what a run was made with, as its folder’s
 <code class="docutils literal notranslate"><span class="pre">_settings.yaml</span></code> holds it, and hashes it. A stage records its own settings
 (<a class="reference internal" href="_api/runtraj.stages.Stage.settings.html#runtraj.stages.Stage.settings" title="runtraj.stages.Stage.settings"><code class="xref py py-meth docutils literal notranslate"><span class="pre">runtraj.stages.Stage.settings()</span></code></a>), which are hashed with the
 particles’ hash and the hash of each stage it reads. A stored record is
@@ -1320,10 +1320,10 @@ pandas, then pass the selection to the project’s <a class="reference internal"
 </pre></div>
 </div>
 </section>
-<section id="boxes">
-<h2>Boxes<a class="headerlink" href="#boxes" title="Link to this heading">#</a></h2>
+<section id="module-runtraj.spatial">
+<span id="boxes"></span><h2>Boxes<a class="headerlink" href="#module-runtraj.spatial" title="Link to this heading">#</a></h2>
 <p>A <a class="reference internal" href="_api/runtraj.Bounds.html#runtraj.Bounds" title="runtraj.Bounds"><code class="xref py py-class docutils literal notranslate"><span class="pre">Bounds</span></code></a> is documented under <a class="reference internal" href="configuration.html"><span class="doc">Configuration</span></a>.
-<code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.spatial</span></code> also names the horizontal dimensions of a gridded field.</p>
+<a class="reference internal" href="#module-runtraj.spatial" title="runtraj.spatial"><code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.spatial</span></code></a> also names the horizontal dimensions of a gridded field.</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.spatial.horizontal_dims.html#runtraj.spatial.horizontal_dims" title="runtraj.spatial.horizontal_dims"><code class="xref py py-obj docutils literal notranslate"><span class="pre">spatial.horizontal_dims</span></code></a></p></td>
@@ -1393,10 +1393,10 @@ pandas, then pass the selection to the project’s <a class="reference internal"
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#output-directory">Output directory</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#release-objects">Release objects</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#simulation-objects">Simulation objects</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#settings-and-their-hashes">Settings and their hashes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-runtraj.identity">Settings and their hashes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#particles">Particles</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#simulation-tables">Simulation tables</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#boxes">Boxes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-runtraj.spatial">Boxes</a></li>
 </ul>
   </nav></div>
 

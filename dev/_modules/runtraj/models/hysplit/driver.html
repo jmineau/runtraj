@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=c01cfae2"></script>
+    <script src="../../../../_static/documentation_options.js?v=db9ff731"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev51+g18eefffe0" />
+  <meta name="docsearch:version" content="0.1.0a9.dev55+g810c8b978" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -711,13 +711,13 @@
 <span class="sd">    Write everything ``hycs_std`` reads for one run into *workdir*, or ``hyts_std`` in the trajectory mode.</span>
 
 <span class="sd">    Links the program (from ``config.directory``, or else ``PATH``:</span>
-<span class="sd">    :func:`~runtraj.models.hysplit.build.find_program`) and HYSPLIT's data tables</span>
-<span class="sd">    (:func:`~runtraj.models.hysplit.build.data_tables`), and writes ``CONTROL`` and ``SETUP.CFG``, plus</span>
+<span class="sd">    :func:`~runtraj.models.hysplit.find_program`) and HYSPLIT's data tables</span>
+<span class="sd">    (:func:`~runtraj.models.hysplit.data_tables`), and writes ``CONTROL`` and ``SETUP.CFG``, plus</span>
 <span class="sd">    ``ZICONTROL``, ``WINDERR``, and ``ZIERR`` when the settings call for</span>
 <span class="sd">    them. *workdir* is created if needed, and should be empty. With</span>
 <span class="sd">    ``ziscale`` set, ``WINDERRTF`` depends on the version the program</span>
-<span class="sd">    prints (:func:`winderrtf`), which is read once per program. It does</span>
-<span class="sd">    not check the settings a version refuses (:func:`~runtraj.models.hysplit.build.setting_refusals`):</span>
+<span class="sd">    prints (``winderrtf``), which is read once per program. It does</span>
+<span class="sd">    not check the settings a version refuses (``setting_refusals``):</span>
 <span class="sd">    :meth:`HysplitModel.check_releases</span>
 <span class="sd">    &lt;runtraj.models.hysplit.HysplitModel.check_releases&gt;` does, before a</span>
 <span class="sd">    run gets here.</span>
@@ -742,7 +742,7 @@
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
 <span class="sd">    ProgramNotFoundError</span>
-<span class="sd">        If there is no program to link (:func:`~runtraj.models.hysplit.build.find_program`).</span>
+<span class="sd">        If there is no program to link (:func:`~runtraj.models.hysplit.find_program`).</span>
 <span class="sd">    """</span>
     <span class="n">workdir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">workdir</span><span class="p">)</span>
     <span class="n">workdir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -847,7 +847,7 @@
 <span class="sd">    ------</span>
 <span class="sd">    SimulationError</span>
 <span class="sd">        With ``reason`` ``TIMEOUT`` when the run exceeded *timeout*</span>
-<span class="sd">        seconds, the :class:`FailureReason` of a known</span>
+<span class="sd">        seconds, the :class:`~runtraj.exceptions.FailureReason` of a known</span>
 <span class="sd">        failure message in the log or HYSPLIT's ``WARNING`` file, such as</span>
 <span class="sd">        ``no more meteorology`` (``MET_COVERAGE``), or ``EXIT_STATUS`` when</span>
 <span class="sd">        ``hycs_std`` ended with a non-zero exit status or was killed by a</span>

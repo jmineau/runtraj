@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=c01cfae2"></script>
+    <script src="../../../_static/documentation_options.js?v=db9ff731"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev51+g18eefffe0" />
+  <meta name="docsearch:version" content="0.1.0a9.dev55+g810c8b978" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -632,7 +632,7 @@
 <a class="viewcode-back" href="../../../reference/_api/runtraj.execution.inputs.pull.html#runtraj.execution.inputs.pull">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">pull</span><span class="p">(</span><span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">directory</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Copy a project's inputs from *url* into *directory*, the reverse of :func:`push`.</span>
+<span class="sd">    Copy a project's inputs from *url* into *directory*, the reverse of :func:`~runtraj.execution.inputs.push`.</span>
 
 <span class="sd">    A ``releases.csv`` is not required: a project run every hour has none</span>
 <span class="sd">    until its first hour is added. ``sites.csv`` is copied when present.</span>
@@ -830,7 +830,7 @@
 <a class="viewcode-back" href="../../../reference/_api/runtraj.execution.inputs.get.html#runtraj.execution.inputs.get">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">directory</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Copy one file from *url* into a project folder, the reverse of :func:`put`.</span>
+<span class="sd">    Copy one file from *url* into a project folder, the reverse of :func:`~runtraj.execution.inputs.put`.</span>
 
 <span class="sd">    Returns whether *url* has the file. When it has none, the folder's own</span>
 <span class="sd">    copy is removed, so an old copy cannot stand in for it.</span>

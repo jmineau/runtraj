@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=c01cfae2"></script>
+    <script src="../_static/documentation_options.js?v=db9ff731"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev51+g18eefffe0" />
+  <meta name="docsearch:version" content="0.1.0a9.dev55+g810c8b978" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -1167,7 +1167,7 @@ whole seconds, int32.</p></td>
 float32 or float64, as the transport model computed them, and a particle
 file stores them that way: HYSPLIT’s are float64 (rounding positions
 to float32 can move a particle across a grid-cell edge), FLEXPART’s float32.
-<code class="xref py py-func docutils literal notranslate"><span class="pre">read_particles()</span></code> and
+<a class="reference internal" href="_api/runtraj.read_particles.html#runtraj.read_particles" title="runtraj.read_particles"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_particles()</span></code></a> and
 <a class="reference internal" href="_api/runtraj.output.Output.table.html#runtraj.output.Output.table" title="runtraj.output.Output.table"><code class="xref py py-meth docutils literal notranslate"><span class="pre">table()</span></code></a> give every float column back as
 float64, whatever a file stores, so a table does not depend on which
 file was read first; <code class="docutils literal notranslate"><span class="pre">particle</span></code> and <code class="docutils literal notranslate"><span class="pre">age</span></code> are int32 in a file and in a
@@ -1344,8 +1344,8 @@ That, with the columns the model wrote, is what a particle file stores and
 </table>
 </div>
 </section>
-<section id="met-columns-for-a-model-that-writes-only-positions">
-<h2>Met columns for a model that writes only positions<a class="headerlink" href="#met-columns-for-a-model-that-writes-only-positions" title="Link to this heading">#</a></h2>
+<section id="module-runtraj.sampling">
+<span id="met-columns-for-a-model-that-writes-only-positions"></span><h2>Met columns for a model that writes only positions<a class="headerlink" href="#module-runtraj.sampling" title="Link to this heading">#</a></h2>
 <p>A transport model that writes only positions leaves out the columns
 HYSPLIT writes from the met. <a class="reference internal" href="_api/runtraj.sampling.sample_met.html#runtraj.sampling.sample_met" title="runtraj.sampling.sample_met"><code class="xref py py-func docutils literal notranslate"><span class="pre">sample_met()</span></code></a> reads <code class="docutils literal notranslate"><span class="pre">mlht</span></code>, <code class="docutils literal notranslate"><span class="pre">dens</span></code>,
 <code class="docutils literal notranslate"><span class="pre">pres</span></code> and <code class="docutils literal notranslate"><span class="pre">zsfc</span></code> from the met files at each particle’s position and
@@ -1393,7 +1393,7 @@ transport model’s, or a table you made) get the levels of HYSPLIT 5.4.0 and
 later for <em>z_top</em>.</p>
 <p>Met files that are not ARL files, such as GRIB, are read as one Dataset in
 <a class="reference external" href="https://jmineau.github.io/arl-met/stable/_autosummary/arlmet.open_dataset.html#arlmet.open_dataset" title="(in arl-met v0.1.0b16)"><code class="xref py py-func docutils literal notranslate"><span class="pre">arlmet.open_dataset()</span></code></a>’s layout, the way a converter in
-<code class="xref py py-mod docutils literal notranslate"><span class="pre">arlmet.converters</span></code> writes it. Both functions take that Dataset in
+<code class="docutils literal notranslate"><span class="pre">arlmet.converters</span></code> writes it. Both functions take that Dataset in
 place of the files, and sample it as they would sample the ARL file
 <a class="reference external" href="https://jmineau.github.io/arl-met/stable/_autosummary/arlmet.write_dataset.html#arlmet.write_dataset" title="(in arl-met v0.1.0b16)"><code class="xref py py-func docutils literal notranslate"><span class="pre">arlmet.write_dataset()</span></code></a> would write from it. The met of a transport
 model that reads such files opens them for you: a variant’s
@@ -1467,7 +1467,7 @@ ARL files as they are.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checking-a-table">Checking a table</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-result-file-s-release">A result file’s release</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#after-a-run">After a run</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#met-columns-for-a-model-that-writes-only-positions">Met columns for a model that writes only positions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-runtraj.sampling">Met columns for a model that writes only positions</a></li>
 </ul>
   </nav></div>
 

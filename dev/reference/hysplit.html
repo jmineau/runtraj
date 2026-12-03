@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=c01cfae2"></script>
+    <script src="../_static/documentation_options.js?v=db9ff731"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev51+g18eefffe0" />
+  <meta name="docsearch:version" content="0.1.0a9.dev55+g810c8b978" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -1116,7 +1116,7 @@
                   
   <section id="hysplit-integration">
 <h1>HYSPLIT Integration<a class="headerlink" href="#hysplit-integration" title="Link to this heading">#</a></h1>
-<p>A variant whose model block is <code class="docutils literal notranslate"><span class="pre">hysplit</span></code> runs <a class="reference external" href="https://www.ready.noaa.gov/HYSPLIT.php">HYSPLIT</a>. The worker gets it as
+<p id="module-runtraj.models.hysplit">A variant whose model block is <code class="docutils literal notranslate"><span class="pre">hysplit</span></code> runs <a class="reference external" href="https://www.ready.noaa.gov/HYSPLIT.php">HYSPLIT</a>. The worker gets it as
 <a class="reference internal" href="_api/runtraj.models.hysplit.HysplitModel.html#runtraj.models.hysplit.HysplitModel" title="runtraj.models.hysplit.HysplitModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">runtraj.models.hysplit.HysplitModel</span></code></a> (see <a class="reference internal" href="plugins.html"><span class="doc">Plug-in Protocol</span></a>), which
 picks the met files, writes HYSPLIT’s input files, runs <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code>, and
 reads the particles it writes, or, with <code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">concentration</span></code>, its
@@ -1139,7 +1139,7 @@ of the <code class="docutils literal notranslate"><span class="pre">hysplit</spa
 <td><p><code class="docutils literal notranslate"><span class="pre">SETUP.CFG</span></code> entries written with the same value in every run of the particle mode, which no setting changes.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.models.hysplit.config.PARTICLE_SETTINGS.html#runtraj.models.hysplit.config.PARTICLE_SETTINGS" title="runtraj.models.hysplit.config.PARTICLE_SETTINGS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.hysplit.config.PARTICLE_SETTINGS</span></code></a></p></td>
-<td><p>the particle file's variables and interval, the height of <code class="docutils literal notranslate"><span class="pre">foot</span></code> (<code class="docutils literal notranslate"><span class="pre">veght</span></code>), and the release's length (in the concentration mode each pollutant has its own <code class="docutils literal notranslate"><span class="pre">hours</span></code>).</p></td>
+<td><p>Settings only the particle mode reads, the particle file's variables and interval, the height of <code class="docutils literal notranslate"><span class="pre">foot</span></code> (<code class="docutils literal notranslate"><span class="pre">veght</span></code>), and the release's length (in the concentration mode each pollutant has its own <code class="docutils literal notranslate"><span class="pre">hours</span></code>).</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.models.hysplit.config.PARTICLE_COLUMNS.html#runtraj.models.hysplit.config.PARTICLE_COLUMNS" title="runtraj.models.hysplit.config.PARTICLE_COLUMNS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.hysplit.config.PARTICLE_COLUMNS</span></code></a></p></td>
 <td><p>HYSPLIT's names for the columns the particle table names otherwise (<a class="reference internal" href="_api/runtraj.particles.PARTICLE_SCHEMA.html#runtraj.particles.PARTICLE_SCHEMA" title="runtraj.particles.PARTICLE_SCHEMA"><code class="xref py py-data docutils literal notranslate"><span class="pre">runtraj.particles.PARTICLE_SCHEMA</span></code></a>); the rest keep HYSPLIT's.</p></td>
@@ -1354,7 +1354,7 @@ each hour and each time step up, for each pollutant at each location, so
 it asks for more than <code class="docutils literal notranslate"><span class="pre">numpar</span></code> (2010 for 2000 from one location over an
 hour, 2070 from three). With <code class="docutils literal notranslate"><span class="pre">maxpar</span></code> unset a concentration run gets
 <code class="docutils literal notranslate"><span class="pre">numpar</span></code> and that rounding for every cycle
-(<code class="xref py py-func docutils literal notranslate"><span class="pre">maxpar_for()</span></code>), so the grids
+(<code class="docutils literal notranslate"><span class="pre">maxpar_for</span></code>), so the grids
 hold all that was released. Set <code class="docutils literal notranslate"><span class="pre">maxpar</span></code> only above that.</p>
 <p><code class="docutils literal notranslate"><span class="pre">ichem</span></code> is recorded in a concentration run’s settings, 0 when unset. No
 value changes the form of the file, only what a cell or a pollutant of it
@@ -1452,7 +1452,7 @@ or none.</p></td>
 <td><p>Settings only the concentration mode reads, and needs at least one of.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.models.hysplit.config.CONCENTRATION_ONLY_SETTINGS.html#runtraj.models.hysplit.config.CONCENTRATION_ONLY_SETTINGS" title="runtraj.models.hysplit.config.CONCENTRATION_ONLY_SETTINGS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.hysplit.config.CONCENTRATION_ONLY_SETTINGS</span></code></a></p></td>
-<td><p><code class="xref py py-data docutils literal notranslate"><span class="pre">CONCENTRATION_SETTINGS</span></code> and the conversions of <code class="docutils literal notranslate"><span class="pre">ichem:</span> <span class="pre">2</span></code>.</p></td>
+<td><p>Settings only the concentration mode reads, <a class="reference internal" href="_api/runtraj.models.hysplit.config.CONCENTRATION_SETTINGS.html#runtraj.models.hysplit.config.CONCENTRATION_SETTINGS" title="runtraj.models.hysplit.config.CONCENTRATION_SETTINGS"><code class="xref py py-data docutils literal notranslate"><span class="pre">CONCENTRATION_SETTINGS</span></code></a> and the conversions of <code class="docutils literal notranslate"><span class="pre">ichem:</span> <span class="pre">2</span></code>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.models.hysplit.config.CONCENTRATION_ICHEM.html#runtraj.models.hysplit.config.CONCENTRATION_ICHEM" title="runtraj.models.hysplit.config.CONCENTRATION_ICHEM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.hysplit.config.CONCENTRATION_ICHEM</span></code></a></p></td>
 <td><p>The <code class="docutils literal notranslate"><span class="pre">ICHEM</span></code> values of a concentration run that runtraj writes and reads, and what each makes HYSPLIT do.</p></td>
@@ -1556,10 +1556,10 @@ warning after.</p>
 <td><p>The trajectory table's column for each of HYSPLIT's labels in the file.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.models.hysplit.config.TRAJECTORY_SETTINGS.html#runtraj.models.hysplit.config.TRAJECTORY_SETTINGS" title="runtraj.models.hysplit.config.TRAJECTORY_SETTINGS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.hysplit.config.TRAJECTORY_SETTINGS</span></code></a></p></td>
-<td><p>its mode, what goes to <code class="docutils literal notranslate"><span class="pre">CONTROL</span></code>, and <code class="xref py py-data docutils literal notranslate"><span class="pre">TRAJECTORY_SETUP_SETTINGS</span></code>.</p></td>
+<td><p>Every setting a trajectory run records, its mode, what goes to <code class="docutils literal notranslate"><span class="pre">CONTROL</span></code>, and <a class="reference internal" href="_api/runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS.html#runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS" title="runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS"><code class="xref py py-data docutils literal notranslate"><span class="pre">TRAJECTORY_SETUP_SETTINGS</span></code></a>.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.models.hysplit.config.TRAJECTORY_ONLY_SETTINGS.html#runtraj.models.hysplit.config.TRAJECTORY_ONLY_SETTINGS" title="runtraj.models.hysplit.config.TRAJECTORY_ONLY_SETTINGS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.hysplit.config.TRAJECTORY_ONLY_SETTINGS</span></code></a></p></td>
-<td><p>which values are written along a trajectory.</p></td>
+<td><p>Settings only the trajectory mode reads, which values are written along a trajectory.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS.html#runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS" title="runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS</span></code></a></p></td>
 <td><p>The <code class="docutils literal notranslate"><span class="pre">SETUP.CFG</span></code> entries of a trajectory run, the settings <code class="docutils literal notranslate"><span class="pre">hyts_std</span></code> reads that runtraj lets a config set.</p></td>

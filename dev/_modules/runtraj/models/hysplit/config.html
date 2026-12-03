@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=c01cfae2"></script>
+    <script src="../../../../_static/documentation_options.js?v=db9ff731"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev51+g18eefffe0" />
+  <meta name="docsearch:version" content="0.1.0a9.dev55+g810c8b978" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -566,7 +566,7 @@
 <span class="p">]</span>
 
 
-<span class="c1">#: Settings only the particle mode reads: the particle file's variables</span>
+<span class="c1">#: Settings only the particle mode reads, the particle file's variables</span>
 <span class="c1">#: and interval, the height of ``foot`` (``veght``), and the release's length (in the</span>
 <span class="c1">#: concentration mode each pollutant has its own ``hours``). A concentration</span>
 <span class="c1">#: run leaves them out: neither written nor recorded, so a ``hysplit`` block</span>
@@ -576,7 +576,7 @@
 <span class="c1">#: Settings only the concentration mode reads, and needs at least one of.</span>
 <span class="n">CONCENTRATION_SETTINGS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"pollutants"</span><span class="p">,</span> <span class="s2">"grids"</span><span class="p">)</span>
 
-<span class="c1">#: Settings only the concentration mode reads: :data:`CONCENTRATION_SETTINGS`</span>
+<span class="c1">#: Settings only the concentration mode reads, :data:`~runtraj.models.hysplit.config.CONCENTRATION_SETTINGS`</span>
 <span class="c1">#: and the conversions of ``ichem: 2``. Another mode refuses one that is</span>
 <span class="c1">#: set, and records none.</span>
 <span class="n">CONCENTRATION_ONLY_SETTINGS</span> <span class="o">=</span> <span class="p">(</span><span class="o">*</span><span class="n">CONCENTRATION_SETTINGS</span><span class="p">,</span> <span class="s2">"conversions"</span><span class="p">)</span>
@@ -596,7 +596,7 @@
     <span class="p">(</span><span class="s2">"tm_dswf"</span><span class="p">,</span> <span class="s2">"SUN_FLUX"</span><span class="p">,</span> <span class="s2">"dswf"</span><span class="p">),</span>
 <span class="p">)</span>
 
-<span class="c1">#: Settings only the trajectory mode reads: which values are written along a</span>
+<span class="c1">#: Settings only the trajectory mode reads, which values are written along a</span>
 <span class="c1">#: trajectory. Another mode refuses one that is set, and records none.</span>
 <span class="n">TRAJECTORY_ONLY_SETTINGS</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">TRAJECTORY_DIAGNOSTICS</span><span class="p">)</span>
 
@@ -618,8 +618,8 @@
     <span class="s2">"wbwr"</span><span class="p">,</span>
 <span class="p">)</span>
 
-<span class="c1">#: Every setting a trajectory run records: its mode, what goes to</span>
-<span class="c1">#: ``CONTROL``, and :data:`TRAJECTORY_SETUP_SETTINGS`. A setting of the</span>
+<span class="c1">#: Every setting a trajectory run records, its mode, what goes to</span>
+<span class="c1">#: ``CONTROL``, and :data:`~runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS`. A setting of the</span>
 <span class="c1">#: other modes, such as ``numpar``, is neither written nor recorded, so a</span>
 <span class="c1">#: ``hysplit`` block that sets it for its particle variants serves a</span>
 <span class="c1">#: trajectory variant too.</span>
@@ -681,7 +681,7 @@
 <span class="sd">    ``IDSP=2``, so a run there is refused.</span>
 
 <span class="sd">    In the particle mode runtraj always writes ``ICHEM=8`` and ``IDSP=2``</span>
-<span class="sd">    (:data:`FIXED_SETUP`), the only values with which HYSPLIT writes</span>
+<span class="sd">    (:data:`~runtraj.models.hysplit.config.FIXED_SETUP`), the only values with which HYSPLIT writes</span>
 <span class="sd">    particles: ``idsp`` is not a setting, and ``ichem`` may be 8 or left</span>
 <span class="sd">    out there. Some settings act only together with</span>
 <span class="sd">    another: the puff settings (``conage``, ``kpuff``, ``kspl``, ``krnd``,</span>
@@ -702,11 +702,11 @@
 <span class="sd">    HYSPLIT's own concentration grids, one grid of each of</span>
 <span class="sd">    ``grids`` with a variable for each of ``pollutants``. There ``ichem``</span>
 <span class="sd">    (0 unless set, and recorded) picks one of the other things HYSPLIT can</span>
-<span class="sd">    count (:data:`CONCENTRATION_ICHEM`); the values runtraj does not run</span>
-<span class="sd">    are refused with the reason (:data:`ICHEM_REFUSED`), and so are the</span>
+<span class="sd">    count (:data:`~runtraj.models.hysplit.config.CONCENTRATION_ICHEM`); the values runtraj does not run</span>
+<span class="sd">    are refused with the reason (:data:`~runtraj.models.hysplit.config.ICHEM_REFUSED`), and so are the</span>
 <span class="sd">    settings HYSPLIT would change, ignore or stop on with the one set. A concentration</span>
 <span class="sd">    run leaves out the particle file's settings</span>
-<span class="sd">    (:data:`PARTICLE_SETTINGS`), which a ``hysplit`` block may set for</span>
+<span class="sd">    (:data:`~runtraj.models.hysplit.config.PARTICLE_SETTINGS`), which a ``hysplit`` block may set for</span>
 <span class="sd">    its particle variants; ``pollutants``, ``grids`` and ``conversions``</span>
 <span class="sd">    without ``mode: concentration`` are refused. A particle-mode run</span>
 <span class="sd">    records no ``mode``, ``pollutants`` or ``grids``, so its settings</span>
@@ -716,12 +716,12 @@
 <span class="sd">    follows one air parcel from each release location with the mean wind</span>
 <span class="sd">    and no turbulence, and gives the trajectory table</span>
 <span class="sd">    (:mod:`runtraj.trajectories`). It reads few settings</span>
-<span class="sd">    (:data:`TRAJECTORY_SETTINGS`): the run's length, vertical motion and</span>
+<span class="sd">    (:data:`~runtraj.models.hysplit.config.TRAJECTORY_SETTINGS`): the run's length, vertical motion and</span>
 <span class="sd">    top, ``tout``, the ``tm_`` settings that add a column each, and a</span>
 <span class="sd">    handful ``hyts_std`` shares with ``hycs_std``. Every other setting,</span>
 <span class="sd">    such as ``numpar``, is left out of a trajectory run, neither written</span>
 <span class="sd">    nor recorded. ``tout`` is 60 and ``kmix0`` is 0 unless set, the</span>
-<span class="sd">    defaults of ``hyts_std`` (:data:`TRAJECTORY_DEFAULTS`). Heights are</span>
+<span class="sd">    defaults of ``hyts_std`` (:data:`~runtraj.models.hysplit.config.TRAJECTORY_DEFAULTS`). Heights are</span>
 <span class="sd">    always above ground (``KAGL=1``), and ``realizations`` above 1 are</span>
 <span class="sd">    refused, since nothing in a trajectory run is random.</span>
 <span class="sd">    """</span>
@@ -1466,7 +1466,7 @@
     <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"before"</span><span class="p">)</span>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_trajectory_defaults</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Give a trajectory config the defaults of ``hyts_std`` where it sets none (:data:`TRAJECTORY_DEFAULTS`)."""</span>
+<span class="w">        </span><span class="sd">"""Give a trajectory config the defaults of ``hyts_std`` where it sets none (:data:`~runtraj.models.hysplit.config.TRAJECTORY_DEFAULTS`)."""</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="ow">and</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"mode"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"trajectory"</span><span class="p">:</span>
             <span class="k">return</span> <span class="p">{</span><span class="o">**</span><span class="n">TRAJECTORY_DEFAULTS</span><span class="p">,</span> <span class="o">**</span><span class="n">data</span><span class="p">}</span>
         <span class="k">return</span> <span class="n">data</span>
@@ -1677,8 +1677,8 @@
 <span class="sd">        A particle-mode record has no ``mode``, ``ichem``, ``pollutants``,</span>
 <span class="sd">        ``grids``, ``conversions`` or ``tm_`` setting, so it is the record (and the settings folder) a</span>
 <span class="sd">        run had before the modes existed. A concentration-mode record has</span>
-<span class="sd">        no :data:`PARTICLE_SETTINGS`, and a trajectory-mode record only</span>
-<span class="sd">        :data:`TRAJECTORY_SETTINGS`.</span>
+<span class="sd">        no :data:`~runtraj.models.hysplit.config.PARTICLE_SETTINGS`, and a trajectory-mode record only</span>
+<span class="sd">        :data:`~runtraj.models.hysplit.config.TRAJECTORY_SETTINGS`.</span>
 <span class="sd">        """</span>
         <span class="n">record</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">settings</span><span class="p">()</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="s2">"trajectory"</span><span class="p">:</span>

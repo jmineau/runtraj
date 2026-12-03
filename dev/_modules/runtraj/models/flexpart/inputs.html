@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=c01cfae2"></script>
+    <script src="../../../../_static/documentation_options.js?v=db9ff731"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev51+g18eefffe0" />
+  <meta name="docsearch:version" content="0.1.0a9.dev55+g810c8b978" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -653,7 +653,7 @@
 <span class="sd">    depth from the bottom up: FLEXPART numbers particles in release order,</span>
 <span class="sd">    so particle *k* starts in slab *k*. A multipoint release is one</span>
 <span class="sd">    release per point, the particles split as evenly as they go</span>
-<span class="sd">    (:func:`split`). FLEXPART writes no release row, so</span>
+<span class="sd">    (``split``). FLEXPART writes no release row, so</span>
 <span class="sd">    :meth:`~runtraj.models.flexpart.FlexpartModel.release_rows` reads where</span>
 <span class="sd">    each particle started from its number. Heights are above ground (``ZKIND`` 1) or above sea level</span>
 <span class="sd">    (``ZKIND`` 2), as the release's ``altitude_ref`` says.</span>
@@ -722,7 +722,7 @@
 <div class="viewcode-block" id="partoptions">
 <a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.inputs.partoptions.html#runtraj.models.flexpart.inputs.partoptions">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">partoptions</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Return the ``PARTOPTIONS`` file: the fields of :data:`PARTOPTIONS_ON` on, every other off."""</span>
+<span class="w">    </span><span class="sd">"""Return the ``PARTOPTIONS`` file: the fields of ``PARTOPTIONS_ON`` on, every other off."""</span>
     <span class="k">return</span> <span class="n">namelist</span><span class="p">(</span>
         <span class="s2">"PARTOPTIONS"</span><span class="p">,</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">PARTOPTIONS_ON</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">PARTOPTIONS_ALL</span><span class="p">}</span>
     <span class="p">)</span></div>

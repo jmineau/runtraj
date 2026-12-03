@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=c01cfae2"></script>
+    <script src="../../_static/documentation_options.js?v=db9ff731"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev51+g18eefffe0" />
+  <meta name="docsearch:version" content="0.1.0a9.dev55+g810c8b978" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1124,7 +1124,7 @@
 <span class="sig-prename descclassname"><span class="pre">runtraj.execution.kubernetes.</span></span><span class="sig-name descname"><span class="pre">schedule_job</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">project</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">execution</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/runtraj/execution/kubernetes.html#schedule_job"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#runtraj.execution.kubernetes.schedule_job" title="Link to this definition">#</a></dt>
 <dd><p>Make the CronJob that runs a project every hour, for the sites in its <code class="docutils literal notranslate"><span class="pre">sites.csv</span></code>, and return its name.</p>
 <p>Each hour its pod runs <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">tick</span></code>
-(<code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.execution.schedule</span></code>). With <code class="docutils literal notranslate"><span class="pre">inputs</span></code> set, the project’s
+(<a class="reference internal" href="../execution.html#module-runtraj.execution.schedule" title="runtraj.execution.schedule"><code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.execution.schedule</span></code></a>). With <code class="docutils literal notranslate"><span class="pre">inputs</span></code> set, the project’s
 inputs are copied there first, <code class="docutils literal notranslate"><span class="pre">sites.csv</span></code> with them; <code class="docutils literal notranslate"><span class="pre">releases.csv</span></code>
 only while the bucket has none, since each hour’s pod adds to the copy
 there and a push would write over those hours. A project needs no
@@ -1141,15 +1141,15 @@ Scheduling the project again replaces its CronJob.</p>
     results (as <a class="reference internal" href="runtraj.execution.kubernetes.submit_job.html#runtraj.execution.kubernetes.submit_job" title="runtraj.execution.kubernetes.submit_job"><code class="xref py py-func docutils literal notranslate"><span class="pre">submit_job()</span></code></a>).</p></li>
 </ul>
 </dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span></p>
-</dd>
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>project</strong> (<a class="reference internal" href="runtraj.Project.html#runtraj.Project" title="runtraj.Project"><em>runtraj.Project</em></a>)</p></li>
-<li><p><strong>execution</strong> (<em>ExecutionConfig</em>)</p></li>
-<li><p><strong>delay</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>)</p></li>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>project</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="runtraj.Project.html#runtraj.Project" title="runtraj.Project"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Project</span></code></a></span>)</p></li>
+<li><p><strong>execution</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="runtraj.ExecutionConfig.html#runtraj.ExecutionConfig" title="runtraj.execution.config.ExecutionConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">ExecutionConfig</span></code></a></span>)</p></li>
+<li><p><strong>delay</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>)</p></li>
 </ul>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span></p>
 </dd>
 </dl>
 </dd></dl>

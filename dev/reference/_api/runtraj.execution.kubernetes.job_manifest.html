@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=c01cfae2"></script>
+    <script src="../../_static/documentation_options.js?v=db9ff731"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev51+g18eefffe0" />
+  <meta name="docsearch:version" content="0.1.0a9.dev55+g810c8b978" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1126,7 +1126,7 @@
 <p>Its name is <code class="docutils literal notranslate"><span class="pre">runtraj-&lt;name&gt;-</span></code> and a suffix Kubernetes picks, so a
 project can be submitted again. Each pod runs <a class="reference internal" href="runtraj.execution.kubernetes.pod_args.html#runtraj.execution.kubernetes.pod_args" title="runtraj.execution.kubernetes.pod_args"><code class="xref py py-func docutils literal notranslate"><span class="pre">pod_args()</span></code></a>, with
 the resources, volumes, secrets and service account of <em>execution</em>’s
-<code class="docutils literal notranslate"><span class="pre">kubernetes</span></code> block, an <code class="docutils literal notranslate"><span class="pre">emptyDir</span></code> at <code class="xref py py-data docutils literal notranslate"><span class="pre">SCRATCH</span></code> as its
+<code class="docutils literal notranslate"><span class="pre">kubernetes</span></code> block, an <code class="docutils literal notranslate"><span class="pre">emptyDir</span></code> at <a class="reference internal" href="runtraj.execution.config.SCRATCH.html#runtraj.execution.config.SCRATCH" title="runtraj.execution.config.SCRATCH"><code class="xref py py-data docutils literal notranslate"><span class="pre">SCRATCH</span></code></a> as its
 <code class="docutils literal notranslate"><span class="pre">TMPDIR</span></code> and one thread per worker (<code class="docutils literal notranslate"><span class="pre">OMP_NUM_THREADS=1</span></code>). The exit
 code rules are in this module’s docstring.</p>
 <dl class="field-list simple">
@@ -1135,7 +1135,7 @@ code rules are in this module’s docstring.</p>
 <li><p><strong>name</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – The project’s name, for the Job’s name and labels.</p></li>
 <li><p><strong>project</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – What the pods open: the URL of the inputs, or the project folder’s
 path on a volume they mount.</p></li>
-<li><p><strong>execution</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">ExecutionConfig</span></code></span>) – Settings with a <code class="docutils literal notranslate"><span class="pre">kubernetes</span></code> block.</p></li>
+<li><p><strong>execution</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="runtraj.ExecutionConfig.html#runtraj.ExecutionConfig" title="runtraj.execution.config.ExecutionConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">ExecutionConfig</span></code></a></span>) – Settings with a <code class="docutils literal notranslate"><span class="pre">kubernetes</span></code> block.</p></li>
 <li><p><strong>n_tasks</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – The Job’s <code class="docutils literal notranslate"><span class="pre">completions</span></code>.</p></li>
 <li><p><strong>output</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – The output directory the pods write to.</p></li>
 <li><p><strong>input_hash</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – <a class="reference internal" href="runtraj.execution.inputs.hash_inputs.html#runtraj.execution.inputs.hash_inputs" title="runtraj.execution.inputs.hash_inputs"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.execution.inputs.hash_inputs()</span></code></a> of the inputs submitted.</p></li>

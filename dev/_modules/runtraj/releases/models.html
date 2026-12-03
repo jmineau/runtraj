@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=c01cfae2"></script>
+    <script src="../../../_static/documentation_options.js?v=db9ff731"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev51+g18eefffe0" />
+  <meta name="docsearch:version" content="0.1.0a9.dev55+g810c8b978" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -863,14 +863,14 @@
 <div class="viewcode-block" id="Release.to_dict">
 <a class="viewcode-back" href="../../../reference/_api/runtraj.Release.to_dict.html#runtraj.Release.to_dict">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">to_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Return this release as a plain dict that :meth:`from_dict` reads back."""</span>
+<span class="w">        </span><span class="sd">"""Return this release as a plain dict that :meth:`~runtraj.Release.from_dict` reads back."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">model_dump</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"json"</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Release.to_json">
 <a class="viewcode-back" href="../../../reference/_api/runtraj.Release.to_json.html#runtraj.Release.to_json">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">to_json</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Return this release as JSON, as result files record it; :meth:`from_json` reads it back."""</span>
+<span class="w">        </span><span class="sd">"""Return this release as JSON, as result files record it; :meth:`~runtraj.Release.from_json` reads it back."""</span>
         <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span></div>
 
 
@@ -878,7 +878,7 @@
 <a class="viewcode-back" href="../../../reference/_api/runtraj.Release.from_json.html#runtraj.Release.from_json">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">from_json</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Release</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Build a release from the JSON :meth:`to_json` wrote."""</span>
+<span class="w">        </span><span class="sd">"""Build a release from the JSON :meth:`~runtraj.Release.to_json` wrote."""</span>
         <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">text</span><span class="p">))</span></div>
 
 
@@ -887,7 +887,7 @@
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">from_dict</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">d</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Release</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Build a release of the right type from a dict made by :meth:`to_dict`.</span>
+<span class="sd">        Build a release of the right type from a dict made by :meth:`~runtraj.Release.to_dict`.</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>

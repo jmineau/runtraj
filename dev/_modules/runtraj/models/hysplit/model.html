@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=c01cfae2"></script>
+    <script src="../../../../_static/documentation_options.js?v=db9ff731"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev51+g18eefffe0" />
+  <meta name="docsearch:version" content="0.1.0a9.dev55+g810c8b978" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -581,7 +581,7 @@
 <span class="sd">        Return the SHA-256 of the program *config* runs, which tells its build from any other.</span>
 
 <span class="sd">        The ``hycs_std`` of ``config.directory``, or else on ``PATH``</span>
-<span class="sd">        (:func:`find_program`); ``hyts_std`` in the trajectory mode. Read</span>
+<span class="sd">        (:func:`~runtraj.models.hysplit.find_program`); ``hyts_std`` in the trajectory mode. Read</span>
 <span class="sd">        once per file.</span>
 
 <span class="sd">        Raises</span>
@@ -597,7 +597,7 @@
 <div class="viewcode-block" id="HysplitModel.version">
 <a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.HysplitModel.version.html#runtraj.models.hysplit.HysplitModel.version">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">version</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">HysplitConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Return the version the program *config* runs prints when it starts (:func:`hysplit_version`)."""</span>
+<span class="w">        </span><span class="sd">"""Return the version the program *config* runs prints when it starts (:func:`~runtraj.models.hysplit.model.hysplit_version`)."""</span>
         <span class="k">return</span> <span class="n">hysplit_version</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">directory</span><span class="p">,</span> <span class="n">program_name</span><span class="p">(</span><span class="n">config</span><span class="p">))</span></div>
 
 
@@ -648,7 +648,7 @@
 <span class="sd">        one row with no release (``setting_refused``), which refuses every</span>
 <span class="sd">        release: ``krand`` 10 to 13 before HYSPLIT 5.1.0, a ``varsiwant`` that</span>
 <span class="sd">        asks for ``dswf`` before 5.2.0, and the wind error in the</span>
-<span class="sd">        concentration mode from 5.3.0 (:func:`setting_refusals`).</span>
+<span class="sd">        concentration mode from 5.3.0 (``setting_refusals``).</span>
 <span class="sd">        """</span>
         <span class="n">trajectory</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="s2">"trajectory"</span>
         <span class="n">refused</span> <span class="o">=</span> <span class="n">check_releases</span><span class="p">(</span>

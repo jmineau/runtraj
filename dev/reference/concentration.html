@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=c01cfae2"></script>
+    <script src="../_static/documentation_options.js?v=db9ff731"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev51+g18eefffe0" />
+  <meta name="docsearch:version" content="0.1.0a9.dev55+g810c8b978" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -1114,10 +1114,10 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="result-types-and-concentration">
-<h1>Result Types and Concentration<a class="headerlink" href="#result-types-and-concentration" title="Link to this heading">#</a></h1>
+  <section id="module-runtraj.results">
+<span id="result-types-and-concentration"></span><h1>Result Types and Concentration<a class="headerlink" href="#module-runtraj.results" title="Link to this heading">#</a></h1>
 <p>A transport model makes one type of result per run, and every model that
-makes a type follows its one schema (<code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.results</span></code>):</p>
+makes a type follows its one schema (<a class="reference internal" href="#module-runtraj.results" title="runtraj.results"><code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.results</span></code></a>):</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
 <col style="width: 18.0%" />
@@ -1178,8 +1178,8 @@ particles, so a variant that makes another type has no stages.</p>
 </tbody>
 </table>
 </div>
-<section id="a-concentration-result">
-<h2>A concentration result<a class="headerlink" href="#a-concentration-result" title="Link to this heading">#</a></h2>
+<section id="module-runtraj.concentration">
+<span id="a-concentration-result"></span><h2>A concentration result<a class="headerlink" href="#module-runtraj.concentration" title="Link to this heading">#</a></h2>
 <p>One release’s result is an <a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.DataTree.html#xarray.DataTree" title="(in xarray v2026.12.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">xarray.DataTree</span></code></a> with a child per grid,
 named as the grid is in <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>. Each grid is a Dataset over
 <a class="reference internal" href="_api/runtraj.concentration.CONCENTRATION_DIMS.html#runtraj.concentration.CONCENTRATION_DIMS" title="runtraj.concentration.CONCENTRATION_DIMS"><code class="xref py py-data docutils literal notranslate"><span class="pre">CONCENTRATION_DIMS</span></code></a>:</p>
@@ -1324,7 +1324,7 @@ multipoint release cannot give back), <code class="docutils literal notranslate"
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-concentration-result">A concentration result</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-runtraj.concentration">A concentration result</a></li>
 </ul>
   </nav></div>
 

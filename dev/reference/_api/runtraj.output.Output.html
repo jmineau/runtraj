@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=c01cfae2"></script>
+    <script src="../../_static/documentation_options.js?v=db9ff731"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev51+g18eefffe0" />
+  <meta name="docsearch:version" content="0.1.0a9.dev55+g810c8b978" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1121,7 +1121,7 @@
 <h1>runtraj.output.Output<a class="headerlink" href="#runtraj-output-output" title="Link to this heading">#</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="runtraj.output.Output">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">runtraj.output.</span></span><span class="sig-name descname"><span class="pre">Output</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'str</span> <span class="pre">|</span> <span class="pre">Path</span> <span class="pre">|</span> <span class="pre">UPath'</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="s"><span class="pre">'None'</span></span></span></span><a class="reference internal" href="../../_modules/runtraj/output.html#Output"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#runtraj.output.Output" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">runtraj.output.</span></span><span class="sig-name descname"><span class="pre">Output</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/runtraj/output.html#Output"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#runtraj.output.Output" title="Link to this definition">#</a></dt>
 <dd><p>An output directory: particles and the files of each stage, by their settings.</p>
 <p>Each kind of result has a tree, and in it a folder per set of settings,
 named <code class="docutils literal notranslate"><span class="pre">settings=&lt;variant&gt;-&lt;hash&gt;</span></code>. A variant’s folder is found by the
@@ -1161,7 +1161,7 @@ through fsspec (install its package, such as <code class="docutils literal notra
 <td><p>Return every folder of <em>kind</em>, as <code class="docutils literal notranslate"><span class="pre">{name:</span> <span class="pre">settings</span> <span class="pre">hash}</span></code> in name order.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="runtraj.output.Output.keep_workdir.html#runtraj.output.Output.keep_workdir" title="runtraj.output.Output.keep_workdir"><code class="xref py py-obj docutils literal notranslate"><span class="pre">keep_workdir</span></code></a>(variant, release_id, workdir[, ...])</p></td>
-<td><p>Copy a run's working directory to <code class="xref py py-meth docutils literal notranslate"><span class="pre">kept_workdir()</span></code>, replacing an earlier copy.</p></td>
+<td><p>Copy a run's working directory to <a class="reference internal" href="runtraj.output.Output.kept_workdir.html#runtraj.output.Output.kept_workdir" title="runtraj.output.Output.kept_workdir"><code class="xref py py-meth docutils literal notranslate"><span class="pre">kept_workdir()</span></code></a>, replacing an earlier copy.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="runtraj.output.Output.kept_workdir.html#runtraj.output.Output.kept_workdir" title="runtraj.output.Output.kept_workdir"><code class="xref py py-obj docutils literal notranslate"><span class="pre">kept_workdir</span></code></a>(variant, release_id[, realization])</p></td>
 <td><p>Return where a release's failed run's working directory is kept, or <code class="docutils literal notranslate"><span class="pre">None</span></code> before its folder exists.</p></td>

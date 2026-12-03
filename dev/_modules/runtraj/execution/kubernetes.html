@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=c01cfae2"></script>
+    <script src="../../../_static/documentation_options.js?v=db9ff731"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev51+g18eefffe0" />
+  <meta name="docsearch:version" content="0.1.0a9.dev55+g810c8b978" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -511,7 +511,7 @@
 
 <span class="c1">#: Retries per task for a pod that exits with 3 or crashes.</span>
 <span class="n">RETRIES</span> <span class="o">=</span> <span class="mi">3</span>
-<span class="c1">#: Seconds a finished Job, and its pods' logs, stay on the cluster: a week.</span>
+<span class="c1">#: Seconds a finished Job, and its pods' logs, stay on the cluster (a week).</span>
 <span class="n">KEEP_FINISHED</span> <span class="o">=</span> <span class="mi">7</span> <span class="o">*</span> <span class="mi">24</span> <span class="o">*</span> <span class="mi">3600</span>
 <span class="c1">#: The label every Job and pod of a project carries, with the project's name.</span>
 <span class="n">PROJECT_LABEL</span> <span class="o">=</span> <span class="s2">"runtraj/project"</span>
@@ -525,7 +525,7 @@
 <span class="n">SCRATCH_SIZE</span> <span class="o">=</span> <span class="s2">"20Gi"</span>
 <span class="c1">#: The name of the container that runs ``runtraj``.</span>
 <span class="n">CONTAINER</span> <span class="o">=</span> <span class="s2">"runtraj"</span>
-<span class="c1">#: When a schedule's pod starts: 15 minutes past each hour, in UTC.</span>
+<span class="c1">#: When a schedule's pod starts, 15 minutes past each hour in UTC.</span>
 <span class="n">SCHEDULE</span> <span class="o">=</span> <span class="s2">"15 * * * *"</span>
 <span class="c1">#: Seconds a schedule's pod may run before its Job fails, unless</span>
 <span class="c1">#: ``active_deadline_seconds`` is set: a pod that hangs (a stalled download,</span>
@@ -649,7 +649,7 @@
 <span class="sd">    Return the ``spec`` of an indexed Job whose pods run *args*.</span>
 
 <span class="sd">    Each pod gets the resources, volumes, secrets and service account of</span>
-<span class="sd">    *execution*'s ``kubernetes`` block, an ``emptyDir`` at :data:`SCRATCH`</span>
+<span class="sd">    *execution*'s ``kubernetes`` block, an ``emptyDir`` at :data:`~runtraj.execution.config.SCRATCH`</span>
 <span class="sd">    of at most :data:`SCRATCH_SIZE` as its ``TMPDIR`` and one thread per</span>
 <span class="sd">    worker (``OMP_NUM_THREADS=1``), and the settings the "restricted" Pod</span>
 <span class="sd">    Security Standard asks for. The exit code rules are in this module's</span>
@@ -761,7 +761,7 @@
 <span class="sd">    Its name is ``runtraj-&lt;name&gt;-`` and a suffix Kubernetes picks, so a</span>
 <span class="sd">    project can be submitted again. Each pod runs :func:`pod_args`, with</span>
 <span class="sd">    the resources, volumes, secrets and service account of *execution*'s</span>
-<span class="sd">    ``kubernetes`` block, an ``emptyDir`` at :data:`SCRATCH` as its</span>
+<span class="sd">    ``kubernetes`` block, an ``emptyDir`` at :data:`~runtraj.execution.config.SCRATCH` as its</span>
 <span class="sd">    ``TMPDIR`` and one thread per worker (``OMP_NUM_THREADS=1``). The exit</span>
 <span class="sd">    code rules are in this module's docstring.</span>
 
@@ -1108,7 +1108,7 @@
 <a class="viewcode-back" href="../../../reference/_api/runtraj.execution.kubernetes.project_jobs.html#runtraj.execution.kubernetes.project_jobs">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">project_jobs</span><span class="p">(</span><span class="n">project</span><span class="p">:</span> <span class="n">Project</span><span class="p">,</span> <span class="n">execution</span><span class="p">:</span> <span class="n">ExecutionConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Return the summaries of a project's Jobs on the cluster, oldest first (:func:`job_summary`).</span>
+<span class="sd">    Return the summaries of a project's Jobs on the cluster, oldest first (:func:`~runtraj.execution.kubernetes.job_summary`).</span>
 
 <span class="sd">    These are the indexed Jobs of ``runtraj submit`` and the hourly Jobs of</span>
 <span class="sd">    ``runtraj schedule``, in the namespace of *execution*'s ``kubernetes``</span>
@@ -1224,7 +1224,7 @@
 <a class="viewcode-back" href="../../../reference/_api/runtraj.execution.kubernetes.KubernetesBackend.html#runtraj.execution.kubernetes.KubernetesBackend">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">KubernetesBackend</span><span class="p">(</span><span class="n">Backend</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    The ``kubernetes`` backend: the releases as the pods of one indexed Job (:func:`submit_job`).</span>
+<span class="sd">    The ``kubernetes`` backend: the releases as the pods of one indexed Job (:func:`~runtraj.execution.kubernetes.submit_job`).</span>
 
 <span class="sd">    ``runtraj submit`` makes the Job and returns; ``runtraj status`` lists</span>
 <span class="sd">    the project's Jobs (:func:`project_jobs`). A pod that Kubernetes</span>

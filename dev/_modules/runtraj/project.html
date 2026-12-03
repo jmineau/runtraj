@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=c01cfae2"></script>
+    <script src="../../_static/documentation_options.js?v=db9ff731"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev51+g18eefffe0" />
+  <meta name="docsearch:version" content="0.1.0a9.dev55+g810c8b978" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -917,7 +917,7 @@
 <span class="sd">        Add releases to ``releases.csv`` and return the ids of the new ones.</span>
 
 <span class="sd">        The file is created if needed, and otherwise only appended to, in its</span>
-<span class="sd">        own columns (:func:`runtraj.releases.table.append_releases_csv`). Releases</span>
+<span class="sd">        own columns (``append_releases_csv``). Releases</span>
 <span class="sd">        it already holds are skipped. The new file replaces the old one in one</span>
 <span class="sd">        step, so a program reading it, or a stop part way, never sees half a</span>
 <span class="sd">        file. A ``releases.csv`` that is a link to another file is left a link,</span>
@@ -1263,14 +1263,14 @@
 <span class="sd">            are ``True`` when the result exists, ``False`` when it is</span>
 <span class="sd">            missing, and ``NA`` when the variant does not make it. ``state``</span>
 <span class="sd">            is ``complete`` when every expected result exists</span>
-<span class="sd">            (:attr:`runtraj.simulation.Simulation.is_complete`), ``failed`` when the last</span>
+<span class="sd">            (:attr:`runtraj.Simulation.is_complete`), ``failed`` when the last</span>
 <span class="sd">            run failed, ``interrupted`` when a run of its particles started</span>
 <span class="sd">            and stopped before it finished (a time limit, preemption, or a</span>
 <span class="sd">            killed process), and ``pending`` when nothing has run.</span>
 <span class="sd">            ``stage`` (``particles``, the other result type, or the stage</span>
 <span class="sd">            that failed), ``reason``,</span>
 <span class="sd">            and ``message`` say why a failed simulation failed</span>
-<span class="sd">            (:attr:`runtraj.simulation.Simulation.failure`), and are ``NA`` for the</span>
+<span class="sd">            (:attr:`runtraj.Simulation.failure`), and are ``NA`` for the</span>
 <span class="sd">            others.</span>
 
 <span class="sd">        Examples</span>
@@ -1334,7 +1334,7 @@
 <span class="sd">        A simulation without the model's result is explained by that</span>
 <span class="sd">        result's record. One with it is explained by the record of the first</span>
 <span class="sd">        stage, in the order they run, that has no file where what it reads</span>
-<span class="sd">        exists and that has a record (:attr:`runtraj.simulation.Simulation.failure`).</span>
+<span class="sd">        exists and that has a record (:attr:`runtraj.Simulation.failure`).</span>
 <span class="sd">        Only those releases' date folders are listed, and only the records</span>
 <span class="sd">        found are read.</span>
 <span class="sd">        """</span>

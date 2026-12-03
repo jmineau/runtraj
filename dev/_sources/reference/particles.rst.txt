@@ -43,7 +43,7 @@ The float columns, ``lon``, ``lat``, ``zagl``, and any others a model adds, are
 float32 or float64, as the transport model computed them, and a particle
 file stores them that way: HYSPLIT's are float64 (rounding positions
 to float32 can move a particle across a grid-cell edge), FLEXPART's float32.
-:func:`~runtraj.particles.read_particles` and
+:func:`~runtraj.read_particles` and
 :meth:`~runtraj.output.Output.table` give every float column back as
 float64, whatever a file stores, so a table does not depend on which
 file was read first; ``particle`` and ``age`` are int32 in a file and in a
@@ -202,7 +202,7 @@ That, with the columns the model wrote, is what a particle file stores and
 Met columns for a model that writes only positions
 --------------------------------------------------
 
-.. currentmodule:: runtraj.sampling
+.. module:: runtraj.sampling
 
 A transport model that writes only positions leaves out the columns
 HYSPLIT writes from the met. :func:`sample_met` reads ``mlht``, ``dens``,
@@ -256,7 +256,7 @@ later for *z_top*.
 
 Met files that are not ARL files, such as GRIB, are read as one Dataset in
 :func:`arlmet.open_dataset`'s layout, the way a converter in
-:mod:`arlmet.converters` writes it. Both functions take that Dataset in
+``arlmet.converters`` writes it. Both functions take that Dataset in
 place of the files, and sample it as they would sample the ARL file
 :func:`arlmet.write_dataset` would write from it. The met of a transport
 model that reads such files opens them for you: a variant's

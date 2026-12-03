@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=c01cfae2"></script>
+    <script src="../../../_static/documentation_options.js?v=db9ff731"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev51+g18eefffe0" />
+  <meta name="docsearch:version" content="0.1.0a9.dev55+g810c8b978" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -761,7 +761,7 @@
 
 <span class="sd">    The cluster is the one ``sbatch`` sent the job to when it is not the</span>
 <span class="sd">    default (``clusters`` in the Slurm options), else ``None``. When the</span>
-<span class="sd">    met files are got first (:func:`runtraj.execution.runner._to_fetch`), the fetch job is</span>
+<span class="sd">    met files are got first, the fetch job is</span>
 <span class="sd">    submitted before the array, which waits for it, and cancelled if</span>
 <span class="sd">    ``sbatch`` refuses the array.</span>
 <span class="sd">    """</span>
@@ -932,7 +932,7 @@
 <span class="sd">    task it goes on waiting, and when it lists none the job has ended and</span>
 <span class="sd">    this returns ``{}``, the status table saying what finished. When</span>
 <span class="sd">    neither answers for</span>
-<span class="sd">    :data:`~runtraj.execution.backends.SILENT_SCHEDULER_SECONDS` it stops</span>
+<span class="sd">    ``SILENT_SCHEDULER_SECONDS`` it stops</span>
 <span class="sd">    waiting with an error; the job itself runs on.</span>
 
 <span class="sd">    Parameters</span>
@@ -956,7 +956,7 @@
 <span class="sd">    ------</span>
 <span class="sd">    SchedulerError</span>
 <span class="sd">        If neither ``sacct`` nor ``squeue`` gave an answer about the job for</span>
-<span class="sd">        :data:`~runtraj.execution.backends.SILENT_SCHEDULER_SECONDS`.</span>
+<span class="sd">        ``SILENT_SCHEDULER_SECONDS``.</span>
 <span class="sd">    """</span>
     <span class="n">answered</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">()</span>
     <span class="n">states</span> <span class="o">=</span> <span class="n">_task_states</span><span class="p">(</span><span class="n">job_id</span><span class="p">,</span> <span class="n">cluster</span><span class="p">)</span>
@@ -991,7 +991,7 @@
 <a class="viewcode-back" href="../../../reference/_api/runtraj.execution.slurm.SlurmBackend.html#runtraj.execution.slurm.SlurmBackend">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">SlurmBackend</span><span class="p">(</span><span class="n">Backend</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    The ``slurm`` backend: the releases as the tasks of one Slurm job array (:func:`submit_array`).</span>
+<span class="sd">    The ``slurm`` backend: the releases as the tasks of one Slurm job array (:func:`~runtraj.execution.slurm.submit_array`).</span>
 
 <span class="sd">    ``runtraj run`` waits for the array with ``sacct`` (:func:`wait`), and</span>
 <span class="sd">    when some simulations look unfinished after it ends, lists their</span>

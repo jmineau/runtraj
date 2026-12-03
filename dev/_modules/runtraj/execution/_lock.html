@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=c01cfae2"></script>
+    <script src="../../../_static/documentation_options.js?v=db9ff731"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev51+g18eefffe0" />
+  <meta name="docsearch:version" content="0.1.0a9.dev55+g810c8b978" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -478,7 +478,7 @@
 <span class="c1">#: Seconds between a waiting program's looks at a lock.</span>
 <span class="n">LOCK_POLL_SECONDS</span> <span class="o">=</span> <span class="mi">2</span>
 <span class="c1">#: Seconds between a holder's rewrites of its lock, which keep it from</span>
-<span class="c1">#: looking stale while the holder works for longer than :data:`LOCK_STALE_SECONDS`.</span>
+<span class="c1">#: looking stale while the holder works for longer than ``LOCK_STALE_SECONDS``.</span>
 <span class="n">LOCK_REFRESH_SECONDS</span> <span class="o">=</span> <span class="mi">60</span>
 <span class="c1">#: Times in a row a program tries again when the system refuses it the lock file,</span>
 <span class="c1">#: and the seconds between tries. Windows refuses to remove a file another program</span>
@@ -506,9 +506,9 @@
 <span class="sd">    ``ifGenerationMatch=0`` on Google Cloud Storage, ``O_EXCL`` on a</span>
 <span class="sd">    folder), and deleted at the end of the block. It says which host and</span>
 <span class="sd">    process holds it. While the block runs, the holder rewrites it every</span>
-<span class="sd">    :data:`LOCK_REFRESH_SECONDS`, so a long hold (a pod downloading the met)</span>
+<span class="sd">    ``LOCK_REFRESH_SECONDS``, so a long hold (a pod downloading the met)</span>
 <span class="sd">    still looks alive. A program that finds it waits, and takes it over if</span>
-<span class="sd">    it has not changed for :data:`LOCK_STALE_SECONDS` by its own clock, so</span>
+<span class="sd">    it has not changed for ``LOCK_STALE_SECONDS`` by its own clock, so</span>
 <span class="sd">    a holder that crashed does not stop every later one.</span>
 
 <span class="sd">    Parameters</span>
@@ -528,7 +528,7 @@
 <span class="sd">    -----</span>
 <span class="sd">    A store that ignores ``If-None-Match`` (some older S3-compatible ones)</span>
 <span class="sd">    lets two programs make the lock at once, so it does not protect there.</span>
-<span class="sd">    A holder that stops rewriting its lock for :data:`LOCK_STALE_SECONDS`</span>
+<span class="sd">    A holder that stops rewriting its lock for ``LOCK_STALE_SECONDS``</span>
 <span class="sd">    (a process paused that long) can be taken over; it then logs a warning</span>
 <span class="sd">    when it finishes.</span>
 
@@ -577,7 +577,7 @@
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_KeepAlive</span><span class="p">(</span><span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Rewrite a held lock every :data:`LOCK_REFRESH_SECONDS`, so waiters see it change.</span>
+<span class="sd">    Rewrite a held lock every ``LOCK_REFRESH_SECONDS``, so waiters see it change.</span>
 
 <span class="sd">    Each rewrite holds a new token (the first with a count after it);</span>
 <span class="sd">    :attr:`token` is the latest, which the holder removes at the end. It</span>
@@ -621,7 +621,7 @@
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Make the lock file *path* holding *token*, waiting while another holds it.</span>
 
-<span class="sd">    A lock is stale when it reads the same for :data:`LOCK_STALE_SECONDS` on</span>
+<span class="sd">    A lock is stale when it reads the same for ``LOCK_STALE_SECONDS`` on</span>
 <span class="sd">    this program's own clock (``time.monotonic``), so no two clocks have to</span>
 <span class="sd">    agree; a stale lock is removed and made again. A ``PermissionError`` is</span>
 <span class="sd">    tried again up to :data:`LOCK_BUSY_TRIES` times in a row, because Windows</span>

@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=c01cfae2"></script>
+    <script src="../../_static/documentation_options.js?v=db9ff731"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev51+g18eefffe0" />
+  <meta name="docsearch:version" content="0.1.0a9.dev55+g810c8b978" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -515,7 +515,7 @@
     <span class="p">}</span>
 <span class="p">)</span>
 
-<span class="c1">#: Names a stage may not take: those of :data:`COLUMN_NAMES`, and the output</span>
+<span class="c1">#: Names a stage may not take, those of ``COLUMN_NAMES`` and the output</span>
 <span class="c1">#: directory's own folders.</span>
 <span class="n">RESERVED_NAMES</span> <span class="o">=</span> <span class="n">COLUMN_NAMES</span> <span class="o">|</span> <span class="p">{</span><span class="s2">"logs"</span><span class="p">,</span> <span class="s2">"scratch"</span><span class="p">}</span>
 
@@ -598,7 +598,8 @@
 
 <span class="sd">        Called once for each variant when a project reads its variants. This</span>
 <span class="sd">        is where the stage reads the files its settings name, and where it</span>
-<span class="sd">        refuses a transport model whose particles it cannot use.</span>
+<span class="sd">        refuses a transport model whose particles it cannot use. Here</span>
+<span class="sd">        *config* is returned as it is.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -616,8 +617,6 @@
 <span class="sd">        ValueError</span>
 <span class="sd">            If the settings do not fit the model, or name a file that</span>
 <span class="sd">            cannot be used.</span>
-
-<span class="sd">        Here *config* is returned as it is.</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">config</span></div>
 

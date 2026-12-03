@@ -92,6 +92,10 @@ which ``project.simulation(release_id, variant)`` returns.
 Settings and their hashes
 -------------------------
 
+.. module:: runtraj.identity
+
+.. currentmodule:: runtraj
+
 :mod:`runtraj.identity` records what a run was made with, as its folder's
 ``_settings.yaml`` holds it, and hashes it. A stage records its own settings
 (:meth:`runtraj.stages.Stage.settings`), which are hashed with the
@@ -147,6 +151,10 @@ pandas, then pass the selection to the project's :meth:`~Project.status`,
 
 Boxes
 -----
+
+.. module:: runtraj.spatial
+
+.. currentmodule:: runtraj
 
 A :class:`Bounds` is documented under :doc:`configuration`.
 :mod:`runtraj.spatial` also names the horizontal dimensions of a gridded field.

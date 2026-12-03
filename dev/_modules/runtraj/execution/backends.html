@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=c01cfae2"></script>
+    <script src="../../../_static/documentation_options.js?v=db9ff731"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev51+g18eefffe0" />
+  <meta name="docsearch:version" content="0.1.0a9.dev55+g810c8b978" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -526,11 +526,11 @@
     <span class="n">name</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
     <span class="c1">#: The class of its block, a :class:`runtraj.execution.BackendConfig`.</span>
     <span class="n">config_class</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">type</span><span class="p">[</span><span class="n">BackendConfig</span><span class="p">]]</span>
-    <span class="c1">#: Whether :meth:`run` waits for the tasks, so ``runtraj run`` can use it.</span>
+    <span class="c1">#: Whether :meth:`~runtraj.execution.Backend.run` waits for the tasks, so ``runtraj run`` can use it.</span>
     <span class="n">waits</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="c1">#: Whether the releases run in this process, with no tasks to start.</span>
     <span class="n">here</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
-    <span class="c1">#: Whether :meth:`submit` takes a list of releases and ``skip_existing=False``.</span>
+    <span class="c1">#: Whether :meth:`~runtraj.execution.Backend.submit` takes a list of releases and ``skip_existing=False``.</span>
     <span class="c1">#: A backend whose tasks are retried runs every unfinished release and</span>
     <span class="c1">#: skips the complete ones, so it takes neither.</span>
     <span class="n">takes_releases</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
@@ -703,7 +703,7 @@
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return the backend *name* names.</span>
 
-<span class="sd">    *name* is a built-in backend (:data:`BACKENDS`, such as ``slurm``) or</span>
+<span class="sd">    *name* is a built-in backend (:data:`~runtraj.execution.backends.BACKENDS`, such as ``slurm``) or</span>
 <span class="sd">    the import path of a :class:`Backend` subclass, such as</span>
 <span class="sd">    ``mypkg.backends.MyBackend``, which is imported and made with no</span>
 <span class="sd">    arguments.</span>
@@ -758,7 +758,7 @@
 <span class="sd">    ------</span>
 <span class="sd">    ValueError</span>
 <span class="sd">        If *n_workers* is given for a backend without workers, or the</span>
-<span class="sd">        backend cannot be found (:func:`get_backend`).</span>
+<span class="sd">        backend cannot be found (:func:`~runtraj.execution.get_backend`).</span>
 <span class="sd">    MissingClassError</span>
 <span class="sd">        If the backend is an import path that cannot be imported here.</span>
 <span class="sd">    """</span>

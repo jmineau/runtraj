@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=c01cfae2"></script>
+    <script src="../_static/documentation_options.js?v=db9ff731"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev51+g18eefffe0" />
+  <meta name="docsearch:version" content="0.1.0a9.dev55+g810c8b978" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -487,7 +487,7 @@ an output directory (<a class="reference internal" href="../reference/_api/runtr
 names and several projects can share. Its simulations are its releases
 crossed with its variants. Each <a class="reference internal" href="../reference/_api/runtraj.variant.Variant.html#runtraj.variant.Variant" title="runtraj.variant.Variant"><code class="xref py py-class docutils literal notranslate"><span class="pre">Variant</span></code></a> has run
 settings, whose hash names its particles folder, and the settings of each
-stage it uses, hashed with what the stage reads (<code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.identity</span></code>).
+stage it uses, hashed with what the stage reads (<a class="reference internal" href="../reference/core.html#module-runtraj.identity" title="runtraj.identity"><code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.identity</span></code></a>).
 Variants with equal run settings share one run per release, and a changed
 setting hashes to a new folder (<a class="reference internal" href="../reference/layout.html"><span class="doc">Output Layout</span></a>).</p>
 <p><strong>A project reads; the workers write results.</strong> A project writes only its
@@ -505,8 +505,8 @@ makes one file per release after the model runs, subclasses
 <a class="reference internal" href="../reference/_api/runtraj.stages.Stage.html#runtraj.stages.Stage" title="runtraj.stages.Stage"><code class="xref py py-class docutils literal notranslate"><span class="pre">runtraj.stages.Stage</span></code></a>. Each base class implements every optional
 member with its default, so runtraj calls them directly and a plug-in
 overrides only what it does differently. HYSPLIT and FLEXPART are the
-models runtraj supports, and each one’s package (<code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.models.hysplit</span></code>,
-<code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.models.flexpart</span></code>) is the only code that knows that model’s
+models runtraj supports, and each one’s package (<a class="reference internal" href="../reference/hysplit.html#module-runtraj.models.hysplit" title="runtraj.models.hysplit"><code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.models.hysplit</span></code></a>,
+<a class="reference internal" href="../reference/flexpart.html#module-runtraj.models.flexpart" title="runtraj.models.flexpart"><code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.models.flexpart</span></code></a>) is the only code that knows that model’s
 files.</p>
 </section>
 <section id="module-map">
@@ -514,7 +514,7 @@ files.</p>
 <p>The module map is in the repository’s <a class="reference external" href="https://github.com/jmineau/runtraj/blob/main/AGENTS.md">AGENTS.md</a>, so that there is
 one to keep current.</p>
 <p>The import contracts in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> (<code class="docutils literal notranslate"><span class="pre">just</span> <span class="pre">imports</span></code>) hold this
-shape: the modules are in layers, only <code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.models</span></code> imports a
+shape: the modules are in layers, only <a class="reference internal" href="../reference/plugins.html#module-runtraj.models" title="runtraj.models"><code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.models</span></code></a> imports a
 transport model’s package (such as HYSPLIT’s, <code class="docutils literal notranslate"><span class="pre">runtraj.models.hysplit</span></code>),
 no model’s package imports another’s, and the project config reads no
 results and runs nothing.</p>

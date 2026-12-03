@@ -1,6 +1,13 @@
 HYSPLIT Integration
 ===================
 
+.. A module target for :mod: links. In the py: form autosummary ignores it, and
+   currentmodule None keeps the full names below from being read relative to it.
+
+.. py:module:: runtraj.models.hysplit
+
+.. py:currentmodule:: None
+
 A variant whose model block is ``hysplit`` runs `HYSPLIT
 <https://www.ready.noaa.gov/HYSPLIT.php>`_. The worker gets it as
 :class:`runtraj.models.hysplit.HysplitModel` (see :doc:`plugins`), which
@@ -207,7 +214,7 @@ each hour and each time step up, for each pollutant at each location, so
 it asks for more than ``numpar`` (2010 for 2000 from one location over an
 hour, 2070 from three). With ``maxpar`` unset a concentration run gets
 ``numpar`` and that rounding for every cycle
-(:func:`~runtraj.models.hysplit.releases.maxpar_for`), so the grids
+(``maxpar_for``), so the grids
 hold all that was released. Set ``maxpar`` only above that.
 
 ``ichem`` is recorded in a concentration run's settings, 0 when unset. No

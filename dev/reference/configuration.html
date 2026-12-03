@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=c01cfae2"></script>
+    <script src="../_static/documentation_options.js?v=db9ff731"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev51+g18eefffe0" />
+  <meta name="docsearch:version" content="0.1.0a9.dev55+g810c8b978" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -2008,19 +2008,19 @@ its name. Only that block is read, so a config can hold several.</p>
 <td><p><code class="docutils literal notranslate"><span class="pre">'local'</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">local</span></code></p></td>
-<td><p>How a local run goes (<code class="xref py py-class docutils literal notranslate"><span class="pre">LocalConfig</span></code>). Read with <code class="docutils literal notranslate"><span class="pre">backend:</span> <span class="pre">local</span></code>.</p></td>
+<td><p>How a local run goes (<a class="reference internal" href="_api/runtraj.execution.LocalConfig.html#runtraj.execution.LocalConfig" title="runtraj.execution.LocalConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalConfig</span></code></a>). Read with <code class="docutils literal notranslate"><span class="pre">backend:</span> <span class="pre">local</span></code>.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">LocalConfig(cpus=1,</span> <span class="pre">fetch=True)</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">slurm</span></code></p></td>
-<td><p>The job array of a Slurm run (<code class="xref py py-class docutils literal notranslate"><span class="pre">SlurmConfig</span></code>), and any other <code class="docutils literal notranslate"><span class="pre">sbatch</span></code> option by name. Read with <code class="docutils literal notranslate"><span class="pre">backend:</span> <span class="pre">slurm</span></code>.</p></td>
+<td><p>The job array of a Slurm run (<a class="reference internal" href="_api/runtraj.execution.SlurmConfig.html#runtraj.execution.SlurmConfig" title="runtraj.execution.SlurmConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">SlurmConfig</span></code></a>), and any other <code class="docutils literal notranslate"><span class="pre">sbatch</span></code> option by name. Read with <code class="docutils literal notranslate"><span class="pre">backend:</span> <span class="pre">slurm</span></code>.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">SlurmConfig(cpus=1,</span> <span class="pre">fetch=FetchConfig(partition=None,</span> <span class="pre">account=None,</span> <span class="pre">qos=None,</span> <span class="pre">time=No...</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pbs</span></code></p></td>
-<td><p>The job array of a PBS run (<code class="xref py py-class docutils literal notranslate"><span class="pre">PbsConfig</span></code>), and any other PBS resource by name. Read with <code class="docutils literal notranslate"><span class="pre">backend:</span> <span class="pre">pbs</span></code>.</p></td>
+<td><p>The job array of a PBS run (<a class="reference internal" href="_api/runtraj.execution.PbsConfig.html#runtraj.execution.PbsConfig" title="runtraj.execution.PbsConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">PbsConfig</span></code></a>), and any other PBS resource by name. Read with <code class="docutils literal notranslate"><span class="pre">backend:</span> <span class="pre">pbs</span></code>.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">PbsConfig(cpus=1,</span> <span class="pre">fetch=False,</span> <span class="pre">n_workers=None,</span> <span class="pre">n_tasks=None,</span> <span class="pre">walltime=None,</span> <span class="pre">mem=None,...</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">kubernetes</span></code></p></td>
-<td><p>The indexed Job of a Kubernetes run (<code class="xref py py-class docutils literal notranslate"><span class="pre">KubernetesConfig</span></code>). Read with <code class="docutils literal notranslate"><span class="pre">backend:</span> <span class="pre">kubernetes</span></code>.</p></td>
+<td><p>The indexed Job of a Kubernetes run (<a class="reference internal" href="_api/runtraj.execution.KubernetesConfig.html#runtraj.execution.KubernetesConfig" title="runtraj.execution.KubernetesConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">KubernetesConfig</span></code></a>). Read with <code class="docutils literal notranslate"><span class="pre">backend:</span> <span class="pre">kubernetes</span></code>.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">KubernetesConfig(cpus=1,</span> <span class="pre">fetch=False,</span> <span class="pre">image=None,</span> <span class="pre">completions=1,</span> <span class="pre">parallelism=None,</span> <span class="pre">me...</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">timeout</span></code></p></td>
@@ -2079,7 +2079,7 @@ its name. Only that block is read, so a config can hold several.</p>
 <td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fetch</span></code></p></td>
-<td><p>Get the met files a met with <code class="docutils literal notranslate"><span class="pre">download</span></code> lacks once, in a job of its own that the array waits for, with these resources (<code class="xref py py-class docutils literal notranslate"><span class="pre">FetchConfig</span></code>). <code class="docutils literal notranslate"><span class="pre">false</span></code> leaves each run to download what it needs, as when something else fills the met directory.</p></td>
+<td><p>Get the met files a met with <code class="docutils literal notranslate"><span class="pre">download</span></code> lacks once, in a job of its own that the array waits for, with these resources (<a class="reference internal" href="_api/runtraj.execution.FetchConfig.html#runtraj.execution.FetchConfig" title="runtraj.execution.FetchConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">FetchConfig</span></code></a>). <code class="docutils literal notranslate"><span class="pre">false</span></code> leaves each run to download what it needs, as when something else fills the met directory.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">FetchConfig(partition=None,</span> <span class="pre">account=None,</span> <span class="pre">qos=None,</span> <span class="pre">time=None,</span> <span class="pre">mem=None)</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_workers</span></code></p></td>
@@ -2257,7 +2257,7 @@ Any other key is a PBS resource by its name.</p>
 <td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">volumes</span></code></p></td>
-<td><p>PersistentVolumeClaims mounted in every pod (<code class="xref py py-class docutils literal notranslate"><span class="pre">Volume</span></code>), such as the met archive.</p></td>
+<td><p>PersistentVolumeClaims mounted in every pod (<a class="reference internal" href="_api/runtraj.execution.Volume.html#runtraj.execution.Volume" title="runtraj.execution.Volume"><code class="xref py py-class docutils literal notranslate"><span class="pre">Volume</span></code></a>), such as the met archive.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">secrets</span></code></p></td>

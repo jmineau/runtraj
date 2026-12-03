@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=c01cfae2"></script>
+    <script src="../../_static/documentation_options.js?v=db9ff731"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev51+g18eefffe0" />
+  <meta name="docsearch:version" content="0.1.0a9.dev55+g810c8b978" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1149,12 +1149,12 @@ of a hash of their ids (<a class="reference internal" href="runtraj.execution.pe
 or not, and the complete ones are then skipped. Each task of a job array or a
 Kubernetes indexed Job runs one share, and every task splits the
 releases the same way whenever it starts.</p></li>
-<li><p><strong>execution</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">ExecutionConfig</span></code> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Where to run and with what resources. Defaults to the <code class="docutils literal notranslate"><span class="pre">execution</span></code>
+<li><p><strong>execution</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="runtraj.ExecutionConfig.html#runtraj.ExecutionConfig" title="runtraj.execution.config.ExecutionConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">ExecutionConfig</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Where to run and with what resources. Defaults to the <code class="docutils literal notranslate"><span class="pre">execution</span></code>
 settings of the project’s config.</p></li>
 <li><p><strong>skip_existing</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></span>) – Skip simulations whose results all exist. <code class="docutils literal notranslate"><span class="pre">False</span></code> runs every
 simulation again.</p></li>
 <li><p><strong>compute_root</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Directory the workdirs are made in, a new one for each run
-(<code class="xref py py-func docutils literal notranslate"><span class="pre">resolve_compute_root()</span></code>). On Slurm it is resolved on the
+(<a class="reference internal" href="runtraj.execution.runner.resolve_compute_root.html#runtraj.execution.runner.resolve_compute_root" title="runtraj.execution.runner.resolve_compute_root"><code class="xref py py-func docutils literal notranslate"><span class="pre">resolve_compute_root()</span></code></a>). On Slurm it is resolved on the
 compute node unless given here.</p></li>
 </ul>
 </dd>
@@ -1170,7 +1170,7 @@ failed and why, and which did not finish.</p>
 <dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If a release id is not in the project, <em>task</em> is not from 0 to
     <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">-</span> <span class="pre">1</span></code>, the backend is not waited for, or two mets of one
     transport model record the same settings, so that their variants
-    would share one run (<code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.check.look_alike_mets()</span></code>).</p>
+    would share one run (<code class="docutils literal notranslate"><span class="pre">look_alike_mets</span></code>).</p>
 </dd>
 </dl>
 <p class="rubric">Notes</p>
@@ -1180,7 +1180,7 @@ the rest <code class="docutils literal notranslate"><span class="pre">pending</s
 3. Whoever started the task decides whether it runs again: the Slurm job array
 script requeues it after the time-limit notice or a preemption
 (<a class="reference internal" href="runtraj.execution.slurm.job_script.html#runtraj.execution.slurm.job_script" title="runtraj.execution.slurm.job_script"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.execution.slurm.job_script()</span></code></a>), and a Kubernetes Job retries it
-(<code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.execution.kubernetes</span></code>). It then skips what it finished.</p>
+(<a class="reference internal" href="../execution.html#module-runtraj.execution.kubernetes" title="runtraj.execution.kubernetes"><code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.execution.kubernetes</span></code></a>). It then skips what it finished.</p>
 </dd></dl>
 
 </section>

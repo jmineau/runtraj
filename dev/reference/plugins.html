@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=c01cfae2"></script>
+    <script src="../_static/documentation_options.js?v=db9ff731"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev51+g18eefffe0" />
+  <meta name="docsearch:version" content="0.1.0a9.dev55+g810c8b978" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -1122,7 +1122,7 @@ the import path of its class, so a plug-in in a package of your own needs no
 registration. <a class="reference internal" href="../development/plugins.html"><span class="doc">Writing a Plug-in</span></a> says how to write one.</p>
 <section id="transport-models">
 <h2>Transport models<a class="headerlink" href="#transport-models" title="Link to this heading">#</a></h2>
-<p>The worker runs a simulation through the transport model its settings name.
+<p id="module-runtraj.models">The worker runs a simulation through the transport model its settings name.
 runtraj supports HYSPLIT 5.0 and later (<a class="reference internal" href="hysplit.html"><span class="doc">HYSPLIT Integration</span></a>) and FLEXPART 11 (<a class="reference internal" href="flexpart.html"><span class="doc">FLEXPART Integration</span></a>),
 and has no default: <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> names the model in its
 <code class="docutils literal notranslate"><span class="pre">models</span></code> block, and a model in another package by <code class="docutils literal notranslate"><span class="pre">class:</span></code> and its import path.
@@ -1188,7 +1188,7 @@ model installed (<a class="reference internal" href="_api/runtraj.testing.Replay
 <td><p>Check that <em>stage</em> keeps the promises the worker and the output directory rely on, for one <em>config</em>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.stages.RESERVED_NAMES.html#runtraj.stages.RESERVED_NAMES" title="runtraj.stages.RESERVED_NAMES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.stages.RESERVED_NAMES</span></code></a></p></td>
-<td><p>those of <code class="xref py py-data docutils literal notranslate"><span class="pre">COLUMN_NAMES</span></code>, and the output directory's own folders.</p></td>
+<td><p>Names a stage may not take, those of <code class="docutils literal notranslate"><span class="pre">COLUMN_NAMES</span></code> and the output directory's own folders.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.testing.run_stage.html#runtraj.testing.run_stage" title="runtraj.testing.run_stage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.testing.run_stage</span></code></a></p></td>
 <td><p>Run the stage at the import path <em>stage</em> in a project of one release, and check what a project relies on.</p></td>

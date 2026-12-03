@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=c01cfae2"></script>
+    <script src="../_static/documentation_options.js?v=db9ff731"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev51+g18eefffe0" />
+  <meta name="docsearch:version" content="0.1.0a9.dev55+g810c8b978" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -1116,7 +1116,7 @@
                   
   <section id="execution">
 <h1>Execution<a class="headerlink" href="#execution" title="Link to this heading">#</a></h1>
-<p>Most users only need <code class="docutils literal notranslate"><span class="pre">project.run()</span></code>, <code class="docutils literal notranslate"><span class="pre">project.submit()</span></code>, or
+<p id="module-runtraj.execution">Most users only need <code class="docutils literal notranslate"><span class="pre">project.run()</span></code>, <code class="docutils literal notranslate"><span class="pre">project.submit()</span></code>, or
 <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">run</span></code> (<a class="reference internal" href="../guides/running.html"><span class="doc">Running</span></a>). The functions below do the
 work underneath.</p>
 <ul class="simple">
@@ -1179,7 +1179,7 @@ another scheduler, writes <a class="reference internal" href="_api/runtraj.execu
 <td><p>Run <em>release_ids</em> in this process, <code class="docutils literal notranslate"><span class="pre">cpus</span></code> at a time, so Ctrl-C and SIGTERM stop the workers and progress prints as it happens.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.execution.runner.NOTHING_TO_SUBMIT.html#runtraj.execution.runner.NOTHING_TO_SUBMIT" title="runtraj.execution.runner.NOTHING_TO_SUBMIT"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.execution.runner.NOTHING_TO_SUBMIT</span></code></a></p></td>
-<td><p>Why <code class="xref py py-func docutils literal notranslate"><span class="pre">submit()</span></code> refuses the <code class="docutils literal notranslate"><span class="pre">local</span></code> backend.</p></td>
+<td><p>Why <a class="reference internal" href="_api/runtraj.execution.submit.html#runtraj.execution.submit" title="runtraj.execution.submit"><code class="xref py py-func docutils literal notranslate"><span class="pre">submit()</span></code></a> refuses the <code class="docutils literal notranslate"><span class="pre">local</span></code> backend.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.execution.config.TASKS_PER_WORKER.html#runtraj.execution.config.TASKS_PER_WORKER" title="runtraj.execution.config.TASKS_PER_WORKER"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.execution.config.TASKS_PER_WORKER</span></code></a></p></td>
 <td><p>Array tasks per worker in a Slurm run with no <code class="docutils literal notranslate"><span class="pre">n_tasks</span></code>.</p></td>
@@ -1230,21 +1230,21 @@ A backend of your own subclasses <a class="reference internal" href="_api/runtra
 <td><p>The <code class="docutils literal notranslate"><span class="pre">local</span></code> backend: the releases run here, in this process, <code class="docutils literal notranslate"><span class="pre">cpus</span></code> at a time.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.execution.slurm.SlurmBackend.html#runtraj.execution.slurm.SlurmBackend" title="runtraj.execution.slurm.SlurmBackend"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.execution.slurm.SlurmBackend</span></code></a></p></td>
-<td><p>The <code class="docutils literal notranslate"><span class="pre">slurm</span></code> backend: the releases as the tasks of one Slurm job array (<code class="xref py py-func docutils literal notranslate"><span class="pre">submit_array()</span></code>).</p></td>
+<td><p>The <code class="docutils literal notranslate"><span class="pre">slurm</span></code> backend: the releases as the tasks of one Slurm job array (<a class="reference internal" href="_api/runtraj.execution.slurm.submit_array.html#runtraj.execution.slurm.submit_array" title="runtraj.execution.slurm.submit_array"><code class="xref py py-func docutils literal notranslate"><span class="pre">submit_array()</span></code></a>).</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.execution.pbs.PbsBackend.html#runtraj.execution.pbs.PbsBackend" title="runtraj.execution.pbs.PbsBackend"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.execution.pbs.PbsBackend</span></code></a></p></td>
-<td><p>The <code class="docutils literal notranslate"><span class="pre">pbs</span></code> backend: the releases as the subjobs of one PBS job array (<code class="xref py py-func docutils literal notranslate"><span class="pre">submit_array()</span></code>).</p></td>
+<td><p>The <code class="docutils literal notranslate"><span class="pre">pbs</span></code> backend: the releases as the subjobs of one PBS job array (<a class="reference internal" href="_api/runtraj.execution.pbs.submit_array.html#runtraj.execution.pbs.submit_array" title="runtraj.execution.pbs.submit_array"><code class="xref py py-func docutils literal notranslate"><span class="pre">submit_array()</span></code></a>).</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.execution.kubernetes.KubernetesBackend.html#runtraj.execution.kubernetes.KubernetesBackend" title="runtraj.execution.kubernetes.KubernetesBackend"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.execution.kubernetes.KubernetesBackend</span></code></a></p></td>
-<td><p>The <code class="docutils literal notranslate"><span class="pre">kubernetes</span></code> backend: the releases as the pods of one indexed Job (<code class="xref py py-func docutils literal notranslate"><span class="pre">submit_job()</span></code>).</p></td>
+<td><p>The <code class="docutils literal notranslate"><span class="pre">kubernetes</span></code> backend: the releases as the pods of one indexed Job (<a class="reference internal" href="_api/runtraj.execution.kubernetes.submit_job.html#runtraj.execution.kubernetes.submit_job" title="runtraj.execution.kubernetes.submit_job"><code class="xref py py-func docutils literal notranslate"><span class="pre">submit_job()</span></code></a>).</p></td>
 </tr>
 </tbody>
 </table>
 </div>
 </section>
-<section id="slurm-job-arrays">
-<h2>Slurm job arrays<a class="headerlink" href="#slurm-job-arrays" title="Link to this heading">#</a></h2>
-<p>The Slurm backend is <code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.execution.slurm</span></code>: it writes the job
+<section id="module-runtraj.execution.slurm">
+<span id="slurm-job-arrays"></span><h2>Slurm job arrays<a class="headerlink" href="#module-runtraj.execution.slurm" title="Link to this heading">#</a></h2>
+<p>The Slurm backend is <a class="reference internal" href="#module-runtraj.execution.slurm" title="runtraj.execution.slurm"><code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.execution.slurm</span></code></a>: it writes the job
 array and fetch scripts, submits them with <code class="docutils literal notranslate"><span class="pre">sbatch</span></code>, follows the tasks
 with <code class="docutils literal notranslate"><span class="pre">sacct</span></code> (<code class="docutils literal notranslate"><span class="pre">squeue</span></code> where it does not answer). The job array script requeues a task that Slurm stops
 near its time limit or preempts; the worker only stops, and exits with 3.</p>
@@ -1281,9 +1281,9 @@ near its time limit or preempts; the worker only stops, and exits with 3.</p>
 </table>
 </div>
 </section>
-<section id="pbs-job-arrays">
-<h2>PBS job arrays<a class="headerlink" href="#pbs-job-arrays" title="Link to this heading">#</a></h2>
-<p>The PBS backend is <code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.execution.pbs</span></code>: it writes the job array
+<section id="module-runtraj.execution.pbs">
+<span id="pbs-job-arrays"></span><h2>PBS job arrays<a class="headerlink" href="#module-runtraj.execution.pbs" title="Link to this heading">#</a></h2>
+<p>The PBS backend is <a class="reference internal" href="#module-runtraj.execution.pbs" title="runtraj.execution.pbs"><code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.execution.pbs</span></code></a>: it writes the job array
 script, submits it with <code class="docutils literal notranslate"><span class="pre">qsub</span></code>, and follows it with <code class="docutils literal notranslate"><span class="pre">qstat</span></code>.</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
@@ -1324,8 +1324,8 @@ script, submits it with <code class="docutils literal notranslate"><span class="
 </table>
 </div>
 </section>
-<section id="kubernetes-indexed-jobs">
-<h2>Kubernetes indexed Jobs<a class="headerlink" href="#kubernetes-indexed-jobs" title="Link to this heading">#</a></h2>
+<section id="module-runtraj.execution.kubernetes">
+<span id="kubernetes-indexed-jobs"></span><h2>Kubernetes indexed Jobs<a class="headerlink" href="#module-runtraj.execution.kubernetes" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.execution.kubernetes.job_manifest.html#runtraj.execution.kubernetes.job_manifest" title="runtraj.execution.kubernetes.job_manifest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.execution.kubernetes.job_manifest</span></code></a></p></td>
@@ -1335,7 +1335,7 @@ script, submits it with <code class="docutils literal notranslate"><span class="
 <td><p>Make the indexed Job that runs <em>pending</em> releases, and return its name.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.execution.kubernetes.project_jobs.html#runtraj.execution.kubernetes.project_jobs" title="runtraj.execution.kubernetes.project_jobs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.execution.kubernetes.project_jobs</span></code></a></p></td>
-<td><p>Return the summaries of a project's Jobs on the cluster, oldest first (<code class="xref py py-func docutils literal notranslate"><span class="pre">job_summary()</span></code>).</p></td>
+<td><p>Return the summaries of a project's Jobs on the cluster, oldest first (<a class="reference internal" href="_api/runtraj.execution.kubernetes.job_summary.html#runtraj.execution.kubernetes.job_summary" title="runtraj.execution.kubernetes.job_summary"><code class="xref py py-func docutils literal notranslate"><span class="pre">job_summary()</span></code></a>).</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.execution.kubernetes.job_summary.html#runtraj.execution.kubernetes.job_summary" title="runtraj.execution.kubernetes.job_summary"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.execution.kubernetes.job_summary</span></code></a></p></td>
 <td><p>Return what <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">status</span></code> shows of one Job, from <code class="docutils literal notranslate"><span class="pre">kubectl</span> <span class="pre">get</span> <span class="pre">jobs</span> <span class="pre">-o</span> <span class="pre">json</span></code>.</p></td>
@@ -1347,7 +1347,7 @@ script, submits it with <code class="docutils literal notranslate"><span class="
 <td><p>Copy a project's inputs to <em>url</em>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.execution.inputs.pull.html#runtraj.execution.inputs.pull" title="runtraj.execution.inputs.pull"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.execution.inputs.pull</span></code></a></p></td>
-<td><p>Copy a project's inputs from <em>url</em> into <em>directory</em>, the reverse of <code class="xref py py-func docutils literal notranslate"><span class="pre">push()</span></code>.</p></td>
+<td><p>Copy a project's inputs from <em>url</em> into <em>directory</em>, the reverse of <a class="reference internal" href="_api/runtraj.execution.inputs.push.html#runtraj.execution.inputs.push" title="runtraj.execution.inputs.push"><code class="xref py py-func docutils literal notranslate"><span class="pre">push()</span></code></a>.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.execution.inputs.copy_inputs.html#runtraj.execution.inputs.copy_inputs" title="runtraj.execution.inputs.copy_inputs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.execution.inputs.copy_inputs</span></code></a></p></td>
 <td><p>Return a copy of the inputs of the project at <em>url</em>, in a folder of this process's own.</p></td>
@@ -1389,13 +1389,13 @@ script, submits it with <code class="docutils literal notranslate"><span class="
 <td><p>Retries per task for a pod that exits with 3 or crashes.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.execution.kubernetes.KEEP_FINISHED.html#runtraj.execution.kubernetes.KEEP_FINISHED" title="runtraj.execution.kubernetes.KEEP_FINISHED"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.execution.kubernetes.KEEP_FINISHED</span></code></a></p></td>
-<td><p>a week.</p></td>
+<td><p>Seconds a finished Job, and its pods' logs, stay on the cluster (a week).</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.execution.kubernetes.FS_GROUP.html#runtraj.execution.kubernetes.FS_GROUP" title="runtraj.execution.kubernetes.FS_GROUP"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.execution.kubernetes.FS_GROUP</span></code></a></p></td>
 <td><p>The group that owns the pods' volumes, so a new volume, which a cloud makes owned by root, is writable by an image that runs as another user.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.execution.config.SCRATCH.html#runtraj.execution.config.SCRATCH" title="runtraj.execution.config.SCRATCH"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.execution.config.SCRATCH</span></code></a></p></td>
-<td><p>an <code class="docutils literal notranslate"><span class="pre">emptyDir</span></code>.</p></td>
+<td><p>Where each pod keeps its copy of the inputs and its runs' workdirs, an <code class="docutils literal notranslate"><span class="pre">emptyDir</span></code>.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.execution.kubernetes.SCRATCH_SIZE.html#runtraj.execution.kubernetes.SCRATCH_SIZE" title="runtraj.execution.kubernetes.SCRATCH_SIZE"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.execution.kubernetes.SCRATCH_SIZE</span></code></a></p></td>
 <td><p>The most a pod's <code class="docutils literal notranslate"><span class="pre">emptyDir</span></code> scratch disk may hold; a pod that writes more is evicted, instead of filling its node's disk for the other pods on it.</p></td>
@@ -1404,7 +1404,7 @@ script, submits it with <code class="docutils literal notranslate"><span class="
 <td><p>Refuse a URL typed without its two slashes, such as <code class="docutils literal notranslate"><span class="pre">s3:/bucket</span></code>.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.execution.runner.FETCH_LOCK.html#runtraj.execution.runner.FETCH_LOCK" title="runtraj.execution.runner.FETCH_LOCK"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.execution.runner.FETCH_LOCK</span></code></a></p></td>
-<td><p>The lock a task holds where the inputs are while it gets the met files (<code class="xref py py-func docutils literal notranslate"><span class="pre">fetch_shared()</span></code>).</p></td>
+<td><p>The lock a task holds where the inputs are while it gets the met files (<a class="reference internal" href="_api/runtraj.execution.runner.fetch_shared.html#runtraj.execution.runner.fetch_shared" title="runtraj.execution.runner.fetch_shared"><code class="xref py py-func docutils literal notranslate"><span class="pre">fetch_shared()</span></code></a>).</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.execution.inputs.has_file.html#runtraj.execution.inputs.has_file" title="runtraj.execution.inputs.has_file"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.execution.inputs.has_file</span></code></a></p></td>
 <td><p>Whether the project at <em>url</em> has the file <em>name</em>, such as <code class="docutils literal notranslate"><span class="pre">releases.csv</span></code>.</p></td>
@@ -1425,8 +1425,8 @@ script, submits it with <code class="docutils literal notranslate"><span class="
 </table>
 </div>
 </section>
-<section id="running-every-hour">
-<h2>Running every hour<a class="headerlink" href="#running-every-hour" title="Link to this heading">#</a></h2>
+<section id="module-runtraj.execution.schedule">
+<span id="running-every-hour"></span><h2>Running every hour<a class="headerlink" href="#module-runtraj.execution.schedule" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.execution.kubernetes.schedule_job.html#runtraj.execution.kubernetes.schedule_job" title="runtraj.execution.kubernetes.schedule_job"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.execution.kubernetes.schedule_job</span></code></a></p></td>
@@ -1442,7 +1442,7 @@ script, submits it with <code class="docutils literal notranslate"><span class="
 <td><p>Return the command line a schedule's pod runs each hour: <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">tick</span> <span class="pre">&lt;project&gt;</span></code>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.execution.kubernetes.SCHEDULE.html#runtraj.execution.kubernetes.SCHEDULE" title="runtraj.execution.kubernetes.SCHEDULE"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.execution.kubernetes.SCHEDULE</span></code></a></p></td>
-<td><p>15 minutes past each hour, in UTC.</p></td>
+<td><p>When a schedule's pod starts, 15 minutes past each hour in UTC.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.execution.kubernetes.TICK_DEADLINE.html#runtraj.execution.kubernetes.TICK_DEADLINE" title="runtraj.execution.kubernetes.TICK_DEADLINE"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.execution.kubernetes.TICK_DEADLINE</span></code></a></p></td>
 <td><p>Seconds a schedule's pod may run before its Job fails, unless <code class="docutils literal notranslate"><span class="pre">active_deadline_seconds</span></code> is set: a pod that hangs (a stalled download, a bucket call with no timeout) would otherwise hold back every later hour.</p></td>
@@ -1469,7 +1469,7 @@ script, submits it with <code class="docutils literal notranslate"><span class="
 <td><p>Hours back a tick adds, and runs again if they are not finished.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.execution.schedule.DELAY_HOURS.html#runtraj.execution.schedule.DELAY_HOURS" title="runtraj.execution.schedule.DELAY_HOURS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.execution.schedule.DELAY_HOURS</span></code></a></p></td>
-<td><p>the met's lag.</p></td>
+<td><p>Hours between an hour and the tick that first adds it, the met's lag.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.execution.schedule.MAX_DELAY_HOURS.html#runtraj.execution.schedule.MAX_DELAY_HOURS" title="runtraj.execution.schedule.MAX_DELAY_HOURS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.execution.schedule.MAX_DELAY_HOURS</span></code></a></p></td>
 <td><p>a week.</p></td>
@@ -1481,7 +1481,7 @@ script, submits it with <code class="docutils literal notranslate"><span class="
 <td><p>Hold a lock on the file <em>name</em> at <em>url</em> while the <code class="docutils literal notranslate"><span class="pre">with</span></code> block runs.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.execution.inputs.get.html#runtraj.execution.inputs.get" title="runtraj.execution.inputs.get"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.execution.inputs.get</span></code></a></p></td>
-<td><p>Copy one file from <em>url</em> into a project folder, the reverse of <code class="xref py py-func docutils literal notranslate"><span class="pre">put()</span></code>.</p></td>
+<td><p>Copy one file from <em>url</em> into a project folder, the reverse of <a class="reference internal" href="_api/runtraj.execution.inputs.put.html#runtraj.execution.inputs.put" title="runtraj.execution.inputs.put"><code class="xref py py-func docutils literal notranslate"><span class="pre">put()</span></code></a>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.execution.inputs.put.html#runtraj.execution.inputs.put" title="runtraj.execution.inputs.put"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.execution.inputs.put</span></code></a></p></td>
 <td><p>Copy one file of a project folder to <em>url</em>, such as a <code class="docutils literal notranslate"><span class="pre">releases.csv</span></code> that grew.</p></td>
@@ -1542,10 +1542,10 @@ script, submits it with <code class="docutils literal notranslate"><span class="
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#running">Running</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#workers">Workers</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#backends">Backends</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#slurm-job-arrays">Slurm job arrays</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pbs-job-arrays">PBS job arrays</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kubernetes-indexed-jobs">Kubernetes indexed Jobs</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#running-every-hour">Running every hour</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-runtraj.execution.slurm">Slurm job arrays</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-runtraj.execution.pbs">PBS job arrays</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-runtraj.execution.kubernetes">Kubernetes indexed Jobs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-runtraj.execution.schedule">Running every hour</a></li>
 </ul>
   </nav></div>
 

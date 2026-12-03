@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=c01cfae2"></script>
+    <script src="../../_static/documentation_options.js?v=db9ff731"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev51+g18eefffe0" />
+  <meta name="docsearch:version" content="0.1.0a9.dev55+g810c8b978" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1130,7 +1130,7 @@ a time and makes particles, so a model overrides only what it does
 differently: HYSPLIT (<a class="reference internal" href="runtraj.models.hysplit.HysplitModel.html#runtraj.models.hysplit.HysplitModel" title="runtraj.models.hysplit.HysplitModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">runtraj.models.hysplit.HysplitModel</span></code></a>)
 overrides most, a model in Python that reads no files few. runtraj calls
 each member directly, so a misspelled one (<code class="docutils literal notranslate"><span class="pre">release_row</span></code>) is never
-called; <code class="xref py py-func docutils literal notranslate"><span class="pre">check_model()</span></code> reports it.</p>
+called; <a class="reference internal" href="runtraj.testing.check_model.html#runtraj.testing.check_model" title="runtraj.testing.check_model"><code class="xref py py-func docutils literal notranslate"><span class="pre">check_model()</span></code></a> reports it.</p>
 <p>It is generic in its config: <code class="docutils literal notranslate"><span class="pre">class</span> <span class="pre">MyModel(TransportModel[MyConfig])</span></code>
 gives <a class="reference internal" href="runtraj.models.TransportModel.run.html#runtraj.models.TransportModel.run" title="runtraj.models.TransportModel.run"><code class="xref py py-meth docutils literal notranslate"><span class="pre">run()</span></code></a> and the other members a <code class="docutils literal notranslate"><span class="pre">MyConfig</span></code>. It is made with
 no arguments and holds no state.</p>
@@ -1153,7 +1153,7 @@ no arguments and holds no state.</p>
 <td><p>The model's short name, such as <code class="docutils literal notranslate"><span class="pre">&quot;hysplit&quot;</span></code>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="runtraj.models.TransportModel.needs_workdir.html#runtraj.models.TransportModel.needs_workdir" title="runtraj.models.TransportModel.needs_workdir"><code class="xref py py-obj docutils literal notranslate"><span class="pre">needs_workdir</span></code></a></p></td>
-<td><p>Whether <code class="xref py py-meth docutils literal notranslate"><span class="pre">run()</span></code> is handed an empty directory for its files, a temporary one when the caller gives none.</p></td>
+<td><p>Whether <a class="reference internal" href="runtraj.models.TransportModel.run.html#runtraj.models.TransportModel.run" title="runtraj.models.TransportModel.run"><code class="xref py py-meth docutils literal notranslate"><span class="pre">run()</span></code></a> is handed an empty directory for its files, a temporary one when the caller gives none.</p></td>
 </tr>
 </tbody>
 </table>

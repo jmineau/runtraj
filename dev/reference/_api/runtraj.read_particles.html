@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=c01cfae2"></script>
+    <script src="../../_static/documentation_options.js?v=db9ff731"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev51+g18eefffe0" />
+  <meta name="docsearch:version" content="0.1.0a9.dev55+g810c8b978" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1127,15 +1127,15 @@
 the <code class="docutils literal notranslate"><span class="pre">time</span></code> column (UTC) back, from <code class="docutils literal notranslate"><span class="pre">age</span></code>. <code class="docutils literal notranslate"><span class="pre">age</span></code> and <code class="docutils literal notranslate"><span class="pre">particle</span></code> come
 back as int32, as stored, and any float32 column as float64, whatever
 the model stored.
-<code class="xref py py-func docutils literal notranslate"><span class="pre">particles_metadata()</span></code> reads the release and settings. The name of
+<a class="reference internal" href="runtraj.particles.particles_metadata.html#runtraj.particles.particles_metadata" title="runtraj.particles.particles_metadata"><code class="xref py py-func docutils literal notranslate"><span class="pre">particles_metadata()</span></code></a> reads the release and settings. The name of
 the transport model that made them comes back in
 <code class="docutils literal notranslate"><span class="pre">attrs[&quot;transport_model&quot;]</span></code>, and a HYSPLIT run’s internal grid, which
 the file records, in <code class="docutils literal notranslate"><span class="pre">attrs[&quot;internal_grid&quot;]</span></code> (<code class="docutils literal notranslate"><span class="pre">(nlvl,</span> <span class="pre">aa,</span> <span class="pre">bb,</span>
-<span class="pre">cc)</span></code>): <code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.sampling</span></code> reads both.</p>
+<span class="pre">cc)</span></code>): <a class="reference internal" href="../particles.html#module-runtraj.sampling" title="runtraj.sampling"><code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.sampling</span></code></a> reads both.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>path</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></a> | <code class="xref py py-class docutils literal notranslate"><span class="pre">UPath</span></code></span>) – Particle file, or its URL on an object store.</p></li>
+<li><p><strong>path</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></a> | <a class="reference external" href="https://universal-pathlib.readthedocs.io/en/stable/api/#upath.core.UPath" title="(in Universal Pathlib v0.0.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">UPath</span></code></a></span>) – Particle file, or its URL on an object store.</p></li>
 <li><p><strong>columns</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>] | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Columns to read. All columns by default.</p></li>
 </ul>
 </dd>
