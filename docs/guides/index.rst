@@ -12,6 +12,8 @@ word in the :doc:`../getting_started/glossary`.
 - :doc:`releases`: releases, the times and places particles start from
   (a point, a vertical column, or many points at once)
 - :doc:`meteorology`: use your own ARL files or download them from NOAA
+- :doc:`flexpart`: run FLEXPART 11 on ERA5, its met files, threads, and
+  repeating a run
 - :doc:`choosing_settings`: how long to run, how many particles, random
   numbers, and what HYSPLIT chooses for you
 
@@ -53,6 +55,7 @@ word in the :doc:`../getting_started/glossary`.
    projects
    releases
    meteorology
+   flexpart
    choosing_settings
 
 .. toctree::
