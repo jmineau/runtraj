@@ -1180,7 +1180,7 @@ def test_a_tick_names_the_line_of_a_site_it_refuses(tmp_path, calls):
 def test_a_tick_that_cannot_lock_the_releases_exits_with_3(
     tmp_path, calls, monkeypatch
 ):
-    from runtraj.execution import inputs
+    from runtraj.execution import _lock
 
     project = _project(tmp_path)
     (project.directory / "sites.csv").write_text(TOWER)
@@ -1188,7 +1188,7 @@ def test_a_tick_that_cannot_lock_the_releases_exits_with_3(
     def refuse(*args):
         raise PermissionError("access denied")
 
-    monkeypatch.setattr(inputs, "_acquire", refuse)
+    monkeypatch.setattr(_lock, "_acquire", refuse)
 
     result = _invoke("tick", project=project)
 

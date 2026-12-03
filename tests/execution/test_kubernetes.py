@@ -17,7 +17,7 @@ from fsspec.implementations.memory import MemoryFileSystem
 from pydantic import ValidationError
 
 from runtraj.exceptions import SchedulerError
-from runtraj.execution import inputs, kubernetes, runner
+from runtraj.execution import _lock, inputs, kubernetes, runner
 from runtraj.execution.config import ExecutionConfig, KubernetesConfig
 from runtraj.execution.inputs import FETCH_DONE, hash_inputs, pull, push
 from runtraj.project import Project
@@ -660,7 +660,7 @@ def fetches(monkeypatch):
 def test_tasks_that_share_the_inputs_fetch_one_at_a_time(
     tmp_path, fetches, monkeypatch
 ):
-    monkeypatch.setattr(inputs, "LOCK_POLL_SECONDS", 0.01)
+    monkeypatch.setattr(_lock, "LOCK_POLL_SECONDS", 0.01)
     project = _project(tmp_path, 3)
     where = str(project.directory)
     tasks = [
@@ -721,9 +721,9 @@ def test_a_held_lock_is_kept_alive_past_the_stale_time(tmp_path, monkeypatch):
     """A pod downloading for longer than LOCK_STALE_SECONDS keeps its lock."""
     # 20 rewrites per stale time, so a busy CI runner that misses some
     # still keeps the lock; the hold is 2.5 stale times.
-    monkeypatch.setattr(inputs, "LOCK_POLL_SECONDS", 0.01)
-    monkeypatch.setattr(inputs, "LOCK_STALE_SECONDS", 1.0)
-    monkeypatch.setattr(inputs, "LOCK_REFRESH_SECONDS", 0.05)
+    monkeypatch.setattr(_lock, "LOCK_POLL_SECONDS", 0.01)
+    monkeypatch.setattr(_lock, "LOCK_STALE_SECONDS", 1.0)
+    monkeypatch.setattr(_lock, "LOCK_REFRESH_SECONDS", 0.05)
     order = []
 
     def second():
