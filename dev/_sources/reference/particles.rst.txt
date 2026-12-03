@@ -21,14 +21,14 @@ Every table has five columns, :data:`PARTICLE_SCHEMA`:
    * - ``particle``
      - none
      - Particle number, from 1 to ``numpar``. A particle keeps its number
-       for the whole run. HYSPLIT calls it ``indx``. Stored as int32 and
-       read back as float64.
+       for the whole run. HYSPLIT calls it ``indx``. Stored and read back
+       as int32.
    * - ``age``
      - s
      - Time since release. Negative for a backward run, positive for a
        forward one. HYSPLIT calls it ``time`` and writes it in minutes,
-       which runtraj reads as seconds. Stored as whole seconds, int32, and
-       read back as float64.
+       which runtraj reads as seconds. Stored and read back as
+       whole seconds, int32.
    * - ``lon``
      - degrees east
      - Longitude of the particle (HYSPLIT's ``long``).
@@ -46,8 +46,9 @@ to float32 can move a particle across a grid-cell edge), FLEXPART's float32.
 :func:`~runtraj.particles.read_particles` and
 :meth:`~runtraj.output.Output.table` give every float column back as
 float64, whatever a file stores, so a table does not depend on which
-file was read first. ``age`` is whole seconds, the unit FLEXPART counts
-in, so an output step under a minute is kept as it is; a model whose
+file was read first; ``particle`` and ``age`` are int32 in a file and in a
+table, as ``trajectory`` and ``age`` are in a trajectory table. ``age``
+is whole seconds, the unit FLEXPART counts in, so an output step under a minute is kept as it is; a model whose
 output times are not whole seconds from the release cannot write
 particles (:func:`~runtraj.particles.write_particles` raises).
 

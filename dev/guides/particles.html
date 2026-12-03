@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=0110ee78"></script>
+    <script src="../_static/documentation_options.js?v=12a4067d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev16+g296fb9388" />
+  <meta name="docsearch:version" content="0.1.0a9.dev17+gbb70ba213" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -527,12 +527,12 @@ its particles:</p>
 
 <span class="gp">In [6]: </span><span class="n">particles</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 <span class="gh">Out[6]: </span>
-<span class="go">    age  particle       lon  ...   mlht    pres                time</span>
-<span class="go">0 -60.0       1.0 -111.8473  ...  150.0  859.48 2021-01-15 07:59:00</span>
-<span class="go">1 -60.0       2.0 -111.8473  ...  150.0  859.25 2021-01-15 07:59:00</span>
-<span class="go">2 -60.0       3.0 -111.8474  ...  150.0  859.46 2021-01-15 07:59:00</span>
-<span class="go">3 -60.0       4.0 -111.8473  ...  150.0  858.91 2021-01-15 07:59:00</span>
-<span class="go">4 -60.0       5.0 -111.8473  ...  150.0  859.21 2021-01-15 07:59:00</span>
+<span class="go">   age  particle       lon  ...   mlht    pres                time</span>
+<span class="go">0  -60         1 -111.8473  ...  150.0  859.48 2021-01-15 07:59:00</span>
+<span class="go">1  -60         2 -111.8473  ...  150.0  859.25 2021-01-15 07:59:00</span>
+<span class="go">2  -60         3 -111.8474  ...  150.0  859.46 2021-01-15 07:59:00</span>
+<span class="go">3  -60         4 -111.8473  ...  150.0  858.91 2021-01-15 07:59:00</span>
+<span class="go">4  -60         5 -111.8473  ...  150.0  859.21 2021-01-15 07:59:00</span>
 
 <span class="go">[5 rows x 21 columns]</span>
 </pre></div>
@@ -649,11 +649,11 @@ of a tracer with a 24-hour lifetime that survives to the release.</p>
 <span class="gp">In [13]: </span><span class="n">weighted</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">weighted</span><span class="o">.</span><span class="n">age</span> <span class="o">//</span> <span class="mi">3600</span><span class="p">)[</span><span class="s2">"weight"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">tail</span><span class="p">()</span>
 <span class="gh">Out[13]: </span>
 <span class="go">age</span>
-<span class="go">-5.0    0.828801</span>
-<span class="go">-4.0    0.864064</span>
-<span class="go">-3.0    0.900827</span>
-<span class="go">-2.0    0.939155</span>
-<span class="go">-1.0    0.979113</span>
+<span class="go">-5    0.828801</span>
+<span class="go">-4    0.864064</span>
+<span class="go">-3    0.900827</span>
+<span class="go">-2    0.939155</span>
+<span class="go">-1    0.979113</span>
 <span class="go">Name: weight, dtype: float64</span>
 </pre></div>
 </div>
