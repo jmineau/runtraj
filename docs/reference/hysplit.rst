@@ -22,6 +22,14 @@ of the ``hysplit`` block under ``models:``.
 
    runtraj.models.hysplit.HysplitConfig
    runtraj.models.hysplit.HysplitModel
+   runtraj.models.hysplit.config.FIXED_SETUP
+   runtraj.models.hysplit.config.PARTICLE_SETTINGS
+   runtraj.models.hysplit.config.PARTICLE_COLUMNS
+   runtraj.models.hysplit.config.PARTICLE_REQUIRED
+   runtraj.models.hysplit.config.HYSPLIT_VARSIWANT
+   runtraj.models.hysplit.config.WIND_ERROR_SETTINGS
+   runtraj.models.hysplit.config.ZI_ERROR_SETTINGS
+   runtraj.models.hysplit.config.MAX_ZISCALE_HOURS
 
 The HYSPLIT build
 -----------------
@@ -44,6 +52,7 @@ run uses, from the ``bdyfiles/`` folder of ``directory`` or beside the
    runtraj.models.hysplit.find_hycs_std
    runtraj.models.hysplit.find_program
    runtraj.models.hysplit.data_tables
+   runtraj.models.hysplit.model.hysplit_version
 
 .. _hysplit-versions:
 
@@ -272,6 +281,12 @@ HYSPLIT 5.4.2:
    runtraj.models.hysplit.ConcentrationGrid
    runtraj.models.hysplit.Conversion
    runtraj.models.hysplit.read_cdump
+   runtraj.models.hysplit.config.CONCENTRATION_SETTINGS
+   runtraj.models.hysplit.config.CONCENTRATION_ONLY_SETTINGS
+   runtraj.models.hysplit.config.CONCENTRATION_ICHEM
+   runtraj.models.hysplit.config.ICHEM_REFUSED
+   runtraj.models.hysplit.config.CPACK_READ
+   runtraj.models.hysplit.concentration_config.SAMPLING_TYPES
 
 .. _hysplit-trajectory:
 
@@ -352,6 +367,14 @@ warning after.
    :nosignatures:
 
    runtraj.models.hysplit.read_tdump
+   runtraj.models.hysplit.tdump.TDUMP_COLUMNS
+   runtraj.models.hysplit.config.TRAJECTORY_SETTINGS
+   runtraj.models.hysplit.config.TRAJECTORY_ONLY_SETTINGS
+   runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS
+   runtraj.models.hysplit.config.TRAJECTORY_DEFAULTS
+   runtraj.models.hysplit.config.TRAJECTORY_FIXED
+   runtraj.models.hysplit.config.FIXED_TRAJECTORY_SETUP
+   runtraj.models.hysplit.config.TRAJECTORY_DIAGNOSTICS
 
 Reading the input files
 -----------------------

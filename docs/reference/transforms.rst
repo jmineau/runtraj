@@ -48,6 +48,7 @@ Science helpers
    :nosignatures:
 
    weigh
+   WEIGHT
    release_coordinate
    particle_pwf
    ak_weights

@@ -101,3 +101,18 @@ API
    runtraj.models.flexpart.FlexpartMetConfig
    runtraj.models.flexpart.flexpart_version
    runtraj.models.flexpart.read_partoutput
+   runtraj.models.flexpart.PARTICLE_COLUMNS
+   runtraj.models.flexpart.model.run_flexpart
+   runtraj.models.flexpart.inputs.write_inputs
+   runtraj.models.flexpart.inputs.command
+   runtraj.models.flexpart.inputs.releases
+   runtraj.models.flexpart.inputs.outgrid
+   runtraj.models.flexpart.inputs.partoptions
+   runtraj.models.flexpart.inputs.available
+   runtraj.models.flexpart.met.catalog
+   runtraj.models.flexpart.met.files_for
+   runtraj.models.flexpart.met.holds_grib
+   runtraj.models.flexpart.met.grib_grid
+   runtraj.models.flexpart.met.grib_valid_time
+   runtraj.models.flexpart.met.nxshift
+   runtraj.models.flexpart.met.open_era5

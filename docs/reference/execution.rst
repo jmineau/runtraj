@@ -56,11 +56,12 @@ Running
    runtraj.execution.submit
    runtraj.execution.pending
    runtraj.execution.task_share
+   runtraj.execution.runner.run_here
+   runtraj.execution.runner.NOTHING_TO_SUBMIT
+   runtraj.execution.config.TASKS_PER_WORKER
 
 Workers
 -------
-
-Internal: importable from their modules, and free to change.
 
 .. autosummary::
    :toctree: _api
@@ -108,6 +109,11 @@ near its time limit or preempts; the worker only stops, and exits with 3.
    runtraj.execution.slurm.fetch_script
    runtraj.execution.slurm.wait
    runtraj.execution.slurm.submit_array
+   runtraj.execution.slurm.max_array_size
+   runtraj.execution.slurm.SLURM_MAX_ARRAY_SIZE
+   runtraj.execution.slurm.MAX_REQUEUES
+   runtraj.execution.slurm.NOTICE_SECONDS
+   runtraj.execution.config.slurm_minutes
 
 PBS job arrays
 --------------
@@ -123,8 +129,13 @@ script, submits it with ``qsub``, and follows it with ``qstat``.
    runtraj.execution.pbs.submit_array
    runtraj.execution.pbs.wait
    runtraj.execution.pbs.max_array_size
+   runtraj.execution.pbs.PBS_MAX_ARRAY_SIZE
    runtraj.execution.arrays.write_submission
    runtraj.execution.arrays.array_size
+   runtraj.execution.arrays.submission_folder
+   runtraj.execution.arrays.task_command
+   runtraj.execution.arrays.status_after_job
+   runtraj.execution.arrays.RELIST_SECONDS
 
 Kubernetes indexed Jobs
 -----------------------
@@ -143,6 +154,27 @@ Kubernetes indexed Jobs
    runtraj.execution.inputs.copy_inputs
    runtraj.execution.inputs.check_output_outside_copy
    runtraj.execution.inputs.hash_inputs
+   runtraj.execution.kubernetes.pod_args
+   runtraj.execution.kubernetes.project_key
+   runtraj.execution.kubernetes.label_value
+   runtraj.execution.kubernetes.pull_policy
+   runtraj.execution.kubernetes.count_indexes
+   runtraj.execution.kubernetes.kubectl_apply
+   runtraj.execution.kubernetes.kubectl_create
+   runtraj.execution.kubernetes.PROJECT_LABEL
+   runtraj.execution.kubernetes.PROJECT_ANNOTATION
+   runtraj.execution.kubernetes.RETRIES
+   runtraj.execution.kubernetes.KEEP_FINISHED
+   runtraj.execution.kubernetes.FS_GROUP
+   runtraj.execution.config.SCRATCH
+   runtraj.execution.kubernetes.SCRATCH_SIZE
+   runtraj.execution.config.check_url
+   runtraj.execution.runner.FETCH_LOCK
+   runtraj.execution.inputs.has_file
+   runtraj.execution.inputs.INPUT_FILES
+   runtraj.execution.inputs.RELEASES
+   runtraj.execution.inputs.SITES
+   runtraj.execution.inputs.TABLES
 
 Running every hour
 ------------------
@@ -154,11 +186,19 @@ Running every hour
    runtraj.execution.kubernetes.schedule_job
    runtraj.execution.kubernetes.cron_job_manifest
    runtraj.execution.kubernetes.cron_job_name
+   runtraj.execution.kubernetes.tick_args
+   runtraj.execution.kubernetes.SCHEDULE
+   runtraj.execution.kubernetes.TICK_DEADLINE
    runtraj.execution.schedule.add_due_releases
    runtraj.execution.schedule.due_hours
    runtraj.execution.schedule.read_sites
    runtraj.execution.schedule.hourly_releases
    runtraj.execution.schedule.check_now
+   runtraj.execution.schedule.SITE_COLUMNS
+   runtraj.execution.schedule.WINDOW_HOURS
+   runtraj.execution.schedule.DELAY_HOURS
+   runtraj.execution.schedule.MAX_DELAY_HOURS
+   runtraj.execution.schedule.MAX_BACKFILL_HOURS
    runtraj.execution.inputs.lock
    runtraj.execution.inputs.get
    runtraj.execution.inputs.put
