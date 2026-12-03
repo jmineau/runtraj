@@ -990,7 +990,6 @@ def test_run_fails_a_run_whose_particles_stopped_inside_the_met(
     with pytest.raises(SimulationError, match="the met ran out") as caught:
         _run(tmp_path, point_release)
     assert caught.value.reason == FailureReason.MET_COVERAGE
-    assert caught.value.log == " Complete Hysplit\n"
 
 
 def test_run_does_not_check_where_particles_stopped_when_outdt_is_set(

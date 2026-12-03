@@ -8,7 +8,6 @@ import hashlib
 import os
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -57,6 +56,7 @@ class FlexpartModel(TransportModel[FlexpartConfig]):
     config_class = FlexpartConfig
     #: FLEXPART reads GRIB files, by valid time.
     met_config_class = FlexpartMetConfig
+    log_file = LOG_FILE
 
     def sha256(self, config: FlexpartConfig) -> str:
         """
@@ -169,39 +169,29 @@ class FlexpartModel(TransportModel[FlexpartConfig]):
             Before FLEXPART runs, when the met files do not cover *window*
             or one between is missing.
         SimulationError
-            With FLEXPART's output in ``log``: ``reason`` ``TIMEOUT`` when
+            With FLEXPART's output in ``log`` (:attr:`log_file`): ``reason`` ``TIMEOUT`` when
             the run exceeded *timeout* seconds, ``EXIT_STATUS`` when
             FLEXPART stopped without finishing, and ``NO_PARTICLE_DATA``
             when it finished but wrote no particle file or one that
             :func:`~runtraj.models.flexpart.read_partoutput` refuses.
         """
-        if workdir is None:
-            with tempfile.TemporaryDirectory(prefix="runtraj-") as tmp:
-                return self.run(release, config, met, window, Path(tmp), timeout)
+        assert workdir is not None, "runtraj gives FLEXPART a workdir (needs_workdir)"
         met_files = files_for(catalog(met.directory, met.pattern), window)
         write_inputs(workdir, release, config, met, window, met_files)
+        run_flexpart(workdir, config, timeout)
+        outputs = sorted((workdir / "output").glob("partoutput_*.nc"))
+        if not outputs:
+            raise SimulationError(
+                "FLEXPART wrote no partoutput file.",
+                reason=FailureReason.NO_PARTICLE_DATA,
+            )
         try:
-            run_flexpart(workdir, config, timeout)
-            outputs = sorted((workdir / "output").glob("partoutput_*.nc"))
-            if not outputs:
-                raise SimulationError(
-                    "FLEXPART wrote no partoutput file.",
-                    reason=FailureReason.NO_PARTICLE_DATA,
-                )
-            try:
-                particles = read_partoutput(outputs, release.time)
-            except (FileNotFoundError, ValueError) as error:
-                raise SimulationError(
-                    str(error), reason=FailureReason.NO_PARTICLE_DATA
-                ) from error
-        except SimulationError as error:
-            error.log = read_log(workdir / LOG_FILE)
-            raise
-        return ModelRun(
-            result=particles,
-            log=read_log(workdir / LOG_FILE),
-            met_files=list(met_files.values()),
-        )
+            particles = read_partoutput(outputs, release.time)
+        except (FileNotFoundError, ValueError) as error:
+            raise SimulationError(
+                str(error), reason=FailureReason.NO_PARTICLE_DATA
+            ) from error
+        return ModelRun(result=particles, met_files=list(met_files.values()))
 
 
 def run_flexpart(

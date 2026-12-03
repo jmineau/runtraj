@@ -414,7 +414,7 @@ def test_run_writes_the_inputs_and_reads_the_particles(checkout, era5, tmp_path)
     )
 
     assert len(run.result) == 5 * 24
-    assert "CONGRATULATIONS" in run.log
+    assert "CONGRATULATIONS" in (workdir / FlexpartModel.log_file).read_text()
     assert [p.name for p in run.met_files] == [
         "era5_2023-05-31_18.grb2",
         "era5_2023-06-01_06.grb2",
@@ -559,7 +559,7 @@ def test_run_fails_with_flexpart_s_output(checkout, era5, tmp_path):
             workdir,
         )
     assert caught.value.reason == "EXIT_STATUS"
-    assert "MODEL ERROR" in caught.value.log
+    assert "MODEL ERROR" in (workdir / FlexpartModel.log_file).read_text()
 
 
 @not_on_windows("FLEXPART runs on Linux and macOS; the stand-in is a bash script")

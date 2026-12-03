@@ -47,17 +47,14 @@ any other (a bug in runtraj or the project, a bucket in the wrong region, a
 from __future__ import annotations
 
 import atexit
-import contextlib
 import json
 import logging
 import re
 import shutil
-import signal
 import tempfile
-import threading
 import traceback
 from collections import Counter
-from collections.abc import Iterable, Iterator
+from collections.abc import Iterable
 from datetime import datetime
 from pathlib import Path
 from typing import Any, NoReturn
@@ -78,6 +75,7 @@ from runtraj.execution.config import ExecutionConfig, check_url
 from runtraj.execution.inputs import hash_inputs, pull
 from runtraj.execution.kubernetes import schedule_job
 from runtraj.execution.runner import fetch_shared, pending, resolve_compute_root
+from runtraj.execution.worker import _stop_once
 from runtraj.project import STATES, Project
 
 #: Exit codes. 2 is also Click's own for an unknown option or command, so a
@@ -534,43 +532,6 @@ def _start(
         "execution": execution,
     }
     return opened, options
-
-
-@contextlib.contextmanager
-def _stop_once() -> Iterator[None]:
-    """
-    Turn the first SIGINT or SIGTERM into ``KeyboardInterrupt`` inside the block, and ignore any after it.
-
-    A pod or a Slurm job is stopped with SIGTERM, which ends Python at once
-    and skips the ``finally`` blocks that remove a download's partial file
-    (as for ``runtraj run``, :func:`runtraj.execution.worker._sigterm_as_interrupt`
-    makes it raise instead). A second signal while that cleanup runs would
-    raise again and could skip it, so after the first the rest stay ignored,
-    through the exit. Handlers can be set only from the main thread;
-    elsewhere this does nothing.
-    """
-    if threading.current_thread() is not threading.main_thread():
-        yield
-        return
-
-    stopped = False
-
-    def stop(signum: int, frame: object) -> None:
-        nonlocal stopped
-        stopped = True
-        for sig in (signal.SIGINT, signal.SIGTERM):
-            signal.signal(sig, signal.SIG_IGN)
-        raise KeyboardInterrupt
-
-    previous = {
-        sig: signal.signal(sig, stop) for sig in (signal.SIGINT, signal.SIGTERM)
-    }
-    try:
-        yield
-    finally:
-        if not stopped:
-            for sig, handler in previous.items():
-                signal.signal(sig, handler)
 
 
 @app.command()

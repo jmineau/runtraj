@@ -568,12 +568,11 @@ def test_a_sigterm_while_opening_the_project_exits_3(tmp_path, monkeypatch, comm
     project = _project(tmp_path)
 
     def stopped(*args, **kwargs):
+        # Unhandled, SIGTERM would end the test process, as it ends a task with 143.
+        assert signal.getsignal(signal.SIGTERM) is not signal.SIG_DFL
         os.kill(os.getpid(), signal.SIGTERM)
         time.sleep(1)  # the signal is handled here
         raise AssertionError("the signal did not stop the command")
-
-    def as_default(signum, frame):
-        raise SystemExit(128 + signum)  # what Python's default action gives the shell
 
     monkeypatch.setattr("runtraj.cli._start", stopped)
     if command == "tick":
@@ -581,7 +580,7 @@ def test_a_sigterm_while_opening_the_project_exits_3(tmp_path, monkeypatch, comm
             "runtraj.cli.schedules.add_due_releases", lambda *a, **k: []
         )
     before = {s: signal.getsignal(s) for s in (signal.SIGINT, signal.SIGTERM)}
-    signal.signal(signal.SIGTERM, as_default)
+    signal.signal(signal.SIGTERM, signal.SIG_DFL)  # as a task starts
     try:
         args = ["--now", "2023-01-01T12:00"] if command == "tick" else []
         result = _invoke(command, *args, project=project)

@@ -6,6 +6,7 @@ import pandas as pd
 import pytest
 
 from runtraj.config import ProjectConfig
+from runtraj.exceptions import SimulationError
 from runtraj.execution.worker import run_result
 from runtraj.meteorology import run_window
 from runtraj.models import ModelRun, TransportModel, get_model
@@ -241,6 +242,43 @@ def test_run_trajectories_keeps_a_workdir_it_was_given(tmp_path, point_release, 
             n_hours=-24,
             workdir=tmp_path / "w",
         )
+
+
+class _Logged(_EchoModel):
+    """The echo model with a log, which fails when told to."""
+
+    log_file = "model.log"
+    fails = False
+    given = None
+
+    def run(self, release, config, met, window, workdir=None, timeout=None):
+        type(self).given = workdir
+        (workdir / self.log_file).write_text("model log\n")
+        if self.fails:
+            raise SimulationError("it failed")
+        return super().run(release, config, met, window, workdir, timeout)
+
+
+def test_a_model_given_no_workdir_runs_in_a_temporary_one_and_its_log_is_read(
+    point_release,
+):
+    from runtraj.models.run import _run_one
+
+    run = _run_one(_Logged(), point_release, HysplitConfig(n_hours=-24), {}, None, None)
+
+    assert run.log == "model log\n"
+    assert not _Logged.given.exists()  # removed after the run
+
+
+def test_a_failed_run_raises_with_the_log_its_model_names(point_release, tmp_path):
+    from runtraj.models.run import _run_one
+
+    model = _Logged()
+    model.fails = True
+    with pytest.raises(SimulationError) as caught:
+        _run_one(model, point_release, HysplitConfig(n_hours=-24), {}, tmp_path, None)
+
+    assert caught.value.log == "model log\n"
 
 
 def test_run_trajectories_checks_the_models_parameters(tmp_path, point_release, echo):

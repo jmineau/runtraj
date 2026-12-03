@@ -5,14 +5,12 @@ from __future__ import annotations
 import datetime as dt
 import functools
 import hashlib
-import tempfile
 from pathlib import Path
 from typing import TYPE_CHECKING
 
 import pandas as pd
 import xarray as xr
 
-from runtraj._process import read_log
 from runtraj.concentration import require_netcdf4
 from runtraj.exceptions import FailureReason, ProgramNotFoundError, SimulationError
 from runtraj.models import ModelRun, TransportModel
@@ -81,6 +79,7 @@ class HysplitModel(TransportModel[HysplitConfig]):
     config_class = HysplitConfig
     #: HYSPLIT reads ARL files, found, downloaded, or cropped as a met says.
     met_config_class = HysplitMetConfig
+    log_file = LOG_FILE
 
     def result(self, config: HysplitConfig) -> str:
         """
@@ -238,8 +237,8 @@ class HysplitModel(TransportModel[HysplitConfig]):
 
         It finds the met files that cover *window*, up to the met step at
         or after its end, which HYSPLIT interpolates, cropped when the met
-        is. Its output is ``hysplit.log`` in *workdir*, returned as the run's
-        log. Without *workdir* it runs in a temporary directory. The release
+        is. Its output is ``hysplit.log`` in *workdir*, which runtraj reads in
+        as the run's log (:attr:`log_file`). The release
         heights are added by the caller, as for any model
         (:func:`runtraj.models.run_model`).
 
@@ -273,9 +272,7 @@ class HysplitModel(TransportModel[HysplitConfig]):
             damaged, or the files do not hold every time the run covers
             (:meth:`Met.check`).
         """
-        if workdir is None:
-            with tempfile.TemporaryDirectory(prefix="runtraj-") as tmp:
-                return self.run(release, config, met, window, Path(tmp), timeout)
+        assert workdir is not None, "runtraj gives HYSPLIT a workdir (needs_workdir)"
         if config.mode == "concentration":
             require_netcdf4()  # before the run, which could not be stored
         files = Met("met", met)
@@ -286,27 +283,19 @@ class HysplitModel(TransportModel[HysplitConfig]):
             config = without_unfilled_dswf(config, lambda: self.version(config))
         _write_inputs(workdir, release, config, readable)
         result: pd.DataFrame | xr.DataTree
-        try:
-            if config.mode == "trajectory":
-                run_hyts_std(workdir, timeout)
-                result = _read_trajectories(workdir, len(release.coords()))
-                return ModelRun(
-                    result=result, log=read_log(workdir / LOG_FILE), met_files=source
-                )
-            run_hycs_std(workdir, timeout)
-            check_release(workdir, release.coords(), config)
-            if config.mode == "concentration":
-                result = _read_grids(workdir, config)
-            else:
-                result = _read_particles(workdir, config, readable[0])
-        except SimulationError as error:
-            error.log = read_log(workdir / LOG_FILE)
-            raise
+        if config.mode == "trajectory":
+            run_hyts_std(workdir, timeout)
+            result = _read_trajectories(workdir, len(release.coords()))
+            return ModelRun(result=result, met_files=source)
+        run_hycs_std(workdir, timeout)
+        check_release(workdir, release.coords(), config)
+        if config.mode == "concentration":
+            result = _read_grids(workdir, config)
+        else:
+            result = _read_particles(workdir, config, readable[0])
         # The record names the files found for the run: the archive's, or a
         # crop that served it; the crop settings are in the run's settings.
-        return ModelRun(
-            result=result, log=read_log(workdir / LOG_FILE), met_files=source
-        )
+        return ModelRun(result=result, met_files=source)
 
 
 def _read_particles(

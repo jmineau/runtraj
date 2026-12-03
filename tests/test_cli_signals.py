@@ -7,7 +7,7 @@ import time
 
 import pytest
 
-from runtraj.cli import _stop_once
+from runtraj.execution.worker import _stop_once
 from tests.fixtures.platform import not_on_windows
 
 # ---------------------------------------------------------------------------
