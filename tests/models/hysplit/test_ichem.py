@@ -23,6 +23,7 @@ from runtraj.models.hysplit.config import CONCENTRATION_ICHEM, ICHEM_REFUSED
 from runtraj.models.hysplit.control import cdump_name
 from runtraj.models.hysplit.driver import chemrate, setup_entries
 from runtraj.models.hysplit.model import _read_grids
+from runtraj.models.hysplit.releases import maxpar_for
 from runtraj.releases import ColumnRelease, MultiPointRelease
 from runtraj.testing import check_model
 from tests.fixtures.platform import require
@@ -395,4 +396,4 @@ def test_a_grid_for_each_cycle_gets_particles_for_every_cycle():
     # With MAXPAR at one cycle's particles hycs_std 5.4.2 released no second cycle.
     one = _concentration(numpar=2000)
     cycles = _concentration(numpar=2000, ichem=10, qcycle=1.0)
-    assert cycles.maxpar_for(1) == 4 * one.maxpar_for(1)
+    assert maxpar_for(cycles, 1) == 4 * maxpar_for(one, 1)

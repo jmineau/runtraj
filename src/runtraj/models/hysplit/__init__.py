@@ -2,7 +2,8 @@
 
 from .build import data_tables, find_hycs_std, find_program
 from .cdump import read_cdump
-from .config import ConcentrationGrid, Conversion, HysplitConfig, Pollutant
+from .concentration_config import ConcentrationGrid, Conversion, Pollutant
+from .config import HysplitConfig
 from .control import ControlFile
 from .driver import run_hycs_std, run_hyts_std, write_inputs
 from .met import HysplitMetConfig, Met

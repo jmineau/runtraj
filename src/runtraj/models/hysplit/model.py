@@ -27,7 +27,8 @@ from .build import (
     without_unfilled_dswf,
 )
 from .cdump import read_cdump
-from .config import ConcentrationGrid, HysplitConfig
+from .concentration_config import ConcentrationGrid
+from .config import HysplitConfig
 from .control import TDUMP_FILE, cdump_name
 from .driver import LOG_FILE, run_hycs_std, run_hyts_std, write_inputs
 from .met import HysplitMetConfig, Met

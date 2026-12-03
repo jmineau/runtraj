@@ -10,6 +10,7 @@ from pydantic import ValidationError
 from runtraj.config import ProjectConfig, _UniqueKeyLoader
 from runtraj.execution import ExecutionConfig
 from runtraj.models.hysplit.driver import winderrtf
+from runtraj.models.hysplit.releases import maxpar_for
 from tests.fixtures.factories import blocks
 
 from .fixtures.factories import make_met_config, write_arl_file
@@ -574,9 +575,9 @@ def test_maxpar_follows_each_variants_numpar(tmp_path):
         tmp_path, numpar=1000, variants={"hrrr": {}, "np3k": {"numpar": 3000}}
     )
     variants = cfg.resolve()
-    assert variants["hrrr"].transport.maxpar_for(1) == 1000
-    assert variants["np3k"].transport.maxpar_for(1) == 3000
-    assert variants["np3k"].transport.maxpar_for(40) == 40 * 76
+    assert maxpar_for(variants["hrrr"].transport, 1) == 1000
+    assert maxpar_for(variants["np3k"].transport, 1) == 3000
+    assert maxpar_for(variants["np3k"].transport, 40) == 40 * 76
     # An unset maxpar is recorded unset: what HYSPLIT gets depends on the
     # release's locations.
     assert variants["hrrr"].run_settings["maxpar"] is None
