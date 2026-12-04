@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import datetime as dt
 import functools
 import hashlib
@@ -28,7 +29,7 @@ from .build import (
 )
 from .cdump import read_cdump
 from .concentration_config import ConcentrationGrid
-from .config import HysplitConfig
+from .config import PARTICLE_COLUMNS, HysplitConfig
 from .control import TDUMP_FILE, cdump_name
 from .driver import LOG_FILE, run_hycs_std, run_hyts_std, write_inputs
 from .met import HysplitMetConfig, Met
@@ -97,6 +98,28 @@ class HysplitModel(TransportModel[HysplitConfig]):
         """
         types = {"particle": "particles", "trajectory": "trajectories"}
         return types.get(config.mode, config.mode)
+
+    def columns(self, config: HysplitConfig) -> tuple[str, ...]:
+        """
+        Return the particle columns a run with *config* writes: its ``varsiwant``, by the particle table's names.
+
+        ``indx``, ``time``, ``long`` and ``lati`` become ``particle``,
+        ``age``, ``lon`` and ``lat``
+        (:data:`~runtraj.models.hysplit.config.PARTICLE_COLUMNS`); the others
+        keep HYSPLIT's names. The default ``varsiwant`` leaves ``dswf`` out on
+        a ``hycs_std`` before 5.2.0, as the run does.
+
+        Examples
+        --------
+        >>> names = ["time", "indx", "long", "lati", "zagl", "zsfc"]
+        >>> HysplitModel().columns(HysplitConfig(n_hours=-24, varsiwant=names))
+        ('age', 'particle', 'lon', 'lat', 'zagl', 'zsfc')
+        """
+        with contextlib.suppress(
+            FileNotFoundError
+        ):  # no hycs_std here: the list as set
+            config = without_unfilled_dswf(config, lambda: self.version(config))
+        return tuple(PARTICLE_COLUMNS.get(name, name) for name in config.varsiwant)
 
     def result_files(self, config: HysplitConfig) -> tuple[str, ...]:
         """

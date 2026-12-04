@@ -90,14 +90,10 @@ class Stage(ABC, Generic[C]):
     and is made with no arguments and holds no state: everything a stage
     needs is in its config and the simulation it is handed.
 
-    The stage's :attr:`config_class` has two optional members of its own. A
-    classmethod ``override(block, own)`` returns a variant's settings from
-    the block's, as the class dumps them, and the variant's own, as
-    written; without it the variant's keys replace the block's. A property
-    ``zsfc_reasons`` lists what goes wrong for releases above sea level
-    whose particles lack the terrain height ``zsfc``, a clause each, for
-    ``runtraj check`` to report when the transport model is not asked for
-    it.
+    The stage's :attr:`config_class` has one optional member of its own, a
+    classmethod ``override(block, own)`` that returns a variant's settings
+    from the block's, as the class dumps them, and the variant's own, as
+    written; without it the variant's keys replace the block's.
     """
 
     #: What the stage's results are called, such as ``footprint``: the name
@@ -178,12 +174,20 @@ class Stage(ABC, Generic[C]):
         return config.model_dump(mode="json")
 
     def check(
-        self, config: C, releases: pd.DataFrame, directory: Path | None
+        self,
+        config: C,
+        releases: pd.DataFrame,
+        directory: Path | None,
+        columns: tuple[str, ...],
     ) -> list[tuple[str, str | None, str]]:
         """
         Return what would stop this stage for the project's releases, found without running anything.
 
-        ``project.check()`` and ``runtraj check`` call it. Nothing here.
+        ``project.check()`` and ``runtraj check`` call it for each variant
+        that uses the stage, once for variants with the same settings and
+        *columns*. A stage that needs a particle column the transport model
+        will not write, such as ``zsfc`` for a release above sea level,
+        says so here. Nothing here.
 
         Parameters
         ----------
@@ -194,6 +198,10 @@ class Stage(ABC, Generic[C]):
             ``latitude``, ``altitude``, ``altitude_ref``, ``kind``.
         directory : Path or None
             The project's directory, or ``None`` outside a project.
+        columns : tuple of str
+            The particle columns the variant's transport model will write
+            (:meth:`runtraj.models.TransportModel.columns`), or none when
+            its result is not particles.
 
         Returns
         -------

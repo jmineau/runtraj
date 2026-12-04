@@ -79,7 +79,7 @@ def test_check_stage_reports_a_name_spelled_almost_like_a_hook():
 def test_a_stage_keeps_the_defaults_it_does_not_override():
     stage = get_stage("tests.fixtures.stages.Forgetful")
     assert (stage.reads, stage.result, stage.version) == ((), "particles", None)
-    assert stage.check(stage.config_class(), None, None) == []
+    assert stage.check(stage.config_class(), None, None, ()) == []
 
 
 @pytest.mark.parametrize("name", ["particles", "logs", "scratch", "state", "stage"])

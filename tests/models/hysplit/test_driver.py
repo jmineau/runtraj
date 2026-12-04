@@ -1252,6 +1252,20 @@ def test_the_default_varsiwant_keeps_dswf_from_hysplit_5_2_0_and_with_no_version
     assert entries["ivmax"] == len(HYSPLIT_VARSIWANT)
 
 
+@pytest.mark.parametrize(
+    ("version", "dswf"),
+    [("hysplit.v5.0.2", False), ("hysplit.v5.4.2", True), ("no hycs_std", True)],
+)
+def test_columns_are_the_default_varsiwant_the_build_writes(tmp_path, version, dswf):
+    build = tmp_path / "hysplit"
+    if version != "no hycs_std":
+        make_hysplit_dir(build, version)
+    columns = HysplitModel().columns(HysplitConfig(n_hours=-24, directory=build))
+    assert columns[:5] == ("age", "particle", "lon", "lat", "zagl")
+    assert ("dswf" in columns) is dswf
+    assert "zsfc" in columns
+
+
 def test_the_version_is_asked_only_for_a_setting_that_needs_it(tmp_path, point_release):
     asked = tmp_path / "asked"
     build = make_hysplit_dir(tmp_path / "hysplit", "hysplit.v5.0.2", f"touch {asked}\n")
