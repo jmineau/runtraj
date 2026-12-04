@@ -184,75 +184,63 @@ def _stage_checks(
     Variants with equal settings of a stage share its check; *configs* holds
     the settings seen so far.
     """
+    columns = _columns(variant)
     for name, config in variant.stages.items():
         if not any(known == config for known in configs):
             configs.append(config)
         seen = next(i for i, known in enumerate(configs) if known == config)
         stage = variant.stage(name)
         yield (
-            ("stage", name, seen),
+            ("stage", name, seen, columns),
             lambda stage=stage, config=config: [
                 (str(check), None if release is None else str(release), str(message))
                 for check, release, message in stage.check(
-                    config, rows, project.directory
+                    config, rows, project.directory, columns
                 )
             ],
         )
 
 
+def _columns(variant: Variant) -> tuple[str, ...]:
+    """Return the particle columns the variant's transport model will write, none when its result is not particles."""
+    if variant.result != "particles":
+        return ()
+    return tuple(get_model(variant.model).columns(variant.transport))
+
+
 def _zsfc_checks(variant: Variant, rows: pd.DataFrame) -> Iterator[_Check]:
     """
-    Yield the missing ``zsfc`` of a variant with releases above sea level that need it.
+    Yield the missing ``zsfc`` of a variant with multipoint releases above sea level that need it.
 
     The run reads ``zsfc`` to match the release heights of a multipoint
-    release's particles. A stage that reads it too says what goes wrong
-    without it, in the ``zsfc_reasons`` of its settings.
+    release's particles when its points are close together at different
+    altitudes. A stage that reads ``zsfc`` says so in its own check.
     """
-    variables = getattr(variant.transport, "varsiwant", None)  # HYSPLIT's setting
-    if variables is None or "zsfc" in variables:
+    if variant.result != "particles" or "zsfc" in _columns(variant):
         return
     above_sea_level = rows[rows["altitude_ref"] == "msl"]
-    n_msl = above_sea_level["release"].nunique()
-    if n_msl == 0:
-        return
-    stage_reasons = tuple(
-        str(reason)
-        for config in variant.stages.values()
-        for reason in getattr(config, "zsfc_reasons", ())
-    )
     n_by_height = sum(
         needs_height_to_match(g["longitude"], g["latitude"], g["altitude"])
         for _, g in above_sea_level[above_sea_level["kind"] == "multipoint"].groupby(
             "release"
         )
     )
-    if not (n_by_height or stage_reasons):
+    if not n_by_height:
         return
-    key = ("zsfc", tuple(variables), n_msl, n_by_height, stage_reasons)
-    message = _zsfc_message(variables, n_msl, n_by_height, stage_reasons)
-    yield key, lambda: [("zsfc", None, message)]
-
-
-def _zsfc_message(
-    variables: list[str], n_msl: int, n_by_height: int, stage_reasons: tuple[str, ...]
-) -> str:
-    """Say what needs ``zsfc`` and the line that adds it to HYSPLIT's ``varsiwant``."""
-    reasons = []
-    if n_by_height:
-        reasons.append(
-            f"{n_by_height} of them {'is a multipoint release' if n_by_height == 1 else 'are multipoint releases'} "
-            "whose points are less than 1 km apart and at different altitudes, "
-            "so the release heights of the particles are matched by position "
-            "and can come out wrong"
-        )
-    reasons += stage_reasons
-    releases = f"{n_msl} release is" if n_msl == 1 else f"{n_msl} releases are"
-    fix = ", ".join([*variables, "zsfc"])
-    return (
-        f"zsfc is not in HYSPLIT's varsiwant, and {releases} above sea level: "
-        f"{'; '.join(reasons)}. Add it in config.yaml with HYSPLIT's varsiwant: [{fix}]. "
-        "That changes the settings folder, so the particles are made again"
+    releases = (
+        "1 multipoint release above sea level has its"
+        if n_by_height == 1
+        else f"{n_by_height} multipoint releases above sea level have their"
     )
+    message = (
+        f"The transport model {variant.model} is not asked for zsfc, the terrain "
+        f"height, and {releases} points less than 1 km apart at different "
+        "altitudes, so the release heights of the particles are matched by "
+        "position and can come out wrong. Ask the transport model for zsfc in "
+        "config.yaml. That changes the settings folder, so the particles are "
+        "made again"
+    )
+    yield ("zsfc", message), lambda: [("zsfc", None, message)]
 
 
 __all__ = ["CHECK_COLUMNS", "check_project"]

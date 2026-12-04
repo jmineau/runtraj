@@ -23,6 +23,8 @@ import pandas as pd
 import xarray as xr
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from runtraj.particles import PARTICLE_SCHEMA
+
 if TYPE_CHECKING:
     from runtraj.releases import Release
     from runtraj.spatial import Bounds
@@ -425,6 +427,19 @@ class TransportModel(ABC, Generic[C]):
         whose model makes another type has none.
         """
         return "particles"
+
+    def columns(self, config: C) -> tuple[str, ...]:
+        """
+        Return the particle columns a run with *config* writes, by the particle table's names; the required ones here.
+
+        The columns of :data:`runtraj.particles.PARTICLE_SCHEMA`, and every
+        other one the model writes, such as ``zsfc``. ``runtraj check`` reads
+        them before any run and hands them to each stage's
+        :meth:`~runtraj.stages.Stage.check`, so a stage can say which column
+        it needs that the transport model will not write. Only asked of a
+        model whose result is particles.
+        """
+        return tuple(PARTICLE_SCHEMA.names)
 
     def result_files(self, config: C) -> tuple[str, ...]:
         """

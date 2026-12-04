@@ -492,7 +492,7 @@ def test_a_release_on_the_edge_of_the_grid_is_inside_it(tmp_path):
 
 
 # ---------------------------------------------------------------------------
-# zsfc in varsiwant
+# zsfc among the transport model's columns
 # ---------------------------------------------------------------------------
 
 #: What a particle run needs, without ``zsfc``.
@@ -510,9 +510,11 @@ def _multipoint(altitudes, altitude_ref="msl") -> MultiPointRelease:
     )
 
 
-def _zsfc_found(tmp_path, release, varsiwant=NO_ZSFC) -> pd.DataFrame:
+def _zsfc_found(tmp_path, release, varsiwant=NO_ZSFC, **settings) -> pd.DataFrame:
     hysplit = make_hysplit_dir(tmp_path / "hysplit", "hysplit.v5.4.2")
-    project = _project(tmp_path, [release], directory=str(hysplit), varsiwant=varsiwant)
+    project = _project(
+        tmp_path, [release], directory=str(hysplit), varsiwant=varsiwant, **settings
+    )
     return _found(project.check(), "zsfc")
 
 
@@ -521,9 +523,16 @@ def test_a_multipoint_release_above_sea_level_matched_by_height_needs_zsfc(tmp_p
 
     assert found["variant"].tolist() == ["hrrr"]
     message = found["message"].iloc[0]
-    assert "1 release is above sea level" in message
-    assert "1 of them is a multipoint release" in message
-    assert "varsiwant: [time, indx, long, lati, zagl, zsfc]" in message
+    assert "The transport model hysplit is not asked for zsfc" in message
+    assert "1 multipoint release above sea level" in message
+    assert "varsiwant" not in message  # the core names no setting of a model
+
+
+def test_variants_without_zsfc_share_one_row(tmp_path):
+    variants = {"hrrr": {}, "hrrr-zi": {"ziscale": 0.8}}
+    found = _zsfc_found(tmp_path, _multipoint([5.0, 10.0]), variants=variants)
+
+    assert found["variant"].tolist() == ["hrrr, hrrr-zi"]
 
 
 @pytest.mark.parametrize(

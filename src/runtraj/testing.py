@@ -265,7 +265,8 @@ def check_model(
     the model once, through the code a project's run uses (``run``), and checks the result. A result
     of a type other than particles (the model's ``result``) is checked by
     its type and stored and read back. Particles are checked further: the
-    columns of the particle table, ages that go the way ``n_hours`` does and
+    columns of the particle table and every column the model's ``columns``
+    promises, ages that go the way ``n_hours`` does and
     stay within it, the release heights of a column or multipoint release
     (from a row at ``age = 0`` or the model's ``release_rows``), and a
     particle file that stores every column. A model's ``check_releases``
@@ -421,6 +422,10 @@ def _check_run(
         run = _promised(name, _run_one, model, release, config, met, workdir)
         made = model_result(model, config)
         if made == "particles":
+            unwritten = sorted(set(model.columns(config)) - set(run.result.columns))
+            assert not unwritten, (
+                f"{name}.columns promises {unwritten}, which its run did not write"
+            )
             _check_particles(f"{name}.run", run, config, release, Path(tmp))
         else:
             _check_stored(f"{name}.run", run, made, config, release, Path(tmp))
