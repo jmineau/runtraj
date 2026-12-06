@@ -67,8 +67,15 @@ def test_reads_flexpart_output(tmp_path):
     assert first["lon"] == pytest.approx(-111.88, abs=0.05)
     assert first["lat"] == pytest.approx(40.74, abs=0.05)
     assert 0 < first["zagl"] < 100
-    assert first["pres"] == pytest.approx(806, abs=5)
-    assert {"mlht", "dens", "temz", "sphu", "zsfc", "pv"} <= set(particles.columns)
+    assert first["pressure"] == pytest.approx(806, abs=5)
+    assert {
+        "mixed_layer_height",
+        "density",
+        "temperature",
+        "specific_humidity",
+        "terrain_height",
+        "pv",
+    } <= set(particles.columns)
 
 
 def backward_fields():
@@ -128,11 +135,11 @@ def test_renames_fields_hysplit_also_writes(tmp_path):
 
     particles = read_partoutput(path, RELEASE_TIME)
 
-    assert {"mlht", "pres", "pv"} <= set(particles.columns)
+    assert {"mixed_layer_height", "pressure", "pv"} <= set(particles.columns)
     assert not {"z", "hmix", "prs"} & set(particles.columns)
     first = particles.iloc[0]
-    assert first["pres"] == pytest.approx(850.0)
-    assert first["mlht"] == pytest.approx(900.0)
+    assert first["pressure"] == pytest.approx(850.0)
+    assert first["mixed_layer_height"] == pytest.approx(900.0)
 
 
 def test_fill_in_other_fields_becomes_nan(tmp_path):
@@ -142,7 +149,7 @@ def test_fill_in_other_fields_becomes_nan(tmp_path):
     particles = read_partoutput(path, RELEASE_TIME)
 
     row = particles[(particles["particle"] == 3) & (particles["age"] == -10800)]
-    assert np.isnan(row["mlht"].item())
+    assert np.isnan(row["mixed_layer_height"].item())
 
 
 def test_reads_files_of_one_run_in_any_order(tmp_path):

@@ -107,7 +107,7 @@ class SlowModel(TransportModel):
             "lon": release.longitude,
             "lat": release.latitude,
             "zagl": release.altitude,
-            "foot": [0.0, 0.0, 0.01, 0.01],
+            "flux_sensitivity": [0.0, 0.0, 0.01, 0.01],
         }))
 """
 

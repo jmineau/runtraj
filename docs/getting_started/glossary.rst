@@ -169,7 +169,8 @@ Glossary
    varsiwant
       The HYSPLIT setting that lists the met variables written beside each
       particle position, such as ``mlht``, the mixed-layer height. They
-      become columns of the :term:`particles`
+      become columns of the :term:`particles` under readable names
+      (``mlht`` is ``mixed_layer_height``)
       (:doc:`../reference/particles`).
 
    Parquet

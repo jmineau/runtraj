@@ -43,7 +43,7 @@ def run_model(
     (:func:`runtraj.particles.check_particles`), get their release heights
     (:func:`runtraj.particles.add_release_heights`), and record the model's
     name in ``attrs["transport_model"]``. These steps are
-    runtraj's, the same for any model. Nothing else is added: ``foot`` is
+    runtraj's, the same for any model. Nothing else is added: ``flux_sensitivity`` is
     the model's own, or missing for a model that writes none.
 
     Parameters
@@ -170,7 +170,7 @@ def _finish(
     Particles that stop before the end of the run are kept: the transport
     model fails a run cut short by its meteorology itself, and particles
     that all left the met's domain are a complete run. The particles keep
-    the columns the model wrote: ``foot`` is the model's own, or missing.
+    the columns the model wrote: ``flux_sensitivity`` is the model's own, or missing.
     Another type of result is checked by its type (:mod:`runtraj.results`).
 
     Raises
@@ -260,8 +260,8 @@ def run_trajectories(
     pandas.DataFrame or xarray.DataTree
         The particle table, one row per particle per output step, with
         ``time`` (UTC), the release time plus ``age``, as a table read from
-        a particle file has. ``foot`` is the model's own (HYSPLIT's, made
-        with ``veght``). A model that writes no ``foot`` returns none.
+        a particle file has. ``flux_sensitivity`` is the model's own (HYSPLIT's, made
+        with ``veght``). A model that writes no ``flux_sensitivity`` returns none.
         With settings that make another type, that type's result: the
         trajectory table (:mod:`runtraj.trajectories`), or a tree of
         concentration grids (:mod:`runtraj.concentration`).

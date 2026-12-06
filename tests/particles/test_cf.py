@@ -36,7 +36,9 @@ def test_values_follow_the_particle_table(particles):
     np.testing.assert_array_equal(row.lon.values[:n], one.lon.values)
     np.testing.assert_array_equal(row.zagl.values[:n], one.zagl.values)
     np.testing.assert_array_equal(row.age.values[:n], one.age.values)
-    np.testing.assert_array_equal(row.foot.values[:n], one.foot.values)
+    np.testing.assert_array_equal(
+        row.flux_sensitivity.values[:n], one.flux_sensitivity.values
+    )
     np.testing.assert_array_equal(row.time.values[:n], one.time.values)
 
 
@@ -101,8 +103,8 @@ def test_cf_metadata(particles):
         "positive": "up",
     }
     assert ds.age.attrs["units"] == "s"
-    assert ds.foot.attrs["units"] == "ppm m2 s umol-1"
-    assert ds.mlht.attrs["units"] == "m"
+    assert ds.flux_sensitivity.attrs["units"] == "ppm m2 s umol-1"
+    assert ds.mixed_layer_height.attrs["units"] == "m"
     assert set(ds.coords) == {"trajectory", "time", "lon", "lat", "zagl"}
 
 

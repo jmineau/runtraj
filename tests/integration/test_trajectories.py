@@ -82,7 +82,7 @@ def test_a_project_runs_a_trajectory_variant_beside_a_particles_one(tmp_path, me
         40.5,
         10.0,
     )
-    assert list(table.columns)[6:] == ["pres", "tpot"]
+    assert list(table.columns)[6:] == ["pressure", "potential_temperature"]
     assert sim.log  # HYSPLIT's log is kept, as for any run
     # Two points at one place are two trajectories.
     every = project.trajectories()

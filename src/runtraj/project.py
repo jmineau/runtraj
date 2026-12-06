@@ -915,7 +915,7 @@ class Project:
             variant that makes particles by default.
         columns : list of str, optional
             Only these particle columns, such as ``["particle", "age",
-            "lon", "lat", "foot"]``, after ``release``, ``variant``, and
+            "lon", "lat", "flux_sensitivity"]``, after ``release``, ``variant``, and
             ``realization``. ``time`` (UTC) is built from ``age``. Every
             column by default. Fewer columns read faster and take less
             memory.
@@ -1138,11 +1138,11 @@ class Project:
           crop box, ``subgrid_bounds``, when it is on (``met_crop``);
         - no two mets of one transport model record the same settings,
           which a run refuses too: give each a ``label`` (``met_label``);
-        - the transport model writes ``zsfc``
+        - the transport model writes ``terrain_height``
           (:meth:`runtraj.models.TransportModel.columns`) when a multipoint
           release is above sea level (``altitude_ref="msl"``) and its points
           are less than 1 km apart at different altitudes, since the run
-          reads it to match their release heights (``zsfc``);
+          reads it to match their release heights (``terrain_height``);
         - what each stage of the project finds in its own settings, the
           releases and the particle columns the transport model writes,
           under names the stage chooses (:meth:`runtraj.stages.Stage.check`).

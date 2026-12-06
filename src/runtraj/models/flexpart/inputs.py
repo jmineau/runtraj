@@ -39,8 +39,9 @@ DATA_FILES = ("IGBP_int1.dat", "sfcdata.t", "sfcdepo.t")
 SPECIES_FILE = "SPECIES_AIRTRACER"
 
 #: The PARTOPTIONS fields runtraj turns on: position, and the met at each
-#: particle that a stage may read (``mlht``, ``dens``, ``pres``, ``zsfc``,
-#: ``temp``, ``sphu``). Every other field is off.
+#: particle that a stage may read (``mixed_layer_height``, ``density``,
+#: ``pressure``, ``terrain_height``, ``temperature``, ``specific_humidity``).
+#: Every other field is off.
 PARTOPTIONS_ON = (
     "LONGITUDE",
     "LATITUDE",

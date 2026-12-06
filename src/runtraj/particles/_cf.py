@@ -16,22 +16,78 @@ import xarray as xr
 # Columns every particle table has (``runtraj.particles.PARTICLE_SCHEMA``).
 _REQUIRED_COLUMNS = ("particle", "age", "time", "lon", "lat", "zagl")
 
-# Units and long names of the columns runtraj and HYSPLIT write, for the
-# variables of the trajectory dataset. A column not listed here is exported
-# without units.
+# Units, long names and, where CF has one, the standard name of the columns
+# runtraj and HYSPLIT write, for the variables of the trajectory dataset. A
+# column not listed here is exported without units. ``temperature``,
+# ``near_surface_temperature`` and ``density`` get no standard name: HYSPLIT
+# before 5.3.0 writes the air temperature and the dry-air density, and 5.3.0
+# and later the virtual temperature and the moist-air density.
 _COLUMN_ATTRS: dict[str, dict[str, str]] = {
-    "foot": {
+    "flux_sensitivity": {
         "units": "ppm m2 s umol-1",
         "long_name": "sensitivity to surface fluxes over the output step",
     },
-    "mlht": {"units": "m", "long_name": "mixed-layer height above ground"},
-    "dens": {"units": "kg m-3", "long_name": "air density"},
-    "samt": {"units": "s", "long_name": "time spent in the surface layer"},
-    "sigw": {"units": "m s-1", "long_name": "standard deviation of vertical wind"},
-    "tlgr": {"units": "s", "long_name": "Lagrangian time scale"},
-    "pres": {"units": "hPa", "long_name": "air pressure"},
-    "zsfc": {"units": "m", "long_name": "terrain height above sea level"},
-    "zcfx": {"units": "m", "long_name": "vertical displacement by convective flux"},
+    "mixed_layer_height": {
+        "units": "m",
+        "long_name": "mixed-layer height above ground",
+        "standard_name": "atmosphere_boundary_layer_thickness",
+    },
+    "density": {"units": "kg m-3", "long_name": "air density"},
+    "temperature": {"units": "K", "long_name": "air temperature"},
+    "near_surface_temperature": {
+        "units": "K",
+        "long_name": "air temperature at the lowest model level",
+    },
+    "surface_layer_time": {
+        "units": "s",
+        "long_name": "time spent in the surface layer",
+    },
+    "vertical_wind_std": {
+        "units": "m s-1",
+        "long_name": "standard deviation of vertical wind",
+    },
+    "lagrangian_timescale": {"units": "s", "long_name": "Lagrangian time scale"},
+    "pressure": {
+        "units": "hPa",
+        "long_name": "air pressure",
+        "standard_name": "air_pressure",
+    },
+    "terrain_height": {
+        "units": "m",
+        "long_name": "terrain height above sea level",
+        "standard_name": "surface_altitude",
+    },
+    "specific_humidity": {
+        "units": "kg kg-1",
+        "long_name": "specific humidity",
+        "standard_name": "specific_humidity",
+    },
+    "relative_humidity": {
+        "units": "1",
+        "long_name": "relative humidity",
+        "standard_name": "relative_humidity",
+    },
+    "vertical_wind": {
+        "units": "m s-1",
+        "long_name": "mean vertical wind",
+        "standard_name": "upward_air_velocity",
+    },
+    "sensible_heat_flux": {
+        "units": "W m-2",
+        "long_name": "sensible heat flux",
+    },
+    "latent_heat_flux": {"units": "W m-2", "long_name": "latent heat flux"},
+    "downward_shortwave": {
+        "units": "W m-2",
+        "long_name": "downward shortwave flux at the surface",
+        "standard_name": "surface_downwelling_shortwave_flux_in_air",
+    },
+    "rain_rate": {"units": "m min-1", "long_name": "rain rate"},
+    "convective_rain_rate": {"units": "m min-1", "long_name": "convective rain rate"},
+    "convective_displacement": {
+        "units": "m",
+        "long_name": "vertical displacement by convective flux",
+    },
     "release_height": {"units": "m", "long_name": "release height"},
 }
 

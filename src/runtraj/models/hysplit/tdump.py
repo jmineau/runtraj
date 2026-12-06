@@ -20,8 +20,17 @@ from .control import _year
 #: The trajectory table's column for each of HYSPLIT's labels in the file.
 #: A label not listed here keeps HYSPLIT's name, in lowercase.
 TDUMP_COLUMNS = {
-    "PRESSURE": "pres",
+    "PRESSURE": "pressure",
     **{label: column for _, label, column in TRAJECTORY_DIAGNOSTICS},
+}
+
+#: The factor from HYSPLIT's unit in the file to the particle table's, for
+#: the columns the two tables share a name for: percent to a fraction, g/kg
+#: to kg/kg, and mm per hour to m per minute.
+TDUMP_SCALE = {
+    "relative_humidity": 0.01,
+    "specific_humidity": 0.001,
+    "rain_rate": 1.0 / 60000.0,
 }
 
 #: The format of the file runtraj reads, the second number of its first line.
@@ -50,8 +59,10 @@ def read_tdump(path: str | Path) -> pd.DataFrame:
         One row per trajectory per output time, in the file's order, with
         ``trajectory``, ``time`` (UTC), ``age`` (seconds since the
         trajectory's first row, which is where it started), ``lon``,
-        ``lat``, ``zagl``, ``pres`` (hPa), and a column for each other
-        value the run wrote (:data:`~runtraj.models.hysplit.tdump.TDUMP_COLUMNS`). Its ``attrs`` hold
+        ``lat``, ``zagl``, ``pressure`` (hPa), and a column for each other
+        value the run wrote (:data:`~runtraj.models.hysplit.tdump.TDUMP_COLUMNS`),
+        in the particle table's unit where the two share a name
+        (:data:`~runtraj.models.hysplit.tdump.TDUMP_SCALE`). Its ``attrs`` hold
         the file's header: ``trajectories``, how many the run followed,
         ``direction`` (``FORWARD`` or ``BACKWARD``) and
         ``vertical_motion``, HYSPLIT's name for the method.
@@ -116,7 +127,7 @@ def read_tdump(path: str | Path) -> pd.DataFrame:
     table["lat"] = raw[9]
     table["zagl"] = raw[11]
     for k, name in enumerate(names):
-        table[name] = raw[12 + k]
+        table[name] = raw[12 + k] * TDUMP_SCALE.get(name, 1.0)
     table.attrs = {
         "trajectories": int(count),
         "direction": direction,
@@ -125,4 +136,4 @@ def read_tdump(path: str | Path) -> pd.DataFrame:
     return table
 
 
-__all__ = ["TDUMP_COLUMNS", "read_tdump"]
+__all__ = ["TDUMP_COLUMNS", "TDUMP_SCALE", "read_tdump"]

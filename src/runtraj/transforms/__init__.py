@@ -6,7 +6,7 @@ share of the column's air, and a species lost on the way counts each row
 by the fraction that survives to the release. A transform multiplies the
 particles' ``weight`` column by that factor; a table without the column
 starts from 1. A stage multiplies what it makes from a row by the row's
-weight (PYSTILT's footprint stage multiplies ``foot``).
+weight (PYSTILT's footprint stage multiplies ``flux_sensitivity``).
 
 The built-ins are pydantic models whose fields are their keys, listed in
 a stage's settings in ``config.yaml`` (here PYSTILT's footprint stage)::
@@ -54,7 +54,7 @@ Two optional parts let a stage check a project before it runs: a
 ``check(releases, directory)`` method that returns what is wrong with the
 transform's inputs for those release ids, as ``(check, release id or
 None, message)`` tuples, and ``reads_zsfc = True`` for a transform that
-reads ``zsfc`` for a release above sea level.
+reads ``terrain_height`` for a release above sea level.
 """
 
 from __future__ import annotations

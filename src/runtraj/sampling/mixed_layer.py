@@ -139,7 +139,7 @@ def calc_pbl_height(
     met holds no subgrid orography, and FLEXPART leaves it off by default.
 
     On three 6-hour HRRR runs from Salt Lake City, ``"hysplit"``, kept at
-    least 150 m, has a median ratio of 0.999 to 1.000 to the ``mlht``
+    least 150 m, has a median ratio of 0.999 to 1.000 to the ``mixed_layer_height``
     HYSPLIT wrote with ``kmixd: 3``, and 73 to 94 % of rows are within 2 %.
     On a 24-hour FLEXPART 11 run on ERA5 model levels from Salt Lake City,
     ``"flexpart"`` matched the mixed layer FLEXPART found (Notes).
@@ -182,7 +182,7 @@ def calc_pbl_height(
         forecast, has no height from ``"hysplit"`` or ``"flexpart"``: a row
         at that time is NaN, and a row between it and a met time with the
         fluxes takes the height of the other time. (HYSPLIT refuses such
-        met, so there is no ``mlht`` of its own to compare.) A column where
+        met, so there is no ``mixed_layer_height`` of its own to compare.) A column where
         ``"flexpart"`` finds no top in the met's levels has none, where
         FLEXPART stops.
 
@@ -204,7 +204,7 @@ def calc_pbl_height(
     meters, most of all on pressure levels, whose first level above the
     ground can be only meters above HYSPLIT's lowest internal level. On two
     hours of ERA5 pressure levels over Salt Lake City in July, the height
-    from the Dataset had a median ratio of 0.91 to HYSPLIT's ``mlht``. From
+    from the Dataset had a median ratio of 0.91 to HYSPLIT's ``mixed_layer_height``. From
     the ARL file HYSPLIT read, the median ratio was 0.999, with 99 % of rows
     within 2 %. To compare with a HYSPLIT run, give the files it read.
 

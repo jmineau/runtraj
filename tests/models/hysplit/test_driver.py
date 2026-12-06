@@ -281,8 +281,15 @@ def test_read_particle_dat_parses_the_columns(tmp_path):
 
     df = read_particle_dat(dat, VARS)
     assert len(df) == 2
-    # HYSPLIT's codes indx, long, lati are the table's particle, lon, lat.
-    assert list(df.columns) == ["age", "particle", "lon", "lat", "zagl", "foot"]
+    # HYSPLIT's codes become the table's readable names.
+    assert list(df.columns) == [
+        "age",
+        "particle",
+        "lon",
+        "lat",
+        "zagl",
+        "flux_sensitivity",
+    ]
     assert df["particle"].iloc[0] == 1
     assert dat.exists()  # the worker removes the working directory, or keeps it
 
@@ -353,7 +360,7 @@ def test_read_particle_dat_reads_hysplits_minutes_as_seconds(tmp_path):
 
     df = read_particle_dat(dat, ["time", "indx", "long", "lati", "zagl", "samt"])
     assert df["age"].tolist() == [-60.0, -5400.0]
-    assert df["samt"].tolist() == [30.0, 120.0]
+    assert df["surface_layer_time"].tolist() == [30.0, 120.0]
 
 
 def test_read_particle_dat_of_an_empty_file_is_an_empty_table(tmp_path):
@@ -362,7 +369,14 @@ def test_read_particle_dat_of_an_empty_file_is_an_empty_table(tmp_path):
 
     df = read_particle_dat(dat, VARS)
     assert df.empty
-    assert list(df.columns) == ["age", "particle", "lon", "lat", "zagl", "foot"]
+    assert list(df.columns) == [
+        "age",
+        "particle",
+        "lon",
+        "lat",
+        "zagl",
+        "flux_sensitivity",
+    ]
 
 
 # ---------------------------------------------------------------------------
@@ -729,7 +743,7 @@ def test_a_run_with_zcfx_in_varsiwant_gives_a_zcfx_column(
         tmp_path / "run",
     )
 
-    assert run.result["zcfx"].eq(2.5).all()
+    assert run.result["convective_displacement"].eq(2.5).all()
     entries = setup_entries(_config(varsiwant=[*VARS, "zcfx"]))
     assert entries["varsiwant"][-1] == "zcfx"
 
@@ -1232,7 +1246,7 @@ def test_the_default_varsiwant_leaves_dswf_out_before_hysplit_5_2_0(
 ):
     columns = len(HYSPLIT_VARSIWANT) - 1
     run, entries = _default_run(tmp_path, point_release, monkeypatch, version, columns)
-    assert "dswf" not in run.result.columns
+    assert "downward_shortwave" not in run.result.columns
     assert "DSWF" not in entries["varsiwant"]
     assert entries["varsiwant"] == [
         name for name in HYSPLIT_VARSIWANT if name != "dswf"
@@ -1247,7 +1261,7 @@ def test_the_default_varsiwant_keeps_dswf_from_hysplit_5_2_0_and_with_no_version
     # An unreadable version leaves the default as it is: nothing says it is older.
     columns = len(HYSPLIT_VARSIWANT)
     run, entries = _default_run(tmp_path, point_release, monkeypatch, version, columns)
-    assert "dswf" in run.result.columns
+    assert "downward_shortwave" in run.result.columns
     assert entries["varsiwant"] == [_upper_dswf(v) for v in HYSPLIT_VARSIWANT]
     assert entries["ivmax"] == len(HYSPLIT_VARSIWANT)
 
@@ -1262,8 +1276,8 @@ def test_columns_are_the_default_varsiwant_the_build_writes(tmp_path, version, d
         make_hysplit_dir(build, version)
     columns = HysplitModel().columns(HysplitConfig(n_hours=-24, directory=build))
     assert columns[:5] == ("age", "particle", "lon", "lat", "zagl")
-    assert ("dswf" in columns) is dswf
-    assert "zsfc" in columns
+    assert ("downward_shortwave" in columns) is dswf
+    assert "terrain_height" in columns
 
 
 def test_the_version_is_asked_only_for_a_setting_that_needs_it(tmp_path, point_release):

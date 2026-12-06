@@ -109,8 +109,13 @@ def test_point_release(flexpart_checkout, era5, tmp_path):
     every_particle_every_hour(particles)
     # FLEXPART writes no met at the last output time (no gridded output).
     last = particles["age"] == OUTPUT_AGES[-1]
-    assert particles.loc[last, "mlht"].isna().all()
-    assert particles.loc[~last, ["zagl", "mlht", "dens", "pres"]].notna().all().all()
+    assert particles.loc[last, "mixed_layer_height"].isna().all()
+    assert (
+        particles.loc[~last, ["zagl", "mixed_layer_height", "density", "pressure"]]
+        .notna()
+        .all()
+        .all()
+    )
     # At midday the particles mix through the boundary layer within an hour
     # (on GFS, where FLEXPART derives no turbulence, they stayed near 8 m).
     first = particles[particles["age"] == -3600]

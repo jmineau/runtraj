@@ -83,16 +83,19 @@ class CountStage(Stage[CountConfig]):
         """
         List the releases south of the equator, which this stage pretends it cannot count.
 
-        It pretends to read ``zsfc`` for a release above sea level too, and
+        It pretends to read ``terrain_height`` for a release above sea level too, and
         lists those when the transport model's *columns* lack it.
         """
         south = releases[releases["latitude"] < 0].drop_duplicates("release")
         found = [
             ("count", str(rid), "is south of the equator") for rid in south["release"]
         ]
-        if "zsfc" not in columns:
+        if "terrain_height" not in columns:
             msl = releases[releases["altitude_ref"] == "msl"]["release"].unique()
-            found += [("count_zsfc", str(rid), "needs zsfc") for rid in msl]
+            found += [
+                ("count_terrain_height", str(rid), "needs terrain_height")
+                for rid in msl
+            ]
         return found
 
     def run(self, config: CountConfig, sim: Simulation, path: Path | UPath) -> None:

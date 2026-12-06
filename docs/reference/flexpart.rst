@@ -42,8 +42,8 @@ The particles
 :func:`runtraj.models.flexpart.read_partoutput` reads FLEXPART's
 ``partoutput_*.nc`` files into the particle table (:doc:`particles`), and
 reads a run made outside runtraj too. Beside ``lon``, ``lat`` and ``zagl``,
-the table has FLEXPART's values at each particle under the names HYSPLIT's
-have:
+the table has FLEXPART's values at each particle under the same readable
+names as HYSPLIT's:
 
 .. list-table::
    :header-rows: 1
@@ -52,27 +52,28 @@ have:
      - FLEXPART's name
      - Unit
      - What it is
-   * - ``mlht``
+   * - ``mixed_layer_height``
      - ``hmix``
      - m
      - Height of the mixed layer above ground.
-   * - ``dens``
+   * - ``density``
      - ``rho``
      - kg m\ :sup:`-3`
      - Air density.
-   * - ``pres``
+   * - ``pressure``
      - ``prs``
      - hPa
      - Pressure (FLEXPART writes Pa).
-   * - ``temz``
+   * - ``temperature``
      - ``T``
      - K
-     - Air temperature at the particle (HYSPLIT's ``temz``).
-   * - ``sphu``
+     - Air temperature at the particle. HYSPLIT 5.3.0 and later write the
+       virtual temperature under this name (:doc:`particles`).
+   * - ``specific_humidity``
      - ``sh``
      - kg kg\ :sup:`-1`
      - Specific humidity.
-   * - ``zsfc``
+   * - ``terrain_height``
      - ``to``
      - m
      - Height of the terrain above sea level.
@@ -90,10 +91,10 @@ Three things differ from a HYSPLIT table:
   output FLEXPART writes the positions there but none of the values it
   interpolates from the met. The eta build writes no height there either,
   so ``zagl`` is NaN in a run's last rows.
-- **In a run on GFS made outside runtraj,** ``pres`` **and** ``dens``
+- **In a run on GFS made outside runtraj,** ``pressure`` **and** ``density``
   **near the ground are those of the lowest pressure level above the
   terrain.** At a site at 1767 m where
-  GFS's surface pressure was 817 hPa, FLEXPART's ``pres`` at the ground was
+  GFS's surface pressure was 817 hPa, FLEXPART's ``pressure`` at the ground was
   about 792 hPa.
 
 API

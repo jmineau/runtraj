@@ -75,16 +75,16 @@ def read_internal_grid(workdir: str | Path) -> tuple[int, float, float, float] |
 
 #: The particle table's columns that HYSPLIT writes in minutes and
 #: :func:`read_particle_dat` reads as seconds: ``age`` (HYSPLIT's ``time``)
-#: and ``samt``, the time spent in the surface layer.
-MINUTE_COLUMNS = ("age", "samt")
+#: and ``surface_layer_time`` (HYSPLIT's ``samt``).
+MINUTE_COLUMNS = ("age", "surface_layer_time")
 
 
 def read_particle_dat(path: str | Path, columns: Sequence[str]) -> pd.DataFrame:
     """
     Read HYSPLIT's particle file as a particle table.
 
-    The ``varsiwant`` codes ``indx``, ``time``, ``long``, and ``lati``
-    become the particle table's ``particle``, ``age``, ``lon``, and ``lat``
+    Each ``varsiwant`` code becomes its readable name, ``indx`` the
+    particle table's ``particle`` and ``pres`` its ``pressure``
     (:data:`~runtraj.models.hysplit.config.PARTICLE_COLUMNS`). HYSPLIT writes ``time`` and ``samt`` in
     minutes; they are read as seconds (``MINUTE_COLUMNS``), the particle
     table's one time unit.
@@ -109,7 +109,7 @@ def read_particle_dat(path: str | Path, columns: Sequence[str]) -> pd.DataFrame:
         If the file has a different number of columns.
     """
     path = Path(path)
-    names = [PARTICLE_COLUMNS.get(name, name) for name in columns]
+    names = [PARTICLE_COLUMNS[name] for name in columns]
     # pandas' C reader splits HYSPLIT's variable-width spacing and reads a
     # day's file three times faster than numpy.loadtxt, with the same values.
     # The first line is the release location, not a header.

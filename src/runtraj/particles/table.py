@@ -97,7 +97,7 @@ def check_particles(particles: pd.DataFrame, need: Iterable[str] = ()) -> None:
     particles : pandas.DataFrame
         A particle table, such as a transport model returns.
     need : iterable of str, optional
-        Other columns the next step reads, such as ``("foot",)``.
+        Other columns the next step reads, such as ``("flux_sensitivity",)``.
 
     Raises
     ------
@@ -203,32 +203,6 @@ OLD_FILE = (
 )
 
 
-#: The message for a stored file whose ``temp`` is not the lowest-level temperature.
-OLD_TEMP = (
-    "{what} holds the air temperature at the particle or trajectory as "
-    "``temp``, as files were written before it was named ``temz`` (``temp`` "
-    "is the lowest model level), and is not read. Delete it and run again to make it with "
-    "the current names: its settings folder is the same, so the simulation "
-    "counts as unfinished once the file is gone."
-)
-
-
-def check_temp_name(
-    names: Iterable[str], meta: Mapping[bytes, bytes], what: str
-) -> None:
-    """
-    Refuse a FLEXPART particle file that names the particle's temperature ``temp``.
-
-    Files written before ``temz`` hold it as ``temp``, where a HYSPLIT file's
-    ``temp`` is the lowest model level: reading one as the other would be
-    wrong without a sign. A FLEXPART file has no other ``temp`` than that.
-    """
-    if "temp" not in names or b"runtraj:settings" not in meta:
-        return
-    if json.loads(meta[b"runtraj:settings"]).get("model", {}).get("name") == "flexpart":
-        raise ValueError(OLD_TEMP.format(what=what))
-
-
 def read_particles(
     path: str | Path | UPath, columns: list[str] | None = None
 ) -> pd.DataFrame:
@@ -274,7 +248,6 @@ def read_particles(
         pf = pq.ParquetFile(source)
         stored = pf.schema_arrow.names
         meta = pf.schema_arrow.metadata or {}
-        check_temp_name(stored, meta, f"The file {path}")
         # The output directory adds a ``release`` column for scans of the
         # whole tree. One file is one release, so it is not read here.
         wanted = [c for c in (stored if columns is None else columns) if c != "release"]
@@ -454,7 +427,7 @@ def needs_height_to_match(
     HYSPLIT's release rows match them by height when every point has its
     own altitude and the run wrote no release (``t = 0``) rows
     (:func:`runtraj.models.hysplit.releases.release_rows`); for a
-    release above sea level that height is ``zagl + zsfc``. Points that share
+    release above sea level that height is ``zagl + terrain_height``. Points that share
     an altitude are matched by position, and so are points more than
     ``1000 m`` apart, which position tells apart reliably. This is the one
     case left: every altitude differs and two points are closer than that.
@@ -540,7 +513,7 @@ def add_release_heights(
         holds each particle of *particles* once, and may hold particles
         released but not in *particles*. Used for a column always, and for
         a multipoint release when the particles have no row at ``age = 0``,
-        or their heights above sea level cannot be known without ``zsfc``.
+        or their heights above sea level cannot be known without ``terrain_height``.
         It returns ``None`` when it does not know, as
         :meth:`runtraj.models.TransportModel.release_rows` does by default.
 
@@ -550,7 +523,7 @@ def add_release_heights(
         If the particles have no release rows and *release_rows* is not
         given or returns ``None``, *release_rows* returns a table without its columns or
         without each particle once, or a release row's height is needed and
-        cannot be known (``zsfc`` missing for a release above sea level).
+        cannot be known (``terrain_height`` missing for a release above sea level).
     """
     if not isinstance(release, ColumnRelease | MultiPointRelease):
         return particles
@@ -593,7 +566,7 @@ def _started(
         if not rows["height"].isna().any():
             return rows
     # No row at age = 0, or heights a release above sea level cannot have
-    # without zsfc: the model's own release rows may know them.
+    # without terrain_height: the model's own release rows may know them.
     if release_rows is not None:
         given = release_rows(p, release)
         if given is not None:
@@ -633,8 +606,8 @@ def _height(rows: pd.DataFrame, release: Release) -> np.ndarray | float:
         return np.nan
     if release.altitude_ref == "agl":
         return rows["zagl"].to_numpy(dtype=float)
-    if "zsfc" in rows.columns:
-        return (rows["zagl"] + rows["zsfc"]).to_numpy(dtype=float)
+    if "terrain_height" in rows.columns:
+        return (rows["zagl"] + rows["terrain_height"]).to_numpy(dtype=float)
     return np.nan
 
 
@@ -644,7 +617,7 @@ def _column_heights(started: pd.DataFrame, release: ColumnRelease) -> np.ndarray
     if np.isnan(height).any():
         raise ValueError(
             f"Column release {release.id} is above sea level and its release "
-            "rows have no zsfc, so the slab each particle started in is not "
+            "rows have no terrain_height, so the slab each particle started in is not "
             "known."
         )
     n_slabs = len(started)
@@ -677,7 +650,7 @@ def _multipoint_heights(
         if np.isnan(height).any():
             raise ValueError(
                 f"Multipoint release {release.id} has points at one location "
-                "and is above sea level, and its release rows have no zsfc, so "
+                "and is above sea level, and its release rows have no terrain_height, so "
                 "the point each particle started at is not known."
             )
         dz = np.where(nearest, np.abs(height[:, None] - alts[None, :]), np.inf)

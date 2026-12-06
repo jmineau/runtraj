@@ -186,7 +186,7 @@ class Stage(ABC, Generic[C]):
         ``project.check()`` and ``runtraj check`` call it for each variant
         that uses the stage, once for variants with the same settings and
         *columns*. A stage that needs a particle column the transport model
-        will not write, such as ``zsfc`` for a release above sea level,
+        will not write, such as ``terrain_height`` for a release above sea level,
         says so here. Nothing here.
 
         Parameters

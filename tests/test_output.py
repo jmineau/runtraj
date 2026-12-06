@@ -172,7 +172,7 @@ def test_a_folder_of_float32_and_float64_files_reads_as_float64(
     out = Output(tmp_path / "output")
     small, big = release_at(hour=6), release_at(hour=18)
     narrow = fake_particles(small, n=10).astype(
-        {c: "float32" for c in ("lon", "lat", "zagl", "foot")}
+        {c: "float32" for c in ("lon", "lat", "zagl", "flux_sensitivity")}
     )
     wide = fake_particles(big, n=10)
     out.write_result(VARIANT, small, narrow, [])
@@ -181,10 +181,11 @@ def test_a_folder_of_float32_and_float64_files_reads_as_float64(
 
     table = out.table("particles", VARIANT, release_ids=order).to_pandas()
 
-    assert (table[["lon", "lat", "zagl", "foot"]].dtypes == "float64").all()
+    assert (table[["lon", "lat", "zagl", "flux_sensitivity"]].dtypes == "float64").all()
     path = out.path("particles", VARIANT, small.id)
     assert (
-        read_particles(path)[["lon", "lat", "zagl", "foot"]].dtypes == "float64"
+        read_particles(path)[["lon", "lat", "zagl", "flux_sensitivity"]].dtypes
+        == "float64"
     ).all()
     # The float64 file's values are not cast down on the way.
     got = table[table["release"] == str(big.id)]["lon"].to_numpy()
@@ -229,23 +230,6 @@ def test_a_scan_of_old_and_new_files_names_an_old_one(tmp_path, old_first):
     with pytest.raises(ValueError, match=OLD) as error:
         out.table("particles", VARIANT)
     assert str(old) in str(error.value)
-
-
-def test_a_scan_of_flexpart_particles_with_temp_is_refused(tmp_path):
-    import json
-
-    import pyarrow as pa
-    import pyarrow.parquet as pq
-
-    out = Output(tmp_path / "output")
-    path = write_one(out)
-    table = pq.read_table(path)
-    meta = dict(table.schema.metadata)
-    meta[b"runtraj:settings"] = json.dumps({"model": {"name": "flexpart"}}).encode()
-    table = table.append_column("temp", pa.array([270.0] * table.num_rows))
-    pq.write_table(table.replace_schema_metadata(meta), path)
-    with pytest.raises(ValueError, match="before it was named ``temz``"):
-        out.table("particles", VARIANT)
 
 
 # ---------------------------------------------------------------------------

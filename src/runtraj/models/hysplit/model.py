@@ -103,23 +103,22 @@ class HysplitModel(TransportModel[HysplitConfig]):
         """
         Return the particle columns a run with *config* writes: its ``varsiwant``, by the particle table's names.
 
-        ``indx``, ``time``, ``long`` and ``lati`` become ``particle``,
-        ``age``, ``lon`` and ``lat``
-        (:data:`~runtraj.models.hysplit.config.PARTICLE_COLUMNS`); the others
-        keep HYSPLIT's names. The default ``varsiwant`` leaves ``dswf`` out on
+        Each code becomes its readable name
+        (:data:`~runtraj.models.hysplit.config.PARTICLE_COLUMNS`): ``indx``
+        is ``particle``, ``zsfc`` is ``terrain_height``. The default ``varsiwant`` leaves ``dswf`` out on
         a ``hycs_std`` before 5.2.0, as the run does.
 
         Examples
         --------
         >>> names = ["time", "indx", "long", "lati", "zagl", "zsfc"]
         >>> HysplitModel().columns(HysplitConfig(n_hours=-24, varsiwant=names))
-        ('age', 'particle', 'lon', 'lat', 'zagl', 'zsfc')
+        ('age', 'particle', 'lon', 'lat', 'zagl', 'terrain_height')
         """
         with contextlib.suppress(
             FileNotFoundError
         ):  # no hycs_std here: the list as set
             config = without_unfilled_dswf(config, lambda: self.version(config))
-        return tuple(PARTICLE_COLUMNS.get(name, name) for name in config.varsiwant)
+        return tuple(PARTICLE_COLUMNS[name] for name in config.varsiwant)
 
     def result_files(self, config: HysplitConfig) -> tuple[str, ...]:
         """

@@ -27,7 +27,7 @@ if TYPE_CHECKING:
 # Units a CF file gives a vertical coordinate, by the particle column it can
 # be matched to: that column's unit, and each CF unit as a multiple of it.
 _LEVEL_UNITS: dict[str, tuple[str, dict[str, float]]] = {
-    "pres": (
+    "pressure": (
         "hPa",
         {
             **dict.fromkeys(("pa", "pascal", "pascals"), 0.01),
@@ -53,7 +53,7 @@ def _level_scale(field: xr.DataArray, dim: str, coordinate: str) -> float:
     """
     Return what multiplies a particle's *coordinate* to give it in the units of the field's levels.
 
-    ``pres`` is in hPa and ``zagl`` in m. A level coordinate without a
+    ``pressure`` is in hPa and ``zagl`` in m. A level coordinate without a
     ``units`` attribute, or a *coordinate* of another column, is taken to
     be in the particles' units already (1). Units that cannot be matched
     to the particles' raise ``ValueError``.
@@ -101,16 +101,16 @@ def _check_times(field: xr.DataArray, times: np.ndarray) -> None:
 
 
 def _temperature(particles: pd.DataFrame) -> np.ndarray:
-    """Return the air temperature at each row, in K: ``temz``, else from ``pres`` and ``dens``."""
-    if "temz" in particles.columns:
-        return particles["temz"].to_numpy(dtype=float)
-    if {"pres", "dens"} <= set(particles.columns):
+    """Return the air temperature at each row, in K: ``temperature``, else from ``pressure`` and ``density``."""
+    if "temperature" in particles.columns:
+        return particles["temperature"].to_numpy(dtype=float)
+    if {"pressure", "density"} <= set(particles.columns):
         from arlmet.vertical import R_D
 
-        pres = particles["pres"].to_numpy(dtype=float) * 100.0
-        return pres / (particles["dens"].to_numpy(dtype=float) * R_D)
+        pres = particles["pressure"].to_numpy(dtype=float) * 100.0
+        return pres / (particles["density"].to_numpy(dtype=float) * R_D)
     raise ValueError(
-        "Particle DataFrame has neither 'temz' nor 'pres' and 'dens', one of "
+        "Particle DataFrame has neither 'temperature' nor 'pressure' and 'density', one of "
         "which oxidation needs for the temperature."
     )
 
@@ -154,13 +154,13 @@ class Oxidation(BaseModel):
 
     Notes
     -----
-    The temperature is the particles' ``temz`` column when they have it.
-    Otherwise it is :math:`p / (\rho R_d)` from ``pres`` and ``dens``, which
+    The temperature is the particles' ``temperature`` column when they have it.
+    Otherwise it is :math:`p / (\rho R_d)` from ``pressure`` and ``density``, which
     are in HYSPLIT's default ``varsiwant``, so particles already run need no
     rerun. That is the virtual temperature, above the temperature by about
     :math:`0.6 \, q T` in moist air. On a HYSPLIT run from Salt Lake City
     in January (HRRR, 72,000 rows) it was 0.5 to 0.9 K above HYSPLIT's
-    ``temz`` (5th to 95th percentile), about 2 % in a rate with
+    ``temperature`` (5th to 95th percentile), about 2 % in a rate with
     ``e_over_r`` of 1775 K. Add ``temz`` to HYSPLIT's ``varsiwant`` when that matters.
 
     A field with a ``time`` dimension is matched to each row's nearest
@@ -170,10 +170,10 @@ class Oxidation(BaseModel):
 
     The field's levels are read in their own units. A vertical coordinate
     whose ``units`` attribute is Pa, hPa, mb or the like is converted to the
-    particles' ``pres`` (hPa), and one in m or km to ``zagl`` (m). Levels in
+    particles' ``pressure`` (hPa), and one in m or km to ``zagl`` (m). Levels in
     other units are an error, since they cannot be matched to the particles'
     column. Levels with no ``units`` attribute are taken to be in the
-    particles' units already, hPa for ``pres``.
+    particles' units already, hPa for ``pressure``.
 
     Examples
     --------
@@ -187,7 +187,7 @@ class Oxidation(BaseModel):
     ...         "age": [-86400.0, -172800.0],
     ...         "lon": [-112.0, -113.0],
     ...         "lat": [40.0, 40.0],
-    ...         "temz": [280.0, 280.0],
+    ...         "temperature": [280.0, 280.0],
     ...     }
     ... )
     >>> ch4 = Oxidation(a=2.45e-12, e_over_r=1775, oxidant=1e6)
@@ -229,10 +229,10 @@ class Oxidation(BaseModel):
         ),
     )
     coordinate: str = Field(
-        "pres",
+        "pressure",
         description=(
             "Particle column matched to the field's vertical dimension: "
-            "``pres`` (hPa) by default, or ``zagl`` (m above ground). The "
+            "``pressure`` (hPa) by default, or ``zagl`` (m above ground). The "
             "field's levels may be in any equivalent unit, named by their "
             "``units`` attribute; without one they must be in the column's."
         ),

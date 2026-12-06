@@ -139,7 +139,7 @@ def test_run_particles_goes_through_the_model_the_settings_name(
                     "lon": [-111.9],
                     "lat": [40.7],
                     "zagl": [10.0],
-                    "foot": [1e-5],
+                    "flux_sensitivity": [1e-5],
                 }
             )
             return ModelRun(result=particles, met_files=[tmp_path / "met_file"])

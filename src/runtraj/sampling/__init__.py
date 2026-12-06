@@ -11,8 +11,8 @@ mole fraction where each particle ends, or a surface flux under each
 particle. Units are not converted.
 
 :func:`sample_met` reads met at particle positions as HYSPLIT does, for
-the columns HYSPLIT writes from the met (``mlht``, ``dens``, ``pres``,
-``zsfc``), which a transport model that writes only positions leaves out.
+the columns HYSPLIT writes from the met (``mixed_layer_height``, ``density``, ``pressure``,
+``terrain_height``), which a transport model that writes only positions leaves out.
 :func:`calc_pbl_height` finds the mixed-layer height from the met, as the
 transport model of the run did (HYSPLIT's ``kmixd``, or FLEXPART's
 method). Both read ARL files, or met in another

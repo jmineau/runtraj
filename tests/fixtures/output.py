@@ -46,7 +46,7 @@ def fake_particles(release: PointRelease, n: int = 50) -> pd.DataFrame:
             "lon": -111.85 + rng.normal(0, 0.1, len(time)),
             "lat": 40.77 + rng.normal(0, 0.1, len(time)),
             "zagl": rng.uniform(0, 500, len(time)),
-            "foot": rng.uniform(0, 0.1, len(time)),
+            "flux_sensitivity": rng.uniform(0, 0.1, len(time)),
         }
     )
     data["time"] = pd.Timestamp(release.time) + pd.to_timedelta(data["age"], unit="s")

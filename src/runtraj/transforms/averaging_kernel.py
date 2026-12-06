@@ -50,7 +50,7 @@ def ak_weights(
         Kernel value at each level.
     coordinate : str, default "release_height"
         Particle column to interpolate on: ``release_height`` (release height, m) or
-        ``pres`` (hPa).
+        ``pressure`` (hPa).
 
     Returns
     -------
@@ -61,7 +61,7 @@ def ak_weights(
         raise ValueError(
             f"Particle DataFrame has no column {coordinate!r}. "
             "Assign release heights ('release_height') before applying an averaging kernel, "
-            "or pass coordinate='pres' for pressure-based interpolation."
+            "or pass coordinate='pressure' for pressure-based interpolation."
         )
     lv = np.asarray(levels, dtype=float)
     va = np.asarray(values, dtype=float)
@@ -181,7 +181,7 @@ class AveragingKernel(BaseModel):
     an error.
 
     ``levels`` are release heights above ground in meters by default. Set
-    ``coordinate: pres`` for a kernel on pressure levels in hPa. Fold any
+    ``coordinate: pressure`` for a kernel on pressure levels in hPa. Fold any
     instrument-specific factor, such as TCCON's wet-air scaling, into the
     values. The kernel weight is added as an ``ak_weight`` column.
     """
@@ -207,7 +207,7 @@ class AveragingKernel(BaseModel):
     )
     coordinate: str = Field(
         default="release_height",
-        description="Particle column the levels refer to: ``release_height`` (release height) or ``pres``.",
+        description="Particle column the levels refer to: ``release_height`` (release height) or ``pressure``.",
     )
 
     @model_validator(mode="after")

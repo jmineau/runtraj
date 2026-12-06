@@ -90,12 +90,12 @@ def _particles() -> pd.DataFrame:
             "lon": [-113.9, -113.5],
             "lat": [39.7, 39.6],
             "zagl": [10.0, 20.0],
-            "foot": [1e-5, 2e-5],
-            "dens": [1.2, 1.2],
-            "samt": [1.0, 1.0],
-            "sigw": [0.1, 0.1],
-            "tlgr": [10.0, 10.0],
-            "mlht": [500.0, 500.0],
+            "flux_sensitivity": [1e-5, 2e-5],
+            "density": [1.2, 1.2],
+            "surface_layer_time": [1.0, 1.0],
+            "vertical_wind_std": [0.1, 0.1],
+            "lagrangian_timescale": [10.0, 10.0],
+            "mixed_layer_height": [500.0, 500.0],
         }
     )
 

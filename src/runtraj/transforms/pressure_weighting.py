@@ -51,9 +51,9 @@ def particle_pwf(
     Parameters
     ----------
     particles : pandas.DataFrame
-        One simulation's particle table, with ``particle``, ``pres`` (hPa), and ``zagl`` (m), and
+        One simulation's particle table, with ``particle``, ``pressure`` (hPa), and ``zagl`` (m), and
         optionally ``release_height``, the release height (m). Without ``release_height`` the
-        first-step height is used. An MSL release also needs ``zsfc``, the
+        first-step height is used. An MSL release also needs ``terrain_height``, the
         terrain height (m above sea level).
     surface_pressure : float, optional
         Surface pressure in hPa, such as a satellite retrieval's. It closes
@@ -63,7 +63,7 @@ def particle_pwf(
         the lowest release height.
     altitude_ref : {"agl", "msl"}, default "agl"
         Vertical reference of the release heights, ``release.altitude_ref``.
-        With ``"msl"`` the fit is made against ``zagl + zsfc`` so that it can
+        With ``"msl"`` the fit is made against ``zagl + terrain_height`` so that it can
         be evaluated at the release heights, and the ground closing the
         bottom slab is the terrain under the lowest release height.
 
@@ -78,31 +78,31 @@ def particle_pwf(
         ``(p_sfc - p_top) / p_sfc``. The rest lies above the column top,
         where surface fluxes do not reach the release.
     """
-    for col in ("pres", "zagl"):
+    for col in ("pressure", "zagl"):
         if col not in particles.columns:
             raise ValueError(
                 f"Pressure weighting requires the {col!r} particle variable; "
                 "run the transport model with it (HYSPLIT: add it to varsiwant)."
             )
-    pres = release_coordinate(particles, "pres")
+    pres = release_coordinate(particles, "pressure")
     zagl = release_coordinate(particles, "zagl")
     missing = int((pres.isna() | zagl.isna()).sum())
     if missing:
         raise ValueError(
-            f"Pressure weighting reads each particle's first pres and zagl, and "
+            f"Pressure weighting reads each particle's first pressure and zagl, and "
             f"{missing} of {len(pres)} particles have none there."
         )
 
     # Particle heights in the release's own vertical reference, so the fit
     # can be evaluated at the release heights.
     if altitude_ref == "msl":
-        if "zsfc" not in particles.columns:
+        if "terrain_height" not in particles.columns:
             raise ValueError(
                 "Pressure weighting for a release with altitude_ref='msl' "
-                "requires the 'zsfc' particle variable; run the transport model "
-                "with it (HYSPLIT: add it to varsiwant)."
+                "requires the 'terrain_height' particle variable; run the transport model "
+                "with it (HYSPLIT: add zsfc to varsiwant)."
             )
-        zsfc = release_coordinate(particles, "zsfc")
+        zsfc = release_coordinate(particles, "terrain_height")
         z_fit = zagl + zsfc
     else:
         zsfc = None
@@ -170,14 +170,14 @@ class PressureWeighting(BaseModel):
     number of particles, so a mean over the particles, as a stage takes,
     does not change with the number of particles. The particles of a multipoint release share their point's
     weight evenly. Adds ``xpres`` (release pressure, hPa) and ``pwf``
-    columns. Requires ``pres`` and ``zagl`` among the particle variables (both
-    in HYSPLIT's default ``varsiwant``), and ``zsfc`` for a release with
+    columns. Requires ``pressure`` and ``zagl`` among the particle variables (both
+    in HYSPLIT's default ``varsiwant``), and ``terrain_height`` for a release with
     ``altitude_ref="msl"``.
     """
 
     model_config = ConfigDict(frozen=True)
 
-    #: It reads ``zsfc`` for a release above sea level, so a stage's check
+    #: It reads ``terrain_height`` for a release above sea level, so a stage's check
     #: can say when the transport model does not write it.
     reads_zsfc: ClassVar[bool] = True
 

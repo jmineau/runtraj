@@ -69,7 +69,7 @@ def _particles(release) -> pd.DataFrame:
             "lon": [-111.9],
             "lat": [40.7],
             "zagl": [10.0],
-            "foot": [1e-5],
+            "flux_sensitivity": [1e-5],
         }
     )
     data["time"] = pd.Timestamp(release.time) + pd.to_timedelta(data["age"], unit="s")

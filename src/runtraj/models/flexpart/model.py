@@ -46,7 +46,7 @@ class FlexpartModel(TransportModel[FlexpartConfig]):
     input files into the workdir (:func:`~runtraj.models.flexpart.inputs.write_inputs`),
     runs the checkout's executable there, and reads its particle output
     (:func:`~runtraj.models.flexpart.read_partoutput`). The particles
-    carry FLEXPART's ``mlht`` and ``dens`` at each particle, for a stage to
+    carry FLEXPART's mixed-layer height and density at each particle, for a stage to
     read. Its met config's :meth:`~runtraj.models.flexpart.FlexpartMetConfig.open`
     opens a run's ERA5 files for :mod:`runtraj.sampling`, to read other met
     at the particles.
@@ -64,7 +64,7 @@ class FlexpartModel(TransportModel[FlexpartConfig]):
 
         The fields runtraj turns on in ``PARTOPTIONS``, by the particle
         table's names (:data:`~runtraj.models.flexpart.PARTICLE_COLUMNS`),
-        ``zsfc`` among them.
+        ``terrain_height`` among them.
 
         Examples
         --------
@@ -72,8 +72,8 @@ class FlexpartModel(TransportModel[FlexpartConfig]):
         >>> FlexpartModel().columns(
         ...     FlexpartConfig(n_hours=-24)
         ... )  # doctest: +NORMALIZE_WHITESPACE
-        ('particle', 'age', 'lon', 'lat', 'zagl', 'mlht', 'dens', 'pres', 'temz',
-         'sphu', 'zsfc')
+        ('particle', 'age', 'lon', 'lat', 'zagl', 'mixed_layer_height', 'density',
+         'pressure', 'temperature', 'specific_humidity', 'terrain_height')
         """
         return ("particle", "age", *PARTICLE_COLUMNS.values())
 

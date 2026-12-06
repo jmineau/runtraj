@@ -58,7 +58,7 @@ def check_project(project: Project) -> pd.DataFrame:
             *_met_checks(variant, rows),
             *_release_checks(variant, rows),
             *_stage_checks(variant, rows, project, configs),
-            *_zsfc_checks(variant, rows),
+            *_terrain_height_checks(variant, rows),
         )
         for key, make in checks:
             if key not in made:
@@ -208,15 +208,15 @@ def _columns(variant: Variant) -> tuple[str, ...]:
     return tuple(get_model(variant.model).columns(variant.transport))
 
 
-def _zsfc_checks(variant: Variant, rows: pd.DataFrame) -> Iterator[_Check]:
+def _terrain_height_checks(variant: Variant, rows: pd.DataFrame) -> Iterator[_Check]:
     """
-    Yield the missing ``zsfc`` of a variant with multipoint releases above sea level that need it.
+    Yield the missing ``terrain_height`` of a variant with multipoint releases above sea level that need it.
 
-    The run reads ``zsfc`` to match the release heights of a multipoint
+    The run reads ``terrain_height`` to match the release heights of a multipoint
     release's particles when its points are close together at different
-    altitudes. A stage that reads ``zsfc`` says so in its own check.
+    altitudes. A stage that reads ``terrain_height`` says so in its own check.
     """
-    if variant.result != "particles" or "zsfc" in _columns(variant):
+    if variant.result != "particles" or "terrain_height" in _columns(variant):
         return
     above_sea_level = rows[rows["altitude_ref"] == "msl"]
     n_by_height = sum(
@@ -233,14 +233,14 @@ def _zsfc_checks(variant: Variant, rows: pd.DataFrame) -> Iterator[_Check]:
         else f"{n_by_height} multipoint releases above sea level have their"
     )
     message = (
-        f"The transport model {variant.model} is not asked for zsfc, the terrain "
-        f"height, and {releases} points less than 1 km apart at different "
+        f"The transport model {variant.model} is not asked for terrain_height, "
+        f"the terrain height, and {releases} points less than 1 km apart at different "
         "altitudes, so the release heights of the particles are matched by "
-        "position and can come out wrong. Ask the transport model for zsfc in "
+        "position and can come out wrong. Ask the transport model for it in "
         "config.yaml. That changes the settings folder, so the particles are "
         "made again"
     )
-    yield ("zsfc", message), lambda: [("zsfc", None, message)]
+    yield ("terrain_height", message), lambda: [("terrain_height", None, message)]
 
 
 __all__ = ["CHECK_COLUMNS", "check_project"]

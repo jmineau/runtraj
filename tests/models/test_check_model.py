@@ -101,7 +101,7 @@ class _PromisesZsfc(ToyModel):
     """Promises a column its run does not write."""
 
     def columns(self, config):
-        return (*super().columns(config), "zsfc")
+        return (*super().columns(config), "terrain_height")
 
 
 @pytest.mark.parametrize(
@@ -111,7 +111,7 @@ class _PromisesZsfc(ToyModel):
         (_TooLong, RELEASES[0], AssertionError, "within n_hours"),
         (_NoReleaseRows, RELEASES[1], SimulationError, "no row at age = 0"),
         (_NoLon, RELEASES[0], AssertionError, "lon"),
-        (_PromisesZsfc, RELEASES[0], AssertionError, r"promises \['zsfc'\]"),
+        (_PromisesZsfc, RELEASES[0], AssertionError, r"promises \['terrain_height'\]"),
     ],
 )
 def test_a_run_that_breaks_a_promise_fails(model, release, error, message):

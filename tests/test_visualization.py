@@ -65,7 +65,7 @@ def minimal_trajectories(point_release):
             "lon": [-111.85, -111.90, -111.95],
             "lat": [40.77, 40.75, 40.73],
             "zagl": [100.0, 200.0, 300.0],
-            "foot": [0.1, 0.2, 0.3],
+            "flux_sensitivity": [0.1, 0.2, 0.3],
         }
     )
     return data
@@ -220,14 +220,14 @@ def test_trajectories_map_color_by_zagl(minimal_trajectories):
 
 
 def test_trajectories_map_color_by_foot(minimal_trajectories):
-    ax = minimal_trajectories.runtraj.plot.map(color_by="foot")
+    ax = minimal_trajectories.runtraj.plot.map(color_by="flux_sensitivity")
     assert ax is not None
 
 
 def test_trajectories_map_colors_by_any_numeric_column(minimal_trajectories):
-    particles = minimal_trajectories.assign(pres=[850.0, 860.0, 870.0])
-    ax = particles.runtraj.plot.map(color_by="pres")
-    assert ax.figure.axes[-1].get_ylabel() == "pres"
+    particles = minimal_trajectories.assign(pressure=[850.0, 860.0, 870.0])
+    ax = particles.runtraj.plot.map(color_by="pressure")
+    assert ax.figure.axes[-1].get_ylabel() == "pressure"
 
 
 def test_trajectories_map_invalid_color_by_raises(minimal_trajectories):

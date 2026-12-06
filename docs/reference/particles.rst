@@ -80,64 +80,149 @@ its number, in the order FLEXPART released them (:doc:`flexpart`).
 Columns the model adds
 ----------------------
 
-HYSPLIT writes the variables in ``varsiwant`` under HYSPLIT's lowercase
-four-letter names, except ``indx``, ``time``, ``long``, and ``lati``, which
-become the columns above. The allowed names are listed under ``varsiwant`` in
-:doc:`configuration`; the config refuses any other name when it is read.
-Some of them:
+HYSPLIT writes the variables in ``varsiwant``, which takes HYSPLIT's
+lowercase four-letter codes; each becomes a column under a readable name
+(:data:`runtraj.models.hysplit.config.PARTICLE_COLUMNS`). ``indx``,
+``time``, ``long``, ``lati`` and ``zagl`` are the columns above. The config
+refuses any other code when it is read. The name says the quantity, and
+where it is taken when that is not at the particle:
 
 .. list-table::
    :header-rows: 1
-   :widths: 14 22 64
+   :widths: 24 10 16 50
 
    * - Column
+     - HYSPLIT
      - Units
      - Meaning
-   * - ``foot``
-     - ppm per (µmol m⁻² s⁻¹)
-     - The particle's sensitivity to surface fluxes accumulated over the
-       output step, which HYSPLIT computes with ``ICHEM=8`` and its
-       ``veght`` (Lin et al., 2003).
-   * - ``mlht``
-     - m
-     - Mixed-layer height above ground.
-   * - ``dens``
-     - kg m⁻³
-     - Air density.
-   * - ``temp``
-     - K
-     - Air temperature at the lowest model level under the particle, the
-       same for every particle over one place.
-   * - ``temz``
-     - K
-     - Air temperature at the particle. FLEXPART's table has this one and
-       not ``temp``.
-   * - ``samt``
-     - s
-     - Time the particle spent in the surface layer during the step.
-       HYSPLIT writes it in minutes; runtraj reads it as seconds, as it
-       does ``age``.
-   * - ``sigw``
+   * - ``vertical_wind_std``
+     - ``sigw``
      - m s⁻¹
-     - Standard deviation of the vertical wind.
-   * - ``tlgr``
+     - Standard deviation of the vertical wind at the particle.
+   * - ``lagrangian_timescale``
+     - ``tlgr``
      - s
-     - Lagrangian time scale.
-   * - ``pres``
-     - hPa
-     - Pressure.
-   * - ``zsfc``
+     - Lagrangian time scale of the vertical wind at the particle.
+   * - ``terrain_height``
+     - ``zsfc``
      - m
-     - Terrain height above sea level.
-   * - ``zcfx``
+     - Terrain height above sea level under the particle. ``zagl +
+       terrain_height`` is the particle's height above sea level.
+   * - ``cloud_index``
+     - ``icdx``
+     - none
+     - Where the convection scheme put the particle: 1 in an updraft, 2
+       in the environment, 3 in a downdraft.
+   * - ``near_surface_temperature``
+     - ``temp``
+     - K
+     - Temperature at the lowest model level under the particle, the same
+       for every particle over one place.
+   * - ``temperature``
+     - ``temz``
+     - K
+     - Temperature at the particle. HYSPLIT before 5.3.0 writes the air
+       temperature; 5.3.0 and later write :math:`p / (\rho R_d)` from
+       ``pressure`` and ``density``, which is the virtual temperature.
+   * - ``pressure``
+     - ``pres``
+     - hPa
+     - Pressure at the particle.
+   * - ``density``
+     - ``dens``
+     - kg m⁻³
+     - Air density at the particle. HYSPLIT before 5.3.0 writes the
+       density of the dry air; 5.3.0 and later the density of the moist
+       air, from the virtual temperature.
+   * - ``relative_humidity``
+     - ``rhfr``
+     - fraction
+     - Relative humidity at the particle, from 0 to 1.
+   * - ``specific_humidity``
+     - ``sphu``
+     - kg kg⁻¹
+     - Specific humidity at a model level near the particle, not
+       interpolated to its height.
+   * - ``mixed_layer_height``
+     - ``mlht``
+     - m
+     - Mixed-layer height above ground, the mean of the two met times
+       around the step.
+   * - ``vertical_wind``
+     - ``wout``
+     - m s⁻¹
+     - Mean vertical wind at the particle.
+   * - ``flux_sensitivity``
+     - ``foot``
+     - ppm per (µmol m⁻² s⁻¹)
+     - The particle's sensitivity to surface fluxes, summed over the
+       output step while it was below ``veght``: HYSPLIT's ``foot``, the
+       particle's share of the footprint elements of Lin et al. (2003).
+       HYSPLIT computes it with ``ICHEM=8``.
+   * - ``surface_layer_time``
+     - ``samt``
+     - s
+     - Time the particle spent below ``veght`` during the step. HYSPLIT
+       writes it in minutes; runtraj reads it as seconds, as it does
+       ``age``.
+   * - ``mass_correction``
+     - ``dmas``
+     - none
+     - The particle's weight as HYSPLIT changed it for mass violation in
+       the wind fields; 1 at release.
+   * - ``sensible_heat_flux``
+     - ``shtf``
+     - W m⁻²
+     - Sensible heat flux at the ground under the particle; 0 when the
+       met files have none.
+   * - ``latent_heat_flux``
+     - ``whtf``
+     - W m⁻²
+     - Latent heat flux at the ground under the particle.
+   * - ``downward_shortwave``
+     - ``dswf``
+     - W m⁻²
+     - Downward shortwave flux at the ground under the particle. HYSPLIT
+       fills it from 5.2.0 (:doc:`hysplit`).
+   * - ``total_cloud_cover``
+     - ``tcld``
+     - the met files'
+     - Total cloud cover under the particle, as the met files hold it
+       (HYSPLIT takes it as percent); -99 when they have none.
+   * - ``low_cloud_cover``
+     - ``lcld``
+     - the met files'
+     - Low cloud cover under the particle, as the met files hold it
+       (HYSPLIT takes it as percent); -99 when they have none.
+   * - ``rain_rate``
+     - ``rain``
+     - m min⁻¹
+     - Precipitation rate at the ground under the particle.
+   * - ``convective_rain_rate``
+     - ``crai``
+     - m min⁻¹
+     - Convective precipitation rate at the ground under the particle;
+       -0.9 when the met files have none.
+   * - ``convection_limit_height``
+     - ``zloc``
+     - m
+     - Limit of convection height at the met grid point nearest the
+       particle; -999 where the met files have none.
+   * - ``convective_displacement``
+     - ``zcfx``
      - m
      - Vertical displacement by convective flux along the trajectory,
        summed over the steps (the Grell scheme, ``capemin: -2``). HYSPLIT
-       reads this name only: ``zfx1`` stops it, and the config refuses it.
+       reads this code only: ``zfx1`` stops it, and the config refuses
+       it.
 
-FLEXPART writes ``mlht``, ``dens``, ``pres``, ``temz``, ``sphu`` and
-``zsfc`` at each particle, and no other column of this table.
-:doc:`flexpart` lists them and where they differ from HYSPLIT's.
+FLEXPART writes ``mixed_layer_height``, ``density``, ``pressure``,
+``temperature``, ``specific_humidity`` and ``terrain_height`` at each
+particle, and no other column of this table. :doc:`flexpart` lists them
+and where they differ from HYSPLIT's.
+
+A table holds only these names: a particle file written under HYSPLIT's
+codes (``foot``, ``mlht``, ...) is read with those columns as they are.
 
 Columns runtraj adds
 --------------------
@@ -191,7 +276,8 @@ After a run
 
 After a run runtraj adds the release heights to any model's particles.
 That, with the columns the model wrote, is what a particle file stores and
-``sim.particles`` returns: a model that writes no ``foot`` has none there.
+``sim.particles`` returns: a model that writes no ``flux_sensitivity`` has
+none there.
 
 .. autosummary::
    :toctree: _api
@@ -205,8 +291,8 @@ Met columns for a model that writes only positions
 .. module:: runtraj.sampling
 
 A transport model that writes only positions leaves out the columns
-HYSPLIT writes from the met. :func:`sample_met` reads ``mlht``, ``dens``,
-``pres`` and ``zsfc`` from the met files at each particle's position and
+HYSPLIT writes from the met. :func:`sample_met` reads ``mixed_layer_height``,
+``density``, ``pressure`` and ``terrain_height`` from the met files at each particle's position and
 time, as HYSPLIT reads them. Give it the files the run read and the top of
 its domain, which a stored run records:
 
@@ -217,15 +303,15 @@ its domain, which a stored run records:
 
    meta = runtraj.particles.particles_metadata(sim.particles_path)
    sampled = sample_met(
-       sim.particles.drop(columns=["mlht", "dens"]),
+       sim.particles.drop(columns=["mixed_layer_height", "density"]),
        meta.met_files,
-       columns=["mlht", "dens"],
+       columns=["mixed_layer_height", "density"],
        z_top=meta.settings["z_top"],
    )
 
 The sampled values differ a little from HYSPLIT's own columns, by the
-amounts under :func:`sample_met`'s Notes. ``mlht`` from :func:`sample_met`
-is the met's ``PBLH``. A transport model may find the mixed layer from
+amounts under :func:`sample_met`'s Notes. ``mixed_layer_height`` from
+:func:`sample_met` is the met's ``PBLH``. A transport model may find the mixed layer from
 the met's profile instead: HYSPLIT does by default (``kmixd: 3``), and
 FLEXPART does on ERA5. :func:`calc_pbl_height` finds the mixed layer the
 way the run did; give it the run's ``method`` (unset, it is ``"hysplit"`` for
@@ -239,9 +325,9 @@ met's own levels, unless ``z_top`` says otherwise.
 
    from runtraj.sampling import calc_pbl_height
 
-   mlht = calc_pbl_height(sim.particles, meta.met_files)  # HYSPLIT, kmixd: 3
-   mlht = calc_pbl_height(sim.particles, meta.met_files, method="hysplit_temperature")  # kmixd: 1
-   mlht = calc_pbl_height(particles, met, method="flexpart")  # FLEXPART on ERA5
+   height = calc_pbl_height(sim.particles, meta.met_files)  # HYSPLIT, kmixd: 3
+   height = calc_pbl_height(sim.particles, meta.met_files, method="hysplit_temperature")  # kmixd: 1
+   height = calc_pbl_height(particles, met, method="flexpart")  # FLEXPART on ERA5
 
 HYSPLIT's internal levels, which the sampling is done on, depend on its
 version when the top is below about 1.1 km (5.4.0 changed them). A HYSPLIT

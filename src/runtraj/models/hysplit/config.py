@@ -103,9 +103,40 @@ ICHEM_REFUSED: dict[int, str] = {
 }
 
 
-#: HYSPLIT's names for the columns the particle table names otherwise
-#: (:data:`runtraj.particles.PARTICLE_SCHEMA`); the rest keep HYSPLIT's.
-PARTICLE_COLUMNS = {"indx": "particle", "time": "age", "long": "lon", "lati": "lat"}
+#: The particle table's column for each ``varsiwant`` code: the columns of
+#: :data:`runtraj.particles.PARTICLE_SCHEMA`, then a readable name for each
+#: other variable ``hycs_std`` writes (``output.f``).
+PARTICLE_COLUMNS = {
+    "indx": "particle",
+    "time": "age",
+    "long": "lon",
+    "lati": "lat",
+    "zagl": "zagl",
+    "sigw": "vertical_wind_std",
+    "tlgr": "lagrangian_timescale",
+    "zsfc": "terrain_height",
+    "icdx": "cloud_index",
+    "temp": "near_surface_temperature",
+    "samt": "surface_layer_time",
+    "foot": "flux_sensitivity",
+    "shtf": "sensible_heat_flux",
+    "tcld": "total_cloud_cover",
+    "dmas": "mass_correction",
+    "dens": "density",
+    "rhfr": "relative_humidity",
+    "sphu": "specific_humidity",
+    "lcld": "low_cloud_cover",
+    "zloc": "convection_limit_height",
+    "dswf": "downward_shortwave",
+    "wout": "vertical_wind",
+    "mlht": "mixed_layer_height",
+    "rain": "rain_rate",
+    "crai": "convective_rain_rate",
+    "pres": "pressure",
+    "whtf": "latent_heat_flux",
+    "temz": "temperature",
+    "zcfx": "convective_displacement",
+}
 
 
 #: The ``varsiwant`` codes a particle run must write: the particle table's
@@ -117,7 +148,7 @@ PARTICLE_REQUIRED = [
 
 
 #: Settings only the particle mode reads, the particle file's variables
-#: and interval, the height of ``foot`` (``veght``), and the release's length (in the
+#: and interval, the height of ``flux_sensitivity`` (``veght``), and the release's length (in the
 #: concentration mode each pollutant has its own ``hours``). A concentration
 #: run leaves them out: neither written nor recorded, so a ``hysplit`` block
 #: that sets them for its particle variants serves a concentration variant too.
@@ -135,15 +166,15 @@ CONCENTRATION_ONLY_SETTINGS = (*CONCENTRATION_SETTINGS, "conversions")
 #: each asked for with its ``tm_`` setting: the setting, HYSPLIT's label for
 #: it in the trajectory file, and the column of the trajectory table.
 TRAJECTORY_DIAGNOSTICS = (
-    ("tm_tpot", "THETA", "tpot"),
-    ("tm_tamb", "AIR_TEMP", "temz"),
-    ("tm_rain", "RAINFALL", "rain"),
-    ("tm_mixd", "MIXDEPTH", "mlht"),
-    ("tm_relh", "RELHUMID", "relh"),
-    ("tm_sphu", "SPCHUMID", "sphu"),
-    ("tm_mixr", "H2OMIXRA", "mixr"),
-    ("tm_terr", "TERR_MSL", "zsfc"),
-    ("tm_dswf", "SUN_FLUX", "dswf"),
+    ("tm_tpot", "THETA", "potential_temperature"),
+    ("tm_tamb", "AIR_TEMP", "temperature"),
+    ("tm_rain", "RAINFALL", "rain_rate"),
+    ("tm_mixd", "MIXDEPTH", "mixed_layer_height"),
+    ("tm_relh", "RELHUMID", "relative_humidity"),
+    ("tm_sphu", "SPCHUMID", "specific_humidity"),
+    ("tm_mixr", "H2OMIXRA", "water_vapor_mixing_ratio"),
+    ("tm_terr", "TERR_MSL", "terrain_height"),
+    ("tm_dswf", "SUN_FLUX", "downward_shortwave"),
 )
 
 #: Settings only the trajectory mode reads, which values are written along a
@@ -193,7 +224,7 @@ TRAJECTORY_FIXED = {
     "kagl": (
         1,
         "runtraj writes KAGL=1, so zagl is the height above ground; set "
-        "tm_terr: 1 for the terrain height (zsfc), and add it for heights "
+        "tm_terr: 1 for the terrain height (terrain_height), and add it for heights "
         "above sea level",
     ),
     "nstr": (
@@ -223,7 +254,7 @@ class HysplitConfig(TransportConfig):
     each. The wind-error group (``siguverr``, ``tluverr``, ``zcoruverr``,
     ``horcoruverr``) perturbs the particles' winds, and the mixed-layer group
     (``sigzierr``, ``tlzierr``, ``horcorzierr``) perturbs each particle's
-    ``foot`` by a random mixed-layer height error. Each group is set in full
+    ``flux_sensitivity`` by a random mixed-layer height error. Each group is set in full
     or not at all. The wind-error group acts in the concentration mode
     only on HYSPLIT 5.2.3 and earlier: later versions apply it only with
     ``IDSP=2``, so a run there is refused.
@@ -384,9 +415,10 @@ class HysplitConfig(TransportConfig):
         default_factory=lambda: list(HYSPLIT_VARSIWANT),
         description=(
             "Particle variables ``hycs_std`` writes to the trajectory output, "
-            "by the lowercase four-letter names HYSPLIT reads. Each is a "
-            "column of the particles under the same name, except ``indx``, "
-            "``time``, ``long``, and ``lati``. In ``mode: particle`` it must "
+            "by the lowercase four-letter names HYSPLIT reads. Each becomes a "
+            "column of the particles under a readable name (``pres`` is "
+            "``pressure``, ``foot`` is ``flux_sensitivity``; the reference "
+            "page on particles lists them all). In ``mode: particle`` it must "
             "hold ``time``, ``indx``, ``long``, ``lati``, and ``zagl``, which "
             "the particle table needs; the other modes do not read it. ``zcfx`` is the vertical "
             "displacement by convective flux along the trajectory, in m. "
@@ -808,63 +840,66 @@ class HysplitConfig(TransportConfig):
         0,
         description=(
             "Write the potential temperature along each trajectory (1), as "
-            "``tpot``, in K. In ``mode: trajectory`` only."
+            "``potential_temperature``, in K. In ``mode: trajectory`` only."
         ),
     )
     tm_tamb: Literal[0, 1] = Field(
         0,
         description=(
             "Write the air temperature along each trajectory (1), as "
-            "``temz``, in K. In ``mode: trajectory`` only."
+            "``temperature``, in K. In ``mode: trajectory`` only."
         ),
     )
     tm_rain: Literal[0, 1] = Field(
         0,
         description=(
-            "Write the rainfall along each trajectory (1), as ``rain``, in "
-            "mm per hour. In ``mode: trajectory`` only."
+            "Write the rainfall along each trajectory (1), as ``rain_rate``, "
+            "in m per minute, the particle table's unit (HYSPLIT writes mm "
+            "per hour). In ``mode: trajectory`` only."
         ),
     )
     tm_mixd: Literal[0, 1] = Field(
         0,
         description=(
             "Write the mixed-layer depth along each trajectory (1), as "
-            "``mlht``, in m. In ``mode: trajectory`` only."
+            "``mixed_layer_height``, in m. In ``mode: trajectory`` only."
         ),
     )
     tm_relh: Literal[0, 1] = Field(
         0,
         description=(
             "Write the relative humidity along each trajectory (1), as "
-            "``relh``, in percent. In ``mode: trajectory`` only."
+            "``relative_humidity``, as a fraction from 0 to 1, the particle "
+            "table's unit (HYSPLIT writes percent). In ``mode: trajectory`` only."
         ),
     )
     tm_sphu: Literal[0, 1] = Field(
         0,
         description=(
             "Write the specific humidity along each trajectory (1), as "
-            "``sphu``, in g/kg. In ``mode: trajectory`` only."
+            "``specific_humidity``, in kg/kg, the particle table's unit "
+            "(HYSPLIT writes g/kg). In ``mode: trajectory`` only."
         ),
     )
     tm_mixr: Literal[0, 1] = Field(
         0,
         description=(
             "Write the water vapor mixing ratio along each trajectory (1), "
-            "as ``mixr``, in g/kg. In ``mode: trajectory`` only."
+            "as ``water_vapor_mixing_ratio``, in g/kg. In ``mode: trajectory`` only."
         ),
     )
     tm_terr: Literal[0, 1] = Field(
         0,
         description=(
             "Write the terrain height along each trajectory (1), as "
-            "``zsfc``, in m above sea level. In ``mode: trajectory`` only."
+            "``terrain_height``, in m above sea level. In ``mode: trajectory`` only."
         ),
     )
     tm_dswf: Literal[0, 1] = Field(
         0,
         description=(
             "Write the downward shortwave flux along each trajectory (1), "
-            "as ``dswf``, in W/m2. In ``mode: trajectory`` only."
+            "as ``downward_shortwave``, in W/m2. In ``mode: trajectory`` only."
         ),
     )
     tratio: float = Field(
@@ -883,7 +918,7 @@ class HysplitConfig(TransportConfig):
         gt=0,
         description=(
             "Height below which HYSPLIT counts a particle's time toward its "
-            "``foot``: the depth surface fluxes are mixed through. A value of 1 "
+            "``flux_sensitivity``: the depth surface fluxes are mixed through. A value of 1 "
             "or less is a fraction of the mixed-layer height; a larger value is "
             "meters above ground."
         ),

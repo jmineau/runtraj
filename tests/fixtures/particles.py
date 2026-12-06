@@ -66,8 +66,8 @@ def random_walk(
                     "lon": lon,
                     "lat": lat,
                     "zagl": zagl,
-                    "foot": foot,
-                    "mlht": 600.0,
+                    "flux_sensitivity": foot,
+                    "mixed_layer_height": 600.0,
                 }
             )
         )

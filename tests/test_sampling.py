@@ -177,9 +177,9 @@ def _field_3d():
     base = np.arange(6, dtype=float).reshape(2, 3)
     return xr.DataArray(
         np.stack([base, base + 100.0, base + 200.0]),
-        dims=["pres", "lat", "lon"],
+        dims=["pressure", "lat", "lon"],
         coords={
-            "pres": [1000.0, 800.0, 600.0],
+            "pressure": [1000.0, 800.0, 600.0],
             "lat": [40.0, 41.0],
             "lon": [-112.0, -111.0, -110.0],
         },
@@ -188,9 +188,9 @@ def _field_3d():
 
 def test_vertical_dim_is_the_one_dimension_besides_horizontal_and_time():
     assert vertical_dim(_flux()) is None
-    assert vertical_dim(_field_3d()) == "pres"
+    assert vertical_dim(_field_3d()) == "pressure"
     timed = _field_3d().expand_dims(time=pd.to_datetime(["2023-01-01"]))
-    assert vertical_dim(timed) == "pres"
+    assert vertical_dim(timed) == "pressure"
     with pytest.raises(ValueError, match="at most one vertical"):
         vertical_dim(_field_3d().expand_dims(ens=[0, 1]))
 
@@ -400,17 +400,19 @@ def test_sample_met_interpolates_linearly_in_time_and_height(tmp_path):
 
     sampled = sample_met(particles, [met])
 
-    np.testing.assert_allclose(sampled["mlht"], [500.0, 600.0, 800.0], rtol=1e-6)
-    np.testing.assert_allclose(sampled["zsfc"], 1500.0, rtol=1e-6)
+    np.testing.assert_allclose(
+        sampled["mixed_layer_height"], [500.0, 600.0, 800.0], rtol=1e-6
+    )
+    np.testing.assert_allclose(sampled["terrain_height"], 1500.0, rtol=1e-6)
     # Between the first two levels every field is linear in height; a third of
     # the way to the next hour for the second row.
     up = (np.array([100.0, 200.0, 300.0]) - 46.25) / (462.5 - 46.25)
     pres = 850.0 - 50.0 * up + np.array([0.0, 10.0 / 3.0, 10.0])
-    np.testing.assert_allclose(sampled["pres"], pres, rtol=1e-6)
+    np.testing.assert_allclose(sampled["pressure"], pres, rtol=1e-6)
     temp = 280.0 - 5.0 * up
     sphu = 0.012 - 0.002 * up
     dens = 100.0 * pres / (287.04 * temp * (1.0 + 0.61 * sphu))
-    np.testing.assert_allclose(sampled["dens"], dens, rtol=1e-6)
+    np.testing.assert_allclose(sampled["density"], dens, rtol=1e-6)
     pd.testing.assert_frame_equal(sampled[particles.columns], particles)
 
 
@@ -418,9 +420,9 @@ def test_sample_met_samples_only_the_columns_asked_for(tmp_path):
     met = _met_file(tmp_path / "met.arl")
     particles = _particles_at([_T0], [100.0])
 
-    sampled = sample_met(particles, [met], columns=["zsfc"])
+    sampled = sample_met(particles, [met], columns=["terrain_height"])
 
-    assert list(sampled.columns) == [*particles.columns, "zsfc"]
+    assert list(sampled.columns) == [*particles.columns, "terrain_height"]
 
 
 def test_sample_met_is_nan_below_the_ground_and_off_the_grid(tmp_path):
@@ -429,12 +431,12 @@ def test_sample_met_is_nan_below_the_ground_and_off_the_grid(tmp_path):
     particles = _particles_at([_T0, _T0, _T0], [10.0, -5.0, 100.0])
     particles.loc[2, "lon"] = 60.0  # east of the grid
 
-    sampled = sample_met(particles, [met], columns=["pres", "zsfc"])
+    sampled = sample_met(particles, [met], columns=["pressure", "terrain_height"])
 
-    assert np.isfinite(sampled["pres"].iloc[0])
-    assert np.isnan(sampled["pres"].iloc[[1, 2]]).all()
-    assert sampled["zsfc"].iloc[0] == pytest.approx(1500.0)
-    assert np.isnan(sampled["zsfc"].iloc[2])
+    assert np.isfinite(sampled["pressure"].iloc[0])
+    assert np.isnan(sampled["pressure"].iloc[[1, 2]]).all()
+    assert sampled["terrain_height"].iloc[0] == pytest.approx(1500.0)
+    assert np.isnan(sampled["terrain_height"].iloc[2])
 
 
 def test_sample_mets_default_top_is_a_runs_default_top():
@@ -448,11 +450,11 @@ def test_a_terrain_following_file_is_read_with_the_runs_top(tmp_path, z_top):
     particles = _particles_at([_T0], [100.0])
 
     with patch("arlmet.sample_points", wraps=arlmet.sample_points) as sample_points:
-        sampled = sample_met(particles, [met], columns=["pres"], z_top=z_top)
+        sampled = sample_met(particles, [met], columns=["pressure"], z_top=z_top)
 
     assert sample_points.call_args.kwargs["model_top"] == z_top
     assert sample_points.call_args.kwargs["file_levels"] == (z_top is None)
-    assert np.isfinite(sampled["pres"]).all()
+    assert np.isfinite(sampled["pressure"]).all()
 
 
 @pytest.mark.parametrize("z_top", [None, "auto"])
@@ -462,9 +464,9 @@ def test_another_models_particles_are_read_on_the_files_own_levels(tmp_path, z_t
     particles = _particles_at([_T0], [500.0])
     particles.attrs["transport_model"] = "flexpart"
 
-    sampled = sample_met(particles, [met], columns=["pres"], z_top=z_top)
+    sampled = sample_met(particles, [met], columns=["pressure"], z_top=z_top)
 
-    np.testing.assert_allclose(sampled["pres"], 800.0, rtol=1e-6)
+    np.testing.assert_allclose(sampled["pressure"], 800.0, rtol=1e-6)
 
 
 def _recording(particles, grid):
@@ -485,7 +487,7 @@ def test_sample_met_uses_the_internal_grid_the_particles_record(tmp_path):
         sampled = sample_met(
             _recording(particles.copy(), grid),
             [met],
-            columns=["pres"],
+            columns=["pressure"],
             z_top=10000.0,
         )
 
@@ -499,17 +501,19 @@ def test_sample_met_uses_the_internal_grid_the_particles_record(tmp_path):
         model_top=10000.0,
         internal_grid=grid,
     )
-    np.testing.assert_allclose(sampled["pres"], expected["PRES"])
-    bare = sample_met(particles, [met], columns=["pres"])
-    assert not np.allclose(sampled["pres"], bare["pres"])
+    np.testing.assert_allclose(sampled["pressure"], expected["PRES"])
+    bare = sample_met(particles, [met], columns=["pressure"])
+    assert not np.allclose(sampled["pressure"], bare["pressure"])
 
 
 def test_the_recorded_grid_survives_what_is_done_to_the_particles(tmp_path):
     met = _met_file(tmp_path / "met.arl")
     particles = _recording(_particles_at([_T0], [700.0]), (3, 100.0, 0.0, 0.0))
-    particles = particles.assign(pres=1.0).drop(columns="pres").query("zagl > 0")
+    particles = (
+        particles.assign(pressure=1.0).drop(columns="pressure").query("zagl > 0")
+    )
 
-    sampled = sample_met(particles, [met], columns=["pres"], z_top=10000.0)
+    sampled = sample_met(particles, [met], columns=["pressure"], z_top=10000.0)
 
     assert sampled.attrs["internal_grid"] == (3, 100.0, 0.0, 0.0)
 
@@ -518,7 +522,7 @@ def test_sample_met_without_a_recorded_grid_leaves_the_grid_to_arlmet(tmp_path):
     met = _met_file(tmp_path / "met.arl")
 
     with patch("arlmet.sample_points", wraps=arlmet.sample_points) as sample_points:
-        sample_met(_particles_at([_T0], [100.0]), [met], columns=["pres"])
+        sample_met(_particles_at([_T0], [100.0]), [met], columns=["pressure"])
 
     assert sample_points.call_args.kwargs["internal_grid"] is None
 
@@ -531,13 +535,13 @@ def test_the_met_own_levels_are_read_without_the_recorded_grid(tmp_path):
     recorded = sample_met(
         _recording(particles.copy(), (3, 100.0, 0.0, 0.0)),
         [met],
-        columns=["pres"],
+        columns=["pressure"],
         z_top=None,
     )
 
     pd.testing.assert_series_equal(
-        recorded["pres"],
-        sample_met(particles, [met], columns=["pres"], z_top=None)["pres"],
+        recorded["pressure"],
+        sample_met(particles, [met], columns=["pressure"], z_top=None)["pressure"],
     )
 
 
@@ -549,7 +553,7 @@ def test_sample_met_follows_the_transport_model_the_particles_record(tmp_path):
     other.attrs["transport_model"] = "flexpart"
 
     def pres(particles, **kwargs):
-        return sample_met(particles, [met], columns=["pres"], **kwargs)["pres"]
+        return sample_met(particles, [met], columns=["pressure"], **kwargs)["pressure"]
 
     pd.testing.assert_series_equal(pres(hysplit), pres(hysplit, z_top=25000.0))
     pd.testing.assert_series_equal(pres(other), pres(other, z_top=None))
@@ -562,7 +566,7 @@ def test_sample_met_needs_z_top_for_particles_that_record_no_model(tmp_path):
     particles.attrs = {}
 
     with pytest.raises(ValueError, match="z_top has no default.*z_top=25000"):
-        sample_met(particles, [met], columns=["pres"])
+        sample_met(particles, [met], columns=["pressure"])
 
 
 @pytest.mark.parametrize(
@@ -591,7 +595,7 @@ def test_calc_pbl_height_uses_the_internal_grid_the_particles_record(tmp_path):
 @pytest.mark.parametrize(
     ("change", "message"),
     [
-        (lambda p: p.assign(pres=1.0), "already have"),
+        (lambda p: p.assign(pressure=1.0), "already have"),
         (lambda p: p.drop(columns="time"), "'time' column"),
         (lambda p: p.assign(time=_T1 + pd.Timedelta(minutes=1)), "outside the met"),
         (lambda p: p.assign(time=_T0 - pd.Timedelta(minutes=1)), "outside the met"),
@@ -603,14 +607,14 @@ def test_sample_met_rejects(tmp_path, change, message):
     particles = change(_particles_at([_T0], [100.0]))
 
     with pytest.raises(ValueError, match=message):
-        sample_met(particles, [met], columns=["pres"])
+        sample_met(particles, [met], columns=["pressure"])
 
 
 def test_sample_met_rejects_a_column_it_cannot_sample(tmp_path):
     met = _met_file(tmp_path / "met.arl")
 
     with pytest.raises(ValueError, match="cannot sample"):
-        sample_met(_particles_at([_T0], [100.0]), [met], columns=["foot"])
+        sample_met(_particles_at([_T0], [100.0]), [met], columns=["flux_sensitivity"])
 
 
 def _richardson_column(heat: float, theta_top: float | None = None):
@@ -986,15 +990,15 @@ def test_met_without_pres_gives_the_pressure_of_its_levels(tmp_path):
     particles = _particles_at([_T0] * 3, [100.0, 1000.0, 2000.0])
 
     with patch("arlmet.sample_points", wraps=arlmet.sample_points) as sample_points:
-        sampled = sample_met(particles, [met], columns=["pres"])
+        sampled = sample_met(particles, [met], columns=["pressure"])
 
     assert "pressure" in sample_points.call_args.args[2]
-    pres = sampled["pres"].to_numpy()
+    pres = sampled["pressure"].to_numpy()
     assert np.isfinite(pres).all()
     assert (np.diff(pres) < 0).all()
     assert pres.min() > 600.0 and pres.max() < 850.0
     pd.testing.assert_frame_equal(
-        sample_met(particles, arlmet.open_dataset(met), columns=["pres"]), sampled
+        sample_met(particles, arlmet.open_dataset(met), columns=["pressure"]), sampled
     )
 
 
@@ -1002,7 +1006,7 @@ def test_terrain_following_met_without_pres_has_no_pressure(tmp_path):
     met = arlmet.open_dataset(_met_file(tmp_path / "met.arl")).drop_vars("PRES")
 
     with pytest.raises(KeyError, match="PRES"):
-        sample_met(_particles_at([_T0], [100.0]), met, columns=["pres"])
+        sample_met(_particles_at([_T0], [100.0]), met, columns=["pressure"])
 
 
 def test_wrf_met_without_pres_has_no_pressure(tmp_path):
@@ -1012,7 +1016,7 @@ def test_wrf_met_without_pres_has_no_pressure(tmp_path):
     met = arlmet.open_dataset(path).drop_vars("PRES")
 
     with pytest.raises(KeyError, match="PRES"):
-        sample_met(_particles_at([_T0], [100.0]), met, columns=["pres"])
+        sample_met(_particles_at([_T0], [100.0]), met, columns=["pressure"])
 
 
 @pytest.mark.parametrize("function", [sample_met, sampling.calc_pbl_height])
@@ -1038,27 +1042,29 @@ def test_a_variable_only_some_files_hold_counts_as_missing(tmp_path):
     arlmet.write_dataset(later, tmp_path / "later.arl")
     particles = _particles_at([_T0, _T1 + pd.Timedelta(hours=1)], [100.0] * 2)
 
-    sampled = sample_met(particles, [first, tmp_path / "later.arl"], columns=["dens"])
-
-    dry = sample_met(particles.iloc[1:], later, columns=["dens"])
-    np.testing.assert_allclose(sampled["dens"].iloc[1], dry["dens"].iloc[0])
-    dry_first = sample_met(
-        particles.iloc[:1], arlmet.open_dataset(first).drop_vars("SPHU"), ["dens"]
+    sampled = sample_met(
+        particles, [first, tmp_path / "later.arl"], columns=["density"]
     )
-    np.testing.assert_allclose(sampled["dens"].iloc[0], dry_first["dens"].iloc[0])
+
+    dry = sample_met(particles.iloc[1:], later, columns=["density"])
+    np.testing.assert_allclose(sampled["density"].iloc[1], dry["density"].iloc[0])
+    dry_first = sample_met(
+        particles.iloc[:1], arlmet.open_dataset(first).drop_vars("SPHU"), ["density"]
+    )
+    np.testing.assert_allclose(sampled["density"].iloc[0], dry_first["density"].iloc[0])
 
 
 def test_met_without_sphu_gives_the_density_of_dry_air(tmp_path):
     met = arlmet.open_dataset(_met_file(tmp_path / "met.arl"))
     particles = _particles_at([_T0], [100.0])
 
-    sampled = sample_met(particles, met.drop_vars("SPHU"), columns=["dens"])
+    sampled = sample_met(particles, met.drop_vars("SPHU"), columns=["density"])
 
-    moist = sample_met(particles, met, columns=["pres", "dens"])
+    moist = sample_met(particles, met, columns=["pressure", "density"])
     up = (100.0 - 46.25) / (462.5 - 46.25)
-    dry = 100.0 * moist["pres"] / (287.04 * (280.0 - 5.0 * up))
-    np.testing.assert_allclose(sampled["dens"], dry, rtol=1e-6)
-    assert (sampled["dens"] > moist["dens"]).all()
+    dry = 100.0 * moist["pressure"] / (287.04 * (280.0 - 5.0 * up))
+    np.testing.assert_allclose(sampled["density"], dry, rtol=1e-6)
+    assert (sampled["density"] > moist["density"]).all()
 
 
 def test_a_particle_time_between_microseconds_is_sampled(tmp_path):
@@ -1066,9 +1072,9 @@ def test_a_particle_time_between_microseconds_is_sampled(tmp_path):
     met = _met_file(tmp_path / "met.arl")
     particles = _particles_at([_T0 + pd.Timedelta(minutes=20, nanoseconds=1)], [100.0])
 
-    sampled = sample_met(particles, [met], columns=["mlht"])
+    sampled = sample_met(particles, [met], columns=["mixed_layer_height"])
 
-    assert sampled["mlht"].iloc[0] == pytest.approx(600.0, rel=1e-6)
+    assert sampled["mixed_layer_height"].iloc[0] == pytest.approx(600.0, rel=1e-6)
 
 
 def test_calc_pbl_height_is_nan_where_the_met_lacks_the_heat_flux(tmp_path):
@@ -1145,17 +1151,17 @@ def test_sample_met_reads_particle_times_with_a_zone_in_utc(tmp_path):
     met = _met_file(tmp_path / "met.arl")
     particles = _particles_at([_T0], [100.0])
     aware = particles.assign(time=particles["time"].dt.tz_localize("UTC"))
-    got = sample_met(aware, [met], columns=["pres"])["pres"]
-    want = sample_met(particles, [met], columns=["pres"])["pres"]
+    got = sample_met(aware, [met], columns=["pressure"])["pressure"]
+    want = sample_met(particles, [met], columns=["pressure"])["pressure"]
     np.testing.assert_allclose(got, want)
 
 
 def test_sample_met_takes_one_met_file_and_refuses_a_folder(tmp_path):
     met = _met_file(tmp_path / "met.arl")
     particles = _particles_at([_T0], [100.0])
-    one = sample_met(particles, met, columns=["pres"])["pres"]
+    one = sample_met(particles, met, columns=["pressure"])["pressure"]
     np.testing.assert_allclose(
-        one, sample_met(particles, [met], columns=["pres"])["pres"]
+        one, sample_met(particles, [met], columns=["pressure"])["pressure"]
     )
     with pytest.raises(ValueError, match="is a folder"):
-        sample_met(particles, tmp_path, columns=["pres"])
+        sample_met(particles, tmp_path, columns=["pressure"])

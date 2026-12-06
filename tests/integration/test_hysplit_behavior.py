@@ -52,7 +52,7 @@ def test_hycs_std_prints_its_own_version(hysplit_build, request):
 
 def _dswf(tmp_path, met_dir, name, edit=None):
     config = HysplitConfig(n_hours=-1, numpar=20, varsiwant=[*COLUMNS, "dswf"])
-    return run_raw(tmp_path / name, MIDDAY, config, met_dir, edit)["dswf"]
+    return run_raw(tmp_path / name, MIDDAY, config, met_dir, edit)["downward_shortwave"]
 
 
 def test_the_dswf_runtraj_writes_is_filled(tmp_path, met_dir, hysplit_build, request):
@@ -98,11 +98,11 @@ def test_ziscale_scales_the_mixed_layer(tmp_path, met_dir):
     # runtraj writes 2 less there, so ziscale alone scales the mixed layer.
     plain = _mixed_layer(tmp_path, met_dir, "plain")
     scaled = _mixed_layer(tmp_path, met_dir, "scaled", ziscale=0.5)
-    minute = ["particle", "mlht"]
+    minute = ["particle", "mixed_layer_height"]
     both = plain.loc[plain["age"] == -60, minute].merge(
         scaled.loc[scaled["age"] == -60, minute], on="particle"
     )
-    ratio = (both["mlht_y"] / both["mlht_x"]).to_numpy()
+    ratio = (both["mixed_layer_height_y"] / both["mixed_layer_height_x"]).to_numpy()
     print(f"\nmlht scaled / plain on the first rows: {np.unique(ratio.round(3))}")
     np.testing.assert_allclose(ratio, 0.5, atol=0.05)
 

@@ -123,18 +123,18 @@ looks at share its rows. The command exits with 0 when it finds nothing and
        only in their met would share one run. A run refuses them too.
      - Give each met a ``label`` of its own under ``mets:``
        (:doc:`meteorology`).
-   * - ``zsfc``
-     - The transport model is not asked for ``zsfc``, the terrain height,
+   * - ``terrain_height``
+     - The transport model is not asked for ``terrain_height``, the terrain height,
        and a multipoint release given above sea level has points less than
        1 km apart at different altitudes, so the release heights of its
        particles are matched by position and can come out wrong.
-     - Ask the transport model for ``zsfc`` before the runs (HYSPLIT: add it
-       to ``varsiwant``). It is a run setting, so adding it later makes the
+     - Ask the transport model for ``terrain_height`` before the runs
+       (HYSPLIT: add ``zsfc`` to ``varsiwant``). It is a run setting, so adding it later makes the
        particles again in a new folder.
 
 A stage adds checks of its own inputs, under names it chooses: a stage that
 sums particles onto a grid may list a release outside its grid, and a stage
-that reads ``zsfc`` may list the releases above sea level when the transport
+that reads ``terrain_height`` may list the releases above sea level when the transport
 model does not write it. ``runtraj
 check`` reads the headers of the met files, not every record, so a file
 damaged in the middle passes the check and fails the run that opens it.
