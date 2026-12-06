@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=56918ea9"></script>
+    <script src="../../_static/documentation_options.js?v=6fb21ff9"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev56+ga59a8b750" />
+  <meta name="docsearch:version" content="0.1.0a9.dev57+gb941369ad" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -984,6 +984,7 @@
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.concentration_config.SAMPLING_TYPES.html">runtraj.models.hysplit.concentration_config.SAMPLING_TYPES</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.read_tdump.html">runtraj.models.hysplit.read_tdump</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.tdump.TDUMP_COLUMNS.html">runtraj.models.hysplit.tdump.TDUMP_COLUMNS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.tdump.TDUMP_SCALE.html">runtraj.models.hysplit.tdump.TDUMP_SCALE</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.config.TRAJECTORY_SETTINGS.html">runtraj.models.hysplit.config.TRAJECTORY_SETTINGS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.config.TRAJECTORY_ONLY_SETTINGS.html">runtraj.models.hysplit.config.TRAJECTORY_ONLY_SETTINGS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS.html">runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS</a></li>
@@ -1136,7 +1137,7 @@
 <li><p><strong>levels</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>]</span>) – Levels the kernel is given on, in the units of <code class="docutils literal notranslate"><span class="pre">coordinate</span></code>.</p></li>
 <li><p><strong>values</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>]</span>) – Kernel value at each level.</p></li>
 <li><p><strong>coordinate</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – Particle column to interpolate on: <code class="docutils literal notranslate"><span class="pre">release_height</span></code> (release height, m) or
-<code class="docutils literal notranslate"><span class="pre">pres</span></code> (hPa).</p></li>
+<code class="docutils literal notranslate"><span class="pre">pressure</span></code> (hPa).</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>

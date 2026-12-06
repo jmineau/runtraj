@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=56918ea9"></script>
+    <script src="../_static/documentation_options.js?v=6fb21ff9"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev56+ga59a8b750" />
+  <meta name="docsearch:version" content="0.1.0a9.dev57+gb941369ad" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -530,12 +530,12 @@ its particles:</p>
 
 <span class="gp">In [6]: </span><span class="n">particles</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 <span class="gh">Out[6]: </span>
-<span class="go">   age  particle       lon  ...   mlht    pres                time</span>
-<span class="go">0  -60         1 -111.8473  ...  150.0  859.48 2021-01-15 07:59:00</span>
-<span class="go">1  -60         2 -111.8473  ...  150.0  859.25 2021-01-15 07:59:00</span>
-<span class="go">2  -60         3 -111.8474  ...  150.0  859.46 2021-01-15 07:59:00</span>
-<span class="go">3  -60         4 -111.8473  ...  150.0  858.91 2021-01-15 07:59:00</span>
-<span class="go">4  -60         5 -111.8473  ...  150.0  859.21 2021-01-15 07:59:00</span>
+<span class="go">   age  particle  ...  pressure                time</span>
+<span class="go">0  -60         1  ...    859.48 2021-01-15 07:59:00</span>
+<span class="go">1  -60         2  ...    859.25 2021-01-15 07:59:00</span>
+<span class="go">2  -60         3  ...    859.46 2021-01-15 07:59:00</span>
+<span class="go">3  -60         4  ...    858.91 2021-01-15 07:59:00</span>
+<span class="go">4  -60         5  ...    859.21 2021-01-15 07:59:00</span>
 
 <span class="go">[5 rows x 21 columns]</span>
 </pre></div>
@@ -569,10 +569,10 @@ step. The columns you are most likely to use:</p>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">zagl</span></code></p></td>
 <td><p>Height above ground, m</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mlht</span></code>, <code class="docutils literal notranslate"><span class="pre">sigw</span></code>, …</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mixed_layer_height</span></code>, <code class="docutils literal notranslate"><span class="pre">pressure</span></code>, …</p></td>
 <td><p>The met variables HYSPLIT writes beside each position, the ones
-listed in its <code class="docutils literal notranslate"><span class="pre">varsiwant</span></code> setting, under HYSPLIT’s names
-(<code class="docutils literal notranslate"><span class="pre">mlht</span></code> is the mixed-layer height)</p></td>
+listed in its <code class="docutils literal notranslate"><span class="pre">varsiwant</span></code> setting, under readable names
+(<code class="docutils literal notranslate"><span class="pre">mlht</span></code> there is <code class="docutils literal notranslate"><span class="pre">mixed_layer_height</span></code> here)</p></td>
 </tr>
 </tbody>
 </table>
@@ -590,7 +590,7 @@ also show coastlines and country borders.</p>
 <a class="reference internal image-reference" href="../_images/particles_map.png"><img alt="../_images/particles_map.png" src="../_images/particles_map.png" style="width: 6in;" />
 </a>
 <p><code class="docutils literal notranslate"><span class="pre">color_by=&quot;zagl&quot;</span></code> colors the particles by height instead, and any other
-numeric column, such as <code class="docutils literal notranslate"><span class="pre">pres</span></code> or <code class="docutils literal notranslate"><span class="pre">weight</span></code>, works too. Two more plots
+numeric column, such as <code class="docutils literal notranslate"><span class="pre">pressure</span></code> or <code class="docutils literal notranslate"><span class="pre">weight</span></code>, works too. Two more plots
 help before a batch: <code class="docutils literal notranslate"><span class="pre">sim.release.plot.map()</span></code> shows where a release is, and
 <code class="docutils literal notranslate"><span class="pre">project.plot.availability()</span></code> the days each location has releases.</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [8]: </span><span class="n">project</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">availability</span><span class="p">();</span>

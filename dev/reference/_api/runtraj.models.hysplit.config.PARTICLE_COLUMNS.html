@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=56918ea9"></script>
+    <script src="../../_static/documentation_options.js?v=6fb21ff9"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev56+ga59a8b750" />
+  <meta name="docsearch:version" content="0.1.0a9.dev57+gb941369ad" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -984,6 +984,7 @@
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.concentration_config.SAMPLING_TYPES.html">runtraj.models.hysplit.concentration_config.SAMPLING_TYPES</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.read_tdump.html">runtraj.models.hysplit.read_tdump</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.tdump.TDUMP_COLUMNS.html">runtraj.models.hysplit.tdump.TDUMP_COLUMNS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.tdump.TDUMP_SCALE.html">runtraj.models.hysplit.tdump.TDUMP_SCALE</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.config.TRAJECTORY_SETTINGS.html">runtraj.models.hysplit.config.TRAJECTORY_SETTINGS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.config.TRAJECTORY_ONLY_SETTINGS.html">runtraj.models.hysplit.config.TRAJECTORY_ONLY_SETTINGS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS.html">runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS</a></li>
@@ -1124,9 +1125,15 @@
 <h1>runtraj.models.hysplit.config.PARTICLE_COLUMNS<a class="headerlink" href="#runtraj-models-hysplit-config-particle-columns" title="Link to this heading">#</a></h1>
 <dl class="py data">
 <dt class="sig sig-object py" id="runtraj.models.hysplit.config.PARTICLE_COLUMNS">
-<span class="sig-prename descclassname"><span class="pre">runtraj.models.hysplit.config.</span></span><span class="sig-name descname"><span class="pre">PARTICLE_COLUMNS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'indx':</span> <span class="pre">'particle',</span> <span class="pre">'lati':</span> <span class="pre">'lat',</span> <span class="pre">'long':</span> <span class="pre">'lon',</span> <span class="pre">'time':</span> <span class="pre">'age'}</span></span><a class="headerlink" href="#runtraj.models.hysplit.config.PARTICLE_COLUMNS" title="Link to this definition">#</a></dt>
-<dd><p>HYSPLIT’s names for the columns the particle table names otherwise
-(<a class="reference internal" href="runtraj.particles.PARTICLE_SCHEMA.html#runtraj.particles.PARTICLE_SCHEMA" title="runtraj.particles.PARTICLE_SCHEMA"><code class="xref py py-data docutils literal notranslate"><span class="pre">runtraj.particles.PARTICLE_SCHEMA</span></code></a>); the rest keep HYSPLIT’s.</p>
+<span class="sig-prename descclassname"><span class="pre">runtraj.models.hysplit.config.</span></span><span class="sig-name descname"><span class="pre">PARTICLE_COLUMNS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'crai':</span> <span class="pre">'convective_rain_rate',</span> <span class="pre">'dens':</span> <span class="pre">'density',</span> <span class="pre">'dmas':</span> <span class="pre">'mass_correction',</span> <span class="pre">'dswf':</span> <span class="pre">'downward_shortwave',</span> <span class="pre">'foot':</span> <span class="pre">'flux_sensitivity',</span> <span class="pre">'icdx':</span> <span class="pre">'cloud_index',</span> <span class="pre">'indx':</span> <span class="pre">'particle',</span> <span class="pre">'lati':</span> <span class="pre">'lat',</span> <span class="pre">'lcld':</span> <span class="pre">'low_cloud_cover',</span> <span class="pre">'long':</span> <span class="pre">'lon',</span> <span class="pre">'mlht':</span> <span class="pre">'mixed_layer_height',</span> <span class="pre">'pres':</span> <span class="pre">'pressure',</span> <span class="pre">'rain':</span> <span class="pre">'rain_rate',</span> <span class="pre">'rhfr':</span> <span class="pre">'relative_humidity',</span> <span class="pre">'samt':</span> <span class="pre">'surface_layer_time',</span> <span class="pre">'shtf':</span> <span class="pre">'sensible_heat_flux',</span> <span class="pre">'sigw':</span> <span class="pre">'vertical_wind_std',</span> <span class="pre">'sphu':</span> <span class="pre">'specific_humidity',</span> <span class="pre">'tcld':</span> <span class="pre">'total_cloud_cover',</span> <span class="pre">'temp':</span> <span class="pre">'near_surface_temperature',</span> <span class="pre">'temz':</span> <span class="pre">'temperature',</span> <span class="pre">'time':</span> <span class="pre">'age',</span> <span class="pre">'tlgr':</span> <span class="pre">'lagrangian_timescale',</span> <span class="pre">'whtf':</span> <span class="pre">'latent_heat_flux',</span> <span class="pre">'wout':</span> <span class="pre">'vertical_wind',</span> <span class="pre">'zagl':</span> <span class="pre">'zagl',</span> <span class="pre">'zcfx':</span> <span class="pre">'convective_displacement',</span> <span class="pre">'zloc':</span> <span class="pre">'convection_limit_height',</span> <span class="pre">'zsfc':</span> <span class="pre">'terrain_height'}</span></span><a class="headerlink" href="#runtraj.models.hysplit.config.PARTICLE_COLUMNS" title="Link to this definition">#</a></dt>
+<dd><p>the columns of
+<a class="reference internal" href="runtraj.particles.PARTICLE_SCHEMA.html#runtraj.particles.PARTICLE_SCHEMA" title="runtraj.particles.PARTICLE_SCHEMA"><code class="xref py py-data docutils literal notranslate"><span class="pre">runtraj.particles.PARTICLE_SCHEMA</span></code></a>, then a readable name for each
+other variable <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code> writes (<code class="docutils literal notranslate"><span class="pre">output.f</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The particle table’s column for each <code class="docutils literal notranslate"><span class="pre">varsiwant</span></code> code</p>
+</dd>
+</dl>
 </dd></dl>
 
 </section>

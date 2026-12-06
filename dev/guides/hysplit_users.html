@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=56918ea9"></script>
+    <script src="../_static/documentation_options.js?v=6fb21ff9"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev56+ga59a8b750" />
+  <meta name="docsearch:version" content="0.1.0a9.dev57+gb941369ad" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -581,8 +581,10 @@ hour and are followed 6 hours forward:</p>
 <p><code class="docutils literal notranslate"><span class="pre">n_hours</span></code> is <code class="docutils literal notranslate"><span class="pre">CONTROL</span></code>’s total run time: positive runs forward, negative
 backward. <code class="docutils literal notranslate"><span class="pre">emisshrs</span></code> is the hours of emission, and <code class="docutils literal notranslate"><span class="pre">zagl</span></code> the height
 above ground in meters. The other columns are the met at each particle that
-<code class="docutils literal notranslate"><span class="pre">varsiwant</span></code> asks for, by HYSPLIT’s names (<code class="docutils literal notranslate"><span class="pre">mlht</span></code>, <code class="docutils literal notranslate"><span class="pre">pres</span></code>, <code class="docutils literal notranslate"><span class="pre">dens</span></code>,
-…), and <code class="docutils literal notranslate"><span class="pre">foot</span></code> is HYSPLIT’s own. <code class="docutils literal notranslate"><span class="pre">krand=2</span></code> with a <code class="docutils literal notranslate"><span class="pre">seed</span></code> makes the
+<code class="docutils literal notranslate"><span class="pre">varsiwant</span></code> asks for, under readable names: <code class="docutils literal notranslate"><span class="pre">mlht</span></code> is
+<code class="docutils literal notranslate"><span class="pre">mixed_layer_height</span></code>, <code class="docutils literal notranslate"><span class="pre">pres</span></code> is <code class="docutils literal notranslate"><span class="pre">pressure</span></code>, <code class="docutils literal notranslate"><span class="pre">dens</span></code> is <code class="docutils literal notranslate"><span class="pre">density</span></code>,
+and <code class="docutils literal notranslate"><span class="pre">foot</span></code> is <code class="docutils literal notranslate"><span class="pre">flux_sensitivity</span></code> (<a class="reference internal" href="../reference/particles.html"><span class="doc">The Particle Table</span></a> lists
+them all). <code class="docutils literal notranslate"><span class="pre">krand=2</span></code> with a <code class="docutils literal notranslate"><span class="pre">seed</span></code> makes the
 run repeatable.</p>
 <p>The met is the folder of your ARL files. runtraj reads which times each
 file holds from its header, and gives HYSPLIT the ones the run needs.

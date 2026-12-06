@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=56918ea9"></script>
+    <script src="../../_static/documentation_options.js?v=6fb21ff9"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev56+ga59a8b750" />
+  <meta name="docsearch:version" content="0.1.0a9.dev57+gb941369ad" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -984,6 +984,7 @@
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.concentration_config.SAMPLING_TYPES.html">runtraj.models.hysplit.concentration_config.SAMPLING_TYPES</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.read_tdump.html">runtraj.models.hysplit.read_tdump</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.tdump.TDUMP_COLUMNS.html">runtraj.models.hysplit.tdump.TDUMP_COLUMNS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.tdump.TDUMP_SCALE.html">runtraj.models.hysplit.tdump.TDUMP_SCALE</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.config.TRAJECTORY_SETTINGS.html">runtraj.models.hysplit.config.TRAJECTORY_SETTINGS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.config.TRAJECTORY_ONLY_SETTINGS.html">runtraj.models.hysplit.config.TRAJECTORY_ONLY_SETTINGS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS.html">runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS</a></li>
@@ -1124,9 +1125,9 @@
 <h1>runtraj.models.flexpart.PARTICLE_COLUMNS<a class="headerlink" href="#runtraj-models-flexpart-particle-columns" title="Link to this heading">#</a></h1>
 <dl class="py data">
 <dt class="sig sig-object py" id="runtraj.models.flexpart.PARTICLE_COLUMNS">
-<span class="sig-prename descclassname"><span class="pre">runtraj.models.flexpart.</span></span><span class="sig-name descname"><span class="pre">PARTICLE_COLUMNS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'T':</span> <span class="pre">'temz',</span> <span class="pre">'hmix':</span> <span class="pre">'mlht',</span> <span class="pre">'lat':</span> <span class="pre">'lat',</span> <span class="pre">'lon':</span> <span class="pre">'lon',</span> <span class="pre">'prs':</span> <span class="pre">'pres',</span> <span class="pre">'rho':</span> <span class="pre">'dens',</span> <span class="pre">'sh':</span> <span class="pre">'sphu',</span> <span class="pre">'to':</span> <span class="pre">'zsfc',</span> <span class="pre">'z':</span> <span class="pre">'zagl'}</span></span><a class="headerlink" href="#runtraj.models.flexpart.PARTICLE_COLUMNS" title="Link to this definition">#</a></dt>
-<dd><p>FLEXPART’s names for the particle table’s columns, and for the columns a
-HYSPLIT run names otherwise; other variables keep FLEXPART’s names.</p>
+<span class="sig-prename descclassname"><span class="pre">runtraj.models.flexpart.</span></span><span class="sig-name descname"><span class="pre">PARTICLE_COLUMNS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'T':</span> <span class="pre">'temperature',</span> <span class="pre">'hmix':</span> <span class="pre">'mixed_layer_height',</span> <span class="pre">'lat':</span> <span class="pre">'lat',</span> <span class="pre">'lon':</span> <span class="pre">'lon',</span> <span class="pre">'prs':</span> <span class="pre">'pressure',</span> <span class="pre">'rho':</span> <span class="pre">'density',</span> <span class="pre">'sh':</span> <span class="pre">'specific_humidity',</span> <span class="pre">'to':</span> <span class="pre">'terrain_height',</span> <span class="pre">'z':</span> <span class="pre">'zagl'}</span></span><a class="headerlink" href="#runtraj.models.flexpart.PARTICLE_COLUMNS" title="Link to this definition">#</a></dt>
+<dd><p>The particle table’s column for each field FLEXPART writes with runtraj’s
+<code class="docutils literal notranslate"><span class="pre">PARTOPTIONS</span></code>, by FLEXPART’s name in the file.</p>
 </dd></dl>
 
 </section>

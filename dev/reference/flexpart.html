@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=56918ea9"></script>
+    <script src="../_static/documentation_options.js?v=6fb21ff9"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev56+ga59a8b750" />
+  <meta name="docsearch:version" content="0.1.0a9.dev57+gb941369ad" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -984,6 +984,7 @@
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.concentration_config.SAMPLING_TYPES.html">runtraj.models.hysplit.concentration_config.SAMPLING_TYPES</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.read_tdump.html">runtraj.models.hysplit.read_tdump</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.tdump.TDUMP_COLUMNS.html">runtraj.models.hysplit.tdump.TDUMP_COLUMNS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.tdump.TDUMP_SCALE.html">runtraj.models.hysplit.tdump.TDUMP_SCALE</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.config.TRAJECTORY_SETTINGS.html">runtraj.models.hysplit.config.TRAJECTORY_SETTINGS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.config.TRAJECTORY_ONLY_SETTINGS.html">runtraj.models.hysplit.config.TRAJECTORY_ONLY_SETTINGS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS.html">runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS</a></li>
@@ -1147,8 +1148,8 @@ output is the simulation’s log.</p>
 <p><a class="reference internal" href="_api/runtraj.models.flexpart.read_partoutput.html#runtraj.models.flexpart.read_partoutput" title="runtraj.models.flexpart.read_partoutput"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.models.flexpart.read_partoutput()</span></code></a> reads FLEXPART’s
 <code class="docutils literal notranslate"><span class="pre">partoutput_*.nc</span></code> files into the particle table (<a class="reference internal" href="particles.html"><span class="doc">The Particle Table</span></a>), and
 reads a run made outside runtraj too. Beside <code class="docutils literal notranslate"><span class="pre">lon</span></code>, <code class="docutils literal notranslate"><span class="pre">lat</span></code> and <code class="docutils literal notranslate"><span class="pre">zagl</span></code>,
-the table has FLEXPART’s values at each particle under the names HYSPLIT’s
-have:</p>
+the table has FLEXPART’s values at each particle under the same readable
+names as HYSPLIT’s:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Column</p></th>
@@ -1158,32 +1159,33 @@ have:</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mlht</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mixed_layer_height</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">hmix</span></code></p></td>
 <td><p>m</p></td>
 <td><p>Height of the mixed layer above ground.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dens</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">density</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">rho</span></code></p></td>
 <td><p>kg m<sup>-3</sup></p></td>
 <td><p>Air density.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pres</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pressure</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">prs</span></code></p></td>
 <td><p>hPa</p></td>
 <td><p>Pressure (FLEXPART writes Pa).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">temz</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">temperature</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">T</span></code></p></td>
 <td><p>K</p></td>
-<td><p>Air temperature at the particle (HYSPLIT’s <code class="docutils literal notranslate"><span class="pre">temz</span></code>).</p></td>
+<td><p>Air temperature at the particle. HYSPLIT 5.3.0 and later write the
+virtual temperature under this name (<a class="reference internal" href="particles.html"><span class="doc">The Particle Table</span></a>).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sphu</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">specific_humidity</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">sh</span></code></p></td>
 <td><p>kg kg<sup>-1</sup></p></td>
 <td><p>Specific humidity.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">zsfc</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">terrain_height</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">to</span></code></p></td>
 <td><p>m</p></td>
 <td><p>Height of the terrain above sea level.</p></td>
@@ -1204,10 +1206,10 @@ points take their particles in turn
 output FLEXPART writes the positions there but none of the values it
 interpolates from the met. The eta build writes no height there either,
 so <code class="docutils literal notranslate"><span class="pre">zagl</span></code> is NaN in a run’s last rows.</p></li>
-<li><p><strong>In a run on GFS made outside runtraj,</strong> <code class="docutils literal notranslate"><span class="pre">pres</span></code> <strong>and</strong> <code class="docutils literal notranslate"><span class="pre">dens</span></code>
+<li><p><strong>In a run on GFS made outside runtraj,</strong> <code class="docutils literal notranslate"><span class="pre">pressure</span></code> <strong>and</strong> <code class="docutils literal notranslate"><span class="pre">density</span></code>
 <strong>near the ground are those of the lowest pressure level above the
 terrain.</strong> At a site at 1767 m where
-GFS’s surface pressure was 817 hPa, FLEXPART’s <code class="docutils literal notranslate"><span class="pre">pres</span></code> at the ground was
+GFS’s surface pressure was 817 hPa, FLEXPART’s <code class="docutils literal notranslate"><span class="pre">pressure</span></code> at the ground was
 about 792 hPa.</p></li>
 </ul>
 </section>
@@ -1231,7 +1233,7 @@ about 792 hPa.</p></li>
 <td><p>Read FLEXPART 11 <code class="docutils literal notranslate"><span class="pre">partoutput</span></code> files as one particle table.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.models.flexpart.PARTICLE_COLUMNS.html#runtraj.models.flexpart.PARTICLE_COLUMNS" title="runtraj.models.flexpart.PARTICLE_COLUMNS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.flexpart.PARTICLE_COLUMNS</span></code></a></p></td>
-<td><p>FLEXPART's names for the particle table's columns, and for the columns a HYSPLIT run names otherwise; other variables keep FLEXPART's names.</p></td>
+<td><p>The particle table's column for each field FLEXPART writes with runtraj's <code class="docutils literal notranslate"><span class="pre">PARTOPTIONS</span></code>, by FLEXPART's name in the file.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.models.flexpart.model.run_flexpart.html#runtraj.models.flexpart.model.run_flexpart" title="runtraj.models.flexpart.model.run_flexpart"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.flexpart.model.run_flexpart</span></code></a></p></td>
 <td><p>Run the checkout's FLEXPART build (<code class="docutils literal notranslate"><span class="pre">config.executable</span></code>) in <em>workdir</em>, writing its output to <code class="docutils literal notranslate"><span class="pre">flexpart.log</span></code>.</p></td>

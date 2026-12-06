@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=56918ea9"></script>
+    <script src="../_static/documentation_options.js?v=6fb21ff9"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev56+ga59a8b750" />
+  <meta name="docsearch:version" content="0.1.0a9.dev57+gb941369ad" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -984,6 +984,7 @@
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.concentration_config.SAMPLING_TYPES.html">runtraj.models.hysplit.concentration_config.SAMPLING_TYPES</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.read_tdump.html">runtraj.models.hysplit.read_tdump</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.tdump.TDUMP_COLUMNS.html">runtraj.models.hysplit.tdump.TDUMP_COLUMNS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.tdump.TDUMP_SCALE.html">runtraj.models.hysplit.tdump.TDUMP_SCALE</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.config.TRAJECTORY_SETTINGS.html">runtraj.models.hysplit.config.TRAJECTORY_SETTINGS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.config.TRAJECTORY_ONLY_SETTINGS.html">runtraj.models.hysplit.config.TRAJECTORY_ONLY_SETTINGS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS.html">runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS</a></li>
@@ -1166,14 +1167,14 @@ int32.</p></td>
 </table>
 </div>
 <p>A model adds a column for each value it writes along the trajectory.
-HYSPLIT always writes <code class="docutils literal notranslate"><span class="pre">pres</span></code>, and one more for each <code class="docutils literal notranslate"><span class="pre">tm_</span></code> setting that
+HYSPLIT always writes <code class="docutils literal notranslate"><span class="pre">pressure</span></code>, and one more for each <code class="docutils literal notranslate"><span class="pre">tm_</span></code> setting that
 is 1:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
+<col style="width: 22.0%" />
 <col style="width: 14.0%" />
-<col style="width: 16.0%" />
-<col style="width: 16.0%" />
-<col style="width: 54.0%" />
+<col style="width: 14.0%" />
+<col style="width: 50.0%" />
 </colgroup>
 <thead>
 <tr class="row-odd"><th class="head"><p>Column</p></th>
@@ -1183,54 +1184,56 @@ is 1:</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pres</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pressure</span></code></p></td>
 <td><p>always</p></td>
 <td><p>hPa</p></td>
 <td><p>Pressure (<code class="docutils literal notranslate"><span class="pre">PRESSURE</span></code>).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tpot</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">potential_temperature</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">tm_tpot</span></code></p></td>
 <td><p>K</p></td>
 <td><p>Potential temperature (<code class="docutils literal notranslate"><span class="pre">THETA</span></code>). Also written when the vertical
 motion is isentropic (<code class="docutils literal notranslate"><span class="pre">w_option:</span> <span class="pre">2</span></code>).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">temz</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">temperature</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">tm_tamb</span></code></p></td>
 <td><p>K</p></td>
 <td><p>Air temperature at the trajectory (<code class="docutils literal notranslate"><span class="pre">AIR_TEMP</span></code>).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rain</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rain_rate</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">tm_rain</span></code></p></td>
-<td><p>mm per hour</p></td>
-<td><p>Rainfall (<code class="docutils literal notranslate"><span class="pre">RAINFALL</span></code>).</p></td>
+<td><p>m min⁻¹</p></td>
+<td><p>Precipitation rate at the ground (<code class="docutils literal notranslate"><span class="pre">RAINFALL</span></code>, which HYSPLIT
+writes in mm per hour).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mlht</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mixed_layer_height</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">tm_mixd</span></code></p></td>
 <td><p>m</p></td>
 <td><p>Mixed-layer depth (<code class="docutils literal notranslate"><span class="pre">MIXDEPTH</span></code>).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">relh</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">relative_humidity</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">tm_relh</span></code></p></td>
-<td><p>percent</p></td>
-<td><p>Relative humidity (<code class="docutils literal notranslate"><span class="pre">RELHUMID</span></code>).</p></td>
+<td><p>fraction</p></td>
+<td><p>Relative humidity, from 0 to 1 (<code class="docutils literal notranslate"><span class="pre">RELHUMID</span></code>, which HYSPLIT writes
+in percent).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sphu</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">specific_humidity</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">tm_sphu</span></code></p></td>
-<td><p>g/kg</p></td>
-<td><p>Specific humidity (<code class="docutils literal notranslate"><span class="pre">SPCHUMID</span></code>).</p></td>
+<td><p>kg kg⁻¹</p></td>
+<td><p>Specific humidity (<code class="docutils literal notranslate"><span class="pre">SPCHUMID</span></code>, which HYSPLIT writes in g/kg).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mixr</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">water_vapor_mixing_ratio</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">tm_mixr</span></code></p></td>
 <td><p>g/kg</p></td>
 <td><p>Water vapor mixing ratio (<code class="docutils literal notranslate"><span class="pre">H2OMIXRA</span></code>).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">zsfc</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">terrain_height</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">tm_terr</span></code></p></td>
 <td><p>m</p></td>
-<td><p>Terrain height above sea level (<code class="docutils literal notranslate"><span class="pre">TERR_MSL</span></code>). <code class="docutils literal notranslate"><span class="pre">zagl</span> <span class="pre">+</span> <span class="pre">zsfc</span></code> is
-the trajectory’s height above sea level.</p></td>
+<td><p>Terrain height above sea level (<code class="docutils literal notranslate"><span class="pre">TERR_MSL</span></code>). <code class="docutils literal notranslate"><span class="pre">zagl</span> <span class="pre">+</span>
+<span class="pre">terrain_height</span></code> is the trajectory’s height above sea level.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dswf</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">downward_shortwave</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">tm_dswf</span></code></p></td>
 <td><p>W m⁻²</p></td>
 <td><p>Downward shortwave flux (<code class="docutils literal notranslate"><span class="pre">SUN_FLUX</span></code>).</p></td>
@@ -1240,10 +1243,12 @@ the trajectory’s height above sea level.</p></td>
 </div>
 <p>The values are HYSPLIT’s, as its file holds them, to one decimal (three
 for <code class="docutils literal notranslate"><span class="pre">lon</span></code> and <code class="docutils literal notranslate"><span class="pre">lat</span></code>). A column that shares its name with a particle
-column (<a class="reference internal" href="particles.html"><span class="doc">The Particle Table</span></a>) is the same quantity, except <code class="docutils literal notranslate"><span class="pre">rain</span></code> (m/min in
-a particle table, mm per hour here) and <code class="docutils literal notranslate"><span class="pre">sphu</span></code> (g/g in a particle table,
-g/kg here): check a unit here before you compare the two.</p>
-<p>The table is not the particle table. It has no <code class="docutils literal notranslate"><span class="pre">foot</span></code> and no <code class="docutils literal notranslate"><span class="pre">weight</span></code>,
+column (<a class="reference internal" href="particles.html"><span class="doc">The Particle Table</span></a>) is in the particle table’s unit: runtraj converts
+<code class="docutils literal notranslate"><span class="pre">rain_rate</span></code>, <code class="docutils literal notranslate"><span class="pre">relative_humidity</span></code> and <code class="docutils literal notranslate"><span class="pre">specific_humidity</span></code> from
+HYSPLIT’s (<a class="reference internal" href="_api/runtraj.models.hysplit.tdump.TDUMP_SCALE.html#runtraj.models.hysplit.tdump.TDUMP_SCALE" title="runtraj.models.hysplit.tdump.TDUMP_SCALE"><code class="xref py py-data docutils literal notranslate"><span class="pre">runtraj.models.hysplit.tdump.TDUMP_SCALE</span></code></a>).
+<code class="docutils literal notranslate"><span class="pre">temperature</span></code> here is the air temperature in every HYSPLIT version, where
+a particle table’s is the virtual temperature from HYSPLIT 5.3.0.</p>
+<p>The table is not the particle table. It has no <code class="docutils literal notranslate"><span class="pre">flux_sensitivity</span></code> and no <code class="docutils literal notranslate"><span class="pre">weight</span></code>,
 the particle transforms do not run on it, and a stage that reads particles
 is refused on a variant that makes trajectories.</p>
 <p>The file of one release is Parquet, under <code class="docutils literal notranslate"><span class="pre">trajectories/</span></code> in the output

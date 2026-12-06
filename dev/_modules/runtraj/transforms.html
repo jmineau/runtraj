@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=56918ea9"></script>
+    <script src="../../_static/documentation_options.js?v=6fb21ff9"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev56+ga59a8b750" />
+  <meta name="docsearch:version" content="0.1.0a9.dev57+gb941369ad" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -456,7 +456,7 @@
 <span class="sd">by the fraction that survives to the release. A transform multiplies the</span>
 <span class="sd">particles' ``weight`` column by that factor; a table without the column</span>
 <span class="sd">starts from 1. A stage multiplies what it makes from a row by the row's</span>
-<span class="sd">weight (PYSTILT's footprint stage multiplies ``foot``).</span>
+<span class="sd">weight (PYSTILT's footprint stage multiplies ``flux_sensitivity``).</span>
 
 <span class="sd">The built-ins are pydantic models whose fields are their keys, listed in</span>
 <span class="sd">a stage's settings in ``config.yaml`` (here PYSTILT's footprint stage)::</span>
@@ -504,7 +504,7 @@
 <span class="sd">``check(releases, directory)`` method that returns what is wrong with the</span>
 <span class="sd">transform's inputs for those release ids, as ``(check, release id or</span>
 <span class="sd">None, message)`` tuples, and ``reads_zsfc = True`` for a transform that</span>
-<span class="sd">reads ``zsfc`` for a release above sea level.</span>
+<span class="sd">reads ``terrain_height`` for a release above sea level.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>

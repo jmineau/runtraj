@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=56918ea9"></script>
+    <script src="../../../_static/documentation_options.js?v=6fb21ff9"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev56+ga59a8b750" />
+  <meta name="docsearch:version" content="0.1.0a9.dev57+gb941369ad" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -516,10 +516,10 @@
 <span class="c1">#: ``PRES`` stands for the pressure: the met's ``PRES`` field where it has</span>
 <span class="c1">#: one (:func:`_pressure_variable`).</span>
 <span class="n">_MET_VARIABLES</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"mlht"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"PBLH"</span><span class="p">,),</span>
-    <span class="s2">"dens"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"PRES"</span><span class="p">,</span> <span class="s2">"TEMP"</span><span class="p">,</span> <span class="s2">"SPHU"</span><span class="p">),</span>
-    <span class="s2">"pres"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"PRES"</span><span class="p">,),</span>
-    <span class="s2">"zsfc"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"SHGT"</span><span class="p">,),</span>
+    <span class="s2">"mixed_layer_height"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"PBLH"</span><span class="p">,),</span>
+    <span class="s2">"density"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"PRES"</span><span class="p">,</span> <span class="s2">"TEMP"</span><span class="p">,</span> <span class="s2">"SPHU"</span><span class="p">),</span>
+    <span class="s2">"pressure"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"PRES"</span><span class="p">,),</span>
+    <span class="s2">"terrain_height"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"SHGT"</span><span class="p">,),</span>
 <span class="p">}</span>
 
 <span class="c1">#: The top of the domain of a HYSPLIT run that does not set one, in meters</span>
@@ -617,7 +617,12 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">sample_met</span><span class="p">(</span>
     <span class="n">particles</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
     <span class="n">met</span><span class="p">:</span> <span class="n">Met</span><span class="p">,</span>
-    <span class="n">columns</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"mlht"</span><span class="p">,</span> <span class="s2">"dens"</span><span class="p">,</span> <span class="s2">"pres"</span><span class="p">,</span> <span class="s2">"zsfc"</span><span class="p">),</span>
+    <span class="n">columns</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">"mixed_layer_height"</span><span class="p">,</span>
+        <span class="s2">"density"</span><span class="p">,</span>
+        <span class="s2">"pressure"</span><span class="p">,</span>
+        <span class="s2">"terrain_height"</span><span class="p">,</span>
+    <span class="p">),</span>
     <span class="o">*</span><span class="p">,</span>
     <span class="n">z_top</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"auto"</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="s2">"auto"</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
@@ -637,19 +642,19 @@
 <span class="sd">    versions pick a different grid for a *z_top* below about 1.1 km. Each</span>
 <span class="sd">    column comes from these ARL variables:</span>
 
-<span class="sd">    - ``mlht`` is ``PBLH``, the met model's boundary-layer height, in m</span>
+<span class="sd">    - ``mixed_layer_height`` is ``PBLH``, the met model's boundary-layer height, in m</span>
 <span class="sd">      above ground.</span>
-<span class="sd">    - ``dens`` is 100 ``PRES`` / (R ``TEMP`` (1 + 0.61 ``SPHU``)), the</span>
+<span class="sd">    - ``density`` is 100 ``PRES`` / (R ``TEMP`` (1 + 0.61 ``SPHU``)), the</span>
 <span class="sd">      density of moist air in kg m⁻³, with R = 287.04 J kg⁻¹ K⁻¹. Met</span>
 <span class="sd">      without ``SPHU`` gives the density of dry air, up to about 1 %</span>
 <span class="sd">      higher, as :func:`calc_pbl_height` uses.</span>
-<span class="sd">    - ``pres`` is ``PRES``, the pressure, in hPa. Met without a ``PRES``</span>
+<span class="sd">    - ``pressure`` is ``PRES``, the pressure, in hPa. Met without a ``PRES``</span>
 <span class="sd">      field, such as GFS on pressure levels or ERA5 on model levels, gives</span>
 <span class="sd">      the pressure of its vertical axis instead.</span>
-<span class="sd">    - ``zsfc`` is ``SHGT``, the terrain height, in m above sea level.</span>
+<span class="sd">    - ``terrain_height`` is ``SHGT``, the terrain height, in m above sea level.</span>
 
-<span class="sd">    ``pres`` and ``dens`` follow what HYSPLIT reads, to the differences</span>
-<span class="sd">    under Notes. ``mlht`` is the met's. HYSPLIT's own ``mlht`` is the met's</span>
+<span class="sd">    ``pressure`` and ``density`` follow what HYSPLIT reads, to the differences</span>
+<span class="sd">    under Notes. ``mixed_layer_height`` is the met's. HYSPLIT's own ``mixed_layer_height`` is the met's</span>
 <span class="sd">    ``PBLH`` (at least ``kmix0``) only when HYSPLIT runs with ``kmixd: 0``;</span>
 <span class="sd">    with HYSPLIT's default, ``kmixd: 3``, it finds the mixed layer from the</span>
 <span class="sd">    profile, as :func:`calc_pbl_height` does.</span>
@@ -667,7 +672,7 @@
 <span class="sd">        :func:`runtraj.particles.particles_metadata`), or met in another</span>
 <span class="sd">        format as one Dataset in :func:`arlmet.open_dataset`'s layout</span>
 <span class="sd">        (:meth:`runtraj.models.MetConfig.open`, or an arlmet converter's output).</span>
-<span class="sd">    columns : iterable of str, default ("mlht", "dens", "pres", "zsfc")</span>
+<span class="sd">    columns : iterable of str, default ("mixed_layer_height", "density", "pressure", "terrain_height")</span>
 <span class="sd">        The columns to add.</span>
 <span class="sd">    z_top : float, None or "auto", default "auto"</span>
 <span class="sd">        The top of the run's domain in meters (``z_top`` of</span>
@@ -704,14 +709,14 @@
 <span class="sd">    On two 6-hour HRRR runs from Salt Lake City, one in winter and one in</span>
 <span class="sd">    summer, the sampled columns differ from the ones HYSPLIT wrote by:</span>
 
-<span class="sd">    - ``zsfc``: a few meters, since HYSPLIT reads the terrain where the</span>
+<span class="sd">    - ``terrain_height``: a few meters, since HYSPLIT reads the terrain where the</span>
 <span class="sd">      particle was before its turbulent step.</span>
-<span class="sd">    - ``mlht``: a median of 16 to 30 m, against a HYSPLIT run with ``kmixd: 0``</span>
+<span class="sd">    - ``mixed_layer_height``: a median of 16 to 30 m, against a HYSPLIT run with ``kmixd: 0``</span>
 <span class="sd">      floored at ``kmix0``. HYSPLIT reads the nearest grid point's ``PBLH``;</span>
 <span class="sd">      this function interpolates it.</span>
-<span class="sd">    - ``pres``: a median of 0.02 hPa, 0.23 to 0.30 hPa at the 95th</span>
+<span class="sd">    - ``pressure``: a median of 0.02 hPa, 0.23 to 0.30 hPa at the 95th</span>
 <span class="sd">      percentile, and 1.4 to 4.6 hPa at worst.</span>
-<span class="sd">    - ``dens``: 0.17 to 0.57 % higher, more in moister air.</span>
+<span class="sd">    - ``density``: 0.17 to 0.57 % higher, more in moister air.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -720,12 +725,12 @@
 <span class="sd">    ... )  # doctest: +SKIP</span>
 <span class="sd">    &gt;&gt;&gt; hysplit = sim.particles  # doctest: +SKIP</span>
 <span class="sd">    &gt;&gt;&gt; sampled = runtraj.sampling.sample_met(  # doctest: +SKIP</span>
-<span class="sd">    ...     hysplit.drop(columns="pres"),</span>
+<span class="sd">    ...     hysplit.drop(columns="pressure"),</span>
 <span class="sd">    ...     meta.met_files,</span>
-<span class="sd">    ...     columns=["pres"],</span>
+<span class="sd">    ...     columns=["pressure"],</span>
 <span class="sd">    ...     z_top=meta.settings["z_top"],</span>
 <span class="sd">    ... )</span>
-<span class="sd">    &gt;&gt;&gt; (sampled["pres"] - hysplit["pres"]).describe()  # doctest: +SKIP</span>
+<span class="sd">    &gt;&gt;&gt; (sampled["pressure"] - hysplit["pressure"]).describe()  # doctest: +SKIP</span>
 <span class="sd">    """</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">arlmet</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">arlmet.vertical</span><span class="w"> </span><span class="kn">import</span> <span class="n">R_D</span>
@@ -798,7 +803,7 @@
 
     <span class="n">out</span> <span class="o">=</span> <span class="n">particles</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
     <span class="k">for</span> <span class="n">column</span> <span class="ow">in</span> <span class="n">columns</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">column</span> <span class="o">==</span> <span class="s2">"dens"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">column</span> <span class="o">==</span> <span class="s2">"density"</span><span class="p">:</span>
             <span class="n">sphu</span> <span class="o">=</span> <span class="n">values_at</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"SPHU"</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
             <span class="n">virtual_temperature</span> <span class="o">=</span> <span class="n">values_at</span><span class="p">[</span><span class="s2">"TEMP"</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="mf">0.61</span> <span class="o">*</span> <span class="n">sphu</span><span class="p">)</span>
             <span class="n">out</span><span class="p">[</span><span class="n">column</span><span class="p">]</span> <span class="o">=</span> <span class="mf">100.0</span> <span class="o">*</span> <span class="n">values_at</span><span class="p">[</span><span class="s2">"PRES"</span><span class="p">]</span> <span class="o">/</span> <span class="p">(</span><span class="n">R_D</span> <span class="o">*</span> <span class="n">virtual_temperature</span><span class="p">)</span>

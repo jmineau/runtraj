@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=56918ea9"></script>
+    <script src="../../../../_static/documentation_options.js?v=6fb21ff9"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev56+ga59a8b750" />
+  <meta name="docsearch:version" content="0.1.0a9.dev57+gb941369ad" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -553,9 +553,40 @@
 <span class="p">}</span>
 
 
-<span class="c1">#: HYSPLIT's names for the columns the particle table names otherwise</span>
-<span class="c1">#: (:data:`runtraj.particles.PARTICLE_SCHEMA`); the rest keep HYSPLIT's.</span>
-<span class="n">PARTICLE_COLUMNS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"indx"</span><span class="p">:</span> <span class="s2">"particle"</span><span class="p">,</span> <span class="s2">"time"</span><span class="p">:</span> <span class="s2">"age"</span><span class="p">,</span> <span class="s2">"long"</span><span class="p">:</span> <span class="s2">"lon"</span><span class="p">,</span> <span class="s2">"lati"</span><span class="p">:</span> <span class="s2">"lat"</span><span class="p">}</span>
+<span class="c1">#: The particle table's column for each ``varsiwant`` code: the columns of</span>
+<span class="c1">#: :data:`runtraj.particles.PARTICLE_SCHEMA`, then a readable name for each</span>
+<span class="c1">#: other variable ``hycs_std`` writes (``output.f``).</span>
+<span class="n">PARTICLE_COLUMNS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"indx"</span><span class="p">:</span> <span class="s2">"particle"</span><span class="p">,</span>
+    <span class="s2">"time"</span><span class="p">:</span> <span class="s2">"age"</span><span class="p">,</span>
+    <span class="s2">"long"</span><span class="p">:</span> <span class="s2">"lon"</span><span class="p">,</span>
+    <span class="s2">"lati"</span><span class="p">:</span> <span class="s2">"lat"</span><span class="p">,</span>
+    <span class="s2">"zagl"</span><span class="p">:</span> <span class="s2">"zagl"</span><span class="p">,</span>
+    <span class="s2">"sigw"</span><span class="p">:</span> <span class="s2">"vertical_wind_std"</span><span class="p">,</span>
+    <span class="s2">"tlgr"</span><span class="p">:</span> <span class="s2">"lagrangian_timescale"</span><span class="p">,</span>
+    <span class="s2">"zsfc"</span><span class="p">:</span> <span class="s2">"terrain_height"</span><span class="p">,</span>
+    <span class="s2">"icdx"</span><span class="p">:</span> <span class="s2">"cloud_index"</span><span class="p">,</span>
+    <span class="s2">"temp"</span><span class="p">:</span> <span class="s2">"near_surface_temperature"</span><span class="p">,</span>
+    <span class="s2">"samt"</span><span class="p">:</span> <span class="s2">"surface_layer_time"</span><span class="p">,</span>
+    <span class="s2">"foot"</span><span class="p">:</span> <span class="s2">"flux_sensitivity"</span><span class="p">,</span>
+    <span class="s2">"shtf"</span><span class="p">:</span> <span class="s2">"sensible_heat_flux"</span><span class="p">,</span>
+    <span class="s2">"tcld"</span><span class="p">:</span> <span class="s2">"total_cloud_cover"</span><span class="p">,</span>
+    <span class="s2">"dmas"</span><span class="p">:</span> <span class="s2">"mass_correction"</span><span class="p">,</span>
+    <span class="s2">"dens"</span><span class="p">:</span> <span class="s2">"density"</span><span class="p">,</span>
+    <span class="s2">"rhfr"</span><span class="p">:</span> <span class="s2">"relative_humidity"</span><span class="p">,</span>
+    <span class="s2">"sphu"</span><span class="p">:</span> <span class="s2">"specific_humidity"</span><span class="p">,</span>
+    <span class="s2">"lcld"</span><span class="p">:</span> <span class="s2">"low_cloud_cover"</span><span class="p">,</span>
+    <span class="s2">"zloc"</span><span class="p">:</span> <span class="s2">"convection_limit_height"</span><span class="p">,</span>
+    <span class="s2">"dswf"</span><span class="p">:</span> <span class="s2">"downward_shortwave"</span><span class="p">,</span>
+    <span class="s2">"wout"</span><span class="p">:</span> <span class="s2">"vertical_wind"</span><span class="p">,</span>
+    <span class="s2">"mlht"</span><span class="p">:</span> <span class="s2">"mixed_layer_height"</span><span class="p">,</span>
+    <span class="s2">"rain"</span><span class="p">:</span> <span class="s2">"rain_rate"</span><span class="p">,</span>
+    <span class="s2">"crai"</span><span class="p">:</span> <span class="s2">"convective_rain_rate"</span><span class="p">,</span>
+    <span class="s2">"pres"</span><span class="p">:</span> <span class="s2">"pressure"</span><span class="p">,</span>
+    <span class="s2">"whtf"</span><span class="p">:</span> <span class="s2">"latent_heat_flux"</span><span class="p">,</span>
+    <span class="s2">"temz"</span><span class="p">:</span> <span class="s2">"temperature"</span><span class="p">,</span>
+    <span class="s2">"zcfx"</span><span class="p">:</span> <span class="s2">"convective_displacement"</span><span class="p">,</span>
+<span class="p">}</span>
 
 
 <span class="c1">#: The ``varsiwant`` codes a particle run must write: the particle table's</span>
@@ -567,7 +598,7 @@
 
 
 <span class="c1">#: Settings only the particle mode reads, the particle file's variables</span>
-<span class="c1">#: and interval, the height of ``foot`` (``veght``), and the release's length (in the</span>
+<span class="c1">#: and interval, the height of ``flux_sensitivity`` (``veght``), and the release's length (in the</span>
 <span class="c1">#: concentration mode each pollutant has its own ``hours``). A concentration</span>
 <span class="c1">#: run leaves them out: neither written nor recorded, so a ``hysplit`` block</span>
 <span class="c1">#: that sets them for its particle variants serves a concentration variant too.</span>
@@ -585,15 +616,15 @@
 <span class="c1">#: each asked for with its ``tm_`` setting: the setting, HYSPLIT's label for</span>
 <span class="c1">#: it in the trajectory file, and the column of the trajectory table.</span>
 <span class="n">TRAJECTORY_DIAGNOSTICS</span> <span class="o">=</span> <span class="p">(</span>
-    <span class="p">(</span><span class="s2">"tm_tpot"</span><span class="p">,</span> <span class="s2">"THETA"</span><span class="p">,</span> <span class="s2">"tpot"</span><span class="p">),</span>
-    <span class="p">(</span><span class="s2">"tm_tamb"</span><span class="p">,</span> <span class="s2">"AIR_TEMP"</span><span class="p">,</span> <span class="s2">"temz"</span><span class="p">),</span>
-    <span class="p">(</span><span class="s2">"tm_rain"</span><span class="p">,</span> <span class="s2">"RAINFALL"</span><span class="p">,</span> <span class="s2">"rain"</span><span class="p">),</span>
-    <span class="p">(</span><span class="s2">"tm_mixd"</span><span class="p">,</span> <span class="s2">"MIXDEPTH"</span><span class="p">,</span> <span class="s2">"mlht"</span><span class="p">),</span>
-    <span class="p">(</span><span class="s2">"tm_relh"</span><span class="p">,</span> <span class="s2">"RELHUMID"</span><span class="p">,</span> <span class="s2">"relh"</span><span class="p">),</span>
-    <span class="p">(</span><span class="s2">"tm_sphu"</span><span class="p">,</span> <span class="s2">"SPCHUMID"</span><span class="p">,</span> <span class="s2">"sphu"</span><span class="p">),</span>
-    <span class="p">(</span><span class="s2">"tm_mixr"</span><span class="p">,</span> <span class="s2">"H2OMIXRA"</span><span class="p">,</span> <span class="s2">"mixr"</span><span class="p">),</span>
-    <span class="p">(</span><span class="s2">"tm_terr"</span><span class="p">,</span> <span class="s2">"TERR_MSL"</span><span class="p">,</span> <span class="s2">"zsfc"</span><span class="p">),</span>
-    <span class="p">(</span><span class="s2">"tm_dswf"</span><span class="p">,</span> <span class="s2">"SUN_FLUX"</span><span class="p">,</span> <span class="s2">"dswf"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"tm_tpot"</span><span class="p">,</span> <span class="s2">"THETA"</span><span class="p">,</span> <span class="s2">"potential_temperature"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"tm_tamb"</span><span class="p">,</span> <span class="s2">"AIR_TEMP"</span><span class="p">,</span> <span class="s2">"temperature"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"tm_rain"</span><span class="p">,</span> <span class="s2">"RAINFALL"</span><span class="p">,</span> <span class="s2">"rain_rate"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"tm_mixd"</span><span class="p">,</span> <span class="s2">"MIXDEPTH"</span><span class="p">,</span> <span class="s2">"mixed_layer_height"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"tm_relh"</span><span class="p">,</span> <span class="s2">"RELHUMID"</span><span class="p">,</span> <span class="s2">"relative_humidity"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"tm_sphu"</span><span class="p">,</span> <span class="s2">"SPCHUMID"</span><span class="p">,</span> <span class="s2">"specific_humidity"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"tm_mixr"</span><span class="p">,</span> <span class="s2">"H2OMIXRA"</span><span class="p">,</span> <span class="s2">"water_vapor_mixing_ratio"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"tm_terr"</span><span class="p">,</span> <span class="s2">"TERR_MSL"</span><span class="p">,</span> <span class="s2">"terrain_height"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"tm_dswf"</span><span class="p">,</span> <span class="s2">"SUN_FLUX"</span><span class="p">,</span> <span class="s2">"downward_shortwave"</span><span class="p">),</span>
 <span class="p">)</span>
 
 <span class="c1">#: Settings only the trajectory mode reads, which values are written along a</span>
@@ -643,7 +674,7 @@
     <span class="s2">"kagl"</span><span class="p">:</span> <span class="p">(</span>
         <span class="mi">1</span><span class="p">,</span>
         <span class="s2">"runtraj writes KAGL=1, so zagl is the height above ground; set "</span>
-        <span class="s2">"tm_terr: 1 for the terrain height (zsfc), and add it for heights "</span>
+        <span class="s2">"tm_terr: 1 for the terrain height (terrain_height), and add it for heights "</span>
         <span class="s2">"above sea level"</span><span class="p">,</span>
     <span class="p">),</span>
     <span class="s2">"nstr"</span><span class="p">:</span> <span class="p">(</span>
@@ -675,7 +706,7 @@
 <span class="sd">    each. The wind-error group (``siguverr``, ``tluverr``, ``zcoruverr``,</span>
 <span class="sd">    ``horcoruverr``) perturbs the particles' winds, and the mixed-layer group</span>
 <span class="sd">    (``sigzierr``, ``tlzierr``, ``horcorzierr``) perturbs each particle's</span>
-<span class="sd">    ``foot`` by a random mixed-layer height error. Each group is set in full</span>
+<span class="sd">    ``flux_sensitivity`` by a random mixed-layer height error. Each group is set in full</span>
 <span class="sd">    or not at all. The wind-error group acts in the concentration mode</span>
 <span class="sd">    only on HYSPLIT 5.2.3 and earlier: later versions apply it only with</span>
 <span class="sd">    ``IDSP=2``, so a run there is refused.</span>
@@ -836,9 +867,10 @@
         <span class="n">default_factory</span><span class="o">=</span><span class="k">lambda</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">HYSPLIT_VARSIWANT</span><span class="p">),</span>
         <span class="n">description</span><span class="o">=</span><span class="p">(</span>
             <span class="s2">"Particle variables ``hycs_std`` writes to the trajectory output, "</span>
-            <span class="s2">"by the lowercase four-letter names HYSPLIT reads. Each is a "</span>
-            <span class="s2">"column of the particles under the same name, except ``indx``, "</span>
-            <span class="s2">"``time``, ``long``, and ``lati``. In ``mode: particle`` it must "</span>
+            <span class="s2">"by the lowercase four-letter names HYSPLIT reads. Each becomes a "</span>
+            <span class="s2">"column of the particles under a readable name (``pres`` is "</span>
+            <span class="s2">"``pressure``, ``foot`` is ``flux_sensitivity``; the reference "</span>
+            <span class="s2">"page on particles lists them all). In ``mode: particle`` it must "</span>
             <span class="s2">"hold ``time``, ``indx``, ``long``, ``lati``, and ``zagl``, which "</span>
             <span class="s2">"the particle table needs; the other modes do not read it. ``zcfx`` is the vertical "</span>
             <span class="s2">"displacement by convective flux along the trajectory, in m. "</span>
@@ -1260,63 +1292,66 @@
         <span class="mi">0</span><span class="p">,</span>
         <span class="n">description</span><span class="o">=</span><span class="p">(</span>
             <span class="s2">"Write the potential temperature along each trajectory (1), as "</span>
-            <span class="s2">"``tpot``, in K. In ``mode: trajectory`` only."</span>
+            <span class="s2">"``potential_temperature``, in K. In ``mode: trajectory`` only."</span>
         <span class="p">),</span>
     <span class="p">)</span>
     <span class="n">tm_tamb</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
         <span class="mi">0</span><span class="p">,</span>
         <span class="n">description</span><span class="o">=</span><span class="p">(</span>
             <span class="s2">"Write the air temperature along each trajectory (1), as "</span>
-            <span class="s2">"``temz``, in K. In ``mode: trajectory`` only."</span>
+            <span class="s2">"``temperature``, in K. In ``mode: trajectory`` only."</span>
         <span class="p">),</span>
     <span class="p">)</span>
     <span class="n">tm_rain</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
         <span class="mi">0</span><span class="p">,</span>
         <span class="n">description</span><span class="o">=</span><span class="p">(</span>
-            <span class="s2">"Write the rainfall along each trajectory (1), as ``rain``, in "</span>
-            <span class="s2">"mm per hour. In ``mode: trajectory`` only."</span>
+            <span class="s2">"Write the rainfall along each trajectory (1), as ``rain_rate``, "</span>
+            <span class="s2">"in m per minute, the particle table's unit (HYSPLIT writes mm "</span>
+            <span class="s2">"per hour). In ``mode: trajectory`` only."</span>
         <span class="p">),</span>
     <span class="p">)</span>
     <span class="n">tm_mixd</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
         <span class="mi">0</span><span class="p">,</span>
         <span class="n">description</span><span class="o">=</span><span class="p">(</span>
             <span class="s2">"Write the mixed-layer depth along each trajectory (1), as "</span>
-            <span class="s2">"``mlht``, in m. In ``mode: trajectory`` only."</span>
+            <span class="s2">"``mixed_layer_height``, in m. In ``mode: trajectory`` only."</span>
         <span class="p">),</span>
     <span class="p">)</span>
     <span class="n">tm_relh</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
         <span class="mi">0</span><span class="p">,</span>
         <span class="n">description</span><span class="o">=</span><span class="p">(</span>
             <span class="s2">"Write the relative humidity along each trajectory (1), as "</span>
-            <span class="s2">"``relh``, in percent. In ``mode: trajectory`` only."</span>
+            <span class="s2">"``relative_humidity``, as a fraction from 0 to 1, the particle "</span>
+            <span class="s2">"table's unit (HYSPLIT writes percent). In ``mode: trajectory`` only."</span>
         <span class="p">),</span>
     <span class="p">)</span>
     <span class="n">tm_sphu</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
         <span class="mi">0</span><span class="p">,</span>
         <span class="n">description</span><span class="o">=</span><span class="p">(</span>
             <span class="s2">"Write the specific humidity along each trajectory (1), as "</span>
-            <span class="s2">"``sphu``, in g/kg. In ``mode: trajectory`` only."</span>
+            <span class="s2">"``specific_humidity``, in kg/kg, the particle table's unit "</span>
+            <span class="s2">"(HYSPLIT writes g/kg). In ``mode: trajectory`` only."</span>
         <span class="p">),</span>
     <span class="p">)</span>
     <span class="n">tm_mixr</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
         <span class="mi">0</span><span class="p">,</span>
         <span class="n">description</span><span class="o">=</span><span class="p">(</span>
             <span class="s2">"Write the water vapor mixing ratio along each trajectory (1), "</span>
-            <span class="s2">"as ``mixr``, in g/kg. In ``mode: trajectory`` only."</span>
+            <span class="s2">"as ``water_vapor_mixing_ratio``, in g/kg. In ``mode: trajectory`` only."</span>
         <span class="p">),</span>
     <span class="p">)</span>
     <span class="n">tm_terr</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
         <span class="mi">0</span><span class="p">,</span>
         <span class="n">description</span><span class="o">=</span><span class="p">(</span>
             <span class="s2">"Write the terrain height along each trajectory (1), as "</span>
-            <span class="s2">"``zsfc``, in m above sea level. In ``mode: trajectory`` only."</span>
+            <span class="s2">"``terrain_height``, in m above sea level. In ``mode: trajectory`` only."</span>
         <span class="p">),</span>
     <span class="p">)</span>
     <span class="n">tm_dswf</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
         <span class="mi">0</span><span class="p">,</span>
         <span class="n">description</span><span class="o">=</span><span class="p">(</span>
             <span class="s2">"Write the downward shortwave flux along each trajectory (1), "</span>
-            <span class="s2">"as ``dswf``, in W/m2. In ``mode: trajectory`` only."</span>
+            <span class="s2">"as ``downward_shortwave``, in W/m2. In ``mode: trajectory`` only."</span>
         <span class="p">),</span>
     <span class="p">)</span>
     <span class="n">tratio</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
@@ -1335,7 +1370,7 @@
         <span class="n">gt</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
         <span class="n">description</span><span class="o">=</span><span class="p">(</span>
             <span class="s2">"Height below which HYSPLIT counts a particle's time toward its "</span>
-            <span class="s2">"``foot``: the depth surface fluxes are mixed through. A value of 1 "</span>
+            <span class="s2">"``flux_sensitivity``: the depth surface fluxes are mixed through. A value of 1 "</span>
             <span class="s2">"or less is a fraction of the mixed-layer height; a larger value is "</span>
             <span class="s2">"meters above ground."</span>
         <span class="p">),</span>

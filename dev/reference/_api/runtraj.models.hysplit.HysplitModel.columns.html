@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=56918ea9"></script>
+    <script src="../../_static/documentation_options.js?v=6fb21ff9"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev56+ga59a8b750" />
+  <meta name="docsearch:version" content="0.1.0a9.dev57+gb941369ad" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -984,6 +984,7 @@
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.concentration_config.SAMPLING_TYPES.html">runtraj.models.hysplit.concentration_config.SAMPLING_TYPES</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.read_tdump.html">runtraj.models.hysplit.read_tdump</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.tdump.TDUMP_COLUMNS.html">runtraj.models.hysplit.tdump.TDUMP_COLUMNS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.tdump.TDUMP_SCALE.html">runtraj.models.hysplit.tdump.TDUMP_SCALE</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.config.TRAJECTORY_SETTINGS.html">runtraj.models.hysplit.config.TRAJECTORY_SETTINGS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.config.TRAJECTORY_ONLY_SETTINGS.html">runtraj.models.hysplit.config.TRAJECTORY_ONLY_SETTINGS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS.html">runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS</a></li>
@@ -1129,15 +1130,14 @@
 <dt class="sig sig-object py" id="runtraj.models.hysplit.HysplitModel.columns">
 <span class="sig-prename descclassname"><span class="pre">HysplitModel.</span></span><span class="sig-name descname"><span class="pre">columns</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/runtraj/models/hysplit/model.html#HysplitModel.columns"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#runtraj.models.hysplit.HysplitModel.columns" title="Link to this definition">#</a></dt>
 <dd><p>Return the particle columns a run with <em>config</em> writes: its <code class="docutils literal notranslate"><span class="pre">varsiwant</span></code>, by the particle table’s names.</p>
-<p><code class="docutils literal notranslate"><span class="pre">indx</span></code>, <code class="docutils literal notranslate"><span class="pre">time</span></code>, <code class="docutils literal notranslate"><span class="pre">long</span></code> and <code class="docutils literal notranslate"><span class="pre">lati</span></code> become <code class="docutils literal notranslate"><span class="pre">particle</span></code>,
-<code class="docutils literal notranslate"><span class="pre">age</span></code>, <code class="docutils literal notranslate"><span class="pre">lon</span></code> and <code class="docutils literal notranslate"><span class="pre">lat</span></code>
-(<a class="reference internal" href="runtraj.models.hysplit.config.PARTICLE_COLUMNS.html#runtraj.models.hysplit.config.PARTICLE_COLUMNS" title="runtraj.models.hysplit.config.PARTICLE_COLUMNS"><code class="xref py py-data docutils literal notranslate"><span class="pre">PARTICLE_COLUMNS</span></code></a>); the others
-keep HYSPLIT’s names. The default <code class="docutils literal notranslate"><span class="pre">varsiwant</span></code> leaves <code class="docutils literal notranslate"><span class="pre">dswf</span></code> out on
+<p>Each code becomes its readable name
+(<a class="reference internal" href="runtraj.models.hysplit.config.PARTICLE_COLUMNS.html#runtraj.models.hysplit.config.PARTICLE_COLUMNS" title="runtraj.models.hysplit.config.PARTICLE_COLUMNS"><code class="xref py py-data docutils literal notranslate"><span class="pre">PARTICLE_COLUMNS</span></code></a>): <code class="docutils literal notranslate"><span class="pre">indx</span></code>
+is <code class="docutils literal notranslate"><span class="pre">particle</span></code>, <code class="docutils literal notranslate"><span class="pre">zsfc</span></code> is <code class="docutils literal notranslate"><span class="pre">terrain_height</span></code>. The default <code class="docutils literal notranslate"><span class="pre">varsiwant</span></code> leaves <code class="docutils literal notranslate"><span class="pre">dswf</span></code> out on
 a <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code> before 5.2.0, as the run does.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"time"</span><span class="p">,</span> <span class="s2">"indx"</span><span class="p">,</span> <span class="s2">"long"</span><span class="p">,</span> <span class="s2">"lati"</span><span class="p">,</span> <span class="s2">"zagl"</span><span class="p">,</span> <span class="s2">"zsfc"</span><span class="p">]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">HysplitModel</span><span class="p">()</span><span class="o">.</span><span class="n">columns</span><span class="p">(</span><span class="n">HysplitConfig</span><span class="p">(</span><span class="n">n_hours</span><span class="o">=-</span><span class="mi">24</span><span class="p">,</span> <span class="n">varsiwant</span><span class="o">=</span><span class="n">names</span><span class="p">))</span>
-<span class="go">('age', 'particle', 'lon', 'lat', 'zagl', 'zsfc')</span>
+<span class="go">('age', 'particle', 'lon', 'lat', 'zagl', 'terrain_height')</span>
 </pre></div>
 </div>
 <dl class="field-list simple">

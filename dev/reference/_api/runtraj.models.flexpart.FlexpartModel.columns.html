@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=56918ea9"></script>
+    <script src="../../_static/documentation_options.js?v=6fb21ff9"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev56+ga59a8b750" />
+  <meta name="docsearch:version" content="0.1.0a9.dev57+gb941369ad" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -984,6 +984,7 @@
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.concentration_config.SAMPLING_TYPES.html">runtraj.models.hysplit.concentration_config.SAMPLING_TYPES</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.read_tdump.html">runtraj.models.hysplit.read_tdump</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.tdump.TDUMP_COLUMNS.html">runtraj.models.hysplit.tdump.TDUMP_COLUMNS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.tdump.TDUMP_SCALE.html">runtraj.models.hysplit.tdump.TDUMP_SCALE</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.config.TRAJECTORY_SETTINGS.html">runtraj.models.hysplit.config.TRAJECTORY_SETTINGS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.config.TRAJECTORY_ONLY_SETTINGS.html">runtraj.models.hysplit.config.TRAJECTORY_ONLY_SETTINGS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS.html">runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS</a></li>
@@ -1131,14 +1132,14 @@
 <dd><p>Return the particle columns every run writes, whatever <em>config</em>: position and the met at each particle.</p>
 <p>The fields runtraj turns on in <code class="docutils literal notranslate"><span class="pre">PARTOPTIONS</span></code>, by the particle
 table’s names (<a class="reference internal" href="runtraj.models.flexpart.PARTICLE_COLUMNS.html#runtraj.models.flexpart.PARTICLE_COLUMNS" title="runtraj.models.flexpart.PARTICLE_COLUMNS"><code class="xref py py-data docutils literal notranslate"><span class="pre">PARTICLE_COLUMNS</span></code></a>),
-<code class="docutils literal notranslate"><span class="pre">zsfc</span></code> among them.</p>
+<code class="docutils literal notranslate"><span class="pre">terrain_height</span></code> among them.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models.flexpart</span><span class="w"> </span><span class="kn">import</span> <span class="n">FlexpartConfig</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">FlexpartModel</span><span class="p">()</span><span class="o">.</span><span class="n">columns</span><span class="p">(</span>
 <span class="gp">... </span>    <span class="n">FlexpartConfig</span><span class="p">(</span><span class="n">n_hours</span><span class="o">=-</span><span class="mi">24</span><span class="p">)</span>
 <span class="gp">... </span><span class="p">)</span>
-<span class="go">('particle', 'age', 'lon', 'lat', 'zagl', 'mlht', 'dens', 'pres', 'temz',</span>
-<span class="go"> 'sphu', 'zsfc')</span>
+<span class="go">('particle', 'age', 'lon', 'lat', 'zagl', 'mixed_layer_height', 'density',</span>
+<span class="go"> 'pressure', 'temperature', 'specific_humidity', 'terrain_height')</span>
 </pre></div>
 </div>
 <dl class="field-list simple">

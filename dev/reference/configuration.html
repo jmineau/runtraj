@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=56918ea9"></script>
+    <script src="../_static/documentation_options.js?v=6fb21ff9"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev56+ga59a8b750" />
+  <meta name="docsearch:version" content="0.1.0a9.dev57+gb941369ad" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -984,6 +984,7 @@
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.concentration_config.SAMPLING_TYPES.html">runtraj.models.hysplit.concentration_config.SAMPLING_TYPES</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.read_tdump.html">runtraj.models.hysplit.read_tdump</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.tdump.TDUMP_COLUMNS.html">runtraj.models.hysplit.tdump.TDUMP_COLUMNS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.tdump.TDUMP_SCALE.html">runtraj.models.hysplit.tdump.TDUMP_SCALE</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.config.TRAJECTORY_SETTINGS.html">runtraj.models.hysplit.config.TRAJECTORY_SETTINGS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.config.TRAJECTORY_ONLY_SETTINGS.html">runtraj.models.hysplit.config.TRAJECTORY_ONLY_SETTINGS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS.html">runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS</a></li>
@@ -1273,7 +1274,7 @@ it runs.</p>
 <td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">varsiwant</span></code></p></td>
-<td><p>Particle variables <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code> writes to the trajectory output, by the lowercase four-letter names HYSPLIT reads. Each is a column of the particles under the same name, except <code class="docutils literal notranslate"><span class="pre">indx</span></code>, <code class="docutils literal notranslate"><span class="pre">time</span></code>, <code class="docutils literal notranslate"><span class="pre">long</span></code>, and <code class="docutils literal notranslate"><span class="pre">lati</span></code>. In <code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">particle</span></code> it must hold <code class="docutils literal notranslate"><span class="pre">time</span></code>, <code class="docutils literal notranslate"><span class="pre">indx</span></code>, <code class="docutils literal notranslate"><span class="pre">long</span></code>, <code class="docutils literal notranslate"><span class="pre">lati</span></code>, and <code class="docutils literal notranslate"><span class="pre">zagl</span></code>, which the particle table needs; the other modes do not read it. <code class="docutils literal notranslate"><span class="pre">zcfx</span></code> is the vertical displacement by convective flux along the trajectory, in m. <code class="docutils literal notranslate"><span class="pre">SETUP.CFG</span></code> gets <code class="docutils literal notranslate"><span class="pre">dswf</span></code> as <code class="docutils literal notranslate"><span class="pre">DSWF</span></code>, as HYSPLIT 5.2 and later fills it only then. Earlier versions do not fill <code class="docutils literal notranslate"><span class="pre">dswf</span></code> at all (it is 0 in every row), so a <code class="docutils literal notranslate"><span class="pre">varsiwant</span></code> you set that holds <code class="docutils literal notranslate"><span class="pre">dswf</span></code> is refused on them. The default is HYSPLIT’s own list of 20; on HYSPLIT before 5.2.0 a run leaves <code class="docutils literal notranslate"><span class="pre">dswf</span></code> out of it.</p></td>
+<td><p>Particle variables <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code> writes to the trajectory output, by the lowercase four-letter names HYSPLIT reads. Each becomes a column of the particles under a readable name (<code class="docutils literal notranslate"><span class="pre">pres</span></code> is <code class="docutils literal notranslate"><span class="pre">pressure</span></code>, <code class="docutils literal notranslate"><span class="pre">foot</span></code> is <code class="docutils literal notranslate"><span class="pre">flux_sensitivity</span></code>; the reference page on particles lists them all). In <code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">particle</span></code> it must hold <code class="docutils literal notranslate"><span class="pre">time</span></code>, <code class="docutils literal notranslate"><span class="pre">indx</span></code>, <code class="docutils literal notranslate"><span class="pre">long</span></code>, <code class="docutils literal notranslate"><span class="pre">lati</span></code>, and <code class="docutils literal notranslate"><span class="pre">zagl</span></code>, which the particle table needs; the other modes do not read it. <code class="docutils literal notranslate"><span class="pre">zcfx</span></code> is the vertical displacement by convective flux along the trajectory, in m. <code class="docutils literal notranslate"><span class="pre">SETUP.CFG</span></code> gets <code class="docutils literal notranslate"><span class="pre">dswf</span></code> as <code class="docutils literal notranslate"><span class="pre">DSWF</span></code>, as HYSPLIT 5.2 and later fills it only then. Earlier versions do not fill <code class="docutils literal notranslate"><span class="pre">dswf</span></code> at all (it is 0 in every row), so a <code class="docutils literal notranslate"><span class="pre">varsiwant</span></code> you set that holds <code class="docutils literal notranslate"><span class="pre">dswf</span></code> is refused on them. The default is HYSPLIT’s own list of 20; on HYSPLIT before 5.2.0 a run leaves <code class="docutils literal notranslate"><span class="pre">dswf</span></code> out of it.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">['time',</span> <span class="pre">'indx',</span> <span class="pre">'long',</span> <span class="pre">'lati',</span> <span class="pre">'zagl',</span> <span class="pre">'sigw',</span> <span class="pre">'tlgr',</span> <span class="pre">'zsfc',</span> <span class="pre">'temp',</span> <span class="pre">'samt',</span> <span class="pre">'foo...</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">capemin</span></code></p></td>
@@ -1505,39 +1506,39 @@ it runs.</p>
 <td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tm_tpot</span></code></p></td>
-<td><p>Write the potential temperature along each trajectory (1), as <code class="docutils literal notranslate"><span class="pre">tpot</span></code>, in K. In <code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">trajectory</span></code> only.</p></td>
+<td><p>Write the potential temperature along each trajectory (1), as <code class="docutils literal notranslate"><span class="pre">potential_temperature</span></code>, in K. In <code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">trajectory</span></code> only.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tm_tamb</span></code></p></td>
-<td><p>Write the air temperature along each trajectory (1), as <code class="docutils literal notranslate"><span class="pre">temz</span></code>, in K. In <code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">trajectory</span></code> only.</p></td>
+<td><p>Write the air temperature along each trajectory (1), as <code class="docutils literal notranslate"><span class="pre">temperature</span></code>, in K. In <code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">trajectory</span></code> only.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tm_rain</span></code></p></td>
-<td><p>Write the rainfall along each trajectory (1), as <code class="docutils literal notranslate"><span class="pre">rain</span></code>, in mm per hour. In <code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">trajectory</span></code> only.</p></td>
+<td><p>Write the rainfall along each trajectory (1), as <code class="docutils literal notranslate"><span class="pre">rain_rate</span></code>, in m per minute, the particle table’s unit (HYSPLIT writes mm per hour). In <code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">trajectory</span></code> only.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tm_mixd</span></code></p></td>
-<td><p>Write the mixed-layer depth along each trajectory (1), as <code class="docutils literal notranslate"><span class="pre">mlht</span></code>, in m. In <code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">trajectory</span></code> only.</p></td>
+<td><p>Write the mixed-layer depth along each trajectory (1), as <code class="docutils literal notranslate"><span class="pre">mixed_layer_height</span></code>, in m. In <code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">trajectory</span></code> only.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tm_relh</span></code></p></td>
-<td><p>Write the relative humidity along each trajectory (1), as <code class="docutils literal notranslate"><span class="pre">relh</span></code>, in percent. In <code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">trajectory</span></code> only.</p></td>
+<td><p>Write the relative humidity along each trajectory (1), as <code class="docutils literal notranslate"><span class="pre">relative_humidity</span></code>, as a fraction from 0 to 1, the particle table’s unit (HYSPLIT writes percent). In <code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">trajectory</span></code> only.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tm_sphu</span></code></p></td>
-<td><p>Write the specific humidity along each trajectory (1), as <code class="docutils literal notranslate"><span class="pre">sphu</span></code>, in g/kg. In <code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">trajectory</span></code> only.</p></td>
+<td><p>Write the specific humidity along each trajectory (1), as <code class="docutils literal notranslate"><span class="pre">specific_humidity</span></code>, in kg/kg, the particle table’s unit (HYSPLIT writes g/kg). In <code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">trajectory</span></code> only.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tm_mixr</span></code></p></td>
-<td><p>Write the water vapor mixing ratio along each trajectory (1), as <code class="docutils literal notranslate"><span class="pre">mixr</span></code>, in g/kg. In <code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">trajectory</span></code> only.</p></td>
+<td><p>Write the water vapor mixing ratio along each trajectory (1), as <code class="docutils literal notranslate"><span class="pre">water_vapor_mixing_ratio</span></code>, in g/kg. In <code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">trajectory</span></code> only.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tm_terr</span></code></p></td>
-<td><p>Write the terrain height along each trajectory (1), as <code class="docutils literal notranslate"><span class="pre">zsfc</span></code>, in m above sea level. In <code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">trajectory</span></code> only.</p></td>
+<td><p>Write the terrain height along each trajectory (1), as <code class="docutils literal notranslate"><span class="pre">terrain_height</span></code>, in m above sea level. In <code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">trajectory</span></code> only.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tm_dswf</span></code></p></td>
-<td><p>Write the downward shortwave flux along each trajectory (1), as <code class="docutils literal notranslate"><span class="pre">dswf</span></code>, in W/m2. In <code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">trajectory</span></code> only.</p></td>
+<td><p>Write the downward shortwave flux along each trajectory (1), as <code class="docutils literal notranslate"><span class="pre">downward_shortwave</span></code>, in W/m2. In <code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">trajectory</span></code> only.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tratio</span></code></p></td>
@@ -1549,7 +1550,7 @@ it runs.</p>
 <td><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">veght</span></code></p></td>
-<td><p>Height below which HYSPLIT counts a particle’s time toward its <code class="docutils literal notranslate"><span class="pre">foot</span></code>: the depth surface fluxes are mixed through. A value of 1 or less is a fraction of the mixed-layer height; a larger value is meters above ground.</p></td>
+<td><p>Height below which HYSPLIT counts a particle’s time toward its <code class="docutils literal notranslate"><span class="pre">flux_sensitivity</span></code>: the depth surface fluxes are mixed through. A value of 1 or less is a fraction of the mixed-layer height; a larger value is meters above ground.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0.5</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">vscale</span></code></p></td>

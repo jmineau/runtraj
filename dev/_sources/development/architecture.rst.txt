@@ -267,7 +267,7 @@ time step of turbulence past release: on a real 1000-particle column, 394
 of 999 adjacent particles are out of order in pressure against release
 height. Raw first-step pressures give neighboring particles weights
 spanning a factor of 145; the fit gives 1.49, the true hydrostatic ratio
-across 3 km. Never "simplify" it to use ``pres`` directly
+across 3 km. Never "simplify" it to use ``pressure`` directly
 (``tests/integration/test_pressure_weighting.py`` guards this). Exact
 release positions would not help either: HYSPLIT places each particle at
 random inside its own ``1/numpar`` slab of the column (``emspnt.f``), so the

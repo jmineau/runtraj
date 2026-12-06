@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=56918ea9"></script>
+    <script src="../_static/documentation_options.js?v=6fb21ff9"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev56+ga59a8b750" />
+  <meta name="docsearch:version" content="0.1.0a9.dev57+gb941369ad" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -625,13 +625,13 @@ only in their met would share one run. A run refuses them too.</p></td>
 <td><p>Give each met a <code class="docutils literal notranslate"><span class="pre">label</span></code> of its own under <code class="docutils literal notranslate"><span class="pre">mets:</span></code>
 (<a class="reference internal" href="meteorology.html"><span class="doc">Meteorology</span></a>).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">zsfc</span></code></p></td>
-<td><p>The transport model is not asked for <code class="docutils literal notranslate"><span class="pre">zsfc</span></code>, the terrain height,
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">terrain_height</span></code></p></td>
+<td><p>The transport model is not asked for <code class="docutils literal notranslate"><span class="pre">terrain_height</span></code>, the terrain height,
 and a multipoint release given above sea level has points less than
 1 km apart at different altitudes, so the release heights of its
 particles are matched by position and can come out wrong.</p></td>
-<td><p>Ask the transport model for <code class="docutils literal notranslate"><span class="pre">zsfc</span></code> before the runs (HYSPLIT: add it
-to <code class="docutils literal notranslate"><span class="pre">varsiwant</span></code>). It is a run setting, so adding it later makes the
+<td><p>Ask the transport model for <code class="docutils literal notranslate"><span class="pre">terrain_height</span></code> before the runs
+(HYSPLIT: add <code class="docutils literal notranslate"><span class="pre">zsfc</span></code> to <code class="docutils literal notranslate"><span class="pre">varsiwant</span></code>). It is a run setting, so adding it later makes the
 particles again in a new folder.</p></td>
 </tr>
 </tbody>
@@ -639,7 +639,7 @@ particles again in a new folder.</p></td>
 </div>
 <p>A stage adds checks of its own inputs, under names it chooses: a stage that
 sums particles onto a grid may list a release outside its grid, and a stage
-that reads <code class="docutils literal notranslate"><span class="pre">zsfc</span></code> may list the releases above sea level when the transport
+that reads <code class="docutils literal notranslate"><span class="pre">terrain_height</span></code> may list the releases above sea level when the transport
 model does not write it. <code class="docutils literal notranslate"><span class="pre">runtraj</span>
 <span class="pre">check</span></code> reads the headers of the met files, not every record, so a file
 damaged in the middle passes the check and fails the run that opens it.</p>

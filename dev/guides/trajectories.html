@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=56918ea9"></script>
+    <script src="../_static/documentation_options.js?v=6fb21ff9"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev56+ga59a8b750" />
+  <meta name="docsearch:version" content="0.1.0a9.dev57+gb941369ad" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -533,7 +533,7 @@ back from 10 m above Salt Lake Valley:</p>
 <span class="n">trajectories</span>
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>   trajectory                      time    age      lon     lat   zagl   pres
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>   trajectory                      time    age      lon     lat   zagl  pressure
 0           1 2021-07-15 10:30:00+00:00      0 -112.000  40.500   10.0  853.1
 1           1 2021-07-15 09:30:00+00:00  -3600 -111.851  40.310    0.1  863.8
 2           1 2021-07-15 08:30:00+00:00  -7200 -111.865  40.049  280.5  834.0
@@ -543,7 +543,7 @@ back from 10 m above Salt Lake Valley:</p>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">age</span></code> is seconds since the release, negative going back, and the row at
 <code class="docutils literal notranslate"><span class="pre">age</span> <span class="pre">=</span> <span class="pre">0</span></code> is the release itself. <code class="docutils literal notranslate"><span class="pre">zagl</span></code> is the height above ground in
-meters, and <code class="docutils literal notranslate"><span class="pre">pres</span></code> the pressure in hPa, which HYSPLIT always writes.</p>
+meters, and <code class="docutils literal notranslate"><span class="pre">pressure</span></code> the pressure in hPa, which HYSPLIT always writes.</p>
 <p>This trajectory has 4 hours of rows, not 6: it left the met files’ domain,
 a small crop here, and a trajectory ends where it leaves. That is a
 complete run, as it is for particles that all leave. Met files that end
@@ -571,46 +571,49 @@ setting its <code class="docutils literal notranslate"><span class="pre">tm_</sp
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tm_tpot</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">tpot</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">potential_temperature</span></code></p></td>
 <td><p>Potential temperature, K</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tm_tamb</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">temz</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">temperature</span></code></p></td>
 <td><p>Air temperature, K</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tm_rain</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">rain</span></code></p></td>
-<td><p>Rainfall, mm per hour</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rain_rate</span></code></p></td>
+<td><p>Precipitation rate, m per minute</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tm_mixd</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">mlht</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mixed_layer_height</span></code></p></td>
 <td><p>Mixed-layer depth, m</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tm_relh</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">relh</span></code></p></td>
-<td><p>Relative humidity, percent</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">relative_humidity</span></code></p></td>
+<td><p>Relative humidity, a fraction from 0 to 1</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tm_sphu</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">sphu</span></code></p></td>
-<td><p>Specific humidity, g/kg</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">specific_humidity</span></code></p></td>
+<td><p>Specific humidity, kg/kg</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tm_mixr</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">mixr</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">water_vapor_mixing_ratio</span></code></p></td>
 <td><p>Water vapor mixing ratio, g/kg</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tm_terr</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">zsfc</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">terrain_height</span></code></p></td>
 <td><p>Terrain height, m above sea level</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tm_dswf</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">dswf</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">downward_shortwave</span></code></p></td>
 <td><p>Downward shortwave flux, W m⁻²</p></td>
 </tr>
 </tbody>
 </table>
 </div>
 <p>Heights are always above ground. For heights above sea level, set
-<code class="docutils literal notranslate"><span class="pre">tm_terr:</span> <span class="pre">1</span></code> and add <code class="docutils literal notranslate"><span class="pre">zsfc</span></code> to <code class="docutils literal notranslate"><span class="pre">zagl</span></code>.</p>
+<code class="docutils literal notranslate"><span class="pre">tm_terr:</span> <span class="pre">1</span></code> and add <code class="docutils literal notranslate"><span class="pre">terrain_height</span></code> to <code class="docutils literal notranslate"><span class="pre">zagl</span></code>.</p>
+<p>Rain and humidity come in the particle table’s units, so a trajectory and a
+particle can be compared: HYSPLIT writes rain in mm per hour, relative
+humidity in percent and specific humidity in g/kg.</p>
 </section>
 <section id="several-trajectories-from-one-release">
 <h2>Several trajectories from one release<a class="headerlink" href="#several-trajectories-from-one-release" title="Link to this heading">#</a></h2>
@@ -629,13 +632,13 @@ at one place, at different heights, which is how you compare levels:</p>
 <span class="n">trajectories</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>   trajectory                      time   age  ...   pres   tpot    mlht
-0           1 2021-07-15 02:00:00+00:00     0  ...  851.4  316.8   354.5
-1           2 2021-07-15 02:00:00+00:00     0  ...  805.6  318.6   354.5
-2           3 2021-07-15 02:00:00+00:00     0  ...  817.1  319.7  3653.8
-3           1 2021-07-15 02:30:00+00:00  1800  ...  856.7  315.8   386.2
-4           2 2021-07-15 02:30:00+00:00  1800  ...  813.8  318.0   486.9
-5           3 2021-07-15 02:30:00+00:00  1800  ...  796.8  319.7  3253.2
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>   trajectory                      time   age  ...  pressure  potential_temperature  mixed_layer_height
+0           1 2021-07-15 02:00:00+00:00     0  ...     851.4                  316.8               354.5
+1           2 2021-07-15 02:00:00+00:00     0  ...     805.6                  318.6               354.5
+2           3 2021-07-15 02:00:00+00:00     0  ...     817.1                  319.7              3653.8
+3           1 2021-07-15 02:30:00+00:00  1800  ...     856.7                  315.8               386.2
+4           2 2021-07-15 02:30:00+00:00  1800  ...     813.8                  318.0               486.9
+5           3 2021-07-15 02:30:00+00:00  1800  ...     796.8                  319.7              3253.2
 </pre></div>
 </div>
 <p>How high did each get?</p>

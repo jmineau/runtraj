@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=56918ea9"></script>
+    <script src="../../../../_static/documentation_options.js?v=6fb21ff9"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev56+ga59a8b750" />
+  <meta name="docsearch:version" content="0.1.0a9.dev57+gb941369ad" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -525,8 +525,8 @@
 
 <span class="c1">#: The particle table's columns that HYSPLIT writes in minutes and</span>
 <span class="c1">#: :func:`read_particle_dat` reads as seconds: ``age`` (HYSPLIT's ``time``)</span>
-<span class="c1">#: and ``samt``, the time spent in the surface layer.</span>
-<span class="n">MINUTE_COLUMNS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"age"</span><span class="p">,</span> <span class="s2">"samt"</span><span class="p">)</span>
+<span class="c1">#: and ``surface_layer_time`` (HYSPLIT's ``samt``).</span>
+<span class="n">MINUTE_COLUMNS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"age"</span><span class="p">,</span> <span class="s2">"surface_layer_time"</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="read_particle_dat">
@@ -535,8 +535,8 @@
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Read HYSPLIT's particle file as a particle table.</span>
 
-<span class="sd">    The ``varsiwant`` codes ``indx``, ``time``, ``long``, and ``lati``</span>
-<span class="sd">    become the particle table's ``particle``, ``age``, ``lon``, and ``lat``</span>
+<span class="sd">    Each ``varsiwant`` code becomes its readable name, ``indx`` the</span>
+<span class="sd">    particle table's ``particle`` and ``pres`` its ``pressure``</span>
 <span class="sd">    (:data:`~runtraj.models.hysplit.config.PARTICLE_COLUMNS`). HYSPLIT writes ``time`` and ``samt`` in</span>
 <span class="sd">    minutes; they are read as seconds (``MINUTE_COLUMNS``), the particle</span>
 <span class="sd">    table's one time unit.</span>
@@ -561,7 +561,7 @@
 <span class="sd">        If the file has a different number of columns.</span>
 <span class="sd">    """</span>
     <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
-    <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="n">PARTICLE_COLUMNS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">columns</span><span class="p">]</span>
+    <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="n">PARTICLE_COLUMNS</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">columns</span><span class="p">]</span>
     <span class="c1"># pandas' C reader splits HYSPLIT's variable-width spacing and reads a</span>
     <span class="c1"># day's file three times faster than numpy.loadtxt, with the same values.</span>
     <span class="c1"># The first line is the release location, not a header.</span>

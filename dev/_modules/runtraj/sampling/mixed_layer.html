@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=56918ea9"></script>
+    <script src="../../../_static/documentation_options.js?v=6fb21ff9"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev56+ga59a8b750" />
+  <meta name="docsearch:version" content="0.1.0a9.dev57+gb941369ad" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -591,7 +591,7 @@
 <span class="sd">    met holds no subgrid orography, and FLEXPART leaves it off by default.</span>
 
 <span class="sd">    On three 6-hour HRRR runs from Salt Lake City, ``"hysplit"``, kept at</span>
-<span class="sd">    least 150 m, has a median ratio of 0.999 to 1.000 to the ``mlht``</span>
+<span class="sd">    least 150 m, has a median ratio of 0.999 to 1.000 to the ``mixed_layer_height``</span>
 <span class="sd">    HYSPLIT wrote with ``kmixd: 3``, and 73 to 94 % of rows are within 2 %.</span>
 <span class="sd">    On a 24-hour FLEXPART 11 run on ERA5 model levels from Salt Lake City,</span>
 <span class="sd">    ``"flexpart"`` matched the mixed layer FLEXPART found (Notes).</span>
@@ -634,7 +634,7 @@
 <span class="sd">        forecast, has no height from ``"hysplit"`` or ``"flexpart"``: a row</span>
 <span class="sd">        at that time is NaN, and a row between it and a met time with the</span>
 <span class="sd">        fluxes takes the height of the other time. (HYSPLIT refuses such</span>
-<span class="sd">        met, so there is no ``mlht`` of its own to compare.) A column where</span>
+<span class="sd">        met, so there is no ``mixed_layer_height`` of its own to compare.) A column where</span>
 <span class="sd">        ``"flexpart"`` finds no top in the met's levels has none, where</span>
 <span class="sd">        FLEXPART stops.</span>
 
@@ -656,7 +656,7 @@
 <span class="sd">    meters, most of all on pressure levels, whose first level above the</span>
 <span class="sd">    ground can be only meters above HYSPLIT's lowest internal level. On two</span>
 <span class="sd">    hours of ERA5 pressure levels over Salt Lake City in July, the height</span>
-<span class="sd">    from the Dataset had a median ratio of 0.91 to HYSPLIT's ``mlht``. From</span>
+<span class="sd">    from the Dataset had a median ratio of 0.91 to HYSPLIT's ``mixed_layer_height``. From</span>
 <span class="sd">    the ARL file HYSPLIT read, the median ratio was 0.999, with 99 % of rows</span>
 <span class="sd">    within 2 %. To compare with a HYSPLIT run, give the files it read.</span>
 

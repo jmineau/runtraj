@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=56918ea9"></script>
+    <script src="../../_static/documentation_options.js?v=6fb21ff9"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev56+ga59a8b750" />
+  <meta name="docsearch:version" content="0.1.0a9.dev57+gb941369ad" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -510,7 +510,7 @@
             <span class="o">*</span><span class="n">_met_checks</span><span class="p">(</span><span class="n">variant</span><span class="p">,</span> <span class="n">rows</span><span class="p">),</span>
             <span class="o">*</span><span class="n">_release_checks</span><span class="p">(</span><span class="n">variant</span><span class="p">,</span> <span class="n">rows</span><span class="p">),</span>
             <span class="o">*</span><span class="n">_stage_checks</span><span class="p">(</span><span class="n">variant</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="n">project</span><span class="p">,</span> <span class="n">configs</span><span class="p">),</span>
-            <span class="o">*</span><span class="n">_zsfc_checks</span><span class="p">(</span><span class="n">variant</span><span class="p">,</span> <span class="n">rows</span><span class="p">),</span>
+            <span class="o">*</span><span class="n">_terrain_height_checks</span><span class="p">(</span><span class="n">variant</span><span class="p">,</span> <span class="n">rows</span><span class="p">),</span>
         <span class="p">)</span>
         <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">make</span> <span class="ow">in</span> <span class="n">checks</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">made</span><span class="p">:</span>
@@ -661,15 +661,15 @@
     <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">get_model</span><span class="p">(</span><span class="n">variant</span><span class="o">.</span><span class="n">model</span><span class="p">)</span><span class="o">.</span><span class="n">columns</span><span class="p">(</span><span class="n">variant</span><span class="o">.</span><span class="n">transport</span><span class="p">))</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_zsfc_checks</span><span class="p">(</span><span class="n">variant</span><span class="p">:</span> <span class="n">Variant</span><span class="p">,</span> <span class="n">rows</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">_Check</span><span class="p">]:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_terrain_height_checks</span><span class="p">(</span><span class="n">variant</span><span class="p">:</span> <span class="n">Variant</span><span class="p">,</span> <span class="n">rows</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">_Check</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Yield the missing ``zsfc`` of a variant with multipoint releases above sea level that need it.</span>
+<span class="sd">    Yield the missing ``terrain_height`` of a variant with multipoint releases above sea level that need it.</span>
 
-<span class="sd">    The run reads ``zsfc`` to match the release heights of a multipoint</span>
+<span class="sd">    The run reads ``terrain_height`` to match the release heights of a multipoint</span>
 <span class="sd">    release's particles when its points are close together at different</span>
-<span class="sd">    altitudes. A stage that reads ``zsfc`` says so in its own check.</span>
+<span class="sd">    altitudes. A stage that reads ``terrain_height`` says so in its own check.</span>
 <span class="sd">    """</span>
-    <span class="k">if</span> <span class="n">variant</span><span class="o">.</span><span class="n">result</span> <span class="o">!=</span> <span class="s2">"particles"</span> <span class="ow">or</span> <span class="s2">"zsfc"</span> <span class="ow">in</span> <span class="n">_columns</span><span class="p">(</span><span class="n">variant</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">variant</span><span class="o">.</span><span class="n">result</span> <span class="o">!=</span> <span class="s2">"particles"</span> <span class="ow">or</span> <span class="s2">"terrain_height"</span> <span class="ow">in</span> <span class="n">_columns</span><span class="p">(</span><span class="n">variant</span><span class="p">):</span>
         <span class="k">return</span>
     <span class="n">above_sea_level</span> <span class="o">=</span> <span class="n">rows</span><span class="p">[</span><span class="n">rows</span><span class="p">[</span><span class="s2">"altitude_ref"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"msl"</span><span class="p">]</span>
     <span class="n">n_by_height</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span>
@@ -686,14 +686,14 @@
         <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n_by_height</span><span class="si">}</span><span class="s2"> multipoint releases above sea level have their"</span>
     <span class="p">)</span>
     <span class="n">message</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="sa">f</span><span class="s2">"The transport model </span><span class="si">{</span><span class="n">variant</span><span class="o">.</span><span class="n">model</span><span class="si">}</span><span class="s2"> is not asked for zsfc, the terrain "</span>
-        <span class="sa">f</span><span class="s2">"height, and </span><span class="si">{</span><span class="n">releases</span><span class="si">}</span><span class="s2"> points less than 1 km apart at different "</span>
+        <span class="sa">f</span><span class="s2">"The transport model </span><span class="si">{</span><span class="n">variant</span><span class="o">.</span><span class="n">model</span><span class="si">}</span><span class="s2"> is not asked for terrain_height, "</span>
+        <span class="sa">f</span><span class="s2">"the terrain height, and </span><span class="si">{</span><span class="n">releases</span><span class="si">}</span><span class="s2"> points less than 1 km apart at different "</span>
         <span class="s2">"altitudes, so the release heights of the particles are matched by "</span>
-        <span class="s2">"position and can come out wrong. Ask the transport model for zsfc in "</span>
+        <span class="s2">"position and can come out wrong. Ask the transport model for it in "</span>
         <span class="s2">"config.yaml. That changes the settings folder, so the particles are "</span>
         <span class="s2">"made again"</span>
     <span class="p">)</span>
-    <span class="k">yield</span> <span class="p">(</span><span class="s2">"zsfc"</span><span class="p">,</span> <span class="n">message</span><span class="p">),</span> <span class="k">lambda</span><span class="p">:</span> <span class="p">[(</span><span class="s2">"zsfc"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">message</span><span class="p">)]</span>
+    <span class="k">yield</span> <span class="p">(</span><span class="s2">"terrain_height"</span><span class="p">,</span> <span class="n">message</span><span class="p">),</span> <span class="k">lambda</span><span class="p">:</span> <span class="p">[(</span><span class="s2">"terrain_height"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">message</span><span class="p">)]</span>
 
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"CHECK_COLUMNS"</span><span class="p">,</span> <span class="s2">"check_project"</span><span class="p">]</span>

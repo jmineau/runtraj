@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=56918ea9"></script>
+    <script src="../../../_static/documentation_options.js?v=6fb21ff9"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev56+ga59a8b750" />
+  <meta name="docsearch:version" content="0.1.0a9.dev57+gb941369ad" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -552,7 +552,7 @@
 <span class="sd">    particles : pandas.DataFrame</span>
 <span class="sd">        A particle table, such as a transport model returns.</span>
 <span class="sd">    need : iterable of str, optional</span>
-<span class="sd">        Other columns the next step reads, such as ``("foot",)``.</span>
+<span class="sd">        Other columns the next step reads, such as ``("flux_sensitivity",)``.</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
@@ -668,32 +668,6 @@
 <span class="p">)</span>
 
 
-<span class="c1">#: The message for a stored file whose ``temp`` is not the lowest-level temperature.</span>
-<span class="n">OLD_TEMP</span> <span class="o">=</span> <span class="p">(</span>
-    <span class="s2">"</span><span class="si">{what}</span><span class="s2"> holds the air temperature at the particle or trajectory as "</span>
-    <span class="s2">"``temp``, as files were written before it was named ``temz`` (``temp`` "</span>
-    <span class="s2">"is the lowest model level), and is not read. Delete it and run again to make it with "</span>
-    <span class="s2">"the current names: its settings folder is the same, so the simulation "</span>
-    <span class="s2">"counts as unfinished once the file is gone."</span>
-<span class="p">)</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">check_temp_name</span><span class="p">(</span>
-    <span class="n">names</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">meta</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">bytes</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">],</span> <span class="n">what</span><span class="p">:</span> <span class="nb">str</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Refuse a FLEXPART particle file that names the particle's temperature ``temp``.</span>
-
-<span class="sd">    Files written before ``temz`` hold it as ``temp``, where a HYSPLIT file's</span>
-<span class="sd">    ``temp`` is the lowest model level: reading one as the other would be</span>
-<span class="sd">    wrong without a sign. A FLEXPART file has no other ``temp`` than that.</span>
-<span class="sd">    """</span>
-    <span class="k">if</span> <span class="s2">"temp"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">names</span> <span class="ow">or</span> <span class="sa">b</span><span class="s2">"runtraj:settings"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">meta</span><span class="p">:</span>
-        <span class="k">return</span>
-    <span class="k">if</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">meta</span><span class="p">[</span><span class="sa">b</span><span class="s2">"runtraj:settings"</span><span class="p">])</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"model"</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"name"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"flexpart"</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">OLD_TEMP</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">what</span><span class="o">=</span><span class="n">what</span><span class="p">))</span>
-
-
 <div class="viewcode-block" id="read_particles">
 <a class="viewcode-back" href="../../../reference/_api/runtraj.read_particles.html#runtraj.particles.read_particles">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">read_particles</span><span class="p">(</span>
@@ -741,7 +715,6 @@
         <span class="n">pf</span> <span class="o">=</span> <span class="n">pq</span><span class="o">.</span><span class="n">ParquetFile</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
         <span class="n">stored</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">schema_arrow</span><span class="o">.</span><span class="n">names</span>
         <span class="n">meta</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">schema_arrow</span><span class="o">.</span><span class="n">metadata</span> <span class="ow">or</span> <span class="p">{}</span>
-        <span class="n">check_temp_name</span><span class="p">(</span><span class="n">stored</span><span class="p">,</span> <span class="n">meta</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"The file </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="c1"># The output directory adds a ``release`` column for scans of the</span>
         <span class="c1"># whole tree. One file is one release, so it is not read here.</span>
         <span class="n">wanted</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">(</span><span class="n">stored</span> <span class="k">if</span> <span class="n">columns</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">columns</span><span class="p">)</span> <span class="k">if</span> <span class="n">c</span> <span class="o">!=</span> <span class="s2">"release"</span><span class="p">]</span>
@@ -928,7 +901,7 @@
 <span class="sd">    HYSPLIT's release rows match them by height when every point has its</span>
 <span class="sd">    own altitude and the run wrote no release (``t = 0``) rows</span>
 <span class="sd">    (:func:`runtraj.models.hysplit.releases.release_rows`); for a</span>
-<span class="sd">    release above sea level that height is ``zagl + zsfc``. Points that share</span>
+<span class="sd">    release above sea level that height is ``zagl + terrain_height``. Points that share</span>
 <span class="sd">    an altitude are matched by position, and so are points more than</span>
 <span class="sd">    ``1000 m`` apart, which position tells apart reliably. This is the one</span>
 <span class="sd">    case left: every altitude differs and two points are closer than that.</span>
@@ -1016,7 +989,7 @@
 <span class="sd">        holds each particle of *particles* once, and may hold particles</span>
 <span class="sd">        released but not in *particles*. Used for a column always, and for</span>
 <span class="sd">        a multipoint release when the particles have no row at ``age = 0``,</span>
-<span class="sd">        or their heights above sea level cannot be known without ``zsfc``.</span>
+<span class="sd">        or their heights above sea level cannot be known without ``terrain_height``.</span>
 <span class="sd">        It returns ``None`` when it does not know, as</span>
 <span class="sd">        :meth:`runtraj.models.TransportModel.release_rows` does by default.</span>
 
@@ -1026,7 +999,7 @@
 <span class="sd">        If the particles have no release rows and *release_rows* is not</span>
 <span class="sd">        given or returns ``None``, *release_rows* returns a table without its columns or</span>
 <span class="sd">        without each particle once, or a release row's height is needed and</span>
-<span class="sd">        cannot be known (``zsfc`` missing for a release above sea level).</span>
+<span class="sd">        cannot be known (``terrain_height`` missing for a release above sea level).</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">release</span><span class="p">,</span> <span class="n">ColumnRelease</span> <span class="o">|</span> <span class="n">MultiPointRelease</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">particles</span>
@@ -1070,7 +1043,7 @@
         <span class="k">if</span> <span class="ow">not</span> <span class="n">rows</span><span class="p">[</span><span class="s2">"height"</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
             <span class="k">return</span> <span class="n">rows</span>
     <span class="c1"># No row at age = 0, or heights a release above sea level cannot have</span>
-    <span class="c1"># without zsfc: the model's own release rows may know them.</span>
+    <span class="c1"># without terrain_height: the model's own release rows may know them.</span>
     <span class="k">if</span> <span class="n">release_rows</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">given</span> <span class="o">=</span> <span class="n">release_rows</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">release</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">given</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -1110,8 +1083,8 @@
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
     <span class="k">if</span> <span class="n">release</span><span class="o">.</span><span class="n">altitude_ref</span> <span class="o">==</span> <span class="s2">"agl"</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">rows</span><span class="p">[</span><span class="s2">"zagl"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
-    <span class="k">if</span> <span class="s2">"zsfc"</span> <span class="ow">in</span> <span class="n">rows</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
-        <span class="k">return</span> <span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="s2">"zagl"</span><span class="p">]</span> <span class="o">+</span> <span class="n">rows</span><span class="p">[</span><span class="s2">"zsfc"</span><span class="p">])</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s2">"terrain_height"</span> <span class="ow">in</span> <span class="n">rows</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="s2">"zagl"</span><span class="p">]</span> <span class="o">+</span> <span class="n">rows</span><span class="p">[</span><span class="s2">"terrain_height"</span><span class="p">])</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
 
 
@@ -1121,7 +1094,7 @@
     <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">height</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
             <span class="sa">f</span><span class="s2">"Column release </span><span class="si">{</span><span class="n">release</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2"> is above sea level and its release "</span>
-            <span class="s2">"rows have no zsfc, so the slab each particle started in is not "</span>
+            <span class="s2">"rows have no terrain_height, so the slab each particle started in is not "</span>
             <span class="s2">"known."</span>
         <span class="p">)</span>
     <span class="n">n_slabs</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">started</span><span class="p">)</span>
@@ -1154,7 +1127,7 @@
         <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">height</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"Multipoint release </span><span class="si">{</span><span class="n">release</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2"> has points at one location "</span>
-                <span class="s2">"and is above sea level, and its release rows have no zsfc, so "</span>
+                <span class="s2">"and is above sea level, and its release rows have no terrain_height, so "</span>
                 <span class="s2">"the point each particle started at is not known."</span>
             <span class="p">)</span>
         <span class="n">dz</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">nearest</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">height</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">-</span> <span class="n">alts</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:]),</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">)</span>

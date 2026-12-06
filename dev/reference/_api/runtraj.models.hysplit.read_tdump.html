@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=56918ea9"></script>
+    <script src="../../_static/documentation_options.js?v=6fb21ff9"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev56+ga59a8b750" />
+  <meta name="docsearch:version" content="0.1.0a9.dev57+gb941369ad" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -984,6 +984,7 @@
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.concentration_config.SAMPLING_TYPES.html">runtraj.models.hysplit.concentration_config.SAMPLING_TYPES</a></li>
 <li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">runtraj.models.hysplit.read_tdump</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.tdump.TDUMP_COLUMNS.html">runtraj.models.hysplit.tdump.TDUMP_COLUMNS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.tdump.TDUMP_SCALE.html">runtraj.models.hysplit.tdump.TDUMP_SCALE</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.config.TRAJECTORY_SETTINGS.html">runtraj.models.hysplit.config.TRAJECTORY_SETTINGS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.config.TRAJECTORY_ONLY_SETTINGS.html">runtraj.models.hysplit.config.TRAJECTORY_ONLY_SETTINGS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS.html">runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS</a></li>
@@ -1134,8 +1135,10 @@
 <dd class="field-even"><p>One row per trajectory per output time, in the file’s order, with
 <code class="docutils literal notranslate"><span class="pre">trajectory</span></code>, <code class="docutils literal notranslate"><span class="pre">time</span></code> (UTC), <code class="docutils literal notranslate"><span class="pre">age</span></code> (seconds since the
 trajectory’s first row, which is where it started), <code class="docutils literal notranslate"><span class="pre">lon</span></code>,
-<code class="docutils literal notranslate"><span class="pre">lat</span></code>, <code class="docutils literal notranslate"><span class="pre">zagl</span></code>, <code class="docutils literal notranslate"><span class="pre">pres</span></code> (hPa), and a column for each other
-value the run wrote (<a class="reference internal" href="runtraj.models.hysplit.tdump.TDUMP_COLUMNS.html#runtraj.models.hysplit.tdump.TDUMP_COLUMNS" title="runtraj.models.hysplit.tdump.TDUMP_COLUMNS"><code class="xref py py-data docutils literal notranslate"><span class="pre">TDUMP_COLUMNS</span></code></a>). Its <code class="docutils literal notranslate"><span class="pre">attrs</span></code> hold
+<code class="docutils literal notranslate"><span class="pre">lat</span></code>, <code class="docutils literal notranslate"><span class="pre">zagl</span></code>, <code class="docutils literal notranslate"><span class="pre">pressure</span></code> (hPa), and a column for each other
+value the run wrote (<a class="reference internal" href="runtraj.models.hysplit.tdump.TDUMP_COLUMNS.html#runtraj.models.hysplit.tdump.TDUMP_COLUMNS" title="runtraj.models.hysplit.tdump.TDUMP_COLUMNS"><code class="xref py py-data docutils literal notranslate"><span class="pre">TDUMP_COLUMNS</span></code></a>),
+in the particle table’s unit where the two share a name
+(<a class="reference internal" href="runtraj.models.hysplit.tdump.TDUMP_SCALE.html#runtraj.models.hysplit.tdump.TDUMP_SCALE" title="runtraj.models.hysplit.tdump.TDUMP_SCALE"><code class="xref py py-data docutils literal notranslate"><span class="pre">TDUMP_SCALE</span></code></a>). Its <code class="docutils literal notranslate"><span class="pre">attrs</span></code> hold
 the file’s header: <code class="docutils literal notranslate"><span class="pre">trajectories</span></code>, how many the run followed,
 <code class="docutils literal notranslate"><span class="pre">direction</span></code> (<code class="docutils literal notranslate"><span class="pre">FORWARD</span></code> or <code class="docutils literal notranslate"><span class="pre">BACKWARD</span></code>) and
 <code class="docutils literal notranslate"><span class="pre">vertical_motion</span></code>, HYSPLIT’s name for the method.</p>

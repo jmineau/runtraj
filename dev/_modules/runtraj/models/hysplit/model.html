@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=56918ea9"></script>
+    <script src="../../../../_static/documentation_options.js?v=6fb21ff9"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev56+ga59a8b750" />
+  <meta name="docsearch:version" content="0.1.0a9.dev57+gb941369ad" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -560,23 +560,22 @@
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the particle columns a run with *config* writes: its ``varsiwant``, by the particle table's names.</span>
 
-<span class="sd">        ``indx``, ``time``, ``long`` and ``lati`` become ``particle``,</span>
-<span class="sd">        ``age``, ``lon`` and ``lat``</span>
-<span class="sd">        (:data:`~runtraj.models.hysplit.config.PARTICLE_COLUMNS`); the others</span>
-<span class="sd">        keep HYSPLIT's names. The default ``varsiwant`` leaves ``dswf`` out on</span>
+<span class="sd">        Each code becomes its readable name</span>
+<span class="sd">        (:data:`~runtraj.models.hysplit.config.PARTICLE_COLUMNS`): ``indx``</span>
+<span class="sd">        is ``particle``, ``zsfc`` is ``terrain_height``. The default ``varsiwant`` leaves ``dswf`` out on</span>
 <span class="sd">        a ``hycs_std`` before 5.2.0, as the run does.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; names = ["time", "indx", "long", "lati", "zagl", "zsfc"]</span>
 <span class="sd">        &gt;&gt;&gt; HysplitModel().columns(HysplitConfig(n_hours=-24, varsiwant=names))</span>
-<span class="sd">        ('age', 'particle', 'lon', 'lat', 'zagl', 'zsfc')</span>
+<span class="sd">        ('age', 'particle', 'lon', 'lat', 'zagl', 'terrain_height')</span>
 <span class="sd">        """</span>
         <span class="k">with</span> <span class="n">contextlib</span><span class="o">.</span><span class="n">suppress</span><span class="p">(</span>
             <span class="ne">FileNotFoundError</span>
         <span class="p">):</span>  <span class="c1"># no hycs_std here: the list as set</span>
             <span class="n">config</span> <span class="o">=</span> <span class="n">without_unfilled_dswf</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="k">lambda</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">version</span><span class="p">(</span><span class="n">config</span><span class="p">))</span>
-        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">PARTICLE_COLUMNS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">config</span><span class="o">.</span><span class="n">varsiwant</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">PARTICLE_COLUMNS</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">config</span><span class="o">.</span><span class="n">varsiwant</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="HysplitModel.result_files">

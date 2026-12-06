@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=56918ea9"></script>
+    <script src="../../../_static/documentation_options.js?v=6fb21ff9"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev56+ga59a8b750" />
+  <meta name="docsearch:version" content="0.1.0a9.dev57+gb941369ad" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -495,7 +495,7 @@
 <span class="sd">    (:func:`runtraj.particles.check_particles`), get their release heights</span>
 <span class="sd">    (:func:`runtraj.particles.add_release_heights`), and record the model's</span>
 <span class="sd">    name in ``attrs["transport_model"]``. These steps are</span>
-<span class="sd">    runtraj's, the same for any model. Nothing else is added: ``foot`` is</span>
+<span class="sd">    runtraj's, the same for any model. Nothing else is added: ``flux_sensitivity`` is</span>
 <span class="sd">    the model's own, or missing for a model that writes none.</span>
 
 <span class="sd">    Parameters</span>
@@ -623,7 +623,7 @@
 <span class="sd">    Particles that stop before the end of the run are kept: the transport</span>
 <span class="sd">    model fails a run cut short by its meteorology itself, and particles</span>
 <span class="sd">    that all left the met's domain are a complete run. The particles keep</span>
-<span class="sd">    the columns the model wrote: ``foot`` is the model's own, or missing.</span>
+<span class="sd">    the columns the model wrote: ``flux_sensitivity`` is the model's own, or missing.</span>
 <span class="sd">    Another type of result is checked by its type (:mod:`runtraj.results`).</span>
 
 <span class="sd">    Raises</span>
@@ -715,8 +715,8 @@
 <span class="sd">    pandas.DataFrame or xarray.DataTree</span>
 <span class="sd">        The particle table, one row per particle per output step, with</span>
 <span class="sd">        ``time`` (UTC), the release time plus ``age``, as a table read from</span>
-<span class="sd">        a particle file has. ``foot`` is the model's own (HYSPLIT's, made</span>
-<span class="sd">        with ``veght``). A model that writes no ``foot`` returns none.</span>
+<span class="sd">        a particle file has. ``flux_sensitivity`` is the model's own (HYSPLIT's, made</span>
+<span class="sd">        with ``veght``). A model that writes no ``flux_sensitivity`` returns none.</span>
 <span class="sd">        With settings that make another type, that type's result: the</span>
 <span class="sd">        trajectory table (:mod:`runtraj.trajectories`), or a tree of</span>
 <span class="sd">        concentration grids (:mod:`runtraj.concentration`).</span>

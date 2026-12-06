@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=56918ea9"></script>
+    <script src="../../../../_static/documentation_options.js?v=6fb21ff9"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev56+ga59a8b750" />
+  <meta name="docsearch:version" content="0.1.0a9.dev57+gb941369ad" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -470,8 +470,17 @@
 <span class="c1">#: The trajectory table's column for each of HYSPLIT's labels in the file.</span>
 <span class="c1">#: A label not listed here keeps HYSPLIT's name, in lowercase.</span>
 <span class="n">TDUMP_COLUMNS</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"PRESSURE"</span><span class="p">:</span> <span class="s2">"pres"</span><span class="p">,</span>
+    <span class="s2">"PRESSURE"</span><span class="p">:</span> <span class="s2">"pressure"</span><span class="p">,</span>
     <span class="o">**</span><span class="p">{</span><span class="n">label</span><span class="p">:</span> <span class="n">column</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="n">column</span> <span class="ow">in</span> <span class="n">TRAJECTORY_DIAGNOSTICS</span><span class="p">},</span>
+<span class="p">}</span>
+
+<span class="c1">#: The factor from HYSPLIT's unit in the file to the particle table's, for</span>
+<span class="c1">#: the columns the two tables share a name for: percent to a fraction, g/kg</span>
+<span class="c1">#: to kg/kg, and mm per hour to m per minute.</span>
+<span class="n">TDUMP_SCALE</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"relative_humidity"</span><span class="p">:</span> <span class="mf">0.01</span><span class="p">,</span>
+    <span class="s2">"specific_humidity"</span><span class="p">:</span> <span class="mf">0.001</span><span class="p">,</span>
+    <span class="s2">"rain_rate"</span><span class="p">:</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="mf">60000.0</span><span class="p">,</span>
 <span class="p">}</span>
 
 <span class="c1">#: The format of the file runtraj reads, the second number of its first line.</span>
@@ -502,8 +511,10 @@
 <span class="sd">        One row per trajectory per output time, in the file's order, with</span>
 <span class="sd">        ``trajectory``, ``time`` (UTC), ``age`` (seconds since the</span>
 <span class="sd">        trajectory's first row, which is where it started), ``lon``,</span>
-<span class="sd">        ``lat``, ``zagl``, ``pres`` (hPa), and a column for each other</span>
-<span class="sd">        value the run wrote (:data:`~runtraj.models.hysplit.tdump.TDUMP_COLUMNS`). Its ``attrs`` hold</span>
+<span class="sd">        ``lat``, ``zagl``, ``pressure`` (hPa), and a column for each other</span>
+<span class="sd">        value the run wrote (:data:`~runtraj.models.hysplit.tdump.TDUMP_COLUMNS`),</span>
+<span class="sd">        in the particle table's unit where the two share a name</span>
+<span class="sd">        (:data:`~runtraj.models.hysplit.tdump.TDUMP_SCALE`). Its ``attrs`` hold</span>
 <span class="sd">        the file's header: ``trajectories``, how many the run followed,</span>
 <span class="sd">        ``direction`` (``FORWARD`` or ``BACKWARD``) and</span>
 <span class="sd">        ``vertical_motion``, HYSPLIT's name for the method.</span>
@@ -568,7 +579,7 @@
     <span class="n">table</span><span class="p">[</span><span class="s2">"lat"</span><span class="p">]</span> <span class="o">=</span> <span class="n">raw</span><span class="p">[</span><span class="mi">9</span><span class="p">]</span>
     <span class="n">table</span><span class="p">[</span><span class="s2">"zagl"</span><span class="p">]</span> <span class="o">=</span> <span class="n">raw</span><span class="p">[</span><span class="mi">11</span><span class="p">]</span>
     <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">names</span><span class="p">):</span>
-        <span class="n">table</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">raw</span><span class="p">[</span><span class="mi">12</span> <span class="o">+</span> <span class="n">k</span><span class="p">]</span>
+        <span class="n">table</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">raw</span><span class="p">[</span><span class="mi">12</span> <span class="o">+</span> <span class="n">k</span><span class="p">]</span> <span class="o">*</span> <span class="n">TDUMP_SCALE</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
     <span class="n">table</span><span class="o">.</span><span class="n">attrs</span> <span class="o">=</span> <span class="p">{</span>
         <span class="s2">"trajectories"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">count</span><span class="p">),</span>
         <span class="s2">"direction"</span><span class="p">:</span> <span class="n">direction</span><span class="p">,</span>
@@ -578,7 +589,7 @@
 
 
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"TDUMP_COLUMNS"</span><span class="p">,</span> <span class="s2">"read_tdump"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"TDUMP_COLUMNS"</span><span class="p">,</span> <span class="s2">"TDUMP_SCALE"</span><span class="p">,</span> <span class="s2">"read_tdump"</span><span class="p">]</span>
 </pre></div>
 
                 </article>

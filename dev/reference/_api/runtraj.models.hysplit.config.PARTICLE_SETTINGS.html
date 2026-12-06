@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=56918ea9"></script>
+    <script src="../../_static/documentation_options.js?v=6fb21ff9"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev56+ga59a8b750" />
+  <meta name="docsearch:version" content="0.1.0a9.dev57+gb941369ad" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -984,6 +984,7 @@
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.concentration_config.SAMPLING_TYPES.html">runtraj.models.hysplit.concentration_config.SAMPLING_TYPES</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.read_tdump.html">runtraj.models.hysplit.read_tdump</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.tdump.TDUMP_COLUMNS.html">runtraj.models.hysplit.tdump.TDUMP_COLUMNS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.tdump.TDUMP_SCALE.html">runtraj.models.hysplit.tdump.TDUMP_SCALE</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.config.TRAJECTORY_SETTINGS.html">runtraj.models.hysplit.config.TRAJECTORY_SETTINGS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.config.TRAJECTORY_ONLY_SETTINGS.html">runtraj.models.hysplit.config.TRAJECTORY_ONLY_SETTINGS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS.html">runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS</a></li>
@@ -1126,7 +1127,7 @@
 <dt class="sig sig-object py" id="runtraj.models.hysplit.config.PARTICLE_SETTINGS">
 <span class="sig-prename descclassname"><span class="pre">runtraj.models.hysplit.config.</span></span><span class="sig-name descname"><span class="pre">PARTICLE_SETTINGS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('varsiwant',</span> <span class="pre">'outdt',</span> <span class="pre">'veght',</span> <span class="pre">'emisshrs')</span></span><a class="headerlink" href="#runtraj.models.hysplit.config.PARTICLE_SETTINGS" title="Link to this definition">#</a></dt>
 <dd><p>Settings only the particle mode reads, the particle file’s variables
-and interval, the height of <code class="docutils literal notranslate"><span class="pre">foot</span></code> (<code class="docutils literal notranslate"><span class="pre">veght</span></code>), and the release’s length (in the
+and interval, the height of <code class="docutils literal notranslate"><span class="pre">flux_sensitivity</span></code> (<code class="docutils literal notranslate"><span class="pre">veght</span></code>), and the release’s length (in the
 concentration mode each pollutant has its own <code class="docutils literal notranslate"><span class="pre">hours</span></code>). A concentration
 run leaves them out: neither written nor recorded, so a <code class="docutils literal notranslate"><span class="pre">hysplit</span></code> block
 that sets them for its particle variants serves a concentration variant too.</p>

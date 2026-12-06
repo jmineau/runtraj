@@ -77,11 +77,12 @@ taken to be the oldest. Between versions:
   and a run fails as ``RELEASE_REFUSED`` before ``hycs_std`` starts) instead of
   getting the clock-seeded draw.
 * ``dswf`` is filled from HYSPLIT 5.2.0. Before it, ``hycs_std`` computes the
-  downward shortwave flux only for resistance deposition, so the column is
-  0 in every row, which looks like a night-time flux. A ``varsiwant`` you set
+  downward shortwave flux only for resistance deposition, so the column
+  (``downward_shortwave``) is 0 in every row, which looks like a night-time flux. A ``varsiwant`` you set
   that holds ``dswf`` is refused on an older ``hycs_std`` (``setting_refused``
   and ``RELEASE_REFUSED``, as for ``krand``). The default ``varsiwant``
-  leaves ``dswf`` out on one, so a default run has no ``dswf`` column there.
+  leaves ``dswf`` out on one, so a default run has no ``downward_shortwave``
+  column there.
 * HYSPLIT 5.0.x never seeds the random numbers behind a column release and
   an ``ichem: 5`` run (the generator of Fortran's ``RANDOM_NUMBER``;
   HYSPLIT 5.1.0 seeds it from ``seed``). On 5.0.x those runs differ from one
@@ -94,6 +95,12 @@ taken to be the oldest. Between versions:
   to repeat.
 * From HYSPLIT 5.3.0, ``hycs_std`` adds 2 to ``WINDERRTF`` once it has read
   ``ZICONTROL`` (below).
+* From HYSPLIT 5.3.0 the particle mode writes ``temz`` (``temperature``)
+  and ``temp`` (``near_surface_temperature``) as :math:`p / (\rho R_d)`,
+  the virtual temperature, and ``dens`` (``density``) as the density of the
+  moist air. Before it they are the air temperature and the density of the
+  dry air. The two ``density`` differ by about the specific humidity (1 %
+  in air with 10 g/kg of water vapor), and so does anything made from it.
 
 Running HYSPLIT
 ---------------
@@ -120,8 +127,9 @@ above ground and 1 above sea level, as ``SETUP.CFG``'s ``KMSL``.
 release points (``release.coords()``) and ``altitude_ref``.
 :func:`~runtraj.models.hysplit.run_hycs_std` runs ``hycs_std`` in the
 folder, and :func:`~runtraj.models.hysplit.read_particle_dat` reads its
-particle file as a particle table, with HYSPLIT's minutes (``time``, which
-becomes ``age``, and ``samt``) in seconds. Use them to look at or change
+particle file as a particle table, under the readable names of
+:doc:`particles`, with HYSPLIT's minutes (``time``, which becomes ``age``,
+and ``samt``, which becomes ``surface_layer_time``) in seconds. Use them to look at or change
 the input files of a run. A project run then adds the release heights
 (:doc:`particles`); by hand:
 
@@ -375,6 +383,7 @@ warning after.
 
    runtraj.models.hysplit.read_tdump
    runtraj.models.hysplit.tdump.TDUMP_COLUMNS
+   runtraj.models.hysplit.tdump.TDUMP_SCALE
    runtraj.models.hysplit.config.TRAJECTORY_SETTINGS
    runtraj.models.hysplit.config.TRAJECTORY_ONLY_SETTINGS
    runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS

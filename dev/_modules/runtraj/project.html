@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=56918ea9"></script>
+    <script src="../../_static/documentation_options.js?v=6fb21ff9"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev56+ga59a8b750" />
+  <meta name="docsearch:version" content="0.1.0a9.dev57+gb941369ad" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1411,7 +1411,7 @@
 <span class="sd">            variant that makes particles by default.</span>
 <span class="sd">        columns : list of str, optional</span>
 <span class="sd">            Only these particle columns, such as ``["particle", "age",</span>
-<span class="sd">            "lon", "lat", "foot"]``, after ``release``, ``variant``, and</span>
+<span class="sd">            "lon", "lat", "flux_sensitivity"]``, after ``release``, ``variant``, and</span>
 <span class="sd">            ``realization``. ``time`` (UTC) is built from ``age``. Every</span>
 <span class="sd">            column by default. Fewer columns read faster and take less</span>
 <span class="sd">            memory.</span>
@@ -1643,11 +1643,11 @@
 <span class="sd">          crop box, ``subgrid_bounds``, when it is on (``met_crop``);</span>
 <span class="sd">        - no two mets of one transport model record the same settings,</span>
 <span class="sd">          which a run refuses too: give each a ``label`` (``met_label``);</span>
-<span class="sd">        - the transport model writes ``zsfc``</span>
+<span class="sd">        - the transport model writes ``terrain_height``</span>
 <span class="sd">          (:meth:`runtraj.models.TransportModel.columns`) when a multipoint</span>
 <span class="sd">          release is above sea level (``altitude_ref="msl"``) and its points</span>
 <span class="sd">          are less than 1 km apart at different altitudes, since the run</span>
-<span class="sd">          reads it to match their release heights (``zsfc``);</span>
+<span class="sd">          reads it to match their release heights (``terrain_height``);</span>
 <span class="sd">        - what each stage of the project finds in its own settings, the</span>
 <span class="sd">          releases and the particle columns the transport model writes,</span>
 <span class="sd">          under names the stage chooses (:meth:`runtraj.stages.Stage.check`).</span>

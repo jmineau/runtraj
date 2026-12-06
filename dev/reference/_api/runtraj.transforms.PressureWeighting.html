@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=56918ea9"></script>
+    <script src="../../_static/documentation_options.js?v=6fb21ff9"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev56+ga59a8b750" />
+  <meta name="docsearch:version" content="0.1.0a9.dev57+gb941369ad" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -984,6 +984,7 @@
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.concentration_config.SAMPLING_TYPES.html">runtraj.models.hysplit.concentration_config.SAMPLING_TYPES</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.read_tdump.html">runtraj.models.hysplit.read_tdump</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.tdump.TDUMP_COLUMNS.html">runtraj.models.hysplit.tdump.TDUMP_COLUMNS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.tdump.TDUMP_SCALE.html">runtraj.models.hysplit.tdump.TDUMP_SCALE</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.config.TRAJECTORY_SETTINGS.html">runtraj.models.hysplit.config.TRAJECTORY_SETTINGS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.config.TRAJECTORY_ONLY_SETTINGS.html">runtraj.models.hysplit.config.TRAJECTORY_ONLY_SETTINGS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS.html">runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS</a></li>
@@ -1131,8 +1132,8 @@ pressures (see <a class="reference internal" href="runtraj.transforms.particle_p
 number of particles, so a mean over the particles, as a stage takes,
 does not change with the number of particles. The particles of a multipoint release share their point’s
 weight evenly. Adds <code class="docutils literal notranslate"><span class="pre">xpres</span></code> (release pressure, hPa) and <code class="docutils literal notranslate"><span class="pre">pwf</span></code>
-columns. Requires <code class="docutils literal notranslate"><span class="pre">pres</span></code> and <code class="docutils literal notranslate"><span class="pre">zagl</span></code> among the particle variables (both
-in HYSPLIT’s default <code class="docutils literal notranslate"><span class="pre">varsiwant</span></code>), and <code class="docutils literal notranslate"><span class="pre">zsfc</span></code> for a release with
+columns. Requires <code class="docutils literal notranslate"><span class="pre">pressure</span></code> and <code class="docutils literal notranslate"><span class="pre">zagl</span></code> among the particle variables (both
+in HYSPLIT’s default <code class="docutils literal notranslate"><span class="pre">varsiwant</span></code>), and <code class="docutils literal notranslate"><span class="pre">terrain_height</span></code> for a release with
 <code class="docutils literal notranslate"><span class="pre">altitude_ref=&quot;msl&quot;</span></code>.</p>
 </dd></dl>
 
@@ -1171,7 +1172,7 @@ in HYSPLIT’s default <code class="docutils literal notranslate"><span class="p
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="runtraj.transforms.PressureWeighting.reads_zsfc.html#runtraj.transforms.PressureWeighting.reads_zsfc" title="runtraj.transforms.PressureWeighting.reads_zsfc"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reads_zsfc</span></code></a></p></td>
-<td><p>It reads <code class="docutils literal notranslate"><span class="pre">zsfc</span></code> for a release above sea level, so a stage's check can say when the transport model does not write it.</p></td>
+<td><p>It reads <code class="docutils literal notranslate"><span class="pre">terrain_height</span></code> for a release above sea level, so a stage's check can say when the transport model does not write it.</p></td>
 </tr>
 </tbody>
 </table>
