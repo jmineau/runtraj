@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=db9ff731"></script>
+    <script src="../../_static/documentation_options.js?v=56918ea9"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev55+g810c8b978" />
+  <meta name="docsearch:version" content="0.1.0a9.dev56+ga59a8b750" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1643,13 +1643,14 @@
 <span class="sd">          crop box, ``subgrid_bounds``, when it is on (``met_crop``);</span>
 <span class="sd">        - no two mets of one transport model record the same settings,</span>
 <span class="sd">          which a run refuses too: give each a ``label`` (``met_label``);</span>
-<span class="sd">        - HYSPLIT's ``varsiwant`` holds ``zsfc`` when a release is above sea level</span>
-<span class="sd">          (``altitude_ref="msl"``) and a run reads it: the release heights</span>
-<span class="sd">          of a multipoint release whose points are less than 1 km apart and</span>
-<span class="sd">          at different altitudes, or what a stage says it reads (``zsfc``);</span>
-<span class="sd">        - what each stage of the project finds in its own settings and the</span>
-<span class="sd">          releases, under names the stage chooses</span>
-<span class="sd">          (:meth:`runtraj.stages.Stage.check`).</span>
+<span class="sd">        - the transport model writes ``zsfc``</span>
+<span class="sd">          (:meth:`runtraj.models.TransportModel.columns`) when a multipoint</span>
+<span class="sd">          release is above sea level (``altitude_ref="msl"``) and its points</span>
+<span class="sd">          are less than 1 km apart at different altitudes, since the run</span>
+<span class="sd">          reads it to match their release heights (``zsfc``);</span>
+<span class="sd">        - what each stage of the project finds in its own settings, the</span>
+<span class="sd">          releases and the particle columns the transport model writes,</span>
+<span class="sd">          under names the stage chooses (:meth:`runtraj.stages.Stage.check`).</span>
 
 <span class="sd">        A met with ``download`` has no files to look for: they are fetched</span>
 <span class="sd">        when a run needs them, so only its crop is checked.</span>

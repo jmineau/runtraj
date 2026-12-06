@@ -32,6 +32,7 @@ Methods
    :toctree:
 
    ~FlexpartModel.check_releases
+   ~FlexpartModel.columns
    ~FlexpartModel.release_rows
    ~FlexpartModel.run
    ~FlexpartModel.sha256

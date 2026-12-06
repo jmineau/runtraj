@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=db9ff731"></script>
+    <script src="../../_static/documentation_options.js?v=56918ea9"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev55+g810c8b978" />
+  <meta name="docsearch:version" content="0.1.0a9.dev56+ga59a8b750" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -858,6 +858,7 @@
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.TransportModel.name.html">runtraj.models.TransportModel.name</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.TransportModel.needs_workdir.html">runtraj.models.TransportModel.needs_workdir</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.TransportModel.check_releases.html">runtraj.models.TransportModel.check_releases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="runtraj.models.TransportModel.columns.html">runtraj.models.TransportModel.columns</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.TransportModel.data_files.html">runtraj.models.TransportModel.data_files</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.TransportModel.release_rows.html">runtraj.models.TransportModel.release_rows</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.TransportModel.result.html">runtraj.models.TransportModel.result</a></li>
@@ -945,6 +946,7 @@
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.HysplitModel.log_file.html">runtraj.models.hysplit.HysplitModel.log_file</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.HysplitModel.name.html">runtraj.models.hysplit.HysplitModel.name</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.HysplitModel.check_releases.html">runtraj.models.hysplit.HysplitModel.check_releases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.HysplitModel.columns.html">runtraj.models.hysplit.HysplitModel.columns</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.HysplitModel.data_files.html">runtraj.models.hysplit.HysplitModel.data_files</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.HysplitModel.release_rows.html">runtraj.models.hysplit.HysplitModel.release_rows</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.HysplitModel.result.html">runtraj.models.hysplit.HysplitModel.result</a></li>
@@ -1005,6 +1007,7 @@
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.flexpart.FlexpartModel.log_file.html">runtraj.models.flexpart.FlexpartModel.log_file</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.flexpart.FlexpartModel.name.html">runtraj.models.flexpart.FlexpartModel.name</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.flexpart.FlexpartModel.check_releases.html">runtraj.models.flexpart.FlexpartModel.check_releases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="runtraj.models.flexpart.FlexpartModel.columns.html">runtraj.models.flexpart.FlexpartModel.columns</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.flexpart.FlexpartModel.release_rows.html">runtraj.models.flexpart.FlexpartModel.release_rows</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.flexpart.FlexpartModel.run.html">runtraj.models.flexpart.FlexpartModel.run</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.flexpart.FlexpartModel.sha256.html">runtraj.models.flexpart.FlexpartModel.sha256</a></li>
@@ -1124,9 +1127,13 @@
 <h1>runtraj.stages.Stage.check<a class="headerlink" href="#runtraj-stages-stage-check" title="Link to this heading">#</a></h1>
 <dl class="py method">
 <dt class="sig sig-object py" id="runtraj.stages.Stage.check">
-<span class="sig-prename descclassname"><span class="pre">Stage.</span></span><span class="sig-name descname"><span class="pre">check</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">releases</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">directory</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/runtraj/stages.html#Stage.check"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#runtraj.stages.Stage.check" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">Stage.</span></span><span class="sig-name descname"><span class="pre">check</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">releases</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">directory</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">columns</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/runtraj/stages.html#Stage.check"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#runtraj.stages.Stage.check" title="Link to this definition">#</a></dt>
 <dd><p>Return what would stop this stage for the project’s releases, found without running anything.</p>
-<p><code class="docutils literal notranslate"><span class="pre">project.check()</span></code> and <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">check</span></code> call it. Nothing here.</p>
+<p><code class="docutils literal notranslate"><span class="pre">project.check()</span></code> and <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">check</span></code> call it for each variant
+that uses the stage, once for variants with the same settings and
+<em>columns</em>. A stage that needs a particle column the transport model
+will not write, such as <code class="docutils literal notranslate"><span class="pre">zsfc</span></code> for a release above sea level,
+says so here. Nothing here.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -1134,6 +1141,9 @@
 <li><p><strong>releases</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a></span>) – One row per release point: <code class="docutils literal notranslate"><span class="pre">release</span></code>, <code class="docutils literal notranslate"><span class="pre">time</span></code>, <code class="docutils literal notranslate"><span class="pre">longitude</span></code>,
 <code class="docutils literal notranslate"><span class="pre">latitude</span></code>, <code class="docutils literal notranslate"><span class="pre">altitude</span></code>, <code class="docutils literal notranslate"><span class="pre">altitude_ref</span></code>, <code class="docutils literal notranslate"><span class="pre">kind</span></code>.</p></li>
 <li><p><strong>directory</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – The project’s directory, or <code class="docutils literal notranslate"><span class="pre">None</span></code> outside a project.</p></li>
+<li><p><strong>columns</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#Ellipsis" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">...</span></code></a>]</span>) – The particle columns the variant’s transport model will write
+(<a class="reference internal" href="runtraj.models.TransportModel.columns.html#runtraj.models.TransportModel.columns" title="runtraj.models.TransportModel.columns"><code class="xref py py-meth docutils literal notranslate"><span class="pre">runtraj.models.TransportModel.columns()</span></code></a>), or none when
+its result is not particles.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>

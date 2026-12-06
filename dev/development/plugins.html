@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=db9ff731"></script>
+    <script src="../_static/documentation_options.js?v=56918ea9"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -65,7 +65,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev55+g810c8b978" />
+  <meta name="docsearch:version" content="0.1.0a9.dev56+ga59a8b750" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -584,6 +584,12 @@ write one (<a class="reference internal" href="../reference/particles.html"><spa
 row at <code class="docutils literal notranslate"><span class="pre">age</span> <span class="pre">=</span> <span class="pre">0</span></code>: where each particle of a column or multipoint release
 started, from the particles and the run’s config. Without either, such a
 release fails.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">columns(config)</span></code> names the particle columns a run with <code class="docutils literal notranslate"><span class="pre">config</span></code>
+writes, by the particle table’s names: the required ones by default.
+HYSPLIT’s are its <code class="docutils literal notranslate"><span class="pre">varsiwant</span></code>, FLEXPART’s a fixed set. <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">check</span></code>
+reads them before any run (a multipoint release above sea level needs
+<code class="docutils literal notranslate"><span class="pre">zsfc</span></code>) and hands them to each stage’s <code class="docutils literal notranslate"><span class="pre">check</span></code>. <code class="docutils literal notranslate"><span class="pre">check_model</span></code> holds
+a run to them.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">result(config)</span></code> is for a model that makes another type than
 particles: the type’s name in <code class="docutils literal notranslate"><span class="pre">runtraj.results.RESULT_TYPES</span></code>
 (<code class="docutils literal notranslate"><span class="pre">concentration</span></code>, a <code class="docutils literal notranslate"><span class="pre">DataTree</span></code> of grids,
@@ -622,7 +628,7 @@ promises a model keeps: its config uses no key runtraj records beside it
 (<code class="docutils literal notranslate"><span class="pre">RESERVED_SETTINGS</span></code>) and its record reads back, also for its realizations;
 its build makes a <code class="docutils literal notranslate"><span class="pre">ModelInfo</span></code>; and, given a release, the release is run
 through the same code a project’s run uses (<code class="docutils literal notranslate"><span class="pre">run</span></code> with a <code class="docutils literal notranslate"><span class="pre">timeout</span></code>), so its particles have the
-table’s columns, ages that go the way <code class="docutils literal notranslate"><span class="pre">n_hours</span></code> does, release heights, and
+table’s columns and every one <code class="docutils literal notranslate"><span class="pre">columns</span></code> promises, ages that go the way <code class="docutils literal notranslate"><span class="pre">n_hours</span></code> does, release heights, and
 a particle file that stores them. A release its <code class="docutils literal notranslate"><span class="pre">check_releases</span></code> lists must
 be refused, not run. Call it in the tests of a model of your own, with a
 point, a column and a multipoint release.</p>
@@ -689,9 +695,13 @@ no result, such as a path. <code class="docutils literal notranslate"><span clas
 config with the same record, because a stored folder is found that way.
 <code class="docutils literal notranslate"><span class="pre">runtraj.stages.check_stage(stage,</span> <span class="pre">config)</span></code> checks it: call it in your
 tests, once for each kind of setting.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">check</span></code> (by default, nothing) returns what would stop the stage for
-the project’s releases, for <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">check</span></code>, as tuples of a short name,
-the release id or <code class="docutils literal notranslate"><span class="pre">None</span></code>, and a message. Run nothing in it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">check(config,</span> <span class="pre">releases,</span> <span class="pre">directory,</span> <span class="pre">columns)</span></code> (by default, nothing)
+returns what would stop the stage for the project’s releases, for
+<code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">check</span></code>, as tuples of a short name, the release id or <code class="docutils literal notranslate"><span class="pre">None</span></code>,
+and a message. <code class="docutils literal notranslate"><span class="pre">columns</span></code> are the particle columns the variant’s
+transport model will write, so a stage that needs one, such as <code class="docutils literal notranslate"><span class="pre">zsfc</span></code>
+for a release above sea level, says so here when it is missing. Run
+nothing in it.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">run</span></code> makes one simulation’s file and writes it at <code class="docutils literal notranslate"><span class="pre">path</span></code>. It gets the
 simulation: <code class="docutils literal notranslate"><span class="pre">sim.particles</span></code>, <code class="docutils literal notranslate"><span class="pre">sim.release</span></code>, <code class="docutils literal notranslate"><span class="pre">sim.variant</span></code>, and
 <code class="docutils literal notranslate"><span class="pre">sim.directory</span></code>, where a relative file name in the settings starts. Do

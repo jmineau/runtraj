@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=db9ff731"></script>
+    <script src="../../_static/documentation_options.js?v=56918ea9"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev55+g810c8b978" />
+  <meta name="docsearch:version" content="0.1.0a9.dev56+ga59a8b750" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -726,7 +726,8 @@
 <span class="sd">    the model once, through the code a project's run uses (``run``), and checks the result. A result</span>
 <span class="sd">    of a type other than particles (the model's ``result``) is checked by</span>
 <span class="sd">    its type and stored and read back. Particles are checked further: the</span>
-<span class="sd">    columns of the particle table, ages that go the way ``n_hours`` does and</span>
+<span class="sd">    columns of the particle table and every column the model's ``columns``</span>
+<span class="sd">    promises, ages that go the way ``n_hours`` does and</span>
 <span class="sd">    stay within it, the release heights of a column or multipoint release</span>
 <span class="sd">    (from a row at ``age = 0`` or the model's ``release_rows``), and a</span>
 <span class="sd">    particle file that stores every column. A model's ``check_releases``</span>
@@ -883,6 +884,10 @@
         <span class="n">run</span> <span class="o">=</span> <span class="n">_promised</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">_run_one</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">release</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">met</span><span class="p">,</span> <span class="n">workdir</span><span class="p">)</span>
         <span class="n">made</span> <span class="o">=</span> <span class="n">model_result</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">config</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">made</span> <span class="o">==</span> <span class="s2">"particles"</span><span class="p">:</span>
+            <span class="n">unwritten</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">columns</span><span class="p">(</span><span class="n">config</span><span class="p">))</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">run</span><span class="o">.</span><span class="n">result</span><span class="o">.</span><span class="n">columns</span><span class="p">))</span>
+            <span class="k">assert</span> <span class="ow">not</span> <span class="n">unwritten</span><span class="p">,</span> <span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.columns promises </span><span class="si">{</span><span class="n">unwritten</span><span class="si">}</span><span class="s2">, which its run did not write"</span>
+            <span class="p">)</span>
             <span class="n">_check_particles</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.run"</span><span class="p">,</span> <span class="n">run</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">release</span><span class="p">,</span> <span class="n">Path</span><span class="p">(</span><span class="n">tmp</span><span class="p">))</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">_check_stored</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.run"</span><span class="p">,</span> <span class="n">run</span><span class="p">,</span> <span class="n">made</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">release</span><span class="p">,</span> <span class="n">Path</span><span class="p">(</span><span class="n">tmp</span><span class="p">))</span>

@@ -32,6 +32,7 @@ Methods
    :toctree:
 
    ~HysplitModel.check_releases
+   ~HysplitModel.columns
    ~HysplitModel.data_files
    ~HysplitModel.release_rows
    ~HysplitModel.result

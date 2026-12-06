@@ -117,6 +117,12 @@ it.
    row at ``age = 0``: where each particle of a column or multipoint release
    started, from the particles and the run's config. Without either, such a
    release fails.
+-  ``columns(config)`` names the particle columns a run with ``config``
+   writes, by the particle table's names: the required ones by default.
+   HYSPLIT's are its ``varsiwant``, FLEXPART's a fixed set. ``runtraj check``
+   reads them before any run (a multipoint release above sea level needs
+   ``zsfc``) and hands them to each stage's ``check``. ``check_model`` holds
+   a run to them.
 -  ``result(config)`` is for a model that makes another type than
    particles: the type's name in ``runtraj.results.RESULT_TYPES``
    (``concentration``, a ``DataTree`` of grids,
@@ -156,7 +162,7 @@ promises a model keeps: its config uses no key runtraj records beside it
 (``RESERVED_SETTINGS``) and its record reads back, also for its realizations;
 its build makes a ``ModelInfo``; and, given a release, the release is run
 through the same code a project's run uses (``run`` with a ``timeout``), so its particles have the
-table's columns, ages that go the way ``n_hours`` does, release heights, and
+table's columns and every one ``columns`` promises, ages that go the way ``n_hours`` does, release heights, and
 a particle file that stores them. A release its ``check_releases`` lists must
 be refused, not run. Call it in the tests of a model of your own, with a
 point, a column and a multipoint release.
@@ -227,9 +233,13 @@ release's mean particle height:
    config with the same record, because a stored folder is found that way.
    ``runtraj.stages.check_stage(stage, config)`` checks it: call it in your
    tests, once for each kind of setting.
--  ``check`` (by default, nothing) returns what would stop the stage for
-   the project's releases, for ``runtraj check``, as tuples of a short name,
-   the release id or ``None``, and a message. Run nothing in it.
+-  ``check(config, releases, directory, columns)`` (by default, nothing)
+   returns what would stop the stage for the project's releases, for
+   ``runtraj check``, as tuples of a short name, the release id or ``None``,
+   and a message. ``columns`` are the particle columns the variant's
+   transport model will write, so a stage that needs one, such as ``zsfc``
+   for a release above sea level, says so here when it is missing. Run
+   nothing in it.
 -  ``run`` makes one simulation's file and writes it at ``path``. It gets the
    simulation: ``sim.particles``, ``sim.release``, ``sim.variant``, and
    ``sim.directory``, where a relative file name in the settings starts. Do

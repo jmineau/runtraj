@@ -40,6 +40,6 @@ Inherited
 ---------
 
 
-From :class:`~.TransportModel`: :py:obj:`~.TransportModel.check_releases`, :py:obj:`~.TransportModel.data_files`, :py:obj:`~.TransportModel.log_file`, :py:obj:`~.TransportModel.release_rows`, :py:obj:`~.TransportModel.result`, :py:obj:`~.TransportModel.result_files`, :py:obj:`~.TransportModel.sha256`, :py:obj:`~.TransportModel.version`
+From :class:`~.TransportModel`: :py:obj:`~.TransportModel.check_releases`, :py:obj:`~.TransportModel.columns`, :py:obj:`~.TransportModel.data_files`, :py:obj:`~.TransportModel.log_file`, :py:obj:`~.TransportModel.release_rows`, :py:obj:`~.TransportModel.result`, :py:obj:`~.TransportModel.result_files`, :py:obj:`~.TransportModel.sha256`, :py:obj:`~.TransportModel.version`
 
 

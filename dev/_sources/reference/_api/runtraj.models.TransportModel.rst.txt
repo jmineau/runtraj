@@ -35,6 +35,7 @@ Methods
    :toctree:
 
    ~TransportModel.check_releases
+   ~TransportModel.columns
    ~TransportModel.data_files
    ~TransportModel.release_rows
    ~TransportModel.result

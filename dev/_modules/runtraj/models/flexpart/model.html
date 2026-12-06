@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=db9ff731"></script>
+    <script src="../../../../_static/documentation_options.js?v=56918ea9"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9.dev55+g810c8b978" />
+  <meta name="docsearch:version" content="0.1.0a9.dev56+ga59a8b750" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -473,7 +473,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">FlexpartConfig</span><span class="p">,</span> <span class="n">FlexpartMetConfig</span><span class="p">,</span> <span class="n">flexpart_version</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.inputs</span><span class="w"> </span><span class="kn">import</span> <span class="n">split</span><span class="p">,</span> <span class="n">write_inputs</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.met</span><span class="w"> </span><span class="kn">import</span> <span class="n">catalog</span><span class="p">,</span> <span class="n">files_for</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">.output</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_partoutput</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.output</span><span class="w"> </span><span class="kn">import</span> <span class="n">PARTICLE_COLUMNS</span><span class="p">,</span> <span class="n">read_partoutput</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.releases</span><span class="w"> </span><span class="kn">import</span> <span class="n">Release</span>
@@ -509,6 +509,28 @@
     <span class="c1">#: FLEXPART reads GRIB files, by valid time.</span>
     <span class="n">met_config_class</span> <span class="o">=</span> <span class="n">FlexpartMetConfig</span>
     <span class="n">log_file</span> <span class="o">=</span> <span class="n">LOG_FILE</span>
+
+<div class="viewcode-block" id="FlexpartModel.columns">
+<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.FlexpartModel.columns.html#runtraj.models.flexpart.FlexpartModel.columns">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">columns</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">FlexpartConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the particle columns every run writes, whatever *config*: position and the met at each particle.</span>
+
+<span class="sd">        The fields runtraj turns on in ``PARTOPTIONS``, by the particle</span>
+<span class="sd">        table's names (:data:`~runtraj.models.flexpart.PARTICLE_COLUMNS`),</span>
+<span class="sd">        ``zsfc`` among them.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; from runtraj.models.flexpart import FlexpartConfig</span>
+<span class="sd">        &gt;&gt;&gt; FlexpartModel().columns(</span>
+<span class="sd">        ...     FlexpartConfig(n_hours=-24)</span>
+<span class="sd">        ... )  # doctest: +NORMALIZE_WHITESPACE</span>
+<span class="sd">        ('particle', 'age', 'lon', 'lat', 'zagl', 'mlht', 'dens', 'pres', 'temz',</span>
+<span class="sd">         'sphu', 'zsfc')</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="p">(</span><span class="s2">"particle"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">,</span> <span class="o">*</span><span class="n">PARTICLE_COLUMNS</span><span class="o">.</span><span class="n">values</span><span class="p">())</span></div>
+
 
 <div class="viewcode-block" id="FlexpartModel.sha256">
 <a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.FlexpartModel.sha256.html#runtraj.models.flexpart.FlexpartModel.sha256">[docs]</a>
