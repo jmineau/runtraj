@@ -284,6 +284,38 @@ def test_check_lists_a_release_only_for_the_model_that_refuses_it(tmp_path):
     assert "line source" in refused["message"].iloc[0]
 
 
+def test_check_reads_the_columns_each_transport_model_writes(tmp_path):
+    """The toy writes no zsfc and HYSPLIT's default list has it: the core's check and a stage's see which."""
+    release = MultiPointRelease(
+        time=NOON,
+        longitudes=[-111.85, -111.8508],
+        latitudes=[40.77, 40.77],
+        altitudes=[5.0, 10.0],
+        altitude_ref="msl",
+    )
+    project = _project(
+        tmp_path,
+        [release],
+        mets={"toy": {"weather": "hrrr"}, "hrrr": make_met_config(tmp_path / "met")},
+        stages={"count": {"class": COUNT}},
+        variants={
+            "toy": {"model": "toy", "met": "toy"},
+            "hysplit": {"model": "hysplit", "met": "hrrr"},
+        },
+        models={"toy": {"class": TOY, "n_hours": -3}, "hysplit": {"n_hours": -3}},
+    )
+
+    found = project.check()
+
+    assert ToyModel().columns(ToyConfig(n_hours=-3)) == (
+        "particle", "age", "lon", "lat", "zagl",
+    )  # fmt: skip
+    for check in ("zsfc", "count_zsfc"):  # the core's, and the stage's
+        assert list(found[found["check"] == check]["variant"]) == ["toy"]
+    (message,) = found[found["check"] == "zsfc"]["message"]
+    assert f"The transport model {TOY} is not asked for zsfc" in message
+
+
 class _RefusesLate(ToyModel):
     """The toy, refusing any release after noon: a model that cannot run every release."""
 

@@ -74,13 +74,26 @@ class CountStage(Stage[CountConfig]):
         return config.model_dump(mode="json")
 
     def check(
-        self, config: CountConfig, releases: pd.DataFrame, directory: Path | None
+        self,
+        config: CountConfig,
+        releases: pd.DataFrame,
+        directory: Path | None,
+        columns: tuple[str, ...],
     ) -> list[tuple[str, str | None, str]]:
-        """List the releases south of the equator, which this stage pretends it cannot count."""
+        """
+        List the releases south of the equator, which this stage pretends it cannot count.
+
+        It pretends to read ``zsfc`` for a release above sea level too, and
+        lists those when the transport model's *columns* lack it.
+        """
         south = releases[releases["latitude"] < 0].drop_duplicates("release")
-        return [
+        found = [
             ("count", str(rid), "is south of the equator") for rid in south["release"]
         ]
+        if "zsfc" not in columns:
+            msl = releases[releases["altitude_ref"] == "msl"]["release"].unique()
+            found += [("count_zsfc", str(rid), "needs zsfc") for rid in msl]
+        return found
 
     def run(self, config: CountConfig, sim: Simulation, path: Path | UPath) -> None:
         """
@@ -139,7 +152,11 @@ class DoubleStage(Stage[DoubleConfig]):
         return config.model_dump(mode="json")
 
     def check(
-        self, config: DoubleConfig, releases: pd.DataFrame, directory: Path | None
+        self,
+        config: DoubleConfig,
+        releases: pd.DataFrame,
+        directory: Path | None,
+        columns: tuple[str, ...],
     ) -> list[tuple[str, str | None, str]]:
         """Find nothing."""
         return []
@@ -180,7 +197,11 @@ class EchoStage(Stage[EchoConfig]):
         return config.model_dump(mode="json")
 
     def check(
-        self, config: EchoConfig, releases: pd.DataFrame, directory: Path | None
+        self,
+        config: EchoConfig,
+        releases: pd.DataFrame,
+        directory: Path | None,
+        columns: tuple[str, ...],
     ) -> list[tuple[str, str | None, str]]:
         """Find nothing."""
         return []
@@ -242,7 +263,11 @@ class CellsStage(Stage[CellsConfig]):
         return config.model_dump(mode="json")
 
     def check(
-        self, config: CellsConfig, releases: pd.DataFrame, directory: Path | None
+        self,
+        config: CellsConfig,
+        releases: pd.DataFrame,
+        directory: Path | None,
+        columns: tuple[str, ...],
     ) -> list[tuple[str, str | None, str]]:
         """List nothing."""
         return []

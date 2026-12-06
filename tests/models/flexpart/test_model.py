@@ -28,6 +28,7 @@ from runtraj.models.flexpart.met import catalog, files_for
 from runtraj.models.flexpart.model import run_flexpart
 from runtraj.models.run import _release_points
 from runtraj.releases import ColumnRelease, MultiPointRelease, PointRelease
+from runtraj.testing import check_model
 
 pytest.importorskip("eccodes")
 
@@ -658,6 +659,38 @@ def test_a_project_runs_flexpart(checkout, era5, tmp_path):
     particles = Project(tmp_path / "proj").particles()
     assert len(particles) == 5 * 24
     assert "mlht" in particles.columns
+
+
+@not_on_windows("FLEXPART runs on Linux and macOS; the stand-in is a bash script")
+def test_a_flexpart_run_writes_the_columns_it_promises(checkout, era5):
+    """The stand-in writes a real run's file: every column of columns(), zsfc among them."""
+    assert "zsfc" in FlexpartModel().columns(config(checkout))
+    check_model(
+        FlexpartModel(), config(checkout), FlexpartMetConfig(directory=era5), RELEASE
+    )
+
+
+def test_check_finds_no_missing_zsfc_for_flexpart(checkout, era5, tmp_path):
+    """FLEXPART always writes zsfc, so a multipoint release above sea level needs nothing more."""
+    from runtraj import Project
+
+    release = MultiPointRelease(
+        time="2023-06-01 18:00",
+        longitudes=[-111.848, -111.8488],
+        latitudes=[40.766, 40.766],
+        altitudes=[1500.0, 1510.0],
+        altitude_ref="msl",
+    )
+    project = Project.init(
+        tmp_path / "proj",
+        [release],
+        models={"flexpart": {"n_hours": -24, "directory": str(checkout)}},
+        mets={"era5": {"directory": str(era5)}},
+        variants={"era5": {}},
+        output=str(tmp_path / "out"),
+    )
+
+    assert "zsfc" not in set(project.check()["check"])
 
 
 @pytest.mark.skipif(sys.platform != "win32", reason="the refusal is Windows' own")

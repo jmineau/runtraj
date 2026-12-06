@@ -124,13 +124,18 @@ looks at share its rows. The command exits with 0 when it finds nothing and
      - Give each met a ``label`` of its own under ``mets:``
        (:doc:`meteorology`).
    * - ``zsfc``
-     - ``varsiwant`` lacks ``zsfc``, the terrain height, and a release
-       given above sea level needs it. The message says why.
-     - Add ``zsfc`` to ``varsiwant`` before the runs. It is a run setting,
-       so adding it later makes the particles again in a new folder.
+     - The transport model is not asked for ``zsfc``, the terrain height,
+       and a multipoint release given above sea level has points less than
+       1 km apart at different altitudes, so the release heights of its
+       particles are matched by position and can come out wrong.
+     - Ask the transport model for ``zsfc`` before the runs (HYSPLIT: add it
+       to ``varsiwant``). It is a run setting, so adding it later makes the
+       particles again in a new folder.
 
 A stage adds checks of its own inputs, under names it chooses: a stage that
-sums particles onto a grid may list a release outside its grid. ``runtraj
+sums particles onto a grid may list a release outside its grid, and a stage
+that reads ``zsfc`` may list the releases above sea level when the transport
+model does not write it. ``runtraj
 check`` reads the headers of the met files, not every record, so a file
 damaged in the middle passes the check and fails the run that opens it.
 

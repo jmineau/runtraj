@@ -23,7 +23,7 @@ from runtraj.releases import ColumnRelease, MultiPointRelease
 from .config import FlexpartConfig, FlexpartMetConfig, flexpart_version
 from .inputs import split, write_inputs
 from .met import catalog, files_for
-from .output import read_partoutput
+from .output import PARTICLE_COLUMNS, read_partoutput
 
 if TYPE_CHECKING:
     from runtraj.releases import Release
@@ -57,6 +57,25 @@ class FlexpartModel(TransportModel[FlexpartConfig]):
     #: FLEXPART reads GRIB files, by valid time.
     met_config_class = FlexpartMetConfig
     log_file = LOG_FILE
+
+    def columns(self, config: FlexpartConfig) -> tuple[str, ...]:
+        """
+        Return the particle columns every run writes, whatever *config*: position and the met at each particle.
+
+        The fields runtraj turns on in ``PARTOPTIONS``, by the particle
+        table's names (:data:`~runtraj.models.flexpart.PARTICLE_COLUMNS`),
+        ``zsfc`` among them.
+
+        Examples
+        --------
+        >>> from runtraj.models.flexpart import FlexpartConfig
+        >>> FlexpartModel().columns(
+        ...     FlexpartConfig(n_hours=-24)
+        ... )  # doctest: +NORMALIZE_WHITESPACE
+        ('particle', 'age', 'lon', 'lat', 'zagl', 'mlht', 'dens', 'pres', 'temz',
+         'sphu', 'zsfc')
+        """
+        return ("particle", "age", *PARTICLE_COLUMNS.values())
 
     def sha256(self, config: FlexpartConfig) -> str:
         """

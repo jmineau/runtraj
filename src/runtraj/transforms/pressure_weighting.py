@@ -178,7 +178,7 @@ class PressureWeighting(BaseModel):
     model_config = ConfigDict(frozen=True)
 
     #: It reads ``zsfc`` for a release above sea level, so a stage's check
-    #: can say when HYSPLIT's ``varsiwant`` lacks it.
+    #: can say when the transport model does not write it.
     reads_zsfc: ClassVar[bool] = True
 
     kind: Literal["pressure_weighting"] = "pressure_weighting"

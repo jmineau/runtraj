@@ -97,6 +97,13 @@ class _NoLon(ToyModel):
         return ModelRun(run.result.drop(columns="lon"))
 
 
+class _PromisesZsfc(ToyModel):
+    """Promises a column its run does not write."""
+
+    def columns(self, config):
+        return (*super().columns(config), "zsfc")
+
+
 @pytest.mark.parametrize(
     ("model", "release", "error", "message"),
     [
@@ -104,6 +111,7 @@ class _NoLon(ToyModel):
         (_TooLong, RELEASES[0], AssertionError, "within n_hours"),
         (_NoReleaseRows, RELEASES[1], SimulationError, "no row at age = 0"),
         (_NoLon, RELEASES[0], AssertionError, "lon"),
+        (_PromisesZsfc, RELEASES[0], AssertionError, r"promises \['zsfc'\]"),
     ],
 )
 def test_a_run_that_breaks_a_promise_fails(model, release, error, message):

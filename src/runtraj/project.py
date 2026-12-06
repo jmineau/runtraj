@@ -1138,13 +1138,14 @@ class Project:
           crop box, ``subgrid_bounds``, when it is on (``met_crop``);
         - no two mets of one transport model record the same settings,
           which a run refuses too: give each a ``label`` (``met_label``);
-        - HYSPLIT's ``varsiwant`` holds ``zsfc`` when a release is above sea level
-          (``altitude_ref="msl"``) and a run reads it: the release heights
-          of a multipoint release whose points are less than 1 km apart and
-          at different altitudes, or what a stage says it reads (``zsfc``);
-        - what each stage of the project finds in its own settings and the
-          releases, under names the stage chooses
-          (:meth:`runtraj.stages.Stage.check`).
+        - the transport model writes ``zsfc``
+          (:meth:`runtraj.models.TransportModel.columns`) when a multipoint
+          release is above sea level (``altitude_ref="msl"``) and its points
+          are less than 1 km apart at different altitudes, since the run
+          reads it to match their release heights (``zsfc``);
+        - what each stage of the project finds in its own settings, the
+          releases and the particle columns the transport model writes,
+          under names the stage chooses (:meth:`runtraj.stages.Stage.check`).
 
         A met with ``download`` has no files to look for: they are fetched
         when a run needs them, so only its crop is checked.
