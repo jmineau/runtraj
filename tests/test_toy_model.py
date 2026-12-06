@@ -78,7 +78,7 @@ def test_a_project_runs_on_the_toy_and_is_complete(tmp_path):
     particles = project.particles(project.simulations)
     assert set(particles["particle"]) == {PARTICLE_STEP * k for k in (1, 2, 3, 4)}
     assert (particles["age"] < 0).all()  # no row at the release
-    assert "foot" not in particles.columns
+    assert "flux_sensitivity" not in particles.columns
 
 
 def test_a_toy_run_records_no_met_files(tmp_path):
@@ -285,7 +285,7 @@ def test_check_lists_a_release_only_for_the_model_that_refuses_it(tmp_path):
 
 
 def test_check_reads_the_columns_each_transport_model_writes(tmp_path):
-    """The toy writes no zsfc and HYSPLIT's default list has it: the core's check and a stage's see which."""
+    """The toy writes no terrain_height and HYSPLIT's default list has it: the core's check and a stage's see which."""
     release = MultiPointRelease(
         time=NOON,
         longitudes=[-111.85, -111.8508],
@@ -310,10 +310,13 @@ def test_check_reads_the_columns_each_transport_model_writes(tmp_path):
     assert ToyModel().columns(ToyConfig(n_hours=-3)) == (
         "particle", "age", "lon", "lat", "zagl",
     )  # fmt: skip
-    for check in ("zsfc", "count_zsfc"):  # the core's, and the stage's
+    for check in (
+        "terrain_height",
+        "count_terrain_height",
+    ):  # the core's, and the stage's
         assert list(found[found["check"] == check]["variant"]) == ["toy"]
-    (message,) = found[found["check"] == "zsfc"]["message"]
-    assert f"The transport model {TOY} is not asked for zsfc" in message
+    (message,) = found[found["check"] == "terrain_height"]["message"]
+    assert f"The transport model {TOY} is not asked for terrain_height" in message
 
 
 class _RefusesLate(ToyModel):
@@ -483,7 +486,7 @@ def test_pressure_weighting_without_pres_names_no_hysplit_setting():
     )
     particles = runtraj.run_trajectories(release, {}, model=TOY, n_hours=-1, seed=1)
 
-    with pytest.raises(ValueError, match="'pres'") as error:
+    with pytest.raises(ValueError, match="'pressure'") as error:
         PressureWeighting().apply(particles)
     assert "varsiwant" not in str(error.value).split("HYSPLIT")[0]
 

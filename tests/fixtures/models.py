@@ -15,7 +15,7 @@ one differs from HYSPLIT wherever it can:
 - it numbers its particles 10, 20, 30, ... (:data:`PARTICLE_STEP`), not 1 to N;
 - its settings have names of their own (``n_particles``, ``step``) and
   share none of HYSPLIT's;
-- it writes no ``foot``;
+- it writes no ``flux_sensitivity``;
 - with ``counts: true`` it makes a concentration result
   (:mod:`runtraj.concentration`) instead of particles: the count of its
   particles on one small grid, its own way, as a model of another package

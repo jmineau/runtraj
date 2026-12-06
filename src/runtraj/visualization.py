@@ -200,8 +200,8 @@ class ParticlesPlotAccessor:
         Parameters
         ----------
         color_by : str, default "age"
-            The numeric column to color by, such as ``zagl``, ``pres``,
-            ``mlht`` or ``weight``.
+            The numeric column to color by, such as ``zagl``, ``pressure``,
+            ``mixed_layer_height`` or ``weight``.
         release : Release, optional
             Mark this release on the map.
         ax : Axes, optional
@@ -238,7 +238,7 @@ class ParticlesPlotAccessor:
         cbar_label = {
             "age": "Seconds since release",
             "zagl": "Altitude AGL (m)",
-            "foot": "Surface influence (foot)",
+            "flux_sensitivity": "Flux sensitivity",
         }.get(color_by, color_by)
 
         extent = _extent(lons, lats, pad=0.5)

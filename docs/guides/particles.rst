@@ -63,10 +63,10 @@ step. The columns you are most likely to use:
      - Longitude and latitude (HYSPLIT's ``long`` / ``lati``)
    * - ``zagl``
      - Height above ground, m
-   * - ``mlht``, ``sigw``, ...
+   * - ``mixed_layer_height``, ``pressure``, ...
      - The met variables HYSPLIT writes beside each position, the ones
-       listed in its ``varsiwant`` setting, under HYSPLIT's names
-       (``mlht`` is the mixed-layer height)
+       listed in its ``varsiwant`` setting, under readable names
+       (``mlht`` there is ``mixed_layer_height`` here)
 
 :doc:`../reference/particles` lists every column with its units.
 
@@ -83,7 +83,7 @@ also show coastlines and country borders.
    particles.runtraj.plot.map(release=sim.release);   # every position, by age
 
 ``color_by="zagl"`` colors the particles by height instead, and any other
-numeric column, such as ``pres`` or ``weight``, works too. Two more plots
+numeric column, such as ``pressure`` or ``weight``, works too. Two more plots
 help before a batch: ``sim.release.plot.map()`` shows where a release is, and
 ``project.plot.availability()`` the days each location has releases.
 

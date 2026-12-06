@@ -495,7 +495,7 @@ def test_a_release_on_the_edge_of_the_grid_is_inside_it(tmp_path):
 # zsfc among the transport model's columns
 # ---------------------------------------------------------------------------
 
-#: What a particle run needs, without ``zsfc``.
+#: What a particle run needs, without ``terrain_height``.
 NO_ZSFC = ["time", "indx", "long", "lati", "zagl"]
 
 
@@ -515,7 +515,7 @@ def _zsfc_found(tmp_path, release, varsiwant=NO_ZSFC, **settings) -> pd.DataFram
     project = _project(
         tmp_path, [release], directory=str(hysplit), varsiwant=varsiwant, **settings
     )
-    return _found(project.check(), "zsfc")
+    return _found(project.check(), "terrain_height")
 
 
 def test_a_multipoint_release_above_sea_level_matched_by_height_needs_zsfc(tmp_path):
@@ -523,7 +523,7 @@ def test_a_multipoint_release_above_sea_level_matched_by_height_needs_zsfc(tmp_p
 
     assert found["variant"].tolist() == ["hrrr"]
     message = found["message"].iloc[0]
-    assert "The transport model hysplit is not asked for zsfc" in message
+    assert "The transport model hysplit is not asked for terrain_height" in message
     assert "1 multipoint release above sea level" in message
     assert "varsiwant" not in message  # the core names no setting of a model
 

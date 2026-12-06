@@ -29,16 +29,16 @@ def test_a_forward_file_has_a_row_per_trajectory_per_output_time():
         "lon",
         "lat",
         "zagl",
-        "pres",
-        "tpot",
-        "temz",
-        "rain",
-        "mlht",
-        "relh",
-        "sphu",
-        "mixr",
-        "zsfc",
-        "dswf",
+        "pressure",
+        "potential_temperature",
+        "temperature",
+        "rain_rate",
+        "mixed_layer_height",
+        "relative_humidity",
+        "specific_humidity",
+        "water_vapor_mixing_ratio",
+        "terrain_height",
+        "downward_shortwave",
     ]
 
 
@@ -54,25 +54,28 @@ def test_each_trajectory_starts_where_control_put_it():
 
 def test_a_row_holds_the_values_of_its_line():
     # "2 1 21 7 15 4 30 1 2.5 41.019 -111.855 1090.2 682.5 319.4 286.4 0.0
-    #  764.3 30.3 4.2 4.2 2305.2 0.0" in the file.
+    #  764.3 30.3 4.2 4.2 2305.2 0.0" in the file; relative humidity in
+    #  percent and specific humidity in g/kg there, as fractions and kg/kg here.
     table = read_tdump(HERE / "forward")
     row = table[(table["trajectory"] == 2) & (table["age"] == 9000)].iloc[0]
     assert row["time"] == pd.Timestamp("2021-07-15 04:30", tz="UTC")
-    assert row.drop(["trajectory", "time", "age"]).to_dict() == {
-        "lon": -111.855,
-        "lat": 41.019,
-        "zagl": 1090.2,
-        "pres": 682.5,
-        "tpot": 319.4,
-        "temz": 286.4,
-        "rain": 0.0,
-        "mlht": 764.3,
-        "relh": 30.3,
-        "sphu": 4.2,
-        "mixr": 4.2,
-        "zsfc": 2305.2,
-        "dswf": 0.0,
-    }
+    assert row.drop(["trajectory", "time", "age"]).to_dict() == pytest.approx(
+        {
+            "lon": -111.855,
+            "lat": 41.019,
+            "zagl": 1090.2,
+            "pressure": 682.5,
+            "potential_temperature": 319.4,
+            "temperature": 286.4,
+            "rain_rate": 0.0,
+            "mixed_layer_height": 764.3,
+            "relative_humidity": 0.303,
+            "specific_humidity": 0.0042,
+            "water_vapor_mixing_ratio": 4.2,
+            "terrain_height": 2305.2,
+            "downward_shortwave": 0.0,
+        }
+    )
 
 
 def test_age_is_in_seconds_from_each_rows_time_and_negative_backward():
@@ -81,7 +84,7 @@ def test_age_is_in_seconds_from_each_rows_time_and_negative_backward():
     # The release was at 10:30, a minute the file's header does not hold.
     assert table["time"].iloc[0] == pd.Timestamp("2021-07-15 10:30", tz="UTC")
     assert table["age"].tolist() == [0, -3600, -7200, -10800, -14400]
-    assert list(table.columns)[6:] == ["pres"]
+    assert list(table.columns)[6:] == ["pressure"]
 
 
 def test_a_value_that_fills_its_field_is_read_by_the_fields_width(tmp_path):
@@ -95,7 +98,7 @@ def test_a_value_that_fills_its_field_is_read_by_the_fields_width(tmp_path):
     path.write_text("\n".join(text) + "\n")
     row = read_tdump(path).iloc[1]
     assert (row["lat"], row["lon"], row["zagl"]) == (-40.31, -111.851, 123456.7)
-    assert row["pres"] == 863.8
+    assert row["pressure"] == 863.8
 
 
 def test_a_label_runtraj_does_not_know_keeps_hysplits_name(tmp_path):

@@ -471,7 +471,9 @@ def test_run_trajectories_returns_flexpart_s_particles(checkout, era5, tmp_path)
 
     assert len(particles) == 5 * 24
     # The met at each particle, for a stage to read.
-    assert {"mlht", "dens", "pres", "zsfc"} <= set(particles.columns)
+    assert {"mixed_layer_height", "density", "pressure", "terrain_height"} <= set(
+        particles.columns
+    )
 
 
 def test_sha256_is_the_executable_s(checkout):
@@ -658,13 +660,13 @@ def test_a_project_runs_flexpart(checkout, era5, tmp_path):
     # A new Project reads the result back from the output directory.
     particles = Project(tmp_path / "proj").particles()
     assert len(particles) == 5 * 24
-    assert "mlht" in particles.columns
+    assert "mixed_layer_height" in particles.columns
 
 
 @not_on_windows("FLEXPART runs on Linux and macOS; the stand-in is a bash script")
 def test_a_flexpart_run_writes_the_columns_it_promises(checkout, era5):
     """The stand-in writes a real run's file: every column of columns(), zsfc among them."""
-    assert "zsfc" in FlexpartModel().columns(config(checkout))
+    assert "terrain_height" in FlexpartModel().columns(config(checkout))
     check_model(
         FlexpartModel(), config(checkout), FlexpartMetConfig(directory=era5), RELEASE
     )
@@ -690,7 +692,7 @@ def test_check_finds_no_missing_zsfc_for_flexpart(checkout, era5, tmp_path):
         output=str(tmp_path / "out"),
     )
 
-    assert "zsfc" not in set(project.check()["check"])
+    assert "terrain_height" not in set(project.check()["check"])
 
 
 @pytest.mark.skipif(sys.platform != "win32", reason="the refusal is Windows' own")

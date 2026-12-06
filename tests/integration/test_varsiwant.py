@@ -44,4 +44,4 @@ def test_hycs_std_writes_a_column_for_every_name_varsiwant_accepts(tmp_path, met
 
     assert not run.result.empty
     assert list(run.result.columns) == [PARTICLE_COLUMNS.get(n, n) for n in names]
-    assert "zcfx" in run.result.columns
+    assert "convective_displacement" in run.result.columns

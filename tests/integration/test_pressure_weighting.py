@@ -66,7 +66,7 @@ def test_hypsometric_fit_holds_on_a_real_winter_profile(met_dir, tmp_path):
     """
     _, particles = _column_trajectory(met_dir, tmp_path, "pwf_fit_winter")
 
-    pres = release_coordinate(particles, "pres").to_numpy()
+    pres = release_coordinate(particles, "pressure").to_numpy()
     zagl = release_coordinate(particles, "zagl").to_numpy()
     slope, intercept = np.polyfit(zagl, np.log(pres), 1)
 
@@ -110,7 +110,7 @@ def test_pwf_fit_absorbs_first_step_particle_scatter(met_dir, tmp_path):
     _, particles = _column_trajectory(met_dir, tmp_path, "pwf_scatter", numpar=1000)
 
     release_height = release_coordinate(particles, "release_height").to_numpy()
-    raw_pres = release_coordinate(particles, "pres").to_numpy()
+    raw_pres = release_coordinate(particles, "pressure").to_numpy()
 
     # Establish the premise: raw pressure really is non-monotone in height.
     ascending = np.argsort(release_height)

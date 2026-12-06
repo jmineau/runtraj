@@ -110,7 +110,8 @@ it.
    log. runtraj adds the release heights itself
    (``runtraj.models.run_model``).
 -  **The particle table** has the columns of
-   ``runtraj.particles.PARTICLE_SCHEMA``, ``foot`` if the model computes one,
+   ``runtraj.particles.PARTICLE_SCHEMA``, the model's own columns under
+   readable names (``pressure``, not a code),
    what a stage reads, and a release row at ``age = 0`` when the model can
    write one (:doc:`../reference/particles`).
 -  ``release_rows(particles, release, config)`` is for a model that writes no
@@ -121,7 +122,7 @@ it.
    writes, by the particle table's names: the required ones by default.
    HYSPLIT's are its ``varsiwant``, FLEXPART's a fixed set. ``runtraj check``
    reads them before any run (a multipoint release above sea level needs
-   ``zsfc``) and hands them to each stage's ``check``. ``check_model`` holds
+   ``terrain_height``) and hands them to each stage's ``check``. ``check_model`` holds
    a run to them.
 -  ``result(config)`` is for a model that makes another type than
    particles: the type's name in ``runtraj.results.RESULT_TYPES``
@@ -237,8 +238,8 @@ release's mean particle height:
    returns what would stop the stage for the project's releases, for
    ``runtraj check``, as tuples of a short name, the release id or ``None``,
    and a message. ``columns`` are the particle columns the variant's
-   transport model will write, so a stage that needs one, such as ``zsfc``
-   for a release above sea level, says so here when it is missing. Run
+   transport model will write, so a stage that needs one, such as
+   ``terrain_height`` for a release above sea level, says so here when it is missing. Run
    nothing in it.
 -  ``run`` makes one simulation's file and writes it at ``path``. It gets the
    simulation: ``sim.particles``, ``sim.release``, ``sim.variant``, and

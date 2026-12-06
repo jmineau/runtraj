@@ -42,12 +42,12 @@ def _particles_basic() -> pd.DataFrame:
             "lon": [-111.9, -112.0],
             "lat": [40.7, 40.6],
             "zagl": [10.0, 20.0],
-            "foot": [1e-5, 2e-5],
-            "dens": [1.2, 1.2],
-            "samt": [1.0, 1.0],
-            "sigw": [0.1, 0.1],
-            "tlgr": [10.0, 10.0],
-            "mlht": [500.0, 500.0],
+            "flux_sensitivity": [1e-5, 2e-5],
+            "density": [1.2, 1.2],
+            "surface_layer_time": [1.0, 1.0],
+            "vertical_wind_std": [0.1, 0.1],
+            "lagrangian_timescale": [10.0, 10.0],
+            "mixed_layer_height": [500.0, 500.0],
         }
     )
 
@@ -66,12 +66,12 @@ def _particles_release_rows(
             "lon": longs,
             "lat": lats,
             "zagl": zagl if zagl is not None else [10.0] * len(indices),
-            "foot": [1e-5] * len(indices),
-            "dens": [1.2] * len(indices),
-            "samt": [1.0] * len(indices),
-            "sigw": [0.1] * len(indices),
-            "tlgr": [10.0] * len(indices),
-            "mlht": [500.0] * len(indices),
+            "flux_sensitivity": [1e-5] * len(indices),
+            "density": [1.2] * len(indices),
+            "surface_layer_time": [1.0] * len(indices),
+            "vertical_wind_std": [0.1] * len(indices),
+            "lagrangian_timescale": [10.0] * len(indices),
+            "mixed_layer_height": [500.0] * len(indices),
         }
     )
 
@@ -180,8 +180,8 @@ def test_particles_from_table_rejects_an_id_it_cannot_time():
 def test_check_particles_names_the_missing_columns():
     table = pd.DataFrame({name: [1.0] for name in PARTICLE_SCHEMA.names})
     check_particles(table)
-    with pytest.raises(ValueError, match="no 'foot' column"):
-        check_particles(table, need=("foot",))
+    with pytest.raises(ValueError, match="no 'flux_sensitivity' column"):
+        check_particles(table, need=("flux_sensitivity",))
     with pytest.raises(ValueError, match="no 'lon', 'lat' columns"):
         check_particles(table.drop(columns=["lon", "lat"]))
 
@@ -572,7 +572,7 @@ def test_multipoint_msl_release_matches_on_height_above_sea_level():
     particles = _particles_release_rows(
         [1, 2], [-111.843, -111.841], [40.77] * 2, zagl=[905.0, 292.0]
     )
-    particles["zsfc"] = [1500.0, 1500.0]  # 905+1500=2405, 292+1500=1792
+    particles["terrain_height"] = [1500.0, 1500.0]  # 905+1500=2405, 292+1500=1792
     data = _finish(particles, release)
     assert data["release_height"].tolist() == [2400.0, 1800.0]
 
@@ -629,12 +629,12 @@ def _particles_two_lengths() -> pd.DataFrame:
             "lon": [-111.9, -112.0, -111.8],
             "lat": [40.7, 40.6, 40.75],
             "zagl": [10.0, 20.0, 15.0],
-            "foot": [1e-5, 2e-5, 1e-5],
-            "dens": [1.2, 1.2, 1.2],
-            "samt": [1.0, 1.0, 1.0],
-            "sigw": [0.1, 0.1, 0.1],
-            "tlgr": [10.0, 10.0, 10.0],
-            "mlht": [500.0, 500.0, 500.0],
+            "flux_sensitivity": [1e-5, 2e-5, 1e-5],
+            "density": [1.2, 1.2, 1.2],
+            "surface_layer_time": [1.0, 1.0, 1.0],
+            "vertical_wind_std": [0.1, 0.1, 0.1],
+            "lagrangian_timescale": [10.0, 10.0, 10.0],
+            "mixed_layer_height": [500.0, 500.0, 500.0],
         }
     )
 
@@ -843,7 +843,7 @@ def test_the_core_matches_points_at_one_location_by_height():
 def test_the_core_needs_zsfc_for_a_column_above_sea_level():
     column = _COLUMN.model_copy(update={"altitude_ref": "msl"})
 
-    with pytest.raises(ValueError, match="no zsfc"):
+    with pytest.raises(ValueError, match="no terrain_height"):
         _add_release_heights(_column_rows_at_release(), column)
 
 
@@ -895,32 +895,3 @@ def test_stored_release_names_a_file_that_records_no_release():
 
     with pytest.raises(ValueError, match="a.parquet does not record its release"):
         stored_release({}, "a.parquet")
-
-
-def _flexpart_file(tmp_path, point_release, column):
-    """Write a FLEXPART particle file whose temperature column is *column*."""
-    traj = finished(_particles_basic(), point_release).assign(**{column: 270.0})
-    settings = {**_settings(_params(tmp_path)), "model": {"name": "flexpart"}}
-    path = tmp_path / f"{column}.parquet"
-    write_particles(path, traj, point_release, settings, [])
-    return path
-
-
-def test_a_flexpart_file_with_temp_is_refused_and_one_with_temz_reads(
-    point_release, tmp_path
-):
-    """Before ``temz``, FLEXPART's particle temperature was ``temp``, the name of HYSPLIT's lowest level."""
-    old = _flexpart_file(tmp_path, point_release, "temp")
-    with pytest.raises(ValueError, match="before it was named ``temz``") as error:
-        read_particles(old)
-    assert str(old) in str(error.value)
-    assert (
-        read_particles(_flexpart_file(tmp_path, point_release, "temz"))["temz"] == 270
-    ).all()
-
-
-def test_a_hysplit_file_with_temp_reads(point_release, tmp_path):
-    traj = finished(_particles_basic(), point_release).assign(temp=300.0, temz=270.0)
-    path = tmp_path / "hysplit.parquet"
-    write_particles(path, traj, point_release, _settings(_params(tmp_path)), [])
-    assert (read_particles(path)["temp"] == 300).all()

@@ -36,7 +36,7 @@ def model_runs(monkeypatch):
                 "lon": [-111.9] * 3,
                 "lat": [40.7] * 3,
                 "zagl": [10.0] * 3,
-                "foot": [1e-5] * 3,
+                "flux_sensitivity": [1e-5] * 3,
             }
         )
         particles["time"] = pd.Timestamp(sim.release.time) + pd.to_timedelta(

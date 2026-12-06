@@ -30,10 +30,10 @@ v1.0**, so prefer the clean design over a compatibility shim.
   that package is named.
 - **A change that breaks a plug-in** (the stage or transport model
   protocols, or the output layout) raises the minor version.
-- **Config** is what the user writes, always a class next to the code that
-  uses it (`ProjectConfig`, `HysplitConfig`, ...). **Settings** are what a
-  result was made with, as recorded; never a class. Words to use: the
-  glossary (`docs/getting_started/glossary.rst`) and CONTRIBUTING.md, "Voice".
+- **Config** is what the user writes, a class next to the code that uses it
+  (`ProjectConfig`, `HysplitConfig`, ...). **Settings** are what a result was
+  made with, as recorded; never a class. They keep a model's codes; columns get
+  readable names (`PARTICLE_COLUMNS`). Words: the glossary and CONTRIBUTING.md.
 
 ## Architecture
 

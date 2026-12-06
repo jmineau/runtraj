@@ -136,9 +136,11 @@ def test_sphu_is_the_specific_humidity_of_rhfr_temz_and_pres(
     rows = run_raw(tmp_path, release, config, met_dir)
     rows = rows.query("age != 0")
 
-    celsius = rows["temz"] - 273.15
-    vapor = rows["rhfr"] * 6.112 * np.exp(17.67 * celsius / (celsius + 243.5))
-    expected = 0.622 * vapor / (rows["pres"] - 0.378 * vapor)
-    ratio = float(np.median(rows["sphu"] / expected))
+    celsius = rows["temperature"] - 273.15
+    vapor = (
+        rows["relative_humidity"] * 6.112 * np.exp(17.67 * celsius / (celsius + 243.5))
+    )
+    expected = 0.622 * vapor / (rows["pressure"] - 0.378 * vapor)
+    ratio = float(np.median(rows["specific_humidity"] / expected))
     print(f"\nsphu / specific humidity of rhfr, temz, pres: median {ratio:.3f}")
     assert ratio == pytest.approx(1.0, abs=0.1)

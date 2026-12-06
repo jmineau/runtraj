@@ -66,10 +66,10 @@ def _recorded_internal_grid(
 #: ``PRES`` stands for the pressure: the met's ``PRES`` field where it has
 #: one (:func:`_pressure_variable`).
 _MET_VARIABLES: dict[str, tuple[str, ...]] = {
-    "mlht": ("PBLH",),
-    "dens": ("PRES", "TEMP", "SPHU"),
-    "pres": ("PRES",),
-    "zsfc": ("SHGT",),
+    "mixed_layer_height": ("PBLH",),
+    "density": ("PRES", "TEMP", "SPHU"),
+    "pressure": ("PRES",),
+    "terrain_height": ("SHGT",),
 }
 
 #: The top of the domain of a HYSPLIT run that does not set one, in meters
@@ -165,7 +165,12 @@ def _pressure_variable(sources: list[Any], names: set[str]) -> str | None:
 def sample_met(
     particles: pd.DataFrame,
     met: Met,
-    columns: Iterable[str] = ("mlht", "dens", "pres", "zsfc"),
+    columns: Iterable[str] = (
+        "mixed_layer_height",
+        "density",
+        "pressure",
+        "terrain_height",
+    ),
     *,
     z_top: float | Literal["auto"] | None = "auto",
 ) -> pd.DataFrame:
@@ -185,19 +190,19 @@ def sample_met(
     versions pick a different grid for a *z_top* below about 1.1 km. Each
     column comes from these ARL variables:
 
-    - ``mlht`` is ``PBLH``, the met model's boundary-layer height, in m
+    - ``mixed_layer_height`` is ``PBLH``, the met model's boundary-layer height, in m
       above ground.
-    - ``dens`` is 100 ``PRES`` / (R ``TEMP`` (1 + 0.61 ``SPHU``)), the
+    - ``density`` is 100 ``PRES`` / (R ``TEMP`` (1 + 0.61 ``SPHU``)), the
       density of moist air in kg m⁻³, with R = 287.04 J kg⁻¹ K⁻¹. Met
       without ``SPHU`` gives the density of dry air, up to about 1 %
       higher, as :func:`calc_pbl_height` uses.
-    - ``pres`` is ``PRES``, the pressure, in hPa. Met without a ``PRES``
+    - ``pressure`` is ``PRES``, the pressure, in hPa. Met without a ``PRES``
       field, such as GFS on pressure levels or ERA5 on model levels, gives
       the pressure of its vertical axis instead.
-    - ``zsfc`` is ``SHGT``, the terrain height, in m above sea level.
+    - ``terrain_height`` is ``SHGT``, the terrain height, in m above sea level.
 
-    ``pres`` and ``dens`` follow what HYSPLIT reads, to the differences
-    under Notes. ``mlht`` is the met's. HYSPLIT's own ``mlht`` is the met's
+    ``pressure`` and ``density`` follow what HYSPLIT reads, to the differences
+    under Notes. ``mixed_layer_height`` is the met's. HYSPLIT's own ``mixed_layer_height`` is the met's
     ``PBLH`` (at least ``kmix0``) only when HYSPLIT runs with ``kmixd: 0``;
     with HYSPLIT's default, ``kmixd: 3``, it finds the mixed layer from the
     profile, as :func:`calc_pbl_height` does.
@@ -215,7 +220,7 @@ def sample_met(
         :func:`runtraj.particles.particles_metadata`), or met in another
         format as one Dataset in :func:`arlmet.open_dataset`'s layout
         (:meth:`runtraj.models.MetConfig.open`, or an arlmet converter's output).
-    columns : iterable of str, default ("mlht", "dens", "pres", "zsfc")
+    columns : iterable of str, default ("mixed_layer_height", "density", "pressure", "terrain_height")
         The columns to add.
     z_top : float, None or "auto", default "auto"
         The top of the run's domain in meters (``z_top`` of
@@ -252,14 +257,14 @@ def sample_met(
     On two 6-hour HRRR runs from Salt Lake City, one in winter and one in
     summer, the sampled columns differ from the ones HYSPLIT wrote by:
 
-    - ``zsfc``: a few meters, since HYSPLIT reads the terrain where the
+    - ``terrain_height``: a few meters, since HYSPLIT reads the terrain where the
       particle was before its turbulent step.
-    - ``mlht``: a median of 16 to 30 m, against a HYSPLIT run with ``kmixd: 0``
+    - ``mixed_layer_height``: a median of 16 to 30 m, against a HYSPLIT run with ``kmixd: 0``
       floored at ``kmix0``. HYSPLIT reads the nearest grid point's ``PBLH``;
       this function interpolates it.
-    - ``pres``: a median of 0.02 hPa, 0.23 to 0.30 hPa at the 95th
+    - ``pressure``: a median of 0.02 hPa, 0.23 to 0.30 hPa at the 95th
       percentile, and 1.4 to 4.6 hPa at worst.
-    - ``dens``: 0.17 to 0.57 % higher, more in moister air.
+    - ``density``: 0.17 to 0.57 % higher, more in moister air.
 
     Examples
     --------
@@ -268,12 +273,12 @@ def sample_met(
     ... )  # doctest: +SKIP
     >>> hysplit = sim.particles  # doctest: +SKIP
     >>> sampled = runtraj.sampling.sample_met(  # doctest: +SKIP
-    ...     hysplit.drop(columns="pres"),
+    ...     hysplit.drop(columns="pressure"),
     ...     meta.met_files,
-    ...     columns=["pres"],
+    ...     columns=["pressure"],
     ...     z_top=meta.settings["z_top"],
     ... )
-    >>> (sampled["pres"] - hysplit["pres"]).describe()  # doctest: +SKIP
+    >>> (sampled["pressure"] - hysplit["pressure"]).describe()  # doctest: +SKIP
     """
     import arlmet
     from arlmet.vertical import R_D
@@ -346,7 +351,7 @@ def sample_met(
 
     out = particles.copy()
     for column in columns:
-        if column == "dens":
+        if column == "density":
             sphu = values_at.get("SPHU", 0.0)
             virtual_temperature = values_at["TEMP"] * (1.0 + 0.61 * sphu)
             out[column] = 100.0 * values_at["PRES"] / (R_D * virtual_temperature)

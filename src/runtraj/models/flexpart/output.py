@@ -47,22 +47,22 @@ import numpy as np
 import pandas as pd
 import xarray as xr
 
-#: FLEXPART's names for the particle table's columns, and for the columns a
-#: HYSPLIT run names otherwise; other variables keep FLEXPART's names.
+#: The particle table's column for each field FLEXPART writes with runtraj's
+#: ``PARTOPTIONS``, by FLEXPART's name in the file.
 PARTICLE_COLUMNS = {
     "lon": "lon",
     "lat": "lat",
     "z": "zagl",
-    "hmix": "mlht",
-    "rho": "dens",
-    "prs": "pres",
-    "T": "temz",
-    "sh": "sphu",
-    "to": "zsfc",
+    "hmix": "mixed_layer_height",
+    "rho": "density",
+    "prs": "pressure",
+    "T": "temperature",
+    "sh": "specific_humidity",
+    "to": "terrain_height",
 }
 
 #: Variables whose units the particle table states otherwise, with the factor
-#: from FLEXPART's units: ``pres`` is in hPa.
+#: from FLEXPART's units: ``pressure`` is in hPa.
 _SCALE = {"prs": 0.01}
 
 #: The fill value of every FLEXPART particle field.
@@ -81,12 +81,11 @@ def read_partoutput(
     a particle in the step it is released, so there is no release row at
     ``age = 0``.
 
-    ``lon``, ``lat``, and ``z`` become ``lon``, ``lat``, and ``zagl``; the
-    other fields that HYSPLIT also writes take HYSPLIT's names
-    (:data:`PARTICLE_COLUMNS`), so ``hmix`` is ``mlht`` and ``rho`` is
-    ``dens``, and ``pres`` is in hPa. Every other field keeps FLEXPART's
-    name, such as ``pv`` or ``hmix_av``, with ``NaN`` where FLEXPART wrote
-    its fill value.
+    Each field takes its readable name (:data:`PARTICLE_COLUMNS`): ``z``
+    is ``zagl``, ``hmix`` is ``mixed_layer_height`` and ``rho`` is
+    ``density``, and ``pressure`` is in hPa. A field runtraj's
+    ``PARTOPTIONS`` does not turn on keeps FLEXPART's name, with ``NaN``
+    where FLEXPART wrote its fill value.
 
     Parameters
     ----------

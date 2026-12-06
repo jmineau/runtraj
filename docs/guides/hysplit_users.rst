@@ -67,8 +67,10 @@ hour and are followed 6 hours forward:
 ``n_hours`` is ``CONTROL``'s total run time: positive runs forward, negative
 backward. ``emisshrs`` is the hours of emission, and ``zagl`` the height
 above ground in meters. The other columns are the met at each particle that
-``varsiwant`` asks for, by HYSPLIT's names (``mlht``, ``pres``, ``dens``,
-...), and ``foot`` is HYSPLIT's own. ``krand=2`` with a ``seed`` makes the
+``varsiwant`` asks for, under readable names: ``mlht`` is
+``mixed_layer_height``, ``pres`` is ``pressure``, ``dens`` is ``density``,
+and ``foot`` is ``flux_sensitivity`` (:doc:`../reference/particles` lists
+them all). ``krand=2`` with a ``seed`` makes the
 run repeatable.
 
 The met is the folder of your ARL files. runtraj reads which times each

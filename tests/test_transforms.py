@@ -127,11 +127,11 @@ def test_ak_pressure_coordinate_sorts_ascending():
     # Particles near 1000 hPa (surface) should get weight=1.0,
     # particles near 200 hPa (upper) should get weight=0.0.
     p = _make_particles(n=2, heights=[0.0, 0.0])  # heights unused
-    p["pres"] = [1000.0, 200.0]
+    p["pressure"] = [1000.0, 200.0]
     kernel = AveragingKernel(
         levels=[900.0, 300.0],  # stored high-to-low pressure
         values=[1.0, 0.0],
-        coordinate="pres",
+        coordinate="pressure",
     )
     result = kernel.apply(p)
 
@@ -142,17 +142,17 @@ def test_ak_pressure_coordinate_sorts_ascending():
 
 
 def test_ak_pressure_coordinate_uses_release_row_for_whole_trajectory():
-    # ``pres`` changes along each trajectory; the weight must come from the
+    # ``pressure`` changes along each trajectory; the weight must come from the
     # release row (smallest |time|) and be constant per particle.
     p = pd.DataFrame(
         {
             "particle": [1, 1, 1, 2, 2, 2],
             "age": [-1.0, -2.0, -3.0, -3.0, -1.0, -2.0],
-            "pres": [900.0, 850.0, 800.0, 600.0, 700.0, 650.0],
+            "pressure": [900.0, 850.0, 800.0, 600.0, 700.0, 650.0],
         }
     )
     kernel = AveragingKernel(
-        levels=[600.0, 900.0], values=[0.0, 1.0], coordinate="pres"
+        levels=[600.0, 900.0], values=[0.0, 1.0], coordinate="pressure"
     )
     result = kernel.apply(p)
     assert result["weight"].tolist() == pytest.approx([1.0] * 3 + [1.0 / 3.0] * 3)
@@ -217,7 +217,7 @@ def _column_particles(
                 "age": -(step + 1.0),
                 "release_height": z,
                 "zagl": z + 10.0 * step,
-                "pres": pres * (1.0 - 0.001 * step),
+                "pressure": pres * (1.0 - 0.001 * step),
             }
         )
         for step in range(rows_per_particle)
@@ -308,7 +308,7 @@ def test_pwf_uses_release_row_not_drifted_rows():
 
     # One weight per particle, broadcast along its whole trajectory.
     assert (result.groupby("particle")["weight"].nunique() == 1).all()
-    release = p.loc[p["age"] == -1.0].set_index("particle")["pres"]
+    release = p.loc[p["age"] == -1.0].set_index("particle")["pressure"]
     got = result.drop_duplicates("particle").set_index("particle")["xpres"]
     assert got.to_numpy() == pytest.approx(release.to_numpy(), rel=1e-6)
 
@@ -367,8 +367,8 @@ def test_pwf_elevated_column_bottom_assigns_air_below_to_lowest_particle():
 
 
 def test_pwf_requires_pressure_variable():
-    p = _column_particles(5).drop(columns=["pres"])
-    with pytest.raises(ValueError, match="'pres'"):
+    p = _column_particles(5).drop(columns=["pressure"])
+    with pytest.raises(ValueError, match="'pressure'"):
         PressureWeighting().apply(p)
 
 
@@ -401,7 +401,7 @@ def _multipoint_particles(
     """
     Particles released from a few points, ``per_point`` at each height.
 
-    With ``zsfc`` the heights are above sea level, each point over its own
+    With ``terrain_height`` the heights are above sea level, each point over its own
     terrain, and pressure follows the isothermal atmosphere in MSL height.
     """
     release_height = np.repeat(heights, per_point)
@@ -415,11 +415,11 @@ def _multipoint_particles(
             "age": -1.0,
             "release_height": release_height,
             "zagl": zagl,
-            "pres": P_SFC * np.exp(-release_height / SCALE_HEIGHT),
+            "pressure": P_SFC * np.exp(-release_height / SCALE_HEIGHT),
         }
     )
     if zsfc is not None:
-        frame["zsfc"] = terrain
+        frame["terrain_height"] = terrain
     return frame
 
 
@@ -469,10 +469,10 @@ def _msl_column_particles(n: int, station: float, z_top: float = 3000.0):
     agl = _column_particles(n, z_top=z_top)
     msl = agl.copy()
     msl["release_height"] = agl["release_height"] + station
-    msl["zsfc"] = station
+    msl["terrain_height"] = station
     # Pressure follows MSL height; the station's surface pressure is lower.
     for frame in (agl, msl):
-        frame["pres"] = P_SFC * np.exp(-(frame["zagl"] + station) / SCALE_HEIGHT)
+        frame["pressure"] = P_SFC * np.exp(-(frame["zagl"] + station) / SCALE_HEIGHT)
     return agl, msl
 
 
@@ -533,13 +533,13 @@ def test_pwf_reads_altitude_ref_from_the_release():
 
 def test_pwf_msl_requires_zsfc_variable():
     _, msl = _msl_column_particles(5, station=1300.0)
-    with pytest.raises(ValueError, match="'zsfc'"):
-        particle_pwf(msl.drop(columns=["zsfc"]), altitude_ref="msl")
+    with pytest.raises(ValueError, match="'terrain_height'"):
+        particle_pwf(msl.drop(columns=["terrain_height"]), altitude_ref="msl")
 
 
 def test_pwf_rejects_pressure_increasing_with_height():
     p = _column_particles(10)
-    p["pres"] = 900.0 + p["zagl"] / 100.0
+    p["pressure"] = 900.0 + p["zagl"] / 100.0
     with pytest.raises(ValueError, match="does not decrease with height"):
         PressureWeighting().apply(p)
 
@@ -585,7 +585,7 @@ def test_pwf_then_ak_kernel_on_pressure_coordinate():
     p = _column_particles(50)
     # Kernel defined on pressure: 1 at 1000 hPa (surface), 0 at 500 hPa.
     kernel = AveragingKernel(
-        levels=[500.0, 1000.0], values=[0.0, 1.0], coordinate="pres"
+        levels=[500.0, 1000.0], values=[0.0, 1.0], coordinate="pressure"
     )
     pwf_only = PressureWeighting().apply(p)
     result = kernel.apply(pwf_only)
@@ -813,9 +813,9 @@ def _oxidized_particles() -> pd.DataFrame:
             "age": [-3600.0, -7200.0, -3600.0, -7200.0],
             "lon": [-111.0, -112.0, -111.0, -110.0],
             "lat": [40.0, 40.0, 40.0, 41.0],
-            "pres": [900.0, 850.0, 900.0, 700.0],
-            "dens": [1.1, 1.05, 1.1, 0.9],
-            "temz": [285.0, 280.0, 285.0, 270.0],
+            "pressure": [900.0, 850.0, 900.0, 700.0],
+            "density": [1.1, 1.05, 1.1, 0.9],
+            "temperature": [285.0, 280.0, 285.0, 270.0],
             "time": pd.to_datetime(["2023-01-01 11:00", "2023-01-01 10:00"] * 2),
         }
     )
@@ -826,9 +826,9 @@ def _oh_field() -> xr.DataArray:
     values = np.stack([np.full((2, 3), 1e6 * (i + 1)) for i in range(3)])
     return xr.DataArray(
         values,
-        dims=["pres", "lat", "lon"],
+        dims=["pressure", "lat", "lon"],
         coords={
-            "pres": [1000.0, 800.0, 600.0],
+            "pressure": [1000.0, 800.0, 600.0],
             "lat": [40.0, 41.0],
             "lon": [-112.0, -111.0, -110.0],
         },
@@ -838,7 +838,7 @@ def _oh_field() -> xr.DataArray:
 
 def test_oxidation_rate_is_the_rate_constant_times_the_oxidant():
     # OH + CH4 (JPL: A = 2.45e-12, E/R = 1775 K) has k(298 K) = 6.34e-15 cm3/s.
-    p = _oxidized_particles().assign(temz=298.0)
+    p = _oxidized_particles().assign(temperature=298.0)
     t = Oxidation(a=2.45e-12, e_over_r=1775.0, oxidant=1e6)
     rate = t.rate(p)
     assert rate == pytest.approx(6.34e-9, rel=1e-3)
@@ -848,14 +848,18 @@ def test_oxidation_rate_is_the_rate_constant_times_the_oxidant():
 
 def test_oxidation_takes_the_temperature_from_pres_and_dens_without_temz():
     # The standard atmosphere at sea level: 1013.25 hPa and 1.225 kg/m3 is 288.15 K.
-    p = _oxidized_particles().drop(columns=["temz"]).assign(pres=1013.25, dens=1.225)
+    p = (
+        _oxidized_particles()
+        .drop(columns=["temperature"])
+        .assign(pressure=1013.25, density=1.225)
+    )
     t = Oxidation(a=1e-12, e_over_r=1000.0, oxidant=1e6)
     assert t.rate(p) == pytest.approx(1e-6 * 0.031104128, rel=2e-3)
 
 
 def test_oxidation_needs_a_temperature():
-    p = _oxidized_particles().drop(columns=["temz", "dens"])
-    with pytest.raises(ValueError, match="temz"):
+    p = _oxidized_particles().drop(columns=["temperature", "density"])
+    with pytest.raises(ValueError, match="temperature"):
         Oxidation(a=1e-12, oxidant=1e6).rate(p)
 
 
@@ -904,8 +908,8 @@ def _issue_221_particles() -> pd.DataFrame:
             "age": [-1440.0, -2880.0],
             "lon": [-112.0, -112.0],
             "lat": [40.0, 40.0],
-            "temz": [280.0, 280.0],
-            "pres": [850.0, 850.0],
+            "temperature": [280.0, 280.0],
+            "pressure": [850.0, 850.0],
             "zagl": [1500.0, 1500.0],
             "time": pd.to_datetime(["2024-07-15 12:00", "2024-07-15 10:00"]),
         }
@@ -927,7 +931,9 @@ def test_oxidation_matches_pres_to_the_levels_in_the_fields_own_units(
 ):
     _levels_in(units, levels).to_dataset().to_netcdf(tmp_path / "oh.nc")
     k = 2.45e-12 * np.exp(-1775.0 / 280.0)
-    rate = Oxidation(a=2.45e-12, e_over_r=1775.0, oxidant="oh.nc", coordinate="pres")
+    rate = Oxidation(
+        a=2.45e-12, e_over_r=1775.0, oxidant="oh.nc", coordinate="pressure"
+    )
     # 850 hPa is the second level, 1e5 (not the 10 hPa level, 1e2)
     assert rate.rate(_issue_221_particles(), tmp_path) == pytest.approx([k * 1e5] * 2)
 
@@ -941,7 +947,7 @@ def test_oxidation_matches_zagl_to_levels_in_km(tmp_path):
 def test_oxidation_leaves_the_levels_of_another_column_alone(tmp_path):
     # no unit to compare with: the particle column's value is matched as it is
     _levels_in("Pa", [0.0, 850.0, 3000.0]).to_dataset().to_netcdf(tmp_path / "oh.nc")
-    p = _issue_221_particles().rename(columns={"pres": "level"})
+    p = _issue_221_particles().rename(columns={"pressure": "level"})
     t = Oxidation(a=1e-12, oxidant="oh.nc", coordinate="level")
     assert t.rate(p, tmp_path) == pytest.approx([1e-12 * 1e5] * 2)
 
@@ -950,7 +956,7 @@ def test_oxidation_leaves_the_levels_of_another_column_alone(tmp_path):
 def test_oxidation_refuses_levels_in_units_it_cannot_match_to_pres(tmp_path, units):
     _levels_in(units, [1.0, 0.85, 0.5]).to_dataset().to_netcdf(tmp_path / "oh.nc")
     t = Oxidation(a=1e-12, oxidant="oh.nc")
-    with pytest.raises(ValueError, match=rf"'{units}'.*'pres' column \(hPa\)"):
+    with pytest.raises(ValueError, match=rf"'{units}'.*'pressure' column \(hPa\)"):
         t.rate(_issue_221_particles(), tmp_path)
     [(name, rid, message)] = t.check(["r1"], tmp_path)
     assert (name, rid) == ("oxidant_file", None)
@@ -1212,7 +1218,9 @@ def test_load_transform_builtin_validates_fields():
     ("transform", "key", "name"),
     [
         (
-            AveragingKernel(levels=[0.0, 1000.0], values=[0.2, 0.8], coordinate="pres"),
+            AveragingKernel(
+                levels=[0.0, 1000.0], values=[0.2, 0.8], coordinate="pressure"
+            ),
             "kind",
             "averaging_kernel",
         ),
@@ -1488,7 +1496,11 @@ def test_ak_check_finds_a_missing_table_a_missing_kernel_and_an_unused_one(tmp_p
 
 def test_ak_table_round_trips_through_config():
     kernel = load_transform(
-        {"kind": "averaging_kernel", "table": "kernels.parquet", "coordinate": "pres"}
+        {
+            "kind": "averaging_kernel",
+            "table": "kernels.parquet",
+            "coordinate": "pressure",
+        }
     )
 
     assert isinstance(kernel, AveragingKernel)
@@ -1586,6 +1598,6 @@ def test_a_missing_age_is_refused():
 
 def test_pressure_weighting_refuses_a_column_without_pressure_at_release():
     p = _column_particles(5, rows_per_particle=2)
-    p.loc[p["age"] == -1.0, "pres"] = np.nan
+    p.loc[p["age"] == -1.0, "pressure"] = np.nan
     with pytest.raises(ValueError, match="5 of 5 particles"):
         PressureWeighting().apply(p)
