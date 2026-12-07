@@ -1153,6 +1153,9 @@ class Project:
         - each release is inside the grid of the met files its run starts
           in, when the crop is off (``met_domain``), or inside the met's
           crop box, ``subgrid_bounds``, when it is on (``met_crop``);
+        - the met's files can be read at all, for a met whose own checks
+          (``met_directory`` to ``met_crop`` above, which only HYSPLIT's
+          met makes) find nothing, such as FLEXPART's (``met_settings``);
         - no two mets of one transport model record the same settings,
           which a run refuses too: give each a ``label`` (``met_label``);
         - the transport model writes ``terrain_height``
