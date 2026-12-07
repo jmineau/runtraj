@@ -868,6 +868,23 @@ def test_a_bare_submit_asks_for_a_scheduler(tmp_path, calls):
     assert not calls
 
 
+def test_submit_shows_a_broken_config_yaml_not_a_missing_scheduler(tmp_path, calls):
+    project = _project(tmp_path)
+    config = project.directory / "config.yaml"
+    config.write_text(
+        config.read_text(encoding="utf-8")
+        + "execution:\n  backend: slurm\n  slurm:\n    n_workers: 10\n"
+        + "    time: '01:00:00'\nstages: [this is: not valid yaml\n",
+        encoding="utf-8",
+    )
+
+    result = _invoke("submit", project=project)
+
+    assert result.exit_code == 2
+    assert "config.yaml is not valid YAML" in result.output
+    assert not calls
+
+
 def test_n_workers_is_refused_where_the_backend_has_no_workers(tmp_path, calls):
     project = _on_kubernetes(_project(tmp_path))
 
@@ -882,7 +899,7 @@ def test_n_workers_is_refused_where_the_backend_has_no_workers(tmp_path, calls):
 def test_submit_backend_is_slurm_or_kubernetes(tmp_path, calls):
     result = _invoke("submit", "--backend", "local", project=_project(tmp_path))
     assert result.exit_code == 2
-    assert "slurm or kubernetes" in result.output
+    assert "submit sends work to a scheduler" in result.output
 
 
 def test_a_pod_runs_a_project_whose_inputs_are_on_a_bucket(
