@@ -108,6 +108,9 @@ parameter only when the core reads it.
   `Output.directory` is a `Path` (local fast path) or a `UPath` (`path.fs`);
   see `runtraj._paths`. A local output must stay as fast: time a large listing.
 - **Identity is content.** runtraj never deletes or overwrites a results folder.
+- **Time:** a naive time is UTC, and a time with a zone is converted to naive UTC
+  on the way in (`runtraj._time.naive_utc`), never refused or kept as it is: every
+  table runtraj gives has naive UTC times.
 - **The CLI stays thin.** Orchestration does not belong in `cli.py`.
 - **ARL met I/O goes through [arlmet](https://github.com/jmineau/arl-met)**; FLEXPART's GRIB, through eccodes (valid times) and cfgrib with arlmet's converters (`FlexpartMetConfig.open`).
 - **runtraj ships no HYSPLIT file**: `directory/exec/hycs_std` (or `hyts_std`)

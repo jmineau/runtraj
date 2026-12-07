@@ -10,6 +10,7 @@ import xarray as xr
 from numpy.typing import ArrayLike
 from pandas.errors import InvalidIndexError
 
+from runtraj._time import naive_utc
 from runtraj.spatial import horizontal_dims
 
 
@@ -200,7 +201,7 @@ def sample_field(
             raise TypeError(
                 f"times must be datetimes or date strings; got numbers ({raw.dtype})."
             )
-        stamps = _utc(pd.DatetimeIndex(pd.to_datetime(raw)))
+        stamps = naive_utc(raw)
         if len(stamps) != len(xs):
             raise ValueError("times must have the same length as x and y.")
         missing = np.asarray(stamps.isna())
@@ -236,13 +237,6 @@ def sample_field(
         indexers["time"] = xr.DataArray(it, dims="points")
     sampled = field.isel(indexers).to_numpy().astype(float)
     return np.where(inside & ~np.isnan(sampled), sampled, fill_value)
-
-
-def _utc(times: pd.DatetimeIndex) -> pd.DatetimeIndex:
-    """Return *times* in UTC without a time zone, as met and fields label theirs."""
-    if times.tz is not None:
-        return times.tz_convert("UTC").tz_localize(None)
-    return times
 
 
 def _nearest_level(levels: xr.DataArray, z: np.ndarray) -> np.ndarray:

@@ -9,7 +9,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from runtraj.sampling.field import _utc
+from runtraj._time import naive_utc
 from runtraj.sampling.met import (
     _DEFAULT_Z_TOP,
     Met,
@@ -273,9 +273,7 @@ def calc_pbl_height(
                 "the met lacks."
             )
         met_times = _met_times(sources)
-        before, after, weight = _bracket(
-            met_times, _utc(pd.DatetimeIndex(particles["time"]))
-        )
+        before, after, weight = _bracket(met_times, naive_utc(particles["time"]))
         header = _header(sources[0])
         reads = _grid_points_read(
             header.grid,

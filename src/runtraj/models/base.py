@@ -23,6 +23,7 @@ import pandas as pd
 import xarray as xr
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from runtraj._time import naive_utc
 from runtraj.particles import PARTICLE_SCHEMA
 
 if TYPE_CHECKING:
@@ -31,11 +32,11 @@ if TYPE_CHECKING:
 
 
 def _time(value: Any) -> pd.Timestamp:
-    """Return *value* as a Timestamp, raising for a missing time."""
+    """Return *value* as a naive UTC Timestamp, raising for a missing time."""
     time = pd.Timestamp(value)
     if not isinstance(time, pd.Timestamp):  # NaT
         raise ValueError(f"Not a time: {value!r}")
-    return time
+    return naive_utc(time)
 
 
 def run_window(r_time: Any, n_hours: int) -> tuple[pd.Timestamp, pd.Timestamp]:

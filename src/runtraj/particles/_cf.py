@@ -13,6 +13,8 @@ import numpy as np
 import pandas as pd
 import xarray as xr
 
+from runtraj._time import naive_utc
+
 # Columns every particle table has (``runtraj.particles.PARTICLE_SCHEMA``).
 _REQUIRED_COLUMNS = ("particle", "age", "time", "lon", "lat", "zagl")
 
@@ -104,7 +106,7 @@ def to_cf_trajectories(particles: pd.DataFrame) -> xr.Dataset:
         )
 
     table = particles.copy()
-    table["time"] = _naive_utc(table["time"])
+    table["time"] = naive_utc(table["time"])
     if table.duplicated(["particle", "age"]).any():
         several = [
             c for c in ("release", "variant") if c in table and table[c].nunique() > 1
@@ -209,11 +211,3 @@ def to_cf_trajectories(particles: pd.DataFrame) -> xr.Dataset:
             }
         )
     return ds
-
-
-def _naive_utc(values: pd.Series) -> pd.Series:
-    """Return times as naive UTC; naive input is taken as UTC already."""
-    times = pd.to_datetime(values)
-    if times.dt.tz is not None:
-        times = times.dt.tz_convert("UTC").dt.tz_localize(None)
-    return times
