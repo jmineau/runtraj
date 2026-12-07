@@ -537,6 +537,11 @@ def test_pwf_reads_altitude_ref_from_the_release():
     )
 
 
+def test_pressure_weighting_declares_it_reads_terrain_height():
+    # A stage's check reads this to warn when no terrain_height is written.
+    assert PressureWeighting.reads_zsfc is True
+
+
 def test_pwf_msl_requires_zsfc_variable():
     _, msl = _msl_column_particles(5, station=1300.0)
     with pytest.raises(ValueError, match="'terrain_height'"):

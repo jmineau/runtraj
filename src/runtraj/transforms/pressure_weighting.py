@@ -8,7 +8,7 @@ pressures; it is public so your own transforms can use it.
 from __future__ import annotations
 
 from pathlib import Path
-from typing import TYPE_CHECKING, Literal
+from typing import TYPE_CHECKING, ClassVar, Literal
 
 import numpy as np
 import pandas as pd
@@ -178,6 +178,10 @@ class PressureWeighting(BaseModel):
     """
 
     model_config = ConfigDict(frozen=True)
+
+    #: It reads ``terrain_height`` for a release above sea level, so a stage's check
+    #: can say when the transport model does not write it.
+    reads_zsfc: ClassVar[bool] = True
 
     kind: Literal["pressure_weighting"] = "pressure_weighting"
     surface_pressure: float | None = Field(
