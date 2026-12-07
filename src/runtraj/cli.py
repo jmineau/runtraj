@@ -567,7 +567,7 @@ def run(
 
     Runs the transport model for each release and variant, then the variant's
     stages. Simulations whose outputs exist are skipped unless
-    --no-skip is given. With the Slurm backend this submits a job array and
+    --no-skip is given. With the Slurm or PBS backend this submits a job array and
     waits for it; use runtraj submit to return as soon as it is submitted.
 
     --releases limits the run to the releases listed in a file. --task
@@ -847,7 +847,7 @@ def status(
     exist. Otherwise it needs the met, and exits with 2, as it does when the
     command line is wrong or the project's files are invalid.
 
-    The hash also includes the checksum of hycs_std. On a machine without
+    The settings folder's name also includes the checksum of hycs_std. On a machine without
     hycs_std, a variant's folder is the one it made (by its name) with its
     other settings; status exits with 2 when the variant made two, with two
     builds of hycs_std.

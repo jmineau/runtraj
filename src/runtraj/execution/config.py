@@ -62,10 +62,14 @@ class FetchConfig(BaseModel):
     --------
     >>> config = SlurmConfig(
     ...     time="02:00:00",
-    ...     fetch={"partition": "notchpeak-dtn", "account": "dtn", "time": "12:00:00"},
+    ...     fetch={
+    ...         "partition": "my-dtn-partition",
+    ...         "account": "my-dtn-account",
+    ...         "time": "12:00:00",
+    ...     },
     ... )
     >>> config.fetch.partition
-    'notchpeak-dtn'
+    'my-dtn-partition'
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
