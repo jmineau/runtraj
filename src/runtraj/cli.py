@@ -55,7 +55,12 @@ from runtraj.execution.inputs import (
     hash_inputs,
 )
 from runtraj.execution.kubernetes import schedule_job
-from runtraj.execution.runner import fetch_shared, pending, resolve_compute_root
+from runtraj.execution.runner import (
+    NOTHING_TO_SUBMIT,
+    fetch_shared,
+    pending,
+    resolve_compute_root,
+)
 from runtraj.execution.worker import _stop_once
 from runtraj.project import STATES, Project
 
@@ -414,9 +419,13 @@ def _start(
     execution_file: Path | None = None,
     output: str | None = None,
     copied: bool = False,
+    submitting: bool = False,
 ) -> tuple[Project, dict[str, Any]]:
     """
     Open the project, print what is about to run, and return the run's options.
+
+    With *submitting*, a backend that runs here is refused: there is nothing to
+    submit it to.
 
     With *release_rows* (from ``--releases releases.parquet``) the
     project takes its releases from them, not from ``releases.csv``.
@@ -424,6 +433,8 @@ def _start(
     (:func:`_local_inputs`), which is removed when this process exits.
     """
     opened = _open(project, output=output, rows=release_rows)
+    if submitting and _backend(backend or opened.config.execution.backend).here:
+        _fail(NOTHING_TO_SUBMIT)
     if copied:
         _require_outside_copy(opened)
     _require_build(opened)
@@ -647,16 +658,6 @@ def _backend(name: str) -> Backend:
         _fail(str(error))
 
 
-def _configured_backend(project: str | None) -> str | None:
-    """Return ``execution.backend`` as ``config.yaml`` writes it, or ``None``; the file is checked when the project opens."""
-    path = Path(_resolve_project(project)) / "config.yaml"
-    try:
-        settings = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-        return settings.get("execution", {}).get("backend")
-    except (OSError, yaml.YAMLError, AttributeError):
-        return None
-
-
 _SUBMIT_BACKEND = typer.Option(
     None,
     "--backend",
@@ -688,18 +689,6 @@ def submit(
     --releases limits a job array to the releases listed in a file.
     Check on them with runtraj status.
     """
-    if backend is None:
-        backend = _configured_backend(project)
-        if backend in (None, "local"):
-            _fail(
-                "submit needs a scheduler: give --backend (slurm, pbs or "
-                "kubernetes) or set execution.backend in config.yaml."
-            )
-    if _backend(backend).here:
-        _fail(
-            f"--backend for submit is a scheduler, such as slurm or kubernetes, "
-            f"not {backend!r}."
-        )
     release_ids, rows = (None, None) if releases is None else _read_releases(releases)
     opened, options = _start(
         project,
@@ -712,6 +701,7 @@ def submit(
         release_ids=release_ids,
         release_rows=rows,
         output=output,
+        submitting=True,
     )
     try:
         job_id = opened.submit(releases=release_ids, **options)
