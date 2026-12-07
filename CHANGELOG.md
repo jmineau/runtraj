@@ -7,6 +7,10 @@ All notable changes to runtraj are listed here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- A HYSPLIT multipoint release whose points are more than 1 km apart and all have their own altitude no longer has its particles matched to the wrong point. They were matched by height alone, so each could take another point's location and height, and with it a wrong `release_height`. They are matched by position, as `runtraj check` already said.
+
 ### Changed
 
 - **Breaking:** a transform from another package is named by `class: mypkg.Class` in `config.yaml`, as a stage or a transport model is, where it was `kind: mypkg.Class`. `kind` names a built-in only, so a class may have a setting of that name. `dump_transform` writes `class` for it, and a missing package raises `MissingClassError`, with the package's name and exit code 2 from the commands, where it was a bare `ImportError`.

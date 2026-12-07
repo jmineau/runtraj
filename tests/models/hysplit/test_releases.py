@@ -156,3 +156,25 @@ def test_a_column_released_over_several_steps_starts_each_step_at_the_bottom():
     assert rows.loc[34, "height"] == pytest.approx(1000 - slab / 2)
     # The 30th step is cut short at MAXPAR: its 14 particles fill the bottom 14 slabs.
     assert rows.loc[1000, "height"] == pytest.approx(5 + 13.5 * slab)
+
+
+def test_far_apart_multipoint_particles_are_matched_by_position():
+    """Points 85 km apart with distinct altitudes: a particle's height must not pick its point."""
+    release = MultiPointRelease(
+        time=TIME,
+        longitudes=[-111.0, -112.0],
+        latitudes=[40.5, 40.5],
+        altitudes=[10.0, 20.0],
+    )
+    first = pd.DataFrame(
+        {
+            "particle": [1, 2],
+            "age": [-60, -60],
+            "lon": [-111.999, -111.001],
+            "lat": [40.5, 40.5],
+            "zagl": [12.0, 18.0],
+        }
+    )
+    rows = release_rows(first, release, HysplitConfig(n_hours=-24))
+    assert rows["lon"].tolist() == [-112.0, -111.0]
+    assert rows["height"].tolist() == [20.0, 10.0]
