@@ -85,7 +85,7 @@ def test_a_toy_run_records_no_met_files(tmp_path):
     project = _project(tmp_path)
     _run(project)
 
-    meta = runtraj.particles.particles_metadata(_first(project).particles_path)
+    meta = runtraj.particles.particles_metadata(_first(project).path("particles"))
     assert meta.met_files == []
     assert meta.settings["model"]["name"] == TOY
     assert meta.settings["model"]["sha256"] is None  # no executable
@@ -386,7 +386,7 @@ def test_a_concentration_result_reads_back_as_the_model_made_it(tmp_path):
     assert float(cells["TOY"].sum()) == 4
     assert tree.attrs["release"] == next(iter(results))[0]
     sim = project.simulation(project.releases["release"].iloc[0], "grid")
-    assert sim.has_result and not sim.has_particles
+    assert sim.has_result and not sim.has("particles")
     assert float(sim.result["cells"].to_dataset()["TOY"].sum()) == 4
     particles = project.simulation(project.releases["release"].iloc[0], "toy")
     # One read, whichever name reads it.

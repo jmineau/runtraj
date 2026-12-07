@@ -143,17 +143,12 @@ class Simulation:
         return path is not None and path.exists()
 
     @property
-    def particles_path(self) -> Path | UPath | None:
-        """Path of the particle file in the output directory, or ``None`` before its folder exists."""
-        return self.path("particles")
-
-    @property
     def result_path(self) -> Path | UPath | None:
         """
         Path of the transport model's result in the output directory, or ``None`` before its folder exists.
 
         The particle file for a variant that makes particles
-        (:attr:`particles_path`), the concentration file for one that makes
+        (``path("particles")``), the concentration file for one that makes
         concentration: the type of :attr:`runtraj.variant.Variant.result`.
         """
         return self.path(self.variant.result)
@@ -178,16 +173,11 @@ class Simulation:
     # -- presence and completion -------------------------------------------
 
     @property
-    def has_particles(self) -> bool:
-        """Whether the particle file exists."""
-        return self.has("particles")
-
-    @property
     def has_result(self) -> bool:
         """
         Whether the transport model's result exists, whatever its type.
 
-        :attr:`has_particles`, for a variant that makes particles.
+        ``has("particles")``, for a variant that makes particles.
         """
         return self.has(self.variant.result)
 
@@ -276,7 +266,7 @@ class Simulation:
         ``lon``, ``lat``, ``zagl``, ``flux_sensitivity``, ...), plus ``time`` (UTC)
         and ``release_height`` (for column and multipoint releases). Read from the output directory on first
         access and kept. Check
-        :attr:`has_particles` first when the run may not have finished.
+        ``has("particles")`` first when the run may not have finished.
 
         Raises
         ------

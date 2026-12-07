@@ -159,7 +159,7 @@ def test_the_started_line_stays_only_on_a_run_that_was_cut_off(
     else:
         with pytest.raises(FileNotFoundError, match="No log"):
             sim.log  # noqa: B018
-    assert not sim.has_particles and sim.failure is None
+    assert not sim.has("particles") and sim.failure is None
 
 
 def test_a_model_that_needs_no_workdir_gets_none(sim, met, compute_root, monkeypatch):

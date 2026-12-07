@@ -193,7 +193,7 @@ Results are plain data
 read alone. A simulation's results are ``cached_property`` attributes of a
 frozen value. A missing file raises ``FileNotFoundError``, which is never
 cached, so the next read tries again, where a cached ``None`` would hide the
-result when it lands. Test presence with ``has_particles``; never write to a
+result when it lands. Test presence with ``has("particles")``; never write to a
 simulation's ``__dict__``. ``project.simulations`` is built once and each
 access returns a copy, so a user's new column stays theirs;
 ``add_releases`` drops the cache, and a ``config.yaml`` edited by hand needs

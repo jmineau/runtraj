@@ -222,7 +222,7 @@ def calc_pbl_height(
     Examples
     --------
     >>> meta = runtraj.particles.particles_metadata(
-    ...     sim.particles_path
+    ...     sim.path("particles")
     ... )  # doctest: +SKIP
     >>> mixed_layer_height = runtraj.sampling.calc_pbl_height(
     ...     sim.particles, meta.met_files

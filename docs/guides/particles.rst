@@ -39,7 +39,7 @@ its particles:
    project = runtraj.Project("./my_project")
    sim = project.simulation("202101150800_-111.848_40.766_10", "hrrr")
 
-   sim.has_particles           # True once the particle file exists
+   sim.has("particles")        # True once the particle file exists
    particles = sim.particles   # raises FileNotFoundError before that
    particles.head()
 
@@ -211,7 +211,7 @@ To work with each simulation of a selection, look it up by its row:
 A run of 1000 particles over 24 hours is about 1.4 million rows, some 250 MB
 in memory, so ``project.particles`` suits a selection of tens of
 simulations. For thousands, read the ``particles/`` tree with DuckDB or
-pyarrow (below). ``sim.particles_path`` is where one file is.
+pyarrow (below). ``sim.path("particles")`` is where one file is.
 
 .. ipython:: python
    :suppress:
