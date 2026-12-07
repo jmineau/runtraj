@@ -236,7 +236,9 @@ Columns runtraj adds
 ``time``
    The time of each row, in UTC: the release time plus ``age``. It is
    not stored; reading a particle file adds it, and so does
-   :func:`runtraj.run_trajectories`.
+   :func:`runtraj.run_trajectories`. HYSPLIT starts a release at the
+   minute, so for a release time with seconds a HYSPLIT particle was up
+   to 59 s earlier than its ``time`` says.
 
 ``weight``
    How much each row counts, written by the particle transforms
