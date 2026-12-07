@@ -412,8 +412,8 @@ def without_unfilled_dswf(
     ``varsiwant`` has, is changed: a default run on HYSPLIT before 5.2.0
     (:data:`DSWF_FILLED`) gets no ``dswf`` column, not a column of zeros
     (:func:`dswf_refusal` refuses one asked for). A version runtraj cannot
-    read, or none, is taken to be older, as everywhere (:func:`version_at_least`).
-    *version* is called only when the default applies.
+    read, or none, leaves the default as it is. *version* is called only
+    when the default applies.
 
     Examples
     --------
@@ -429,7 +429,10 @@ def without_unfilled_dswf(
         or "dswf" not in params.varsiwant
     ):
         return params
-    if version_at_least(version(), DSWF_FILLED):
+    found = version()
+    if _VERSION_NUMBER.search(found or "") is None or version_at_least(
+        found, DSWF_FILLED
+    ):
         return params
     kept = [name for name in params.varsiwant if name != "dswf"]
     return params.model_copy(update={"varsiwant": kept})

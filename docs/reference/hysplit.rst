@@ -69,7 +69,7 @@ HYSPLIT versions
 runtraj supports HYSPLIT 5.0 and later. It runs the ``hycs_std`` you give
 it and reads the version it prints (:meth:`HysplitModel.version
 <runtraj.models.hysplit.HysplitModel.version>`); a version it cannot read is
-taken to be the oldest. Between versions:
+taken to be the oldest, except for the default ``varsiwant`` below. Between versions:
 
 * ``krand`` 10 to 13 are new in HYSPLIT 5.1.0. Before it, ``hycs_std`` runs
   them as ``krand: 4`` without a word, so a run with one of them on an older
@@ -82,7 +82,8 @@ taken to be the oldest. Between versions:
   that holds ``dswf`` is refused on an older ``hycs_std`` (``setting_refused``
   and ``RELEASE_REFUSED``, as for ``krand``). The default ``varsiwant``
   leaves ``dswf`` out on one, so a default run has no ``downward_shortwave``
-  column there.
+  column there; on a ``hycs_std`` whose version cannot be read it keeps
+  ``dswf``.
 * From HYSPLIT 5.3.0, ``hycs_std`` applies the wind error only with
   ``IDSP=2``, which the concentration mode does not set, so the wind error
   settings are refused there (``setting_refused`` in ``runtraj check``, and

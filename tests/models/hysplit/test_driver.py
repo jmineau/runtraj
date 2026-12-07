@@ -1254,11 +1254,10 @@ def _default_run(tmp_path, release, monkeypatch, version, columns):
     return run, read_namelist(tmp_path / "run" / "SETUP.CFG")
 
 
-@pytest.mark.parametrize("version", ["hysplit.v5.0.2", "hysplit.v5.1.0", None])
+@pytest.mark.parametrize("version", ["hysplit.v5.0.2", "hysplit.v5.1.0"])
 def test_the_default_varsiwant_leaves_dswf_out_before_hysplit_5_2_0(
     tmp_path, point_release, monkeypatch, version
 ):
-    # An unreadable version is taken to be older, as the refusals take it.
     columns = len(HYSPLIT_VARSIWANT) - 1
     run, entries = _default_run(tmp_path, point_release, monkeypatch, version, columns)
     assert "downward_shortwave" not in run.result.columns
@@ -1269,10 +1268,11 @@ def test_the_default_varsiwant_leaves_dswf_out_before_hysplit_5_2_0(
     assert entries["ivmax"] == len(HYSPLIT_VARSIWANT) - 1
 
 
-@pytest.mark.parametrize("version", ["hysplit.v5.2.3", "hysplit.v5.4.2"])
-def test_the_default_varsiwant_keeps_dswf_from_hysplit_5_2_0(
+@pytest.mark.parametrize("version", ["hysplit.v5.2.3", "hysplit.v5.4.2", None])
+def test_the_default_varsiwant_keeps_dswf_from_hysplit_5_2_0_and_with_no_version(
     tmp_path, point_release, monkeypatch, version
 ):
+    # An unreadable version leaves the default as it is: nothing says it is older.
     columns = len(HYSPLIT_VARSIWANT)
     run, entries = _default_run(tmp_path, point_release, monkeypatch, version, columns)
     assert "downward_shortwave" in run.result.columns
@@ -1282,12 +1282,7 @@ def test_the_default_varsiwant_keeps_dswf_from_hysplit_5_2_0(
 
 @pytest.mark.parametrize(
     ("version", "dswf"),
-    [
-        ("hysplit.v5.0.2", False),
-        (None, False),  # a hycs_std that prints no version
-        ("hysplit.v5.4.2", True),
-        ("no hycs_std", True),  # no program to ask: the list as set
-    ],
+    [("hysplit.v5.0.2", False), ("hysplit.v5.4.2", True), ("no hycs_std", True)],
 )
 def test_columns_are_the_default_varsiwant_the_build_writes(tmp_path, version, dswf):
     build = tmp_path / "hysplit"
