@@ -188,12 +188,12 @@ where it is taken when that is not at the particle:
      - ``tcld``
      - the met files'
      - Total cloud cover under the particle, as the met files hold it
-       (HYSPLIT takes it as percent); -99 when they have none.
+       (HYSPLIT takes it as percent); NaN when they have none.
    * - ``low_cloud_cover``
      - ``lcld``
      - the met files'
      - Low cloud cover under the particle, as the met files hold it
-       (HYSPLIT takes it as percent); -99 when they have none.
+       (HYSPLIT takes it as percent); NaN when they have none.
    * - ``rain_rate``
      - ``rain``
      - m min⁻¹
@@ -207,7 +207,7 @@ where it is taken when that is not at the particle:
      - ``zloc``
      - m
      - Limit of convection height at the met grid point nearest the
-       particle; -999 where the met files have none.
+       particle; NaN where the met files have none.
    * - ``convective_displacement``
      - ``zcfx``
      - m
