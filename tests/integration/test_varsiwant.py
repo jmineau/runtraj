@@ -9,7 +9,6 @@ run with no particles.
 from __future__ import annotations
 
 import datetime as dt
-from typing import get_args
 
 from runtraj.models import run_model
 from runtraj.models.hysplit import HysplitConfig, HysplitModel
@@ -20,7 +19,9 @@ from runtraj.releases import PointRelease
 from ..conftest import integration
 from .conftest import reference_met
 
-NAMES = list(get_args(get_args(HysplitConfig.model_fields["varsiwant"].annotation)[0]))
+# time first, as the config has always listed them: the recorded runs
+# were made with this order.
+NAMES = ["time", *(n for n in PARTICLE_COLUMNS if n != "time")]
 
 
 @integration
