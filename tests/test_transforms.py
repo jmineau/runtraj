@@ -846,6 +846,23 @@ def test_oxidation_rate_is_the_rate_constant_times_the_oxidant():
     assert result["weight"].to_numpy() == pytest.approx(survival(p, rate).to_numpy())
 
 
+def test_oxidation_gives_a_row_without_met_values_no_loss(tmp_path):
+    """FLEXPART's last output row has NaN temperature, pressure and density."""
+    _oh_field().to_dataset().to_netcdf(tmp_path / "oh.nc")
+    last = {"temperature": np.nan, "pressure": np.nan, "density": np.nan}
+    p = _oxidized_particles()
+    p.loc[[1, 3], list(last)] = list(last.values())
+    for oxidant in (1e6, "oh.nc"):
+        t = Oxidation(a=1e-12, e_over_r=1000.0, oxidant=oxidant)
+        rate = t.rate(p, directory=tmp_path)
+        assert rate[[1, 3]] == pytest.approx(0.0)
+        assert (rate[[0, 2]] > 0).all()
+        # The row adds nothing to the rows before it: each first row's step is one hour.
+        weight = t.apply(p, directory=tmp_path)["weight"].to_numpy()
+        assert weight[[0, 2]] == pytest.approx(np.exp(-rate[[0, 2]] * 3600.0))
+        assert np.isfinite(weight).all()
+
+
 def test_oxidation_takes_the_temperature_from_pres_and_dens_without_temz():
     # The standard atmosphere at sea level: 1013.25 hPa and 1.225 kg/m3 is 288.15 K.
     p = (

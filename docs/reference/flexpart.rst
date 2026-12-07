@@ -91,6 +91,7 @@ Three things differ from a HYSPLIT table:
   output FLEXPART writes the positions there but none of the values it
   interpolates from the met. The eta build writes no height there either,
   so ``zagl`` is NaN in a run's last rows.
+  :class:`~runtraj.transforms.Oxidation` gives such a row no loss.
 - **In a run on GFS made outside runtraj,** ``pressure`` **and** ``density``
   **near the ground are those of the lowest pressure level above the
   terrain.** At a site at 1767 m where

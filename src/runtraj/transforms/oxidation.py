@@ -290,8 +290,12 @@ class Oxidation(BaseModel):
         """
         Return the loss rate at each row, in s⁻¹.
 
-        A row outside the oxidant field, or in a missing cell, has no loss.
-        A relative ``oxidant`` path starts from *directory*.
+        A row outside the oxidant field, or in a missing cell, has no loss,
+        and neither has a row whose temperature or vertical coordinate is
+        NaN, as the last output row of a FLEXPART particle is (the transport
+        model wrote no met values there). That row's step adds no loss; the
+        rows before it are not changed. A relative ``oxidant`` path starts
+        from *directory*.
 
         Raises
         ------
@@ -302,8 +306,9 @@ class Oxidation(BaseModel):
         """
         temperature = _temperature(particles)
         k = self.a * np.exp(-self.e_over_r / temperature)
+        no_met = np.isnan(temperature)
         if not isinstance(self.oxidant, str):
-            return k * self.oxidant
+            return np.where(no_met, 0.0, k * self.oxidant)
         field = self.field(directory)
         z = None
         if (zdim := vertical_dim(field)) is not None:
@@ -314,6 +319,7 @@ class Oxidation(BaseModel):
                 )
             scale = _level_scale(field, zdim, self.coordinate)
             z = particles[self.coordinate].to_numpy(dtype=float) * scale
+            no_met |= np.isnan(z)
         times = None
         if "time" in field.dims:
             if "time" not in particles.columns:
@@ -332,7 +338,7 @@ class Oxidation(BaseModel):
             times=times,
             fill_value=0.0,
         )
-        return k * number_density
+        return np.where(no_met, 0.0, k * number_density)
 
     def check(
         self, releases: Sequence[str], directory: str | Path | None = None
