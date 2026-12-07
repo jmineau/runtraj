@@ -18,15 +18,11 @@ from runtraj.models import ModelRun, TransportModel
 from runtraj.models.base import CHECK_COLUMNS
 
 from .build import (
-    TRAJECTORY_FULL_HOURS,
     _stamp,
     data_tables,
     find_program,
     hysplit_version,
     program_name,
-    setting_refusals,
-    version_at_least,
-    without_unfilled_dswf,
 )
 from .cdump import read_cdump
 from .concentration_config import ConcentrationGrid
@@ -41,8 +37,13 @@ from .particle import (
     read_internal_grid,
     read_particle_dat,
 )
-from .releases import check_releases, off_the_hour, release_rows
+from .releases import check_releases, release_rows
 from .tdump import read_tdump
+from .versions import (
+    off_the_hour_refusals,
+    setting_refusals,
+    without_unfilled_dswf,
+)
 
 if TYPE_CHECKING:
     from arlmet import Grid
@@ -213,10 +214,8 @@ class HysplitModel(TransportModel[HysplitConfig]):
         # says so.
         try:
             if trajectory:
-                off = off_the_hour(releases)
-                if not off.empty and not version_at_least(
-                    self.version(config), TRAJECTORY_FULL_HOURS
-                ):
+                off = off_the_hour_refusals(releases, lambda: self.version(config))
+                if not off.empty:
                     refused = pd.concat([refused, off], ignore_index=True)
             else:
                 if messages := setting_refusals(config, lambda: self.version(config)):

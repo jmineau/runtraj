@@ -24,7 +24,6 @@ from runtraj.models.hysplit import (
     read_particle_dat,
     write_inputs,
 )
-from runtraj.models.hysplit.build import version_at_least
 from runtraj.models.hysplit.config import FIXED_SETUP, HYSPLIT_VARSIWANT
 from runtraj.models.hysplit.control import ControlFile
 from runtraj.models.hysplit.driver import (
@@ -41,6 +40,7 @@ from runtraj.models.hysplit.particle import (
     check_met_stop,
 )
 from runtraj.models.hysplit.releases import maxpar_for
+from runtraj.models.hysplit.versions import version_at_least
 from runtraj.models.run import _release_points
 from tests.fixtures.platform import not_on_windows
 
