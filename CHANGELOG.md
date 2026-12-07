@@ -28,6 +28,7 @@ All notable changes to runtraj are listed here. The format follows
 
 ### Fixed
 
+- FLEXPART's land-use and surface tables (`IGBP_int1.dat`, `sfcdata.t`, `sfcdepo.t`) and its species file are part of a run's settings, as HYSPLIT's data tables are. Changing one now makes a new settings folder, where the new particles landed beside the old ones made from other inputs. Existing FLEXPART settings folders get a new hash once, and `runtraj check` lists a checkout that lacks one of the files as a `model` finding.
 - HYSPLIT's particle reader gives NaN, as FLEXPART's does, where the met files have no `total_cloud_cover`, `low_cloud_cover` or `convection_limit_height`. It kept HYSPLIT's -99 and -999 as data, so a mean over the particles came out as -999 m and a CF export plotted them.
 - The installation guide, the README and the quickstart say that `runtraj.run_trajectories` takes the HYSPLIT folder as `directory=` (it passes its keywords to `HysplitConfig`), and the error for a missing `hycs_std` or `hyts_std` names that keyword beside `config.yaml`. Before, the quickstart's first run failed for anyone who had unpacked HYSPLIT without putting it on `PATH`.
 - A FLEXPART project without `directory` opens, and `Project.check()` lists it as a `model` finding and `Project.status()` reports, as for a HYSPLIT project without `hycs_std`. They raised a `ValueError`; the missing `directory` is now a `ProgramNotFoundError`, which is a `FileNotFoundError` like a missing build.

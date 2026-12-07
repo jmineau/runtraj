@@ -492,6 +492,27 @@ def test_run_trajectories_returns_flexpart_s_particles(checkout, era5, tmp_path)
     )
 
 
+def test_data_files_are_hashed_so_a_changed_table_is_a_new_settings_folder(checkout):
+    model = FlexpartModel()
+    before = model.data_files(config(checkout))
+    (checkout / "options" / "sfcdata.t").write_text("rougher\n")
+    after = model.data_files(config(checkout))
+
+    assert set(before) == {
+        "IGBP_int1.dat",
+        "sfcdata.t",
+        "sfcdepo.t",
+        "SPECIES_AIRTRACER",
+    }
+    assert {name for name in before if before[name] != after[name]} == {"sfcdata.t"}
+
+
+def test_a_checkout_without_a_data_file_is_not_found(checkout):
+    (checkout / "options" / "sfcdepo.t").unlink()
+    with pytest.raises(ProgramNotFoundError, match="sfcdepo.t"):
+        FlexpartModel().data_files(config(checkout))
+
+
 def test_sha256_is_the_executable_s(checkout):
     import hashlib
 
