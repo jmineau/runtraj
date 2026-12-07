@@ -305,9 +305,8 @@ def setting_refusals(
     """
     Return why a ``hycs_std`` cannot run *params*, one message for each setting it would ignore or change without a word.
 
-    The settings are ``krand`` 10 to 13, ``dswf`` in ``varsiwant``, and the
-    wind error in the concentration mode (:func:`krand_refusal`,
-    :func:`dswf_refusal`, :func:`wind_error_refusal`). *version* returns
+    The settings are those of :func:`krand_refusal`, :func:`dswf_refusal` and
+    :func:`wind_error_refusal`, listed in :ref:`hysplit-versions`. *version* returns
     the version the program prints; it is called only when a setting depends
     on it, and at most once for each of them (the program is asked once per
     file). The trajectory mode has neither setting.
@@ -413,8 +412,8 @@ def without_unfilled_dswf(
     ``varsiwant`` has, is changed: a default run on HYSPLIT before 5.2.0
     (:data:`DSWF_FILLED`) gets no ``dswf`` column, not a column of zeros
     (:func:`dswf_refusal` refuses one asked for). A version runtraj cannot
-    read, or none, leaves the default as it is. *version* is called only
-    when the default applies.
+    read, or none, is taken to be older, as everywhere (:func:`version_at_least`).
+    *version* is called only when the default applies.
 
     Examples
     --------
@@ -430,10 +429,7 @@ def without_unfilled_dswf(
         or "dswf" not in params.varsiwant
     ):
         return params
-    found = version()
-    if _VERSION_NUMBER.search(found or "") is None or version_at_least(
-        found, DSWF_FILLED
-    ):
+    if version_at_least(version(), DSWF_FILLED):
         return params
     kept = [name for name in params.varsiwant if name != "dswf"]
     return params.model_copy(update={"varsiwant": kept})
