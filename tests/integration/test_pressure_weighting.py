@@ -85,15 +85,15 @@ def test_hypsometric_fit_holds_on_a_real_winter_profile(met_dir, tmp_path):
 def test_pwf_weights_are_physical_on_real_trajectories(met_dir, tmp_path):
     """Every particle carries positive weight spanning the hydrostatic ratio."""
     release, particles = _column_trajectory(met_dir, tmp_path, "pwf_physical")
-    _, pwf = particle_pwf(particles, None)
+    _, pressure_weight = particle_pwf(particles, None)
 
-    assert (pwf > 0).all()
+    assert (pressure_weight > 0).all()
     # A 0-3 km column holds roughly a third of the atmosphere above WBB.
-    assert 0.25 < pwf.sum() < 0.40
+    assert 0.25 < pressure_weight.sum() < 0.40
     # Across 3 km the air density ratio is exp(3000/H) ~ 1.5, so the spread of
     # weights must be close to that and nowhere near the ~100x that raw
     # first-step pressures would produce.
-    assert 1.2 < pwf.max() / pwf.min() < 2.0
+    assert 1.2 < pressure_weight.max() / pressure_weight.min() < 2.0
 
 
 @integration

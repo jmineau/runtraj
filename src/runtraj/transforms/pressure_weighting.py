@@ -8,7 +8,7 @@ pressures; it is public so your own transforms can use it.
 from __future__ import annotations
 
 from pathlib import Path
-from typing import TYPE_CHECKING, ClassVar, Literal
+from typing import TYPE_CHECKING, Literal
 
 import numpy as np
 import pandas as pd
@@ -69,10 +69,10 @@ def particle_pwf(
 
     Returns
     -------
-    xpres : pandas.Series
+    release_pressure : pandas.Series
         Release pressure of each particle in hPa, from the fitted curve,
         indexed by ``particle``.
-    pwf : pandas.Series
+    pressure_weight : pandas.Series
         Pressure weight of each particle, indexed by ``particle``. The weights
         sum to the fraction of the atmosphere's mass inside the column,
         ``(p_sfc - p_top) / p_sfc``. The rest lies above the column top,
@@ -132,7 +132,9 @@ def particle_pwf(
     if zsfc is not None:
         at_bottom = z_release.to_numpy() == heights[0]
         z_ground = float(np.median(zsfc.to_numpy()[at_bottom]))
-    xpres = pd.Series(np.exp(b + a * z_release.to_numpy()), index=z_release.index)
+    release_pressure = pd.Series(
+        np.exp(b + a * z_release.to_numpy()), index=z_release.index
+    )
 
     # One slab per distinct release height, surface upward, shared evenly by
     # the particles released at that height.
@@ -157,8 +159,8 @@ def particle_pwf(
     slab = (lower_edges - upper_edges) / p_sfc
     level = np.searchsorted(heights, z_release.to_numpy())
     count = np.bincount(level, minlength=len(heights))
-    pwf = pd.Series(slab[level] / count[level], index=z_release.index)
-    return xpres, pwf
+    pressure_weight = pd.Series(slab[level] / count[level], index=z_release.index)
+    return release_pressure, pressure_weight
 
 
 class PressureWeighting(BaseModel):
@@ -169,17 +171,13 @@ class PressureWeighting(BaseModel):
     pressures (see :func:`particle_pwf`). They are multiplied by the
     number of particles, so a mean over the particles, as a stage takes,
     does not change with the number of particles. The particles of a multipoint release share their point's
-    weight evenly. Adds ``xpres`` (release pressure, hPa) and ``pwf``
+    weight evenly. Adds ``release_pressure`` (release pressure, hPa) and ``pressure_weight``
     columns. Requires ``pressure`` and ``zagl`` among the particle variables (both
     in HYSPLIT's default ``varsiwant``), and ``terrain_height`` for a release with
     ``altitude_ref="msl"``.
     """
 
     model_config = ConfigDict(frozen=True)
-
-    #: It reads ``terrain_height`` for a release above sea level, so a stage's check
-    #: can say when the transport model does not write it.
-    reads_zsfc: ClassVar[bool] = True
 
     kind: Literal["pressure_weighting"] = "pressure_weighting"
     surface_pressure: float | None = Field(
@@ -209,11 +207,13 @@ class PressureWeighting(BaseModel):
         altitude_ref = release.altitude_ref if release is not None else "agl"
 
         def one(rows: pd.DataFrame) -> pd.DataFrame:
-            xpres, pwf = particle_pwf(rows, self.surface_pressure, altitude_ref)
+            release_pressure, pressure_weight = particle_pwf(
+                rows, self.surface_pressure, altitude_ref
+            )
             out = rows.copy()
             ids = out["particle"].to_numpy()
-            out["xpres"] = xpres.reindex(ids).to_numpy()
-            out["pwf"] = pwf.reindex(ids).to_numpy()
-            return weigh(out, out["pwf"].to_numpy() * len(pwf))
+            out["release_pressure"] = release_pressure.reindex(ids).to_numpy()
+            out["pressure_weight"] = pressure_weight.reindex(ids).to_numpy()
+            return weigh(out, out["pressure_weight"].to_numpy() * len(pressure_weight))
 
         return per_simulation(particles, one)

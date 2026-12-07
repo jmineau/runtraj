@@ -50,11 +50,10 @@ import path (``- class: mypkg.transforms.MyTransform``, where a built-in
 has a ``kind``), and the class must be a pydantic model so its settings
 can be written back.
 
-Two optional parts let a stage check a project before it runs: a
-``check(releases, directory)`` method that returns what is wrong with the
-transform's inputs for those release ids, as ``(check, release id or
-None, message)`` tuples, and ``reads_zsfc = True`` for a transform that
-reads ``terrain_height`` for a release above sea level.
+An optional ``check(releases, directory)`` method lets a stage check a
+project before it runs: it returns what is wrong with the transform's
+inputs for those release ids, as ``(check, release id or None, message)``
+tuples.
 """
 
 from __future__ import annotations
