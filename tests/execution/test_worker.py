@@ -374,6 +374,27 @@ def test_run_release_stops_on_preemption_with_what_finished_written(
     }
 
 
+def test_a_run_cut_off_after_a_failure_does_not_keep_the_old_reason(
+    sim, met, compute_root, monkeypatch
+):
+    """The record of the run before is removed when a run starts, so a cut-off rerun reads as interrupted."""
+    worker._failed(sim, "particles", SimulationError("met files do not cover the run"))
+    assert sim.failure is not None
+
+    class _Model(TransportModel):
+        name = "hysplit"
+
+        def run(self, release, params, met, window, workdir=None, timeout=None):
+            raise KeyboardInterrupt  # SIGTERM from Slurm
+
+    monkeypatch.setattr("runtraj.models.run.get_model", lambda name: _Model())
+    with pytest.raises(KeyboardInterrupt):
+        worker.run_result(sim, workdir=compute_root / "w")
+
+    assert sim.failure is None
+    assert "runtraj started this run" in sim.log
+
+
 # ---------------------------------------------------------------------------
 # run_release: failures are recorded with the simulation
 # ---------------------------------------------------------------------------

@@ -209,7 +209,7 @@ def _read_yaml(path: Path | UPath) -> dict[str, Any]:
 
 
 def _read_record(path: Path | UPath) -> dict[str, Any] | None:
-    """Return a failure record, or ``None`` when there is none: a worker removes it when the result is written, also while it is being listed."""
+    """Return a failure record, or ``None`` when there is none: a worker removes it when the next run of the result starts, also while it is being listed."""
     try:
         return _read_yaml(path)
     except FileNotFoundError:

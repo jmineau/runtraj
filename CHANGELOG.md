@@ -9,6 +9,7 @@ All notable changes to runtraj are listed here. The format follows
 
 ### Fixed
 
+- `Project.status` no longer reports the reason of an old failure for a rerun that was cut off. A failure record is removed when the next run of its result starts, not when the result is written, so a rerun stopped by a time limit reads as `interrupted` (a stage, as `pending`), where it kept `failed` with the reason before.
 - A HYSPLIT multipoint release whose points are more than 1 km apart and all have their own altitude no longer has its particles matched to the wrong point. They were matched by height alone, so each could take another point's location and height, and with it a wrong `release_height`. They are matched by position, as `runtraj check` already said.
 
 ### Changed
