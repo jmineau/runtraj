@@ -49,8 +49,8 @@ def ak_weights(
     values : list of float
         Kernel value at each level.
     coordinate : str, default "release_height"
-        Particle column to interpolate on: ``release_height`` (release height, m) or
-        ``pressure`` (hPa).
+        Particle column to interpolate on: ``release_height`` (release height, m, in the
+        release's vertical reference) or ``pressure`` (hPa).
 
     Returns
     -------
@@ -180,7 +180,9 @@ class AveragingKernel(BaseModel):
     is relative to the project root. A release missing from the table is
     an error.
 
-    ``levels`` are release heights above ground in meters by default. Set
+    ``levels`` are release heights in meters by default, in the release's
+    vertical reference: above ground, or above sea level for a release with
+    ``altitude_ref: msl``. Set
     ``coordinate: pressure`` for a kernel on pressure levels in hPa. Fold any
     instrument-specific factor, such as TCCON's wet-air scaling, into the
     values. The kernel weight is added as an ``ak_weight`` column.
@@ -191,7 +193,7 @@ class AveragingKernel(BaseModel):
     kind: Literal["averaging_kernel"] = "averaging_kernel"
     levels: list[float] | None = Field(
         default=None,
-        description="Levels of the kernel, in meters above ground or hPa (see ``coordinate``).",
+        description="Levels of the kernel, in meters in the release's vertical reference (above ground, or above sea level for ``altitude_ref: msl``) or hPa (see ``coordinate``).",
     )
     values: list[float] | None = Field(
         default=None, description="Normalized averaging-kernel value at each level."

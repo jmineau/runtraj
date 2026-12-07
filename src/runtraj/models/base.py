@@ -423,8 +423,8 @@ class TransportModel(ABC, Generic[C]):
         Return the type of result the model makes with *config*: ``particles`` here.
 
         A name in :data:`runtraj.results.RESULT_TYPES`, such as
-        ``"concentration"``. A variant's stages read particles, so a variant
-        whose model makes another type has none.
+        ``"concentration"``. A stage reads one type (``Stage.result``); a
+        variant of another type refuses it.
         """
         return "particles"
 

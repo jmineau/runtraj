@@ -157,11 +157,14 @@ class Oxidation(BaseModel):
     The temperature is the particles' ``temperature`` column when they have it.
     Otherwise it is :math:`p / (\rho R_d)` from ``pressure`` and ``density``, which
     are in HYSPLIT's default ``varsiwant``, so particles already run need no
-    rerun. That is the virtual temperature, above the temperature by about
-    :math:`0.6 \, q T` in moist air. On a HYSPLIT run from Salt Lake City
-    in January (HRRR, 72,000 rows) it was 0.5 to 0.9 K above HYSPLIT's
-    ``temperature`` (5th to 95th percentile), about 2 % in a rate with
-    ``e_over_r`` of 1775 K. Add ``temz`` to HYSPLIT's ``varsiwant`` when that matters.
+    rerun. That is the virtual temperature, above the air temperature by about
+    :math:`0.6 \, q T` in moist air. From HYSPLIT 5.3.0 it is also what
+    ``temz`` (the ``temperature`` column) holds, so adding ``temz`` to
+    ``varsiwant`` changes nothing. Before 5.3.0 ``temz`` is the air temperature:
+    on a HYSPLIT run from Salt Lake City in January (HRRR, 72,000 rows) the
+    virtual temperature was 0.5 to 0.9 K above it (5th to 95th percentile),
+    about 2 % in a rate with ``e_over_r`` of 1775 K. Add ``temz`` to such a
+    run's ``varsiwant`` when that matters.
 
     A field with a ``time`` dimension is matched to each row's nearest
     time, so a climatology must carry the dates of the run: a row more than

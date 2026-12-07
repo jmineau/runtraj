@@ -128,7 +128,8 @@ What HYSPLIT chooses for you
 Every setting you leave out takes a default, and some of them shape the
 particles. These are the ones we would look at before trusting a
 sensitivity result. Unset, the mixing and turbulence choices are HYSPLIT's
-own for its particle output mode (``ICHEM=8``), which runtraj always uses.
+own for its particle output mode (``ICHEM=8``, which runtraj always uses in
+the particle mode).
 
 .. list-table::
    :header-rows: 1

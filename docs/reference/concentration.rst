@@ -36,7 +36,8 @@ for each type a variant makes, and each type has its own read:
 :meth:`Project.particles` and ``sim.particles``,
 :meth:`Project.concentration` and ``sim.concentration``,
 :meth:`Project.trajectories` and ``sim.trajectories``. A stage reads
-particles, so a variant that makes another type has no stages.
+one type (``Stage.result``, particles when it does not say); a variant of
+another type refuses it.
 
 .. autosummary::
    :toctree: _api
