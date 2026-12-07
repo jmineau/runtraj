@@ -380,39 +380,7 @@ class HysplitConfig(TransportConfig):
             "directory; ``~`` and ``$VARIABLES`` are expanded."
         ),
     )
-    varsiwant: list[
-        Literal[
-            "time",
-            "indx",
-            "long",
-            "lati",
-            "zagl",
-            "sigw",
-            "tlgr",
-            "zsfc",
-            "icdx",
-            "temp",
-            "samt",
-            "foot",
-            "shtf",
-            "tcld",
-            "dmas",
-            "dens",
-            "rhfr",
-            "sphu",
-            "lcld",
-            "zloc",
-            "dswf",
-            "wout",
-            "mlht",
-            "rain",
-            "crai",
-            "pres",
-            "whtf",
-            "temz",
-            "zcfx",
-        ]
-    ] = Field(
+    varsiwant: list[str] = Field(
         default_factory=lambda: list(HYSPLIT_VARSIWANT),
         description=(
             "Particle variables ``hycs_std`` writes to the trajectory output, "
@@ -1033,6 +1001,18 @@ class HysplitConfig(TransportConfig):
                 "variable'. HYSPLIT reads 'zcfx' for the vertical displacement "
                 "by convective flux."
             )
+        return value
+
+    @field_validator("varsiwant")
+    @classmethod
+    def _known_codes(cls, value: list[str]) -> list[str]:
+        """Refuse a name ``hycs_std`` does not read, as the keys of :data:`PARTICLE_COLUMNS` are the ones it does."""
+        for name in value:
+            if name not in PARTICLE_COLUMNS:
+                raise ValueError(
+                    f"{name!r} is not a varsiwant name HYSPLIT reads; "
+                    f"they are {', '.join(map(repr, PARTICLE_COLUMNS))}."
+                )
         return value
 
     @field_validator("ziscale", mode="before")

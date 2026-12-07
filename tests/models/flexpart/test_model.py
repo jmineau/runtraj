@@ -118,6 +118,10 @@ def test_config_needs_loutstep_of_twice_lsynctime_or_more():
     assert FlexpartConfig(n_hours=-24, loutstep=1800, lsynctime=900).loutstep == 1800
 
 
+def test_a_failed_runs_kept_workdir_leaves_out_the_particle_output():
+    assert FlexpartModel().result_files(FlexpartConfig(n_hours=-24)) == ("output",)
+
+
 def test_config_refuses_cblflag_with_time_steps_flexpart_would_change(checkout):
     """FLEXPART raises CTL to 5 and IFINE until CTL * IFINE is 50, and caps LSYNCTIME at 1200 s."""
     for steps in (

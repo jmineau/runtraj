@@ -110,7 +110,7 @@ def _files_a_run_gets(project: Project, release_ids, monkeypatch, tmp_path):
         raise _Stop
 
     monkeypatch.setattr(Met, "files_for", note)
-    monkeypatch.setattr(Met, "check", lambda self, files, window: None)
+    monkeypatch.setattr(Met, "check_files", lambda self, files, window: None)
     monkeypatch.setattr("runtraj.models.hysplit.model.write_inputs", stop)
     for rid in release_ids:
         sim = project.simulation(rid, "hrrr")
@@ -287,7 +287,7 @@ def _window(start: str, end: str):
 def test_met_fetch_asks_once_for_overlapping_windows_and_apart_for_the_rest(
     tmp_path, archive
 ):
-    met = Met("hrrr", HysplitMetConfig(directory=tmp_path, download="hrrr"))
+    met = Met(HysplitMetConfig(directory=tmp_path, download="hrrr"))
 
     files = met.fetch(
         [
@@ -305,7 +305,7 @@ def test_met_fetch_asks_once_for_overlapping_windows_and_apart_for_the_rest(
 def test_met_fetch_errors_other_than_a_missing_file_are_not_swallowed(
     tmp_path, archive, monkeypatch
 ):
-    met = Met("hrrr", HysplitMetConfig(directory=tmp_path, download="hrrr"))
+    met = Met(HysplitMetConfig(directory=tmp_path, download="hrrr"))
 
     def no_extra(*args, **kwargs):
         raise ImportError("fsspec is required")

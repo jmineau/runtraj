@@ -17,6 +17,7 @@ import pandas as pd
 from runtraj._process import read_log, run_program
 from runtraj.exceptions import FailureReason, ProgramNotFoundError, SimulationError
 from runtraj.models import ModelRun, TransportModel
+from runtraj.models.base import CHECK_COLUMNS
 from runtraj.particles.table import column_release_rows
 from runtraj.releases import ColumnRelease, MultiPointRelease
 
@@ -125,6 +126,17 @@ class FlexpartModel(TransportModel[FlexpartConfig]):
         except FileNotFoundError:
             return None
 
+    def result_files(self, config: FlexpartConfig) -> tuple[str, ...]:
+        """
+        Return the folder of a run's particle output, left out of a failed run's kept workdir.
+
+        Examples
+        --------
+        >>> FlexpartModel().result_files(FlexpartConfig(n_hours=-24))
+        ('output',)
+        """
+        return ("output",)
+
     def check_releases(
         self, releases: pd.DataFrame, config: FlexpartConfig
     ) -> pd.DataFrame:
@@ -151,7 +163,7 @@ class FlexpartModel(TransportModel[FlexpartConfig]):
                     for n in bad
                 ],
             },
-            columns=["check", "release", "message"],
+            columns=list(CHECK_COLUMNS),
         )
 
     def release_rows(

@@ -4,6 +4,7 @@ import pytest
 from pydantic import ValidationError
 
 from runtraj.models.hysplit import HysplitConfig
+from runtraj.models.hysplit.config import PARTICLE_COLUMNS
 
 from ...fixtures.factories import make_project_config
 
@@ -119,6 +120,12 @@ def test_varsiwant_refuses_zfx1_and_names_zcfx(name):
 def test_varsiwant_refuses_a_name_hysplit_does_not_read(name):
     with pytest.raises(ValidationError, match="varsiwant"):
         HysplitConfig(n_hours=-24, varsiwant=["time", "indx", "long", "lati", name])
+
+
+def test_varsiwant_takes_every_name_the_particle_table_maps():
+    """One list of names: the keys of PARTICLE_COLUMNS, which the config checks against."""
+    config = HysplitConfig(n_hours=-24, varsiwant=list(PARTICLE_COLUMNS))
+    assert config.varsiwant == list(PARTICLE_COLUMNS)
 
 
 @pytest.mark.parametrize("code", ["time", "indx", "long", "lati", "zagl"])

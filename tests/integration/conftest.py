@@ -81,7 +81,7 @@ def run_raw(
     *edit* changes the text of ``SETUP.CFG`` first, to give HYSPLIT a value
     runtraj never writes.
     """
-    met = Met("hrrr", reference_met(met_dir))
+    met = Met(reference_met(met_dir))
     files = met.files_for(run_window(release.time, config.n_hours))
     write_inputs(workdir, release.time, release.coords(), config, files)
     if edit is not None:

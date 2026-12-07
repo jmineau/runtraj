@@ -43,7 +43,7 @@ def other_release() -> Release:
 
 @pytest.fixture
 def met(met_config) -> Met:
-    return Met("hrrr", met_config)
+    return Met(met_config)
 
 
 @pytest.fixture
