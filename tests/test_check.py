@@ -9,6 +9,7 @@ import pandas as pd
 import pytest
 
 from runtraj import Project
+from runtraj.models.hysplit.build import program_file
 from runtraj.releases import (
     MultiPointRelease,
     PointRelease,
@@ -105,6 +106,24 @@ def test_an_off_hour_trajectory_release_is_found_before_hyts_std_5_4_0(tmp_path)
     assert found["variant"].tolist() == ["old"]
     assert found["release"].tolist() == [off.id]
     assert "Release on the hour" in found["message"].iloc[0]
+
+
+@pytest.mark.parametrize("order", [["p", "t"], ["t", "p"]])
+def test_a_missing_hyts_std_is_found_for_the_trajectory_variant_alone(tmp_path, order):
+    """A particle variant and a trajectory variant in one folder need different programs."""
+    hysplit = make_hysplit_dir(tmp_path / "hysplit")
+    program_file(hysplit / "exec", "hyts_std").unlink()  # hyts_std.cmd on Windows
+    variants = {"p": {}, "t": {"mode": "trajectory"}}
+    project = _project(
+        tmp_path,
+        directory=str(hysplit),
+        variants={name: variants[name] for name in order},
+    )
+
+    found = _found(project.check(), "model")
+
+    assert found["variant"].tolist() == ["t"]
+    assert "hyts_std" in found["message"].iloc[0]
 
 
 CONCENTRATION = {

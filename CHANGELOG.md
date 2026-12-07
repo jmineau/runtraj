@@ -28,6 +28,7 @@ All notable changes to runtraj are listed here. The format follows
 
 ### Fixed
 
+- `runtraj check` looks for the transport model's program once for each distinct transport config, not once for each folder. A HYSPLIT folder without `hyts_std` is found for a trajectory variant whichever variant comes first, and no longer blamed on the particle variant beside it.
 - A Ctrl-C or SIGTERM that came just as HYSPLIT or FLEXPART started could end the worker and leave the model running on to the end. The stop now waits until the model has started, then ends it.
 
 ## [0.1.0a8] - 2026-11-29
