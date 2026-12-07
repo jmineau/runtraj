@@ -28,6 +28,7 @@ All notable changes to runtraj are listed here. The format follows
 
 ### Fixed
 
+- A FLEXPART project without `directory` opens, and `Project.check()` lists it as a `model` finding and `Project.status()` reports, as for a HYSPLIT project without `hycs_std`. They raised a `ValueError`; the missing `directory` is now a `ProgramNotFoundError`, which is a `FileNotFoundError` like a missing build.
 - `runtraj check` looks for the transport model's program once for each distinct transport config, not once for each folder. A HYSPLIT folder without `hyts_std` is found for a trajectory variant whichever variant comes first, and no longer blamed on the particle variant beside it.
 - A Ctrl-C or SIGTERM that came just as HYSPLIT or FLEXPART started could end the worker and leave the model running on to the end. The stop now waits until the model has started, then ends it.
 

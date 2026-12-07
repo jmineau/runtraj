@@ -160,8 +160,24 @@ def test_config_records_threads_but_not_where_the_checkout_is(checkout):
 
 
 def test_config_without_a_checkout_cannot_run():
-    with pytest.raises(ValueError, match="Set directory"):
+    with pytest.raises(ProgramNotFoundError, match="Set directory"):
         _ = FlexpartConfig(n_hours=-24).executable
+
+
+def test_a_project_without_a_checkout_still_reports_status_and_check(era5, tmp_path):
+    """A machine that only reads results has no FLEXPART: the model is a finding, not a traceback."""
+    project = runtraj.Project.init(
+        tmp_path / "proj",
+        [RELEASE],
+        mets={"era5": {"directory": str(era5)}},
+        models={"flexpart": {"n_hours": -24}},
+        variants={"era5": {}},
+    )
+
+    project.status()
+    found = project.check()
+
+    assert "Set directory" in found[found["check"] == "model"]["message"].iloc[0]
 
 
 def test_version_from_a_version_file(checkout):

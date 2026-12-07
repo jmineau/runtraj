@@ -100,8 +100,9 @@ class ProgramNotFoundError(RuntrajError, FileNotFoundError):
     and set ``directory`` (under ``models: hysplit:`` in ``config.yaml``) to
     the HYSPLIT folder, or put the folder that holds ``hycs_std`` on ``PATH``.
 
-    FLEXPART: raised when the checkout has not been built, so ``src/FLEXPART``
-    (``src/FLEXPART_ETA`` with ``eta``) is not there.
+    FLEXPART: raised when ``directory`` is not set, and when the checkout has
+    not been built, so ``src/FLEXPART`` (``src/FLEXPART_ETA`` with ``eta``) is
+    not there.
     """
 
 
