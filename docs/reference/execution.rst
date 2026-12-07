@@ -97,6 +97,24 @@ A backend of your own subclasses :class:`~runtraj.execution.Backend`
    runtraj.execution.pbs.PbsBackend
    runtraj.execution.kubernetes.KubernetesBackend
 
+Job arrays
+----------
+
+.. py:module:: runtraj.execution.arrays
+
+.. py:currentmodule:: None
+
+Slurm and PBS share :mod:`runtraj.execution.arrays`: the submission folder,
+the task's command, the array's size, and the listing after it ends. A
+Kubernetes Job takes a submission folder too.
+
+.. autosummary::
+   :toctree: _api
+   :nosignatures:
+
+   runtraj.execution.arrays.write_submission
+   runtraj.execution.arrays.array_size
+
 Slurm job arrays
 ----------------
 
@@ -142,8 +160,6 @@ script, submits it with ``qsub``, and follows it with ``qstat``.
    runtraj.execution.pbs.wait
    runtraj.execution.pbs.max_array_size
    runtraj.execution.pbs.PBS_MAX_ARRAY_SIZE
-   runtraj.execution.arrays.write_submission
-   runtraj.execution.arrays.array_size
 
 Kubernetes indexed Jobs
 -----------------------
