@@ -363,6 +363,20 @@ def test_read_particle_dat_reads_hysplits_minutes_as_seconds(tmp_path):
     assert df["surface_layer_time"].tolist() == [30.0, 120.0]
 
 
+def test_read_particle_dat_reads_hysplits_no_data_values_as_nan(tmp_path):
+    dat = tmp_path / PARTICLE_FILE
+    _write_particle_dat(
+        dat,
+        rows=[[-60, 1, -99, -99, -999], [-120, 1, 20, 5, 1500]],
+    )
+
+    df = read_particle_dat(dat, ["time", "indx", "tcld", "lcld", "zloc"])
+    assert np.isnan(df.loc[0, ["total_cloud_cover", "low_cloud_cover"]]).all()
+    assert np.isnan(df.loc[0, "convection_limit_height"])
+    assert df.loc[1, ["total_cloud_cover", "low_cloud_cover"]].tolist() == [20, 5]
+    assert df.loc[1, "convection_limit_height"] == 1500
+
+
 def test_read_particle_dat_of_an_empty_file_is_an_empty_table(tmp_path):
     dat = tmp_path / PARTICLE_FILE
     _write_particle_dat(dat, rows=[])
