@@ -11,7 +11,7 @@ import pytest
 from runtraj.execution import pool
 
 from ..fixtures.models import TOY
-from .test_worker import REPOSITORY
+from ..fixtures.platform import REPOSITORY
 
 #: A script that makes a project and runs it on two cpus, under one start method.
 _SCRIPT = """

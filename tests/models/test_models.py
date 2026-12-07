@@ -21,10 +21,10 @@ from runtraj.testing import check_model
 
 from ..fixtures.factories import make_met_config
 from ..fixtures.models import TOY, ToyConfig, ToyMet, ToyModel
+from ..fixtures.platform import REPOSITORY
 from ..fixtures.stages import COUNT
 
 #: The repository, whose ``tests`` package holds the toy model.
-REPOSITORY = Path(__file__).parents[2]
 
 GRID = {"xmin": -112, "xmax": -111, "ymin": 40, "ymax": 41, "xres": 0.1, "yres": 0.1}
 

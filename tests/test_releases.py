@@ -716,13 +716,6 @@ def test_release_from_dict_multipoint_round_trip():
 # ---------------------------------------------------------------------------
 
 
-def test_read_releases_missing_required_columns_raises(tmp_path):
-    csv = tmp_path / "releases.csv"
-    csv.write_text("time,latitude,longitude\n2023-01-01 12:00:00,40.77,-111.85\n")
-    with pytest.raises(ValueError, match="no altitude column"):
-        read_releases(csv)
-
-
 def test_read_releases_basic(tmp_path):
     csv = tmp_path / "releases.csv"
     csv.write_text(
@@ -1509,26 +1502,6 @@ def test_a_table_of_datetimes_with_a_missing_one_names_the_row():
         release_rows(frame)
 
 
-def test_read_releases_refuses_an_old_height_column_beside_altitude(tmp_path):
-    path = tmp_path / "releases.csv"
-    path.write_text(
-        "time,longitude,latitude,altitude,zagl\n2023-07-15 18:00,-111.8,40.7,10,500\n"
-    )
-    with pytest.raises(ValueError, match="'zagl'.*Rename it to 'altitude'"):
-        read_releases(path)
-
-
-def test_read_releases_refuses_a_release_listed_twice_with_other_labels(tmp_path):
-    path = tmp_path / "releases.csv"
-    path.write_text(
-        "time,longitude,latitude,altitude,site\n"
-        "2023-07-15 18:00,-111.848,40.766,10,WBB\n"
-        "2023-07-15 18:00,-111.848,40.766,10,UOU\n"
-    )
-    with pytest.raises(ValueError, match="different labels"):
-        read_releases(path)
-
-
 def test_read_releases_takes_a_release_listed_twice_with_the_same_labels(tmp_path):
     path = tmp_path / "releases.csv"
     row = "2023-07-15 18:00,-111.848,40.766,10,WBB\n"
@@ -1557,83 +1530,61 @@ def test_multipoint_release_refuses_points_that_are_not_a_list(points, message):
         MultiPointRelease(time="2023-07-15 18:00", **points)
 
 
-def test_read_releases_names_an_empty_file(tmp_path):
+@pytest.mark.parametrize(
+    ("text", "message"),
+    [
+        ("", "releases.csv is empty"),
+        (
+            "time,longitude,latitude,height\n2023-07-15 18:00,-111.8,40.7,10\n",
+            "no altitude column; its columns are.*'height'",
+        ),
+        (
+            "time,longitude,latitude,altitude,zagl\n"
+            "2023-07-15 18:00,-111.8,40.7,10,500\n",
+            "'zagl'.*Rename it to 'altitude'",
+        ),
+        (
+            "time,longitude,latitude,altitude\n"
+            "2023-07-15 18:00,-111.8,40.7,10\n"
+            "2023-07-15 18:00,-111.8,40.7,ten\n",
+            "row 1: altitude must be a number; got 'ten'",
+        ),
+        (
+            "time,longitude,latitude,altitude,site\n"
+            "2023-07-15 18:00,-111.848,40.766,10,WBB\n"
+            "2023-07-15 18:00,-111.848,40.766,10,UOU\n",
+            "different labels",
+        ),
+    ],
+    ids=[
+        "empty-file",
+        "missing-column",
+        "old-height-column",
+        "height-not-a-number",
+        "other-labels",
+    ],
+)
+def test_read_releases_refuses_a_file_and_says_why(tmp_path, text, message):
     path = tmp_path / "releases.csv"
-    path.write_text("")
-    with pytest.raises(ValueError, match="releases.csv is empty"):
+    path.write_text(text)
+    with pytest.raises(ValueError, match=message):
         read_releases(path)
 
 
-def test_read_releases_names_the_row_of_a_height_that_is_not_a_number(tmp_path):
+# The group column is read as text: typed by pandas, it is typed per chunk of a
+# large file, and "007" and "7" would be one number.
+
+
+def test_groups_that_read_as_the_same_number_stay_two_releases(tmp_path):
     path = tmp_path / "releases.csv"
     path.write_text(
-        "time,longitude,latitude,altitude\n"
-        "2023-07-15 18:00,-111.8,40.7,10\n"
-        "2023-07-15 18:00,-111.8,40.7,ten\n"
+        "group,time,longitude,latitude,altitude\n"
+        "007,2024-06-01 21:00:00,-111.9,40.7,4\n"
+        "007,2024-06-01 21:00:00,-111.8,40.7,4\n"
+        "7,2024-06-01 21:00:00,-111.7,40.6,4\n"
+        "7,2024-06-01 21:00:00,-111.6,40.6,4\n"
     )
-    with pytest.raises(ValueError, match="row 1: altitude must be a number; got 'ten'"):
-        read_releases(path)
 
+    recs = read_releases(path)
 
-def test_read_releases_names_a_missing_column_and_the_columns_it_has(tmp_path):
-    path = tmp_path / "releases.csv"
-    path.write_text("time,longitude,latitude,height\n2023-07-15 18:00,-111.8,40.7,10\n")
-    with pytest.raises(
-        ValueError, match="no altitude column; its columns are.*'height'"
-    ):
-        read_releases(path)
-
-
-# A release must not be split when its group rows straddle a pandas read chunk.
-
-
-def test_mixed_int_and_str_group_does_not_split_a_release(tmp_path):
-    # Enough rows that pandas' low_memory reader types the column in more than one chunk,
-    # with a numeric-id multipoint release sitting across the boundary and string ids after.
-    n_filler = 300_000
-    filler = pd.DataFrame(
-        {
-            "group": range(n_filler),
-            "time": "2024-06-01 20:00:00",
-            "longitude": -111.9,
-            "latitude": 40.7,
-            "altitude": 4.0,
-        }
-    )
-    # distinct locations per filler row (point releases need no uniqueness, but keep it sane)
-    filler["latitude"] = 40.0 + filler.index * 1e-6
-    lons = [-111.90 + 0.001 * i for i in range(38)]
-    multi = pd.DataFrame(
-        {
-            "group": 999_999_999,
-            "time": "2024-06-01 21:00:00",
-            "longitude": lons,
-            "latitude": 40.70,
-            "altitude": 4.0,
-        }
-    )
-    tail = pd.DataFrame(
-        {
-            "group": ["dwell_a", "dwell_b"],
-            "time": "2024-06-01 22:00:00",
-            "longitude": [-111.8, -111.7],
-            "latitude": [40.6, 40.5],
-            "altitude": 4.0,
-        }
-    )
-    # place the multipoint release so it straddles pandas' 2**18-row chunk
-    head, rest = filler.iloc[: 2**18 - 19], filler.iloc[2**18 - 19 :]
-    df = pd.concat([head, multi, rest, tail], ignore_index=True)
-    f = tmp_path / "releases.csv"
-    df.to_csv(f, index=False)
-
-    # sanity: the naive reader really does split it, so this test guards the fix
-    with pytest.warns(pd.errors.DtypeWarning, match="mixed types"):
-        naive = pd.read_csv(f)
-    assert naive.group.nunique() > df.group.astype(str).nunique()
-
-    recs = read_releases(f)
-    multis = [r for r in recs if isinstance(r, MultiPointRelease)]
-    assert len(multis) == 1
-    assert len(multis[0].coords()) == 38
-    assert len(recs) == df.group.astype(str).nunique()
+    assert [len(r.coords()) for r in recs] == [2, 2]

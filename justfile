@@ -48,7 +48,7 @@ test *args:
 
 # The integration tests on the runs recorded on HYSPLIT VERSION (tests/recorded/hysplit/): no HYSPLIT needed, only the test met files
 test-replay version *args:
-    uv run pytest tests -m integration -n auto --maxprocesses=8 --dist loadgroup --hysplit-replay "$@"
+    uv run pytest tests -m integration -n auto --maxprocesses=8 --dist worksteal --hysplit-replay "$@"
 
 # Make a HYSPLIT folder at DEST that replays the runs recorded on VERSION, and print its exec/ (put it first on PATH)
 replay-folder version dest:
@@ -61,7 +61,7 @@ test-real *versions:
     builds="$(uv run python tests/fixtures/replay.py builds "$@")"
     while read -r version build <&3; do
         echo "== HYSPLIT $version: $build"
-        PATH="$build/exec:$PATH" RUNTRAJ_HYSPLIT_VERSION="$version" uv run pytest tests -m integration -n auto --maxprocesses=8 --dist loadgroup
+        PATH="$build/exec:$PATH" RUNTRAJ_HYSPLIT_VERSION="$version" uv run pytest tests -m integration -n auto --maxprocesses=8 --dist worksteal
     done 3<<< "$builds"
 
 # Record the integration tests' runs, and for 5.4.2 the docs build's, on each build in hysplit-builds.toml (or the VERSIONS given), replacing tests/recorded/hysplit/<version>/
@@ -74,7 +74,7 @@ record *versions:
         echo "== recording HYSPLIT $version: $build"
         cases="tests/recorded/hysplit/$version"
         rm -rf "$cases"
-        uv run pytest tests -m integration -n auto --maxprocesses=8 --dist loadgroup \
+        uv run pytest tests -m integration -n auto --maxprocesses=8 --dist worksteal \
             --hysplit-record "$build" --hysplit-cases "$cases"
         if [ "$version" = "{{docs_version}}" ]; then
             # The docs build replays this version in CI: its runs join the tests' cases.
