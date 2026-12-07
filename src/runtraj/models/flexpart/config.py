@@ -54,7 +54,9 @@ class FlexpartConfig(TransportConfig):
             "Your FLEXPART 11 checkout: runtraj runs ``src/FLEXPART`` (built "
             "with ``make eta=no``) or ``src/FLEXPART_ETA`` (``make eta=yes``), "
             "and links the land-use and species files FLEXPART reads from "
-            "``options/``. Needed to run; a stored run's settings leave it out."
+            "``options/``. Needed to run; a stored run's settings leave it out. In "
+            "a project, a relative path starts from the project directory; "
+            "``~`` and ``$VARIABLES`` are expanded."
         ),
     )
     eta: bool = Field(

@@ -18,7 +18,12 @@ from runtraj.models.hysplit import HysplitMetConfig
 from runtraj.output import Output
 from runtraj.releases import PointRelease
 
-from .fixtures.factories import make_met_config, make_project, make_release
+from .fixtures.factories import (
+    make_hysplit_dir,
+    make_met_config,
+    make_project,
+    make_release,
+)
 from .fixtures.output import fake_particles
 from .fixtures.platform import not_on_windows
 
@@ -1054,6 +1059,32 @@ def test_relative_paths_start_from_the_project_not_the_working_directory(
     assert project.output == Output((tmp_path / "real_output").resolve())
     # A simulation finds relative file names in its settings from the project.
     assert project.simulation(point_release.id, "local").directory == project.directory
+
+
+def test_a_model_directory_starts_from_the_project_like_a_met_directory(
+    tmp_path, monkeypatch, point_release
+):
+    home = tmp_path / "home"
+    monkeypatch.setenv("HOME", str(home))
+    monkeypatch.setenv("USERPROFILE", str(home))  # Windows reads this one
+    make_hysplit_dir(tmp_path / "proj" / "hysplit")
+    make_hysplit_dir(home / "hysplit")
+    Project.init(
+        tmp_path / "proj",
+        releases=[point_release],
+        mets={"hrrr": "met"},
+        models={"hysplit": {"directory": "hysplit", "n_hours": -24}},
+        variants={"here": {}, "home": {"directory": "~/hysplit"}},
+    )
+    elsewhere = tmp_path / "elsewhere"
+    elsewhere.mkdir()
+    monkeypatch.chdir(elsewhere)
+
+    project = Project(tmp_path / "proj")
+
+    here, away = project.variants["here"], project.variants["home"]
+    assert here.transport.directory == project.directory / "hysplit"
+    assert away.transport.directory == (home / "hysplit").resolve()
 
 
 def test_init_refuses_a_variant_with_bad_settings_and_writes_nothing(tmp_path):
