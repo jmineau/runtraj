@@ -84,9 +84,8 @@ class FlexpartModel(TransportModel[FlexpartConfig]):
         Raises
         ------
         ProgramNotFoundError
-            If the checkout has no such executable.
-        ValueError
-            If ``config.directory`` is not set.
+            If ``config.directory`` is not set, or the checkout has no such
+            executable.
         """
         path = config.executable
         if not path.is_file():
