@@ -78,10 +78,9 @@ model's folder as ``directory=``: HYSPLIT's, as here, or a FLEXPART checkout.
 
 .. note::
 
-   HYSPLIT 5.0.x never seeds the random numbers of a column release or of
-   an ``ichem: 5`` run, so on it those runs differ every time, whatever
-   ``seed`` is. Use HYSPLIT 5.1.0 or later when you need to repeat them
-   (:ref:`hysplit-versions`).
+   What a run does differs a little between HYSPLIT versions; read
+   :ref:`hysplit-versions` before you choose one. On 5.0.x, for one,
+   some runs cannot be repeated.
 
 ``runtraj check`` says when a project can find no ``hycs_std``, or one that
 cannot run. :doc:`../guides/hysplit_build` has more on choosing a download
