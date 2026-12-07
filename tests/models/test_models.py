@@ -380,6 +380,20 @@ def test_get_model_refuses_a_model_without_run():
         models.get_model("tests.models.test_models._NoRun")
 
 
+class _PhysicsConfig(ToyConfig):
+    model: str = "physics-a"  # the run settings' own key
+
+
+class _Physics(ToyModel):
+    name = "physics"
+    config_class = _PhysicsConfig
+
+
+def test_get_model_refuses_a_config_with_a_field_the_run_settings_use():
+    with pytest.raises(ValueError, match=r"may not have a field named \['model'\]"):
+        models.get_model("tests.models.test_models._Physics")
+
+
 def test_check_model_reports_a_name_spelled_almost_like_a_hook():
     class Typo(ToyModel):
         def release_row(self, particles, release):
