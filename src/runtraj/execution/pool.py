@@ -22,13 +22,13 @@ from typing import TYPE_CHECKING
 
 import pandas as pd
 
+from runtraj._process import stop_once
 from runtraj.exceptions import WorkerDiedError
 from runtraj.execution.config import ExecutionConfig
+from runtraj.execution.worker import run_release
 
 if TYPE_CHECKING:
     from runtraj.project import Project
-
-from runtraj.execution.worker import _stop_once, run_release
 
 logger = logging.getLogger(__name__)
 
@@ -253,7 +253,7 @@ def _run_in_pool(
     waiting = enumerate(release_ids)
     running: dict[Future[tuple[int, list[str]]], int] = {}  # each one's index
     done = 0
-    with _stop_once((signal.SIGTERM,)):
+    with stop_once((signal.SIGTERM,)):
         try:
             while True:
                 while len(running) < execution.cpus:
@@ -353,7 +353,7 @@ def run_releases(
     total = len(release_ids)
 
     if execution.cpus <= 1:
-        with _stop_once((signal.SIGTERM,)):
+        with stop_once((signal.SIGTERM,)):
             for i, release_id in enumerate(release_ids, 1):
                 try:
                     problems = run_release(

@@ -80,7 +80,7 @@ src/runtraj/
   sampling/       field (sample_field), met (sample_met), mixed_layer (calc_pbl_height)
   meteorology.py, spatial.py, visualization.py, exceptions.py, _paths.py
   _transient.py   whether a retry may get past an error (exit 3 against 4)
-  _process.py     a model's program in a session of its own, stopped and watched
+  _process.py     a model's program in a session of its own, stopped and watched; `stop_once`, the first stop signal as KeyboardInterrupt
 ```
 
 **A run** happens where `execution.backend` says: in this process, or as tasks

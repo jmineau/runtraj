@@ -42,6 +42,7 @@ from pydantic import ValidationError
 from typer.core import TyperGroup
 
 from runtraj._paths import is_url
+from runtraj._process import stop_once
 from runtraj._transient import is_transient
 from runtraj.config import read_yaml
 from runtraj.exceptions import MissingClassError, SchedulerError, WorkerDiedError
@@ -60,7 +61,6 @@ from runtraj.execution.runner import (
     pending,
     resolve_compute_root,
 )
-from runtraj.execution.worker import _stop_once
 from runtraj.project import STATES, Project
 
 #: Exit codes. 2 is also Click's own for an unknown option or command, so a
@@ -529,7 +529,7 @@ def fetch(
     count = len(opened.releases) if release_ids is None else len(release_ids)
     typer.echo(f"Project: {opened.directory}  releases={count}")
     try:
-        with _stop_once():
+        with stop_once():
             files = opened.fetch(sel, skip_existing=not no_skip)
     except (ImportError, ValueError) as error:
         _fail(str(error))
@@ -585,7 +585,7 @@ def run(
     other, which a retry would repeat.
     """
     # From the start: a task stopped while it opens the project exits 3, and is requeued.
-    with _stop_once():
+    with stop_once():
         release_ids, rows = (
             (None, None) if releases is None else _read_releases(releases)
         )
@@ -784,7 +784,7 @@ def tick(
     exit codes are runtraj run's. A bucket that cannot be read exits with 3.
     """
     # From the start: a task stopped while it opens the project exits 3, and is requeued.
-    with _stop_once():
+    with stop_once():
         try:
             moment = schedules.check_now(now)
         except ValueError as error:
