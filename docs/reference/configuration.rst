@@ -69,6 +69,8 @@ The blocks, and where the results go.
 .. config-model:: runtraj.config.ProjectConfig
    :declared-only:
 
+.. _config-hysplit:
+
 HYSPLIT
 ~~~~~~~
 
@@ -110,6 +112,8 @@ class's import path as ``class``, then that model's own settings:
 
 With two or more models, each variant names its own with ``model``. A model
 has one block: a second set of settings for it is a second variant.
+
+.. _config-flexpart:
 
 FLEXPART
 ~~~~~~~~
