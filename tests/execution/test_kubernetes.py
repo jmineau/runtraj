@@ -680,19 +680,28 @@ def test_tasks_that_share_the_inputs_fetch_one_at_a_time(
     assert not (project.directory / ".fetch.lock").exists()
 
 
-@pytest.mark.parametrize("fails", ["missing", "transient"])
-def test_a_fetch_that_missed_files_leaves_no_note_so_the_next_task_tries_again(
-    tmp_path, fetches, monkeypatch, fails
+def test_a_fetch_the_archive_cannot_finish_leaves_a_note_so_the_next_task_lists_nothing(
+    tmp_path, fetches
 ):
-    if fails == "missing":
-        fetches.missing = "no file for 2023-01-01 12:00"
-    else:
+    fetches.missing = "no file for 2023-01-01 12:00"
+    project = _project(tmp_path, 2)
+    where = str(project.directory)
 
-        def stopped(project, unrun):
-            fetches.calls.append(len(unrun))
-            raise ConnectionResetError("connection reset")
+    runner.fetch_shared(Project(where), where)
+    runner.fetch_shared(Project(where), where)
 
-        monkeypatch.setattr(runner, "fetch_project", stopped)
+    assert fetches.calls == [2]
+    assert (project.directory / FETCH_DONE).exists()
+
+
+def test_a_fetch_a_retry_may_finish_leaves_no_note_so_the_next_task_tries_again(
+    tmp_path, fetches, monkeypatch
+):
+    def stopped(project, unrun):
+        fetches.calls.append(len(unrun))
+        raise ConnectionResetError("connection reset")
+
+    monkeypatch.setattr(runner, "fetch_project", stopped)
     project = _project(tmp_path, 2)
     where = str(project.directory)
 
