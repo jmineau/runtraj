@@ -43,12 +43,12 @@ def test_get_model_names_the_models_it_knows():
 def test_hysplit_model_build_is_the_hycs_std_on_path_or_in_directory(tmp_path):
     import hashlib
 
-    from runtraj.models.hysplit import find_hycs_std
+    from runtraj.models.hysplit import find_program
 
     from ..fixtures.factories import make_hysplit_dir, program_path
 
     model = HysplitModel()
-    on_path = find_hycs_std()
+    on_path = find_program("hycs_std")
     assert model.sha256(HysplitConfig(n_hours=-1)) == (
         hashlib.sha256(on_path.read_bytes()).hexdigest()
     )
