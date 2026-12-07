@@ -501,8 +501,9 @@ class ProjectConfig(BaseModel):
         Parameters
         ----------
         directory : str or Path, optional
-            Where a relative geometry file or met directory starts: the
-            project directory. Without it, the working directory.
+            Where a relative geometry file, met directory or transport model
+            directory starts: the project directory. Without it, the working
+            directory.
 
         Raises
         ------
@@ -522,6 +523,7 @@ class ProjectConfig(BaseModel):
                 declared.transport,
                 f"Variant {group!r} ({declared.model})",
             )
+            transport = _located(transport, start)
             made = model_result(get_model(declared.model), transport)
             unread = {name: self._stages[name].stage.result for name in declared.stages}
             unread = {name: r for name, r in unread.items() if r != made}
@@ -894,19 +896,19 @@ def _model_name(group: str, spec: dict[str, Any], models: dict[str, Any]) -> str
     return name
 
 
-def _located(met: Any, directory: str | Path | None) -> Any:
+def _located(config: Any, directory: str | Path | None) -> Any:
     """
-    Return *met* with its ``directory`` and ``subgrid_dir`` absolute, when it has them.
+    Return the met or transport *config* with each of its path fields absolute.
 
     A relative path starts from *directory*, or the working directory, and
     ``~`` and ``$VARIABLES`` are expanded.
     """
     paths = {
         field: absolute(value, directory)
-        for field in ("directory", "subgrid_dir")
-        if (value := getattr(met, field, None)) is not None
+        for field in type(config).model_fields
+        if isinstance(value := getattr(config, field), Path)
     }
-    return met.model_copy(update=paths)
+    return config.model_copy(update=paths)
 
 
 def _check_keys(
