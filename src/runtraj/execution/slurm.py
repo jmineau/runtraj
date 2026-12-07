@@ -307,12 +307,13 @@ def submit_array(
     submitted before the array, which waits for it, and cancelled if
     ``sbatch`` refuses the array.
     """
-    folder = write_submission(project, pending, execution, "slurm")
+    # Before the folder, so a refusal leaves none behind.
     n_tasks = array_size(
         execution.slurm,
         len(pending),
         max_array_size(execution.slurm.options.get("clusters")),
     )
+    folder = write_submission(project, pending, execution, "slurm")
     script = folder / "job.sh"
     script.write_text(
         job_script(

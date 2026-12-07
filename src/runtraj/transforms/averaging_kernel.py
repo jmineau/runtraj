@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import functools
 import os
-import re
 from collections.abc import Iterable, Sequence
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal, Self
@@ -24,6 +23,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 if TYPE_CHECKING:
     from runtraj.releases import Release
 
+from runtraj._paths import TABLE_NAME, table_file
 from runtraj.transforms._common import per_simulation, release_coordinate, weigh
 
 
@@ -241,8 +241,8 @@ class AveragingKernel(BaseModel):
         """Return the kernels of ``table`` by release id; a relative path starts from *directory*."""
         assert self.table is not None
         path = self.table
-        if re.fullmatch(r"[A-Za-z0-9_-]+", path):  # a project table's name
-            path = f"tables/{path}.parquet"
+        if TABLE_NAME.fullmatch(path):  # a project table's name
+            path = table_file(path)
         if directory is not None and not Path(path).is_absolute():
             path = str(Path(directory) / path)
         return _read_kernel_table(path, os.stat(path).st_mtime)

@@ -144,6 +144,34 @@ for _tag in ("tag:yaml.org,2002:int", "tag:yaml.org,2002:float"):
     )
 
 
+def read_yaml(path: str | Path) -> dict:
+    """
+    Return the mapping in the YAML file *path*, empty for an empty file.
+
+    Raises
+    ------
+    ValueError
+        If the file is not valid YAML, or writes one key twice in a section
+        (YAML would keep the last value).
+    OSError
+        If the file cannot be read.
+    """
+    path = Path(path)
+    try:
+        with path.open(encoding="utf-8") as f:
+            return yaml.load(f, Loader=_UniqueKeyLoader) or {}
+    except yaml.YAMLError as error:
+        # PyYAML's own message spans several lines; keep where and what.
+        mark = getattr(error, "problem_mark", None)
+        where = (
+            ""
+            if mark is None
+            else f" at line {mark.line + 1}, column {mark.column + 1}"
+        )
+        problem = getattr(error, "problem", None) or error
+        raise ValueError(f"{path.name} is not valid YAML{where}: {problem}.") from None
+
+
 class ProjectConfig(BaseModel):
     """
     A project's configuration, as read from ``config.yaml``.
@@ -619,23 +647,7 @@ class ProjectConfig(BaseModel):
             If the file is not valid YAML, writes one key twice in a section
             (YAML would keep the last value), or holds a wrong setting.
         """
-        path = Path(path)
-        try:
-            with path.open(encoding="utf-8") as f:
-                raw: dict = yaml.load(f, Loader=_UniqueKeyLoader) or {}
-        except yaml.YAMLError as error:
-            # PyYAML's own message spans several lines; keep where and what.
-            mark = getattr(error, "problem_mark", None)
-            where = (
-                ""
-                if mark is None
-                else f" at line {mark.line + 1}, column {mark.column + 1}"
-            )
-            problem = getattr(error, "problem", None) or error
-            raise ValueError(
-                f"{path.name} is not valid YAML{where}: {problem}."
-            ) from None
-        return cls.model_validate(raw)
+        return cls.model_validate(read_yaml(path))
 
 
 def _model_blocks(

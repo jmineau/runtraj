@@ -211,6 +211,19 @@ def test_more_tasks_than_the_cluster_allows_are_refused():
         array_size(SlurmConfig(n_tasks=2000), 10_000, limit=1000)
 
 
+def test_a_refused_array_leaves_no_submission_folder(commands, tmp_path, monkeypatch):
+    monkeypatch.setattr(slurm, "max_array_size", lambda cluster=None: 2)
+    project = _hourly_project(tmp_path, 4)
+    execution = ExecutionConfig(
+        backend="slurm",
+        slurm={"n_workers": 1, "time": "01:00:00", "n_tasks": 3},
+    )
+    with pytest.raises(ValueError, match=r"execution\.slurm\.n_tasks is 3"):
+        runner.submit(project, execution=execution)
+    assert not (project.directory / "_slurm").exists()
+    assert commands.ran == []
+
+
 def test_the_array_limit_is_the_cluster_s_max_array_size(commands):
     commands.answers["scontrol"] = [
         _out(

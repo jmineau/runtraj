@@ -627,6 +627,23 @@ def test_run_with_a_wrong_command_line_exits_2_and_runs_nothing(
     assert transport_runs.ran == []
 
 
+def test_run_with_an_execution_file_that_repeats_a_key_exits_2(
+    tmp_path, transport_runs, monkeypatch
+):
+    project = _project(tmp_path)
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "execution.yaml").write_text("local:\n  cpus: 1\n  cpus: 2\n")
+
+    result = _run(project, "--execution", "execution.yaml")
+
+    assert result.exit_code == 2
+    assert (
+        "cannot read execution.yaml: execution.yaml is not valid YAML" in result.output
+    )
+    assert "'cpus' is written twice" in result.output
+    assert transport_runs.ran == []
+
+
 def test_run_of_a_release_the_project_does_not_have_exits_2(tmp_path, transport_runs):
     project = _project(tmp_path)
     ids = tmp_path / "ids.txt"

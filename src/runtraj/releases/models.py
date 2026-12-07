@@ -20,7 +20,6 @@ from typing import (
     Any,
     Literal,
     TypeAlias,
-    cast,
 )
 
 import numpy as np
@@ -143,7 +142,7 @@ def parse_time(time: TimeLike) -> dt.datetime:
         parsed = parsed.tz_convert("UTC").tz_localize(None)
     # releases.csv and the release id hold whole seconds, so the time does too.
     parsed = parsed.floor("s")
-    return cast(dt.datetime, parsed.to_pydatetime()).replace(tzinfo=None)
+    return parsed.to_pydatetime().replace(tzinfo=None)
 
 
 def parse_release_id(release_id: str) -> tuple[dt.datetime, str]:
@@ -353,9 +352,8 @@ class Release(BaseModel):
         raise NotImplementedError
 
     def __eq__(self, other: object) -> bool:
-        if type(self) is not type(other):
+        if not isinstance(other, Release) or type(self) is not type(other):
             return False
-        other = cast(Release, other)
         return (
             self.time == other.time
             and self.altitude_ref == other.altitude_ref
