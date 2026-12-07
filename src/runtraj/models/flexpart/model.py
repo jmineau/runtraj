@@ -21,7 +21,7 @@ from runtraj.particles.table import column_release_rows
 from runtraj.releases import ColumnRelease, MultiPointRelease
 
 from .config import FlexpartConfig, FlexpartMetConfig, flexpart_version
-from .inputs import split, write_inputs
+from .inputs import DATA_FILES, SPECIES_FILE, split, write_inputs
 from .met import catalog, files_for
 from .output import PARTICLE_COLUMNS, read_partoutput
 
@@ -94,6 +94,29 @@ class FlexpartModel(TransportModel[FlexpartConfig]):
                 f"src/ with make eta={'yes' if config.eta else 'no'}."
             )
         return hashlib.sha256(path.read_bytes()).hexdigest()
+
+    def data_files(self, config: FlexpartConfig) -> dict[str, str]:
+        """
+        Return the SHA-256 of each data file a run reads from the checkout's ``options/``, by name.
+
+        The land-use and surface tables, and the species file: the particles
+        change with them, so a changed file makes a new settings folder.
+
+        Raises
+        ------
+        ProgramNotFoundError
+            If the checkout lacks one of them, or ``config.directory`` is not set.
+        """
+        options = config.checkout / "options"
+        paths = {name: options / name for name in DATA_FILES}
+        paths[SPECIES_FILE] = options / "SPECIES" / SPECIES_FILE
+        for path in paths.values():
+            if not path.is_file():
+                raise ProgramNotFoundError(f"The FLEXPART checkout has no {path}.")
+        return {
+            name: hashlib.sha256(path.read_bytes()).hexdigest()
+            for name, path in paths.items()
+        }
 
     def version(self, config: FlexpartConfig) -> str | None:
         """Return the version of the checkout in ``config.directory``, recorded but not hashed; ``None`` when it has none."""
