@@ -8,11 +8,8 @@ FLEXPART 11 as a transport model.
 run made outside runtraj.
 """
 
-from runtraj.models.flexpart.config import (
-    FlexpartConfig,
-    FlexpartMetConfig,
-    flexpart_version,
-)
+from runtraj.models.flexpart.config import FlexpartConfig, flexpart_version
+from runtraj.models.flexpart.met import FlexpartMetConfig
 from runtraj.models.flexpart.model import FlexpartModel
 from runtraj.models.flexpart.output import PARTICLE_COLUMNS, read_partoutput
 
