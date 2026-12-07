@@ -529,7 +529,7 @@ class SlurmBackend(Backend):
 
     ``runtraj run`` waits for the array with ``sacct`` (:func:`wait`), and
     when some simulations look unfinished after it ends, lists their
-    results once more :data:`runtraj.execution.arrays.RELIST_SECONDS`
+    results once more ``RELIST_SECONDS``
     later, since a network filesystem can show this node new files late.
     """
 

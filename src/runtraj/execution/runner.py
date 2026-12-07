@@ -179,7 +179,7 @@ def _to_fetch(
     Return the simulations of *release_ids* whose met files are got once before they run, or ``None``.
 
     ``None`` when the backend's ``fetch`` is off, when no met of theirs
-    downloads (:func:`runtraj.fetch.downloads`), or when none of them runs
+    downloads (``downloads``), or when none of them runs
     its transport model: those whose particles are missing, or every one
     when not *skip_existing*, since such a run makes the particles again.
     The output is listed only when a met downloads.
@@ -236,7 +236,7 @@ def fetch_shared(project: Project, location: str) -> None:
     For the tasks of one Job, such as pods that share a met directory on a
     volume (``runtraj run --task I/N --fetch``, which ``runtraj submit``
     gives each pod with ``execution.kubernetes.fetch``). Each holds the
-    lock :data:`FETCH_LOCK` at *location* while it fetches
+    lock ``FETCH_LOCK`` at *location* while it fetches
     (:func:`runtraj.execution.inputs.lock`), so the first downloads the
     files and the others, waiting their turn, find them and download
     nothing. A task that got every file writes
@@ -306,7 +306,7 @@ def run(
     so the workers do not download the same file at once. With
     ``backend: slurm`` they are submitted as one job array (:func:`submit`)
     and this waits for it. When some simulations look unfinished after the
-    job ends, their results are listed once more :data:`~runtraj.execution.arrays.RELIST_SECONDS`
+    job ends, their results are listed once more ``RELIST_SECONDS``
     later, since a network filesystem can show this node new files late.
     Another backend runs them as its :meth:`~runtraj.execution.Backend.run`
     does, and one that runtraj does not wait for (``kubernetes``) is refused.
@@ -573,13 +573,10 @@ def submit(
 
 
 __all__ = [
-    "FETCH_LOCK",
     "LocalBackend",
-    "NOTHING_TO_SUBMIT",
     "fetch_shared",
     "resolve_compute_root",
     "run",
-    "run_here",
     "submit",
     "task_share",
 ]

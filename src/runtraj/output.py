@@ -95,7 +95,7 @@ from runtraj.identity import (
 )
 from runtraj.particles.table import OLD_FILE, float64_schema
 from runtraj.releases import Release, parse_release_id
-from runtraj.results import RESULT_TYPES, result_type, write_result
+from runtraj.results import RESULT_TYPES, result_type
 from runtraj.stages import get_stage
 
 if TYPE_CHECKING:
@@ -1194,12 +1194,11 @@ class Output:
             If *result* is not one of the type, or holds nothing: its file
             makes the simulation complete.
         """
-        made = variant.result
-        result_type(made).check(result)
-        folder = self._made(made, made, variant, realization)
-        return write_result(
-            made,
-            _release_file(folder, str(release.id), result_type(made).suffix),
+        made = result_type(variant.result)
+        made.check(result)
+        folder = self._made(made.name, made.name, variant, realization)
+        return made.write(
+            _release_file(folder, str(release.id), made.suffix),
             result,
             release,
             variant.run_settings,

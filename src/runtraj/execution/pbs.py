@@ -245,7 +245,7 @@ class PbsBackend(Backend):
 
     ``runtraj run`` waits for the array with ``qstat`` (:func:`wait`) and
     then lists the results, once more a minute later when some look
-    unfinished (:func:`runtraj.execution.arrays.status_after_job`).
+    unfinished (``status_after_job``).
     """
 
     name = "pbs"
