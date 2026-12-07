@@ -610,9 +610,12 @@ class HysplitConfig(TransportConfig):
         None,
         description=(
             "Random seed for a reproducible run. Different seeds give "
-            "different runs. Requires ``krand: 2``. HYSPLIT 5.1.0 "
-            "ignores the seed under ``krand`` 4 and 10 to 13, and under 1 uses "
-            "it only for the initial turbulent velocity. HYSPLIT 5.0.x never seeds "
+            "different runs. Requires ``krand: 2`` or ``krand: 4``. HYSPLIT 5.4.2 "
+            "and earlier ignore the seed under ``krand: 4``, which seeds each "
+            "run from the clock (the development branch, the coming 5.5, "
+            "reseeds from it, outside ``ichem: 8``); they ignore it under "
+            "``krand`` 10 to 13 too, and under 1 use it only for the initial "
+            "turbulent velocity. HYSPLIT 5.0.x never seeds "
             "the random numbers of a column release or an ``ichem: 5`` run, so "
             "the seed does not reach them there. Must be 0 or more: "
             "runtraj writes it to ``SETUP.CFG`` as ``-(seed + 1)``, because "
@@ -1289,7 +1292,7 @@ class HysplitConfig(TransportConfig):
 
     @model_validator(mode="after")
     def _validate_seed(self) -> Self:
-        """Require a seed of 0 or more, and ``krand=2``, when a seed is set."""
+        """Require a seed of 0 or more, and ``krand`` 2 or 4, when a seed is set."""
         if self.seed is not None and self.seed < 0:
             raise ValueError(
                 f"seed={self.seed} must be 0 or more: runtraj writes the seed "
@@ -1298,11 +1301,11 @@ class HysplitConfig(TransportConfig):
                 "same run, and the realizations of a negative seed would "
                 "repeat one another. Use a seed of 0 or more."
             )
-        if self.seed is not None and self.krand != 2:
+        if self.seed is not None and self.krand not in (2, 4):
             got = "krand unset" if self.krand is None else f"krand={self.krand}"
             raise ValueError(
-                f"seed={self.seed} requires krand=2 (got {got}): the "
-                "hycs_std of HYSPLIT 5.1.0 discards the namelist seed under krand=4 and "
+                f"seed={self.seed} requires krand=2 or krand=4 (got {got}): the "
+                "hycs_std of HYSPLIT 5.1.0 discards the namelist seed under krand "
                 "10-13 and uses it only for the initial turbulent velocity under "
                 "krand=1. Set krand=2, or drop the seed."
             )

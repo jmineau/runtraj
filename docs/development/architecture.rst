@@ -248,10 +248,11 @@ The HYSPLIT seed
 HYSPLIT sets its generator state to ``-1 + SEED``, and under ``krand: 2``
 its generator (``ran1``) re-initializes only from a negative state and
 gives every state of -1 or more one stream, so a positive ``SEED`` would do
-nothing. ``krand: 4`` discards the seed (a clock draw with about 5000
-values), and ``krand: 1`` uses it only for the initial turbulent velocity,
-so ``seed`` requires ``krand: 2``. ``krand`` is held to HYSPLIT's
-documented modes because any other value silently breaks the turbulence
+nothing. ``krand: 4`` is a clock draw with about 5000 values that HYSPLIT
+5.4.2 and earlier do not seed (the development branch does), so a seed
+under it is recorded and has no effect there; ``krand: 1`` uses it only for
+the initial turbulent velocity, so ``seed`` requires ``krand: 2`` or ``4``. ``krand`` is held to
+HYSPLIT's documented modes because any other value silently breaks the turbulence
 draws. Realization ``k`` of an ensemble runs with ``seed + k``
 (:meth:`Variant.transport_for <runtraj.variant.Variant.transport_for>`), so
 realization 0 shares the seed of the single run.
