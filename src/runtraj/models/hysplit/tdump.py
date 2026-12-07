@@ -117,8 +117,7 @@ def read_tdump(path: str | Path) -> pd.DataFrame:
             "day": raw[4],
             "hour": raw[5],
             "minute": raw[6],
-        },
-        utc=True,
+        }
     )
     table = pd.DataFrame({"trajectory": raw[0].astype("int32"), "time": time})
     start = table.groupby("trajectory")["time"].transform("first")

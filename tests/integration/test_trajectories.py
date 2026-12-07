@@ -76,7 +76,7 @@ def test_a_project_runs_a_trajectory_variant_beside_a_particles_one(tmp_path, me
     assert sim.result_path.parent.parent.parent.name == "trajectories"
     table = sim.trajectories
     assert table["age"].tolist() == [0, 3600, 7200, 10800]
-    assert table["time"].iloc[0] == pd.Timestamp(release.time, tz="UTC")
+    assert table["time"].iloc[0] == pd.Timestamp(release.time)
     assert (table["lon"].iloc[0], table["lat"].iloc[0], table["zagl"].iloc[0]) == (
         -112.0,
         40.5,
