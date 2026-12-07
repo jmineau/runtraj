@@ -132,6 +132,7 @@ exclude_also = [
 
 [tool.importlinter]
 root_package = "runtraj"
+include_external_packages = true  # so a contract can name a third-party package
 # An import used only for type hints is not a dependency at run time.
 exclude_type_checking_imports = true
 
@@ -216,6 +217,13 @@ forbidden_modules = [
     "runtraj.simulation",
     "runtraj.models.*",
 ]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "The package does not import its test framework"
+type = "forbidden"
+source_modules = ["runtraj"]
+forbidden_modules = ["pytest"]
 allow_indirect_imports = true
 
 [tool.pyrefly]
@@ -319,6 +327,5 @@ required-version = ">=0.12"
 # so `__version__` follows new commits and tags.
 cache-keys = [
     { file = "pyproject.toml" },
-    { file = "setup.py" },
     { git = { commit = true, tags = true } },
 ]
