@@ -59,7 +59,7 @@ run uses, from the ``bdyfiles/`` folder of ``directory`` or beside the
    runtraj.models.hysplit.find_hycs_std
    runtraj.models.hysplit.find_program
    runtraj.models.hysplit.data_tables
-   runtraj.models.hysplit.model.hysplit_version
+   runtraj.models.hysplit.build.hysplit_version
 
 .. _hysplit-versions:
 
