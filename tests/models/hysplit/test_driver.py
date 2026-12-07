@@ -1464,7 +1464,7 @@ def test_without_directory_or_hycs_std_on_path_says_what_to_set(
 ):
     """HYSPLIT is not included: the message names both places to put it."""
     monkeypatch.setenv("PATH", str(tmp_path))
-    with pytest.raises(ProgramNotFoundError, match="directory.*PATH"):
+    with pytest.raises(ProgramNotFoundError, match="directory=.*PATH"):
         _inputs(tmp_path, point_release)
 
 

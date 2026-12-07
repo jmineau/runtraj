@@ -90,6 +90,7 @@ follows them through the meteorology:
        numpar=100,      # number of particles to release
        krand=2,         # the random numbers a seed can fix
        seed=42,         # same seed, same particles
+       # directory="/path/to/hysplit",  # the folder you unpacked, unless hycs_std is on PATH
    )
 
 ``n_hours``
@@ -106,6 +107,10 @@ follows them through the meteorology:
    HYSPLIT draws random numbers for the turbulence that moves each particle.
    ``krand=2`` with a ``seed`` makes the draws the same on every run, so your
    particles match the ones on this page.
+
+``directory``
+   Where you unpacked HYSPLIT (:ref:`get-hysplit`). Leave it out when
+   ``hycs_std`` is on ``PATH``.
 
 Every other HYSPLIT setting takes HYSPLIT's own default.
 :doc:`../guides/hysplit_users` lists the settings and where each goes in

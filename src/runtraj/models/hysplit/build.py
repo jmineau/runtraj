@@ -134,7 +134,7 @@ def find_program(name: str, directory: str | Path | None = None) -> Path:
         raise ProgramNotFoundError(
             f"No {name} on PATH. runtraj does not include HYSPLIT: get "
             "it from NOAA ARL (https://www.ready.noaa.gov/HYSPLIT.php), then set directory (under "
-            "models: hysplit: in config.yaml) to the HYSPLIT folder, or put the "
+            "models: hysplit: in config.yaml, or directory= in Python) to the HYSPLIT folder, or put the "
             f"folder that holds an executable {name} on PATH."
         )
     return Path(found)

@@ -39,7 +39,7 @@ met files, and runs and downloads nothing:
    Variants: hrrr (met hrrr, particles only), hrrr-zi08 (met hrrr, particles only)
 
    check       variant          release                          message
-   model       hrrr, hrrr-zi08                                   No hycs_std on PATH. runtraj does not include HYSPLIT: get it (the installation guide says where), then set directory (under models: hysplit: in config.yaml) to the HYSPLIT folder, or put the folder that holds an executable hycs_std on PATH.
+   model       hrrr, hrrr-zi08                                   No hycs_std on PATH. runtraj does not include HYSPLIT: get it (the installation guide says where), then set directory (under models: hysplit: in config.yaml, or directory= in Python) to the HYSPLIT folder, or put the folder that holds an executable hycs_std on PATH.
    met_files   hrrr, hrrr-zi08  202101140200_-111.848_40.766_10  no met file for 2021-01-13 02:00 to 2021-01-14 02:00
    met_domain  hrrr, hrrr-zi08  202101150800_-115.5_40.766_10    longitude -115.5 and latitude 40.766 are outside the met's domain, the grid of /data/arl/hrrr/20210114_06-11_hrrr.crop_-114.00_39.00_-110.00_42.00: HYSPLIT cannot start particles there.
 
