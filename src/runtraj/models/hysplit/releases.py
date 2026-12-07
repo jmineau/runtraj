@@ -25,6 +25,7 @@ from runtraj.particles.table import (
     _closest_points_m,
     _height,
     column_release_rows,
+    needs_height_to_match,
 )
 from runtraj.releases import ColumnRelease, MultiPointRelease, Release
 
@@ -173,10 +174,11 @@ def release_rows(
     because that row's height is not exactly where the particle started
     (HYSPLIT scales it by the terrain a minute downwind of the source).
     A multipoint release's particles are matched to a point from their first
-    row: by height when every point has its own altitude, since height
-    drifts about 30 times less than horizontal position over the first
-    step, and otherwise by position, with a warning when the points are too
-    close for that.
+    row: by height when every point has its own altitude and two points are
+    too close for position to tell them apart (``needs_height_to_match``),
+    since height drifts about 30 times less than horizontal position over
+    the first step, and otherwise by position, with a warning when the
+    points are too close for that.
     """
     if isinstance(release, ColumnRelease):
         # A column's particle numbers run to the highest in *particles*, even
@@ -299,7 +301,11 @@ def _multipoint_rows(p: pd.DataFrame, release: MultiPointRelease) -> pd.DataFram
     has_t0 = bool((first["_age"] == 0).all())
     height = _height(first, release)
 
-    if not has_t0 and not np.isnan(height).any() and len(np.unique(alts)) == len(alts):
+    if (
+        not has_t0
+        and not np.isnan(height).any()
+        and needs_height_to_match(lons, lats, alts)
+    ):
         nearest = np.argmin(np.abs(np.asarray(height)[:, None] - alts[None, :]), axis=1)
     else:
         xy = first[["lon", "lat"]].to_numpy(dtype=float)
