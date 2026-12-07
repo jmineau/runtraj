@@ -101,7 +101,7 @@ How runtraj tracks finished work
 file exists, and so does the file of every stage its variant uses.
 :func:`runtraj.output.completed` is the one rule, read from folder listings.
 A failure record (``<release id>.failure.yaml`` in the logs) is a note,
-removed when the result is written and never read by completion.
+removed when the next run of that result starts and never read by completion.
 
 **Identity is content.** A results folder is named from the settings that
 made it, so runtraj never deletes or overwrites one: a changed setting makes
