@@ -79,7 +79,6 @@ def _project(tmp_path: Path, releases, *, n_hours: int = -3, **met) -> Project:
     fields = {
         "directory": tmp_path / "met",
         "download": "hrrr",
-        "subgrid_enable": True,
         "subgrid_bounds": BOUNDS,
         "subgrid_levels": 4,
         **met,

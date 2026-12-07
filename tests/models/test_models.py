@@ -137,7 +137,7 @@ def test_a_met_is_checked_by_the_model_that_reads_it(tmp_path, toy):
 
 def test_with_several_models_a_met_no_variant_uses_is_not_checked(tmp_path, toy):
     """No variant pairs the spare met with a model, so there is no met config to check it with."""
-    mets = {**_mets(tmp_path), "spare": {"subgrid_enable": "maybe"}}
+    mets = {**_mets(tmp_path), "spare": {"subgrid_bounds": "maybe"}}
     config = ProjectConfig(
         mets=mets,
         models={"hysplit": {"n_hours": -24}, "toy": {"n_hours": -24}},

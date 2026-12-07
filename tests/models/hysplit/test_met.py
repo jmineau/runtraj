@@ -74,40 +74,20 @@ def test_metconfig_unknown_archive_raises(tmp_path):
         HysplitMetConfig(directory=tmp_path, download="bogus_product")
 
 
-def test_metconfig_subgrid_requires_bounds(tmp_path):
-    with pytest.raises(Exception, match="subgrid_bounds is required"):
-        HysplitMetConfig(
-            directory=tmp_path,
-            download="hrrr",
-            subgrid_enable=True,
-        )
-
-
 def test_metconfig_refuses_a_crop_box_with_swapped_latitudes(tmp_path):
     """A swapped or NaN box held no release, so every run would fail."""
     box = {"xmin": float("nan"), "xmax": -115, "ymin": 42, "ymax": 39}
     with pytest.raises(ValueError, match="subgrid_bounds"):
-        HysplitMetConfig(directory=tmp_path, subgrid_enable=True, subgrid_bounds=box)
+        HysplitMetConfig(directory=tmp_path, subgrid_bounds=box)
 
 
 def test_metconfig_subgrid_bounds_take_a_bbox(tmp_path):
     cfg = HysplitMetConfig(
         directory=tmp_path,
         download="hrrr",
-        subgrid_enable=True,
         subgrid_bounds=(-114, 39, -110, 42),
     )
     assert cfg.subgrid_bounds == Bounds(xmin=-114, xmax=-110, ymin=39, ymax=42)
-
-
-def test_metconfig_subgrid_valid(tmp_path):
-    cfg = HysplitMetConfig(
-        directory=tmp_path,
-        download="hrrr",
-        subgrid_enable=True,
-        subgrid_bounds=Bounds(xmin=-114, xmax=-110, ymin=39, ymax=42),
-    )
-    assert cfg.subgrid_enable is True
 
 
 def test_metconfig_extra_fields_as_download_options(tmp_path):
@@ -174,7 +154,7 @@ def test_met_download_from_is_passed_to_fetch(tmp_path):
 
 
 def test_met_download_with_subgrid_passes_bbox(tmp_path):
-    """``download`` + ``subgrid_enable`` passes bbox to arlmet fetch."""
+    """``download`` + ``subgrid_bounds`` passes bbox to arlmet fetch."""
     mock_archive = MagicMock(step=pd.Timedelta(hours=1))
     mock_archive.fetch.return_value = [tmp_path / "file1"]
     (tmp_path / "file1").touch()
@@ -185,7 +165,6 @@ def test_met_download_with_subgrid_passes_bbox(tmp_path):
         HysplitMetConfig(
             directory=tmp_path,
             download="hrrr",
-            subgrid_enable=True,
             subgrid_bounds=bounds,
         ),
     )
@@ -206,7 +185,6 @@ def test_met_download_passes_subgrid_levels(tmp_path):
 
     met = _make_download_met(
         tmp_path,
-        subgrid_enable=True,
         subgrid_bounds=Bounds(xmin=-114.0, xmax=-110.0, ymin=39.0, ymax=42.0),
         subgrid_levels=3,
     )
@@ -251,7 +229,7 @@ def _archive_met(tmp_path: Path, **kwargs) -> Met:
     }
     return Met(
         "hrrr",
-        HysplitMetConfig(directory=archive, subgrid_enable=True, **settings),
+        HysplitMetConfig(directory=archive, **settings),
     )
 
 
@@ -570,7 +548,7 @@ def test_a_failed_crop_leaves_nothing_behind(tmp_path):
 def test_cropping_local_files_needs_subgrid_dir(tmp_path):
     """Crops are never written into the met archive by default."""
     with pytest.raises(ValueError, match="subgrid_dir is required"):
-        HysplitMetConfig(directory=tmp_path, subgrid_enable=True, subgrid_bounds=BOUNDS)
+        HysplitMetConfig(directory=tmp_path, subgrid_bounds=BOUNDS)
 
 
 def test_a_met_needs_its_directory():
@@ -579,9 +557,7 @@ def test_a_met_needs_its_directory():
 
 
 def test_metconfig_download_crop_needs_no_subgrid_dir(tmp_path):
-    cfg = HysplitMetConfig(
-        directory=tmp_path, download="hrrr", subgrid_enable=True, subgrid_bounds=BOUNDS
-    )
+    cfg = HysplitMetConfig(directory=tmp_path, download="hrrr", subgrid_bounds=BOUNDS)
     assert cfg.subgrid_dir is None
 
 
@@ -782,7 +758,6 @@ def _outside_crop(tmp_path, west, east, longitudes, latitude=40.0):
     config = HysplitMetConfig(
         directory=tmp_path,
         download="hrrr",
-        subgrid_enable=True,
         subgrid_bounds=Bounds(xmin=west, xmax=east, ymin=30, ymax=50),
     )
     releases = pd.DataFrame(
@@ -1418,7 +1393,6 @@ def test_two_products_named_alike_are_told_apart(tmp_path):
 def test_the_crop_is_the_box(tmp_path):
     met = _local(
         tmp_path,
-        subgrid_enable=True,
         subgrid_bounds=BOUNDS,
         subgrid_dir=tmp_path / "crops",
     )
@@ -1429,8 +1403,33 @@ def test_the_crop_is_the_box(tmp_path):
     }
 
 
-def test_a_crop_turned_off_is_no_crop(tmp_path):
-    assert _local(tmp_path, subgrid_bounds=BOUNDS).crop() is None
+def test_a_box_alone_crops_with_no_switch(tmp_path):
+    """The box, the folder and the levels are the whole crop: there is no second switch to forget."""
+    met = _local(
+        tmp_path,
+        subgrid_bounds=BOUNDS,
+        subgrid_dir=tmp_path / "crops",
+        subgrid_levels=20,
+    )
+
+    assert met.crop() == {
+        "bbox": [BOUNDS.xmin, BOUNDS.ymin, BOUNDS.xmax, BOUNDS.ymax],
+        "levels": 20,
+    }
+
+
+def test_without_a_box_there_is_no_crop(tmp_path):
+    assert _local(tmp_path).crop() is None
+
+
+def test_subgrid_enable_is_no_longer_a_setting(tmp_path):
+    with pytest.raises(ValueError, match="subgrid_enable"):
+        _local(
+            tmp_path,
+            subgrid_enable=True,
+            subgrid_bounds=BOUNDS,
+            subgrid_dir=tmp_path / "crops",
+        )
 
 
 def test_a_relative_directory_with_a_variable_is_expanded(tmp_path, monkeypatch):

@@ -91,7 +91,7 @@ def _wait_for_partial(met: Path, process: subprocess.Popen) -> None:
     ids=["term", "int", "term-twice", "int-twice", "term-then-int"],
 )
 def test_a_stopped_fetch_exits_with_3_and_leaves_no_partial_file(tmp_path, signals):
-    _project(tmp_path, [_release(2, 3)], subgrid_enable=False)
+    _project(tmp_path, [_release(2, 3)], subgrid_bounds=None)
     met = tmp_path / "met"
     process = _fetch_process(tmp_path, "slow")
     _wait_for_partial(met, process)
@@ -107,7 +107,7 @@ def test_a_stopped_fetch_exits_with_3_and_leaves_no_partial_file(tmp_path, signa
 
 
 def test_fetching_again_after_a_stop_gets_the_files_and_exits_with_0(tmp_path):
-    _project(tmp_path, [_release(2, 3)], subgrid_enable=False)
+    _project(tmp_path, [_release(2, 3)], subgrid_bounds=None)
     met = tmp_path / "met"
     process = _fetch_process(tmp_path, "slow")
     _wait_for_partial(met, process)

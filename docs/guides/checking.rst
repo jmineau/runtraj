@@ -101,8 +101,7 @@ looks at share its rows. The command exits with 0 when it finds nothing and
      - Use met files whose domain holds the release, or check the sign of
        its longitude.
    * - ``met_crop``
-     - With ``subgrid_enable`` on, a release lies outside
-       ``subgrid_bounds``.
+     - A release lies outside ``subgrid_bounds``, the met's crop.
      - Widen ``subgrid_bounds`` to hold the whole run, not only the
        release.
    * - ``met_count``

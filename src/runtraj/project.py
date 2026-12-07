@@ -1154,7 +1154,7 @@ class Project:
           (``met_cut``);
         - each release is inside the grid of the met files its run starts
           in, when the crop is off (``met_domain``), or inside the met's
-          crop box, ``subgrid_bounds``, when it is on (``met_crop``);
+          crop box, ``subgrid_bounds``, when it is set (``met_crop``);
         - no two mets of one transport model record the same settings,
           which a run refuses too: give each a ``label`` (``met_label``);
         - the transport model writes ``terrain_height``

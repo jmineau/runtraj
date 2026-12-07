@@ -591,7 +591,6 @@ Then point the met at it, cropped to your region, and mount it:
      hrrr:
        download: hrrr
        directory: /met/hrrr
-       subgrid_enable: true
        subgrid_bounds: {xmin: -114.0, xmax: -110.0, ymin: 39.0, ymax: 42.0}
    execution:
      backend: kubernetes
