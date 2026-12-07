@@ -1141,12 +1141,39 @@ def test_a_label_named_like_a_column_the_project_adds_is_refused_when_added(
     assert project.releases_path.read_text(encoding="utf-8") == before
 
 
+def test_a_label_named_like_a_stage_is_refused_when_added(tmp_path):
+    project = _project(
+        tmp_path,
+        [_release(12)],
+        stages={"count": {"class": "tests.fixtures.stages.CountStage"}},
+    )
+    before = project.releases_path.read_text(encoding="utf-8")
+    with pytest.raises(ValueError, match=r"label may not be named \['count'\]"):
+        project.add_releases([_release(14, count="x")])
+    assert project.releases_path.read_text(encoding="utf-8") == before
+
+
+def test_a_label_named_like_a_stage_is_refused_when_the_project_is_made(tmp_path):
+    with pytest.raises(ValueError, match=r"label may not be named \['count'\]"):
+        _project(
+            tmp_path,
+            [_release(12, count="x")],
+            stages={"count": {"class": "tests.fixtures.stages.CountStage"}},
+        )
+    assert not (tmp_path / "proj").exists()
+
+
 def test_a_label_named_like_a_stage_is_refused_in_the_simulations(tmp_path):
     project = _project(
         tmp_path,
-        [_release(12, count="x")],
+        [_release(12)],
         stages={"count": {"class": "tests.fixtures.stages.CountStage"}},
     )
+    project.releases_path.write_text(
+        "time,longitude,latitude,altitude,count\n2023-01-01 12:00,-111.85,40.77,5,x\n",
+        encoding="utf-8",
+    )
+    project = Project(project.directory)
     assert list(project.releases["count"]) == ["x"]  # reading needs no stage
     with pytest.raises(ValueError, match=r"label may not be named \['count'\]"):
         _ = project.simulations
