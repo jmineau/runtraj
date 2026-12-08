@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>runtraj.transforms &#8212; runtraj 0.1.0a8</title>
+    <title>runtraj.transforms &#8212; runtraj 0.1.0a9</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=ce5e50ae"></script>
+    <script src="../../_static/documentation_options.js?v=6a26d4b7"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a8';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a8" />
+  <meta name="docsearch:version" content="0.1.0a9" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -456,7 +456,7 @@
 <span class="sd">by the fraction that survives to the release. A transform multiplies the</span>
 <span class="sd">particles' ``weight`` column by that factor; a table without the column</span>
 <span class="sd">starts from 1. A stage multiplies what it makes from a row by the row's</span>
-<span class="sd">weight (PYSTILT's footprint stage multiplies ``foot``).</span>
+<span class="sd">weight (PYSTILT's footprint stage multiplies ``flux_sensitivity``).</span>
 
 <span class="sd">The built-ins are pydantic models whose fields are their keys, listed in</span>
 <span class="sd">a stage's settings in ``config.yaml`` (here PYSTILT's footprint stage)::</span>
@@ -495,27 +495,28 @@
 <span class="sd">particle table, the release the particles were released from, and the</span>
 <span class="sd">directory a relative file name in its settings starts from (the</span>
 <span class="sd">project's). It changes how much a row counts through ``weight``</span>
-<span class="sd">(:func:`weigh`), and may add columns. A ``kind`` containing a dot is its</span>
-<span class="sd">import path, and the class must be a pydantic model so its settings can</span>
-<span class="sd">be written back.</span>
+<span class="sd">(:func:`weigh`), and may add columns. A config names it by ``class``, its</span>
+<span class="sd">import path (``- class: mypkg.transforms.MyTransform``, where a built-in</span>
+<span class="sd">has a ``kind``), and the class must be a pydantic model so its settings</span>
+<span class="sd">can be written back.</span>
 
 <span class="sd">Two optional parts let a stage check a project before it runs: a</span>
 <span class="sd">``check(releases, directory)`` method that returns what is wrong with the</span>
 <span class="sd">transform's inputs for those release ids, as ``(check, release id or</span>
 <span class="sd">None, message)`` tuples, and ``reads_zsfc = True`` for a transform that</span>
-<span class="sd">reads ``zsfc`` for a release above sea level.</span>
+<span class="sd">reads ``terrain_height`` for a release above sea level.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">importlib</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Annotated</span><span class="p">,</span> <span class="n">Any</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Annotated</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">get_args</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Field</span><span class="p">,</span> <span class="n">TypeAdapter</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj._plugins</span><span class="w"> </span><span class="kn">import</span> <span class="n">import_class</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.transforms._common</span><span class="w"> </span><span class="kn">import</span> <span class="n">WEIGHT</span><span class="p">,</span> <span class="n">release_coordinate</span><span class="p">,</span> <span class="n">weigh</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.transforms.averaging_kernel</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">AveragingKernel</span><span class="p">,</span>
@@ -539,6 +540,7 @@
     <span class="n">Field</span><span class="p">(</span><span class="n">discriminator</span><span class="o">=</span><span class="s2">"kind"</span><span class="p">),</span>
 <span class="p">]</span>
 <span class="n">_BUILTIN_ADAPTER</span><span class="p">:</span> <span class="n">TypeAdapter</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="n">TypeAdapter</span><span class="p">(</span><span class="n">BuiltinTransform</span><span class="p">)</span>
+<span class="n">_BUILTINS</span> <span class="o">=</span> <span class="n">get_args</span><span class="p">(</span><span class="n">get_args</span><span class="p">(</span><span class="n">BuiltinTransform</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
 
 
 <span class="c1"># -- loading and dumping ------------------------------------------------------------</span>
@@ -547,23 +549,12 @@
 <div class="viewcode-block" id="transform_kind">
 <a class="viewcode-back" href="../../reference/_api/runtraj.transforms.transform_kind.html#runtraj.transforms.transform_kind">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">transform_kind</span><span class="p">(</span><span class="n">transform</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Return the ``kind`` that declares a transform in a config."""</span>
-    <span class="n">kind</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">transform</span><span class="p">,</span> <span class="s2">"kind"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">kind</span>
+<span class="w">    </span><span class="sd">"""Return the name that declares a transform in a config: a built-in's ``kind``, else its import path (``class``)."""</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">transform</span><span class="p">,</span> <span class="n">_BUILTINS</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">transform</span><span class="o">.</span><span class="n">kind</span>
     <span class="bp">cls</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">transform</span><span class="p">)</span>
     <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__module__</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__qualname__</span><span class="si">}</span><span class="s2">"</span></div>
 
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_import_kind</span><span class="p">(</span><span class="n">kind</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">type</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Import and return the class named by a ``module.Class`` string."""</span>
-    <span class="n">module_name</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">attr</span> <span class="o">=</span> <span class="n">kind</span><span class="o">.</span><span class="n">rpartition</span><span class="p">(</span><span class="s2">"."</span><span class="p">)</span>
-    <span class="n">module</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">module_name</span><span class="p">)</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="k">return</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="n">attr</span><span class="p">)</span>
-    <span class="k">except</span> <span class="ne">AttributeError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">module_name</span><span class="si">}</span><span class="s2"> has no attribute </span><span class="si">{</span><span class="n">attr</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
 
 
 <div class="viewcode-block" id="load_transform">
@@ -573,44 +564,41 @@
 <span class="sd">    Return the transform for one config entry.</span>
 
 <span class="sd">    ``spec`` is either a transform already (any object with ``apply``) or a</span>
-<span class="sd">    mapping with a ``kind``. The ``kind`` is a built-in name or the import</span>
-<span class="sd">    path of a pydantic model class, which is validated from the remaining</span>
-<span class="sd">    keys. Only a pydantic model can be written back to ``config.yaml``.</span>
+<span class="sd">    mapping with a ``kind`` (a built-in's name) or a ``class`` (the import</span>
+<span class="sd">    path of a pydantic model class, validated from the remaining keys).</span>
+<span class="sd">    Only a pydantic model can be written back to ``config.yaml``.</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
-<span class="sd">    ImportError</span>
-<span class="sd">        If ``kind`` names a class that cannot be imported on this machine.</span>
+<span class="sd">    MissingClassError</span>
+<span class="sd">        If ``class`` names a class that cannot be imported on this machine</span>
+<span class="sd">        (an ``ImportError``).</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="s2">"apply"</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">spec</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
         <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">"Transform entries must be mappings with a 'kind' or objects with "</span>
-            <span class="sa">f</span><span class="s2">"apply(); got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">."</span>
+            <span class="sa">f</span><span class="s2">"Transform entries must be mappings with a 'kind' or a 'class', or "</span>
+            <span class="sa">f</span><span class="s2">"objects with apply(); got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">."</span>
         <span class="p">)</span>
-    <span class="n">kind</span> <span class="o">=</span> <span class="n">spec</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"kind"</span><span class="p">)</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Transform entries require a string 'kind'."</span><span class="p">)</span>
-    <span class="k">if</span> <span class="s2">"."</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kind</span><span class="p">:</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">spec</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"class"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"kind"</span><span class="p">),</span> <span class="nb">str</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"Transform entries require a string 'kind' (a built-in) or "</span>
+                <span class="s2">"'class' (the import path of your own)."</span>
+            <span class="p">)</span>
         <span class="k">return</span> <span class="n">_BUILTIN_ADAPTER</span><span class="o">.</span><span class="n">validate_python</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span>
 
-    <span class="n">fields</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">spec</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="o">!=</span> <span class="s2">"kind"</span><span class="p">}</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="bp">cls</span> <span class="o">=</span> <span class="n">_import_kind</span><span class="p">(</span><span class="n">kind</span><span class="p">)</span>
-    <span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">"Transform </span><span class="si">{</span><span class="n">kind</span><span class="si">!r}</span><span class="s2"> could not be imported (</span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">). Install the "</span>
-            <span class="s2">"package that defines it on this machine."</span>
-        <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+    <span class="bp">cls</span> <span class="o">=</span> <span class="n">import_class</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="nb">callable</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="s2">"apply"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)):</span>
-        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s2"> does not define an apply() method."</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2"> does not define an apply() method."</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="s2">"model_validate"</span><span class="p">):</span>
         <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s2"> is not a pydantic model. A transform named in a config "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2"> is not a pydantic model. A transform named in a config "</span>
             <span class="s2">"must be one so its settings can be written back."</span>
         <span class="p">)</span>
-    <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span><span class="n">fields</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">model_validate</span><span class="p">({</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">spec</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="o">!=</span> <span class="s2">"class"</span><span class="p">})</span></div>
 
 
 
@@ -620,8 +608,9 @@
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return the config mapping for one transform, the inverse of :func:`load_transform`.</span>
 
-<span class="sd">    A mapping is returned as it is: a result read from a file keeps a</span>
-<span class="sd">    transform it cannot import that way.</span>
+<span class="sd">    A built-in is written with its ``kind``, any other transform with its</span>
+<span class="sd">    import path as ``class``. A mapping is returned as it is: a result read</span>
+<span class="sd">    from a file keeps a transform it cannot import that way.</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">transform</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
         <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">transform</span><span class="p">)</span>
@@ -632,8 +621,10 @@
             <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">transform</span><span class="p">)</span><span class="o">.</span><span class="vm">__qualname__</span><span class="si">}</span><span class="s2"> cannot be written to config: transforms "</span>
             <span class="s2">"declared in config.yaml must be pydantic models."</span>
         <span class="p">)</span>
-    <span class="n">data</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"kind"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-    <span class="k">return</span> <span class="p">{</span><span class="s2">"kind"</span><span class="p">:</span> <span class="n">transform_kind</span><span class="p">(</span><span class="n">transform</span><span class="p">),</span> <span class="o">**</span><span class="n">data</span><span class="p">}</span></div>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">transform</span><span class="p">,</span> <span class="n">_BUILTINS</span><span class="p">):</span>
+        <span class="n">data</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"kind"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"kind"</span><span class="p">:</span> <span class="n">transform</span><span class="o">.</span><span class="n">kind</span><span class="p">,</span> <span class="o">**</span><span class="n">data</span><span class="p">}</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"class"</span><span class="p">:</span> <span class="n">transform_kind</span><span class="p">(</span><span class="n">transform</span><span class="p">),</span> <span class="o">**</span><span class="n">data</span><span class="p">}</span></div>
 
 
 

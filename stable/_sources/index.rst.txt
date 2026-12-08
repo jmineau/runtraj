@@ -42,7 +42,7 @@ or oxidation) or for a column measurement. HYSPLIT's other outputs are a
       :link: getting_started/index
       :link-type: doc
 
-      Install runtraj, get HYSPLIT, and run your first release.
+      Install runtraj, get HYSPLIT or FLEXPART, and run your first release.
 
    .. grid-item-card:: :fas:`book` User Guide
       :link: guides/index

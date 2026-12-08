@@ -1,0 +1,6 @@
+﻿runtraj.models.MODELS
+=====================
+
+.. currentmodule:: runtraj.models
+
+.. autodata:: MODELS

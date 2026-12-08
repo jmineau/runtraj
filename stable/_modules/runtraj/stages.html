@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>runtraj.stages &#8212; runtraj 0.1.0a8</title>
+    <title>runtraj.stages &#8212; runtraj 0.1.0a9</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=ce5e50ae"></script>
+    <script src="../../_static/documentation_options.js?v=6a26d4b7"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a8';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a8" />
+  <meta name="docsearch:version" content="0.1.0a9" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -515,7 +515,7 @@
     <span class="p">}</span>
 <span class="p">)</span>
 
-<span class="c1">#: Names a stage may not take: those of :data:`COLUMN_NAMES`, and the output</span>
+<span class="c1">#: Names a stage may not take, those of ``COLUMN_NAMES`` and the output</span>
 <span class="c1">#: directory's own folders.</span>
 <span class="n">RESERVED_NAMES</span> <span class="o">=</span> <span class="n">COLUMN_NAMES</span> <span class="o">|</span> <span class="p">{</span><span class="s2">"logs"</span><span class="p">,</span> <span class="s2">"scratch"</span><span class="p">}</span>
 
@@ -542,14 +542,10 @@
 <span class="sd">    and is made with no arguments and holds no state: everything a stage</span>
 <span class="sd">    needs is in its config and the simulation it is handed.</span>
 
-<span class="sd">    The stage's :attr:`config_class` has two optional members of its own. A</span>
-<span class="sd">    classmethod ``override(block, own)`` returns a variant's settings from</span>
-<span class="sd">    the block's, as the class dumps them, and the variant's own, as</span>
-<span class="sd">    written; without it the variant's keys replace the block's. A property</span>
-<span class="sd">    ``zsfc_reasons`` lists what goes wrong for releases above sea level</span>
-<span class="sd">    whose particles lack the terrain height ``zsfc``, a clause each, for</span>
-<span class="sd">    ``runtraj check`` to report when the transport model is not asked for</span>
-<span class="sd">    it.</span>
+<span class="sd">    The stage's :attr:`config_class` has one optional member of its own, a</span>
+<span class="sd">    classmethod ``override(block, own)`` that returns a variant's settings</span>
+<span class="sd">    from the block's, as the class dumps them, and the variant's own, as</span>
+<span class="sd">    written; without it the variant's keys replace the block's.</span>
 <span class="sd">    """</span>
 
     <span class="c1">#: What the stage's results are called, such as ``footprint``: the name</span>
@@ -598,7 +594,8 @@
 
 <span class="sd">        Called once for each variant when a project reads its variants. This</span>
 <span class="sd">        is where the stage reads the files its settings name, and where it</span>
-<span class="sd">        refuses a transport model whose particles it cannot use.</span>
+<span class="sd">        refuses a transport model whose particles it cannot use. Here</span>
+<span class="sd">        *config* is returned as it is.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -616,8 +613,6 @@
 <span class="sd">        ValueError</span>
 <span class="sd">            If the settings do not fit the model, or name a file that</span>
 <span class="sd">            cannot be used.</span>
-
-<span class="sd">        Here *config* is returned as it is.</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">config</span></div>
 
@@ -639,17 +634,40 @@
 <div class="viewcode-block" id="Stage.check">
 <a class="viewcode-back" href="../../reference/_api/runtraj.stages.Stage.check.html#runtraj.stages.Stage.check">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span>
-        <span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">C</span><span class="p">,</span> <span class="n">releases</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">directory</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">config</span><span class="p">:</span> <span class="n">C</span><span class="p">,</span>
+        <span class="n">releases</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+        <span class="n">directory</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">columns</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return what would stop this stage for the project's releases, found without running anything.</span>
 
-<span class="sd">        ``project.check()`` and ``runtraj check`` call it. *releases* has one</span>
-<span class="sd">        row per release point (``release``, ``time``, ``longitude``,</span>
-<span class="sd">        ``latitude``, ``altitude``, ``altitude_ref``, ``kind``). Each thing</span>
-<span class="sd">        found is a tuple of a short name for the check, the release id (or</span>
-<span class="sd">        ``None`` when it is not about one release), and a message. Nothing</span>
-<span class="sd">        here.</span>
+<span class="sd">        ``project.check()`` and ``runtraj check`` call it for each variant</span>
+<span class="sd">        that uses the stage, once for variants with the same settings and</span>
+<span class="sd">        *columns*. A stage that needs a particle column the transport model</span>
+<span class="sd">        will not write, such as ``terrain_height`` for a release above sea level,</span>
+<span class="sd">        says so here. Nothing here.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        config : pydantic.BaseModel</span>
+<span class="sd">            The stage's config, of its :attr:`config_class`.</span>
+<span class="sd">        releases : pandas.DataFrame</span>
+<span class="sd">            One row per release point: ``release``, ``time``, ``longitude``,</span>
+<span class="sd">            ``latitude``, ``altitude``, ``altitude_ref``, ``kind``.</span>
+<span class="sd">        directory : Path or None</span>
+<span class="sd">            The project's directory, or ``None`` outside a project.</span>
+<span class="sd">        columns : tuple of str</span>
+<span class="sd">            The particle columns the variant's transport model will write</span>
+<span class="sd">            (:meth:`runtraj.models.TransportModel.columns`), or none when</span>
+<span class="sd">            its result is not particles.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        list of tuple of (str, str or None, str)</span>
+<span class="sd">            For each thing found: a short name for the check, the release id</span>
+<span class="sd">            (or ``None`` when it is not about one release), and a message.</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="p">[]</span></div>
 

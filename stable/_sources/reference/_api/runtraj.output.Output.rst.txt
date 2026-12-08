@@ -10,9 +10,7 @@
 
 .. class-signature:: runtraj.output.Output
 
-
 .. class-parameters:: runtraj.output.Output
-
 
 
 
@@ -41,7 +39,6 @@ Methods
    ~Output.record_failure
    ~Output.table
    ~Output.write_log
-   ~Output.write_particles
    ~Output.write_result
 
 

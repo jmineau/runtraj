@@ -1,0 +1,6 @@
+﻿runtraj.models.hysplit.tdump.TDUMP\_SCALE
+=========================================
+
+.. currentmodule:: runtraj.models.hysplit.tdump
+
+.. autodata:: TDUMP_SCALE

@@ -10,12 +10,7 @@
 
 .. class-signature:: runtraj.Bounds
 
-
-Parameters
-----------
-
-.. config-model:: runtraj.Bounds
-
+.. class-parameters:: runtraj.Bounds
 
 
 

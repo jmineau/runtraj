@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>On Any Scheduler &#8212; runtraj 0.1.0a8</title>
+    <title>On Any Scheduler &#8212; runtraj 0.1.0a9</title>
   
   
   
@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=ce5e50ae"></script>
+    <script src="../_static/documentation_options.js?v=6a26d4b7"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -52,7 +52,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a8';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -60,13 +60,13 @@
     <link rel="icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Setting Up Kubernetes" href="kubernetes_setup.html" />
-    <link rel="prev" title="In Containers (Kubernetes)" href="containers.html" />
+    <link rel="next" title="The Output Directory" href="output.html" />
+    <link rel="prev" title="Kubernetes" href="kubernetes.html" />
   
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a8" />
+  <meta name="docsearch:version" content="0.1.0a9" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -423,9 +423,8 @@
 <li class="toctree-l1"><a class="reference internal" href="checking.html">Checking A Run</a></li>
 <li class="toctree-l1"><a class="reference internal" href="slurm.html">On An HPC Cluster (Slurm)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="pbs.html">On A PBS Cluster</a></li>
-<li class="toctree-l1"><a class="reference internal" href="containers.html">In Containers (Kubernetes)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="kubernetes.html">Kubernetes</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">On Any Scheduler</a></li>
-<li class="toctree-l1"><a class="reference internal" href="kubernetes_setup.html">Setting Up Kubernetes</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Results</span></p>
 <ul class="nav bd-sidenav">
@@ -438,6 +437,10 @@
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="hysplit_users.html">runtraj For HYSPLIT Users</a></li>
 <li class="toctree-l1"><a class="reference internal" href="hysplit_build.html">Your Own HYSPLIT Build And Data Tables</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">FLEXPART</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="flexpart.html">FLEXPART</a></li>
 </ul>
 </div>
 </nav></div>
@@ -501,7 +504,7 @@
   <section id="on-any-scheduler">
 <h1>On Any Scheduler<a class="headerlink" href="#on-any-scheduler" title="Link to this heading">#</a></h1>
 <p>runtraj submits a project to Slurm (<a class="reference internal" href="slurm.html"><span class="doc">On An HPC Cluster (Slurm)</span></a>), PBS (<a class="reference internal" href="pbs.html"><span class="doc">On A PBS Cluster</span></a>) and
-Kubernetes (<a class="reference internal" href="containers.html"><span class="doc">In Containers (Kubernetes)</span></a>) itself. Any other scheduler that can start
+Kubernetes (<a class="reference internal" href="kubernetes.html"><span class="doc">Kubernetes</span></a>) itself. Any other scheduler that can start
 one command many times, each with its own number, can run a project too:
 LSF, HTCondor, a cloud batch service, or GNU parallel on one big machine.
 Each start runs one task, and the tasks need nothing from each other.</p>
@@ -595,88 +598,74 @@ runtraj<span class="w"> </span>run<span class="w"> </span>/path/to/my_project<sp
 </pre></div>
 </div>
 </section>
+<section id="a-kubernetes-indexed-job">
+<h2>A Kubernetes indexed Job<a class="headerlink" href="#a-kubernetes-indexed-job" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">submit</span></code> makes the Job for you (<a class="reference internal" href="kubernetes.html"><span class="doc">Kubernetes</span></a>); one you
+write yourself looks like this. An indexed Job gives each pod its index in
+<code class="docutils literal notranslate"><span class="pre">JOB_COMPLETION_INDEX</span></code>, which is the task number:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">batch/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Job</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">runtraj-my-project</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">completionMode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Indexed</span>
+<span class="w">  </span><span class="nt">completions</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20</span><span class="w">          </span><span class="c1"># N, the number of tasks</span>
+<span class="w">  </span><span class="nt">parallelism</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20</span><span class="w">          </span><span class="c1"># pods running at once</span>
+<span class="w">  </span><span class="nt">backoffLimit</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">6</span>
+<span class="w">  </span><span class="nt">template</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">spec</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">restartPolicy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Never</span>
+<span class="w">      </span><span class="nt">containers</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">runtraj</span>
+<span class="w">          </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-registry/runtraj:latest</span><span class="w">   </span><span class="c1"># any image with runtraj</span>
+<span class="w">          </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"sh"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"-c"</span><span class="p p-Indicator">]</span>
+<span class="w">          </span><span class="nt">args</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"exec</span><span class="nv"> </span><span class="s">runtraj</span><span class="nv"> </span><span class="s">run</span><span class="nv"> </span><span class="s">/project</span><span class="nv"> </span><span class="s">--task</span><span class="nv"> </span><span class="s">$JOB_COMPLETION_INDEX/20</span><span class="nv"> </span><span class="s">--cpus</span><span class="nv"> </span><span class="s">4"</span><span class="p p-Indicator">]</span>
+<span class="w">          </span><span class="nt">env</span><span class="p">:</span>
+<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RUNTRAJ_COMPUTE_ROOT</span>
+<span class="w">              </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/scratch</span>
+<span class="w">          </span><span class="nt">resources</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">requests</span><span class="p">:</span>
+<span class="w">              </span><span class="nt">cpu</span><span class="p">:</span><span class="w"> </span><span class="s">"4"</span>
+<span class="w">              </span><span class="nt">memory</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8Gi</span>
+<span class="w">          </span><span class="nt">volumeMounts</span><span class="p">:</span>
+<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="nv">project</span><span class="p p-Indicator">,</span><span class="nt"> mountPath</span><span class="p">:</span><span class="w"> </span><span class="nv">/project</span><span class="p p-Indicator">}</span>
+<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="nv">met</span><span class="p p-Indicator">,</span><span class="nt"> mountPath</span><span class="p">:</span><span class="w"> </span><span class="nv">/met</span><span class="p p-Indicator">,</span><span class="nt"> readOnly</span><span class="p">:</span><span class="w"> </span><span class="nv">true</span><span class="p p-Indicator">}</span>
+<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="nv">scratch</span><span class="p p-Indicator">,</span><span class="nt"> mountPath</span><span class="p">:</span><span class="w"> </span><span class="nv">/scratch</span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="nt">volumes</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">project</span>
+<span class="w">          </span><span class="nt">persistentVolumeClaim</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">claimName</span><span class="p">:</span><span class="w"> </span><span class="nv">runtraj-project</span><span class="p p-Indicator">}</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">met</span>
+<span class="w">          </span><span class="nt">persistentVolumeClaim</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">claimName</span><span class="p">:</span><span class="w"> </span><span class="nv">hrrr-arl</span><span class="p p-Indicator">}</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scratch</span>
+<span class="w">          </span><span class="nt">emptyDir</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span>
+</pre></div>
+</div>
+<p>The met <code class="docutils literal notranslate"><span class="pre">directory</span></code> in <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> must be the path inside the
+container (<code class="docutils literal notranslate"><span class="pre">/met</span></code> here). <code class="docutils literal notranslate"><span class="pre">completions</span></code> and the <code class="docutils literal notranslate"><span class="pre">N</span></code> in <code class="docutils literal notranslate"><span class="pre">--task</span></code> must
+match. <code class="docutils literal notranslate"><span class="pre">--cpus</span> <span class="pre">4</span></code> runs four releases at once in each pod. <code class="docutils literal notranslate"><span class="pre">exec</span></code> makes
+<code class="docutils literal notranslate"><span class="pre">runtraj</span></code> the process that receives Kubernetes’ stop signal, so a stopped
+pod stops its runs cleanly and exits with code 3, within a few seconds of
+the signal and so inside Kubernetes’ default 30 s grace period. That holds
+for <code class="docutils literal notranslate"><span class="pre">--cpus</span></code> above 1 too: the pod’s workers and HYSPLIT runs stop with it.</p>
+<p>Each pod’s exit code says whether to retry it (<a class="reference internal" href="#exit-codes">Exit codes</a>): a
+<code class="docutils literal notranslate"><span class="pre">podFailurePolicy</span></code> that retries on 3 and fails the task on 1 and 4
+follows from that table. When the Job is done, <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">status</span> <span class="pre">/project</span></code>
+counts the finished and failed simulations of the whole project. <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">status</span> <span class="pre">/project</span> <span class="pre">--json</span></code>
+gives the same counts, per state and variant, as JSON for the program
+that drives the Job.</p>
+</section>
 <section id="a-scheduler-you-use-often">
 <h2>A scheduler you use often<a class="headerlink" href="#a-scheduler-you-use-often" title="Link to this heading">#</a></h2>
 <p>To make <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">submit</span></code> and <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">run</span></code> start the tasks themselves,
 write a backend: a class that subclasses <code class="docutils literal notranslate"><span class="pre">runtraj.execution.Backend</span></code>, in
 a package of your own, named in <code class="docutils literal notranslate"><span class="pre">execution.backend</span></code> by its import path
-(<a class="reference internal" href="../reference/execution.html#execution-backends"><span class="std std-ref">the reference</span></a>).</p>
+(<a class="reference internal" href="../reference/plugins.html#plugin-backends"><span class="std std-ref">the reference</span></a>).</p>
 </section>
 <section id="exit-codes">
-<span id="id1"></span><h2>Exit codes<a class="headerlink" href="#exit-codes" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">run</span></code> exits with:</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<colgroup>
-<col style="width: 10.0%" />
-<col style="width: 90.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Code</p></th>
-<th class="head"><p>Meaning</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>0</p></td>
-<td><p>Every simulation it ran is complete.</p></td>
-</tr>
-<tr class="row-odd"><td><p>1</p></td>
-<td><p>Some simulations failed. <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">status</span></code> counts them by reason. A
-retry runs them again, which helps only when the cause is fixed.</p></td>
-</tr>
-<tr class="row-even"><td><p>2</p></td>
-<td><p>The command line was wrong: an unknown option, a bad value, or a
-directory that is not a project. Or the project’s files are invalid:
-<code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> is not valid YAML or has a misspelled setting, or a
-row of <code class="docutils literal notranslate"><span class="pre">releases.csv</span></code> is bad. Or a met directory does not exist
-or holds no met file (<code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">check</span></code> lists it; <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">status</span></code> exits
-with 2 for it only when the output may hold results). Nothing ran. Do
-not retry.</p></td>
-</tr>
-<tr class="row-odd"><td><p>3</p></td>
-<td><p>Retry it. Some simulations did not finish, because the run was
-stopped (Ctrl-C, or a stop signal from the scheduler), a worker
-process was killed (<code class="docutils literal notranslate"><span class="pre">--cpus</span></code> above 1; the error names the releases
-that were in progress, and it is usually the out-of-memory killer, so a
-retry may need fewer <code class="docutils literal notranslate"><span class="pre">--cpus</span></code>), or a connection or I/O error, such as
-an output bucket that could not be reached, stopped an unfinished
-simulation or ended the run. A retry continues where it stopped.</p></td>
-</tr>
-<tr class="row-even"><td><p>4</p></td>
-<td><p>A bug: any other error the command did not expect. Its traceback is
-printed. Do not retry; a retry meets the same error.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>An unexpected error ends with 3, not 4, when a retry may get past it:</p>
-<ul class="simple">
-<li><p>a refused, reset or timed-out connection, or a name that did not resolve,
-including the cloud libraries’ own errors for these (botocore’s
-<code class="docutils literal notranslate"><span class="pre">EndpointConnectionError</span></code> and <code class="docutils literal notranslate"><span class="pre">ReadTimeoutError</span></code>)</p></li>
-<li><p>a busy or briefly unavailable service: HTTP 408, 429, 500, 502, 503 or
-504, an FTP 4xx reply such as “421 too many users”, or an FTP server that
-closed the connection</p></li>
-<li><p>input/output trouble that goes away: <code class="docutils literal notranslate"><span class="pre">EIO</span></code>, a stale NFS handle, a busy
-or interrupted call</p></li>
-</ul>
-<p>Anything else is 4: another HTTP status (a bucket in another region, a
-403, a 404), an FTP 5xx reply, a file that is not there or may not be used,
-or a full disk. runtraj decides from the error and what caused it, not from
-its type, because s3fs and fsspec’s HTTP filesystem report many permanent
-answers as a plain <code class="docutils literal notranslate"><span class="pre">OSError</span></code> or <code class="docutils literal notranslate"><span class="pre">FileNotFoundError</span></code>. Every <code class="docutils literal notranslate"><span class="pre">runtraj</span></code>
-command follows this table, except that a closed standard output
-(<code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">status</span> <span class="pre">|</span> <span class="pre">head</span></code>) ends quietly with 1, and <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">fetch</span></code> gives 1
-for a file the archive does not have.</p>
-<p>The same rule applies to an error inside one simulation, such as a worker
-that cannot write its result to the output bucket. An error a retry may get
-past is not a failure of the simulation: no failure record is written (an
-earlier attempt’s is removed), the simulation stays <code class="docutils literal notranslate"><span class="pre">pending</span></code>, or
-<code class="docutils literal notranslate"><span class="pre">interrupted</span></code> once its run had started, the other simulations go on, and
-the run ends with 3. Any other error, a <code class="docutils literal notranslate"><span class="pre">SimulationError</span></code> such as a failed
-HYSPLIT run included, is a failure record and exit 1. When both happen in
-one run it exits 3, and the retry, which runs only what did not finish,
-ends with 1 if the failure remains. A bucket that stays down keeps every
-try at 3, so the program that drives the retries sets how many to make.</p>
+<h2>Exit codes<a class="headerlink" href="#exit-codes" title="Link to this heading">#</a></h2>
+<p>Each task’s exit code says whether to start it again: 3 means retry, 1 and
+4 mean look first, and 2 means the command line or the project is wrong
+(<a class="reference internal" href="../reference/cli.html#exit-codes"><span class="std std-ref">Exit codes</span></a> has the table and what counts as each).</p>
 <p>The built-in backends do not retry the same things. A Slurm task is put
 back in the queue only after the notice before its time limit or a
 preemption, at most ten times; a Kubernetes pod is started again on every
@@ -697,20 +686,20 @@ puts back every task that exits with 3, a connection error included.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="containers.html"
+       href="kubernetes.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">In Containers (Kubernetes)</p>
+        <p class="prev-next-title">Kubernetes</p>
       </div>
     </a>
     <a class="right-next"
-       href="kubernetes_setup.html"
+       href="output.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Setting Up Kubernetes</p>
+        <p class="prev-next-title">The Output Directory</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -737,6 +726,7 @@ puts back every task that exits with 3, a connection error included.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-a-task-relies-on">What a task relies on</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gnu-parallel">GNU parallel</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lsf">LSF</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-kubernetes-indexed-job">A Kubernetes indexed Job</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-scheduler-you-use-often">A scheduler you use often</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exit-codes">Exit codes</a></li>
 </ul>

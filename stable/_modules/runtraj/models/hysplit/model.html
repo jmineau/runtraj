@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>runtraj.models.hysplit.model &#8212; runtraj 0.1.0a8</title>
+    <title>runtraj.models.hysplit.model &#8212; runtraj 0.1.0a9</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=ce5e50ae"></script>
+    <script src="../../../../_static/documentation_options.js?v=6a26d4b7"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a8';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a8" />
+  <meta name="docsearch:version" content="0.1.0a9" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -452,45 +452,44 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
+<span class="kn">import</span><span class="w"> </span><span class="nn">contextlib</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">functools</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj._process</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_log</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.concentration</span><span class="w"> </span><span class="kn">import</span> <span class="n">require_netcdf4</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">FailureReason</span><span class="p">,</span> <span class="n">HYSPLITNotFoundError</span><span class="p">,</span> <span class="n">SimulationError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">FailureReason</span><span class="p">,</span> <span class="n">ProgramNotFoundError</span><span class="p">,</span> <span class="n">SimulationError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModelRun</span><span class="p">,</span> <span class="n">TransportModel</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">.cdump</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_cdump</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConcentrationGrid</span><span class="p">,</span> <span class="n">HysplitConfig</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">.control</span><span class="w"> </span><span class="kn">import</span> <span class="n">TDUMP_FILE</span><span class="p">,</span> <span class="n">cdump_name</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">.driver</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">LOG_FILE</span><span class="p">,</span>
-    <span class="n">PARTICLE_FILE</span><span class="p">,</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.build</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">TRAJECTORY_FULL_HOURS</span><span class="p">,</span>
     <span class="n">_stamp</span><span class="p">,</span>
-    <span class="n">check_met_stop</span><span class="p">,</span>
-    <span class="n">check_release</span><span class="p">,</span>
     <span class="n">data_tables</span><span class="p">,</span>
     <span class="n">find_program</span><span class="p">,</span>
     <span class="n">hysplit_version</span><span class="p">,</span>
     <span class="n">program_name</span><span class="p">,</span>
-    <span class="n">read_internal_grid</span><span class="p">,</span>
-    <span class="n">read_particle_dat</span><span class="p">,</span>
-    <span class="n">run_hycs_std</span><span class="p">,</span>
-    <span class="n">run_hyts_std</span><span class="p">,</span>
     <span class="n">setting_refusals</span><span class="p">,</span>
     <span class="n">version_at_least</span><span class="p">,</span>
     <span class="n">without_unfilled_dswf</span><span class="p">,</span>
-    <span class="n">write_inputs</span><span class="p">,</span>
 <span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.cdump</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_cdump</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.concentration_config</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConcentrationGrid</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">PARTICLE_COLUMNS</span><span class="p">,</span> <span class="n">HysplitConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.control</span><span class="w"> </span><span class="kn">import</span> <span class="n">TDUMP_FILE</span><span class="p">,</span> <span class="n">cdump_name</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">LOG_FILE</span><span class="p">,</span> <span class="n">run_hycs_std</span><span class="p">,</span> <span class="n">run_hyts_std</span><span class="p">,</span> <span class="n">write_inputs</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.met</span><span class="w"> </span><span class="kn">import</span> <span class="n">HysplitMetConfig</span><span class="p">,</span> <span class="n">Met</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.particle</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">PARTICLE_FILE</span><span class="p">,</span>
+    <span class="n">check_met_stop</span><span class="p">,</span>
+    <span class="n">check_release</span><span class="p">,</span>
+    <span class="n">read_internal_grid</span><span class="p">,</span>
+    <span class="n">read_particle_dat</span><span class="p">,</span>
+<span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.releases</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_releases</span><span class="p">,</span> <span class="n">off_the_hour</span><span class="p">,</span> <span class="n">release_rows</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.tdump</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_tdump</span>
 
@@ -533,6 +532,7 @@
     <span class="n">config_class</span> <span class="o">=</span> <span class="n">HysplitConfig</span>
     <span class="c1">#: HYSPLIT reads ARL files, found, downloaded, or cropped as a met says.</span>
     <span class="n">met_config_class</span> <span class="o">=</span> <span class="n">HysplitMetConfig</span>
+    <span class="n">log_file</span> <span class="o">=</span> <span class="n">LOG_FILE</span>
 
 <div class="viewcode-block" id="HysplitModel.result">
 <a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.HysplitModel.result.html#runtraj.models.hysplit.HysplitModel.result">[docs]</a>
@@ -552,6 +552,30 @@
 <span class="sd">        """</span>
         <span class="n">types</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"particle"</span><span class="p">:</span> <span class="s2">"particles"</span><span class="p">,</span> <span class="s2">"trajectory"</span><span class="p">:</span> <span class="s2">"trajectories"</span><span class="p">}</span>
         <span class="k">return</span> <span class="n">types</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">mode</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">mode</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="HysplitModel.columns">
+<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.HysplitModel.columns.html#runtraj.models.hysplit.HysplitModel.columns">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">columns</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">HysplitConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the particle columns a run with *config* writes: its ``varsiwant``, by the particle table's names.</span>
+
+<span class="sd">        Each code becomes its readable name</span>
+<span class="sd">        (:data:`~runtraj.models.hysplit.config.PARTICLE_COLUMNS`): ``indx``</span>
+<span class="sd">        is ``particle``, ``zsfc`` is ``terrain_height``. The default ``varsiwant`` leaves ``dswf`` out on</span>
+<span class="sd">        a ``hycs_std`` before 5.2.0, as the run does.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; names = ["time", "indx", "long", "lati", "zagl", "zsfc"]</span>
+<span class="sd">        &gt;&gt;&gt; HysplitModel().columns(HysplitConfig(n_hours=-24, varsiwant=names))</span>
+<span class="sd">        ('age', 'particle', 'lon', 'lat', 'zagl', 'terrain_height')</span>
+<span class="sd">        """</span>
+        <span class="k">with</span> <span class="n">contextlib</span><span class="o">.</span><span class="n">suppress</span><span class="p">(</span>
+            <span class="ne">FileNotFoundError</span>
+        <span class="p">):</span>  <span class="c1"># no hycs_std here: the list as set</span>
+            <span class="n">config</span> <span class="o">=</span> <span class="n">without_unfilled_dswf</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="k">lambda</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">version</span><span class="p">(</span><span class="n">config</span><span class="p">))</span>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">PARTICLE_COLUMNS</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">config</span><span class="o">.</span><span class="n">varsiwant</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="HysplitModel.result_files">
@@ -582,12 +606,12 @@
 <span class="sd">        Return the SHA-256 of the program *config* runs, which tells its build from any other.</span>
 
 <span class="sd">        The ``hycs_std`` of ``config.directory``, or else on ``PATH``</span>
-<span class="sd">        (:func:`find_program`); ``hyts_std`` in the trajectory mode. Read</span>
+<span class="sd">        (:func:`~runtraj.models.hysplit.find_program`); ``hyts_std`` in the trajectory mode. Read</span>
 <span class="sd">        once per file.</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
-<span class="sd">        HYSPLITNotFoundError</span>
+<span class="sd">        ProgramNotFoundError</span>
 <span class="sd">            If there is no such program.</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">_file_sha256</span><span class="p">(</span>
@@ -598,7 +622,7 @@
 <div class="viewcode-block" id="HysplitModel.version">
 <a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.HysplitModel.version.html#runtraj.models.hysplit.HysplitModel.version">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">version</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">HysplitConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Return the version the program *config* runs prints when it starts (:func:`hysplit_version`)."""</span>
+<span class="w">        </span><span class="sd">"""Return the version the program *config* runs prints when it starts (:func:`~runtraj.models.hysplit.model.hysplit_version`)."""</span>
         <span class="k">return</span> <span class="n">hysplit_version</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">directory</span><span class="p">,</span> <span class="n">program_name</span><span class="p">(</span><span class="n">config</span><span class="p">))</span></div>
 
 
@@ -615,7 +639,7 @@
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
-<span class="sd">        HYSPLITNotFoundError</span>
+<span class="sd">        ProgramNotFoundError</span>
 <span class="sd">            If the tables cannot be found.</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="p">{</span>
@@ -649,7 +673,7 @@
 <span class="sd">        one row with no release (``setting_refused``), which refuses every</span>
 <span class="sd">        release: ``krand`` 10 to 13 before HYSPLIT 5.1.0, a ``varsiwant`` that</span>
 <span class="sd">        asks for ``dswf`` before 5.2.0, and the wind error in the</span>
-<span class="sd">        concentration mode from 5.3.0 (:func:`setting_refusals`).</span>
+<span class="sd">        concentration mode from 5.3.0 (``setting_refusals``).</span>
 <span class="sd">        """</span>
         <span class="n">trajectory</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="s2">"trajectory"</span>
         <span class="n">refused</span> <span class="o">=</span> <span class="n">check_releases</span><span class="p">(</span>
@@ -679,7 +703,7 @@
                         <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"check"</span><span class="p">,</span> <span class="s2">"release"</span><span class="p">,</span> <span class="s2">"message"</span><span class="p">],</span>
                     <span class="p">)</span>
                     <span class="n">refused</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">refused</span><span class="p">,</span> <span class="n">both</span><span class="p">],</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-        <span class="k">except</span> <span class="n">HYSPLITNotFoundError</span><span class="p">:</span>
+        <span class="k">except</span> <span class="n">ProgramNotFoundError</span><span class="p">:</span>
             <span class="k">pass</span>
         <span class="k">return</span> <span class="n">refused</span></div>
 
@@ -713,8 +737,8 @@
 
 <span class="sd">        It finds the met files that cover *window*, up to the met step at</span>
 <span class="sd">        or after its end, which HYSPLIT interpolates, cropped when the met</span>
-<span class="sd">        is. Its output is ``hysplit.log`` in *workdir*, returned as the run's</span>
-<span class="sd">        log. Without *workdir* it runs in a temporary directory. The release</span>
+<span class="sd">        is. Its output is ``hysplit.log`` in *workdir*, which runtraj reads in</span>
+<span class="sd">        as the run's log (:attr:`log_file`). The release</span>
 <span class="sd">        heights are added by the caller, as for any model</span>
 <span class="sd">        (:func:`runtraj.models.run_model`).</span>
 
@@ -748,9 +772,7 @@
 <span class="sd">            damaged, or the files do not hold every time the run covers</span>
 <span class="sd">            (:meth:`Met.check`).</span>
 <span class="sd">        """</span>
-        <span class="k">if</span> <span class="n">workdir</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">TemporaryDirectory</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">"runtraj-"</span><span class="p">)</span> <span class="k">as</span> <span class="n">tmp</span><span class="p">:</span>
-                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">release</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">met</span><span class="p">,</span> <span class="n">window</span><span class="p">,</span> <span class="n">Path</span><span class="p">(</span><span class="n">tmp</span><span class="p">),</span> <span class="n">timeout</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="n">workdir</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"runtraj gives HYSPLIT a workdir (needs_workdir)"</span>
         <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="s2">"concentration"</span><span class="p">:</span>
             <span class="n">require_netcdf4</span><span class="p">()</span>  <span class="c1"># before the run, which could not be stored</span>
         <span class="n">files</span> <span class="o">=</span> <span class="n">Met</span><span class="p">(</span><span class="s2">"met"</span><span class="p">,</span> <span class="n">met</span><span class="p">)</span>
@@ -761,27 +783,19 @@
             <span class="n">config</span> <span class="o">=</span> <span class="n">without_unfilled_dswf</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="k">lambda</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">version</span><span class="p">(</span><span class="n">config</span><span class="p">))</span>
         <span class="n">_write_inputs</span><span class="p">(</span><span class="n">workdir</span><span class="p">,</span> <span class="n">release</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">readable</span><span class="p">)</span>
         <span class="n">result</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span> <span class="o">|</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataTree</span>
-        <span class="k">try</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="s2">"trajectory"</span><span class="p">:</span>
-                <span class="n">run_hyts_std</span><span class="p">(</span><span class="n">workdir</span><span class="p">,</span> <span class="n">timeout</span><span class="p">)</span>
-                <span class="n">result</span> <span class="o">=</span> <span class="n">_read_trajectories</span><span class="p">(</span><span class="n">workdir</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">release</span><span class="o">.</span><span class="n">coords</span><span class="p">()))</span>
-                <span class="k">return</span> <span class="n">ModelRun</span><span class="p">(</span>
-                    <span class="n">result</span><span class="o">=</span><span class="n">result</span><span class="p">,</span> <span class="n">log</span><span class="o">=</span><span class="n">read_log</span><span class="p">(</span><span class="n">workdir</span> <span class="o">/</span> <span class="n">LOG_FILE</span><span class="p">),</span> <span class="n">met_files</span><span class="o">=</span><span class="n">source</span>
-                <span class="p">)</span>
-            <span class="n">run_hycs_std</span><span class="p">(</span><span class="n">workdir</span><span class="p">,</span> <span class="n">timeout</span><span class="p">)</span>
-            <span class="n">check_release</span><span class="p">(</span><span class="n">workdir</span><span class="p">,</span> <span class="n">release</span><span class="o">.</span><span class="n">coords</span><span class="p">(),</span> <span class="n">config</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="s2">"concentration"</span><span class="p">:</span>
-                <span class="n">result</span> <span class="o">=</span> <span class="n">_read_grids</span><span class="p">(</span><span class="n">workdir</span><span class="p">,</span> <span class="n">config</span><span class="p">)</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">result</span> <span class="o">=</span> <span class="n">_read_particles</span><span class="p">(</span><span class="n">workdir</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">readable</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
-        <span class="k">except</span> <span class="n">SimulationError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
-            <span class="n">error</span><span class="o">.</span><span class="n">log</span> <span class="o">=</span> <span class="n">read_log</span><span class="p">(</span><span class="n">workdir</span> <span class="o">/</span> <span class="n">LOG_FILE</span><span class="p">)</span>
-            <span class="k">raise</span>
+        <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="s2">"trajectory"</span><span class="p">:</span>
+            <span class="n">run_hyts_std</span><span class="p">(</span><span class="n">workdir</span><span class="p">,</span> <span class="n">timeout</span><span class="p">)</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">_read_trajectories</span><span class="p">(</span><span class="n">workdir</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">release</span><span class="o">.</span><span class="n">coords</span><span class="p">()))</span>
+            <span class="k">return</span> <span class="n">ModelRun</span><span class="p">(</span><span class="n">result</span><span class="o">=</span><span class="n">result</span><span class="p">,</span> <span class="n">met_files</span><span class="o">=</span><span class="n">source</span><span class="p">)</span>
+        <span class="n">run_hycs_std</span><span class="p">(</span><span class="n">workdir</span><span class="p">,</span> <span class="n">timeout</span><span class="p">)</span>
+        <span class="n">check_release</span><span class="p">(</span><span class="n">workdir</span><span class="p">,</span> <span class="n">release</span><span class="o">.</span><span class="n">coords</span><span class="p">(),</span> <span class="n">config</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="s2">"concentration"</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">_read_grids</span><span class="p">(</span><span class="n">workdir</span><span class="p">,</span> <span class="n">config</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">_read_particles</span><span class="p">(</span><span class="n">workdir</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">readable</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
         <span class="c1"># The record names the files found for the run: the archive's, or a</span>
         <span class="c1"># crop that served it; the crop settings are in the run's settings.</span>
-        <span class="k">return</span> <span class="n">ModelRun</span><span class="p">(</span>
-            <span class="n">result</span><span class="o">=</span><span class="n">result</span><span class="p">,</span> <span class="n">log</span><span class="o">=</span><span class="n">read_log</span><span class="p">(</span><span class="n">workdir</span> <span class="o">/</span> <span class="n">LOG_FILE</span><span class="p">),</span> <span class="n">met_files</span><span class="o">=</span><span class="n">source</span>
-        <span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">ModelRun</span><span class="p">(</span><span class="n">result</span><span class="o">=</span><span class="n">result</span><span class="p">,</span> <span class="n">met_files</span><span class="o">=</span><span class="n">source</span><span class="p">)</span></div>
 </div>
 
 

@@ -1,0 +1,38 @@
+﻿runtraj.execution.SlurmConfig
+=============================
+
+.. currentmodule:: runtraj.execution
+
+
+
+
+
+
+.. class-signature:: runtraj.execution.SlurmConfig
+
+.. class-parameters:: runtraj.execution.SlurmConfig
+
+
+Attributes
+----------
+
+.. autosummary::
+   :toctree:
+   :nosignatures:
+
+   ~SlurmConfig.options
+   ~SlurmConfig.tasks
+   ~SlurmConfig.workers
+
+
+
+Methods
+-------
+
+.. autosummary::
+   :toctree:
+
+   ~SlurmConfig.check
+
+
+

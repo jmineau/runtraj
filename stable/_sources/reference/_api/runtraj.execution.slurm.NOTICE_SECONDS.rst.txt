@@ -1,0 +1,6 @@
+﻿runtraj.execution.slurm.NOTICE\_SECONDS
+=======================================
+
+.. currentmodule:: runtraj.execution.slurm
+
+.. autodata:: NOTICE_SECONDS

@@ -1,0 +1,6 @@
+﻿runtraj.transforms.WEIGHT
+=========================
+
+.. currentmodule:: runtraj.transforms
+
+.. autodata:: WEIGHT

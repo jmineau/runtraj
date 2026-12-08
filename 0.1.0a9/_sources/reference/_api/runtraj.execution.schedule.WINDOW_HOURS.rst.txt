@@ -1,0 +1,6 @@
+﻿runtraj.execution.schedule.WINDOW\_HOURS
+========================================
+
+.. currentmodule:: runtraj.execution.schedule
+
+.. autodata:: WINDOW_HOURS

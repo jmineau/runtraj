@@ -1,0 +1,6 @@
+﻿runtraj.models.hysplit.config.TRAJECTORY\_DIAGNOSTICS
+=====================================================
+
+.. currentmodule:: runtraj.models.hysplit.config
+
+.. autodata:: TRAJECTORY_DIAGNOSTICS

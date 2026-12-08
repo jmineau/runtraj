@@ -1,0 +1,6 @@
+﻿runtraj.execution.config.slurm\_minutes
+=======================================
+
+.. currentmodule:: runtraj.execution.config
+
+.. autofunction:: slurm_minutes

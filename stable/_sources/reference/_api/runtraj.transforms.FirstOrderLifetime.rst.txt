@@ -10,9 +10,7 @@
 
 .. class-signature:: runtraj.transforms.FirstOrderLifetime
 
-
 .. class-parameters:: runtraj.transforms.FirstOrderLifetime
-
 
 
 

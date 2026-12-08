@@ -1,0 +1,6 @@
+﻿runtraj.concentration.CONCENTRATION\_SUFFIX
+===========================================
+
+.. currentmodule:: runtraj.concentration
+
+.. autodata:: CONCENTRATION_SUFFIX

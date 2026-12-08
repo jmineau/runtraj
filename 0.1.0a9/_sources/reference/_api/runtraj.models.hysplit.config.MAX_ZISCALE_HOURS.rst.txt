@@ -1,0 +1,6 @@
+﻿runtraj.models.hysplit.config.MAX\_ZISCALE\_HOURS
+=================================================
+
+.. currentmodule:: runtraj.models.hysplit.config
+
+.. autodata:: MAX_ZISCALE_HOURS

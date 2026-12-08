@@ -1,0 +1,6 @@
+﻿runtraj.models.hysplit.config.PARTICLE\_COLUMNS
+===============================================
+
+.. currentmodule:: runtraj.models.hysplit.config
+
+.. autodata:: PARTICLE_COLUMNS

@@ -10,9 +10,7 @@
 
 .. class-signature:: runtraj.particles.ParticlesAccessor
 
-
 .. class-parameters:: runtraj.particles.ParticlesAccessor
-
 
 
 Attributes

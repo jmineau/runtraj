@@ -1,0 +1,6 @@
+﻿runtraj.execution.inputs.check\_output\_outside\_copy
+=====================================================
+
+.. currentmodule:: runtraj.execution.inputs
+
+.. autofunction:: check_output_outside_copy

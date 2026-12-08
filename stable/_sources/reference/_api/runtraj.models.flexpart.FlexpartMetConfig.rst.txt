@@ -10,12 +10,7 @@
 
 .. class-signature:: runtraj.models.flexpart.FlexpartMetConfig
 
-
-Parameters
-----------
-
-.. config-model:: runtraj.models.flexpart.FlexpartMetConfig
-
+.. class-parameters:: runtraj.models.flexpart.FlexpartMetConfig
 
 
 

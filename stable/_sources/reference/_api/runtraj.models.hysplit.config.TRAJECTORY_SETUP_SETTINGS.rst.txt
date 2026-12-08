@@ -1,0 +1,6 @@
+﻿runtraj.models.hysplit.config.TRAJECTORY\_SETUP\_SETTINGS
+=========================================================
+
+.. currentmodule:: runtraj.models.hysplit.config
+
+.. autodata:: TRAJECTORY_SETUP_SETTINGS

@@ -1,0 +1,6 @@
+﻿runtraj.models.flexpart.inputs.partoptions
+==========================================
+
+.. currentmodule:: runtraj.models.flexpart.inputs
+
+.. autofunction:: partoptions

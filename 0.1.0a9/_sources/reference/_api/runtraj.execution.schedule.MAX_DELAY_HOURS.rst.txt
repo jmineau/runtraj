@@ -1,0 +1,6 @@
+﻿runtraj.execution.schedule.MAX\_DELAY\_HOURS
+============================================
+
+.. currentmodule:: runtraj.execution.schedule
+
+.. autodata:: MAX_DELAY_HOURS

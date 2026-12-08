@@ -209,11 +209,11 @@ column means.
      - The release id, the same on every row.
    * - ``particle``
      - int32
-     - :func:`runtraj.read_particles` gives it back as float64.
+     - Read back as int32.
    * - ``age``
      - int32
      - Seconds since release, negative for a backward run. Read back as
-       float64.
+       int32.
    * - ``lon``, ``lat``, ``zagl``, and the rest
      - float32 or float64
      - As the model computed them: HYSPLIT's are float64, FLEXPART's

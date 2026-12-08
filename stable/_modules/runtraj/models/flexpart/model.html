@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>runtraj.models.flexpart.model &#8212; runtraj 0.1.0a8</title>
+    <title>runtraj.models.flexpart.model &#8212; runtraj 0.1.0a9</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=ce5e50ae"></script>
+    <script src="../../../../_static/documentation_options.js?v=6a26d4b7"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a8';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a8" />
+  <meta name="docsearch:version" content="0.1.0a9" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -458,7 +458,6 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
 
@@ -466,7 +465,7 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj._process</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_log</span><span class="p">,</span> <span class="n">run_program</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">FailureReason</span><span class="p">,</span> <span class="n">SimulationError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">FailureReason</span><span class="p">,</span> <span class="n">ProgramNotFoundError</span><span class="p">,</span> <span class="n">SimulationError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModelRun</span><span class="p">,</span> <span class="n">TransportModel</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.particles.table</span><span class="w"> </span><span class="kn">import</span> <span class="n">column_release_rows</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.releases</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColumnRelease</span><span class="p">,</span> <span class="n">MultiPointRelease</span>
@@ -474,7 +473,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">FlexpartConfig</span><span class="p">,</span> <span class="n">FlexpartMetConfig</span><span class="p">,</span> <span class="n">flexpart_version</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.inputs</span><span class="w"> </span><span class="kn">import</span> <span class="n">split</span><span class="p">,</span> <span class="n">write_inputs</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.met</span><span class="w"> </span><span class="kn">import</span> <span class="n">catalog</span><span class="p">,</span> <span class="n">files_for</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">.output</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_partoutput</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.output</span><span class="w"> </span><span class="kn">import</span> <span class="n">PARTICLE_COLUMNS</span><span class="p">,</span> <span class="n">read_partoutput</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.releases</span><span class="w"> </span><span class="kn">import</span> <span class="n">Release</span>
@@ -499,7 +498,7 @@
 <span class="sd">    input files into the workdir (:func:`~runtraj.models.flexpart.inputs.write_inputs`),</span>
 <span class="sd">    runs the checkout's executable there, and reads its particle output</span>
 <span class="sd">    (:func:`~runtraj.models.flexpart.read_partoutput`). The particles</span>
-<span class="sd">    carry FLEXPART's ``mlht`` and ``dens`` at each particle, for a stage to</span>
+<span class="sd">    carry FLEXPART's mixed-layer height and density at each particle, for a stage to</span>
 <span class="sd">    read. Its met config's :meth:`~runtraj.models.flexpart.FlexpartMetConfig.open`</span>
 <span class="sd">    opens a run's ERA5 files for :mod:`runtraj.sampling`, to read other met</span>
 <span class="sd">    at the particles.</span>
@@ -509,6 +508,29 @@
     <span class="n">config_class</span> <span class="o">=</span> <span class="n">FlexpartConfig</span>
     <span class="c1">#: FLEXPART reads GRIB files, by valid time.</span>
     <span class="n">met_config_class</span> <span class="o">=</span> <span class="n">FlexpartMetConfig</span>
+    <span class="n">log_file</span> <span class="o">=</span> <span class="n">LOG_FILE</span>
+
+<div class="viewcode-block" id="FlexpartModel.columns">
+<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.FlexpartModel.columns.html#runtraj.models.flexpart.FlexpartModel.columns">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">columns</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">FlexpartConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the particle columns every run writes, whatever *config*: position and the met at each particle.</span>
+
+<span class="sd">        The fields runtraj turns on in ``PARTOPTIONS``, by the particle</span>
+<span class="sd">        table's names (:data:`~runtraj.models.flexpart.PARTICLE_COLUMNS`),</span>
+<span class="sd">        ``terrain_height`` among them.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; from runtraj.models.flexpart import FlexpartConfig</span>
+<span class="sd">        &gt;&gt;&gt; FlexpartModel().columns(</span>
+<span class="sd">        ...     FlexpartConfig(n_hours=-24)</span>
+<span class="sd">        ... )  # doctest: +NORMALIZE_WHITESPACE</span>
+<span class="sd">        ('particle', 'age', 'lon', 'lat', 'zagl', 'mixed_layer_height', 'density',</span>
+<span class="sd">         'pressure', 'temperature', 'specific_humidity', 'terrain_height')</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="p">(</span><span class="s2">"particle"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">,</span> <span class="o">*</span><span class="n">PARTICLE_COLUMNS</span><span class="o">.</span><span class="n">values</span><span class="p">())</span></div>
+
 
 <div class="viewcode-block" id="FlexpartModel.sha256">
 <a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.FlexpartModel.sha256.html#runtraj.models.flexpart.FlexpartModel.sha256">[docs]</a>
@@ -518,14 +540,14 @@
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
-<span class="sd">        FileNotFoundError</span>
+<span class="sd">        ProgramNotFoundError</span>
 <span class="sd">            If the checkout has no such executable.</span>
 <span class="sd">        ValueError</span>
 <span class="sd">            If ``config.directory`` is not set.</span>
 <span class="sd">        """</span>
         <span class="n">path</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">executable</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">path</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
-            <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span>
+            <span class="k">raise</span> <span class="n">ProgramNotFoundError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"No FLEXPART executable at </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">: build it in the checkout's "</span>
                 <span class="sa">f</span><span class="s2">"src/ with make eta=</span><span class="si">{</span><span class="s1">'yes'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">config</span><span class="o">.</span><span class="n">eta</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'no'</span><span class="si">}</span><span class="s2">."</span>
             <span class="p">)</span>
@@ -551,7 +573,7 @@
 <span class="sd">        Return the multipoint releases with more points than ``config.numpar``, which FLEXPART stops on.</span>
 
 <span class="sd">        ``RELEASES`` gives each point at least one particle</span>
-<span class="sd">        (:func:`~runtraj.models.flexpart.inputs.split`), so a point past</span>
+<span class="sd">        (``split``), so a point past</span>
 <span class="sd">        ``numpar`` is written with ``PARTS=0``, and FLEXPART stops with</span>
 <span class="sd">        "RELEASES file is corrupt" (``readoptions_mod.f90``).</span>
 <span class="sd">        """</span>
@@ -635,43 +657,35 @@
 <span class="sd">            Before FLEXPART runs, when the met files do not cover *window*</span>
 <span class="sd">            or one between is missing.</span>
 <span class="sd">        SimulationError</span>
-<span class="sd">            With FLEXPART's output in ``log``: ``reason`` ``TIMEOUT`` when</span>
+<span class="sd">            With FLEXPART's output in ``log`` (:attr:`log_file`): ``reason`` ``TIMEOUT`` when</span>
 <span class="sd">            the run exceeded *timeout* seconds, ``EXIT_STATUS`` when</span>
 <span class="sd">            FLEXPART stopped without finishing, and ``NO_PARTICLE_DATA``</span>
 <span class="sd">            when it finished but wrote no particle file or one that</span>
 <span class="sd">            :func:`~runtraj.models.flexpart.read_partoutput` refuses.</span>
 <span class="sd">        """</span>
-        <span class="k">if</span> <span class="n">workdir</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">TemporaryDirectory</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">"runtraj-"</span><span class="p">)</span> <span class="k">as</span> <span class="n">tmp</span><span class="p">:</span>
-                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">release</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">met</span><span class="p">,</span> <span class="n">window</span><span class="p">,</span> <span class="n">Path</span><span class="p">(</span><span class="n">tmp</span><span class="p">),</span> <span class="n">timeout</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="n">workdir</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"runtraj gives FLEXPART a workdir (needs_workdir)"</span>
         <span class="n">met_files</span> <span class="o">=</span> <span class="n">files_for</span><span class="p">(</span><span class="n">catalog</span><span class="p">(</span><span class="n">met</span><span class="o">.</span><span class="n">directory</span><span class="p">,</span> <span class="n">met</span><span class="o">.</span><span class="n">pattern</span><span class="p">),</span> <span class="n">window</span><span class="p">)</span>
         <span class="n">write_inputs</span><span class="p">(</span><span class="n">workdir</span><span class="p">,</span> <span class="n">release</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">met</span><span class="p">,</span> <span class="n">window</span><span class="p">,</span> <span class="n">met_files</span><span class="p">)</span>
+        <span class="n">run_flexpart</span><span class="p">(</span><span class="n">workdir</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">timeout</span><span class="p">)</span>
+        <span class="n">outputs</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">((</span><span class="n">workdir</span> <span class="o">/</span> <span class="s2">"output"</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"partoutput_*.nc"</span><span class="p">))</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">outputs</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">SimulationError</span><span class="p">(</span>
+                <span class="s2">"FLEXPART wrote no partoutput file."</span><span class="p">,</span>
+                <span class="n">reason</span><span class="o">=</span><span class="n">FailureReason</span><span class="o">.</span><span class="n">NO_PARTICLE_DATA</span><span class="p">,</span>
+            <span class="p">)</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="n">run_flexpart</span><span class="p">(</span><span class="n">workdir</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">timeout</span><span class="p">)</span>
-            <span class="n">outputs</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">((</span><span class="n">workdir</span> <span class="o">/</span> <span class="s2">"output"</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"partoutput_*.nc"</span><span class="p">))</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="n">outputs</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="n">SimulationError</span><span class="p">(</span>
-                    <span class="s2">"FLEXPART wrote no partoutput file."</span><span class="p">,</span>
-                    <span class="n">reason</span><span class="o">=</span><span class="n">FailureReason</span><span class="o">.</span><span class="n">NO_PARTICLE_DATA</span><span class="p">,</span>
-                <span class="p">)</span>
-            <span class="k">try</span><span class="p">:</span>
-                <span class="n">particles</span> <span class="o">=</span> <span class="n">read_partoutput</span><span class="p">(</span><span class="n">outputs</span><span class="p">,</span> <span class="n">release</span><span class="o">.</span><span class="n">time</span><span class="p">)</span>
-            <span class="k">except</span> <span class="p">(</span><span class="ne">FileNotFoundError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">)</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="n">SimulationError</span><span class="p">(</span>
-                    <span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">),</span> <span class="n">reason</span><span class="o">=</span><span class="n">FailureReason</span><span class="o">.</span><span class="n">NO_PARTICLE_DATA</span>
-                <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
-        <span class="k">except</span> <span class="n">SimulationError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
-            <span class="n">error</span><span class="o">.</span><span class="n">log</span> <span class="o">=</span> <span class="n">read_log</span><span class="p">(</span><span class="n">workdir</span> <span class="o">/</span> <span class="n">LOG_FILE</span><span class="p">)</span>
-            <span class="k">raise</span>
-        <span class="k">return</span> <span class="n">ModelRun</span><span class="p">(</span>
-            <span class="n">result</span><span class="o">=</span><span class="n">particles</span><span class="p">,</span>
-            <span class="n">log</span><span class="o">=</span><span class="n">read_log</span><span class="p">(</span><span class="n">workdir</span> <span class="o">/</span> <span class="n">LOG_FILE</span><span class="p">),</span>
-            <span class="n">met_files</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">met_files</span><span class="o">.</span><span class="n">values</span><span class="p">()),</span>
-        <span class="p">)</span></div>
+            <span class="n">particles</span> <span class="o">=</span> <span class="n">read_partoutput</span><span class="p">(</span><span class="n">outputs</span><span class="p">,</span> <span class="n">release</span><span class="o">.</span><span class="n">time</span><span class="p">)</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">FileNotFoundError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">)</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">SimulationError</span><span class="p">(</span>
+                <span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">),</span> <span class="n">reason</span><span class="o">=</span><span class="n">FailureReason</span><span class="o">.</span><span class="n">NO_PARTICLE_DATA</span>
+            <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+        <span class="k">return</span> <span class="n">ModelRun</span><span class="p">(</span><span class="n">result</span><span class="o">=</span><span class="n">particles</span><span class="p">,</span> <span class="n">met_files</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">met_files</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span></div>
 </div>
 
 
 
+<div class="viewcode-block" id="run_flexpart">
+<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.model.run_flexpart.html#runtraj.models.flexpart.run_flexpart">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">run_flexpart</span><span class="p">(</span>
     <span class="n">workdir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">FlexpartConfig</span><span class="p">,</span> <span class="n">timeout</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -686,7 +700,7 @@
 <span class="sd">    processes on one node would each bind to the same cores. If this process is interrupted while it waits,</span>
 <span class="sd">    FLEXPART is stopped too, and if it is killed outright, as by the</span>
 <span class="sd">    out-of-memory killer, a watchdog ends FLEXPART</span>
-<span class="sd">    (:func:`runtraj._process.ended_if_this_process_dies`).</span>
+<span class="sd">    (``ended_if_this_process_dies``).</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
@@ -720,7 +734,8 @@
         <span class="k">raise</span> <span class="n">SimulationError</span><span class="p">(</span>
             <span class="sa">f</span><span class="s2">"FLEXPART stopped with exit status </span><span class="si">{</span><span class="n">status</span><span class="si">}</span><span class="s2">:</span><span class="se">\n</span><span class="si">{</span><span class="n">tail</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
             <span class="n">reason</span><span class="o">=</span><span class="n">FailureReason</span><span class="o">.</span><span class="n">EXIT_STATUS</span><span class="p">,</span>
-        <span class="p">)</span>
+        <span class="p">)</span></div>
+
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_raise_stack_limit</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>

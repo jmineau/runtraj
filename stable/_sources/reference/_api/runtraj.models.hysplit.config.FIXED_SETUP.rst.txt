@@ -1,0 +1,6 @@
+﻿runtraj.models.hysplit.config.FIXED\_SETUP
+==========================================
+
+.. currentmodule:: runtraj.models.hysplit.config
+
+.. autodata:: FIXED_SETUP

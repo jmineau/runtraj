@@ -1,0 +1,6 @@
+﻿runtraj.execution.backends.apply\_options
+=========================================
+
+.. currentmodule:: runtraj.execution.backends
+
+.. autofunction:: apply_options

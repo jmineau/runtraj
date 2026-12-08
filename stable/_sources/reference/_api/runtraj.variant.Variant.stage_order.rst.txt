@@ -1,0 +1,6 @@
+runtraj.variant.Variant.stage\_order
+====================================
+
+.. currentmodule:: runtraj.variant
+
+.. autoproperty:: Variant.stage_order

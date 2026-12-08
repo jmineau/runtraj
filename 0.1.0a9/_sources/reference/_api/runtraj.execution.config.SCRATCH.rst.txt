@@ -1,0 +1,6 @@
+﻿runtraj.execution.config.SCRATCH
+================================
+
+.. currentmodule:: runtraj.execution.config
+
+.. autodata:: SCRATCH

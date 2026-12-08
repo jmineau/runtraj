@@ -5,7 +5,8 @@ Every public class and function, grouped by what it is for. To find out how
 to do something, start with the :doc:`../guides/index` instead.
 
 :doc:`core`
-   ``Project``, releases, simulations, particles, and grids.
+   ``Project``, the output directory, releases, simulations, particles, and
+   grids.
 
 :doc:`particles`
    The particle table a transport model run gives: its columns and units,
@@ -29,20 +30,25 @@ to do something, start with the :doc:`../guides/index` instead.
 :doc:`configuration`
    Every ``config.yaml`` option.
 
+:doc:`cli`
+   The ``runtraj`` commands, their options, and the exit codes.
+
 :doc:`meteorology`
    Finding, downloading, and cropping meteorology files.
 
 :doc:`execution`
-   Running simulations locally or on a scheduler, transport models, and stages.
+   Running simulations locally or on a scheduler: run, submit, the workers,
+   and the backends.
 
-:doc:`project`
-   The project, its simulations, and the output directory.
+:doc:`plugins`
+   The classes a transport model, a stage or a backend of your own
+   subclasses, and the functions that test one.
 
 :doc:`hysplit`
    The low-level HYSPLIT driver.
 
 :doc:`flexpart`
-   Running FLEXPART 11: its build, its met, and its particles.
+   The files runtraj writes for FLEXPART 11, and its particles.
 
 :doc:`exceptions`
    The exceptions runtraj raises.
@@ -57,9 +63,10 @@ to do something, start with the :doc:`../guides/index` instead.
    transforms
    layout
    configuration
+   cli
    meteorology
    execution
-   project
+   plugins
    hysplit
    flexpart
    exceptions

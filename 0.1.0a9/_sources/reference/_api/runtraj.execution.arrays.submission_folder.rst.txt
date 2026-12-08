@@ -1,0 +1,6 @@
+﻿runtraj.execution.arrays.submission\_folder
+===========================================
+
+.. currentmodule:: runtraj.execution.arrays
+
+.. autofunction:: submission_folder

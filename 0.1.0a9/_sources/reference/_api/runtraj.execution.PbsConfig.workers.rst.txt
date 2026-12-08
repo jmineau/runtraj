@@ -1,0 +1,6 @@
+runtraj.execution.PbsConfig.workers
+===================================
+
+.. currentmodule:: runtraj.execution
+
+.. autoproperty:: PbsConfig.workers

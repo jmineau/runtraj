@@ -1,0 +1,6 @@
+﻿runtraj.models.flexpart.inputs.releases
+=======================================
+
+.. currentmodule:: runtraj.models.flexpart.inputs
+
+.. autofunction:: releases

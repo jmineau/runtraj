@@ -10,12 +10,7 @@
 
 .. class-signature:: runtraj.execution.PbsConfig
 
-
-Parameters
-----------
-
-.. config-model:: runtraj.execution.PbsConfig
-
+.. class-parameters:: runtraj.execution.PbsConfig
 
 
 Attributes
@@ -27,6 +22,7 @@ Attributes
 
    ~PbsConfig.resources
    ~PbsConfig.tasks
+   ~PbsConfig.workers
 
 
 

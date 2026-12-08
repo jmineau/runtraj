@@ -1,0 +1,6 @@
+runtraj.variant.Variant.stage\_hashes
+=====================================
+
+.. currentmodule:: runtraj.variant
+
+.. autoproperty:: Variant.stage_hashes

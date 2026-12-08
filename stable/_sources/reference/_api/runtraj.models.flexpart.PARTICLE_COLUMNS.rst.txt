@@ -1,0 +1,6 @@
+﻿runtraj.models.flexpart.PARTICLE\_COLUMNS
+=========================================
+
+.. currentmodule:: runtraj.models.flexpart
+
+.. autodata:: PARTICLE_COLUMNS

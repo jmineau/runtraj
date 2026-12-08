@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>runtraj.models.base &#8212; runtraj 0.1.0a8</title>
+    <title>runtraj.models.base &#8212; runtraj 0.1.0a9</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=ce5e50ae"></script>
+    <script src="../../../_static/documentation_options.js?v=6a26d4b7"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a8';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a8" />
+  <meta name="docsearch:version" content="0.1.0a9" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -473,9 +473,34 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span><span class="p">,</span> <span class="n">ConfigDict</span><span class="p">,</span> <span class="n">Field</span><span class="p">,</span> <span class="n">field_validator</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.particles</span><span class="w"> </span><span class="kn">import</span> <span class="n">PARTICLE_SCHEMA</span>
+
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.releases</span><span class="w"> </span><span class="kn">import</span> <span class="n">Release</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.spatial</span><span class="w"> </span><span class="kn">import</span> <span class="n">Bounds</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_time</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return *value* as a Timestamp, raising for a missing time."""</span>
+    <span class="n">time</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">):</span>  <span class="c1"># NaT</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Not a time: </span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">time</span>
+
+
+<div class="viewcode-block" id="run_window">
+<a class="viewcode-back" href="../../../reference/_api/runtraj.models.run_window.html#runtraj.models.run_window">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">run_window</span><span class="p">(</span><span class="n">r_time</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">n_hours</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return the time a run covers, ``(start, end)`` in time order.</span>
+
+<span class="sd">    From the release time *r_time* to *n_hours* later, or earlier for a</span>
+<span class="sd">    backward run. This is what a transport model's meteorology must cover.</span>
+<span class="sd">    """</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="n">_time</span><span class="p">(</span><span class="n">r_time</span><span class="p">)</span>
+    <span class="n">other</span> <span class="o">=</span> <span class="n">_time</span><span class="p">(</span><span class="n">start</span> <span class="o">+</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">hours</span><span class="o">=</span><span class="n">n_hours</span><span class="p">))</span>
+    <span class="k">return</span> <span class="nb">min</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">other</span><span class="p">),</span> <span class="nb">max</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">other</span><span class="p">)</span></div>
+
 
 
 <div class="viewcode-block" id="ModelRun">
@@ -606,7 +631,7 @@
 <div class="viewcode-block" id="TransportConfig.settings">
 <a class="viewcode-back" href="../../../reference/_api/runtraj.models.TransportConfig.settings.html#runtraj.models.TransportConfig.settings">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">settings</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Return what a run records of this config: every field but the :attr:`UNRECORDED` ones."""</span>
+<span class="w">        </span><span class="sd">"""Return what a run records of this config: every field but the :attr:`~runtraj.models.TransportConfig.UNRECORDED` ones."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">model_dump</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"json"</span><span class="p">,</span> <span class="n">exclude</span><span class="o">=</span><span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">UNRECORDED</span><span class="p">))</span></div>
 
 
@@ -650,8 +675,8 @@
 <span class="sd">    downloaded, and ARL files when the met is read at the particles. A met</span>
 <span class="sd">    of files overrides the ones its files need.</span>
 
-<span class="sd">    Every met has :attr:`label`, which a run records beside :meth:`settings`</span>
-<span class="sd">    when it is set (:attr:`runtraj.config.Variant.met_settings`).</span>
+<span class="sd">    Every met has ``label``, which a run records beside :meth:`settings`</span>
+<span class="sd">    when it is set (:attr:`runtraj.variant.Variant.met_settings`).</span>
 <span class="sd">    """</span>
 
     <span class="n">label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
@@ -679,7 +704,7 @@
 <span class="sd">        Never where its files are kept or how they are named, so that moving</span>
 <span class="sd">        them changes no settings folder. Plain values (mappings, lists,</span>
 <span class="sd">        strings, numbers). HYSPLIT's are the source id in the ARL headers</span>
-<span class="sd">        and the crop. The run adds :attr:`label` when it is set, so a</span>
+<span class="sd">        and the crop. The run adds ``label`` when it is set, so a</span>
 <span class="sd">        subclass leaves it out.</span>
 <span class="sd">        """</span></div>
 
@@ -690,12 +715,22 @@
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return what would stop the runs of *releases* on this met, found before any starts; nothing here.</span>
 
-<span class="sd">        ``runtraj check`` calls it. *releases* is a table with one row per</span>
-<span class="sd">        release point (``release``, ``time``, ``longitude``, ``latitude``),</span>
-<span class="sd">        and *n_hours* the length of the runs. It returns a DataFrame with</span>
-<span class="sd">        ``check`` (a short name, such as ``met_files``), ``release`` (the id,</span>
-<span class="sd">        or ``NA`` for a problem of the met itself), and ``message`` columns,</span>
-<span class="sd">        one row for each problem. It runs and downloads nothing.</span>
+<span class="sd">        ``runtraj check`` calls it. It runs and downloads nothing.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        releases : pandas.DataFrame</span>
+<span class="sd">            One row per release point: ``release``, ``time``, ``longitude``,</span>
+<span class="sd">            ``latitude``.</span>
+<span class="sd">        n_hours : int</span>
+<span class="sd">            The length of the runs, in hours.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        pandas.DataFrame</span>
+<span class="sd">            ``check`` (a short name, such as ``met_files``), ``release`` (the</span>
+<span class="sd">            id, or ``NA`` for a problem of the met itself), and ``message``</span>
+<span class="sd">            columns, one row for each problem.</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">CHECK_COLUMNS</span><span class="p">))</span></div>
 
@@ -707,7 +742,7 @@
 <span class="sd">        Get the files runs of *windows* need before any starts, and return what was got; nothing here.</span>
 
 <span class="sd">        ``runtraj fetch`` calls it, with the time each run covers</span>
-<span class="sd">        (:func:`runtraj.meteorology.run_window`). It gets the files a run of</span>
+<span class="sd">        (:func:`runtraj.models.run_window`). It gets the files a run of</span>
 <span class="sd">        those windows would ask for, downloading what the met downloads, and</span>
 <span class="sd">        returns a DataFrame with ``file`` and ``message`` columns: a row for</span>
 <span class="sd">        each file, then a row for each window whose files could not be had.</span>
@@ -744,9 +779,20 @@
 <span class="sd">        such as an arlmet converter's output, cropped to *bounds* (a</span>
 <span class="sd">        :class:`runtraj.Bounds`, or ``None`` for the whole grid). Either can</span>
 <span class="sd">        be passed to :func:`runtraj.sampling.sample_met` and</span>
-<span class="sd">        :func:`runtraj.sampling.calc_pbl_height`. The files are a run's</span>
-<span class="sd">        ``met_files`` (:class:`ModelRun`, or</span>
-<span class="sd">        :func:`runtraj.particles.particles_metadata`).</span>
+<span class="sd">        :func:`runtraj.sampling.calc_pbl_height`.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        files : iterable of str or path-like</span>
+<span class="sd">            A run's ``met_files`` (:class:`ModelRun`, or</span>
+<span class="sd">            :func:`runtraj.particles.particles_metadata`).</span>
+<span class="sd">        bounds : Bounds, optional</span>
+<span class="sd">            The area to crop to, for a met that returns a dataset; ``None``</span>
+<span class="sd">            for the whole grid.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        list of Path or xarray.Dataset</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
@@ -774,7 +820,7 @@
 <span class="sd">    differently: HYSPLIT (:class:`runtraj.models.hysplit.HysplitModel`)</span>
 <span class="sd">    overrides most, a model in Python that reads no files few. runtraj calls</span>
 <span class="sd">    each member directly, so a misspelled one (``release_row``) is never</span>
-<span class="sd">    called; :func:`check_model` reports it.</span>
+<span class="sd">    called; :func:`~runtraj.testing.check_model` reports it.</span>
 
 <span class="sd">    It is generic in its config: ``class MyModel(TransportModel[MyConfig])``</span>
 <span class="sd">    gives :meth:`run` and the other members a ``MyConfig``. It is made with</span>
@@ -807,9 +853,15 @@
     <span class="c1">#: under ``mets:`` and checks, gets and opens its files. HYSPLIT's is</span>
     <span class="c1">#: :class:`runtraj.models.hysplit.HysplitMetConfig`.</span>
     <span class="n">met_config_class</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">MetConfig</span><span class="p">]</span>
-    <span class="c1">#: Whether :meth:`run` is handed an empty directory for its files. A</span>
-    <span class="c1">#: model that writes no files sets it False, and gets ``None``.</span>
+    <span class="c1">#: Whether :meth:`~runtraj.models.TransportModel.run` is handed an empty directory for its files, a</span>
+    <span class="c1">#: temporary one when the caller gives none. A model that writes no</span>
+    <span class="c1">#: files sets it False, and gets ``None``.</span>
     <span class="n">needs_workdir</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="c1">#: The file in the workdir the model writes its log to, such as</span>
+    <span class="c1">#: HYSPLIT's ``hysplit.log``, or ``None``. runtraj reads it in as the</span>
+    <span class="c1">#: run's log (``log`` of :class:`~runtraj.models.ModelRun`), or as the log of the</span>
+    <span class="c1">#: :class:`~runtraj.exceptions.SimulationError` a failed run raised.</span>
+    <span class="n">log_file</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 
 <div class="viewcode-block" id="TransportModel.run">
 <a class="viewcode-back" href="../../../reference/_api/runtraj.models.TransportModel.run.html#runtraj.models.TransportModel.run">[docs]</a>
@@ -840,10 +892,11 @@
 <span class="sd">            project its directories are absolute.</span>
 <span class="sd">        window : tuple of datetime</span>
 <span class="sd">            The time the run covers, ``(start, end)`` in time order</span>
-<span class="sd">            (:func:`runtraj.meteorology.run_window`).</span>
+<span class="sd">            (:func:`runtraj.models.run_window`).</span>
 <span class="sd">        workdir : Path, optional</span>
-<span class="sd">            An empty directory for the run's files, kept when the run fails.</span>
-<span class="sd">            ``None`` for a model that does not need one (:attr:`needs_workdir`).</span>
+<span class="sd">            An empty directory for the run's files, kept when the run fails,</span>
+<span class="sd">            or a temporary one. ``None`` for a model that does not need one</span>
+<span class="sd">            (:attr:`needs_workdir`).</span>
 <span class="sd">        timeout : int, optional</span>
 <span class="sd">            Time limit in seconds, for a model that runs a program.</span>
 <span class="sd">            ``None`` waits indefinitely.</span>
@@ -851,7 +904,8 @@
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
 <span class="sd">        SimulationError</span>
-<span class="sd">            When the run fails, with the model's log in ``log``.</span>
+<span class="sd">            When the run fails, with the model's log in ``log`` (read from</span>
+<span class="sd">            :attr:`log_file` when the model names one).</span>
 <span class="sd">        """</span></div>
 
 
@@ -866,6 +920,22 @@
 <span class="sd">        whose model makes another type has none.</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="s2">"particles"</span></div>
+
+
+<div class="viewcode-block" id="TransportModel.columns">
+<a class="viewcode-back" href="../../../reference/_api/runtraj.models.TransportModel.columns.html#runtraj.models.TransportModel.columns">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">columns</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">C</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the particle columns a run with *config* writes, by the particle table's names; the required ones here.</span>
+
+<span class="sd">        The columns of :data:`runtraj.particles.PARTICLE_SCHEMA`, and every</span>
+<span class="sd">        other one the model writes, such as ``terrain_height``. ``runtraj check`` reads</span>
+<span class="sd">        them before any run and hands them to each stage's</span>
+<span class="sd">        :meth:`~runtraj.stages.Stage.check`, so a stage can say which column</span>
+<span class="sd">        it needs that the transport model will not write. Only asked of a</span>
+<span class="sd">        model whose result is particles.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">PARTICLE_SCHEMA</span><span class="o">.</span><span class="n">names</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="TransportModel.result_files">
@@ -921,12 +991,7 @@
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the releases the model cannot run with *config*, one row each; none here.</span>
 
-<span class="sd">        *releases* is a table with one row per release point (``release``,</span>
-<span class="sd">        ``kind``, ``time``, ``longitude``, ``latitude``, ``altitude``,</span>
-<span class="sd">        ``altitude_ref``). It returns a DataFrame with ``check``,</span>
-<span class="sd">        ``release`` and ``message`` columns, in that order, one row for each</span>
-<span class="sd">        release it cannot run; a row whose ``release`` is ``NA`` is about the</span>
-<span class="sd">        settings, and refuses every release. ``runtraj check`` lists them, and</span>
+<span class="sd">        ``runtraj check`` lists them, and</span>
 <span class="sd">        :func:`run_model` fails them with the reason ``RELEASE_REFUSED``</span>
 <span class="sd">        before the model runs, so :meth:`run` never gets such a release. HYSPLIT refuses a</span>
 <span class="sd">        multipoint release whose points share a horizontal location, which</span>
@@ -935,6 +1000,21 @@
 <span class="sd">        its ``hycs_std`` would ignore (HYSPLIT's ``krand`` 10 to 13 before</span>
 <span class="sd">        5.1.0, HYSPLIT's ``dswf`` in ``varsiwant`` before 5.2.0, the wind</span>
 <span class="sd">        error in the concentration mode from 5.3.0).</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        releases : pandas.DataFrame</span>
+<span class="sd">            One row per release point: ``release``, ``kind``, ``time``,</span>
+<span class="sd">            ``longitude``, ``latitude``, ``altitude``, ``altitude_ref``.</span>
+<span class="sd">        config : TransportConfig</span>
+<span class="sd">            The model's config, of its ``config_class``.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        pandas.DataFrame</span>
+<span class="sd">            ``check``, ``release`` and ``message`` columns, in that order, one</span>
+<span class="sd">            row for each release it cannot run; a row whose ``release`` is</span>
+<span class="sd">            ``NA`` is about the settings, and refuses every release.</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">CHECK_COLUMNS</span><span class="p">))</span></div>
 
@@ -947,12 +1027,25 @@
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return where each particle of a column or multipoint release started, ``None`` here.</span>
 
-<span class="sd">        For a model that writes no row at ``age = 0``: one row per particle</span>
-<span class="sd">        with ``particle``, ``lon``, ``lat``, and ``height`` in the release's</span>
-<span class="sd">        vertical reference (:func:`runtraj.particles.add_release_heights`),</span>
-<span class="sd">        from the particles and the *config* of the run that made them.</span>
-<span class="sd">        A model that writes release rows needs none; one that writes</span>
-<span class="sd">        neither cannot run a column or multipoint release.</span>
+<span class="sd">        For a model that writes no row at ``age = 0``. A model that writes</span>
+<span class="sd">        release rows needs none; one that writes neither cannot run a column</span>
+<span class="sd">        or multipoint release.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        particles : pandas.DataFrame</span>
+<span class="sd">            The particles of the run.</span>
+<span class="sd">        release : Release</span>
+<span class="sd">            The release the run followed.</span>
+<span class="sd">        config : TransportConfig</span>
+<span class="sd">            The config of the run that made them.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        pandas.DataFrame or None</span>
+<span class="sd">            One row per particle with ``particle``, ``lon``, ``lat``, and</span>
+<span class="sd">            ``height`` in the release's vertical reference</span>
+<span class="sd">            (:func:`runtraj.particles.add_release_heights`).</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="kc">None</span></div>
 </div>
@@ -961,7 +1054,7 @@
 
 <span class="c1">#: Keys a run's settings record holds beside the transport model's own</span>
 <span class="c1">#: settings (:func:`runtraj.identity.run_settings`), or a variant reads as its</span>
-<span class="c1">#: own (:class:`runtraj.config.Variant`): a model's config may not use them.</span>
+<span class="c1">#: own (:class:`runtraj.variant.Variant`): a model's config may not use them.</span>
 <span class="n">RESERVED_SETTINGS</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span>
     <span class="p">{</span><span class="s2">"met"</span><span class="p">,</span> <span class="s2">"model"</span><span class="p">,</span> <span class="s2">"ensemble"</span><span class="p">,</span> <span class="s2">"realization"</span><span class="p">,</span> <span class="s2">"realizations"</span><span class="p">,</span> <span class="s2">"stages"</span><span class="p">}</span>
 <span class="p">)</span>

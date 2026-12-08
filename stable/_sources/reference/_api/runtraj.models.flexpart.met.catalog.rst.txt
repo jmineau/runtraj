@@ -1,0 +1,6 @@
+﻿runtraj.models.flexpart.met.catalog
+===================================
+
+.. currentmodule:: runtraj.models.flexpart.met
+
+.. autofunction:: catalog

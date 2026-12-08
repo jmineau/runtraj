@@ -10,9 +10,7 @@
 
 .. class-signature:: runtraj.models.flexpart.FlexpartModel
 
-
 .. class-parameters:: runtraj.models.flexpart.FlexpartModel
-
 
 
 Attributes
@@ -22,6 +20,7 @@ Attributes
    :toctree:
    :nosignatures:
 
+   ~FlexpartModel.log_file
    ~FlexpartModel.name
 
 
@@ -33,6 +32,7 @@ Methods
    :toctree:
 
    ~FlexpartModel.check_releases
+   ~FlexpartModel.columns
    ~FlexpartModel.release_rows
    ~FlexpartModel.run
    ~FlexpartModel.sha256

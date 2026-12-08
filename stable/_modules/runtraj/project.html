@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>runtraj.project &#8212; runtraj 0.1.0a8</title>
+    <title>runtraj.project &#8212; runtraj 0.1.0a9</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=ce5e50ae"></script>
+    <script src="../../_static/documentation_options.js?v=6a26d4b7"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a8';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a8" />
+  <meta name="docsearch:version" content="0.1.0a9" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -481,7 +481,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj._paths</span><span class="w"> </span><span class="kn">import</span> <span class="n">absolute</span><span class="p">,</span> <span class="n">atomic_path</span><span class="p">,</span> <span class="n">location</span><span class="p">,</span> <span class="n">write_parquet</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.check</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_project</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProjectConfig</span><span class="p">,</span> <span class="n">Variant</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProjectConfig</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExecutionConfig</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.fetch</span><span class="w"> </span><span class="kn">import</span> <span class="n">fetch_project</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.output</span><span class="w"> </span><span class="kn">import</span> <span class="n">Output</span><span class="p">,</span> <span class="n">completed</span>
@@ -501,6 +501,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.simulation</span><span class="w"> </span><span class="kn">import</span> <span class="n">Simulation</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.stages</span><span class="w"> </span><span class="kn">import</span> <span class="n">COLUMN_NAMES</span><span class="p">,</span> <span class="n">FAILURE_COLUMNS</span><span class="p">,</span> <span class="n">SIMULATION_COLUMNS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.trajectories</span><span class="w"> </span><span class="kn">import</span> <span class="n">trajectories_from_table</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.variant</span><span class="w"> </span><span class="kn">import</span> <span class="n">Variant</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
@@ -556,6 +557,14 @@
             <span class="n">frame</span><span class="p">[</span><span class="s2">"release"</span><span class="p">],</span> <span class="n">frame</span><span class="p">[</span><span class="s2">"variant"</span><span class="p">],</span> <span class="n">frame</span><span class="p">[</span><span class="s2">"realization"</span><span class="p">],</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span>
         <span class="p">)</span>
     <span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_tagged</span><span class="p">(</span><span class="n">part</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">variant</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">realization</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return *part* with the ``variant`` and ``realization`` columns of the simulations it holds."""</span>
+    <span class="k">return</span> <span class="n">part</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span>
+        <span class="n">variant</span><span class="o">=</span><span class="n">variant</span><span class="p">,</span>
+        <span class="n">realization</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">realization</span><span class="p">],</span> <span class="s2">"Int64"</span><span class="p">)</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">part</span><span class="p">)),</span>
+    <span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_groups</span><span class="p">(</span><span class="n">frame</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]]:</span>
@@ -908,7 +917,7 @@
 <span class="sd">        Add releases to ``releases.csv`` and return the ids of the new ones.</span>
 
 <span class="sd">        The file is created if needed, and otherwise only appended to, in its</span>
-<span class="sd">        own columns (:func:`runtraj.releases.table.append_releases_csv`). Releases</span>
+<span class="sd">        own columns (``append_releases_csv``). Releases</span>
 <span class="sd">        it already holds are skipped. The new file replaces the old one in one</span>
 <span class="sd">        step, so a program reading it, or a stop part way, never sees half a</span>
 <span class="sd">        file. A ``releases.csv`` that is a link to another file is left a link,</span>
@@ -1063,6 +1072,20 @@
 <span class="sd">        A simulation is a value built from its release, its variant, and the</span>
 <span class="sd">        output directory, so it is cheap. It knows where its results are and</span>
 <span class="sd">        loads them.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        release_id : str</span>
+<span class="sd">            The release's id, from ``releases.csv``.</span>
+<span class="sd">        variant : str</span>
+<span class="sd">            The variant's name, from ``config.yaml``.</span>
+<span class="sd">        realization : int, optional</span>
+<span class="sd">            Which realization of an ensemble variant (``realizations: N``),</span>
+<span class="sd">            from ``0`` to ``N - 1``; ``None`` for a variant that runs once.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Simulation</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
@@ -1240,14 +1263,14 @@
 <span class="sd">            are ``True`` when the result exists, ``False`` when it is</span>
 <span class="sd">            missing, and ``NA`` when the variant does not make it. ``state``</span>
 <span class="sd">            is ``complete`` when every expected result exists</span>
-<span class="sd">            (:attr:`runtraj.simulation.Simulation.is_complete`), ``failed`` when the last</span>
+<span class="sd">            (:attr:`runtraj.Simulation.is_complete`), ``failed`` when the last</span>
 <span class="sd">            run failed, ``interrupted`` when a run of its particles started</span>
 <span class="sd">            and stopped before it finished (a time limit, preemption, or a</span>
 <span class="sd">            killed process), and ``pending`` when nothing has run.</span>
 <span class="sd">            ``stage`` (``particles``, the other result type, or the stage</span>
 <span class="sd">            that failed), ``reason``,</span>
 <span class="sd">            and ``message`` say why a failed simulation failed</span>
-<span class="sd">            (:attr:`runtraj.simulation.Simulation.failure`), and are ``NA`` for the</span>
+<span class="sd">            (:attr:`runtraj.Simulation.failure`), and are ``NA`` for the</span>
 <span class="sd">            others.</span>
 
 <span class="sd">        Examples</span>
@@ -1311,7 +1334,7 @@
 <span class="sd">        A simulation without the model's result is explained by that</span>
 <span class="sd">        result's record. One with it is explained by the record of the first</span>
 <span class="sd">        stage, in the order they run, that has no file where what it reads</span>
-<span class="sd">        exists and that has a record (:attr:`runtraj.simulation.Simulation.failure`).</span>
+<span class="sd">        exists and that has a record (:attr:`runtraj.Simulation.failure`).</span>
 <span class="sd">        Only those releases' date folders are listed, and only the records</span>
 <span class="sd">        found are read.</span>
 <span class="sd">        """</span>
@@ -1388,7 +1411,7 @@
 <span class="sd">            variant that makes particles by default.</span>
 <span class="sd">        columns : list of str, optional</span>
 <span class="sd">            Only these particle columns, such as ``["particle", "age",</span>
-<span class="sd">            "lon", "lat", "foot"]``, after ``release``, ``variant``, and</span>
+<span class="sd">            "lon", "lat", "flux_sensitivity"]``, after ``release``, ``variant``, and</span>
 <span class="sd">            ``realization``. ``time`` (UTC) is built from ``age``. Every</span>
 <span class="sd">            column by default. Fewer columns read faster and take less</span>
 <span class="sd">            memory.</span>
@@ -1415,9 +1438,11 @@
 <span class="sd">        ValueError</span>
 <span class="sd">            If a selected variant makes another type of result, such as</span>
 <span class="sd">            concentration (:meth:`concentration`) or trajectories</span>
-<span class="sd">            (:meth:`trajectories`).</span>
+<span class="sd">            (:meth:`trajectories`), or no variant of the project makes</span>
+<span class="sd">            particles.</span>
 <span class="sd">        """</span>
         <span class="n">first</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"release"</span><span class="p">,</span> <span class="s2">"variant"</span><span class="p">,</span> <span class="s2">"realization"</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_require_type</span><span class="p">(</span><span class="s2">"particles"</span><span class="p">,</span> <span class="s2">"particle"</span><span class="p">)</span>
         <span class="n">with_time</span> <span class="o">=</span> <span class="n">columns</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="s2">"time"</span> <span class="ow">in</span> <span class="n">columns</span>
         <span class="n">stored</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">if</span> <span class="n">columns</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -1433,10 +1458,7 @@
             <span class="n">releases</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="s2">"release"</span><span class="p">])</span> <span class="k">if</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">present</span><span class="p">]</span>
             <span class="n">table</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="s2">"particles"</span><span class="p">,</span> <span class="n">variant</span><span class="p">,</span> <span class="n">releases</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">stored</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">table</span><span class="o">.</span><span class="n">num_rows</span><span class="p">:</span>
-                <span class="n">part</span> <span class="o">=</span> <span class="n">particles_from_table</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">with_time</span><span class="p">)</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">variant</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
-                <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
-                    <span class="n">part</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">realization</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">k</span><span class="p">],</span> <span class="s2">"Int64"</span><span class="p">)</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">part</span><span class="p">)))</span>
-                <span class="p">)</span>
+                <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_tagged</span><span class="p">(</span><span class="n">particles_from_table</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">with_time</span><span class="p">),</span> <span class="n">name</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">parts</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">(</span><span class="n">first</span><span class="p">))</span>
         <span class="n">particles</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -1553,10 +1575,10 @@
 <span class="sd">        -------</span>
 <span class="sd">        pandas.DataFrame</span>
 <span class="sd">            The trajectory table (:mod:`runtraj.trajectories`) with</span>
-<span class="sd">            ``release`` and ``variant`` first. A trajectory is told from</span>
-<span class="sd">            another by ``release``, ``variant`` and ``trajectory``</span>
-<span class="sd">            together. Simulations without a result are left out, and the</span>
-<span class="sd">            table is empty when none has one yet.</span>
+<span class="sd">            ``release``, ``variant`` and ``realization`` first. A trajectory</span>
+<span class="sd">            is told from another by ``release``, ``variant``, ``realization``</span>
+<span class="sd">            and ``trajectory`` together. Simulations without a result are</span>
+<span class="sd">            left out, and the table is empty when none has one yet.</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
@@ -1571,7 +1593,7 @@
 <span class="sd">        ...     "zagl"</span>
 <span class="sd">        ... ].max()  # doctest: +SKIP</span>
 <span class="sd">        """</span>
-        <span class="n">first</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"release"</span><span class="p">,</span> <span class="s2">"variant"</span><span class="p">]</span>
+        <span class="n">first</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"release"</span><span class="p">,</span> <span class="s2">"variant"</span><span class="p">,</span> <span class="s2">"realization"</span><span class="p">]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_require_type</span><span class="p">(</span><span class="s2">"trajectories"</span><span class="p">,</span> <span class="s2">"trajectory"</span><span class="p">)</span>
         <span class="n">frame</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_of_type</span><span class="p">(</span><span class="s2">"trajectories"</span><span class="p">,</span> <span class="n">sel</span><span class="p">)</span>
         <span class="n">parts</span> <span class="o">=</span> <span class="p">[]</span>
@@ -1582,7 +1604,7 @@
             <span class="n">releases</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="s2">"release"</span><span class="p">])</span> <span class="k">if</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">present</span><span class="p">]</span>
             <span class="n">table</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="s2">"trajectories"</span><span class="p">,</span> <span class="n">variant</span><span class="p">,</span> <span class="n">releases</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">table</span><span class="o">.</span><span class="n">num_rows</span><span class="p">:</span>
-                <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">trajectories_from_table</span><span class="p">(</span><span class="n">table</span><span class="p">)</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">variant</span><span class="o">=</span><span class="n">name</span><span class="p">))</span>
+                <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_tagged</span><span class="p">(</span><span class="n">trajectories_from_table</span><span class="p">(</span><span class="n">table</span><span class="p">),</span> <span class="n">name</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">parts</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">(</span><span class="n">first</span><span class="p">))</span>
         <span class="n">found</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -1597,10 +1619,18 @@
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return what would stop the project's simulations, found before any run.</span>
 
-<span class="sd">        Looks only at the inputs, and runs and downloads nothing. For each</span>
-<span class="sd">        variant it checks that:</span>
+<span class="sd">        Looks only at the inputs, and runs and downloads nothing. Each</span>
+<span class="sd">        finding has the name in parentheses below in its ``check`` column.</span>
+<span class="sd">        For each variant it checks that:</span>
 
 <span class="sd">        - the project has releases (``releases``);</span>
+<span class="sd">        - the transport model's executable is there, such as HYSPLIT's</span>
+<span class="sd">          ``hycs_std`` (``model``);</span>
+<span class="sd">        - the transport model can run each release, such as a HYSPLIT</span>
+<span class="sd">          multipoint release whose points share a location</span>
+<span class="sd">          (``release_refused``), and its settings, such as the settings a</span>
+<span class="sd">          HYSPLIT build older than the one that added them ignores</span>
+<span class="sd">          (``setting_refused``);</span>
 <span class="sd">        - the met's ``directory`` exists and holds a met file (``met_directory``);</span>
 <span class="sd">        - every met file each release's run needs is there, naming the</span>
 <span class="sd">          hours (``met_files``), and a run needs at most the 128 files</span>
@@ -1611,12 +1641,16 @@
 <span class="sd">        - each release is inside the grid of the met files its run starts</span>
 <span class="sd">          in, when the crop is off (``met_domain``), or inside the met's</span>
 <span class="sd">          crop box, ``subgrid_bounds``, when it is on (``met_crop``);</span>
-<span class="sd">        - HYSPLIT's ``varsiwant`` holds ``zsfc`` when a release is above sea level</span>
-<span class="sd">          (``altitude_ref="msl"``) and a run reads it: the release heights</span>
-<span class="sd">          of a multipoint release whose points are less than 1 km apart and</span>
-<span class="sd">          at different altitudes, or what a stage says it reads (``zsfc``);</span>
-<span class="sd">        - what each stage of the project finds in its own settings and the</span>
-<span class="sd">          releases (:meth:`runtraj.stages.Stage.check`).</span>
+<span class="sd">        - no two mets of one transport model record the same settings,</span>
+<span class="sd">          which a run refuses too: give each a ``label`` (``met_label``);</span>
+<span class="sd">        - the transport model writes ``terrain_height``</span>
+<span class="sd">          (:meth:`runtraj.models.TransportModel.columns`) when a multipoint</span>
+<span class="sd">          release is above sea level (``altitude_ref="msl"``) and its points</span>
+<span class="sd">          are less than 1 km apart at different altitudes, since the run</span>
+<span class="sd">          reads it to match their release heights (``terrain_height``);</span>
+<span class="sd">        - what each stage of the project finds in its own settings, the</span>
+<span class="sd">          releases and the particle columns the transport model writes,</span>
+<span class="sd">          under names the stage chooses (:meth:`runtraj.stages.Stage.check`).</span>
 
 <span class="sd">        A met with ``download`` has no files to look for: they are fetched</span>
 <span class="sd">        when a run needs them, so only its crop is checked.</span>
@@ -1740,8 +1774,18 @@
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Run every simulation that has not finished, and wait for it.</span>
 
-<span class="sd">        Shorthand for :func:`runtraj.execution.run`, which documents the</span>
-<span class="sd">        parameters. Use :meth:`submit` to submit to a scheduler and return at once.</span>
+<span class="sd">        Shorthand for :func:`runtraj.execution.run`. Use :meth:`submit` to</span>
+<span class="sd">        submit to a scheduler and return at once.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        skip_existing, compute_root, execution, releases, task</span>
+<span class="sd">            As for :func:`runtraj.execution.run`.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        pandas.DataFrame</span>
+<span class="sd">            The status table of the simulations that ran.</span>
 <span class="sd">        """</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution</span><span class="w"> </span><span class="kn">import</span> <span class="n">run</span>
 
@@ -1768,9 +1812,18 @@
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Submit every simulation that has not finished to the scheduler ``execution.backend`` names, and return at once.</span>
 
-<span class="sd">        Shorthand for :func:`runtraj.execution.submit`, which documents the</span>
-<span class="sd">        parameters. Returns the scheduler's job id (the Kubernetes Job's name),</span>
-<span class="sd">        or ``None`` when nothing needs to run.</span>
+<span class="sd">        Shorthand for :func:`runtraj.execution.submit`.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        skip_existing, compute_root, execution, releases</span>
+<span class="sd">            As for :func:`runtraj.execution.submit`.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        str or None</span>
+<span class="sd">            The scheduler's job id (the Kubernetes Job's name), or ``None``</span>
+<span class="sd">            when nothing needs to run.</span>
 <span class="sd">        """</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution</span><span class="w"> </span><span class="kn">import</span> <span class="n">submit</span>
 

@@ -10,9 +10,7 @@
 
 .. class-signature:: runtraj.execution.Volume
 
-
 .. class-parameters:: runtraj.execution.Volume
-
 
 
 

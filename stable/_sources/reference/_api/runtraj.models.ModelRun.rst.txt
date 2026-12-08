@@ -10,9 +10,7 @@
 
 .. class-signature:: runtraj.models.ModelRun
 
-
 .. class-parameters:: runtraj.models.ModelRun
-
 
 
 

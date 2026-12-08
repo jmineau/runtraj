@@ -1,0 +1,6 @@
+﻿runtraj.models.run\_window
+==========================
+
+.. currentmodule:: runtraj.models
+
+.. autofunction:: run_window

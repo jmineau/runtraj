@@ -1,0 +1,6 @@
+﻿runtraj.fetch.FETCH\_COLUMNS
+============================
+
+.. currentmodule:: runtraj.fetch
+
+.. autodata:: FETCH_COLUMNS

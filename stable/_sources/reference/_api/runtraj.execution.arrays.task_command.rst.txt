@@ -1,0 +1,6 @@
+﻿runtraj.execution.arrays.task\_command
+======================================
+
+.. currentmodule:: runtraj.execution.arrays
+
+.. autofunction:: task_command

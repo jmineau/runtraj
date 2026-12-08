@@ -1,0 +1,6 @@
+﻿runtraj.execution.slurm.MAX\_REQUEUES
+=====================================
+
+.. currentmodule:: runtraj.execution.slurm
+
+.. autodata:: MAX_REQUEUES

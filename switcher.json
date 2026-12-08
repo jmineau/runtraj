@@ -5,10 +5,15 @@
     "url": "https://jmineau.github.io/runtraj/dev/"
   },
   {
-    "name": "0.1.0a8 (latest)",
-    "version": "0.1.0a8",
+    "name": "0.1.0a9 (latest)",
+    "version": "0.1.0a9",
     "url": "https://jmineau.github.io/runtraj/stable/",
     "preferred": true
+  },
+  {
+    "name": "0.1.0a8",
+    "version": "0.1.0a8",
+    "url": "https://jmineau.github.io/runtraj/0.1.0a8/"
   },
   {
     "name": "0.1.0a7",

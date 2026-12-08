@@ -1,0 +1,6 @@
+﻿runtraj.spatial.haversine\_km
+=============================
+
+.. currentmodule:: runtraj.spatial
+
+.. autofunction:: haversine_km

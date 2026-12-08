@@ -1,0 +1,6 @@
+﻿runtraj.models.flexpart.inputs.outgrid
+======================================
+
+.. currentmodule:: runtraj.models.flexpart.inputs
+
+.. autofunction:: outgrid

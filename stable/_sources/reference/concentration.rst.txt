@@ -1,6 +1,8 @@
 Result Types and Concentration
 ==============================
 
+.. module:: runtraj.results
+
 .. currentmodule:: runtraj
 
 A transport model makes one type of result per run, and every model that
@@ -28,7 +30,7 @@ makes a type follows its one schema (:mod:`runtraj.results`):
 
 A model says which type a config makes with ``result(config)``
 (:class:`~runtraj.models.TransportModel`), and makes particles when it does
-not say. :attr:`runtraj.config.Variant.result` is the variant's type, and the
+not say. :attr:`runtraj.variant.Variant.result` is the variant's type, and the
 name of its tree in the output directory. ``project.status()`` has a column
 for each type a variant makes, and each type has its own read:
 :meth:`Project.particles` and ``sim.particles``,
@@ -44,11 +46,12 @@ particles, so a variant that makes another type has no stages.
    results.ResultType
    results.result_type
    results.model_result
+   results.write_result
 
 A concentration result
 ----------------------
 
-.. currentmodule:: runtraj.concentration
+.. module:: runtraj.concentration
 
 One release's result is an :class:`xarray.DataTree` with a child per grid,
 named as the grid is in ``config.yaml``. Each grid is a Dataset over
@@ -97,8 +100,9 @@ named as the grid is in ``config.yaml``. Each grid is a Dataset over
 The file of one release is NetCDF 4, a group per grid, which
 :func:`xarray.open_datatree` opens, as do ``ncdump`` and R's ``ncdf4``. Its
 root attributes say what made it: ``release`` (the release id),
-``runtraj:settings`` and ``runtraj:met_files`` (JSON, as a particle file's
-metadata), ``runtraj:hash`` and ``runtraj:version``, and, in an ensemble,
+``runtraj:release`` (the whole release as JSON, which the id of a
+multipoint release cannot give back), ``runtraj:settings`` and
+``runtraj:met_files`` (JSON, as a particle file's metadata), ``runtraj:hash`` and ``runtraj:version``, and, in an ensemble,
 ``runtraj:realization``. Writing and reading it needs ``netCDF4``, which
 ``pip install 'runtraj[concentration]'`` installs.
 
@@ -112,4 +116,5 @@ metadata), ``runtraj:hash`` and ``runtraj:version``, and, in an ensemble,
    describe_grid
    read_concentration
    write_concentration
+   CONCENTRATION_SUFFIX
    require_netcdf4

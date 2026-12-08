@@ -1,0 +1,5 @@
+runtraj.variant.Variant.check\_realization
+==========================================
+
+.. currentmodule:: runtraj.variant
+.. automethod:: Variant.check_realization

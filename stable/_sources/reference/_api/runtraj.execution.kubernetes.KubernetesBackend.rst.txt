@@ -10,9 +10,7 @@
 
 .. class-signature:: runtraj.execution.kubernetes.KubernetesBackend
 
-
 .. class-parameters:: runtraj.execution.kubernetes.KubernetesBackend
-
 
 
 Attributes

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>runtraj For HYSPLIT Users &#8212; runtraj 0.1.0a8</title>
+    <title>runtraj For HYSPLIT Users &#8212; runtraj 0.1.0a9</title>
   
   
   
@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=ce5e50ae"></script>
+    <script src="../_static/documentation_options.js?v=6a26d4b7"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -52,7 +52,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a8';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a8" />
+  <meta name="docsearch:version" content="0.1.0a9" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -423,9 +423,8 @@
 <li class="toctree-l1"><a class="reference internal" href="checking.html">Checking A Run</a></li>
 <li class="toctree-l1"><a class="reference internal" href="slurm.html">On An HPC Cluster (Slurm)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="pbs.html">On A PBS Cluster</a></li>
-<li class="toctree-l1"><a class="reference internal" href="containers.html">In Containers (Kubernetes)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="kubernetes.html">Kubernetes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="any_scheduler.html">On Any Scheduler</a></li>
-<li class="toctree-l1"><a class="reference internal" href="kubernetes_setup.html">Setting Up Kubernetes</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Results</span></p>
 <ul class="nav bd-sidenav">
@@ -438,6 +437,10 @@
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">runtraj For HYSPLIT Users</a></li>
 <li class="toctree-l1"><a class="reference internal" href="hysplit_build.html">Your Own HYSPLIT Build And Data Tables</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">FLEXPART</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="flexpart.html">FLEXPART</a></li>
 </ul>
 </div>
 </nav></div>
@@ -578,8 +581,10 @@ hour and are followed 6 hours forward:</p>
 <p><code class="docutils literal notranslate"><span class="pre">n_hours</span></code> is <code class="docutils literal notranslate"><span class="pre">CONTROL</span></code>’s total run time: positive runs forward, negative
 backward. <code class="docutils literal notranslate"><span class="pre">emisshrs</span></code> is the hours of emission, and <code class="docutils literal notranslate"><span class="pre">zagl</span></code> the height
 above ground in meters. The other columns are the met at each particle that
-<code class="docutils literal notranslate"><span class="pre">varsiwant</span></code> asks for, by HYSPLIT’s names (<code class="docutils literal notranslate"><span class="pre">mlht</span></code>, <code class="docutils literal notranslate"><span class="pre">pres</span></code>, <code class="docutils literal notranslate"><span class="pre">dens</span></code>,
-…), and <code class="docutils literal notranslate"><span class="pre">foot</span></code> is HYSPLIT’s own. <code class="docutils literal notranslate"><span class="pre">krand=2</span></code> with a <code class="docutils literal notranslate"><span class="pre">seed</span></code> makes the
+<code class="docutils literal notranslate"><span class="pre">varsiwant</span></code> asks for, under readable names: <code class="docutils literal notranslate"><span class="pre">mlht</span></code> is
+<code class="docutils literal notranslate"><span class="pre">mixed_layer_height</span></code>, <code class="docutils literal notranslate"><span class="pre">pres</span></code> is <code class="docutils literal notranslate"><span class="pre">pressure</span></code>, <code class="docutils literal notranslate"><span class="pre">dens</span></code> is <code class="docutils literal notranslate"><span class="pre">density</span></code>,
+and <code class="docutils literal notranslate"><span class="pre">foot</span></code> is <code class="docutils literal notranslate"><span class="pre">flux_sensitivity</span></code> (<a class="reference internal" href="../reference/particles.html"><span class="doc">The Particle Table</span></a> lists
+them all). <code class="docutils literal notranslate"><span class="pre">krand=2</span></code> with a <code class="docutils literal notranslate"><span class="pre">seed</span></code> makes the
 run repeatable.</p>
 <p>The met is the folder of your ARL files. runtraj reads which times each
 file holds from its header, and gives HYSPLIT the ones the run needs.
@@ -693,7 +698,7 @@ because <code class="docutils literal notranslate"><span class="pre">hycs_std</s
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SETUP.CFG</span></code> <code class="docutils literal notranslate"><span class="pre">ICHEM</span></code>, <code class="docutils literal notranslate"><span class="pre">IDSP</span></code></p></td>
 <td><p>8 and 2, the only values with which HYSPLIT writes particles
-(<code class="xref py py-data docutils literal notranslate"><span class="pre">FIXED_SETUP</span></code>; <code class="docutils literal notranslate"><span class="pre">ichem</span></code> may
+(<a class="reference internal" href="../reference/_api/runtraj.models.hysplit.config.FIXED_SETUP.html#runtraj.models.hysplit.config.FIXED_SETUP" title="runtraj.models.hysplit.config.FIXED_SETUP"><code class="xref py py-data docutils literal notranslate"><span class="pre">FIXED_SETUP</span></code></a>; <code class="docutils literal notranslate"><span class="pre">ichem</span></code> may
 be 8 or left out); with <code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">concentration</span></code>, <code class="docutils literal notranslate"><span class="pre">ICHEM</span></code> from
 <code class="docutils literal notranslate"><span class="pre">ichem</span></code>, 0 unless set, and <code class="docutils literal notranslate"><span class="pre">IDSP</span></code> left to HYSPLIT
 (<a class="reference internal" href="concentration.html"><span class="doc">Concentration Grids</span></a>)</p></td>

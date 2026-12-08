@@ -1,0 +1,19 @@
+﻿runtraj.particles.ParticleMetadata
+==================================
+
+.. currentmodule:: runtraj.particles
+
+
+
+
+
+
+.. class-signature:: runtraj.particles.ParticleMetadata
+
+.. class-parameters:: runtraj.particles.ParticleMetadata
+
+
+
+
+
+

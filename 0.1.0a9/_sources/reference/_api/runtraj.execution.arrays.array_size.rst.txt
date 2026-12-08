@@ -1,0 +1,6 @@
+﻿runtraj.execution.arrays.array\_size
+====================================
+
+.. currentmodule:: runtraj.execution.arrays
+
+.. autofunction:: array_size

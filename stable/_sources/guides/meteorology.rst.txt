@@ -10,7 +10,7 @@ HYSPLIT reads meteorology in the format of NOAA's Air Resources Laboratory
 (ARL), and the rest of this page is about those files. NOAA publishes ARL
 files for HRRR, NAM, GDAS, GFS and other models, and many research groups
 keep an archive of them. FLEXPART reads GRIB files, which runtraj uses as
-they are (:doc:`../reference/flexpart`).
+they are: a FLEXPART user reads :doc:`flexpart` instead.
 
 .. This page runs when the docs are built, on the HRRR files the tests cache
    (14 and 15 January 2021 around Salt Lake City).
@@ -80,7 +80,7 @@ hours back:
 
 .. ipython:: python
 
-   from runtraj.meteorology import run_window
+   from runtraj.models import run_window
    from runtraj.models.hysplit import Met, HysplitMetConfig
 
    hrrr = Met("hrrr", HysplitMetConfig(directory=met_dir))
@@ -254,7 +254,7 @@ ERA5
 ERA5, ECMWF's reanalysis, is not published in ARL format, and runtraj does
 not convert it, so for HYSPLIT convert it to ARL first. Then it is a met like
 any other. (FLEXPART reads the GRIB files flex_extract writes as they are:
-:doc:`../reference/flexpart`.) For HYSPLIT we recommend two settings that
+:doc:`flexpart`.) For HYSPLIT we recommend two settings that
 differ from the defaults:
 
 .. code-block:: yaml

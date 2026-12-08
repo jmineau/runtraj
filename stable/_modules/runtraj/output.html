@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>runtraj.output &#8212; runtraj 0.1.0a8</title>
+    <title>runtraj.output &#8212; runtraj 0.1.0a9</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=ce5e50ae"></script>
+    <script src="../../_static/documentation_options.js?v=6a26d4b7"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a8';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a8" />
+  <meta name="docsearch:version" content="0.1.0a9" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -503,11 +503,11 @@
 
 <span class="sd">Start from :class:`Output` and a resolved variant (``project.variants``).</span>
 <span class="sd">Every function takes the kind of result, ``"particles"`` (or another</span>
-<span class="sd">result type, :attr:`runtraj.config.Variant.result`) or a stage's name, and</span>
+<span class="sd">result type, :attr:`runtraj.variant.Variant.result`) or a stage's name, and</span>
 <span class="sd">the variant::</span>
 
 <span class="sd">    out = Output("output")</span>
-<span class="sd">    out.write_particles(variant, release, frame, met_files)</span>
+<span class="sd">    out.write_result(variant, release, frame, met_files)</span>
 <span class="sd">    out.path("particles", variant, release.id)  # one release's file</span>
 <span class="sd">    out.present("footprint", variant, release_ids)  # which have the stage's file</span>
 <span class="sd">    out.make_path("footprint", variant, release.id)  # where a stage writes</span>
@@ -543,7 +543,7 @@
     <span class="n">settings_hash</span><span class="p">,</span>
     <span class="n">stage_hash</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.particles.table</span><span class="w"> </span><span class="kn">import</span> <span class="n">OLD_FILE</span><span class="p">,</span> <span class="n">check_temp_name</span><span class="p">,</span> <span class="n">float64_schema</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.particles.table</span><span class="w"> </span><span class="kn">import</span> <span class="n">OLD_FILE</span><span class="p">,</span> <span class="n">float64_schema</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.releases</span><span class="w"> </span><span class="kn">import</span> <span class="n">Release</span><span class="p">,</span> <span class="n">parse_release_id</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.results</span><span class="w"> </span><span class="kn">import</span> <span class="n">RESULT_TYPES</span><span class="p">,</span> <span class="n">result_type</span><span class="p">,</span> <span class="n">write_result</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.stages</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_stage</span>
@@ -551,7 +551,7 @@
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">upath</span><span class="w"> </span><span class="kn">import</span> <span class="n">UPath</span>
 
-    <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">Variant</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.variant</span><span class="w"> </span><span class="kn">import</span> <span class="n">Variant</span>
 
 <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
 
@@ -580,10 +580,10 @@
 <span class="sd">    rejects raises its error.</span>
 <span class="sd">    """</span>
     <span class="n">rid</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">release_id</span><span class="p">)</span>
-    <span class="n">stamp</span> <span class="o">=</span> <span class="n">rid</span><span class="p">[:</span><span class="mi">12</span><span class="p">]</span>  <span class="c1"># YYYYMMDDHHMM</span>
+    <span class="n">stamp</span> <span class="o">=</span> <span class="n">rid</span><span class="p">[:</span><span class="mi">12</span><span class="p">]</span>  <span class="c1"># YYYYMMDDHHMM, then _ or the seconds</span>
     <span class="k">if</span> <span class="p">(</span>
         <span class="nb">len</span><span class="p">(</span><span class="n">rid</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">13</span>
-        <span class="ow">and</span> <span class="n">rid</span><span class="p">[</span><span class="mi">12</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"_"</span>
+        <span class="ow">and</span> <span class="p">(</span><span class="n">rid</span><span class="p">[</span><span class="mi">12</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"_"</span> <span class="ow">or</span> <span class="p">(</span><span class="n">rid</span><span class="p">[</span><span class="mi">12</span><span class="p">:</span><span class="mi">14</span><span class="p">]</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span> <span class="ow">and</span> <span class="n">rid</span><span class="p">[</span><span class="mi">14</span><span class="p">:</span><span class="mi">15</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"_"</span><span class="p">))</span>
         <span class="ow">and</span> <span class="n">stamp</span><span class="o">.</span><span class="n">isascii</span><span class="p">()</span>
         <span class="ow">and</span> <span class="n">stamp</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span>
         <span class="ow">and</span> <span class="n">stamp</span><span class="p">[</span><span class="mi">8</span><span class="p">:</span><span class="mi">10</span><span class="p">]</span> <span class="o">&lt;</span> <span class="s2">"24"</span>
@@ -1563,12 +1563,6 @@
         <span class="n">dataset</span> <span class="o">=</span> <span class="n">open_dataset</span><span class="p">(</span><span class="n">schema</span><span class="o">=</span><span class="n">float64_schema</span><span class="p">(</span><span class="n">first</span><span class="p">))</span>
         <span class="k">if</span> <span class="s2">"release"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">dataset</span><span class="o">.</span><span class="n">schema</span><span class="o">.</span><span class="n">names</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">_old_files_message</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="n">folder</span><span class="p">,</span> <span class="n">paths</span><span class="p">))</span>
-        <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"particles"</span><span class="p">:</span>  <span class="c1"># the first file's, as the dataset's columns are</span>
-            <span class="n">check_temp_name</span><span class="p">(</span>
-                <span class="n">first</span><span class="o">.</span><span class="n">names</span><span class="p">,</span>
-                <span class="n">first</span><span class="o">.</span><span class="n">metadata</span> <span class="ow">or</span> <span class="p">{},</span>
-                <span class="sa">f</span><span class="s2">"The first </span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s2"> file in </span><span class="si">{</span><span class="n">folder</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
-            <span class="p">)</span>
         <span class="k">if</span> <span class="n">columns</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">table</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">to_table</span><span class="p">()</span>
         <span class="k">else</span><span class="p">:</span>
@@ -1678,36 +1672,6 @@
 
     <span class="c1"># -- writing -----------------------------------------------------------</span>
 
-<div class="viewcode-block" id="Output.write_particles">
-<a class="viewcode-back" href="../../reference/_api/runtraj.output.Output.write_particles.html#runtraj.output.Output.write_particles">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">write_particles</span><span class="p">(</span>
-        <span class="bp">self</span><span class="p">,</span>
-        <span class="n">variant</span><span class="p">:</span> <span class="n">Variant</span><span class="p">,</span>
-        <span class="n">release</span><span class="p">:</span> <span class="n">Release</span><span class="p">,</span>
-        <span class="n">particles</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
-        <span class="n">met_files</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Path</span><span class="p">],</span>
-        <span class="n">realization</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span> <span class="o">|</span> <span class="n">UPath</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Write a release's particles (:func:`runtraj.particles.write_particles`).</span>
-
-<span class="sd">        The file records the run's settings, so it reads alone, and the</span>
-<span class="sd">        folder's settings hash, the runtraj version, and the realization.</span>
-
-<span class="sd">        Raises</span>
-<span class="sd">        ------</span>
-<span class="sd">        ValueError</span>
-<span class="sd">            If *particles* has no rows. A particle file makes its simulation</span>
-<span class="sd">            complete, and a run with no particles is a failure</span>
-<span class="sd">            (``NO_PARTICLE_DATA``).</span>
-<span class="sd">        """</span>
-        <span class="k">if</span> <span class="n">variant</span><span class="o">.</span><span class="n">result</span> <span class="o">!=</span> <span class="s2">"particles"</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"Variant </span><span class="si">{</span><span class="n">variant</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> makes </span><span class="si">{</span><span class="n">variant</span><span class="o">.</span><span class="n">result</span><span class="si">}</span><span class="s2">, not particles."</span>
-            <span class="p">)</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">write_result</span><span class="p">(</span><span class="n">variant</span><span class="p">,</span> <span class="n">release</span><span class="p">,</span> <span class="n">particles</span><span class="p">,</span> <span class="n">met_files</span><span class="p">,</span> <span class="n">realization</span><span class="p">)</span></div>
-
-
 <div class="viewcode-block" id="Output.write_result">
 <a class="viewcode-back" href="../../reference/_api/runtraj.output.Output.write_result.html#runtraj.output.Output.write_result">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">write_result</span><span class="p">(</span>
@@ -1719,11 +1683,12 @@
         <span class="n">realization</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span> <span class="o">|</span> <span class="n">UPath</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Write a release's result of the type *variant* makes (:attr:`runtraj.config.Variant.result`).</span>
+<span class="sd">        Write a release's result of the type *variant* makes (:attr:`runtraj.variant.Variant.result`).</span>
 
-<span class="sd">        Particles as :meth:`write_particles` writes them; another type as</span>
-<span class="sd">        the type writes its file (:mod:`runtraj.results`), with the same</span>
-<span class="sd">        record of the run's settings and the same stamp.</span>
+<span class="sd">        Particles as :func:`runtraj.particles.write_particles` writes them,</span>
+<span class="sd">        with the run's settings and the folder's settings hash, the runtraj</span>
+<span class="sd">        version and the realization in the file; another type as the type</span>
+<span class="sd">        writes its file (:mod:`runtraj.results`), with the same record.</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
@@ -1794,7 +1759,7 @@
         <span class="n">leave_out</span><span class="p">:</span> <span class="n">Collection</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span> <span class="o">|</span> <span class="n">UPath</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Copy a run's working directory to :meth:`kept_workdir`, replacing an earlier copy.</span>
+<span class="sd">        Copy a run's working directory to :meth:`~runtraj.output.Output.kept_workdir`, replacing an earlier copy.</span>
 
 <span class="sd">        A failed run's is kept, so CONTROL, SETUP.CFG, and the model's own</span>
 <span class="sd">        output can be read after the job ends. The files named in</span>

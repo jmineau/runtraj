@@ -1,0 +1,38 @@
+﻿runtraj.execution.PbsConfig
+===========================
+
+.. currentmodule:: runtraj.execution
+
+
+
+
+
+
+.. class-signature:: runtraj.execution.PbsConfig
+
+.. class-parameters:: runtraj.execution.PbsConfig
+
+
+Attributes
+----------
+
+.. autosummary::
+   :toctree:
+   :nosignatures:
+
+   ~PbsConfig.resources
+   ~PbsConfig.tasks
+   ~PbsConfig.workers
+
+
+
+Methods
+-------
+
+.. autosummary::
+   :toctree:
+
+   ~PbsConfig.check
+
+
+

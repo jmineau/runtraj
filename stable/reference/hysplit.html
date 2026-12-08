@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>HYSPLIT Integration &#8212; runtraj 0.1.0a8</title>
+    <title>HYSPLIT Integration &#8212; runtraj 0.1.0a9</title>
   
   
   
@@ -42,17 +42,18 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=ce5e50ae"></script>
+    <script src="../_static/documentation_options.js?v=6a26d4b7"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'reference/hysplit';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a8';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -61,12 +62,12 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="runtraj.models.hysplit.HysplitConfig" href="_api/runtraj.models.hysplit.HysplitConfig.html" />
-    <link rel="prev" title="runtraj.output.completed" href="_api/runtraj.output.completed.html" />
+    <link rel="prev" title="runtraj.execution.backends.not_waited" href="_api/runtraj.execution.backends.not_waited.html" />
   
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a8" />
+  <meta name="docsearch:version" content="0.1.0a9" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -441,6 +442,34 @@
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.Project.trajectories.html">runtraj.Project.trajectories</a></li>
 </ul>
 </details></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.check.check_project.html">runtraj.check.check_project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.check.CHECK_COLUMNS.html">runtraj.check.CHECK_COLUMNS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.fetch.fetch_project.html">runtraj.fetch.fetch_project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.fetch.FETCH_COLUMNS.html">runtraj.fetch.FETCH_COLUMNS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.fetch.downloads.html">runtraj.fetch.downloads</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="_api/runtraj.output.Output.html">runtraj.output.Output</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.output.Output.clear_failure.html">runtraj.output.Output.clear_failure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.output.Output.failure.html">runtraj.output.Output.failure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.output.Output.failures.html">runtraj.output.Output.failures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.output.Output.folder.html">runtraj.output.Output.folder</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.output.Output.folders.html">runtraj.output.Output.folders</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.output.Output.hashes.html">runtraj.output.Output.hashes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.output.Output.keep_workdir.html">runtraj.output.Output.keep_workdir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.output.Output.kept_workdir.html">runtraj.output.Output.kept_workdir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.output.Output.kinds.html">runtraj.output.Output.kinds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.output.Output.log_path.html">runtraj.output.Output.log_path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.output.Output.logged.html">runtraj.output.Output.logged</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.output.Output.make_path.html">runtraj.output.Output.make_path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.output.Output.path.html">runtraj.output.Output.path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.output.Output.present.html">runtraj.output.Output.present</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.output.Output.read.html">runtraj.output.Output.read</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.output.Output.record_failure.html">runtraj.output.Output.record_failure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.output.Output.table.html">runtraj.output.Output.table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.output.Output.write_log.html">runtraj.output.Output.write_log</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.output.Output.write_result.html">runtraj.output.Output.write_result</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.output.completed.html">runtraj.output.completed</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="_api/runtraj.Release.html">runtraj.Release</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.Release.geometry.html">runtraj.Release.geometry</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.Release.id.html">runtraj.Release.id</a></li>
@@ -475,6 +504,7 @@
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.releases.releases_to_frame.html">runtraj.releases.releases_to_frame</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.releases.releases_from_frame.html">runtraj.releases.releases_from_frame</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.releases.parse_release_id.html">runtraj.releases.parse_release_id</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.releases.VerticalReference.html">runtraj.releases.VerticalReference</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="_api/runtraj.Simulation.html">runtraj.Simulation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.Simulation.concentration.html">runtraj.Simulation.concentration</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.Simulation.failure.html">runtraj.Simulation.failure</a></li>
@@ -495,21 +525,21 @@
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.Simulation.path.html">runtraj.Simulation.path</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="_api/runtraj.config.Variant.html">runtraj.config.Variant</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.config.Variant.build.html">runtraj.config.Variant.build</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.config.Variant.met_settings.html">runtraj.config.Variant.met_settings</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.config.Variant.readable_run_settings.html">runtraj.config.Variant.readable_run_settings</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.config.Variant.realization_numbers.html">runtraj.config.Variant.realization_numbers</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.config.Variant.result.html">runtraj.config.Variant.result</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.config.Variant.result_hash.html">runtraj.config.Variant.result_hash</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.config.Variant.run_settings.html">runtraj.config.Variant.run_settings</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.config.Variant.stage_hashes.html">runtraj.config.Variant.stage_hashes</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.config.Variant.stage_order.html">runtraj.config.Variant.stage_order</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.config.Variant.stage_settings.html">runtraj.config.Variant.stage_settings</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.config.Variant.check_realization.html">runtraj.config.Variant.check_realization</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.config.Variant.stage.html">runtraj.config.Variant.stage</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.config.Variant.stage_hashes_on.html">runtraj.config.Variant.stage_hashes_on</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.config.Variant.transport_for.html">runtraj.config.Variant.transport_for</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="_api/runtraj.variant.Variant.html">runtraj.variant.Variant</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.variant.Variant.build.html">runtraj.variant.Variant.build</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.variant.Variant.met_settings.html">runtraj.variant.Variant.met_settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.variant.Variant.readable_run_settings.html">runtraj.variant.Variant.readable_run_settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.variant.Variant.realization_numbers.html">runtraj.variant.Variant.realization_numbers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.variant.Variant.result.html">runtraj.variant.Variant.result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.variant.Variant.result_hash.html">runtraj.variant.Variant.result_hash</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.variant.Variant.run_settings.html">runtraj.variant.Variant.run_settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.variant.Variant.stage_hashes.html">runtraj.variant.Variant.stage_hashes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.variant.Variant.stage_order.html">runtraj.variant.Variant.stage_order</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.variant.Variant.stage_settings.html">runtraj.variant.Variant.stage_settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.variant.Variant.check_realization.html">runtraj.variant.Variant.check_realization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.variant.Variant.stage.html">runtraj.variant.Variant.stage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.variant.Variant.stage_hashes_on.html">runtraj.variant.Variant.stage_hashes_on</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.variant.Variant.transport_for.html">runtraj.variant.Variant.transport_for</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.identity.run_settings.html">runtraj.identity.run_settings</a></li>
@@ -518,6 +548,8 @@
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.identity.stage_hash.html">runtraj.identity.stage_hash</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.identity.settings_hash.html">runtraj.identity.settings_hash</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.identity.file_stamp.html">runtraj.identity.file_stamp</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.identity.canonical.html">runtraj.identity.canonical</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.identity.runtraj_version.html">runtraj.identity.runtraj_version</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.ModelInfo.html">runtraj.models.ModelInfo</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.read_particles.html">runtraj.read_particles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.particles.particles_metadata.html">runtraj.particles.particles_metadata</a></li>
@@ -529,7 +561,11 @@
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.particles.ParticlesAccessor.to_cf_trajectories.html">runtraj.particles.ParticlesAccessor.to_cf_trajectories</a></li>
 </ul>
 </details></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.particles.ParticleMetadata.html">runtraj.particles.ParticleMetadata</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.particles.particles_from_table.html">runtraj.particles.particles_from_table</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.spatial.horizontal_dims.html">runtraj.spatial.horizontal_dims</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.spatial.cf_axis_attrs.html">runtraj.spatial.cf_axis_attrs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.spatial.haversine_km.html">runtraj.spatial.haversine_km</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="particles.html">The Particle Table</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -547,12 +583,14 @@
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.results.ResultType.html">runtraj.results.ResultType</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.results.result_type.html">runtraj.results.result_type</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.results.model_result.html">runtraj.results.model_result</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.results.write_result.html">runtraj.results.write_result</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.concentration.CONCENTRATION_DIMS.html">runtraj.concentration.CONCENTRATION_DIMS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.concentration.SPLIT_DIMS.html">runtraj.concentration.SPLIT_DIMS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.concentration.check_concentration.html">runtraj.concentration.check_concentration</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.concentration.describe_grid.html">runtraj.concentration.describe_grid</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.concentration.read_concentration.html">runtraj.concentration.read_concentration</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.concentration.write_concentration.html">runtraj.concentration.write_concentration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.concentration.CONCENTRATION_SUFFIX.html">runtraj.concentration.CONCENTRATION_SUFFIX</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.concentration.require_netcdf4.html">runtraj.concentration.require_netcdf4</a></li>
 </ul>
 </details></li>
@@ -562,6 +600,7 @@
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.trajectories.read_trajectories.html">runtraj.trajectories.read_trajectories</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.trajectories.write_trajectories.html">runtraj.trajectories.write_trajectories</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.trajectories.trajectories_from_table.html">runtraj.trajectories.trajectories_from_table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.trajectories.TRAJECTORIES_SUFFIX.html">runtraj.trajectories.TRAJECTORIES_SUFFIX</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="transforms.html">Transforms and Sampling</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -594,6 +633,7 @@
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.transforms.averaging_kernel_table.html">runtraj.transforms.averaging_kernel_table</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.transforms.weigh.html">runtraj.transforms.weigh</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.transforms.WEIGHT.html">runtraj.transforms.WEIGHT</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.transforms.release_coordinate.html">runtraj.transforms.release_coordinate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.transforms.particle_pwf.html">runtraj.transforms.particle_pwf</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.transforms.ak_weights.html">runtraj.transforms.ak_weights</a></li>
@@ -633,12 +673,14 @@
 <li class="toctree-l2 has-children"><a class="reference internal" href="_api/runtraj.execution.SlurmConfig.html">runtraj.execution.SlurmConfig</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.execution.SlurmConfig.options.html">runtraj.execution.SlurmConfig.options</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.execution.SlurmConfig.tasks.html">runtraj.execution.SlurmConfig.tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.execution.SlurmConfig.workers.html">runtraj.execution.SlurmConfig.workers</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.execution.SlurmConfig.check.html">runtraj.execution.SlurmConfig.check</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="_api/runtraj.execution.PbsConfig.html">runtraj.execution.PbsConfig</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.execution.PbsConfig.resources.html">runtraj.execution.PbsConfig.resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.execution.PbsConfig.tasks.html">runtraj.execution.PbsConfig.tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.execution.PbsConfig.workers.html">runtraj.execution.PbsConfig.workers</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.execution.PbsConfig.check.html">runtraj.execution.PbsConfig.check</a></li>
 </ul>
 </details></li>
@@ -656,6 +698,7 @@
 </details></li>
 </ul>
 </details></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">Command Line</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="meteorology.html">Meteorology</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2 has-children"><a class="reference internal" href="_api/runtraj.models.hysplit.HysplitMetConfig.html">runtraj.models.hysplit.HysplitMetConfig</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.hysplit.HysplitMetConfig.download_options.html">runtraj.models.hysplit.HysplitMetConfig.download_options</a></li>
@@ -679,7 +722,7 @@
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.hysplit.Met.readable.html">runtraj.models.hysplit.Met.readable</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.meteorology.run_window.html">runtraj.meteorology.run_window</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.run_window.html">runtraj.models.run_window</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.meteorology.variogram.html">runtraj.meteorology.variogram</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.meteorology.fit_variogram.html">runtraj.meteorology.fit_variogram</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="_api/runtraj.meteorology.VariogramFit.html">runtraj.meteorology.VariogramFit</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -693,30 +736,16 @@
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.submit.html">runtraj.execution.submit</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.pending.html">runtraj.execution.pending</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.task_share.html">runtraj.execution.task_share</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.runner.run_here.html">runtraj.execution.runner.run_here</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.runner.NOTHING_TO_SUBMIT.html">runtraj.execution.runner.NOTHING_TO_SUBMIT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.config.TASKS_PER_WORKER.html">runtraj.execution.config.TASKS_PER_WORKER</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.runner.resolve_compute_root.html">runtraj.execution.runner.resolve_compute_root</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.worker.run_result.html">runtraj.execution.worker.run_result</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.worker.run_stage.html">runtraj.execution.worker.run_stage</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.worker.run_stages.html">runtraj.execution.worker.run_stages</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.worker.run_release.html">runtraj.execution.worker.run_release</a></li>
-<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.worker.run_releases.html">runtraj.execution.worker.run_releases</a></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="_api/runtraj.execution.Backend.html">runtraj.execution.Backend</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.execution.Backend.config_class.html">runtraj.execution.Backend.config_class</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.execution.Backend.here.html">runtraj.execution.Backend.here</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.execution.Backend.name.html">runtraj.execution.Backend.name</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.execution.Backend.takes_releases.html">runtraj.execution.Backend.takes_releases</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.execution.Backend.waits.html">runtraj.execution.Backend.waits</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.execution.Backend.describe.html">runtraj.execution.Backend.describe</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.execution.Backend.jobs.html">runtraj.execution.Backend.jobs</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.execution.Backend.run.html">runtraj.execution.Backend.run</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.execution.Backend.submit.html">runtraj.execution.Backend.submit</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="_api/runtraj.execution.BackendConfig.html">runtraj.execution.BackendConfig</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.execution.BackendConfig.tasks.html">runtraj.execution.BackendConfig.tasks</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.execution.BackendConfig.check.html">runtraj.execution.BackendConfig.check</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.get_backend.html">runtraj.execution.get_backend</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.pool.run_releases.html">runtraj.execution.pool.run_releases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.backends.apply_options.html">runtraj.execution.backends.apply_options</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="_api/runtraj.execution.runner.LocalBackend.html">runtraj.execution.runner.LocalBackend</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.execution.runner.LocalBackend.here.html">runtraj.execution.runner.LocalBackend.here</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.execution.runner.LocalBackend.name.html">runtraj.execution.runner.LocalBackend.name</a></li>
@@ -754,12 +783,22 @@
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.slurm.fetch_script.html">runtraj.execution.slurm.fetch_script</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.slurm.wait.html">runtraj.execution.slurm.wait</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.slurm.submit_array.html">runtraj.execution.slurm.submit_array</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.slurm.max_array_size.html">runtraj.execution.slurm.max_array_size</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.slurm.SLURM_MAX_ARRAY_SIZE.html">runtraj.execution.slurm.SLURM_MAX_ARRAY_SIZE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.slurm.MAX_REQUEUES.html">runtraj.execution.slurm.MAX_REQUEUES</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.slurm.NOTICE_SECONDS.html">runtraj.execution.slurm.NOTICE_SECONDS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.config.slurm_minutes.html">runtraj.execution.config.slurm_minutes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.pbs.job_script.html">runtraj.execution.pbs.job_script</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.pbs.submit_array.html">runtraj.execution.pbs.submit_array</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.pbs.wait.html">runtraj.execution.pbs.wait</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.pbs.max_array_size.html">runtraj.execution.pbs.max_array_size</a></li>
-<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.runner.write_submission.html">runtraj.execution.runner.write_submission</a></li>
-<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.runner.array_size.html">runtraj.execution.runner.array_size</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.pbs.PBS_MAX_ARRAY_SIZE.html">runtraj.execution.pbs.PBS_MAX_ARRAY_SIZE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.arrays.write_submission.html">runtraj.execution.arrays.write_submission</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.arrays.array_size.html">runtraj.execution.arrays.array_size</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.arrays.submission_folder.html">runtraj.execution.arrays.submission_folder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.arrays.task_command.html">runtraj.execution.arrays.task_command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.arrays.status_after_job.html">runtraj.execution.arrays.status_after_job</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.arrays.RELIST_SECONDS.html">runtraj.execution.arrays.RELIST_SECONDS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.kubernetes.job_manifest.html">runtraj.execution.kubernetes.job_manifest</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.kubernetes.submit_job.html">runtraj.execution.kubernetes.submit_job</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.kubernetes.project_jobs.html">runtraj.execution.kubernetes.project_jobs</a></li>
@@ -767,24 +806,60 @@
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.runner.fetch_shared.html">runtraj.execution.runner.fetch_shared</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.inputs.push.html">runtraj.execution.inputs.push</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.inputs.pull.html">runtraj.execution.inputs.pull</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.inputs.copy_inputs.html">runtraj.execution.inputs.copy_inputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.inputs.check_output_outside_copy.html">runtraj.execution.inputs.check_output_outside_copy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.inputs.hash_inputs.html">runtraj.execution.inputs.hash_inputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.kubernetes.pod_args.html">runtraj.execution.kubernetes.pod_args</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.kubernetes.project_key.html">runtraj.execution.kubernetes.project_key</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.kubernetes.label_value.html">runtraj.execution.kubernetes.label_value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.kubernetes.pull_policy.html">runtraj.execution.kubernetes.pull_policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.kubernetes.count_indexes.html">runtraj.execution.kubernetes.count_indexes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.kubernetes.kubectl_apply.html">runtraj.execution.kubernetes.kubectl_apply</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.kubernetes.kubectl_create.html">runtraj.execution.kubernetes.kubectl_create</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.kubernetes.PROJECT_LABEL.html">runtraj.execution.kubernetes.PROJECT_LABEL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.kubernetes.PROJECT_ANNOTATION.html">runtraj.execution.kubernetes.PROJECT_ANNOTATION</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.kubernetes.RETRIES.html">runtraj.execution.kubernetes.RETRIES</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.kubernetes.KEEP_FINISHED.html">runtraj.execution.kubernetes.KEEP_FINISHED</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.kubernetes.FS_GROUP.html">runtraj.execution.kubernetes.FS_GROUP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.config.SCRATCH.html">runtraj.execution.config.SCRATCH</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.kubernetes.SCRATCH_SIZE.html">runtraj.execution.kubernetes.SCRATCH_SIZE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.config.check_url.html">runtraj.execution.config.check_url</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.runner.FETCH_LOCK.html">runtraj.execution.runner.FETCH_LOCK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.inputs.has_file.html">runtraj.execution.inputs.has_file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.inputs.INPUT_FILES.html">runtraj.execution.inputs.INPUT_FILES</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.inputs.RELEASES.html">runtraj.execution.inputs.RELEASES</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.inputs.SITES.html">runtraj.execution.inputs.SITES</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.inputs.TABLES.html">runtraj.execution.inputs.TABLES</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.kubernetes.schedule_job.html">runtraj.execution.kubernetes.schedule_job</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.kubernetes.cron_job_manifest.html">runtraj.execution.kubernetes.cron_job_manifest</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.kubernetes.cron_job_name.html">runtraj.execution.kubernetes.cron_job_name</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.kubernetes.tick_args.html">runtraj.execution.kubernetes.tick_args</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.kubernetes.SCHEDULE.html">runtraj.execution.kubernetes.SCHEDULE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.kubernetes.TICK_DEADLINE.html">runtraj.execution.kubernetes.TICK_DEADLINE</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.schedule.add_due_releases.html">runtraj.execution.schedule.add_due_releases</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.schedule.due_hours.html">runtraj.execution.schedule.due_hours</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.schedule.read_sites.html">runtraj.execution.schedule.read_sites</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.schedule.hourly_releases.html">runtraj.execution.schedule.hourly_releases</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.schedule.check_now.html">runtraj.execution.schedule.check_now</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.schedule.SITE_COLUMNS.html">runtraj.execution.schedule.SITE_COLUMNS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.schedule.WINDOW_HOURS.html">runtraj.execution.schedule.WINDOW_HOURS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.schedule.DELAY_HOURS.html">runtraj.execution.schedule.DELAY_HOURS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.schedule.MAX_DELAY_HOURS.html">runtraj.execution.schedule.MAX_DELAY_HOURS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.schedule.MAX_BACKFILL_HOURS.html">runtraj.execution.schedule.MAX_BACKFILL_HOURS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.inputs.lock.html">runtraj.execution.inputs.lock</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.inputs.get.html">runtraj.execution.inputs.get</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.inputs.put.html">runtraj.execution.inputs.put</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="plugins.html">Plug-in Protocol</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2 has-children"><a class="reference internal" href="_api/runtraj.models.TransportModel.html">runtraj.models.TransportModel</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.TransportModel.config_class.html">runtraj.models.TransportModel.config_class</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.TransportModel.log_file.html">runtraj.models.TransportModel.log_file</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.TransportModel.met_config_class.html">runtraj.models.TransportModel.met_config_class</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.TransportModel.name.html">runtraj.models.TransportModel.name</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.TransportModel.needs_workdir.html">runtraj.models.TransportModel.needs_workdir</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.TransportModel.check_releases.html">runtraj.models.TransportModel.check_releases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.TransportModel.columns.html">runtraj.models.TransportModel.columns</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.TransportModel.data_files.html">runtraj.models.TransportModel.data_files</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.TransportModel.release_rows.html">runtraj.models.TransportModel.release_rows</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.TransportModel.result.html">runtraj.models.TransportModel.result</a></li>
@@ -801,8 +876,6 @@
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.ModelRun.html">runtraj.models.ModelRun</a></li>
-<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.get_model.html">runtraj.models.get_model</a></li>
-<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.run_model.html">runtraj.models.run_model</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="_api/runtraj.models.MetConfig.html">runtraj.models.MetConfig</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.MetConfig.check.html">runtraj.models.MetConfig.check</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.MetConfig.downloads.html">runtraj.models.MetConfig.downloads</a></li>
@@ -811,29 +884,11 @@
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.MetConfig.settings.html">runtraj.models.MetConfig.settings</a></li>
 </ul>
 </details></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.get_model.html">runtraj.models.get_model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.run_model.html">runtraj.models.run_model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.MODELS.html">runtraj.models.MODELS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.RESERVED_SETTINGS.html">runtraj.models.RESERVED_SETTINGS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.testing.check_model.html">runtraj.testing.check_model</a></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="_api/runtraj.models.hysplit.HysplitModel.html">runtraj.models.hysplit.HysplitModel</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.hysplit.HysplitModel.name.html">runtraj.models.hysplit.HysplitModel.name</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.hysplit.HysplitModel.check_releases.html">runtraj.models.hysplit.HysplitModel.check_releases</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.hysplit.HysplitModel.data_files.html">runtraj.models.hysplit.HysplitModel.data_files</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.hysplit.HysplitModel.release_rows.html">runtraj.models.hysplit.HysplitModel.release_rows</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.hysplit.HysplitModel.result.html">runtraj.models.hysplit.HysplitModel.result</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.hysplit.HysplitModel.result_files.html">runtraj.models.hysplit.HysplitModel.result_files</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.hysplit.HysplitModel.run.html">runtraj.models.hysplit.HysplitModel.run</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.hysplit.HysplitModel.sha256.html">runtraj.models.hysplit.HysplitModel.sha256</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.hysplit.HysplitModel.version.html">runtraj.models.hysplit.HysplitModel.version</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="_api/runtraj.models.flexpart.FlexpartModel.html">runtraj.models.flexpart.FlexpartModel</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.flexpart.FlexpartModel.name.html">runtraj.models.flexpart.FlexpartModel.name</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.flexpart.FlexpartModel.check_releases.html">runtraj.models.flexpart.FlexpartModel.check_releases</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.flexpart.FlexpartModel.release_rows.html">runtraj.models.flexpart.FlexpartModel.release_rows</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.flexpart.FlexpartModel.run.html">runtraj.models.flexpart.FlexpartModel.run</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.flexpart.FlexpartModel.sha256.html">runtraj.models.flexpart.FlexpartModel.sha256</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.flexpart.FlexpartModel.version.html">runtraj.models.flexpart.FlexpartModel.version</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.flexpart.read_partoutput.html">runtraj.models.flexpart.read_partoutput</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="_api/runtraj.stages.Stage.html">runtraj.stages.Stage</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.stages.Stage.config_class.html">runtraj.stages.Stage.config_class</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.stages.Stage.name.html">runtraj.stages.Stage.name</a></li>
@@ -850,6 +905,7 @@
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.stages.get_stage.html">runtraj.stages.get_stage</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.stages.ordered.html">runtraj.stages.ordered</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.stages.check_stage.html">runtraj.stages.check_stage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.stages.RESERVED_NAMES.html">runtraj.stages.RESERVED_NAMES</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.testing.run_stage.html">runtraj.testing.run_stage</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="_api/runtraj.testing.ReplayModel.html">runtraj.testing.ReplayModel</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.testing.ReplayModel.name.html">runtraj.testing.ReplayModel.name</a></li>
@@ -857,47 +913,62 @@
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.testing.ReplayModel.run.html">runtraj.testing.ReplayModel.run</a></li>
 </ul>
 </details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="_api/runtraj.execution.Backend.html">runtraj.execution.Backend</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.execution.Backend.config_class.html">runtraj.execution.Backend.config_class</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.execution.Backend.here.html">runtraj.execution.Backend.here</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.execution.Backend.name.html">runtraj.execution.Backend.name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.execution.Backend.takes_releases.html">runtraj.execution.Backend.takes_releases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.execution.Backend.waits.html">runtraj.execution.Backend.waits</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.execution.Backend.describe.html">runtraj.execution.Backend.describe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.execution.Backend.jobs.html">runtraj.execution.Backend.jobs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.execution.Backend.run.html">runtraj.execution.Backend.run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.execution.Backend.submit.html">runtraj.execution.Backend.submit</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="project.html">Project And Output</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2 has-children"><a class="reference internal" href="_api/runtraj.output.Output.html">runtraj.output.Output</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.output.Output.clear_failure.html">runtraj.output.Output.clear_failure</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.output.Output.failure.html">runtraj.output.Output.failure</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.output.Output.failures.html">runtraj.output.Output.failures</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.output.Output.folder.html">runtraj.output.Output.folder</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.output.Output.folders.html">runtraj.output.Output.folders</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.output.Output.hashes.html">runtraj.output.Output.hashes</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.output.Output.keep_workdir.html">runtraj.output.Output.keep_workdir</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.output.Output.kept_workdir.html">runtraj.output.Output.kept_workdir</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.output.Output.kinds.html">runtraj.output.Output.kinds</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.output.Output.log_path.html">runtraj.output.Output.log_path</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.output.Output.logged.html">runtraj.output.Output.logged</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.output.Output.make_path.html">runtraj.output.Output.make_path</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.output.Output.path.html">runtraj.output.Output.path</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.output.Output.present.html">runtraj.output.Output.present</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.output.Output.read.html">runtraj.output.Output.read</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.output.Output.record_failure.html">runtraj.output.Output.record_failure</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.output.Output.table.html">runtraj.output.Output.table</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.output.Output.write_log.html">runtraj.output.Output.write_log</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.output.Output.write_particles.html">runtraj.output.Output.write_particles</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.output.Output.write_result.html">runtraj.output.Output.write_result</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="_api/runtraj.execution.BackendConfig.html">runtraj.execution.BackendConfig</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.execution.BackendConfig.tasks.html">runtraj.execution.BackendConfig.tasks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.execution.BackendConfig.check.html">runtraj.execution.BackendConfig.check</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.output.completed.html">runtraj.output.completed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.get_backend.html">runtraj.execution.get_backend</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.backends.BACKENDS.html">runtraj.execution.backends.BACKENDS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.execution.backends.not_waited.html">runtraj.execution.backends.not_waited</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">HYSPLIT Integration</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2 has-children"><a class="reference internal" href="_api/runtraj.models.hysplit.HysplitConfig.html">runtraj.models.hysplit.HysplitConfig</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.hysplit.HysplitConfig.UNRECORDED.html">runtraj.models.hysplit.HysplitConfig.UNRECORDED</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.hysplit.HysplitConfig.hourly_ziscale.html">runtraj.models.hysplit.HysplitConfig.hourly_ziscale</a></li>
-<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.hysplit.HysplitConfig.maxpar_for.html">runtraj.models.hysplit.HysplitConfig.maxpar_for</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.hysplit.HysplitConfig.realizations.html">runtraj.models.hysplit.HysplitConfig.realizations</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.hysplit.HysplitConfig.settings.html">runtraj.models.hysplit.HysplitConfig.settings</a></li>
 </ul>
 </details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="_api/runtraj.models.hysplit.HysplitModel.html">runtraj.models.hysplit.HysplitModel</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.hysplit.HysplitModel.log_file.html">runtraj.models.hysplit.HysplitModel.log_file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.hysplit.HysplitModel.name.html">runtraj.models.hysplit.HysplitModel.name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.hysplit.HysplitModel.check_releases.html">runtraj.models.hysplit.HysplitModel.check_releases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.hysplit.HysplitModel.columns.html">runtraj.models.hysplit.HysplitModel.columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.hysplit.HysplitModel.data_files.html">runtraj.models.hysplit.HysplitModel.data_files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.hysplit.HysplitModel.release_rows.html">runtraj.models.hysplit.HysplitModel.release_rows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.hysplit.HysplitModel.result.html">runtraj.models.hysplit.HysplitModel.result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.hysplit.HysplitModel.result_files.html">runtraj.models.hysplit.HysplitModel.result_files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.hysplit.HysplitModel.run.html">runtraj.models.hysplit.HysplitModel.run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.hysplit.HysplitModel.sha256.html">runtraj.models.hysplit.HysplitModel.sha256</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.hysplit.HysplitModel.version.html">runtraj.models.hysplit.HysplitModel.version</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.config.FIXED_SETUP.html">runtraj.models.hysplit.config.FIXED_SETUP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.config.PARTICLE_SETTINGS.html">runtraj.models.hysplit.config.PARTICLE_SETTINGS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.config.PARTICLE_COLUMNS.html">runtraj.models.hysplit.config.PARTICLE_COLUMNS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.config.PARTICLE_REQUIRED.html">runtraj.models.hysplit.config.PARTICLE_REQUIRED</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.config.HYSPLIT_VARSIWANT.html">runtraj.models.hysplit.config.HYSPLIT_VARSIWANT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.config.WIND_ERROR_SETTINGS.html">runtraj.models.hysplit.config.WIND_ERROR_SETTINGS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.config.ZI_ERROR_SETTINGS.html">runtraj.models.hysplit.config.ZI_ERROR_SETTINGS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.config.MAX_ZISCALE_HOURS.html">runtraj.models.hysplit.config.MAX_ZISCALE_HOURS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.find_hycs_std.html">runtraj.models.hysplit.find_hycs_std</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.find_program.html">runtraj.models.hysplit.find_program</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.data_tables.html">runtraj.models.hysplit.data_tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.model.hysplit_version.html">runtraj.models.hysplit.model.hysplit_version</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.write_inputs.html">runtraj.models.hysplit.write_inputs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.run_hycs_std.html">runtraj.models.hysplit.run_hycs_std</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.run_hyts_std.html">runtraj.models.hysplit.run_hyts_std</a></li>
@@ -906,7 +977,22 @@
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.ConcentrationGrid.html">runtraj.models.hysplit.ConcentrationGrid</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.Conversion.html">runtraj.models.hysplit.Conversion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.read_cdump.html">runtraj.models.hysplit.read_cdump</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.config.CONCENTRATION_SETTINGS.html">runtraj.models.hysplit.config.CONCENTRATION_SETTINGS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.config.CONCENTRATION_ONLY_SETTINGS.html">runtraj.models.hysplit.config.CONCENTRATION_ONLY_SETTINGS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.config.CONCENTRATION_ICHEM.html">runtraj.models.hysplit.config.CONCENTRATION_ICHEM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.config.ICHEM_REFUSED.html">runtraj.models.hysplit.config.ICHEM_REFUSED</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.config.CPACK_READ.html">runtraj.models.hysplit.config.CPACK_READ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.concentration_config.SAMPLING_TYPES.html">runtraj.models.hysplit.concentration_config.SAMPLING_TYPES</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.read_tdump.html">runtraj.models.hysplit.read_tdump</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.tdump.TDUMP_COLUMNS.html">runtraj.models.hysplit.tdump.TDUMP_COLUMNS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.tdump.TDUMP_SCALE.html">runtraj.models.hysplit.tdump.TDUMP_SCALE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.config.TRAJECTORY_SETTINGS.html">runtraj.models.hysplit.config.TRAJECTORY_SETTINGS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.config.TRAJECTORY_ONLY_SETTINGS.html">runtraj.models.hysplit.config.TRAJECTORY_ONLY_SETTINGS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS.html">runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.config.TRAJECTORY_DEFAULTS.html">runtraj.models.hysplit.config.TRAJECTORY_DEFAULTS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.config.TRAJECTORY_FIXED.html">runtraj.models.hysplit.config.TRAJECTORY_FIXED</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.config.FIXED_TRAJECTORY_SETUP.html">runtraj.models.hysplit.config.FIXED_TRAJECTORY_SETUP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.hysplit.config.TRAJECTORY_DIAGNOSTICS.html">runtraj.models.hysplit.config.TRAJECTORY_DIAGNOSTICS</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="_api/runtraj.models.hysplit.ControlFile.html">runtraj.models.hysplit.ControlFile</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.hysplit.ControlFile.read.html">runtraj.models.hysplit.ControlFile.read</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.hysplit.ControlFile.write.html">runtraj.models.hysplit.ControlFile.write</a></li>
@@ -919,6 +1005,17 @@
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="flexpart.html">FLEXPART Integration</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="_api/runtraj.models.flexpart.FlexpartModel.html">runtraj.models.flexpart.FlexpartModel</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.flexpart.FlexpartModel.log_file.html">runtraj.models.flexpart.FlexpartModel.log_file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.flexpart.FlexpartModel.name.html">runtraj.models.flexpart.FlexpartModel.name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.flexpart.FlexpartModel.check_releases.html">runtraj.models.flexpart.FlexpartModel.check_releases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.flexpart.FlexpartModel.columns.html">runtraj.models.flexpart.FlexpartModel.columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.flexpart.FlexpartModel.release_rows.html">runtraj.models.flexpart.FlexpartModel.release_rows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.flexpart.FlexpartModel.run.html">runtraj.models.flexpart.FlexpartModel.run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.flexpart.FlexpartModel.sha256.html">runtraj.models.flexpart.FlexpartModel.sha256</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.flexpart.FlexpartModel.version.html">runtraj.models.flexpart.FlexpartModel.version</a></li>
+</ul>
+</details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="_api/runtraj.models.flexpart.FlexpartConfig.html">runtraj.models.flexpart.FlexpartConfig</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.flexpart.FlexpartConfig.checkout.html">runtraj.models.flexpart.FlexpartConfig.checkout</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.flexpart.FlexpartConfig.executable.html">runtraj.models.flexpart.FlexpartConfig.executable</a></li>
@@ -933,6 +1030,22 @@
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.flexpart.flexpart_version.html">runtraj.models.flexpart.flexpart_version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.flexpart.read_partoutput.html">runtraj.models.flexpart.read_partoutput</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.flexpart.PARTICLE_COLUMNS.html">runtraj.models.flexpart.PARTICLE_COLUMNS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.flexpart.model.run_flexpart.html">runtraj.models.flexpart.model.run_flexpart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.flexpart.inputs.write_inputs.html">runtraj.models.flexpart.inputs.write_inputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.flexpart.inputs.command.html">runtraj.models.flexpart.inputs.command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.flexpart.inputs.releases.html">runtraj.models.flexpart.inputs.releases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.flexpart.inputs.outgrid.html">runtraj.models.flexpart.inputs.outgrid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.flexpart.inputs.partoptions.html">runtraj.models.flexpart.inputs.partoptions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.flexpart.inputs.available.html">runtraj.models.flexpart.inputs.available</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.flexpart.met.catalog.html">runtraj.models.flexpart.met.catalog</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.flexpart.met.files_for.html">runtraj.models.flexpart.met.files_for</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.flexpart.met.holds_grib.html">runtraj.models.flexpart.met.holds_grib</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.flexpart.met.grib_grid.html">runtraj.models.flexpart.met.grib_grid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.flexpart.met.grib_valid_time.html">runtraj.models.flexpart.met.grib_valid_time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.flexpart.met.nxshift.html">runtraj.models.flexpart.met.nxshift</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.flexpart.met.open_era5.html">runtraj.models.flexpart.met.open_era5</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="exceptions.html">Exceptions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -941,8 +1054,8 @@
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.exceptions.MeteorologyError.html">runtraj.exceptions.MeteorologyError</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.exceptions.FailureReason.html">runtraj.exceptions.FailureReason</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.exceptions.WorkerDiedError.html">runtraj.exceptions.WorkerDiedError</a></li>
-<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.exceptions.HYSPLITNotFoundError.html">runtraj.exceptions.HYSPLITNotFoundError</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.exceptions.MissingClassError.html">runtraj.exceptions.MissingClassError</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.exceptions.ProgramNotFoundError.html">runtraj.exceptions.ProgramNotFoundError</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.exceptions.SchedulerError.html">runtraj.exceptions.SchedulerError</a></li>
 </ul>
 </details></li>
@@ -1008,8 +1121,8 @@
                   
   <section id="hysplit-integration">
 <h1>HYSPLIT Integration<a class="headerlink" href="#hysplit-integration" title="Link to this heading">#</a></h1>
-<p>A variant whose model block is <code class="docutils literal notranslate"><span class="pre">hysplit</span></code> runs <a class="reference external" href="https://www.ready.noaa.gov/HYSPLIT.php">HYSPLIT</a>. The worker gets it as
-<a class="reference internal" href="_api/runtraj.models.hysplit.HysplitModel.html#runtraj.models.hysplit.HysplitModel" title="runtraj.models.hysplit.HysplitModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">runtraj.models.hysplit.HysplitModel</span></code></a> (see <a class="reference internal" href="execution.html"><span class="doc">Execution</span></a>), which
+<p id="module-runtraj.models.hysplit">A variant whose model block is <code class="docutils literal notranslate"><span class="pre">hysplit</span></code> runs <a class="reference external" href="https://www.ready.noaa.gov/HYSPLIT.php">HYSPLIT</a>. The worker gets it as
+<a class="reference internal" href="_api/runtraj.models.hysplit.HysplitModel.html#runtraj.models.hysplit.HysplitModel" title="runtraj.models.hysplit.HysplitModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">runtraj.models.hysplit.HysplitModel</span></code></a> (see <a class="reference internal" href="plugins.html"><span class="doc">Plug-in Protocol</span></a>), which
 picks the met files, writes HYSPLIT’s input files, runs <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code>, and
 reads the particles it writes, or, with <code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">concentration</span></code>, its
 concentration grids (<a class="reference internal" href="#hysplit-concentration"><span class="std std-ref">The concentration mode</span></a>). With <code class="docutils literal notranslate"><span class="pre">mode:</span>
@@ -1023,6 +1136,33 @@ of the <code class="docutils literal notranslate"><span class="pre">hysplit</spa
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.models.hysplit.HysplitConfig.html#runtraj.models.hysplit.HysplitConfig" title="runtraj.models.hysplit.HysplitConfig"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.hysplit.HysplitConfig</span></code></a></p></td>
 <td><p>HYSPLIT's config: every setting that shapes what it makes.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.models.hysplit.HysplitModel.html#runtraj.models.hysplit.HysplitModel" title="runtraj.models.hysplit.HysplitModel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.hysplit.HysplitModel</span></code></a></p></td>
+<td><p>HYSPLIT as a transport model, the object <code class="docutils literal notranslate"><span class="pre">get_model(&quot;hysplit&quot;)</span></code> returns.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.models.hysplit.config.FIXED_SETUP.html#runtraj.models.hysplit.config.FIXED_SETUP" title="runtraj.models.hysplit.config.FIXED_SETUP"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.hysplit.config.FIXED_SETUP</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SETUP.CFG</span></code> entries written with the same value in every run of the particle mode, which no setting changes.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.models.hysplit.config.PARTICLE_SETTINGS.html#runtraj.models.hysplit.config.PARTICLE_SETTINGS" title="runtraj.models.hysplit.config.PARTICLE_SETTINGS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.hysplit.config.PARTICLE_SETTINGS</span></code></a></p></td>
+<td><p>Settings only the particle mode reads, the particle file's variables and interval, the height of <code class="docutils literal notranslate"><span class="pre">flux_sensitivity</span></code> (<code class="docutils literal notranslate"><span class="pre">veght</span></code>), and the release's length (in the concentration mode each pollutant has its own <code class="docutils literal notranslate"><span class="pre">hours</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.models.hysplit.config.PARTICLE_COLUMNS.html#runtraj.models.hysplit.config.PARTICLE_COLUMNS" title="runtraj.models.hysplit.config.PARTICLE_COLUMNS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.hysplit.config.PARTICLE_COLUMNS</span></code></a></p></td>
+<td><p>the columns of <a class="reference internal" href="_api/runtraj.particles.PARTICLE_SCHEMA.html#runtraj.particles.PARTICLE_SCHEMA" title="runtraj.particles.PARTICLE_SCHEMA"><code class="xref py py-data docutils literal notranslate"><span class="pre">runtraj.particles.PARTICLE_SCHEMA</span></code></a>, then a readable name for each other variable <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code> writes (<code class="docutils literal notranslate"><span class="pre">output.f</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.models.hysplit.config.PARTICLE_REQUIRED.html#runtraj.models.hysplit.config.PARTICLE_REQUIRED" title="runtraj.models.hysplit.config.PARTICLE_REQUIRED"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.hysplit.config.PARTICLE_REQUIRED</span></code></a></p></td>
+<td><p>the particle table's columns (<a class="reference internal" href="_api/runtraj.particles.PARTICLE_SCHEMA.html#runtraj.particles.PARTICLE_SCHEMA" title="runtraj.particles.PARTICLE_SCHEMA"><code class="xref py py-data docutils literal notranslate"><span class="pre">runtraj.particles.PARTICLE_SCHEMA</span></code></a>) under HYSPLIT's names.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.models.hysplit.config.HYSPLIT_VARSIWANT.html#runtraj.models.hysplit.config.HYSPLIT_VARSIWANT" title="runtraj.models.hysplit.config.HYSPLIT_VARSIWANT"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.hysplit.config.HYSPLIT_VARSIWANT</span></code></a></p></td>
+<td><p>The particle variables <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code> writes when <code class="docutils literal notranslate"><span class="pre">SETUP.CFG</span></code> names none, its own default <code class="docutils literal notranslate"><span class="pre">VARSIWANT</span></code>, in its order.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.models.hysplit.config.WIND_ERROR_SETTINGS.html#runtraj.models.hysplit.config.WIND_ERROR_SETTINGS" title="runtraj.models.hysplit.config.WIND_ERROR_SETTINGS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.hysplit.config.WIND_ERROR_SETTINGS</span></code></a></p></td>
+<td><p>The wind-error settings, in the order of the lines of HYSPLIT's WINDERR file.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.models.hysplit.config.ZI_ERROR_SETTINGS.html#runtraj.models.hysplit.config.ZI_ERROR_SETTINGS" title="runtraj.models.hysplit.config.ZI_ERROR_SETTINGS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.hysplit.config.ZI_ERROR_SETTINGS</span></code></a></p></td>
+<td><p>The mixed-layer error settings, in the order of the lines of HYSPLIT's ZIERR file.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.models.hysplit.config.MAX_ZISCALE_HOURS.html#runtraj.models.hysplit.config.MAX_ZISCALE_HOURS" title="runtraj.models.hysplit.config.MAX_ZISCALE_HOURS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.hysplit.config.MAX_ZISCALE_HOURS</span></code></a></p></td>
+<td><p>Most hourly ZICONTROL factors HYSPLIT can hold (<code class="docutils literal notranslate"><span class="pre">ZIPRESC(150)</span></code> in hymodelc.F); it reads more without a bounds check.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1051,6 +1191,9 @@ run uses, from the <code class="docutils literal notranslate"><span class="pre">
 <tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.models.hysplit.data_tables.html#runtraj.models.hysplit.data_tables" title="runtraj.models.hysplit.data_tables"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.hysplit.data_tables</span></code></a></p></td>
 <td><p>Return HYSPLIT's data tables a run uses, by name: a file to link, or the text to write.</p></td>
 </tr>
+<tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.models.hysplit.model.hysplit_version.html#runtraj.models.hysplit.model.hysplit_version" title="runtraj.models.hysplit.model.hysplit_version"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.hysplit.model.hysplit_version</span></code></a></p></td>
+<td><p>Return the version the <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code> of <em>directory</em>, or else on <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, prints when it starts.</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -1067,11 +1210,12 @@ them as <code class="docutils literal notranslate"><span class="pre">krand:</spa
 and a run fails as <code class="docutils literal notranslate"><span class="pre">RELEASE_REFUSED</span></code> before <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code> starts) instead of
 getting the clock-seeded draw.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">dswf</span></code> is filled from HYSPLIT 5.2.0. Before it, <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code> computes the
-downward shortwave flux only for resistance deposition, so the column is
-0 in every row, which looks like a night-time flux. A <code class="docutils literal notranslate"><span class="pre">varsiwant</span></code> you set
+downward shortwave flux only for resistance deposition, so the column
+(<code class="docutils literal notranslate"><span class="pre">downward_shortwave</span></code>) is 0 in every row, which looks like a night-time flux. A <code class="docutils literal notranslate"><span class="pre">varsiwant</span></code> you set
 that holds <code class="docutils literal notranslate"><span class="pre">dswf</span></code> is refused on an older <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code> (<code class="docutils literal notranslate"><span class="pre">setting_refused</span></code>
 and <code class="docutils literal notranslate"><span class="pre">RELEASE_REFUSED</span></code>, as for <code class="docutils literal notranslate"><span class="pre">krand</span></code>). The default <code class="docutils literal notranslate"><span class="pre">varsiwant</span></code>
-leaves <code class="docutils literal notranslate"><span class="pre">dswf</span></code> out on one, so a default run has no <code class="docutils literal notranslate"><span class="pre">dswf</span></code> column there.</p></li>
+leaves <code class="docutils literal notranslate"><span class="pre">dswf</span></code> out on one, so a default run has no <code class="docutils literal notranslate"><span class="pre">downward_shortwave</span></code>
+column there.</p></li>
 <li><p>HYSPLIT 5.0.x never seeds the random numbers behind a column release and
 an <code class="docutils literal notranslate"><span class="pre">ichem:</span> <span class="pre">5</span></code> run (the generator of Fortran’s <code class="docutils literal notranslate"><span class="pre">RANDOM_NUMBER</span></code>;
 HYSPLIT 5.1.0 seeds it from <code class="docutils literal notranslate"><span class="pre">seed</span></code>). On 5.0.x those runs differ from one
@@ -1084,6 +1228,12 @@ HYSPLIT 5.1.0 or later for a column release or <code class="docutils literal not
 to repeat.</p></li>
 <li><p>From HYSPLIT 5.3.0, <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code> adds 2 to <code class="docutils literal notranslate"><span class="pre">WINDERRTF</span></code> once it has read
 <code class="docutils literal notranslate"><span class="pre">ZICONTROL</span></code> (below).</p></li>
+<li><p>From HYSPLIT 5.3.0 the particle mode writes <code class="docutils literal notranslate"><span class="pre">temz</span></code> (<code class="docutils literal notranslate"><span class="pre">temperature</span></code>)
+and <code class="docutils literal notranslate"><span class="pre">temp</span></code> (<code class="docutils literal notranslate"><span class="pre">near_surface_temperature</span></code>) as <span class="math notranslate nohighlight">\(p / (\rho R_d)\)</span>,
+the virtual temperature, and <code class="docutils literal notranslate"><span class="pre">dens</span></code> (<code class="docutils literal notranslate"><span class="pre">density</span></code>) as the density of the
+moist air. Before it they are the air temperature and the density of the
+dry air. The two <code class="docutils literal notranslate"><span class="pre">density</span></code> differ by about the specific humidity (1 %
+in air with 10 g/kg of water vapor), and so does anything made from it.</p></li>
 </ul>
 </section>
 <section id="running-hysplit">
@@ -1110,8 +1260,9 @@ above ground and 1 above sea level, as <code class="docutils literal notranslate
 release points (<code class="docutils literal notranslate"><span class="pre">release.coords()</span></code>) and <code class="docutils literal notranslate"><span class="pre">altitude_ref</span></code>.
 <a class="reference internal" href="_api/runtraj.models.hysplit.run_hycs_std.html#runtraj.models.hysplit.run_hycs_std" title="runtraj.models.hysplit.run_hycs_std"><code class="xref py py-func docutils literal notranslate"><span class="pre">run_hycs_std()</span></code></a> runs <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code> in the
 folder, and <a class="reference internal" href="_api/runtraj.models.hysplit.read_particle_dat.html#runtraj.models.hysplit.read_particle_dat" title="runtraj.models.hysplit.read_particle_dat"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_particle_dat()</span></code></a> reads its
-particle file as a particle table, with HYSPLIT’s minutes (<code class="docutils literal notranslate"><span class="pre">time</span></code>, which
-becomes <code class="docutils literal notranslate"><span class="pre">age</span></code>, and <code class="docutils literal notranslate"><span class="pre">samt</span></code>) in seconds. Use them to look at or change
+particle file as a particle table, under the readable names of
+<a class="reference internal" href="particles.html"><span class="doc">The Particle Table</span></a>, with HYSPLIT’s minutes (<code class="docutils literal notranslate"><span class="pre">time</span></code>, which becomes <code class="docutils literal notranslate"><span class="pre">age</span></code>,
+and <code class="docutils literal notranslate"><span class="pre">samt</span></code>, which becomes <code class="docutils literal notranslate"><span class="pre">surface_layer_time</span></code>) in seconds. Use them to look at or change
 the input files of a run. A project run then adds the release heights
 (<a class="reference internal" href="particles.html"><span class="doc">The Particle Table</span></a>); by hand:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">partial</span>
@@ -1125,7 +1276,7 @@ the input files of a run. A project run then adds the release heights
     <span class="n">run_hycs_std</span><span class="p">,</span>
     <span class="n">write_inputs</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models.hysplit.driver</span><span class="w"> </span><span class="kn">import</span> <span class="n">PARTICLE_FILE</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models.hysplit.particle</span><span class="w"> </span><span class="kn">import</span> <span class="n">PARTICLE_FILE</span>
 
 <span class="n">config</span> <span class="o">=</span> <span class="n">HysplitConfig</span><span class="p">(</span><span class="n">n_hours</span><span class="o">=-</span><span class="mi">24</span><span class="p">,</span> <span class="n">numpar</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
 <span class="n">write_inputs</span><span class="p">(</span>
@@ -1216,7 +1367,7 @@ each hour and each time step up, for each pollutant at each location, so
 it asks for more than <code class="docutils literal notranslate"><span class="pre">numpar</span></code> (2010 for 2000 from one location over an
 hour, 2070 from three). With <code class="docutils literal notranslate"><span class="pre">maxpar</span></code> unset a concentration run gets
 <code class="docutils literal notranslate"><span class="pre">numpar</span></code> and that rounding for every cycle
-(<a class="reference internal" href="_api/runtraj.models.hysplit.HysplitConfig.maxpar_for.html#runtraj.models.hysplit.HysplitConfig.maxpar_for" title="runtraj.models.hysplit.HysplitConfig.maxpar_for"><code class="xref py py-meth docutils literal notranslate"><span class="pre">maxpar_for()</span></code></a>), so the grids
+(<code class="docutils literal notranslate"><span class="pre">maxpar_for</span></code>), so the grids
 hold all that was released. Set <code class="docutils literal notranslate"><span class="pre">maxpar</span></code> only above that.</p>
 <p><code class="docutils literal notranslate"><span class="pre">ichem</span></code> is recorded in a concentration run’s settings, 0 when unset. No
 value changes the form of the file, only what a cell or a pollutant of it
@@ -1310,6 +1461,24 @@ or none.</p></td>
 <tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.models.hysplit.read_cdump.html#runtraj.models.hysplit.read_cdump" title="runtraj.models.hysplit.read_cdump"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.hysplit.read_cdump</span></code></a></p></td>
 <td><p>Read one of HYSPLIT's binary concentration files (<code class="docutils literal notranslate"><span class="pre">cdump</span></code>) as a Dataset.</p></td>
 </tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.models.hysplit.config.CONCENTRATION_SETTINGS.html#runtraj.models.hysplit.config.CONCENTRATION_SETTINGS" title="runtraj.models.hysplit.config.CONCENTRATION_SETTINGS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.hysplit.config.CONCENTRATION_SETTINGS</span></code></a></p></td>
+<td><p>Settings only the concentration mode reads, and needs at least one of.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.models.hysplit.config.CONCENTRATION_ONLY_SETTINGS.html#runtraj.models.hysplit.config.CONCENTRATION_ONLY_SETTINGS" title="runtraj.models.hysplit.config.CONCENTRATION_ONLY_SETTINGS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.hysplit.config.CONCENTRATION_ONLY_SETTINGS</span></code></a></p></td>
+<td><p>Settings only the concentration mode reads, <a class="reference internal" href="_api/runtraj.models.hysplit.config.CONCENTRATION_SETTINGS.html#runtraj.models.hysplit.config.CONCENTRATION_SETTINGS" title="runtraj.models.hysplit.config.CONCENTRATION_SETTINGS"><code class="xref py py-data docutils literal notranslate"><span class="pre">CONCENTRATION_SETTINGS</span></code></a> and the conversions of <code class="docutils literal notranslate"><span class="pre">ichem:</span> <span class="pre">2</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.models.hysplit.config.CONCENTRATION_ICHEM.html#runtraj.models.hysplit.config.CONCENTRATION_ICHEM" title="runtraj.models.hysplit.config.CONCENTRATION_ICHEM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.hysplit.config.CONCENTRATION_ICHEM</span></code></a></p></td>
+<td><p>The <code class="docutils literal notranslate"><span class="pre">ICHEM</span></code> values of a concentration run that runtraj writes and reads, and what each makes HYSPLIT do.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.models.hysplit.config.ICHEM_REFUSED.html#runtraj.models.hysplit.config.ICHEM_REFUSED" title="runtraj.models.hysplit.config.ICHEM_REFUSED"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.hysplit.config.ICHEM_REFUSED</span></code></a></p></td>
+<td><p>The <code class="docutils literal notranslate"><span class="pre">ICHEM</span></code> values a concentration run refuses, and why.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.models.hysplit.config.CPACK_READ.html#runtraj.models.hysplit.config.CPACK_READ" title="runtraj.models.hysplit.config.CPACK_READ"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.hysplit.config.CPACK_READ</span></code></a></p></td>
+<td><p>0 every cell, 1 and 3 only the cells that are not zero (written the same way).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.models.hysplit.concentration_config.SAMPLING_TYPES.html#runtraj.models.hysplit.concentration_config.SAMPLING_TYPES" title="runtraj.models.hysplit.concentration_config.SAMPLING_TYPES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.hysplit.concentration_config.SAMPLING_TYPES</span></code></a></p></td>
+<td><p>HYSPLIT's sampling types, line 25 of each grid in <code class="docutils literal notranslate"><span class="pre">CONTROL</span></code>.</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -1365,7 +1534,7 @@ default of <code class="docutils literal notranslate"><span class="pre">hyts_std
 </div>
 <p>Every other setting is the dispersion model’s and is left out of a
 trajectory run, neither written nor recorded
-(<code class="xref py py-data docutils literal notranslate"><span class="pre">TRAJECTORY_SETTINGS</span></code>). <code class="docutils literal notranslate"><span class="pre">nstr</span></code> and
+(<a class="reference internal" href="_api/runtraj.models.hysplit.config.TRAJECTORY_SETTINGS.html#runtraj.models.hysplit.config.TRAJECTORY_SETTINGS" title="runtraj.models.hysplit.config.TRAJECTORY_SETTINGS"><code class="xref py py-data docutils literal notranslate"><span class="pre">TRAJECTORY_SETTINGS</span></code></a>). <code class="docutils literal notranslate"><span class="pre">nstr</span></code> and
 <code class="docutils literal notranslate"><span class="pre">nver</span></code> (restarts and splits) are refused: a release starts its own
 trajectories, and runtraj does not read a split run’s file.</p>
 <p><code class="docutils literal notranslate"><span class="pre">hyts_std</span></code> starts a trajectory at every location in <code class="docutils literal notranslate"><span class="pre">CONTROL</span></code>, so a
@@ -1395,6 +1564,33 @@ warning after.</p>
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.models.hysplit.read_tdump.html#runtraj.models.hysplit.read_tdump" title="runtraj.models.hysplit.read_tdump"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.hysplit.read_tdump</span></code></a></p></td>
 <td><p>Read a trajectory file <code class="docutils literal notranslate"><span class="pre">hyts_std</span></code> wrote.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.models.hysplit.tdump.TDUMP_COLUMNS.html#runtraj.models.hysplit.tdump.TDUMP_COLUMNS" title="runtraj.models.hysplit.tdump.TDUMP_COLUMNS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.hysplit.tdump.TDUMP_COLUMNS</span></code></a></p></td>
+<td><p>The trajectory table's column for each of HYSPLIT's labels in the file.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.models.hysplit.tdump.TDUMP_SCALE.html#runtraj.models.hysplit.tdump.TDUMP_SCALE" title="runtraj.models.hysplit.tdump.TDUMP_SCALE"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.hysplit.tdump.TDUMP_SCALE</span></code></a></p></td>
+<td><p>The factor from HYSPLIT's unit in the file to the particle table's, for the columns the two tables share a name for: percent to a fraction, g/kg to kg/kg, and mm per hour to m per minute.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.models.hysplit.config.TRAJECTORY_SETTINGS.html#runtraj.models.hysplit.config.TRAJECTORY_SETTINGS" title="runtraj.models.hysplit.config.TRAJECTORY_SETTINGS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.hysplit.config.TRAJECTORY_SETTINGS</span></code></a></p></td>
+<td><p>Every setting a trajectory run records, its mode, what goes to <code class="docutils literal notranslate"><span class="pre">CONTROL</span></code>, and <a class="reference internal" href="_api/runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS.html#runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS" title="runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS"><code class="xref py py-data docutils literal notranslate"><span class="pre">TRAJECTORY_SETUP_SETTINGS</span></code></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.models.hysplit.config.TRAJECTORY_ONLY_SETTINGS.html#runtraj.models.hysplit.config.TRAJECTORY_ONLY_SETTINGS" title="runtraj.models.hysplit.config.TRAJECTORY_ONLY_SETTINGS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.hysplit.config.TRAJECTORY_ONLY_SETTINGS</span></code></a></p></td>
+<td><p>Settings only the trajectory mode reads, which values are written along a trajectory.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS.html#runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS" title="runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS</span></code></a></p></td>
+<td><p>The <code class="docutils literal notranslate"><span class="pre">SETUP.CFG</span></code> entries of a trajectory run, the settings <code class="docutils literal notranslate"><span class="pre">hyts_std</span></code> reads that runtraj lets a config set.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.models.hysplit.config.TRAJECTORY_DEFAULTS.html#runtraj.models.hysplit.config.TRAJECTORY_DEFAULTS" title="runtraj.models.hysplit.config.TRAJECTORY_DEFAULTS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.hysplit.config.TRAJECTORY_DEFAULTS</span></code></a></p></td>
+<td><p>The defaults of <code class="docutils literal notranslate"><span class="pre">hyts_std</span></code> that differ from the dispersion model's, which a trajectory config gets where it sets none: an output row every hour, and no minimum mixed-layer depth.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.models.hysplit.config.TRAJECTORY_FIXED.html#runtraj.models.hysplit.config.TRAJECTORY_FIXED" title="runtraj.models.hysplit.config.TRAJECTORY_FIXED"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.hysplit.config.TRAJECTORY_FIXED</span></code></a></p></td>
+<td><p>Settings of <code class="docutils literal notranslate"><span class="pre">hyts_std</span></code> that runtraj fixes in the trajectory mode, with the value each must have when a config sets it, and why.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.models.hysplit.config.FIXED_TRAJECTORY_SETUP.html#runtraj.models.hysplit.config.FIXED_TRAJECTORY_SETUP" title="runtraj.models.hysplit.config.FIXED_TRAJECTORY_SETUP"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.hysplit.config.FIXED_TRAJECTORY_SETUP</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SETUP.CFG</span></code> entries written in every run of the trajectory mode: heights above ground (<code class="docutils literal notranslate"><span class="pre">KAGL=1</span></code>), as <code class="docutils literal notranslate"><span class="pre">zagl</span></code> is in the particle table.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.models.hysplit.config.TRAJECTORY_DIAGNOSTICS.html#runtraj.models.hysplit.config.TRAJECTORY_DIAGNOSTICS" title="runtraj.models.hysplit.config.TRAJECTORY_DIAGNOSTICS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.hysplit.config.TRAJECTORY_DIAGNOSTICS</span></code></a></p></td>
+<td><p>The values <code class="docutils literal notranslate"><span class="pre">hyts_std</span></code> can write along a trajectory beside its pressure, each asked for with its <code class="docutils literal notranslate"><span class="pre">tm_</span></code> setting: the setting, HYSPLIT's label for it in the trajectory file, and the column of the trajectory table.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1528,16 +1724,24 @@ anything else, read the log.</p></td>
 <td><p>A trajectory run wrote no <code class="docutils literal notranslate"><span class="pre">tdump</span></code> file, or one with no row. Read
 the log.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FORTRAN_RUNTIME_ERROR</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">NO_RELEASE_ROWS</span></code></p></td>
+<td><p>Where the particles of a column or multipoint release started is
+not known. HYSPLIT writes no row at <code class="docutils literal notranslate"><span class="pre">age</span> <span class="pre">=</span> <span class="pre">0</span></code>, so runtraj works it
+out (<a class="reference internal" href="_api/runtraj.models.hysplit.releases.release_rows.html#runtraj.models.hysplit.releases.release_rows" title="runtraj.models.hysplit.releases.release_rows"><code class="xref py py-func docutils literal notranslate"><span class="pre">release_rows()</span></code></a>), and a
+particle it cannot place fails the run; the message says why.
+Another transport model fails this way when it writes no row at
+<code class="docutils literal notranslate"><span class="pre">age</span> <span class="pre">=</span> <span class="pre">0</span></code> and gives no <code class="docutils literal notranslate"><span class="pre">release_rows</span></code> (<a class="reference internal" href="particles.html"><span class="doc">The Particle Table</span></a>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FORTRAN_RUNTIME_ERROR</span></code></p></td>
 <td><p>HYSPLIT stopped with a Fortran error, which the message names. Read
 the log and the kept workdir’s <code class="docutils literal notranslate"><span class="pre">MESSAGE</span></code> file.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PARTICLE_LIMIT</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PARTICLE_LIMIT</span></code></p></td>
 <td><p>HYSPLIT reached <code class="docutils literal notranslate"><span class="pre">maxpar</span></code> before every location of a multipoint
 release got its particles, so the last ones would have fewer or
 none. Leave <code class="docutils literal notranslate"><span class="pre">maxpar</span></code> unset, or raise it (<a class="reference internal" href="../guides/releases.html"><span class="doc">Releases</span></a>).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">EXIT_STATUS</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">EXIT_STATUS</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">hycs_std</span></code> was killed by a signal, or exited with a non-zero
 status, and its log holds no other known message. The message names
 the signal or the status, and the log ends with the last lines of
@@ -1547,7 +1751,7 @@ memory per task, or run fewer releases at once. The particles
 HYSPLIT had written are not kept, and running again runs the
 simulation again.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RELEASE_REFUSED</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">RELEASE_REFUSED</span></code></p></td>
 <td><p>HYSPLIT would run the release or a setting wrong, or not at all, so
 runtraj refuses it before <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code> starts (<code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">check</span></code>
 lists it too). It is one of:</p>
@@ -1567,11 +1771,11 @@ or with <code class="docutils literal notranslate"><span class="pre">ichem:</spa
 </ul>
 </td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TIMEOUT</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TIMEOUT</span></code></p></td>
 <td><p>The run took longer than <code class="docutils literal notranslate"><span class="pre">timeout</span></code> under <code class="docutils literal notranslate"><span class="pre">execution:</span></code>. Raise it,
 or look for a slow node or a met file read over a slow filesystem.</p></td>
 </tr>
-<tr class="row-even"><td><p>an error’s name</p></td>
+<tr class="row-odd"><td><p>an error’s name</p></td>
 <td><p>Any other error is recorded by its class, such as <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>,
 with its traceback. That is usually a bug or a setup problem worth
 reporting.</p></td>
@@ -1593,12 +1797,12 @@ reporting.</p></td>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="_api/runtraj.output.completed.html"
+       href="_api/runtraj.execution.backends.not_waited.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">runtraj.output.completed</p>
+        <p class="prev-next-title">runtraj.execution.backends.not_waited</p>
       </div>
     </a>
     <a class="right-next"

@@ -1,0 +1,6 @@
+﻿runtraj.execution.kubernetes.FS\_GROUP
+======================================
+
+.. currentmodule:: runtraj.execution.kubernetes
+
+.. autodata:: FS_GROUP

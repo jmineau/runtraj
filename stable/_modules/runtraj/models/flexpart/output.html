@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>runtraj.models.flexpart.output &#8212; runtraj 0.1.0a8</title>
+    <title>runtraj.models.flexpart.output &#8212; runtraj 0.1.0a9</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=ce5e50ae"></script>
+    <script src="../../../../_static/documentation_options.js?v=6a26d4b7"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a8';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a8" />
+  <meta name="docsearch:version" content="0.1.0a9" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -497,22 +497,22 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
 
-<span class="c1">#: FLEXPART's names for the particle table's columns, and for the columns a</span>
-<span class="c1">#: HYSPLIT run names otherwise; other variables keep FLEXPART's names.</span>
+<span class="c1">#: The particle table's column for each field FLEXPART writes with runtraj's</span>
+<span class="c1">#: ``PARTOPTIONS``, by FLEXPART's name in the file.</span>
 <span class="n">PARTICLE_COLUMNS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">"lon"</span><span class="p">:</span> <span class="s2">"lon"</span><span class="p">,</span>
     <span class="s2">"lat"</span><span class="p">:</span> <span class="s2">"lat"</span><span class="p">,</span>
     <span class="s2">"z"</span><span class="p">:</span> <span class="s2">"zagl"</span><span class="p">,</span>
-    <span class="s2">"hmix"</span><span class="p">:</span> <span class="s2">"mlht"</span><span class="p">,</span>
-    <span class="s2">"rho"</span><span class="p">:</span> <span class="s2">"dens"</span><span class="p">,</span>
-    <span class="s2">"prs"</span><span class="p">:</span> <span class="s2">"pres"</span><span class="p">,</span>
-    <span class="s2">"T"</span><span class="p">:</span> <span class="s2">"temz"</span><span class="p">,</span>
-    <span class="s2">"sh"</span><span class="p">:</span> <span class="s2">"sphu"</span><span class="p">,</span>
-    <span class="s2">"to"</span><span class="p">:</span> <span class="s2">"zsfc"</span><span class="p">,</span>
+    <span class="s2">"hmix"</span><span class="p">:</span> <span class="s2">"mixed_layer_height"</span><span class="p">,</span>
+    <span class="s2">"rho"</span><span class="p">:</span> <span class="s2">"density"</span><span class="p">,</span>
+    <span class="s2">"prs"</span><span class="p">:</span> <span class="s2">"pressure"</span><span class="p">,</span>
+    <span class="s2">"T"</span><span class="p">:</span> <span class="s2">"temperature"</span><span class="p">,</span>
+    <span class="s2">"sh"</span><span class="p">:</span> <span class="s2">"specific_humidity"</span><span class="p">,</span>
+    <span class="s2">"to"</span><span class="p">:</span> <span class="s2">"terrain_height"</span><span class="p">,</span>
 <span class="p">}</span>
 
 <span class="c1">#: Variables whose units the particle table states otherwise, with the factor</span>
-<span class="c1">#: from FLEXPART's units: ``pres`` is in hPa.</span>
+<span class="c1">#: from FLEXPART's units: ``pressure`` is in hPa.</span>
 <span class="n">_SCALE</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"prs"</span><span class="p">:</span> <span class="mf">0.01</span><span class="p">}</span>
 
 <span class="c1">#: The fill value of every FLEXPART particle field.</span>
@@ -533,12 +533,11 @@
 <span class="sd">    a particle in the step it is released, so there is no release row at</span>
 <span class="sd">    ``age = 0``.</span>
 
-<span class="sd">    ``lon``, ``lat``, and ``z`` become ``lon``, ``lat``, and ``zagl``; the</span>
-<span class="sd">    other fields that HYSPLIT also writes take HYSPLIT's names</span>
-<span class="sd">    (:data:`PARTICLE_COLUMNS`), so ``hmix`` is ``mlht`` and ``rho`` is</span>
-<span class="sd">    ``dens``, and ``pres`` is in hPa. Every other field keeps FLEXPART's</span>
-<span class="sd">    name, such as ``pv`` or ``hmix_av``, with ``NaN`` where FLEXPART wrote</span>
-<span class="sd">    its fill value.</span>
+<span class="sd">    Each field takes its readable name (:data:`PARTICLE_COLUMNS`): ``z``</span>
+<span class="sd">    is ``zagl``, ``hmix`` is ``mixed_layer_height`` and ``rho`` is</span>
+<span class="sd">    ``density``, and ``pressure`` is in hPa. A field runtraj's</span>
+<span class="sd">    ``PARTOPTIONS`` does not turn on keeps FLEXPART's name, with ``NaN``</span>
+<span class="sd">    where FLEXPART wrote its fill value.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>

@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>runtraj.execution.slurm &#8212; runtraj 0.1.0a8</title>
+    <title>runtraj.execution.slurm &#8212; runtraj 0.1.0a9</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=ce5e50ae"></script>
+    <script src="../../../_static/documentation_options.js?v=6a26d4b7"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a8';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a8" />
+  <meta name="docsearch:version" content="0.1.0a9" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -475,16 +475,15 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">SchedulerError</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.backends</span><span class="w"> </span><span class="kn">import</span> <span class="n">Backend</span><span class="p">,</span> <span class="n">check_scheduler_answered</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExecutionConfig</span><span class="p">,</span> <span class="n">FetchConfig</span><span class="p">,</span> <span class="n">SlurmConfig</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.runner</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">_project_slug</span><span class="p">,</span>
-    <span class="n">_to_fetch</span><span class="p">,</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.arrays</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">array_size</span><span class="p">,</span>
     <span class="n">status_after_job</span><span class="p">,</span>
     <span class="n">task_command</span><span class="p">,</span>
     <span class="n">write_submission</span><span class="p">,</span>
 <span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.backends</span><span class="w"> </span><span class="kn">import</span> <span class="n">Backend</span><span class="p">,</span> <span class="n">check_scheduler_answered</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExecutionConfig</span><span class="p">,</span> <span class="n">FetchConfig</span><span class="p">,</span> <span class="n">SlurmConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.runner</span><span class="w"> </span><span class="kn">import</span> <span class="n">_project_slug</span><span class="p">,</span> <span class="n">_to_fetch</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
@@ -586,7 +585,7 @@
         <span class="s2">"job-name"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"runtraj-</span><span class="si">{</span><span class="n">_project_slug</span><span class="p">(</span><span class="n">project</span><span class="o">.</span><span class="n">directory</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
         <span class="c1"># At most n_workers tasks at once; Slurm starts the next as one ends.</span>
         <span class="s2">"array"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"0-</span><span class="si">{</span><span class="n">n_tasks</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span>
-        <span class="o">+</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"%</span><span class="si">{</span><span class="n">slurm</span><span class="o">.</span><span class="n">n_workers</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">slurm</span><span class="o">.</span><span class="n">n_workers</span> <span class="o">&lt;</span> <span class="n">n_tasks</span> <span class="k">else</span> <span class="s2">""</span><span class="p">),</span>
+        <span class="o">+</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"%</span><span class="si">{</span><span class="n">slurm</span><span class="o">.</span><span class="n">workers</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">slurm</span><span class="o">.</span><span class="n">workers</span> <span class="o">&lt;</span> <span class="n">n_tasks</span> <span class="k">else</span> <span class="s2">""</span><span class="p">),</span>
         <span class="s2">"cpus-per-task"</span><span class="p">:</span> <span class="n">slurm</span><span class="o">.</span><span class="n">cpus</span><span class="p">,</span>
         <span class="s2">"time"</span><span class="p">:</span> <span class="n">slurm</span><span class="o">.</span><span class="n">time</span><span class="p">,</span>
         <span class="s2">"mem"</span><span class="p">:</span> <span class="n">slurm</span><span class="o">.</span><span class="n">mem</span><span class="p">,</span>
@@ -762,7 +761,7 @@
 
 <span class="sd">    The cluster is the one ``sbatch`` sent the job to when it is not the</span>
 <span class="sd">    default (``clusters`` in the Slurm options), else ``None``. When the</span>
-<span class="sd">    met files are got first (:func:`runtraj.execution.runner._to_fetch`), the fetch job is</span>
+<span class="sd">    met files are got first, the fetch job is</span>
 <span class="sd">    submitted before the array, which waits for it, and cancelled if</span>
 <span class="sd">    ``sbatch`` refuses the array.</span>
 <span class="sd">    """</span>
@@ -841,6 +840,8 @@
 <span class="n">SLURM_MAX_ARRAY_SIZE</span> <span class="o">=</span> <span class="mi">1001</span>
 
 
+<div class="viewcode-block" id="max_array_size">
+<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.slurm.max_array_size.html#runtraj.execution.slurm.max_array_size">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">max_array_size</span><span class="p">(</span><span class="n">cluster</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return the most tasks a job array may have on *cluster*: its ``MaxArraySize``, from ``scontrol show config``.</span>
@@ -858,7 +859,8 @@
     <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">SLURM_MAX_ARRAY_SIZE</span>
     <span class="n">match</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^MaxArraySize\s*=\s*(\d+)"</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">stdout</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">M</span><span class="p">)</span>
-    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span> <span class="k">if</span> <span class="n">match</span> <span class="k">else</span> <span class="n">SLURM_MAX_ARRAY_SIZE</span>
+    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span> <span class="k">if</span> <span class="n">match</span> <span class="k">else</span> <span class="n">SLURM_MAX_ARRAY_SIZE</span></div>
+
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_task_states</span><span class="p">(</span>
@@ -930,7 +932,7 @@
 <span class="sd">    task it goes on waiting, and when it lists none the job has ended and</span>
 <span class="sd">    this returns ``{}``, the status table saying what finished. When</span>
 <span class="sd">    neither answers for</span>
-<span class="sd">    :data:`~runtraj.execution.backends.SILENT_SCHEDULER_SECONDS` it stops</span>
+<span class="sd">    ``SILENT_SCHEDULER_SECONDS`` it stops</span>
 <span class="sd">    waiting with an error; the job itself runs on.</span>
 
 <span class="sd">    Parameters</span>
@@ -954,7 +956,7 @@
 <span class="sd">    ------</span>
 <span class="sd">    SchedulerError</span>
 <span class="sd">        If neither ``sacct`` nor ``squeue`` gave an answer about the job for</span>
-<span class="sd">        :data:`~runtraj.execution.backends.SILENT_SCHEDULER_SECONDS`.</span>
+<span class="sd">        ``SILENT_SCHEDULER_SECONDS``.</span>
 <span class="sd">    """</span>
     <span class="n">answered</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">()</span>
     <span class="n">states</span> <span class="o">=</span> <span class="n">_task_states</span><span class="p">(</span><span class="n">job_id</span><span class="p">,</span> <span class="n">cluster</span><span class="p">)</span>
@@ -989,11 +991,11 @@
 <a class="viewcode-back" href="../../../reference/_api/runtraj.execution.slurm.SlurmBackend.html#runtraj.execution.slurm.SlurmBackend">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">SlurmBackend</span><span class="p">(</span><span class="n">Backend</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    The ``slurm`` backend: the releases as the tasks of one Slurm job array (:func:`submit_array`).</span>
+<span class="sd">    The ``slurm`` backend: the releases as the tasks of one Slurm job array (:func:`~runtraj.execution.slurm.submit_array`).</span>
 
 <span class="sd">    ``runtraj run`` waits for the array with ``sacct`` (:func:`wait`), and</span>
 <span class="sd">    when some simulations look unfinished after it ends, lists their</span>
-<span class="sd">    results once more :data:`runtraj.execution.runner.RELIST_SECONDS`</span>
+<span class="sd">    results once more :data:`runtraj.execution.arrays.RELIST_SECONDS`</span>
 <span class="sd">    later, since a network filesystem can show this node new files late.</span>
 <span class="sd">    """</span>
 

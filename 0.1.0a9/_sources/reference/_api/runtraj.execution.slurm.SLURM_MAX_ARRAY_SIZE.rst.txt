@@ -1,0 +1,6 @@
+﻿runtraj.execution.slurm.SLURM\_MAX\_ARRAY\_SIZE
+===============================================
+
+.. currentmodule:: runtraj.execution.slurm
+
+.. autodata:: SLURM_MAX_ARRAY_SIZE

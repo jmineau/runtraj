@@ -10,12 +10,7 @@
 
 .. class-signature:: runtraj.models.hysplit.HysplitMetConfig
 
-
-Parameters
-----------
-
-.. config-model:: runtraj.models.hysplit.HysplitMetConfig
-
+.. class-parameters:: runtraj.models.hysplit.HysplitMetConfig
 
 
 Attributes

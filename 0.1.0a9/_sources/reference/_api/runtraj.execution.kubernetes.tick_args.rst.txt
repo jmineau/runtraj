@@ -1,0 +1,6 @@
+﻿runtraj.execution.kubernetes.tick\_args
+=======================================
+
+.. currentmodule:: runtraj.execution.kubernetes
+
+.. autofunction:: tick_args

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Releases &#8212; runtraj 0.1.0a8</title>
+    <title>Releases &#8212; runtraj 0.1.0a9</title>
   
   
   
@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=ce5e50ae"></script>
+    <script src="../_static/documentation_options.js?v=6a26d4b7"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -52,7 +52,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a8';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a8" />
+  <meta name="docsearch:version" content="0.1.0a9" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -423,9 +423,8 @@
 <li class="toctree-l1"><a class="reference internal" href="checking.html">Checking A Run</a></li>
 <li class="toctree-l1"><a class="reference internal" href="slurm.html">On An HPC Cluster (Slurm)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="pbs.html">On A PBS Cluster</a></li>
-<li class="toctree-l1"><a class="reference internal" href="containers.html">In Containers (Kubernetes)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="kubernetes.html">Kubernetes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="any_scheduler.html">On Any Scheduler</a></li>
-<li class="toctree-l1"><a class="reference internal" href="kubernetes_setup.html">Setting Up Kubernetes</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Results</span></p>
 <ul class="nav bd-sidenav">
@@ -438,6 +437,10 @@
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="hysplit_users.html">runtraj For HYSPLIT Users</a></li>
 <li class="toctree-l1"><a class="reference internal" href="hysplit_build.html">Your Own HYSPLIT Build And Data Tables</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">FLEXPART</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="flexpart.html">FLEXPART</a></li>
 </ul>
 </div>
 </nav></div>
@@ -549,9 +552,11 @@ release points at one time</p></td>
 </table>
 </div>
 <p>Every release also needs a <code class="docutils literal notranslate"><span class="pre">time</span></code> in UTC. A timezone-aware time is
-converted to UTC. A time is kept to the minute, and its seconds are
-dropped: HYSPLIT starts a run on the minute, and the release id names the
-minute. Altitudes are in meters above ground level. Pass
+converted to UTC. A time is kept to the second, so soundings or 1 Hz
+measurements seconds apart are separate releases; anything finer is
+dropped. HYSPLIT takes its start time to the minute, so it starts a release
+at 12:00:40 at 12:00, and two releases 40 s apart at one place run the same
+way there; FLEXPART starts on the second. Altitudes are in meters above ground level. Pass
 <code class="docutils literal notranslate"><span class="pre">altitude_ref=&quot;msl&quot;</span></code> to give them above mean sea level instead.</p>
 <section id="pointrelease">
 <h2>PointRelease<a class="headerlink" href="#pointrelease" title="Link to this heading">#</a></h2>
@@ -643,7 +648,8 @@ form has one row per point release:</p>
 </pre></div>
 </div>
 <p>Write times in ISO 8601, such as <code class="docutils literal notranslate"><span class="pre">2023-07-15</span> <span class="pre">18:00:00</span></code> or
-<code class="docutils literal notranslate"><span class="pre">2023-07-15T18:00:00Z</span></code>, or as <code class="docutils literal notranslate"><span class="pre">YYYYMMDDHHMM</span></code>, such as <code class="docutils literal notranslate"><span class="pre">202307151800</span></code>.
+<code class="docutils literal notranslate"><span class="pre">2023-07-15T18:00:00Z</span></code>, or as <code class="docutils literal notranslate"><span class="pre">YYYYMMDDHHMM</span></code>, such as <code class="docutils literal notranslate"><span class="pre">202307151800</span></code>
+(<code class="docutils literal notranslate"><span class="pre">YYYYMMDDHHMMSS</span></code> with seconds).
 A time with an offset, such as <code class="docutils literal notranslate"><span class="pre">2023-07-15T12:00:00-06:00</span></code>, is converted
 to UTC; one without is taken as UTC. Other forms are refused, naming the
 row: <code class="docutils literal notranslate"><span class="pre">05/07/2023</span></code> could be 5 July or 7 May.</p>
@@ -764,7 +770,8 @@ points are closer than 1 km, because the match cannot be trusted there.</p></li>
 <h3>Shared interface<a class="headerlink" href="#shared-interface" title="Link to this heading">#</a></h3>
 <p>All three classes have these members:</p>
 <dl class="simple">
-<dt><code class="docutils literal notranslate"><span class="pre">release.id</span></code></dt><dd><p>A string of the form <code class="docutils literal notranslate"><span class="pre">YYYYMMDDHHMM_{location}</span></code>. It names the release’s
+<dt><code class="docutils literal notranslate"><span class="pre">release.id</span></code></dt><dd><p>A string of the form <code class="docutils literal notranslate"><span class="pre">YYYYMMDDHHMM_{location}</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">YYYYMMDDHHMMSS_{location}</span></code> when the time has seconds. It names the release’s
 result files (<a class="reference internal" href="../reference/layout.html"><span class="doc">Output Layout</span></a>), so two different releases may
 not share one. For a point or column release it spells out the time,
 position, and heights, with <code class="docutils literal notranslate"><span class="pre">msl</span></code> at the end for heights above sea

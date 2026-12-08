@@ -1,0 +1,6 @@
+﻿runtraj.trajectories.TRAJECTORIES\_SUFFIX
+=========================================
+
+.. currentmodule:: runtraj.trajectories
+
+.. autodata:: TRAJECTORIES_SUFFIX

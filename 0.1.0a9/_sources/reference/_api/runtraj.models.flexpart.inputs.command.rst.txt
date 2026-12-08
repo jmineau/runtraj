@@ -1,0 +1,6 @@
+﻿runtraj.models.flexpart.inputs.command
+======================================
+
+.. currentmodule:: runtraj.models.flexpart.inputs
+
+.. autofunction:: command

@@ -39,7 +39,7 @@ back from 10 m above Salt Lake Valley:
 
 .. code-block:: text
 
-      trajectory                      time    age      lon     lat   zagl   pres
+      trajectory                      time    age      lon     lat   zagl  pressure
    0           1 2021-07-15 10:30:00+00:00      0 -112.000  40.500   10.0  853.1
    1           1 2021-07-15 09:30:00+00:00  -3600 -111.851  40.310    0.1  863.8
    2           1 2021-07-15 08:30:00+00:00  -7200 -111.865  40.049  280.5  834.0
@@ -48,7 +48,7 @@ back from 10 m above Salt Lake Valley:
 
 ``age`` is seconds since the release, negative going back, and the row at
 ``age = 0`` is the release itself. ``zagl`` is the height above ground in
-meters, and ``pres`` the pressure in hPa, which HYSPLIT always writes.
+meters, and ``pressure`` the pressure in hPa, which HYSPLIT always writes.
 
 This trajectory has 4 hours of rows, not 6: it left the met files' domain,
 a small crop here, and a trajectory ends where it leaves. That is a
@@ -74,35 +74,39 @@ setting its ``tm_`` setting to 1:
      - Column
      - Value
    * - ``tm_tpot``
-     - ``tpot``
+     - ``potential_temperature``
      - Potential temperature, K
    * - ``tm_tamb``
-     - ``temz``
+     - ``temperature``
      - Air temperature, K
    * - ``tm_rain``
-     - ``rain``
-     - Rainfall, mm per hour
+     - ``rain_rate``
+     - Precipitation rate, m per minute
    * - ``tm_mixd``
-     - ``mlht``
+     - ``mixed_layer_height``
      - Mixed-layer depth, m
    * - ``tm_relh``
-     - ``relh``
-     - Relative humidity, percent
+     - ``relative_humidity``
+     - Relative humidity, a fraction from 0 to 1
    * - ``tm_sphu``
-     - ``sphu``
-     - Specific humidity, g/kg
+     - ``specific_humidity``
+     - Specific humidity, kg/kg
    * - ``tm_mixr``
-     - ``mixr``
+     - ``water_vapor_mixing_ratio``
      - Water vapor mixing ratio, g/kg
    * - ``tm_terr``
-     - ``zsfc``
+     - ``terrain_height``
      - Terrain height, m above sea level
    * - ``tm_dswf``
-     - ``dswf``
+     - ``downward_shortwave``
      - Downward shortwave flux, W m⁻²
 
 Heights are always above ground. For heights above sea level, set
-``tm_terr: 1`` and add ``zsfc`` to ``zagl``.
+``tm_terr: 1`` and add ``terrain_height`` to ``zagl``.
+
+Rain and humidity come in the particle table's units, so a trajectory and a
+particle can be compared: HYSPLIT writes rain in mm per hour, relative
+humidity in percent and specific humidity in g/kg.
 
 Several trajectories from one release
 -------------------------------------
@@ -126,13 +130,13 @@ at one place, at different heights, which is how you compare levels:
 
 .. code-block:: text
 
-      trajectory                      time   age  ...   pres   tpot    mlht
-   0           1 2021-07-15 02:00:00+00:00     0  ...  851.4  316.8   354.5
-   1           2 2021-07-15 02:00:00+00:00     0  ...  805.6  318.6   354.5
-   2           3 2021-07-15 02:00:00+00:00     0  ...  817.1  319.7  3653.8
-   3           1 2021-07-15 02:30:00+00:00  1800  ...  856.7  315.8   386.2
-   4           2 2021-07-15 02:30:00+00:00  1800  ...  813.8  318.0   486.9
-   5           3 2021-07-15 02:30:00+00:00  1800  ...  796.8  319.7  3253.2
+      trajectory                      time   age  ...  pressure  potential_temperature  mixed_layer_height
+   0           1 2021-07-15 02:00:00+00:00     0  ...     851.4                  316.8               354.5
+   1           2 2021-07-15 02:00:00+00:00     0  ...     805.6                  318.6               354.5
+   2           3 2021-07-15 02:00:00+00:00     0  ...     817.1                  319.7              3653.8
+   3           1 2021-07-15 02:30:00+00:00  1800  ...     856.7                  315.8               386.2
+   4           2 2021-07-15 02:30:00+00:00  1800  ...     813.8                  318.0               486.9
+   5           3 2021-07-15 02:30:00+00:00  1800  ...     796.8                  319.7              3253.2
 
 How high did each get?
 
@@ -181,14 +185,16 @@ read each type with its own verb:
 
    project = runtraj.Project("my_project")
    project.run()
-   project.trajectories()                          # every trajectory, with release and variant
+   project.trajectories()                          # every trajectory, with release, variant and realization
    project.simulation(release_id, "traj").trajectories
    project.particles()                             # the particles of the back variant
 
 ``project.status()`` gets a ``trajectories`` column, and the files are in
 ``trajectories/`` of the output directory, one Parquet file per release
 (:doc:`../reference/layout`). A trajectory is told from another by
-``release``, ``variant`` and ``trajectory`` together.
+``release``, ``variant``, ``realization`` and ``trajectory`` together.
+``realization`` is empty for a variant that runs once; HYSPLIT's trajectory
+mode never makes an ensemble, but a transport model of another package may.
 
 What this mode does not do
 --------------------------

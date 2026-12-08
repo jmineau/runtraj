@@ -10,12 +10,7 @@
 
 .. class-signature:: runtraj.execution.BackendConfig
 
-
-Parameters
-----------
-
-.. config-model:: runtraj.execution.BackendConfig
-
+.. class-parameters:: runtraj.execution.BackendConfig
 
 
 Attributes

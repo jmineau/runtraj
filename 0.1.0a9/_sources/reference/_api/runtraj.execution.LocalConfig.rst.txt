@@ -1,0 +1,27 @@
+﻿runtraj.execution.LocalConfig
+=============================
+
+.. currentmodule:: runtraj.execution
+
+
+
+
+
+
+.. class-signature:: runtraj.execution.LocalConfig
+
+.. class-parameters:: runtraj.execution.LocalConfig
+
+
+
+
+
+
+
+Inherited
+---------
+
+
+From :class:`~.BackendConfig`: :py:obj:`~.BackendConfig.check`, :py:obj:`~.BackendConfig.tasks`
+
+

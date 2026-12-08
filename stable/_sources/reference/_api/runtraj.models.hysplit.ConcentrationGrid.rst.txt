@@ -10,9 +10,7 @@
 
 .. class-signature:: runtraj.models.hysplit.ConcentrationGrid
 
-
 .. class-parameters:: runtraj.models.hysplit.ConcentrationGrid
-
 
 
 

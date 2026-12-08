@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>runtraj.execution.backends &#8212; runtraj 0.1.0a8</title>
+    <title>runtraj.execution.backends &#8212; runtraj 0.1.0a9</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=ce5e50ae"></script>
+    <script src="../../../_static/documentation_options.js?v=6a26d4b7"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a8';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a8" />
+  <meta name="docsearch:version" content="0.1.0a9" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -526,11 +526,11 @@
     <span class="n">name</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
     <span class="c1">#: The class of its block, a :class:`runtraj.execution.BackendConfig`.</span>
     <span class="n">config_class</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">type</span><span class="p">[</span><span class="n">BackendConfig</span><span class="p">]]</span>
-    <span class="c1">#: Whether :meth:`run` waits for the tasks, so ``runtraj run`` can use it.</span>
+    <span class="c1">#: Whether :meth:`~runtraj.execution.Backend.run` waits for the tasks, so ``runtraj run`` can use it.</span>
     <span class="n">waits</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="c1">#: Whether the releases run in this process, with no tasks to start.</span>
     <span class="n">here</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
-    <span class="c1">#: Whether :meth:`submit` takes a list of releases and ``skip_existing=False``.</span>
+    <span class="c1">#: Whether :meth:`~runtraj.execution.Backend.submit` takes a list of releases and ``skip_existing=False``.</span>
     <span class="c1">#: A backend whose tasks are retried runs every unfinished release and</span>
     <span class="c1">#: skips the complete ones, so it takes neither.</span>
     <span class="n">takes_releases</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
@@ -550,13 +550,28 @@
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Start the tasks that run *releases*, and return what names them, such as a job id.</span>
 
-<span class="sd">        *releases* are the ids of the releases with missing results, in</span>
-<span class="sd">        project order. Tasks given them (``runtraj run --releases``) share</span>
-<span class="sd">        them in this order (:func:`runtraj.execution.task_share`); tasks</span>
-<span class="sd">        given none share every release of the project in the order of a</span>
-<span class="sd">        hash of their ids (:func:`runtraj.execution.pending`).</span>
-<span class="sd">        ``execution.block`` is this backend's block. *compute_root* is</span>
-<span class="sd">        where the workdirs go, or ``None`` for each task's own.</span>
+<span class="sd">        Tasks given *releases* (``runtraj run --releases``) share them in</span>
+<span class="sd">        this order (:func:`runtraj.execution.task_share`); tasks given none</span>
+<span class="sd">        share every release of the project in the order of a hash of their</span>
+<span class="sd">        ids (:func:`runtraj.execution.pending`).</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        project : Project</span>
+<span class="sd">            The project to run.</span>
+<span class="sd">        releases : list of str</span>
+<span class="sd">            The ids of the releases with missing results, in project order.</span>
+<span class="sd">        execution : ExecutionConfig</span>
+<span class="sd">            The execution settings; ``execution.block`` is this backend's block.</span>
+<span class="sd">        skip_existing : bool</span>
+<span class="sd">            Whether the tasks skip simulations whose results all exist.</span>
+<span class="sd">        compute_root : str or Path or None</span>
+<span class="sd">            Where the workdirs go, or ``None`` for each task's own.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        str</span>
+<span class="sd">            What names the tasks, such as a job id.</span>
 <span class="sd">        """</span></div>
 
 
@@ -574,6 +589,15 @@
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Run *releases* and wait for them, then return their status table (:meth:`runtraj.Project.status`).</span>
 
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        project, releases, execution, skip_existing, compute_root</span>
+<span class="sd">            As for :meth:`submit`.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        pandas.DataFrame</span>
+
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
 <span class="sd">        ValueError</span>
@@ -590,9 +614,19 @@
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the project's jobs for ``runtraj status``, oldest first, or ``None`` when it lists none.</span>
 
-<span class="sd">        Each job is a dict with ``name``, ``state``, ``reason``, ``created``,</span>
-<span class="sd">        ``tasks``, ``done``, ``failed``, ``failed_tasks`` and ``running``</span>
-<span class="sd">        (:func:`runtraj.execution.kubernetes.job_summary`).</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        project : Project</span>
+<span class="sd">            The project whose jobs to list.</span>
+<span class="sd">        execution : ExecutionConfig</span>
+<span class="sd">            The execution settings; ``execution.block`` is this backend's block.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        list of dict or None</span>
+<span class="sd">            Each job is a dict with ``name``, ``state``, ``reason``,</span>
+<span class="sd">            ``created``, ``tasks``, ``done``, ``failed``, ``failed_tasks`` and</span>
+<span class="sd">            ``running`` (:func:`runtraj.execution.kubernetes.job_summary`).</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
@@ -614,13 +648,16 @@
 
 
 
+<div class="viewcode-block" id="not_waited">
+<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.backends.not_waited.html#runtraj.execution.not_waited">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">not_waited</span><span class="p">(</span><span class="n">backend</span><span class="p">:</span> <span class="n">Backend</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Return why ``run()`` refuses a backend that does not wait for its tasks."""</span>
     <span class="k">return</span> <span class="p">(</span>
         <span class="sa">f</span><span class="s2">"run() waits for its runs, and runtraj does not wait for the tasks of "</span>
         <span class="sa">f</span><span class="s2">"backend </span><span class="si">{</span><span class="n">backend</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2">. Use submit() (runtraj submit), and runtraj "</span>
         <span class="s2">"status to follow it."</span>
-    <span class="p">)</span>
+    <span class="p">)</span></div>
+
 
 
 <span class="c1">#: How long a backend's ``wait`` goes on when the scheduler gives no answer</span>
@@ -666,7 +703,7 @@
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return the backend *name* names.</span>
 
-<span class="sd">    *name* is a built-in backend (:data:`BACKENDS`, such as ``slurm``) or</span>
+<span class="sd">    *name* is a built-in backend (:data:`~runtraj.execution.backends.BACKENDS`, such as ``slurm``) or</span>
 <span class="sd">    the import path of a :class:`Backend` subclass, such as</span>
 <span class="sd">    ``mypkg.backends.MyBackend``, which is imported and made with no</span>
 <span class="sd">    arguments.</span>
@@ -701,7 +738,48 @@
 
 
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"BACKENDS"</span><span class="p">,</span> <span class="s2">"Backend"</span><span class="p">,</span> <span class="s2">"get_backend"</span><span class="p">,</span> <span class="s2">"not_waited"</span><span class="p">]</span>
+<div class="viewcode-block" id="apply_options">
+<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.backends.apply_options.html#runtraj.execution.apply_options">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">apply_options</span><span class="p">(</span>
+    <span class="n">settings</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">backend</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">n_workers</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">cpus</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Put the command line's ``--backend``, ``--n-workers`` and ``--cpus`` into execution *settings*.</span>
+
+<span class="sd">    Each option replaces its setting in the block of the backend it is for:</span>
+<span class="sd">    *backend* replaces ``backend``, and *n_workers* and *cpus* go in the</span>
+<span class="sd">    block of the backend *settings* then names (``local`` when none).</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If *n_workers* is given for a backend without workers, or the</span>
+<span class="sd">        backend cannot be found (:func:`~runtraj.execution.get_backend`).</span>
+<span class="sd">    MissingClassError</span>
+<span class="sd">        If the backend is an import path that cannot be imported here.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">backend</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">settings</span><span class="p">[</span><span class="s2">"backend"</span><span class="p">]</span> <span class="o">=</span> <span class="n">backend</span>
+    <span class="k">if</span> <span class="n">n_workers</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="n">get_backend</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"backend"</span><span class="p">,</span> <span class="s2">"local"</span><span class="p">))</span>
+        <span class="k">if</span> <span class="s2">"n_workers"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">found</span><span class="o">.</span><span class="n">config_class</span><span class="o">.</span><span class="n">model_fields</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"--n-workers is for a backend with workers, slurm or pbs; "</span>
+                <span class="sa">f</span><span class="s2">"the backend is </span><span class="si">{</span><span class="n">found</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2">."</span>
+            <span class="p">)</span>
+        <span class="n">block</span> <span class="o">=</span> <span class="n">found</span><span class="o">.</span><span class="n">name</span>
+        <span class="n">settings</span><span class="p">[</span><span class="n">block</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">block</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}),</span> <span class="s2">"n_workers"</span><span class="p">:</span> <span class="n">n_workers</span><span class="p">}</span>
+    <span class="k">if</span> <span class="n">cpus</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">block</span> <span class="o">=</span> <span class="n">get_backend</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"backend"</span><span class="p">,</span> <span class="s2">"local"</span><span class="p">))</span><span class="o">.</span><span class="n">name</span>
+        <span class="n">settings</span><span class="p">[</span><span class="n">block</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">block</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}),</span> <span class="s2">"cpus"</span><span class="p">:</span> <span class="n">cpus</span><span class="p">}</span></div>
+
+
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"BACKENDS"</span><span class="p">,</span> <span class="s2">"Backend"</span><span class="p">,</span> <span class="s2">"apply_options"</span><span class="p">,</span> <span class="s2">"get_backend"</span><span class="p">,</span> <span class="s2">"not_waited"</span><span class="p">]</span>
 </pre></div>
 
                 </article>

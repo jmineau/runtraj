@@ -1,0 +1,6 @@
+runtraj.variant.Variant.realization\_numbers
+============================================
+
+.. currentmodule:: runtraj.variant
+
+.. autoproperty:: Variant.realization_numbers

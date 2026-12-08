@@ -93,7 +93,7 @@ and install the model yourself. runtraj supports two:
 
 A model from another package gets a block of any name with ``class:`` and
 the import path of its class, such as ``class: mypkg.models.MyModel``
-(:doc:`../reference/execution`, "Transport model"). A ``config.yaml`` without a
+(:doc:`../reference/plugins`). A ``config.yaml`` without a
 ``models`` block is refused with a message that lists these.
 
 The same project in Python
@@ -195,6 +195,15 @@ three variants make 300 simulations. A variant may set:
    Which block under ``models`` it runs. You need it only when ``models``
    has more than one entry.
 
+``stages``
+   The settings of a stage this variant changes, under the stage's name,
+   or null for a variant without that stage (`Stages`_).
+
+Any other key
+   A setting of the variant's transport model (``numpar``, ``ziscale``,
+   ``n_hours``), which replaces the model block's value for this variant
+   only.
+
 Here one project runs every release twice, under HYSPLIT on HRRR and under
 FLEXPART on ERA5, each variant naming its model and its met:
 
@@ -222,15 +231,6 @@ FLEXPART on ERA5, each variant naming its model and its met:
 Each block names its model's folder. HYSPLIT can do without it when its
 ``hycs_std`` is on ``PATH`` (:doc:`../getting_started/installation`);
 FLEXPART needs it.
-
-``stages``
-   The settings of a stage this variant changes, under the stage's name,
-   or null for a variant without that stage (`Stages`_).
-
-Any other key
-   A setting of the variant's transport model (``numpar``, ``ziscale``,
-   ``n_hours``), which replaces the model block's value for this variant
-   only.
 
 Variant names may use lowercase letters, digits, and hyphens, and must
 start with a letter or digit, because they become folder names. Met names

@@ -1,0 +1,6 @@
+﻿runtraj.models.hysplit.config.ZI\_ERROR\_SETTINGS
+=================================================
+
+.. currentmodule:: runtraj.models.hysplit.config
+
+.. autodata:: ZI_ERROR_SETTINGS

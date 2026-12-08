@@ -10,9 +10,7 @@
 
 .. class-signature:: runtraj.models.TransportModel
 
-
 .. class-parameters:: runtraj.models.TransportModel
-
 
 
 Attributes
@@ -23,6 +21,7 @@ Attributes
    :nosignatures:
 
    ~TransportModel.config_class
+   ~TransportModel.log_file
    ~TransportModel.met_config_class
    ~TransportModel.name
    ~TransportModel.needs_workdir
@@ -36,6 +35,7 @@ Methods
    :toctree:
 
    ~TransportModel.check_releases
+   ~TransportModel.columns
    ~TransportModel.data_files
    ~TransportModel.release_rows
    ~TransportModel.result

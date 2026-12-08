@@ -1,0 +1,6 @@
+﻿runtraj.execution.inputs.has\_file
+==================================
+
+.. currentmodule:: runtraj.execution.inputs
+
+.. autofunction:: has_file
