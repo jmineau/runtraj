@@ -101,9 +101,10 @@ class ProgramNotFoundError(RuntrajError, FileNotFoundError):
     the ``directory=`` keyword of :func:`runtraj.run_trajectories`) to
     the HYSPLIT folder, or put the folder that holds ``hycs_std`` on ``PATH``.
 
-    FLEXPART: raised when ``directory`` is not set, and when the checkout has
-    not been built, so ``src/FLEXPART`` (``src/FLEXPART_ETA`` with ``eta``) is
-    not there.
+    FLEXPART: raised when ``directory`` (under ``models: flexpart:`` in
+    ``config.yaml``, or ``directory=`` in Python) is not set, and when the
+    checkout has not been built, so ``src/FLEXPART`` (``src/FLEXPART_ETA``
+    with ``eta``) is not there.
     """
 
 

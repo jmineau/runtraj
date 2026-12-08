@@ -160,7 +160,9 @@ def test_config_records_threads_but_not_where_the_checkout_is(checkout):
 
 
 def test_config_without_a_checkout_cannot_run():
-    with pytest.raises(ProgramNotFoundError, match="Set directory"):
+    with pytest.raises(
+        ProgramNotFoundError, match="Set directory.*directory= in Python"
+    ):
         _ = FlexpartConfig(n_hours=-24).executable
 
 
@@ -177,7 +179,7 @@ def test_a_project_without_a_checkout_still_reports_status_and_check(era5, tmp_p
     project.status()
     found = project.check()
 
-    assert "Set directory" in found[found["check"] == "model"]["message"].iloc[0]
+    assert "directory= in Python" in found[found["check"] == "model"]["message"].iloc[0]
 
 
 def test_version_from_a_version_file(checkout):

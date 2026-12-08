@@ -119,7 +119,7 @@ def find_program(name: str, directory: str | Path | None = None) -> Path:
         if not exe.is_file():
             raise ProgramNotFoundError(
                 f"No {EXEC_DIR}/{exe.name} in {directory}. Set directory "
-                "(under models: hysplit: in config.yaml) to the HYSPLIT folder "
+                "(under models: hysplit: in config.yaml, or directory= in Python) to the HYSPLIT folder "
                 f"as unpacked, the one that holds {EXEC_DIR}/ and {BDYFILES_DIR}/."
             )
         if not os.access(exe, os.X_OK):
@@ -262,7 +262,7 @@ def data_tables(
             f"No {', '.join(missing)} in {folder}. runtraj includes no HYSPLIT "
             f"data tables: they are in the {BDYFILES_DIR}/ folder of HYSPLIT's "
             f"download, beside its {EXEC_DIR}/. Set directory (under models: "
-            "hysplit: in config.yaml) to a HYSPLIT folder that has both."
+            "hysplit: in config.yaml, or directory= in Python) to a HYSPLIT folder that has both."
         )
     tables: dict[str, Path | bytes] = {name: folder / name for name in DATA_TABLES}
     tables["ASCDATA.CFG"] = _tables_here(folder / "ASCDATA.CFG")

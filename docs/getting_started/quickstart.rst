@@ -90,7 +90,7 @@ follows them through the meteorology:
        numpar=100,      # number of particles to release
        krand=2,         # the random numbers a seed can fix
        seed=42,         # same seed, same particles
-       # directory="/path/to/hysplit",  # the folder you unpacked, unless hycs_std is on PATH
+       # directory="/path/to/hysplit",  # the model's folder, unless hycs_std is on PATH
    )
 
 ``n_hours``
@@ -109,8 +109,9 @@ follows them through the meteorology:
    particles match the ones on this page.
 
 ``directory``
-   Where you unpacked HYSPLIT (:ref:`get-hysplit`). Leave it out when
-   ``hycs_std`` is on ``PATH``.
+   The transport model's folder: where you unpacked HYSPLIT
+   (:ref:`get-hysplit`), or for ``model="flexpart"`` its checkout. Leave it
+   out when ``hycs_std`` is on ``PATH``.
 
 Every other HYSPLIT setting takes HYSPLIT's own default.
 :doc:`../guides/hysplit_users` lists the settings and where each goes in

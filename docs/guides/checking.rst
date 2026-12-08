@@ -63,9 +63,10 @@ looks at share its rows. The command exits with 0 when it finds nothing and
        only its header.
      - Add releases (:doc:`releases`).
    * - ``model``
-     - No ``exec/hycs_std`` in ``directory``, or one that is not
+     - HYSPLIT: no ``exec/hycs_std`` in ``directory``, or one that is not
        executable; without ``directory``, no ``hycs_std`` on ``PATH``.
-     - Get HYSPLIT and set ``directory`` or ``PATH``
+       FLEXPART: no ``directory``, or a checkout that is not built.
+     - Get the model and set ``directory`` (``PATH`` for HYSPLIT)
        (:doc:`../getting_started/installation`).
    * - ``release_refused``
      - The transport model cannot run a release, and such a run fails as
