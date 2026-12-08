@@ -183,12 +183,14 @@ def test_a_project_without_a_checkout_still_reports_status_and_check(era5, tmp_p
 
 
 def _met_findings(project):
+    """The (check, message) of each finding FLEXPART's met makes."""
     found = project.check()
-    return found[found["check"] == "met_settings"]["message"].tolist()
+    found = found[found["check"].isin(["met_directory", "met_source"])]
+    return list(zip(found["check"], found["message"], strict=True))
 
 
 def test_check_finds_a_met_it_cannot_read(checkout, tmp_path):
-    """FLEXPART's met has no checks of its own: a folder with no GRIB file is still a finding."""
+    """A folder with no GRIB file is a finding of FLEXPART's met."""
     empty = tmp_path / "empty"
     empty.mkdir()
     project = runtraj.Project.init(
@@ -199,8 +201,9 @@ def test_check_finds_a_met_it_cannot_read(checkout, tmp_path):
         variants={"era5": {}},
     )
 
-    [message] = _met_findings(project)
+    [(check, message)] = _met_findings(project)
 
+    assert check == "met_directory"
     assert "No GRIB files match" in message
 
 
@@ -213,12 +216,13 @@ def test_check_finds_a_gfs_met(checkout, gfs, tmp_path):
         variants={"gfs": {}},
     )
 
-    [message] = _met_findings(project)
+    [(check, message)] = _met_findings(project)
 
+    assert check == "met_source"
     assert "GFS" in message
 
 
-def test_check_finds_no_met_settings_for_a_readable_met(checkout, era5, tmp_path):
+def test_check_finds_nothing_for_a_readable_met(checkout, era5, tmp_path):
     project = runtraj.Project.init(
         tmp_path / "proj",
         [RELEASE],

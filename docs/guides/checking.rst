@@ -118,12 +118,11 @@ looks at share its rows. The command exits with 0 when it finds nothing and
      - A file the releases need ends partway through a time step, so it is
        damaged.
      - Download or crop the file again.
-   * - ``met_settings``
-     - A met whose files a run cannot read, such as a FLEXPART met
-       folder with no GRIB file or one that holds GFS. It is listed when
-       the met's own checks find nothing: HYSPLIT's are the ``met_``
-       checks above, and FLEXPART's met has none of them.
-     - Correct ``directory`` under ``mets:``, or use ERA5 files.
+   * - ``met_source``
+     - A FLEXPART met's files are not ERA5 as flex_extract writes it, such
+       as a folder that holds GFS. A FLEXPART met makes this check and
+       ``met_directory``; the other ``met_`` checks are HYSPLIT's.
+     - Use ERA5 files (:doc:`flexpart`).
    * - ``met_label``
      - Two mets of one transport model record the same settings, such as
        two folders of WRF files with one source id, so variants that differ

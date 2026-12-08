@@ -144,24 +144,16 @@ def _build_checks(variant: Variant) -> Iterator[_Check]:
 
 
 def _met_checks(variant: Variant, rows: pd.DataFrame) -> Iterator[_Check]:
-    """Yield what the variant's met finds wrong with its files, for the project's releases (:meth:`runtraj.models.MetConfig.check`), or that its settings cannot be read."""
+    """Yield what the variant's met finds wrong with its files, for the project's releases (:meth:`runtraj.models.MetConfig.check`)."""
     n_hours = variant.transport.n_hours
 
     def make() -> list[_Finding]:
         """Return the model's findings for the project's releases as plain tuples."""
         table = variant.met_config.check(rows, n_hours)
-        found = [
+        return [
             (str(check), None if pd.isna(release) else str(release), str(message))
             for check, release, message in table.itertuples(index=False)
         ]
-        if found:
-            return found
-        # A met whose own check lists nothing (FLEXPART's has none) can still be one a run cannot read.
-        try:
-            _ = variant.met_settings
-        except (FileNotFoundError, ValueError) as error:
-            return [("met_settings", None, str(error))]
-        return []
 
     yield ("met", variant.met, variant.model, n_hours), make
 

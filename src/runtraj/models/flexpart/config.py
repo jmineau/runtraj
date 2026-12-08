@@ -14,6 +14,7 @@ from collections.abc import Iterable
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, ClassVar, Literal
 
+import pandas as pd
 from pydantic import (
     ConfigDict,
     Field,
@@ -355,6 +356,40 @@ class FlexpartMetConfig(MetConfig):
         from runtraj.models.flexpart.met import grib_grid
 
         return {"source": self.source(), "grid": grib_grid(self._first_file())}
+
+    def check(self, releases: pd.DataFrame, n_hours: int) -> pd.DataFrame:
+        """
+        Return what would stop FLEXPART from running on this met, found before any run.
+
+        The read a run makes before it starts (:meth:`settings`), so only
+        the first GRIB file is opened and nothing is run: ``directory``
+        holds a GRIB file that matches ``pattern``, and the files are ERA5.
+        Whether the files cover each release's run is not checked.
+
+        Parameters
+        ----------
+        releases : pandas.DataFrame
+            One row per release point. Not read: both findings are about the
+            met itself.
+        n_hours : int
+            The length of the runs. Not read.
+
+        Returns
+        -------
+        pandas.DataFrame
+            ``check`` (``met_directory`` for a folder with no GRIB file,
+            ``met_source`` for files FLEXPART does not run on here, such as
+            GFS), ``release`` (always ``NA``), and ``message`` columns.
+            Empty when the met can be read.
+        """
+        found = []
+        try:
+            self.settings()
+        except FileNotFoundError as error:
+            found.append(("met_directory", None, str(error)))
+        except ValueError as error:
+            found.append(("met_source", None, str(error)))
+        return pd.DataFrame(found, columns=["check", "release", "message"])
 
     def open(
         self,
