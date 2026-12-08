@@ -7,6 +7,41 @@ All notable changes to runtraj are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0a9] - 2026-12-08
+
+### Added
+
+- Kubernetes pods meet the restricted Pod Security Standard and cap the scratch disk. (#301)
+- A concentration file records its release as JSON. (#297)
+
+### Changed
+
+- **Breaking:** every column a transport model writes has a readable name (`docs/reference/particles.rst` lists them). (#356)
+- **Breaking:** a transport model says which particle columns it writes, and `runtraj check` reads them. (#355)
+- **Breaking:** `n_workers` is required with backend `slurm` or `pbs`. (#291)
+- **Breaking:** a release time keeps its seconds, and the release id names them. (#293)
+- **Breaking:** `age` and `particle` are read back as the int32 they are stored as. (#298)
+- **Breaking:** `trajectories()` tells realizations apart, and `particles()` refuses when no variant makes particles. (#296)
+- **Breaking:** a transform from another package is named by its class, as a stage or a model is. (#300)
+- **Breaking:** one `ProgramNotFoundError` for a transport model's missing program, raised for HYSPLIT and FLEXPART. (#299)
+- **Breaking:** `task_share` is off the top level, `Output.write_particles` is deleted, and `VARIANT_NAME_RE` is out of `config.__all__`. (#295)
+- **Breaking:** `run_window` moves to `runtraj.models`; `runtraj.meteorology` is the wind-error variograms. (#327)
+- **Breaking:** `Variant` moves to `runtraj.variant`; `config.py` keeps `ProjectConfig` and the key checks. (#343)
+- **Breaking:** the process pool and `run_releases` move to `runtraj.execution.pool`; `worker.py` runs one release. (#328)
+- **Breaking:** the job-array helpers Slurm and PBS share move to `runtraj.execution.arrays`. (#329)
+- **Breaking:** HYSPLIT's `driver.py` splits into `build.py` (programs, versions, refusals) and `particle.py` (the particle file, the checks after a run). (#331)
+- **Breaking:** HYSPLIT's concentration records move to `concentration_config.py` and `maxpar_for` to `releases.py`; the repeated `ICHEM` and `KAGL` constants are merged. (#333)
+- HYSPLIT reads a met's source from arlmet's catalog; runtraj's own folder walk is gone. (#292)
+- `sampling.py` is split into field, met and mixed-layer modules. (#324)
+- Cropping met files moves from HYSPLIT's `met.py` to `crop.py`. (#332)
+- Copying a URL's inputs and the `--backend`, `--n-workers` and `--cpus` options move into `runtraj.execution`. (#325)
+- One stop handler, and one workdir and log helper, for every transport model. (#317)
+- The inputs' lock moves to a private `runtraj.execution._lock`. (#330)
+
+### Fixed
+
+- A stop that lands as a transport model starts is held until runtraj can end it. (#313)
+
 ### Changed
 
 - **Breaking:** a transform from another package is named by `class: mypkg.Class` in `config.yaml`, as a stage or a transport model is, where it was `kind: mypkg.Class`. `kind` names a built-in only, so a class may have a setting of that name. `dump_transform` writes `class` for it, and a missing package raises `MissingClassError`, with the package's name and exit code 2 from the commands, where it was a bare `ImportError`.
