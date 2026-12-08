@@ -180,6 +180,13 @@ message the line a user would read: a pull request leaves `CHANGELOG.md` alone.
 - **Met that ran out is a failure; a domain exit is not.** HYSPLIT's warnings
   are unreliable, so `Met.check` stops a run on missing or damaged met first,
   and `check_met_stop` fails one that stopped early well inside the domain.
+- **One rule for the met steps at a run's end.** A run gets the met steps
+  around every time it computes at, found for `runtraj.models.met_window`
+  by each met's file search, check and download; a met states only
+  `needs_next_step`, whether a run ending exactly on a step also needs the
+  next one (HYSPLIT no, FLEXPART yes: without it the last output's met
+  values are NaN). `runtraj.testing.check_end_of_met` holds a met to it;
+  never widen or trim a window anywhere else.
 - **HYSPLIT's and FLEXPART's own behavior** explains code that looks odd
   (`read_cdump` told the `ICHEM`, a trajectory run's short `SETUP.CFG`, line
   sources, `MAXPAR`, FLEXPART's exit status 0): `docs/reference/hysplit.rst`

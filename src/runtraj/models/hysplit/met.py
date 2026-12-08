@@ -23,7 +23,7 @@ from runtraj._paths import absolute
 from runtraj._transient import is_transient
 from runtraj.exceptions import MeteorologyError
 from runtraj.identity import settings_hash
-from runtraj.models import MetConfig, run_window
+from runtraj.models import MetConfig, met_window
 from runtraj.models.base import CHECK_COLUMNS, _time
 from runtraj.models.hysplit.crop import crop_files
 from runtraj.spatial import Bounds
@@ -230,7 +230,7 @@ class HysplitMetConfig(MetConfig):
         Parameters
         ----------
         windows : iterable of tuple of datetime
-            The time each run covers (:func:`runtraj.models.run_window`).
+            The time each run's met must cover (:func:`runtraj.models.met_window`).
 
         Returns
         -------
@@ -444,10 +444,13 @@ class Met:
         Return the met files that cover *window*, ``(start, end)`` in time order.
 
         HYSPLIT steps through a run with the two met steps around each of
-        its times, so in either direction it needs the met step at or after
-        the window's end: the release of a backward run, the end of a
-        forward one. The files are the ones whose headers say they hold the
-        steps from the one at or before the start to that one
+        its times, so it needs every step from the one at or before the
+        window's start to the one at or after its end
+        (:func:`runtraj.models.met_window`). A run that ends exactly on a
+        step needs nothing past it, in either direction (seen in runs of
+        HYSPLIT 5.0.2 to 5.4.2 on hourly and 3-hourly files), so
+        ``needs_next_step`` is False for this met. The files are the ones
+        whose headers say they hold those steps
         (:meth:`arlmet.Catalog.covering`), whatever they are named. When local files
         are cropped, a crop in :attr:`crop_dir` that holds part of the
         window is one of them, and the archive gives the rest. Downloads the
@@ -456,7 +459,7 @@ class Met:
         Parameters
         ----------
         window : tuple of datetime-like
-            The time to cover (:func:`~runtraj.models.run_window`).
+            The time to cover (:func:`~runtraj.models.met_window`).
 
         Returns
         -------
@@ -502,7 +505,7 @@ class Met:
         Parameters
         ----------
         window : tuple of datetime-like
-            The time to cover (:func:`~runtraj.models.run_window`).
+            The time to cover (:func:`~runtraj.models.met_window`).
 
         Returns
         -------
@@ -591,7 +594,8 @@ class Met:
             p for t in tables for p in t["path"][t["step"].isna() & (t["error"] == "")]
         }
         for time in first["time"].drop_duplicates():
-            earlier, later = (_time(t) for t in run_window(time, n_hours))
+            needed = met_window(time, n_hours, self.config.needs_next_step)
+            earlier, later = (_time(t) for t in needed)
             cover = self._cover(earlier, later)
             messages[time] = cover.clash or (
                 f"no met file for {_spans(cover.gaps)}" if cover.gaps else None
@@ -716,7 +720,7 @@ class Met:
         files : list of Path
             The files the transport model will read (:meth:`readable`).
         window : tuple of datetime-like
-            The time the run covers (:func:`~runtraj.models.run_window`).
+            The time the run's met must cover (:func:`~runtraj.models.met_window`).
 
         Raises
         ------
@@ -803,7 +807,7 @@ class Met:
         Parameters
         ----------
         windows : iterable of tuple of datetime-like
-            The times to cover, each as :func:`~runtraj.models.run_window` returns it.
+            The times to cover, each as :func:`~runtraj.models.met_window` returns it.
 
         Returns
         -------

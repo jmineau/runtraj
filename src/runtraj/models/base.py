@@ -51,6 +51,49 @@ def run_window(r_time: Any, n_hours: int) -> tuple[pd.Timestamp, pd.Timestamp]:
     return min(start, other), max(start, other)
 
 
+def met_window(
+    r_time: Any, n_hours: int, next_step: bool = False
+) -> tuple[pd.Timestamp, pd.Timestamp]:
+    """
+    Return the time a run's meteorology must cover, ``(start, end)`` in time order.
+
+    A transport model interpolates its meteorology in time, so a run needs
+    the met steps around every time it computes at: every step from the one
+    at or before the start of this window to the one at or after its end. A
+    met finds its files, checks them and downloads them for this window,
+    whatever the length of its steps or of its files.
+
+    The window is the time the run covers (:func:`run_window`), with one
+    difference between transport models, which each met states as
+    :attr:`MetConfig.needs_next_step`: whether a run that ends exactly on a
+    met step also needs the next one. For a met that does (*next_step*), the
+    window reaches a microsecond past the time the run ends at, which is its
+    start for a backward run, so the step at or beyond it is the next one.
+    A run that ends between two steps needs the same steps either way.
+
+    Parameters
+    ----------
+    r_time : datetime-like
+        The release time.
+    n_hours : int
+        The length of the run in hours, negative for a backward run.
+    next_step : bool, default False
+        The met's :attr:`MetConfig.needs_next_step`.
+
+    Examples
+    --------
+    A backward run that ends at 12:00, on a met that needs the next step:
+
+    >>> met_window("2023-06-01 18:00", -6, next_step=True)
+    (Timestamp('2023-06-01 11:59:59.999999'), Timestamp('2023-06-01 18:00:00'))
+    """
+    start, end = run_window(r_time, n_hours)
+    if not next_step:
+        return start, end
+    past = pd.Timedelta(microseconds=1)
+    return (start - past, end) if n_hours < 0 else (start, end + past)
+
+
 @dataclass(frozen=True)
 class ModelRun:
     """
@@ -206,9 +249,24 @@ class MetConfig(BaseModel):
     downloaded, and ARL files when the met is read at the particles. A met
     of files overrides the ones its files need.
 
+    A met of files gives each run the met steps around every time the run
+    computes at, found for the window :func:`runtraj.models.met_window`
+    returns, and sets :attr:`needs_next_step` when its transport model needs
+    the step after one a run ends on. :func:`runtraj.testing.check_end_of_met`
+    holds a met's file search to that.
+
     Every met has ``label``, which a run records beside :meth:`settings`
     when it is set (:attr:`runtraj.variant.Variant.met_settings`).
     """
+
+    #: Whether a run that ends exactly on a met step also needs the next one.
+    #:
+    #: Every transport model needs the met steps around each time it computes
+    #: at. A model that needs nothing past a step the run ends on, as HYSPLIT
+    #: does, leaves this False. A model that interpolates to its last time
+    #: between that step and the one after it, as FLEXPART does, sets it, and
+    #: its runs get that step too (:func:`runtraj.models.met_window`).
+    needs_next_step: ClassVar[bool] = False
 
     label: str | None = Field(
         None,
@@ -264,8 +322,8 @@ class MetConfig(BaseModel):
         """
         Get the files runs of *windows* need before any starts, and return what was got; nothing here.
 
-        ``runtraj fetch`` calls it, with the time each run covers
-        (:func:`runtraj.models.run_window`). It gets the files a run of
+        ``runtraj fetch`` calls it, with the time each run's met must cover
+        (:func:`runtraj.models.met_window`). It gets the files a run of
         those windows would ask for, downloading what the met downloads, and
         returns a DataFrame with ``file`` and ``message`` columns: a row for
         each file, then a row for each window whose files could not be had.
@@ -403,7 +461,9 @@ class TransportModel(ABC, Generic[C]):
             project its directories are absolute.
         window : tuple of datetime
             The time the run covers, ``(start, end)`` in time order
-            (:func:`runtraj.models.run_window`).
+            (:func:`runtraj.models.run_window`). The met files are found for
+            ``met_window(release.time, config.n_hours, met.needs_next_step)``
+            (:func:`runtraj.models.met_window`).
         workdir : Path, optional
             An empty directory for the run's files, kept when the run fails,
             or a temporary one. ``None`` for a model that does not need one

@@ -142,6 +142,28 @@ def test_check_and_fetch_find_nothing_for_a_model_without_met_files(tmp_path):
     assert project.fetch().empty
 
 
+def test_fetch_asks_a_met_that_needs_the_next_step_for_a_window_past_the_runs_end(
+    tmp_path, monkeypatch
+):
+    """The core widens the window by the met's ``needs_next_step``; a met does not."""
+    asked = []
+
+    def fetch(self, windows):
+        asked.extend(windows)
+        return pd.DataFrame(columns=["file", "message"])
+
+    monkeypatch.setattr(ToyMet, "fetch", fetch)
+    project = _project(tmp_path, releases=[_release(12)])  # 12:00, three hours back
+    past = pd.Timedelta(microseconds=1)
+
+    project.fetch()
+    monkeypatch.setattr(ToyMet, "needs_next_step", True)
+    project.fetch()
+
+    nine, noon = pd.Timestamp("2023-01-01 09:00"), pd.Timestamp(NOON)
+    assert asked == [(nine, noon), (nine - past, noon)]
+
+
 def test_a_stage_runs_on_the_toys_particles(tmp_path):
     project = _project(tmp_path, stages={"count": {"class": COUNT}})
     _run(project)

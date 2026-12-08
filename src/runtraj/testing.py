@@ -31,16 +31,18 @@ breaks your stage then fails your tests, not a user's run.
 is quicker; :func:`run_stage` checks the stage in a project.
 
 :func:`check_model` is for a transport model of your own: it checks the promises
-runtraj relies on.
+runtraj relies on. :func:`check_end_of_met` is for its met: it checks which
+files a run gets, whatever time the run ends at.
 """
 
 from __future__ import annotations
 
+import bisect
 import datetime as dt
 import json
 import math
 import tempfile
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -48,7 +50,8 @@ import pandas as pd
 from pydantic import ConfigDict, Field, ValidationError
 
 from runtraj._plugins import near_miss
-from runtraj.exceptions import SimulationError
+from runtraj._time import naive_utc
+from runtraj.exceptions import MeteorologyError, SimulationError
 from runtraj.models import (
     RESERVED_SETTINGS,
     MetConfig,
@@ -56,6 +59,7 @@ from runtraj.models import (
     ModelRun,
     TransportConfig,
     TransportModel,
+    run_window,
 )
 from runtraj.models.base import CHECK_COLUMNS
 from runtraj.models.run import _refused, _release_points, _run_one
@@ -487,4 +491,129 @@ def _check_stored(
     path.unlink()
 
 
-__all__ = ["ReplayModel", "check_model", "run_stage"]
+def check_end_of_met(
+    met: MetConfig,
+    steps: Mapping[Any, str | Path],
+    files: Callable[[pd.Timestamp, int], Iterable[str | Path]],
+    run: Callable[[pd.Timestamp, int], pd.DataFrame] | None = None,
+) -> None:
+    """
+    Check that *met* gives a run the met steps around every time it computes at, whatever time the run ends at.
+
+    A transport model interpolates its meteorology in time, so a run needs
+    every met step from the one at or before its start to the one at or
+    after its end, and the one after that when it ends exactly on a step
+    and ``met.needs_next_step`` is set
+    (:attr:`~runtraj.models.MetConfig.needs_next_step`). A file search that
+    gets the end wrong fails a run that has its files, hands the model a
+    file it does not need, or leaves the last output without met values.
+    Call this from the tests of a met of your own, on files with steps an
+    hour apart and on files with steps several hours apart.
+
+    It asks for the files of backward and forward runs two met steps long
+    that end between two steps of one file, between two files, on a step
+    inside a file, on the last step of a file in the direction of the run,
+    and on the last step the folder has in that direction. Each must get
+    exactly the files that hold the steps it needs. A run that needs a step
+    beyond the last one the folder has must be refused with a
+    :class:`~runtraj.exceptions.MeteorologyError` that names the time the
+    run ends at.
+
+    Parameters
+    ----------
+    met : MetConfig
+        The met config, read for its ``needs_next_step``.
+    steps : mapping of datetime-like to path
+        Every met step the folder holds and the file that holds it: one
+        stretch of evenly spaced steps, six or more.
+    files : callable
+        ``files(release_time, n_hours)`` returns the files the transport
+        model is given for that run, found as its ``run`` finds them.
+    run : callable, optional
+        ``run(release_time, n_hours)`` runs the transport model on *met* and
+        returns its particles. Each run that gets files is then made, and
+        must leave no particle short of the end and no NaN in the last
+        output of a column that has values earlier. Release the particles
+        where none leaves the met's domain within the run.
+
+    Raises
+    ------
+    AssertionError
+        Naming the run and what it got.
+    """
+    held = {naive_utc(pd.Timestamp(t)): Path(p) for t, p in steps.items()}
+    times = sorted(held)
+    step = times[1] - times[0] if len(times) > 1 else pd.Timedelta(0)
+    assert len(times) >= 6 and all(
+        b - a == step for a, b in zip(times, times[1:], strict=False)
+    ), "steps must be one stretch of six or more evenly spaced met steps"
+    hours = max(1, math.ceil(2 * step / pd.Timedelta(hours=1)))  # two met steps
+    for sign in (-1, 1):
+        way = times[::sign]  # the steps in the direction of the run
+        pairs = list(zip(way, way[1:], strict=False))
+        inside = [a for a, b in pairs if held[a] == held[b]]
+        edges = [a for a, b in pairs if held[a] != held[b]]
+        ends = {"on the last step the folder has": way[-1]}
+        if inside:
+            ends["on a step inside a file"] = inside[-1]
+            ends["between two steps of a file"] = inside[-1] + sign * step / 2
+        if edges:
+            ends["on the last step of a file"] = edges[-1]
+            ends["between two files"] = edges[-1] + sign * step / 2
+        for where, end in ends.items():
+            _check_end(met, held, files, run, sign * hours, end, where)
+
+
+def _check_end(
+    met: MetConfig,
+    held: dict[pd.Timestamp, Path],
+    files: Callable[[pd.Timestamp, int], Iterable[str | Path]],
+    run: Callable[[pd.Timestamp, int], pd.DataFrame] | None,
+    n_hours: int,
+    end: pd.Timestamp,
+    where: str,
+) -> None:
+    """Check the files, and the particles when *run* is given, of one run of *n_hours* that ends at *end*."""
+    release = end - pd.Timedelta(hours=n_hours)
+    what = (
+        f"a {'backward' if n_hours < 0 else 'forward'} run from {release} "
+        f"that ends {where}, at {end}"
+    )
+    times = sorted(held)
+    assert times[0] <= release <= times[-1], f"steps do not hold the start of {what}"
+    # The rule written out on the steps, apart from met_window, so each checks the other.
+    start, stop = run_window(release, n_hours)
+    first = bisect.bisect_right(times, start) - 1  # the step at or before the start
+    last = bisect.bisect_left(times, stop)  # the step at or after the end
+    if end in held and met.needs_next_step:
+        first, last = (first - 1, last) if n_hours < 0 else (first, last + 1)
+    if first < 0 or last == len(times):
+        try:
+            got = list(files(release, n_hours))
+        except MeteorologyError as error:
+            assert f"{end:%Y-%m-%d %H:%M}" in str(error), (
+                f"the error for {what} must name that time: {error}"
+            )
+            return
+        raise AssertionError(
+            f"{what} needs the met step beyond it, which the folder does not "
+            f"have, so it must fail with a MeteorologyError; it got {got}"
+        )
+    needed = {held[t] for t in times[first : last + 1]}
+    got = {Path(p) for p in files(release, n_hours)}
+    assert got == needed, (
+        f"{what} needs {sorted(p.name for p in needed)} "
+        f"and got {sorted(p.name for p in got)}"
+    )
+    if run is None:
+        return
+    particles = run(release, n_hours)
+    at_end = particles[particles["age"] == n_hours * 3600]
+    short = set(particles["particle"]) - set(at_end["particle"])
+    assert not short, f"{len(short)} particles of {what} stop before its end"
+    values = at_end.select_dtypes("number")
+    nan = [c for c in values if values[c].isna().any() and particles[c].notna().any()]
+    assert not nan, f"the last output of {what} has NaN in {nan}"
+
+
+__all__ = ["ReplayModel", "check_end_of_met", "check_model", "run_stage"]

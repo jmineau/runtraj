@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING, Any
 
 import pandas as pd
 
-from runtraj.models import run_window
+from runtraj.models import met_window
 
 if TYPE_CHECKING:
     from runtraj.project import Project
@@ -28,7 +28,7 @@ def fetch_project(project: Project, unrun: pd.DataFrame) -> pd.DataFrame:
 
     *unrun* is the simulations whose transport model has yet to run (rows of
     ``project.simulations`` with ``release`` and ``variant`` columns). For
-    each met they use, the met gets the files for the time each run covers,
+    each met they use, the met gets the files for the time each run's met must cover,
     as a run would (:meth:`runtraj.models.MetConfig.fetch`). A met that
     names no files has none to get and adds no row.
 
@@ -44,9 +44,13 @@ def fetch_project(project: Project, unrun: pd.DataFrame) -> pd.DataFrame:
     for name, group in unrun.groupby("variant", sort=False):
         variant = project.variants[str(name)]
         times = start.loc[group["release"].astype(str).unique()].drop_duplicates()
-        windows = {run_window(t, variant.transport.n_hours) for t in times}
+        config = variant.met_config
+        windows = {
+            met_window(t, variant.transport.n_hours, config.needs_next_step)
+            for t in times
+        }
         key = (variant.met, variant.model)
-        needed.setdefault(key, (variant.met_config, set()))[1].update(windows)
+        needed.setdefault(key, (config, set()))[1].update(windows)
     tables = []
     for (met, _model), (config, windows) in needed.items():
         found = config.fetch(windows)
