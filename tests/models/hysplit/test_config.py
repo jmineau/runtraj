@@ -67,6 +67,11 @@ def test_the_realizations_of_krand_4_are_configs_hysplitconfig_reads_back():
         assert HysplitConfig.model_validate(realization.model_dump()) == realization
 
 
+def test_the_realizations_of_krand_4_keep_a_seed_that_is_set():
+    config = HysplitConfig(n_hours=-24, krand=4, seed=10)
+    assert [c.seed for c in config.realizations(3)] == [10, 11, 12]
+
+
 @pytest.mark.parametrize("seed", [-1, -2, -17])
 def test_a_negative_seed_is_refused(seed):
     # -(abs(seed) + 1) gave a seed and its negative the same run, and the
