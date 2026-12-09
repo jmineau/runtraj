@@ -8,6 +8,7 @@ version its ``hycs_std`` prints. What a version does differently is in
 """
 
 import functools
+import hashlib
 import os
 import re
 import shutil
@@ -183,6 +184,29 @@ def _printed_version(path: str, mtime_ns: int, size: int) -> str | None:
             return None
     found = _VERSION_LINE.search(out.decode(errors="replace"))
     return found.group(1) if found else None
+
+
+def program_sha256(
+    directory: str | Path | None = None, program: str = HYCS_STD_FILE
+) -> str:
+    """
+    Return the SHA-256 of the HYSPLIT program *program* of *directory*, or else on ``PATH``, read once per file.
+
+    It tells two builds apart where :func:`hysplit_version` cannot: two builds of one
+    release print the same version.
+
+    Raises
+    ------
+    ProgramNotFoundError
+        If there is no such program (:func:`find_program`).
+    """
+    return _file_sha256(*_stamp(find_program(program, directory)))
+
+
+@functools.lru_cache(maxsize=16)
+def _file_sha256(path: str, mtime_ns: int, size: int) -> str:
+    """Return the SHA-256 of the file at *path*, read once per file."""
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def find_hycs_std(directory: str | Path | None = None) -> Path:

@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import contextlib
 import datetime as dt
-import functools
 import hashlib
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -17,13 +16,7 @@ from runtraj.exceptions import FailureReason, ProgramNotFoundError, SimulationEr
 from runtraj.models import ModelRun, TransportModel
 from runtraj.models.base import CHECK_COLUMNS
 
-from .build import (
-    _stamp,
-    data_tables,
-    find_program,
-    hysplit_version,
-    program_name,
-)
+from .build import data_tables, hysplit_version, program_name, program_sha256
 from .cdump import read_cdump
 from .concentration_config import ConcentrationGrid
 from .config import PARTICLE_COLUMNS, HysplitConfig
@@ -49,17 +42,6 @@ if TYPE_CHECKING:
     from arlmet import Grid
 
     from runtraj.releases import Release
-
-
-@functools.lru_cache(maxsize=16)
-def _file_sha256(path: str, mtime_ns: int, size: int) -> str:
-    """Return the SHA-256 of the file at *path*, read once per file."""
-    return _sha256(Path(path))
-
-
-def _sha256(path: Path) -> str:
-    """Return the SHA-256 hex digest of a file."""
-    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 class HysplitModel(TransportModel[HysplitConfig]):
@@ -153,12 +135,10 @@ class HysplitModel(TransportModel[HysplitConfig]):
         ProgramNotFoundError
             If there is no such program.
         """
-        return _file_sha256(
-            *_stamp(find_program(program_name(config), config.directory))
-        )
+        return program_sha256(config.directory, program_name(config))
 
     def version(self, config: HysplitConfig) -> str | None:
-        """Return the version the program *config* runs prints when it starts (:func:`~runtraj.models.hysplit.model.hysplit_version`)."""
+        """Return the version the program *config* runs prints when it starts (:func:`~runtraj.models.hysplit.build.hysplit_version`)."""
         return hysplit_version(config.directory, program_name(config))
 
     def data_files(self, config: HysplitConfig) -> dict[str, str]:
@@ -471,4 +451,4 @@ def _met_grid(path: Path) -> Grid:
         return met.grid
 
 
-__all__ = ["HysplitModel", "hysplit_version"]
+__all__ = ["HysplitModel"]
