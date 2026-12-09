@@ -235,7 +235,9 @@ def _write_settings(path: Path | UPath, record: dict[str, Any]) -> None:
     Another worker may write the same settings between the check and the
     write. Its file is kept, not replaced (``atomic_path``'s
     ``replace=False``): on Windows a rename onto it fails while a third
-    worker reads it.
+    worker reads it. Windows can also refuse the read while the first
+    writer puts the file in place, so the read is tried again for up to
+    5 seconds.
     """
     if not path.exists():
         try:
@@ -243,7 +245,17 @@ def _write_settings(path: Path | UPath, record: dict[str, Any]) -> None:
             return
         except FileExistsError:
             pass  # another worker wrote them first; check they are the same
-    existing = _read_yaml(path)
+    tries = 100
+    while True:
+        try:
+            existing = _read_yaml(path)
+            break
+        except PermissionError:
+            # Windows refuses the open while the first writer puts the file in place.
+            tries -= 1
+            if not tries:
+                raise
+            time.sleep(0.05)
     if existing.get("hash") != record["hash"]:
         raise FileExistsError(
             f"{path} holds settings with hash {existing.get('hash')}, "

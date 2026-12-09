@@ -394,6 +394,27 @@ def test_settings_already_written_are_kept_when_equal_and_refused_when_not(
     assert [p.name for p in tmp_path.iterdir()] == ["_settings.yaml"]
 
 
+def test_settings_another_worker_is_still_writing_are_read_again(tmp_path, monkeypatch):
+    """On Windows the read of another worker's file was refused while it was put in place."""
+    from runtraj import output
+
+    path = tmp_path / "_settings.yaml"
+    path.write_text(yaml.safe_dump({"hash": "a" * 8}), encoding="utf-8")
+    read, refused = output._read_yaml, []
+
+    def refused_once(path):
+        if not refused:
+            refused.append(path)
+            raise PermissionError(13, "Permission denied")
+        return read(path)
+
+    monkeypatch.setattr(output, "_read_yaml", refused_once)
+
+    output._write_settings(path, {"hash": "a" * 8})
+
+    assert refused == [path]
+
+
 def test_a_file_written_once_keeps_the_one_already_there(tmp_path):
     from runtraj._paths import atomic_path
 
