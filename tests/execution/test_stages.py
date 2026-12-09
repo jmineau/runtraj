@@ -355,6 +355,26 @@ def test_a_failure_is_cleared_when_the_stage_succeeds(
     assert sim.is_complete and sim.failure is None
 
 
+def test_a_stage_cut_off_after_a_failure_does_not_keep_the_old_reason(
+    tmp_path, point_release, model_runs
+):
+    project = _project(tmp_path, point_release, fail=True)
+    _run(project, point_release)
+    sim = project.simulation(str(point_release.id), "hrrr")
+    assert sim.failure is not None
+
+    def cut_off(self, config, sim, path):
+        raise KeyboardInterrupt  # SIGTERM from Slurm
+
+    toy.CountStage.run, broken = cut_off, toy.CountStage.run
+    try:
+        with pytest.raises(KeyboardInterrupt):
+            _run(project, point_release)
+    finally:
+        toy.CountStage.run = broken
+    assert sim.failure is None
+
+
 def _working_run(self, config, sim, path):
     path.write_text("3")
 
