@@ -227,7 +227,9 @@ class Project:
             If both *config* and keyword settings are given.
         ValueError
             If a variant's settings are invalid, or *releases* is given but
-            holds none (an empty list, or a CSV file with only its header).
+            holds none (an empty list, or a CSV file with only its header),
+            or a release has a label named like a column of
+            :attr:`simulations` or :meth:`status`, a stage's name included.
             Nothing is written.
         """
         if config is not None and settings:
@@ -246,6 +248,9 @@ class Project:
         # The config checks a variant's own transport settings only when it is
         # resolved; do it now, so a bad config is never written.
         config.resolve(directory)
+        cls._refuse_reserved_labels(
+            (k for r in batch or () for k in r.attrs), config.stages
+        )
         if config_path.exists():
             raise FileExistsError(
                 f"{directory} already has a config.yaml. Open it with "
@@ -460,10 +465,14 @@ class Project:
         ------
         ValueError
             If a new release has the id of a different release, since an
-            id names a release's result files.
+            id names a release's result files, or has a label named like a
+            column of :attr:`simulations` or :meth:`status`, including a
+            stage's name.
         """
         batch = _as_releases(releases)
-        self._refuse_reserved_labels(k for r in batch for k in r.attrs)
+        self._refuse_reserved_labels(
+            (k for r in batch for k in r.attrs), self.config.stages
+        )
         known = [self.release(r.id) for r in batch if r.id in self._positions]
         check_distinct_ids([*known, *batch])
         new = list({r.id: r for r in batch if r.id not in self._positions}.values())
