@@ -1,10 +1,10 @@
 FLEXPART
 ========
 
-A variant with ``model: flexpart`` runs `FLEXPART 11
+A project whose ``models`` block names ``flexpart`` runs `FLEXPART 11
 <https://www.flexpart.eu>`_ instead of HYSPLIT. Build FLEXPART first
-(:ref:`get-flexpart`), then name its checkout and a folder of GRIB files in
-``config.yaml``:
+(:ref:`get-flexpart`), then name its checkout, a folder of GRIB files and a
+variant in ``config.yaml``:
 
 .. code-block:: yaml
 
@@ -15,6 +15,8 @@ A variant with ``model: flexpart`` runs `FLEXPART 11
        numpar: 1000
    mets:
      era5: /path/to/era5
+   variants:
+     era5: {}
 
 FLEXPART support is new, and two things about FLEXPART 11 itself limit
 what you can use it for today: it runs on ERA5 only (on GFS it derives

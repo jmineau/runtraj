@@ -203,7 +203,7 @@ What this mode does not do
   ``realizations`` above 1 would repeat one run, and is refused. HYSPLIT's
   trajectory ensemble (``hyts_ens``) is not run.
 - **Stages and transforms.** They read particles. A project with a stage
-  sets it to null in a trajectory variant (``footprint: null``).
+  sets it to null in a trajectory variant (``stages: {footprint: null}``).
 - **Restarts and splits** (HYSPLIT's ``NSTR`` and ``NVER``). Add releases
   to start trajectories at more times.
 

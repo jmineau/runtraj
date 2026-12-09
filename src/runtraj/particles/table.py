@@ -129,8 +129,8 @@ def particles_metadata(path: str | Path | UPath) -> ParticleMetadata:
     >>> meta = runtraj.particles.particles_metadata(
     ...     sim.particles_path
     ... )  # doctest: +SKIP
-    >>> meta.settings["model"]  # doctest: +SKIP
-    {'name': 'hysplit', 'version': 'v5.1.0'}
+    >>> meta.settings["model"]["name"]  # doctest: +SKIP
+    'hysplit'
     """
     with readable(path) as source:
         meta = pq.read_schema(source).metadata or {}
