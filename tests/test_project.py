@@ -1005,6 +1005,24 @@ def test_a_selection_that_is_not_one_is_refused(selecting, sel, error, match):
         selecting.status(sel)
 
 
+@pytest.mark.parametrize("method", ["status", "incomplete", "particles"])
+def test_a_selection_with_a_release_id_the_project_lacks_is_refused(selecting, method):
+    typo = pd.DataFrame(
+        {"release": [_release(12).id + "0"], "variant": ["hrrr"]}
+    )  # a typo in the id
+    with pytest.raises(ValueError, match=r"1 release ids are not in this project"):
+        getattr(selecting, method)(typo)
+
+
+def test_a_selection_of_an_ensemble_with_a_mistyped_id_names_the_id(tmp_path):
+    project = _project(
+        tmp_path, [_release(12)], variants={"ens": {"realizations": 2, "krand": 4}}
+    )
+    typo = pd.DataFrame({"release": ["nope"], "variant": ["ens"]})
+    with pytest.raises(ValueError, match=r"release ids are not in this project"):
+        project.status(typo)
+
+
 def test_relative_paths_start_from_the_project_not_the_working_directory(
     tmp_path, monkeypatch, point_release
 ):

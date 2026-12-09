@@ -687,7 +687,8 @@ class Project:
         Raises
         ------
         ValueError
-            If the table lacks the ``release`` or ``variant`` column.
+            If the table lacks the ``release`` or ``variant`` column, or
+            names a release the project does not have.
         KeyError
             If it names a variant the project does not have.
         """
@@ -717,6 +718,12 @@ class Project:
         if unknown:
             raise KeyError(
                 f"No variant {unknown}; the variants are {list(self.variants)}."
+            )
+        unknown = frame.loc[~frame["release"].isin(self._positions), "release"]
+        if not unknown.empty:
+            raise ValueError(
+                f"{unknown.nunique()} release ids are not in this project, such "
+                f"as {unknown.drop_duplicates().tolist()[:3]}."
             )
         if "realization" not in frame.columns:
             # Every realization of an ensemble, and the rest of each row.
@@ -770,7 +777,8 @@ class Project:
             The simulations: rows of :attr:`simulations`, any table with
             ``release`` and ``variant`` columns (pandas, polars, pyarrow),
             or a boolean mask over :attr:`simulations`. All of them by
-            default.
+            default. A release id or variant the project does not have is an
+            error, so a typo is not read as a simulation that has not run.
 
         Returns
         -------
