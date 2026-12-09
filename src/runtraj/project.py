@@ -1144,6 +1144,8 @@ class Project:
           HYSPLIT build older than the one that added them ignores
           (``setting_refused``);
         - the met's ``directory`` exists and holds a met file (``met_directory``);
+        - a FLEXPART met's files are ERA5, the one product it runs on here
+          (``met_source``);
         - every met file each release's run needs is there, naming the
           hours (``met_files``), and a run needs at most the 128 files
           HYSPLIT reads (``met_count``);

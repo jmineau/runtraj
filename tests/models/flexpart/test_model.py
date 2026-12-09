@@ -182,6 +182,58 @@ def test_a_project_without_a_checkout_still_reports_status_and_check(era5, tmp_p
     assert "directory= in Python" in found[found["check"] == "model"]["message"].iloc[0]
 
 
+def _met_findings(project):
+    """The (check, message) of each finding FLEXPART's met makes."""
+    found = project.check()
+    found = found[found["check"].isin(["met_directory", "met_source"])]
+    return list(zip(found["check"], found["message"], strict=True))
+
+
+def test_check_finds_a_met_it_cannot_read(checkout, tmp_path):
+    """A folder with no GRIB file is a finding of FLEXPART's met."""
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    project = runtraj.Project.init(
+        tmp_path / "proj",
+        [RELEASE],
+        mets={"era5": {"directory": str(empty)}},
+        models={"flexpart": {"n_hours": -24, "directory": str(checkout)}},
+        variants={"era5": {}},
+    )
+
+    [(check, message)] = _met_findings(project)
+
+    assert check == "met_directory"
+    assert "No GRIB files match" in message
+
+
+def test_check_finds_a_gfs_met(checkout, gfs, tmp_path):
+    project = runtraj.Project.init(
+        tmp_path / "proj",
+        [RELEASE],
+        mets={"gfs": {"directory": str(gfs)}},
+        models={"flexpart": {"n_hours": -24, "directory": str(checkout)}},
+        variants={"gfs": {}},
+    )
+
+    [(check, message)] = _met_findings(project)
+
+    assert check == "met_source"
+    assert "GFS" in message
+
+
+def test_check_finds_nothing_for_a_readable_met(checkout, era5, tmp_path):
+    project = runtraj.Project.init(
+        tmp_path / "proj",
+        [RELEASE],
+        mets={"era5": {"directory": str(era5)}},
+        models={"flexpart": {"n_hours": -24, "directory": str(checkout)}},
+        variants={"era5": {}},
+    )
+
+    assert _met_findings(project) == []
+
+
 def test_version_from_a_version_file(checkout):
     assert flexpart_version(checkout) == "11.0-test"
 
