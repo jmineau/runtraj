@@ -198,12 +198,14 @@ def _fetch_here(
     project: Project, unrun: pd.DataFrame, setting: str = "execution.local.fetch"
 ) -> bool:
     """
-    Get the met files of the *unrun* simulations in this process, before a local run's workers start, and return whether every one was had.
+    Get the met files of the *unrun* simulations in this process, before a local run's workers start, and return whether the fetch ran to its end.
 
-    A file that could not be had, or a download that failed and that a
-    retry may get past (:func:`runtraj._transient.is_transient`), is only
-    logged: each run then tries again, and fails as it would have without
-    the fetch. Any other error is raised.
+    A download that failed and that a retry may get past
+    (:func:`runtraj._transient.is_transient`) is only logged, and the
+    return is False: each run then tries again, and fails as it would have
+    without the fetch. A window the archive lacks is logged too, but counts
+    as done, since asking again gets the same answer; each run still fails
+    on its own met check. Any other error is raised.
     """
     logger.info("Getting the met files first (%s).", setting)
     try:
@@ -220,7 +222,6 @@ def _fetch_here(
             len(problems),
             problems.iloc[0],
         )
-        return False
     return True
 
 
@@ -245,10 +246,11 @@ def fetch_shared(project: Project, location: str) -> None:
     project again. New inputs, such as more releases, hash to another value
     and are fetched again, and ``runtraj submit`` removes the note when it
     makes a Job, so it holds for one Job. Nothing is locked when no met
-    downloads. As for a local run's fetch, a file that could not be had, or
-    a download a retry may get past, is only logged; the task then writes
-    no note, so the next task tries again under the lock, and each run
-    tries again too.
+    downloads. As for a local run's fetch, a window the archive lacks is only
+    logged and counts as done: asking again gets the same answer, and each
+    run fails on its own met check. A download a retry may get past is only
+    logged too, but the task then writes no note, so the next task tries
+    again under the lock, and each run tries again too.
 
     Parameters
     ----------
