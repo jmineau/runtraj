@@ -104,8 +104,11 @@ taken to be the oldest, except for the default ``varsiwant`` below. Between vers
   and an ``ichem: 5`` run. runtraj does not warn about it when it runs: use
   HYSPLIT 5.1.0 or later for a column release or ``ichem: 5`` run you need
   to repeat.
-* From HYSPLIT 5.3.0, ``hycs_std`` adds 2 to ``WINDERRTF`` once it has read
-  ``ZICONTROL`` (below).
+* From HYSPLIT 5.3.0, ``hycs_std`` adds 2 to ``SETUP.CFG``'s ``WINDERRTF``
+  once it has read ``ZICONTROL``, so with ``ziscale`` set it is written 2
+  less (-2 with no error settings), and each version applies the errors the
+  settings ask for. A ``hycs_std`` that prints no version gets the value as
+  HYSPLIT 5.2 reads it.
 * From HYSPLIT 5.3.0 the particle mode writes ``temz`` (``temperature``)
   and ``temp`` (``near_surface_temperature``) as :math:`p / (\rho R_d)`,
   the virtual temperature, and ``dens`` (``density``) as the density of the
@@ -119,13 +122,9 @@ Running HYSPLIT
 :func:`~runtraj.models.hysplit.write_inputs` writes everything
 ``hycs_std`` reads into a folder: ``CONTROL``, ``SETUP.CFG``, and the error
 and mixed-layer files when the settings call for them. With ``ziscale``
-set it first asks ``hycs_std`` for its version: from HYSPLIT 5.3.0,
-``hycs_std`` adds 2 to ``SETUP.CFG``'s ``WINDERRTF`` once it has read
-``ZICONTROL``, so ``WINDERRTF`` is written 2 less there (-2 with no
-error settings), and each version applies the errors the settings ask
-for. A ``hycs_std`` that prints no version gets the value as HYSPLIT
-5.2 reads it. In the concentration mode the wind error settings need the
-version too, to refuse them from 5.3.0 (:ref:`hysplit-versions`). It takes what
+set it first asks ``hycs_std`` for its version, which ``WINDERRTF``
+depends on; in the concentration mode the wind error settings need the
+version too (:ref:`hysplit-versions`). It takes what
 ``CONTROL`` starts from: a release time and release locations (longitude,
 latitude and height, like ``release.coords()``; the ``CONTROL`` file lists
 each latitude first, and the writer swaps them), with ``kmsl`` 0 for heights
