@@ -305,9 +305,8 @@ def setting_refusals(
     """
     Return why a ``hycs_std`` cannot run *params*, one message for each setting it would ignore or change without a word.
 
-    The settings are ``krand`` 10 to 13, ``dswf`` in ``varsiwant``, and the
-    wind error in the concentration mode (:func:`krand_refusal`,
-    :func:`dswf_refusal`, :func:`wind_error_refusal`). *version* returns
+    The settings are those of :func:`krand_refusal`, :func:`dswf_refusal` and
+    :func:`wind_error_refusal`, listed in :ref:`hysplit-versions`. *version* returns
     the version the program prints; it is called only when a setting depends
     on it, and at most once for each of them (the program is asked once per
     file). The trajectory mode has neither setting.

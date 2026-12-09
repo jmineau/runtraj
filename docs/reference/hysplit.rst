@@ -69,7 +69,7 @@ HYSPLIT versions
 runtraj supports HYSPLIT 5.0 and later. It runs the ``hycs_std`` you give
 it and reads the version it prints (:meth:`HysplitModel.version
 <runtraj.models.hysplit.HysplitModel.version>`); a version it cannot read is
-taken to be the oldest. Between versions:
+taken to be the oldest, except for the default ``varsiwant`` below. Between versions:
 
 * ``krand`` 10 to 13 are new in HYSPLIT 5.1.0. Before it, ``hycs_std`` runs
   them as ``krand: 4`` without a word, so a run with one of them on an older
@@ -82,7 +82,18 @@ taken to be the oldest. Between versions:
   that holds ``dswf`` is refused on an older ``hycs_std`` (``setting_refused``
   and ``RELEASE_REFUSED``, as for ``krand``). The default ``varsiwant``
   leaves ``dswf`` out on one, so a default run has no ``downward_shortwave``
-  column there.
+  column there; on a ``hycs_std`` whose version cannot be read it keeps
+  ``dswf``.
+* From HYSPLIT 5.3.0, ``hycs_std`` applies the wind error only with
+  ``IDSP=2``, which the concentration mode does not set, so the wind error
+  settings are refused there (``setting_refused`` in ``runtraj check``, and
+  ``RELEASE_REFUSED`` in a run) instead of running without it. The particle
+  mode sets ``IDSP=2``, and 5.2.3 and earlier apply the error.
+* Before HYSPLIT 5.4.0, ``hyts_std`` ends the first hour of a trajectory that
+  starts off the hour at the next clock hour, so a trajectory release whose
+  time is not on the hour is refused before the run (``RELEASE_REFUSED``, and
+  ``runtraj check``), as it is with a ``hyts_std`` that prints no version
+  (:ref:`hysplit-trajectory`).
 * HYSPLIT 5.0.x never seeds the random numbers behind a column release and
   an ``ichem: 5`` run (the generator of Fortran's ``RANDOM_NUMBER``;
   HYSPLIT 5.1.0 seeds it from ``seed``). On 5.0.x those runs differ from one
@@ -114,11 +125,7 @@ set it first asks ``hycs_std`` for its version: from HYSPLIT 5.3.0,
 error settings), and each version applies the errors the settings ask
 for. A ``hycs_std`` that prints no version gets the value as HYSPLIT
 5.2 reads it. In the concentration mode the wind error settings need the
-version too: from HYSPLIT 5.3.0, ``hycs_std`` applies the wind error only
-with ``IDSP=2``, which that mode does not set, so the settings are refused
-there (``setting_refused`` in ``runtraj check``, and ``RELEASE_REFUSED`` in a
-run) instead of running without it (the particle mode sets ``IDSP=2``, and
-5.2.3 and earlier apply the error). It takes what
+version too, to refuse them from 5.3.0 (:ref:`hysplit-versions`). It takes what
 ``CONTROL`` starts from: a release time and release locations (longitude,
 latitude and height, like ``release.coords()``; the ``CONTROL`` file lists
 each latitude first, and the writer swaps them), with ``kmsl`` 0 for heights
@@ -364,9 +371,8 @@ writes where the clock minutes are a multiple of ``tout``, not every
 ``tout`` from the release. 5.4.0 made every hour a full hour. So with a
 ``hyts_std`` older than 5.4.0, or one that prints no version, a release
 whose time is not on the hour is refused before the run
-(``RELEASE_REFUSED``, and ``runtraj check``): release on the hour, or use
-HYSPLIT 5.4.0 or later. Releases on the hour, and every release from
-5.4.0, are unchanged.
+(:ref:`hysplit-versions`): release on the hour, or use HYSPLIT 5.4.0 or
+later. Releases on the hour, and every release from 5.4.0, are unchanged.
 
 :func:`~runtraj.models.hysplit.read_tdump` reads the file by the widths of
 its fields. A run fails as ``NO_TRAJECTORIES_DATA`` when there is no file
@@ -538,11 +544,8 @@ Each reason, what happened, and what to do:
          mode, which starts a trajectory at every location);
        - a column release in the trajectory mode, which has no line source,
          or with ``ichem: 1``, where it is one source at two locations;
-       - a trajectory release off the hour, before HYSPLIT 5.4.0;
-       - ``krand`` 10 to 13, before HYSPLIT 5.1.0;
-       - ``dswf`` in a ``varsiwant`` you set, before HYSPLIT 5.2.0;
-       - the wind error settings in the concentration mode, from HYSPLIT
-         5.3.0.
+       - a release or a setting the HYSPLIT version here gets wrong
+         (:ref:`hysplit-versions`).
    * - ``TIMEOUT``
      - The run took longer than ``timeout`` under ``execution:``. Raise it,
        or look for a slow node or a met file read over a slow filesystem.

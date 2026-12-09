@@ -191,18 +191,16 @@ class HysplitModel(TransportModel[HysplitConfig]):
 
         Multipoint releases whose points share a location, which
         ``hycs_std`` joins into a line source; in the trajectory mode,
-        column releases, since ``hyts_std`` has no line source, and, when
-        ``hyts_std`` is older than HYSPLIT 5.4.0, releases whose time is not
-        on the hour, whose run would come up short; and in a
+        column releases, since ``hyts_std`` has no line source, and releases
+        whose time is not on the hour before HYSPLIT 5.4.0; and in a
         concentration run with ``ichem: 1``, column releases too, which
         are one source at two locations. See
         :func:`runtraj.models.hysplit.releases.check_releases`.
 
         A setting the program would ignore or change without a word is
         one row with no release (``setting_refused``), which refuses every
-        release: ``krand`` 10 to 13 before HYSPLIT 5.1.0, a ``varsiwant`` that
-        asks for ``dswf`` before 5.2.0, and the wind error in the
-        concentration mode from 5.3.0 (``setting_refusals``).
+        release (``setting_refusals``). Which, and from which version:
+        :ref:`hysplit-versions`.
         """
         trajectory = config.mode == "trajectory"
         refused = check_releases(

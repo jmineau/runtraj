@@ -482,13 +482,10 @@ class TransportModel(ABC, Generic[C]):
 
         ``runtraj check`` lists them, and
         :func:`run_model` fails them with the reason ``RELEASE_REFUSED``
-        before the model runs, so :meth:`run` never gets such a release. HYSPLIT refuses a
-        multipoint release whose points share a horizontal location, which
-        it would join into a line source, in its trajectory mode with
-        a ``hyts_std`` before 5.4.0 a release not on the hour, and a setting
-        its ``hycs_std`` would ignore (HYSPLIT's ``krand`` 10 to 13 before
-        5.1.0, HYSPLIT's ``dswf`` in ``varsiwant`` before 5.2.0, the wind
-        error in the concentration mode from 5.3.0).
+        before the model runs, so :meth:`run` never gets such a release. A
+        model also lists here a setting its program would ignore or change
+        without a word, as one row with no release. HYSPLIT's rules are in
+        :ref:`hysplit-versions`.
 
         Parameters
         ----------
