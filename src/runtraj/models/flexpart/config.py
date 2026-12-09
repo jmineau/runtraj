@@ -192,7 +192,8 @@ class FlexpartConfig(TransportConfig):
         """
         if self.directory is None:
             raise ProgramNotFoundError(
-                "Set directory to your FLEXPART 11 checkout to run FLEXPART."
+                "Set directory (under models: flexpart: in config.yaml, or directory= in "
+                "Python) to your FLEXPART 11 checkout to run FLEXPART."
             )
         return Path(self.directory)
 

@@ -46,6 +46,8 @@ An output directory on an object store needs the fsspec package for it,
 such as ``s3fs`` for ``s3://`` or ``gcsfs`` for ``gs://``
 (``output`` in :doc:`../reference/configuration`).
 
+.. _get-hysplit:
+
 Get HYSPLIT
 -----------
 
@@ -66,7 +68,8 @@ first. runtraj supports HYSPLIT 5.0 and later. Unpack it, and point
 runtraj runs ``exec/hycs_std`` under that folder and reads HYSPLIT's data
 tables from its ``bdyfiles/``. Without ``directory`` it runs the first
 ``hycs_std`` on ``PATH``, which a cluster's HYSPLIT module sets when you
-load it.
+load it. In Python, :func:`runtraj.run_trajectories` takes the transport
+model's folder as ``directory=``: HYSPLIT's, as here, or a FLEXPART checkout.
 
 .. tip::
 

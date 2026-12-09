@@ -97,12 +97,14 @@ class ProgramNotFoundError(RuntrajError, FileNotFoundError):
     HYSPLIT: raised when ``directory`` has no ``exec/hycs_std`` (or
     ``hyts_std``) or it is not executable, and, without ``directory``, when
     the program is not on ``PATH``. runtraj does not include HYSPLIT: get it
-    and set ``directory`` (under ``models: hysplit:`` in ``config.yaml``) to
+    and set ``directory`` (under ``models: hysplit:`` in ``config.yaml``, or
+    the ``directory=`` keyword of :func:`runtraj.run_trajectories`) to
     the HYSPLIT folder, or put the folder that holds ``hycs_std`` on ``PATH``.
 
-    FLEXPART: raised when ``directory`` is not set, and when the checkout has
-    not been built, so ``src/FLEXPART`` (``src/FLEXPART_ETA`` with ``eta``) is
-    not there.
+    FLEXPART: raised when ``directory`` (under ``models: flexpart:`` in
+    ``config.yaml``, or ``directory=`` in Python) is not set, and when the
+    checkout has not been built, so ``src/FLEXPART`` (``src/FLEXPART_ETA``
+    with ``eta``) is not there.
     """
 
 

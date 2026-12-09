@@ -53,7 +53,8 @@ It supports HYSPLIT 5.0 and later. Download HYSPLIT from [NOAA's Air Resources L
 which asks you to accept the
 [HYSPLIT terms of use](https://www.ready.noaa.gov/HYSPLIT_agreement.php) first. Unpack it, then
 set `directory` under `models: hysplit:` in `config.yaml` to the folder it makes, or put that
-folder's `exec/` on `PATH`:
+folder's `exec/` on `PATH`. In Python, `runtraj.run_trajectories` takes the model's folder as
+`directory=` (HYSPLIT's, or a FLEXPART checkout):
 
 ```yaml
 models:
