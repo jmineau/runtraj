@@ -128,8 +128,6 @@ _NO_RELEASES: _Finding = (
 
 def _build_checks(variant: Variant) -> Iterator[_Check]:
     """Yield the variant's transport model build when it cannot be found here, such as no ``hycs_std``."""
-    # Variants that differ only in what changes no particle (directory) share it.
-    where = variant.transport.model_dump_json(include=set(variant.transport.UNRECORDED))
 
     def make() -> list[_Finding]:
         """Return the model's message when its executable cannot be found, running nothing."""
@@ -141,7 +139,8 @@ def _build_checks(variant: Variant) -> Iterator[_Check]:
             return [("model", None, str(error))]
         return []
 
-    yield ("model", variant.model, where), make
+    # The whole config decides the program: the mode picks hycs_std or hyts_std, eta picks FLEXPART_ETA.
+    yield ("model", variant.model, variant.transport.model_dump_json()), make
 
 
 def _met_checks(variant: Variant, rows: pd.DataFrame) -> Iterator[_Check]:
