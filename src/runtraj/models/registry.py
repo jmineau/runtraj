@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable
 
 from runtraj._plugins import import_class
-from runtraj.models.base import MetConfig, TransportModel
+from runtraj.models.base import RESERVED_SETTINGS, MetConfig, TransportModel
 
 
 def _hysplit() -> TransportModel:
@@ -47,7 +47,8 @@ def get_model(name: str) -> TransportModel:
     ValueError
         If *name* is not a model runtraj supports and not an import path, or the
         class at the import path does not subclass :class:`TransportModel`
-        or lacks one of its required members.
+        or lacks one of its required members, or its config has a field
+        named in :data:`~runtraj.models.RESERVED_SETTINGS`.
     MissingClassError
         If *name* is an import path that cannot be imported on this machine
         (an :class:`ImportError`).
@@ -73,7 +74,14 @@ def get_model(name: str) -> TransportModel:
             raise ValueError(
                 f"{name}'s met_config_class must subclass runtraj.models.MetConfig."
             )
-        return cls()
+        model = cls()
+        reserved = sorted(RESERVED_SETTINGS & set(model.config_class.model_fields))
+        if reserved:
+            raise ValueError(
+                f"{name}'s config_class may not have a field named {reserved}: "
+                "runtraj records or reads those keys beside the model's settings."
+            )
+        return model
     factory = MODELS.get(name)
     if factory is None:
         raise ValueError(

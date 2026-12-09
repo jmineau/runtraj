@@ -160,7 +160,7 @@ Test a change to the core on the toy as well as on HYSPLIT.
 
 ``runtraj.testing.check_model(model, config, met, release)`` checks the
 promises a model keeps: its config uses no key runtraj records beside it
-(``RESERVED_SETTINGS``) and its record reads back, also for its realizations;
+(``RESERVED_SETTINGS``; loading the model by import path refuses it too) and its record reads back, also for its realizations;
 its build makes a ``ModelInfo``; and, given a release, the release is run
 through the same code a project's run uses (``run`` with a ``timeout``), so its particles have the
 table's columns and every one ``columns`` promises, ages that go the way ``n_hours`` does, release heights, and
