@@ -15,8 +15,8 @@ import pandas as pd
 import xarray as xr
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from runtraj._time import naive_utc
 from runtraj.sampling import sample_field, vertical_dim
-from runtraj.sampling.field import _utc
 from runtraj.transforms._common import weigh
 from runtraj.transforms.lifetime import survival
 
@@ -84,7 +84,7 @@ def _check_times(field: xr.DataArray, times: np.ndarray) -> None:
     index = field.indexes["time"]
     if not isinstance(index, pd.DatetimeIndex) or len(index) < 2:
         return
-    stamps = _utc(pd.DatetimeIndex(pd.to_datetime(times)))
+    stamps = naive_utc(times)
     ordered = index.sort_values()
     first, last = ordered[0], ordered[-1]
     outside = (stamps < first - (ordered[1] - first)) | (
