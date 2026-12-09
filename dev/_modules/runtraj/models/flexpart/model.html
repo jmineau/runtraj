@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=e7a962a9"></script>
+    <script src="../../../../_static/documentation_options.js?v=6639b3db"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev3+g25a21de96" />
+  <meta name="docsearch:version" content="0.1.0a10.dev39+g4070f2e24" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -467,12 +467,13 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj._process</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_log</span><span class="p">,</span> <span class="n">run_program</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">FailureReason</span><span class="p">,</span> <span class="n">ProgramNotFoundError</span><span class="p">,</span> <span class="n">SimulationError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModelRun</span><span class="p">,</span> <span class="n">TransportModel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">CHECK_COLUMNS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.particles.table</span><span class="w"> </span><span class="kn">import</span> <span class="n">column_release_rows</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.releases</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColumnRelease</span><span class="p">,</span> <span class="n">MultiPointRelease</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">FlexpartConfig</span><span class="p">,</span> <span class="n">FlexpartMetConfig</span><span class="p">,</span> <span class="n">flexpart_version</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">.inputs</span><span class="w"> </span><span class="kn">import</span> <span class="n">split</span><span class="p">,</span> <span class="n">write_inputs</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">.met</span><span class="w"> </span><span class="kn">import</span> <span class="n">catalog</span><span class="p">,</span> <span class="n">files_for</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">FlexpartConfig</span><span class="p">,</span> <span class="n">flexpart_version</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.inputs</span><span class="w"> </span><span class="kn">import</span> <span class="n">DATA_FILES</span><span class="p">,</span> <span class="n">SPECIES_FILE</span><span class="p">,</span> <span class="n">split</span><span class="p">,</span> <span class="n">write_inputs</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.met</span><span class="w"> </span><span class="kn">import</span> <span class="n">FlexpartMetConfig</span><span class="p">,</span> <span class="n">catalog</span><span class="p">,</span> <span class="n">files_for</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.output</span><span class="w"> </span><span class="kn">import</span> <span class="n">PARTICLE_COLUMNS</span><span class="p">,</span> <span class="n">read_partoutput</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
@@ -553,6 +554,32 @@
         <span class="k">return</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">())</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span></div>
 
 
+<div class="viewcode-block" id="FlexpartModel.data_files">
+<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.FlexpartModel.data_files.html#runtraj.models.flexpart.FlexpartModel.data_files">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">data_files</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">FlexpartConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the SHA-256 of each data file a run reads from the checkout's ``options/``, by name.</span>
+
+<span class="sd">        The land-use and surface tables, and the species file: the particles</span>
+<span class="sd">        change with them, so a changed file makes a new settings folder.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ProgramNotFoundError</span>
+<span class="sd">            If the checkout lacks one of them, or ``config.directory`` is not set.</span>
+<span class="sd">        """</span>
+        <span class="n">options</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">checkout</span> <span class="o">/</span> <span class="s2">"options"</span>
+        <span class="n">paths</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">options</span> <span class="o">/</span> <span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">DATA_FILES</span><span class="p">}</span>
+        <span class="n">paths</span><span class="p">[</span><span class="n">SPECIES_FILE</span><span class="p">]</span> <span class="o">=</span> <span class="n">options</span> <span class="o">/</span> <span class="s2">"SPECIES"</span> <span class="o">/</span> <span class="n">SPECIES_FILE</span>
+        <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">paths</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">path</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+                <span class="k">raise</span> <span class="n">ProgramNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"The FLEXPART checkout has no </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="n">name</span><span class="p">:</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">())</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
+            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">paths</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+        <span class="p">}</span></div>
+
+
 <div class="viewcode-block" id="FlexpartModel.version">
 <a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.FlexpartModel.version.html#runtraj.models.flexpart.FlexpartModel.version">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">version</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">FlexpartConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
@@ -561,6 +588,20 @@
             <span class="k">return</span> <span class="n">flexpart_version</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">checkout</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">FileNotFoundError</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">None</span></div>
+
+
+<div class="viewcode-block" id="FlexpartModel.result_files">
+<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.FlexpartModel.result_files.html#runtraj.models.flexpart.FlexpartModel.result_files">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">result_files</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">FlexpartConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the folder of a run's particle output, left out of a failed run's kept workdir.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; FlexpartModel().result_files(FlexpartConfig(n_hours=-24))</span>
+<span class="sd">        ('output',)</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="p">(</span><span class="s2">"output"</span><span class="p">,)</span></div>
 
 
 <div class="viewcode-block" id="FlexpartModel.check_releases">
@@ -591,7 +632,7 @@
                     <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">bad</span>
                 <span class="p">],</span>
             <span class="p">},</span>
-            <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"check"</span><span class="p">,</span> <span class="s2">"release"</span><span class="p">,</span> <span class="s2">"message"</span><span class="p">],</span>
+            <span class="n">columns</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">CHECK_COLUMNS</span><span class="p">),</span>
         <span class="p">)</span></div>
 
 

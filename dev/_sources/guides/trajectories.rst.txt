@@ -39,12 +39,12 @@ back from 10 m above Salt Lake Valley:
 
 .. code-block:: text
 
-      trajectory                      time    age      lon     lat   zagl  pressure
-   0           1 2021-07-15 10:30:00+00:00      0 -112.000  40.500   10.0  853.1
-   1           1 2021-07-15 09:30:00+00:00  -3600 -111.851  40.310    0.1  863.8
-   2           1 2021-07-15 08:30:00+00:00  -7200 -111.865  40.049  280.5  834.0
-   3           1 2021-07-15 07:30:00+00:00 -10800 -112.114  39.738  720.8  750.4
-   4           1 2021-07-15 06:30:00+00:00 -14400 -112.340  39.480  250.0  831.0
+      trajectory                time    age      lon     lat   zagl  pressure
+   0           1 2021-07-15 10:30:00      0 -112.000  40.500   10.0  853.1
+   1           1 2021-07-15 09:30:00  -3600 -111.851  40.310    0.1  863.8
+   2           1 2021-07-15 08:30:00  -7200 -111.865  40.049  280.5  834.0
+   3           1 2021-07-15 07:30:00 -10800 -112.114  39.738  720.8  750.4
+   4           1 2021-07-15 06:30:00 -14400 -112.340  39.480  250.0  831.0
 
 ``age`` is seconds since the release, negative going back, and the row at
 ``age = 0`` is the release itself. ``zagl`` is the height above ground in
@@ -130,13 +130,13 @@ at one place, at different heights, which is how you compare levels:
 
 .. code-block:: text
 
-      trajectory                      time   age  ...  pressure  potential_temperature  mixed_layer_height
-   0           1 2021-07-15 02:00:00+00:00     0  ...     851.4                  316.8               354.5
-   1           2 2021-07-15 02:00:00+00:00     0  ...     805.6                  318.6               354.5
-   2           3 2021-07-15 02:00:00+00:00     0  ...     817.1                  319.7              3653.8
-   3           1 2021-07-15 02:30:00+00:00  1800  ...     856.7                  315.8               386.2
-   4           2 2021-07-15 02:30:00+00:00  1800  ...     813.8                  318.0               486.9
-   5           3 2021-07-15 02:30:00+00:00  1800  ...     796.8                  319.7              3253.2
+      trajectory                time   age  ...  pressure  potential_temperature  mixed_layer_height
+   0           1 2021-07-15 02:00:00     0  ...     851.4                  316.8               354.5
+   1           2 2021-07-15 02:00:00     0  ...     805.6                  318.6               354.5
+   2           3 2021-07-15 02:00:00     0  ...     817.1                  319.7              3653.8
+   3           1 2021-07-15 02:30:00  1800  ...     856.7                  315.8               386.2
+   4           2 2021-07-15 02:30:00  1800  ...     813.8                  318.0               486.9
+   5           3 2021-07-15 02:30:00  1800  ...     796.8                  319.7              3253.2
 
 How high did each get?
 
@@ -203,7 +203,7 @@ What this mode does not do
   ``realizations`` above 1 would repeat one run, and is refused. HYSPLIT's
   trajectory ensemble (``hyts_ens``) is not run.
 - **Stages and transforms.** They read particles. A project with a stage
-  sets it to null in a trajectory variant (``footprint: null``).
+  sets it to null in a trajectory variant (``stages: {footprint: null}``).
 - **Restarts and splits** (HYSPLIT's ``NSTR`` and ``NVER``). Add releases
   to start trajectories at more times.
 

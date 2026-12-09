@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=e7a962a9"></script>
+    <script src="../../../_static/documentation_options.js?v=6639b3db"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev3+g25a21de96" />
+  <meta name="docsearch:version" content="0.1.0a10.dev39+g4070f2e24" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -744,8 +744,6 @@
 
 
 
-<div class="viewcode-block" id="has_file">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.inputs.has_file.html#runtraj.execution.inputs.has_file">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">has_file</span><span class="p">(</span><span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Whether the project at *url* has the file *name*, such as ``releases.csv``.</span>
@@ -756,8 +754,7 @@
 <span class="sd">        If *url* cannot be read; a missing file is ``False``, not an error.</span>
 <span class="sd">    """</span>
     <span class="n">fs</span><span class="p">,</span> <span class="n">root</span> <span class="o">=</span> <span class="n">fsspec</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">url_to_fs</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">_exists</span><span class="p">(</span><span class="n">fs</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">root</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s1">'/'</span><span class="p">)</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
-
+    <span class="k">return</span> <span class="n">_exists</span><span class="p">(</span><span class="n">fs</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">root</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s1">'/'</span><span class="p">)</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">read_text</span><span class="p">(</span><span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
@@ -858,7 +855,6 @@
     <span class="s2">"check_output_outside_copy"</span><span class="p">,</span>
     <span class="s2">"copy_inputs"</span><span class="p">,</span>
     <span class="s2">"get"</span><span class="p">,</span>
-    <span class="s2">"has_file"</span><span class="p">,</span>
     <span class="s2">"hash_inputs"</span><span class="p">,</span>
     <span class="s2">"lock"</span><span class="p">,</span>
     <span class="s2">"pull"</span><span class="p">,</span>

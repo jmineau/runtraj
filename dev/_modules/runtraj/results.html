@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=e7a962a9"></script>
+    <script src="../../_static/documentation_options.js?v=6639b3db"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev3+g25a21de96" />
+  <meta name="docsearch:version" content="0.1.0a10.dev39+g4070f2e24" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -465,13 +465,13 @@
 <span class="sd">``result(config)`` (:class:`runtraj.models.TransportModel`), and makes</span>
 <span class="sd">particles when it does not say. The type names the tree of the output</span>
 <span class="sd">directory its files are kept in (``particles/``, ``concentration/``, ``trajectories/``),</span>
-<span class="sd">beside the trees of the stages. A stage reads particles, so a variant that</span>
-<span class="sd">makes another type has no stages.</span>
+<span class="sd">beside the trees of the stages. A stage reads one type (``Stage.result``,</span>
+<span class="sd">particles when it does not say); a variant of another type refuses it.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Mapping</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
@@ -494,8 +494,6 @@
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">upath</span><span class="w"> </span><span class="kn">import</span> <span class="n">UPath</span>
-
-    <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.releases</span><span class="w"> </span><span class="kn">import</span> <span class="n">Release</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_check_particle_table</span><span class="p">(</span><span class="n">result</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -601,30 +599,11 @@
 
 
 
-<div class="viewcode-block" id="write_result">
-<a class="viewcode-back" href="../../reference/_api/runtraj.results.write_result.html#runtraj.results.write_result">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">write_result</span><span class="p">(</span>
-    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-    <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="n">UPath</span><span class="p">,</span>
-    <span class="n">result</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
-    <span class="n">release</span><span class="p">:</span> <span class="n">Release</span><span class="p">,</span>
-    <span class="n">settings</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
-    <span class="n">met_files</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Path</span><span class="p">],</span>
-    <span class="n">metadata</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">bytes</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span> <span class="o">|</span> <span class="n">UPath</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Write *result*, of the type called *name*, as that type writes a release's file."""</span>
-    <span class="k">return</span> <span class="n">result_type</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">write</span><span class="p">(</span>
-        <span class="n">path</span><span class="p">,</span> <span class="n">result</span><span class="p">,</span> <span class="n">release</span><span class="p">,</span> <span class="n">settings</span><span class="p">,</span> <span class="n">met_files</span><span class="p">,</span> <span class="n">metadata</span><span class="o">=</span><span class="n">metadata</span>
-    <span class="p">)</span></div>
-
-
-
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
     <span class="s2">"RESULT_TYPES"</span><span class="p">,</span>
     <span class="s2">"ResultType"</span><span class="p">,</span>
     <span class="s2">"model_result"</span><span class="p">,</span>
     <span class="s2">"result_type"</span><span class="p">,</span>
-    <span class="s2">"write_result"</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>
 

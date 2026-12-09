@@ -188,12 +188,12 @@ where it is taken when that is not at the particle:
      - ``tcld``
      - the met files'
      - Total cloud cover under the particle, as the met files hold it
-       (HYSPLIT takes it as percent); -99 when they have none.
+       (HYSPLIT takes it as percent); NaN when they have none.
    * - ``low_cloud_cover``
      - ``lcld``
      - the met files'
      - Low cloud cover under the particle, as the met files hold it
-       (HYSPLIT takes it as percent); -99 when they have none.
+       (HYSPLIT takes it as percent); NaN when they have none.
    * - ``rain_rate``
      - ``rain``
      - m min⁻¹
@@ -207,7 +207,7 @@ where it is taken when that is not at the particle:
      - ``zloc``
      - m
      - Limit of convection height at the met grid point nearest the
-       particle; -999 where the met files have none.
+       particle; NaN where the met files have none.
    * - ``convective_displacement``
      - ``zcfx``
      - m
@@ -236,15 +236,17 @@ Columns runtraj adds
 ``time``
    The time of each row, in UTC: the release time plus ``age``. It is
    not stored; reading a particle file adds it, and so does
-   :func:`runtraj.run_trajectories`.
+   :func:`runtraj.run_trajectories`. HYSPLIT starts a release at the
+   minute, so for a release time with seconds a HYSPLIT particle was up
+   to 59 s earlier than its ``time`` says.
 
 ``weight``
    How much each row counts, written by the particle transforms
    (:doc:`transforms`), which multiply it; 1 where none has run. It is not
    stored: a stage applies its transforms when it reads the particles, and
    multiplies what it makes from a row by the row's weight. Pressure
-   weighting and an averaging kernel also add ``pwf``, ``xpres`` and
-   ``ak_weight``.
+   weighting and an averaging kernel also add ``pressure_weight``,
+   ``release_pressure`` and ``ak_weight``.
 
 Checking a table
 ----------------
@@ -301,7 +303,7 @@ its domain, which a stored run records:
    import runtraj
    from runtraj.sampling import sample_met
 
-   meta = runtraj.particles.particles_metadata(sim.particles_path)
+   meta = runtraj.particles.particles_metadata(sim.path("particles"))
    sampled = sample_met(
        sim.particles.drop(columns=["mixed_layer_height", "density"]),
        meta.met_files,

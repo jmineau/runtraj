@@ -31,7 +31,7 @@ Methods
 .. autosummary::
    :toctree:
 
-   ~Met.check
+   ~Met.check_files
    ~Met.check_releases
    ~Met.fetch
    ~Met.files_for

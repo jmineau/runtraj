@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=e7a962a9"></script>
+    <script src="../../../_static/documentation_options.js?v=6639b3db"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev3+g25a21de96" />
+  <meta name="docsearch:version" content="0.1.0a10.dev39+g4070f2e24" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -472,13 +472,13 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj._process</span><span class="w"> </span><span class="kn">import</span> <span class="n">stop_once</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">WorkerDiedError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExecutionConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.worker</span><span class="w"> </span><span class="kn">import</span> <span class="n">run_release</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.project</span><span class="w"> </span><span class="kn">import</span> <span class="n">Project</span>
-
-<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.worker</span><span class="w"> </span><span class="kn">import</span> <span class="n">_stop_once</span><span class="p">,</span> <span class="n">run_release</span>
 
 <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
 
@@ -703,7 +703,7 @@
     <span class="n">waiting</span> <span class="o">=</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">release_ids</span><span class="p">)</span>
     <span class="n">running</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Future</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]],</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>  <span class="c1"># each one's index</span>
     <span class="n">done</span> <span class="o">=</span> <span class="mi">0</span>
-    <span class="k">with</span> <span class="n">_stop_once</span><span class="p">((</span><span class="n">signal</span><span class="o">.</span><span class="n">SIGTERM</span><span class="p">,)):</span>
+    <span class="k">with</span> <span class="n">stop_once</span><span class="p">((</span><span class="n">signal</span><span class="o">.</span><span class="n">SIGTERM</span><span class="p">,)):</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
                 <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">running</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">execution</span><span class="o">.</span><span class="n">cpus</span><span class="p">:</span>
@@ -805,7 +805,7 @@
     <span class="n">total</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">release_ids</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">execution</span><span class="o">.</span><span class="n">cpus</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
-        <span class="k">with</span> <span class="n">_stop_once</span><span class="p">((</span><span class="n">signal</span><span class="o">.</span><span class="n">SIGTERM</span><span class="p">,)):</span>
+        <span class="k">with</span> <span class="n">stop_once</span><span class="p">((</span><span class="n">signal</span><span class="o">.</span><span class="n">SIGTERM</span><span class="p">,)):</span>
             <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">release_id</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">release_ids</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
                 <span class="k">try</span><span class="p">:</span>
                     <span class="n">problems</span> <span class="o">=</span> <span class="n">run_release</span><span class="p">(</span>

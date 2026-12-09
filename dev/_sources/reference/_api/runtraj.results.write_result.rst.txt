@@ -1,6 +1,0 @@
-﻿runtraj.results.write\_result
-=============================
-
-.. currentmodule:: runtraj.results
-
-.. autofunction:: write_result

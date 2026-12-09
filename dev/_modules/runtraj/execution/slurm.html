@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=e7a962a9"></script>
+    <script src="../../../_static/documentation_options.js?v=6639b3db"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev3+g25a21de96" />
+  <meta name="docsearch:version" content="0.1.0a10.dev39+g4070f2e24" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -477,13 +477,15 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">SchedulerError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.arrays</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">array_size</span><span class="p">,</span>
+    <span class="n">check_scheduler_answered</span><span class="p">,</span>
+    <span class="n">slug</span><span class="p">,</span>
     <span class="n">status_after_job</span><span class="p">,</span>
     <span class="n">task_command</span><span class="p">,</span>
     <span class="n">write_submission</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.backends</span><span class="w"> </span><span class="kn">import</span> <span class="n">Backend</span><span class="p">,</span> <span class="n">check_scheduler_answered</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.backends</span><span class="w"> </span><span class="kn">import</span> <span class="n">Backend</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExecutionConfig</span><span class="p">,</span> <span class="n">FetchConfig</span><span class="p">,</span> <span class="n">SlurmConfig</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.runner</span><span class="w"> </span><span class="kn">import</span> <span class="n">_project_slug</span><span class="p">,</span> <span class="n">_to_fetch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.runner</span><span class="w"> </span><span class="kn">import</span> <span class="n">_to_fetch</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
@@ -582,7 +584,7 @@
 <span class="sd">    """</span>
     <span class="n">slurm</span> <span class="o">=</span> <span class="n">execution</span><span class="o">.</span><span class="n">slurm</span>
     <span class="n">options</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">"job-name"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"runtraj-</span><span class="si">{</span><span class="n">_project_slug</span><span class="p">(</span><span class="n">project</span><span class="o">.</span><span class="n">directory</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="s2">"job-name"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"runtraj-</span><span class="si">{</span><span class="n">slug</span><span class="p">(</span><span class="n">project</span><span class="o">.</span><span class="n">name</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
         <span class="c1"># At most n_workers tasks at once; Slurm starts the next as one ends.</span>
         <span class="s2">"array"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"0-</span><span class="si">{</span><span class="n">n_tasks</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span>
         <span class="o">+</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"%</span><span class="si">{</span><span class="n">slurm</span><span class="o">.</span><span class="n">workers</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">slurm</span><span class="o">.</span><span class="n">workers</span> <span class="o">&lt;</span> <span class="n">n_tasks</span> <span class="k">else</span> <span class="s2">""</span><span class="p">),</span>
@@ -692,7 +694,7 @@
     <span class="n">slurm</span> <span class="o">=</span> <span class="n">execution</span><span class="o">.</span><span class="n">slurm</span>
     <span class="n">fetch</span> <span class="o">=</span> <span class="n">slurm</span><span class="o">.</span><span class="n">fetch</span> <span class="ow">or</span> <span class="n">FetchConfig</span><span class="p">()</span>
     <span class="n">options</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">"job-name"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"runtraj-fetch-</span><span class="si">{</span><span class="n">_project_slug</span><span class="p">(</span><span class="n">project</span><span class="o">.</span><span class="n">directory</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="s2">"job-name"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"runtraj-fetch-</span><span class="si">{</span><span class="n">slug</span><span class="p">(</span><span class="n">project</span><span class="o">.</span><span class="n">name</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
         <span class="s2">"time"</span><span class="p">:</span> <span class="n">fetch</span><span class="o">.</span><span class="n">time</span> <span class="ow">or</span> <span class="n">slurm</span><span class="o">.</span><span class="n">time</span><span class="p">,</span>
         <span class="s2">"mem"</span><span class="p">:</span> <span class="n">fetch</span><span class="o">.</span><span class="n">mem</span> <span class="ow">or</span> <span class="n">slurm</span><span class="o">.</span><span class="n">mem</span><span class="p">,</span>
         <span class="s2">"partition"</span><span class="p">:</span> <span class="n">fetch</span><span class="o">.</span><span class="n">partition</span> <span class="ow">or</span> <span class="n">slurm</span><span class="o">.</span><span class="n">partition</span><span class="p">,</span>
@@ -765,12 +767,13 @@
 <span class="sd">    submitted before the array, which waits for it, and cancelled if</span>
 <span class="sd">    ``sbatch`` refuses the array.</span>
 <span class="sd">    """</span>
-    <span class="n">folder</span> <span class="o">=</span> <span class="n">write_submission</span><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="n">pending</span><span class="p">,</span> <span class="n">execution</span><span class="p">,</span> <span class="s2">"slurm"</span><span class="p">)</span>
+    <span class="c1"># Before the folder, so a refusal leaves none behind.</span>
     <span class="n">n_tasks</span> <span class="o">=</span> <span class="n">array_size</span><span class="p">(</span>
         <span class="n">execution</span><span class="o">.</span><span class="n">slurm</span><span class="p">,</span>
         <span class="nb">len</span><span class="p">(</span><span class="n">pending</span><span class="p">),</span>
         <span class="n">max_array_size</span><span class="p">(</span><span class="n">execution</span><span class="o">.</span><span class="n">slurm</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"clusters"</span><span class="p">)),</span>
     <span class="p">)</span>
+    <span class="n">folder</span> <span class="o">=</span> <span class="n">write_submission</span><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="n">pending</span><span class="p">,</span> <span class="n">execution</span><span class="p">,</span> <span class="s2">"slurm"</span><span class="p">)</span>
     <span class="n">script</span> <span class="o">=</span> <span class="n">folder</span> <span class="o">/</span> <span class="s2">"job.sh"</span>
     <span class="n">script</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
         <span class="n">job_script</span><span class="p">(</span>
@@ -995,7 +998,7 @@
 
 <span class="sd">    ``runtraj run`` waits for the array with ``sacct`` (:func:`wait`), and</span>
 <span class="sd">    when some simulations look unfinished after it ends, lists their</span>
-<span class="sd">    results once more :data:`runtraj.execution.arrays.RELIST_SECONDS`</span>
+<span class="sd">    results once more ``RELIST_SECONDS``</span>
 <span class="sd">    later, since a network filesystem can show this node new files late.</span>
 <span class="sd">    """</span>
 

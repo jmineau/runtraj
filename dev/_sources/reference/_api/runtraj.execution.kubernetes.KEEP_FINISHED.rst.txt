@@ -1,6 +1,0 @@
-﻿runtraj.execution.kubernetes.KEEP\_FINISHED
-===========================================
-
-.. currentmodule:: runtraj.execution.kubernetes
-
-.. autodata:: KEEP_FINISHED

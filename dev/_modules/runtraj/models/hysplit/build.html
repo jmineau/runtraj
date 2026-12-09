@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=e7a962a9"></script>
+    <script src="../../../../_static/documentation_options.js?v=6639b3db"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev3+g25a21de96" />
+  <meta name="docsearch:version" content="0.1.0a10.dev39+g4070f2e24" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -449,26 +449,26 @@
                   
   <h1>Source code for runtraj.models.hysplit.build</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
-<span class="sd">Find HYSPLIT's programs and data tables, read the version a program prints, and refuse the settings a version would ignore.</span>
+<span class="sd">Find HYSPLIT's programs and data tables, and read the version a program prints.</span>
 
 <span class="sd">runtraj does not include HYSPLIT: :func:`find_program` finds the build a run</span>
 <span class="sd">uses, :func:`data_tables` its data tables, and :func:`hysplit_version` the</span>
-<span class="sd">version its ``hycs_std`` prints. :func:`setting_refusals` says which settings</span>
-<span class="sd">that version would ignore or change without a word.</span>
+<span class="sd">version its ``hycs_std`` prints. What a version does differently is in</span>
+<span class="sd">:mod:`runtraj.models.hysplit.versions`.</span>
 <span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">functools</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProgramNotFoundError</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models.hysplit.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">WIND_ERROR_SETTINGS</span><span class="p">,</span> <span class="n">HysplitConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models.hysplit.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">HysplitConfig</span>
 
 <span class="n">HYCS_STD_FILE</span> <span class="o">=</span> <span class="s2">"hycs_std"</span>
 
@@ -482,31 +482,6 @@
 
 <span class="c1">#: HYSPLIT's data tables, which a run links into its workdir.</span>
 <span class="n">DATA_TABLES</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"ASCDATA.CFG"</span><span class="p">,</span> <span class="s2">"LANDUSE.ASC"</span><span class="p">,</span> <span class="s2">"ROUGLEN.ASC"</span><span class="p">,</span> <span class="s2">"TERRAIN.ASC"</span><span class="p">)</span>
-
-<span class="c1">#: The first HYSPLIT version whose ``hycs_std`` adds 2 to ``WINDERRTF`` once</span>
-<span class="c1">#: it has read ``ZICONTROL`` (:func:`~runtraj.models.hysplit.driver.winderrtf`).</span>
-<span class="n">ZICONTROL_ADDS_TWO</span> <span class="o">=</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-
-<span class="c1">#: The first HYSPLIT version whose ``hyts_std`` makes every hour of a run a full</span>
-<span class="c1">#: hour and writes every ``TOUT`` minutes from the start. Before it, a run that</span>
-<span class="c1">#: starts off the hour ends its first hour at the next clock hour (5.4.0 changed</span>
-<span class="c1">#: ``hymodelt.F``).</span>
-<span class="n">TRAJECTORY_FULL_HOURS</span> <span class="o">=</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-
-<span class="c1">#: The first HYSPLIT version whose ``hycs_std`` checks ``WINDERRTF`` against</span>
-<span class="c1">#: ``IDSP`` before the run, and sets ``WINDERRTF`` to 0 (the wind errors off)</span>
-<span class="c1">#: unless ``IDSP`` is 2 (:func:`wind_error_refusal`).</span>
-<span class="n">WINDERR_NEEDS_IDSP</span> <span class="o">=</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-
-<span class="c1">#: The first HYSPLIT version with ``KRAND`` 10 to 13 (``hymodelc.F:979-980`` in</span>
-<span class="c1">#: 5.1.0). Before it ``hycs_std`` draws them as ``KRAND=4`` without saying so</span>
-<span class="c1">#: (:func:`krand_refusal`).</span>
-<span class="n">KRAND_10_TO_13</span> <span class="o">=</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-
-<span class="c1">#: The first HYSPLIT version whose ``hycs_std`` fills ``dswf``. Before it the</span>
-<span class="c1">#: flux is computed only for resistance deposition, so the column is 0 in</span>
-<span class="c1">#: every row (:func:`dswf_refusal`).</span>
-<span class="n">DSWF_FILLED</span> <span class="o">=</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">program_name</span><span class="p">(</span><span class="n">config</span><span class="p">:</span> <span class="n">HysplitConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
@@ -544,7 +519,7 @@
 
 
 <div class="viewcode-block" id="find_program">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.find_program.html#runtraj.models.hysplit.find_program">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.find_program.html#runtraj.models.hysplit.build.find_program">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">find_program</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">directory</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return the HYSPLIT program called *name* that a run uses: ``exec/&lt;name&gt;`` under *directory*, else the first on ``PATH``.</span>
@@ -571,7 +546,7 @@
         <span class="k">if</span> <span class="ow">not</span> <span class="n">exe</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
             <span class="k">raise</span> <span class="n">ProgramNotFoundError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"No </span><span class="si">{</span><span class="n">EXEC_DIR</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">exe</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> in </span><span class="si">{</span><span class="n">directory</span><span class="si">}</span><span class="s2">. Set directory "</span>
-                <span class="s2">"(under models: hysplit: in config.yaml) to the HYSPLIT folder "</span>
+                <span class="s2">"(under models: hysplit: in config.yaml, or directory= in Python) to the HYSPLIT folder "</span>
                 <span class="sa">f</span><span class="s2">"as unpacked, the one that holds </span><span class="si">{</span><span class="n">EXEC_DIR</span><span class="si">}</span><span class="s2">/ and </span><span class="si">{</span><span class="n">BDYFILES_DIR</span><span class="si">}</span><span class="s2">/."</span>
             <span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">access</span><span class="p">(</span><span class="n">exe</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">X_OK</span><span class="p">):</span>
@@ -586,7 +561,7 @@
         <span class="k">raise</span> <span class="n">ProgramNotFoundError</span><span class="p">(</span>
             <span class="sa">f</span><span class="s2">"No </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> on PATH. runtraj does not include HYSPLIT: get "</span>
             <span class="s2">"it from NOAA ARL (https://www.ready.noaa.gov/HYSPLIT.php), then set directory (under "</span>
-            <span class="s2">"models: hysplit: in config.yaml) to the HYSPLIT folder, or put the "</span>
+            <span class="s2">"models: hysplit: in config.yaml, or directory= in Python) to the HYSPLIT folder, or put the "</span>
             <span class="sa">f</span><span class="s2">"folder that holds an executable </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> on PATH."</span>
         <span class="p">)</span>
     <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="n">found</span><span class="p">)</span></div>
@@ -599,12 +574,9 @@
 <span class="c1">#: Seconds ``hycs_std`` gets to print its version; it stops at once without ``CONTROL``.</span>
 <span class="n">_VERSION_TIMEOUT</span> <span class="o">=</span> <span class="mi">30</span>
 
-<span class="c1">#: The release number in a version ``hycs_std`` prints, such as ``5.1.0`` in ``hysplit.v5.1.0``.</span>
-<span class="n">_VERSION_NUMBER</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(\d+)\.(\d+)\.(\d+)"</span><span class="p">)</span>
-
 
 <div class="viewcode-block" id="hysplit_version">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.model.hysplit_version.html#runtraj.models.hysplit.hysplit_version">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.build.hysplit_version.html#runtraj.models.hysplit.build.hysplit_version">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">hysplit_version</span><span class="p">(</span>
     <span class="n">directory</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">program</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"hycs_std"</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
@@ -670,28 +642,31 @@
     <span class="k">return</span> <span class="n">found</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">found</span> <span class="k">else</span> <span class="kc">None</span>
 
 
-<div class="viewcode-block" id="find_hycs_std">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.find_hycs_std.html#runtraj.models.hysplit.find_hycs_std">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">find_hycs_std</span><span class="p">(</span><span class="n">directory</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">program_sha256</span><span class="p">(</span>
+    <span class="n">directory</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">program</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">HYCS_STD_FILE</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Return the ``hycs_std`` a run uses: ``exec/hycs_std`` under *directory*, else the first on ``PATH``.</span>
+<span class="sd">    Return the SHA-256 of the HYSPLIT program *program* of *directory*, or else on ``PATH``, read once per file.</span>
 
-<span class="sd">    runtraj does not include HYSPLIT, so the build is yours. *directory* is</span>
-<span class="sd">    the HYSPLIT folder as unpacked (``directory`` under ``models: hysplit:``</span>
-<span class="sd">    in ``config.yaml``), which holds ``exec/`` and ``bdyfiles/``.</span>
+<span class="sd">    It tells two builds apart where :func:`hysplit_version` cannot: two builds of one</span>
+<span class="sd">    release print the same version.</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
 <span class="sd">    ProgramNotFoundError</span>
-<span class="sd">        If *directory* has no ``exec/hycs_std``, or its ``hycs_std`` is not</span>
-<span class="sd">        executable; without *directory*, if no ``hycs_std`` is on ``PATH``.</span>
+<span class="sd">        If there is no such program (:func:`find_program`).</span>
 <span class="sd">    """</span>
-    <span class="k">return</span> <span class="n">find_program</span><span class="p">(</span><span class="n">HYCS_STD_FILE</span><span class="p">,</span> <span class="n">directory</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">_file_sha256</span><span class="p">(</span><span class="o">*</span><span class="n">_stamp</span><span class="p">(</span><span class="n">find_program</span><span class="p">(</span><span class="n">program</span><span class="p">,</span> <span class="n">directory</span><span class="p">)))</span>
 
+
+<span class="nd">@functools</span><span class="o">.</span><span class="n">lru_cache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="mi">16</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_file_sha256</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">mtime_ns</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return the SHA-256 of the file at *path*, read once per file."""</span>
+    <span class="k">return</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">())</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
 
 
 <div class="viewcode-block" id="data_tables">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.data_tables.html#runtraj.models.hysplit.data_tables">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.data_tables.html#runtraj.models.hysplit.build.data_tables">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">data_tables</span><span class="p">(</span>
     <span class="n">directory</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">program</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">HYCS_STD_FILE</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span> <span class="o">|</span> <span class="nb">bytes</span><span class="p">]:</span>
@@ -723,7 +698,7 @@
             <span class="sa">f</span><span class="s2">"No </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">missing</span><span class="p">)</span><span class="si">}</span><span class="s2"> in </span><span class="si">{</span><span class="n">folder</span><span class="si">}</span><span class="s2">. runtraj includes no HYSPLIT "</span>
             <span class="sa">f</span><span class="s2">"data tables: they are in the </span><span class="si">{</span><span class="n">BDYFILES_DIR</span><span class="si">}</span><span class="s2">/ folder of HYSPLIT's "</span>
             <span class="sa">f</span><span class="s2">"download, beside its </span><span class="si">{</span><span class="n">EXEC_DIR</span><span class="si">}</span><span class="s2">/. Set directory (under models: "</span>
-            <span class="s2">"hysplit: in config.yaml) to a HYSPLIT folder that has both."</span>
+            <span class="s2">"hysplit: in config.yaml, or directory= in Python) to a HYSPLIT folder that has both."</span>
         <span class="p">)</span>
     <span class="n">tables</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span> <span class="o">|</span> <span class="nb">bytes</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">folder</span> <span class="o">/</span> <span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">DATA_TABLES</span><span class="p">}</span>
     <span class="n">tables</span><span class="p">[</span><span class="s2">"ASCDATA.CFG"</span><span class="p">]</span> <span class="o">=</span> <span class="n">_tables_here</span><span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="s2">"ASCDATA.CFG"</span><span class="p">)</span>
@@ -742,210 +717,6 @@
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">6</span><span class="p">:</span>
         <span class="n">lines</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span> <span class="o">=</span> <span class="n">_TABLES_HERE</span>
     <span class="k">return</span> <span class="sa">b</span><span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">version_at_least</span><span class="p">(</span><span class="n">version</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">minimum</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Return whether *version*, as ``hycs_std`` prints it, is *minimum* or later.</span>
-
-<span class="sd">    A *version* without a number, or ``None``, is taken to be the oldest.</span>
-
-<span class="sd">    Examples</span>
-<span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; version_at_least("hysplit.v5.4.2", (5, 3, 0))</span>
-<span class="sd">    True</span>
-<span class="sd">    &gt;&gt;&gt; version_at_least("hysplit.v5.2.3", (5, 3, 0)), version_at_least(None, (5, 3, 0))</span>
-<span class="sd">    (False, False)</span>
-<span class="sd">    """</span>
-    <span class="n">found</span> <span class="o">=</span> <span class="n">_VERSION_NUMBER</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">version</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">found</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">found</span><span class="o">.</span><span class="n">groups</span><span class="p">()))</span> <span class="o">&gt;=</span> <span class="n">minimum</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">setting_refusals</span><span class="p">(</span>
-    <span class="n">params</span><span class="p">:</span> <span class="n">HysplitConfig</span><span class="p">,</span> <span class="n">version</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Return why a ``hycs_std`` cannot run *params*, one message for each setting it would ignore or change without a word.</span>
-
-<span class="sd">    The settings are ``krand`` 10 to 13, ``dswf`` in ``varsiwant``, and the</span>
-<span class="sd">    wind error in the concentration mode (:func:`krand_refusal`,</span>
-<span class="sd">    :func:`dswf_refusal`, :func:`wind_error_refusal`). *version* returns</span>
-<span class="sd">    the version the program prints; it is called only when a setting depends</span>
-<span class="sd">    on it, and at most once for each of them (the program is asked once per</span>
-<span class="sd">    file). The trajectory mode has neither setting.</span>
-
-<span class="sd">    Examples</span>
-<span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; config = HysplitConfig(n_hours=-24, krand=10)</span>
-<span class="sd">    &gt;&gt;&gt; setting_refusals(config, lambda: "hysplit.v5.1.0")</span>
-<span class="sd">    []</span>
-<span class="sd">    &gt;&gt;&gt; setting_refusals(config, lambda: "hysplit.v5.0.2")</span>
-<span class="sd">    ['krand=10 is new in HYSPLIT 5.1.0: ...']</span>
-<span class="sd">    """</span>
-    <span class="k">if</span> <span class="n">params</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="s2">"trajectory"</span><span class="p">:</span>
-        <span class="k">return</span> <span class="p">[]</span>
-    <span class="n">found</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">krand_refusal</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">version</span><span class="p">),</span>
-        <span class="n">dswf_refusal</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">version</span><span class="p">),</span>
-        <span class="n">wind_error_refusal</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">version</span><span class="p">),</span>
-    <span class="p">)</span>
-    <span class="k">return</span> <span class="p">[</span><span class="n">message</span> <span class="k">for</span> <span class="n">message</span> <span class="ow">in</span> <span class="n">found</span> <span class="k">if</span> <span class="n">message</span><span class="p">]</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">krand_refusal</span><span class="p">(</span>
-    <span class="n">params</span><span class="p">:</span> <span class="n">HysplitConfig</span><span class="p">,</span> <span class="n">version</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Return why a ``hycs_std`` that prints *version* cannot run ``krand`` 10 to 13, or ``None``.</span>
-
-<span class="sd">    They are new in HYSPLIT 5.1.0 (:data:`KRAND_10_TO_13`). Before it,</span>
-<span class="sd">    ``hycs_std`` takes them for ``KRAND=4`` without a word, so a run asked</span>
-<span class="sd">    for one of the random-seeded modes 0 to 3 would get the clock-seeded</span>
-<span class="sd">    draw of 4. A version runtraj cannot read, or none, is taken to be older.</span>
-<span class="sd">    *version* is called only when ``krand`` is 10 to 13.</span>
-
-<span class="sd">    Examples</span>
-<span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; config = HysplitConfig(n_hours=-24, krand=10)</span>
-<span class="sd">    &gt;&gt;&gt; krand_refusal(config, lambda: "hysplit.v5.1.0") is None</span>
-<span class="sd">    True</span>
-<span class="sd">    &gt;&gt;&gt; krand_refusal(config, lambda: "hysplit.v5.0.2")</span>
-<span class="sd">    'krand=10 is new in HYSPLIT 5.1.0: ... hysplit.v5.0.2 ...'</span>
-<span class="sd">    """</span>
-    <span class="k">if</span> <span class="n">params</span><span class="o">.</span><span class="n">krand</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">13</span><span class="p">):</span>
-        <span class="k">return</span> <span class="kc">None</span>
-    <span class="n">found</span> <span class="o">=</span> <span class="n">version</span><span class="p">()</span>
-    <span class="k">if</span> <span class="n">version_at_least</span><span class="p">(</span><span class="n">found</span><span class="p">,</span> <span class="n">KRAND_10_TO_13</span><span class="p">):</span>
-        <span class="k">return</span> <span class="kc">None</span>
-    <span class="k">return</span> <span class="p">(</span>
-        <span class="sa">f</span><span class="s2">"krand=</span><span class="si">{</span><span class="n">params</span><span class="o">.</span><span class="n">krand</span><span class="si">}</span><span class="s2"> is new in HYSPLIT 5.1.0: the hycs_std here "</span>
-        <span class="sa">f</span><span class="s2">"prints </span><span class="si">{</span><span class="n">found</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">'no version'</span><span class="si">}</span><span class="s2"> and would run it as krand=4, "</span>
-        <span class="s2">"with a seed drawn from the clock. Use krand 0 to 4, or HYSPLIT "</span>
-        <span class="s2">"5.1.0 or later."</span>
-    <span class="p">)</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">dswf_refusal</span><span class="p">(</span>
-    <span class="n">params</span><span class="p">:</span> <span class="n">HysplitConfig</span><span class="p">,</span> <span class="n">version</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Return why a ``hycs_std`` that prints *version* cannot fill a ``varsiwant`` that asks for ``dswf``, or ``None``.</span>
-
-<span class="sd">    Before HYSPLIT 5.2.0 (:data:`DSWF_FILLED`) ``hycs_std`` computes the</span>
-<span class="sd">    shortwave flux only for resistance deposition, so the column would be 0</span>
-<span class="sd">    in every row, which looks like a night-time flux. Only a ``varsiwant``</span>
-<span class="sd">    the config sets is refused: the default's ``dswf`` is left out of the</span>
-<span class="sd">    run on such a version (:func:`without_unfilled_dswf`). A version runtraj</span>
-<span class="sd">    cannot read, or none, is taken to be older. *version* is called only</span>
-<span class="sd">    when the particle mode's ``varsiwant`` is set and holds ``dswf``.</span>
-
-<span class="sd">    Examples</span>
-<span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; config = HysplitConfig(</span>
-<span class="sd">    ...     n_hours=-24, varsiwant=["time", "indx", "long", "lati", "zagl", "dswf"]</span>
-<span class="sd">    ... )</span>
-<span class="sd">    &gt;&gt;&gt; dswf_refusal(config, lambda: "hysplit.v5.2.3") is None</span>
-<span class="sd">    True</span>
-<span class="sd">    &gt;&gt;&gt; dswf_refusal(config, lambda: "hysplit.v5.0.2")</span>
-<span class="sd">    'dswf is not filled before HYSPLIT 5.2.0: ... hysplit.v5.0.2 ...'</span>
-<span class="sd">    """</span>
-    <span class="k">if</span> <span class="p">(</span>
-        <span class="n">params</span><span class="o">.</span><span class="n">mode</span> <span class="o">!=</span> <span class="s2">"particle"</span>
-        <span class="ow">or</span> <span class="s2">"varsiwant"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">params</span><span class="o">.</span><span class="n">model_fields_set</span>
-        <span class="ow">or</span> <span class="s2">"dswf"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">params</span><span class="o">.</span><span class="n">varsiwant</span>
-    <span class="p">):</span>
-        <span class="k">return</span> <span class="kc">None</span>
-    <span class="n">found</span> <span class="o">=</span> <span class="n">version</span><span class="p">()</span>
-    <span class="k">if</span> <span class="n">version_at_least</span><span class="p">(</span><span class="n">found</span><span class="p">,</span> <span class="n">DSWF_FILLED</span><span class="p">):</span>
-        <span class="k">return</span> <span class="kc">None</span>
-    <span class="k">return</span> <span class="p">(</span>
-        <span class="s2">"dswf is not filled before HYSPLIT 5.2.0: the hycs_std here "</span>
-        <span class="sa">f</span><span class="s2">"prints </span><span class="si">{</span><span class="n">found</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">'no version'</span><span class="si">}</span><span class="s2"> and would write 0 in every row. "</span>
-        <span class="s2">"Leave dswf out of varsiwant, or use HYSPLIT 5.2.0 or later."</span>
-    <span class="p">)</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">without_unfilled_dswf</span><span class="p">(</span>
-    <span class="n">params</span><span class="p">:</span> <span class="n">HysplitConfig</span><span class="p">,</span> <span class="n">version</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">HysplitConfig</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Return *params* with ``dswf`` out of the default ``varsiwant`` when the ``hycs_std`` that prints *version* would not fill it.</span>
-
-<span class="sd">    Only the particle mode's default list, which a config that sets no</span>
-<span class="sd">    ``varsiwant`` has, is changed: a default run on HYSPLIT before 5.2.0</span>
-<span class="sd">    (:data:`DSWF_FILLED`) gets no ``dswf`` column, not a column of zeros</span>
-<span class="sd">    (:func:`dswf_refusal` refuses one asked for). A version runtraj cannot</span>
-<span class="sd">    read, or none, leaves the default as it is. *version* is called only</span>
-<span class="sd">    when the default applies.</span>
-
-<span class="sd">    Examples</span>
-<span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; config = HysplitConfig(n_hours=-24)</span>
-<span class="sd">    &gt;&gt;&gt; "dswf" in without_unfilled_dswf(config, lambda: "hysplit.v5.0.2").varsiwant</span>
-<span class="sd">    False</span>
-<span class="sd">    &gt;&gt;&gt; without_unfilled_dswf(config, lambda: "hysplit.v5.2.3") is config</span>
-<span class="sd">    True</span>
-<span class="sd">    """</span>
-    <span class="k">if</span> <span class="p">(</span>
-        <span class="n">params</span><span class="o">.</span><span class="n">mode</span> <span class="o">!=</span> <span class="s2">"particle"</span>
-        <span class="ow">or</span> <span class="s2">"varsiwant"</span> <span class="ow">in</span> <span class="n">params</span><span class="o">.</span><span class="n">model_fields_set</span>
-        <span class="ow">or</span> <span class="s2">"dswf"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">params</span><span class="o">.</span><span class="n">varsiwant</span>
-    <span class="p">):</span>
-        <span class="k">return</span> <span class="n">params</span>
-    <span class="n">found</span> <span class="o">=</span> <span class="n">version</span><span class="p">()</span>
-    <span class="k">if</span> <span class="n">_VERSION_NUMBER</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">found</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">version_at_least</span><span class="p">(</span>
-        <span class="n">found</span><span class="p">,</span> <span class="n">DSWF_FILLED</span>
-    <span class="p">):</span>
-        <span class="k">return</span> <span class="n">params</span>
-    <span class="n">kept</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">params</span><span class="o">.</span><span class="n">varsiwant</span> <span class="k">if</span> <span class="n">name</span> <span class="o">!=</span> <span class="s2">"dswf"</span><span class="p">]</span>
-    <span class="k">return</span> <span class="n">params</span><span class="o">.</span><span class="n">model_copy</span><span class="p">(</span><span class="n">update</span><span class="o">=</span><span class="p">{</span><span class="s2">"varsiwant"</span><span class="p">:</span> <span class="n">kept</span><span class="p">})</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">wind_error_refusal</span><span class="p">(</span>
-    <span class="n">params</span><span class="p">:</span> <span class="n">HysplitConfig</span><span class="p">,</span> <span class="n">version</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Return why a ``hycs_std`` that prints *version* cannot run the wind error settings in the concentration mode, or ``None``.</span>
-
-<span class="sd">    From HYSPLIT 5.3.0 (:data:`WINDERR_NEEDS_IDSP`), ``hycs_std`` applies the</span>
-<span class="sd">    wind error only with ``IDSP=2``, which the concentration mode does not</span>
-<span class="sd">    set, and otherwise prints ``IDSP must be set to 2 to use WINDERRTF=1``</span>
-<span class="sd">    and runs without it, so the settings would do nothing. Earlier versions</span>
-<span class="sd">    apply it, and the particle mode sets ``IDSP=2``. A version runtraj</span>
-<span class="sd">    cannot read, or none, is taken to be older. *version* is called only</span>
-<span class="sd">    when *params* set the wind error in the concentration mode.</span>
-
-<span class="sd">    Examples</span>
-<span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; grid = {"name": "g", "spacing_lat": 0.05, "spacing_lon": 0.05, "levels": [0]}</span>
-<span class="sd">    &gt;&gt;&gt; config = HysplitConfig(</span>
-<span class="sd">    ...     n_hours=-24,</span>
-<span class="sd">    ...     mode="concentration",</span>
-<span class="sd">    ...     pollutants=[{"name": "TRCA"}],</span>
-<span class="sd">    ...     grids=[grid],</span>
-<span class="sd">    ...     siguverr=1.5,</span>
-<span class="sd">    ...     tluverr=60.0,</span>
-<span class="sd">    ...     zcoruverr=500.0,</span>
-<span class="sd">    ...     horcoruverr=40.0,</span>
-<span class="sd">    ... )</span>
-<span class="sd">    &gt;&gt;&gt; wind_error_refusal(config, lambda: "hysplit.v5.2.3") is None</span>
-<span class="sd">    True</span>
-<span class="sd">    &gt;&gt;&gt; wind_error_refusal(config, lambda: "hysplit.v5.4.2")</span>
-<span class="sd">    'The wind error settings (siguverr, ... on hysplit.v5.4.2: ...'</span>
-<span class="sd">    """</span>
-    <span class="c1"># The wind error settings are set all together or not at all.</span>
-    <span class="k">if</span> <span class="n">params</span><span class="o">.</span><span class="n">mode</span> <span class="o">!=</span> <span class="s2">"concentration"</span> <span class="ow">or</span> <span class="n">params</span><span class="o">.</span><span class="n">siguverr</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">return</span> <span class="kc">None</span>
-    <span class="n">found</span> <span class="o">=</span> <span class="n">version</span><span class="p">()</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">version_at_least</span><span class="p">(</span><span class="n">found</span><span class="p">,</span> <span class="n">WINDERR_NEEDS_IDSP</span><span class="p">):</span>
-        <span class="k">return</span> <span class="kc">None</span>
-    <span class="k">return</span> <span class="p">(</span>
-        <span class="sa">f</span><span class="s2">"The wind error settings (</span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">WIND_ERROR_SETTINGS</span><span class="p">)</span><span class="si">}</span><span class="s2">) do "</span>
-        <span class="sa">f</span><span class="s2">"nothing in the concentration mode on </span><span class="si">{</span><span class="n">found</span><span class="si">}</span><span class="s2">: HYSPLIT 5.3.0 "</span>
-        <span class="s2">"and later apply the wind error only with IDSP=2, which this "</span>
-        <span class="s2">"mode does not set, so the run would go on without it. Remove "</span>
-        <span class="s2">"them, use the particle mode, or run HYSPLIT 5.2.3 or earlier."</span>
-    <span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">hysplit_environment</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>

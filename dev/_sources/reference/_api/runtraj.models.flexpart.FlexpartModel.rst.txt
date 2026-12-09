@@ -33,7 +33,9 @@ Methods
 
    ~FlexpartModel.check_releases
    ~FlexpartModel.columns
+   ~FlexpartModel.data_files
    ~FlexpartModel.release_rows
+   ~FlexpartModel.result_files
    ~FlexpartModel.run
    ~FlexpartModel.sha256
    ~FlexpartModel.version
@@ -45,6 +47,6 @@ Inherited
 ---------
 
 
-From :class:`~.TransportModel`: :py:obj:`~.TransportModel.data_files`, :py:obj:`~.TransportModel.needs_workdir`, :py:obj:`~.TransportModel.result`, :py:obj:`~.TransportModel.result_files`
+From :class:`~.TransportModel`: :py:obj:`~.TransportModel.needs_workdir`, :py:obj:`~.TransportModel.result`
 
 

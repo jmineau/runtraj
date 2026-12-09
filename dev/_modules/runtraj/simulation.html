@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=e7a962a9"></script>
+    <script src="../../_static/documentation_options.js?v=6639b3db"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev3+g25a21de96" />
+  <meta name="docsearch:version" content="0.1.0a10.dev39+g4070f2e24" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -601,17 +601,12 @@
 
 
     <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">particles_path</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span> <span class="o">|</span> <span class="n">UPath</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Path of the particle file in the output directory, or ``None`` before its folder exists."""</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="s2">"particles"</span><span class="p">)</span>
-
-    <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">result_path</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span> <span class="o">|</span> <span class="n">UPath</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Path of the transport model's result in the output directory, or ``None`` before its folder exists.</span>
 
 <span class="sd">        The particle file for a variant that makes particles</span>
-<span class="sd">        (:attr:`particles_path`), the concentration file for one that makes</span>
+<span class="sd">        (``path("particles")``), the concentration file for one that makes</span>
 <span class="sd">        concentration: the type of :attr:`runtraj.variant.Variant.result`.</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">variant</span><span class="o">.</span><span class="n">result</span><span class="p">)</span>
@@ -636,16 +631,11 @@
     <span class="c1"># -- presence and completion -------------------------------------------</span>
 
     <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">has_particles</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Whether the particle file exists."""</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="s2">"particles"</span><span class="p">)</span>
-
-    <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">has_result</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Whether the transport model's result exists, whatever its type.</span>
 
-<span class="sd">        :attr:`has_particles`, for a variant that makes particles.</span>
+<span class="sd">        ``has("particles")``, for a variant that makes particles.</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">variant</span><span class="o">.</span><span class="n">result</span><span class="p">)</span>
 
@@ -736,7 +726,7 @@
 <span class="sd">        ``lon``, ``lat``, ``zagl``, ``flux_sensitivity``, ...), plus ``time`` (UTC)</span>
 <span class="sd">        and ``release_height`` (for column and multipoint releases). Read from the output directory on first</span>
 <span class="sd">        access and kept. Check</span>
-<span class="sd">        :attr:`has_particles` first when the run may not have finished.</span>
+<span class="sd">        ``has("particles")`` first when the run may not have finished.</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>

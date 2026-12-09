@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=e7a962a9"></script>
+    <script src="../../../../_static/documentation_options.js?v=6639b3db"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev3+g25a21de96" />
+  <meta name="docsearch:version" content="0.1.0a10.dev39+g4070f2e24" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -528,6 +528,14 @@
 <span class="c1">#: and ``surface_layer_time`` (HYSPLIT's ``samt``).</span>
 <span class="n">MINUTE_COLUMNS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"age"</span><span class="p">,</span> <span class="s2">"surface_layer_time"</span><span class="p">)</span>
 
+<span class="c1">#: The number HYSPLIT writes in a column where the met files have no value,</span>
+<span class="c1">#: which :func:`read_particle_dat` reads as ``NaN``, as FLEXPART's reader does.</span>
+<span class="n">NO_DATA</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"total_cloud_cover"</span><span class="p">:</span> <span class="o">-</span><span class="mf">99.0</span><span class="p">,</span>
+    <span class="s2">"low_cloud_cover"</span><span class="p">:</span> <span class="o">-</span><span class="mf">99.0</span><span class="p">,</span>
+    <span class="s2">"convection_limit_height"</span><span class="p">:</span> <span class="o">-</span><span class="mf">999.0</span><span class="p">,</span>
+<span class="p">}</span>
+
 
 <div class="viewcode-block" id="read_particle_dat">
 <a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.read_particle_dat.html#runtraj.models.hysplit.read_particle_dat">[docs]</a>
@@ -539,7 +547,8 @@
 <span class="sd">    particle table's ``particle`` and ``pres`` its ``pressure``</span>
 <span class="sd">    (:data:`~runtraj.models.hysplit.config.PARTICLE_COLUMNS`). HYSPLIT writes ``time`` and ``samt`` in</span>
 <span class="sd">    minutes; they are read as seconds (``MINUTE_COLUMNS``), the particle</span>
-<span class="sd">    table's one time unit.</span>
+<span class="sd">    table's one time unit. The no-data value HYSPLIT writes where the met</span>
+<span class="sd">    files have none (``NO_DATA``) is read as ``NaN``.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -583,6 +592,9 @@
             <span class="sa">f</span><span class="s2">"from varsiwant=</span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">columns</span><span class="p">)</span><span class="si">!r}</span><span class="s2">."</span>
         <span class="p">)</span>
     <span class="n">particles</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">(</span><span class="n">names</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">NO_DATA</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">particles</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+            <span class="n">particles</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">particles</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">mask</span><span class="p">(</span><span class="n">particles</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">==</span> <span class="n">value</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">MINUTE_COLUMNS</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">particles</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
             <span class="n">particles</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">*=</span> <span class="mf">60.0</span>

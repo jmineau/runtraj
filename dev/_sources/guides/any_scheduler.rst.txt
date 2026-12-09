@@ -152,6 +152,12 @@ write yourself looks like this. An indexed Job gives each pod its index in
            - name: scratch
              emptyDir: {}
 
+Every pod needs runtraj and the same ``hycs_std`` in its image
+(:doc:`../getting_started/installation`); the project folder, the met and
+the output directory on volumes all the pods mount, or the output on an
+object store (``runtraj run --output s3://bucket/...``, with the pods given
+its credentials); and ``RUNTRAJ_COMPUTE_ROOT`` set to a folder on fast
+local disk, such as the ``emptyDir`` here, where each run gets its workdir.
 The met ``directory`` in ``config.yaml`` must be the path inside the
 container (``/met`` here). ``completions`` and the ``N`` in ``--task`` must
 match. ``--cpus 4`` runs four releases at once in each pod. ``exec`` makes

@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=e7a962a9"></script>
+    <script src="../../../_static/documentation_options.js?v=6639b3db"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev3+g25a21de96" />
+  <meta name="docsearch:version" content="0.1.0a10.dev39+g4070f2e24" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -514,10 +514,14 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; config = SlurmConfig(</span>
 <span class="sd">    ...     time="02:00:00",</span>
-<span class="sd">    ...     fetch={"partition": "notchpeak-dtn", "account": "dtn", "time": "12:00:00"},</span>
+<span class="sd">    ...     fetch={</span>
+<span class="sd">    ...         "partition": "my-dtn-partition",</span>
+<span class="sd">    ...         "account": "my-dtn-account",</span>
+<span class="sd">    ...         "time": "12:00:00",</span>
+<span class="sd">    ...     },</span>
 <span class="sd">    ... )</span>
 <span class="sd">    &gt;&gt;&gt; config.fetch.partition</span>
-<span class="sd">    'notchpeak-dtn'</span>
+<span class="sd">    'my-dtn-partition'</span>
 <span class="sd">    """</span>
 
     <span class="n">model_config</span> <span class="o">=</span> <span class="n">ConfigDict</span><span class="p">(</span><span class="n">extra</span><span class="o">=</span><span class="s2">"forbid"</span><span class="p">,</span> <span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -678,7 +682,7 @@
 
 <span class="sd">    The releases are split among ``n_tasks`` array tasks, at most</span>
 <span class="sd">    ``n_workers`` of them running at once, and each task runs ``cpus`` of</span>
-<span class="sd">    them at once. Unset, ``n_tasks`` is :data:`~runtraj.execution.config.TASKS_PER_WORKER` per worker,</span>
+<span class="sd">    them at once. Unset, ``n_tasks`` is ``TASKS_PER_WORKER`` per worker,</span>
 <span class="sd">    so that a worker whose tasks run fast takes on more of them and one slow</span>
 <span class="sd">    task does not hold up the run. Any key that is not a setting below is an</span>
 <span class="sd">    ``sbatch`` option by its name, such as ``exclude: node1`` or</span>
@@ -1478,7 +1482,6 @@
     <span class="s2">"LocalConfig"</span><span class="p">,</span>
     <span class="s2">"PbsConfig"</span><span class="p">,</span>
     <span class="s2">"SlurmConfig"</span><span class="p">,</span>
-    <span class="s2">"TASKS_PER_WORKER"</span><span class="p">,</span>
     <span class="s2">"Volume"</span><span class="p">,</span>
     <span class="s2">"check_url"</span><span class="p">,</span>
     <span class="s2">"slurm_minutes"</span><span class="p">,</span>

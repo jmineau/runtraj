@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=e7a962a9"></script>
+    <script src="../../_static/documentation_options.js?v=6639b3db"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev3+g25a21de96" />
+  <meta name="docsearch:version" content="0.1.0a10.dev39+g4070f2e24" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -469,8 +469,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">Iterator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">Iterator</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">cached_property</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Self</span>
@@ -479,7 +478,14 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pyarrow</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pa</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj._paths</span><span class="w"> </span><span class="kn">import</span> <span class="n">absolute</span><span class="p">,</span> <span class="n">atomic_path</span><span class="p">,</span> <span class="n">location</span><span class="p">,</span> <span class="n">write_parquet</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj._paths</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">TABLE_NAME</span><span class="p">,</span>
+    <span class="n">absolute</span><span class="p">,</span>
+    <span class="n">atomic_path</span><span class="p">,</span>
+    <span class="n">location</span><span class="p">,</span>
+    <span class="n">table_file</span><span class="p">,</span>
+    <span class="n">write_parquet</span><span class="p">,</span>
+<span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.check</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_project</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProjectConfig</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExecutionConfig</span>
@@ -681,7 +687,9 @@
 <span class="sd">            If both *config* and keyword settings are given.</span>
 <span class="sd">        ValueError</span>
 <span class="sd">            If a variant's settings are invalid, or *releases* is given but</span>
-<span class="sd">            holds none (an empty list, or a CSV file with only its header).</span>
+<span class="sd">            holds none (an empty list, or a CSV file with only its header),</span>
+<span class="sd">            or a release has a label named like a column of</span>
+<span class="sd">            :attr:`simulations` or :meth:`status`, a stage's name included.</span>
 <span class="sd">            Nothing is written.</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="n">config</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">settings</span><span class="p">:</span>
@@ -700,6 +708,9 @@
         <span class="c1"># The config checks a variant's own transport settings only when it is</span>
         <span class="c1"># resolved; do it now, so a bad config is never written.</span>
         <span class="n">config</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">directory</span><span class="p">)</span>
+        <span class="bp">cls</span><span class="o">.</span><span class="n">_refuse_reserved_labels</span><span class="p">(</span>
+            <span class="p">(</span><span class="n">k</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">batch</span> <span class="ow">or</span> <span class="p">()</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">r</span><span class="o">.</span><span class="n">attrs</span><span class="p">),</span> <span class="n">config</span><span class="o">.</span><span class="n">stages</span>
+        <span class="p">)</span>
         <span class="k">if</span> <span class="n">config_path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
             <span class="k">raise</span> <span class="ne">FileExistsError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">directory</span><span class="si">}</span><span class="s2"> already has a config.yaml. Open it with "</span>
@@ -905,6 +916,10 @@
 <span class="sd">        then knows only those releases.</span>
 <span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_taken_rows</span> <span class="o">=</span> <span class="n">rows</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_forget_rows</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_forget_rows</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Drop the views built from the rows, which changed."""</span>
         <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"_rows"</span><span class="p">,</span> <span class="s2">"_positions"</span><span class="p">,</span> <span class="s2">"releases"</span><span class="p">,</span> <span class="s2">"_simulations"</span><span class="p">):</span>
             <span class="nb">vars</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
 
@@ -932,12 +947,16 @@
 <span class="sd">        ------</span>
 <span class="sd">        ValueError</span>
 <span class="sd">            If a new release has the id of a different release, since an</span>
-<span class="sd">            id names a release's result files.</span>
+<span class="sd">            id names a release's result files, or has a label named like a</span>
+<span class="sd">            column of :attr:`simulations` or :meth:`status`, including a</span>
+<span class="sd">            stage's name.</span>
 <span class="sd">        """</span>
         <span class="n">batch</span> <span class="o">=</span> <span class="n">_as_releases</span><span class="p">(</span><span class="n">releases</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_refuse_reserved_labels</span><span class="p">(</span><span class="n">k</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">batch</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">r</span><span class="o">.</span><span class="n">attrs</span><span class="p">)</span>
-        <span class="n">known</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">release</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">id</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">batch</span> <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">id</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_positions</span><span class="p">]</span>
-        <span class="n">check_distinct_ids</span><span class="p">([</span><span class="o">*</span><span class="n">known</span><span class="p">,</span> <span class="o">*</span><span class="n">batch</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_refuse_reserved_labels</span><span class="p">(</span>
+            <span class="p">(</span><span class="n">k</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">batch</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">r</span><span class="o">.</span><span class="n">attrs</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">stages</span>
+        <span class="p">)</span>
+        <span class="n">known</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_releases</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">id</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">batch</span> <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">id</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_positions</span><span class="p">)</span>
+        <span class="n">check_distinct_ids</span><span class="p">([</span><span class="o">*</span><span class="n">known</span><span class="o">.</span><span class="n">values</span><span class="p">(),</span> <span class="o">*</span><span class="n">batch</span><span class="p">])</span>
         <span class="n">new</span> <span class="o">=</span> <span class="nb">list</span><span class="p">({</span><span class="n">r</span><span class="o">.</span><span class="n">id</span><span class="p">:</span> <span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">batch</span> <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">id</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_positions</span><span class="p">}</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
         <span class="k">if</span> <span class="n">new</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">directory</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -951,9 +970,7 @@
             <span class="c1"># several projects stays shared (the project is always local).</span>
             <span class="k">with</span> <span class="n">atomic_path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">releases_path</span><span class="o">.</span><span class="n">resolve</span><span class="p">())</span> <span class="k">as</span> <span class="n">tmp</span><span class="p">:</span>
                 <span class="n">tmp</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
-            <span class="c1"># These were read from the file that just changed.</span>
-            <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"_rows"</span><span class="p">,</span> <span class="s2">"_positions"</span><span class="p">,</span> <span class="s2">"releases"</span><span class="p">,</span> <span class="s2">"_simulations"</span><span class="p">):</span>
-                <span class="nb">vars</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_forget_rows</span><span class="p">()</span>
         <span class="k">return</span> <span class="p">[</span><span class="n">r</span><span class="o">.</span><span class="n">id</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">new</span><span class="p">]</span></div>
 
 
@@ -961,11 +978,11 @@
 <a class="viewcode-back" href="../../reference/_api/runtraj.Project.table_path.html#runtraj.Project.table_path">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">table_path</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Return where the project's table *name* is kept: ``tables/&lt;name&gt;.parquet``."""</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[A-Za-z0-9_-]+"</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">TABLE_NAME</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"A table name is letters, digits, '_', and '-'; got </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">."</span>
             <span class="p">)</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">directory</span> <span class="o">/</span> <span class="s2">"tables"</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.parquet"</span></div>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">directory</span> <span class="o">/</span> <span class="n">table_file</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Project.add_table">
@@ -1166,7 +1183,8 @@
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
 <span class="sd">        ValueError</span>
-<span class="sd">            If the table lacks the ``release`` or ``variant`` column.</span>
+<span class="sd">            If the table lacks the ``release`` or ``variant`` column, or</span>
+<span class="sd">            names a release the project does not have.</span>
 <span class="sd">        KeyError</span>
 <span class="sd">            If it names a variant the project does not have.</span>
 <span class="sd">        """</span>
@@ -1196,6 +1214,12 @@
         <span class="k">if</span> <span class="n">unknown</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"No variant </span><span class="si">{</span><span class="n">unknown</span><span class="si">}</span><span class="s2">; the variants are </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">variants</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span>
+            <span class="p">)</span>
+        <span class="n">unknown</span> <span class="o">=</span> <span class="n">frame</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="o">~</span><span class="n">frame</span><span class="p">[</span><span class="s2">"release"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_positions</span><span class="p">),</span> <span class="s2">"release"</span><span class="p">]</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">unknown</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">unknown</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span><span class="si">}</span><span class="s2"> release ids are not in this project, such "</span>
+                <span class="sa">f</span><span class="s2">"as </span><span class="si">{</span><span class="n">unknown</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">()</span><span class="o">.</span><span class="n">tolist</span><span class="p">()[:</span><span class="mi">3</span><span class="p">]</span><span class="si">}</span><span class="s2">."</span>
             <span class="p">)</span>
         <span class="k">if</span> <span class="s2">"realization"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">frame</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
             <span class="c1"># Every realization of an ensemble, and the rest of each row.</span>
@@ -1251,7 +1275,8 @@
 <span class="sd">            The simulations: rows of :attr:`simulations`, any table with</span>
 <span class="sd">            ``release`` and ``variant`` columns (pandas, polars, pyarrow),</span>
 <span class="sd">            or a boolean mask over :attr:`simulations`. All of them by</span>
-<span class="sd">            default.</span>
+<span class="sd">            default. A release id or variant the project does not have is an</span>
+<span class="sd">            error, so a typo is not read as a simulation that has not run.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -1450,21 +1475,42 @@
             <span class="k">if</span> <span class="n">with_time</span> <span class="ow">and</span> <span class="s2">"age"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">stored</span><span class="p">:</span>
                 <span class="n">stored</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"age"</span><span class="p">)</span>
         <span class="n">frame</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_of_type</span><span class="p">(</span><span class="s2">"particles"</span><span class="p">,</span> <span class="n">sel</span><span class="p">)</span>
-        <span class="n">parts</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">rows</span> <span class="ow">in</span> <span class="n">_groups</span><span class="p">(</span><span class="n">frame</span><span class="p">):</span>
-            <span class="n">variant</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">variants</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
-            <span class="n">present</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">present</span><span class="p">(</span><span class="s2">"particles"</span><span class="p">,</span> <span class="n">variant</span><span class="p">,</span> <span class="n">rows</span><span class="p">[</span><span class="s2">"release"</span><span class="p">],</span> <span class="n">k</span><span class="p">)</span>
-            <span class="c1"># In selection order: a set would follow each process's string hashing.</span>
-            <span class="n">releases</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="s2">"release"</span><span class="p">])</span> <span class="k">if</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">present</span><span class="p">]</span>
-            <span class="n">table</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="s2">"particles"</span><span class="p">,</span> <span class="n">variant</span><span class="p">,</span> <span class="n">releases</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">stored</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">table</span><span class="o">.</span><span class="n">num_rows</span><span class="p">:</span>
-                <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_tagged</span><span class="p">(</span><span class="n">particles_from_table</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">with_time</span><span class="p">),</span> <span class="n">name</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">parts</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">(</span><span class="n">first</span><span class="p">))</span>
-        <span class="n">particles</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">particles</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_results</span><span class="p">(</span>
+            <span class="s2">"particles"</span><span class="p">,</span> <span class="n">frame</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">t</span><span class="p">:</span> <span class="n">particles_from_table</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">with_time</span><span class="p">),</span> <span class="n">stored</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">particles</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">particles</span>
         <span class="n">rest</span> <span class="o">=</span> <span class="n">particles</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">columns</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">columns</span>
         <span class="k">return</span> <span class="n">particles</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="n">first</span> <span class="o">+</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">rest</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">first</span><span class="p">]]</span></div>
 
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_read_results</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">frame</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+        <span class="n">read</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">pa</span><span class="o">.</span><span class="n">Table</span><span class="p">],</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">],</span>
+        <span class="n">columns</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the results of type *kind* of the simulations in *frame*, one table.</span>
+
+<span class="sd">        Each variant (and realization) that has files is read in one pass with</span>
+<span class="sd">        *read*, tagged with its name, and the tables are concatenated in the</span>
+<span class="sd">        order of *frame*. Empty, with the ``release``, ``variant`` and</span>
+<span class="sd">        ``realization`` columns, when no simulation has a file.</span>
+<span class="sd">        """</span>
+        <span class="n">parts</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">rows</span> <span class="ow">in</span> <span class="n">_groups</span><span class="p">(</span><span class="n">frame</span><span class="p">):</span>
+            <span class="n">variant</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">variants</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+            <span class="n">present</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">present</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="n">variant</span><span class="p">,</span> <span class="n">rows</span><span class="p">[</span><span class="s2">"release"</span><span class="p">],</span> <span class="n">k</span><span class="p">)</span>
+            <span class="c1"># In selection order: a set would follow each process's string hashing.</span>
+            <span class="n">releases</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="s2">"release"</span><span class="p">])</span> <span class="k">if</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">present</span><span class="p">]</span>
+            <span class="n">table</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="n">variant</span><span class="p">,</span> <span class="n">releases</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">columns</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">table</span><span class="o">.</span><span class="n">num_rows</span><span class="p">:</span>
+                <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_tagged</span><span class="p">(</span><span class="n">read</span><span class="p">(</span><span class="n">table</span><span class="p">),</span> <span class="n">name</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">parts</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">([</span><span class="s2">"release"</span><span class="p">,</span> <span class="s2">"variant"</span><span class="p">,</span> <span class="s2">"realization"</span><span class="p">]))</span>
+        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_of_type</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">sel</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -1596,18 +1642,9 @@
         <span class="n">first</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"release"</span><span class="p">,</span> <span class="s2">"variant"</span><span class="p">,</span> <span class="s2">"realization"</span><span class="p">]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_require_type</span><span class="p">(</span><span class="s2">"trajectories"</span><span class="p">,</span> <span class="s2">"trajectory"</span><span class="p">)</span>
         <span class="n">frame</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_of_type</span><span class="p">(</span><span class="s2">"trajectories"</span><span class="p">,</span> <span class="n">sel</span><span class="p">)</span>
-        <span class="n">parts</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">rows</span> <span class="ow">in</span> <span class="n">_groups</span><span class="p">(</span><span class="n">frame</span><span class="p">):</span>
-            <span class="n">variant</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">variants</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
-            <span class="n">present</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">present</span><span class="p">(</span><span class="s2">"trajectories"</span><span class="p">,</span> <span class="n">variant</span><span class="p">,</span> <span class="n">rows</span><span class="p">[</span><span class="s2">"release"</span><span class="p">],</span> <span class="n">k</span><span class="p">)</span>
-            <span class="c1"># In selection order: a set would follow each process's string hashing.</span>
-            <span class="n">releases</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="s2">"release"</span><span class="p">])</span> <span class="k">if</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">present</span><span class="p">]</span>
-            <span class="n">table</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="s2">"trajectories"</span><span class="p">,</span> <span class="n">variant</span><span class="p">,</span> <span class="n">releases</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">table</span><span class="o">.</span><span class="n">num_rows</span><span class="p">:</span>
-                <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_tagged</span><span class="p">(</span><span class="n">trajectories_from_table</span><span class="p">(</span><span class="n">table</span><span class="p">),</span> <span class="n">name</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">parts</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">(</span><span class="n">first</span><span class="p">))</span>
-        <span class="n">found</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_results</span><span class="p">(</span><span class="s2">"trajectories"</span><span class="p">,</span> <span class="n">frame</span><span class="p">,</span> <span class="n">trajectories_from_table</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">found</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">found</span>
         <span class="k">return</span> <span class="n">found</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="n">first</span> <span class="o">+</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">found</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">first</span><span class="p">]]</span></div>
 
 
@@ -1632,6 +1669,8 @@
 <span class="sd">          HYSPLIT build older than the one that added them ignores</span>
 <span class="sd">          (``setting_refused``);</span>
 <span class="sd">        - the met's ``directory`` exists and holds a met file (``met_directory``);</span>
+<span class="sd">        - a FLEXPART met's files are ERA5, the one product it runs on here</span>
+<span class="sd">          (``met_source``);</span>
 <span class="sd">        - every met file each release's run needs is there, naming the</span>
 <span class="sd">          hours (``met_files``), and a run needs at most the 128 files</span>
 <span class="sd">          HYSPLIT reads (``met_count``);</span>
@@ -1640,7 +1679,7 @@
 <span class="sd">          (``met_cut``);</span>
 <span class="sd">        - each release is inside the grid of the met files its run starts</span>
 <span class="sd">          in, when the crop is off (``met_domain``), or inside the met's</span>
-<span class="sd">          crop box, ``subgrid_bounds``, when it is on (``met_crop``);</span>
+<span class="sd">          crop box, ``subgrid_bounds``, when it is set (``met_crop``);</span>
 <span class="sd">        - no two mets of one transport model record the same settings,</span>
 <span class="sd">          which a run refuses too: give each a ``label`` (``met_label``);</span>
 <span class="sd">        - the transport model writes ``terrain_height``</span>

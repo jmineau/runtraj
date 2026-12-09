@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>runtraj.check.check_project &#8212; runtraj dev</title>
+    <title>runtraj.models.hysplit.build.hysplit_version &#8212; runtraj dev</title>
   
   
   
@@ -42,13 +42,13 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=e7a962a9"></script>
+    <script src="../../_static/documentation_options.js?v=6639b3db"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/_api/runtraj.check.check_project';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/_api/runtraj.models.hysplit.build.hysplit_version';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
@@ -60,13 +60,13 @@
     <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="runtraj.check.CHECK_COLUMNS" href="runtraj.check.CHECK_COLUMNS.html" />
-    <link rel="prev" title="runtraj.Project.trajectories" href="runtraj.Project.trajectories.html" />
+    <link rel="next" title="runtraj.models.hysplit.write_inputs" href="runtraj.models.hysplit.write_inputs.html" />
+    <link rel="prev" title="runtraj.models.hysplit.data_tables" href="runtraj.models.hysplit.data_tables.html" />
   
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev3+g25a21de96" />
+  <meta name="docsearch:version" content="0.1.0a10.dev39+g4070f2e24" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -75,7 +75,7 @@
   
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="runtraj">
-  <meta property="og:title" content="runtraj.check.check_project">
+  <meta property="og:title" content="runtraj.models.hysplit.build.hysplit_version">
   <meta property="og:description" content="Run particle dispersion models at scale.">
   <meta property="og:image" content="https://raw.githubusercontent.com/jmineau/runtraj/main/docs/_static/social-preview.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -411,7 +411,7 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 current active has-children"><a class="reference internal" href="../core.html">Core Objects</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../core.html">Core Objects</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.run_trajectories.html">runtraj.run_trajectories</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="runtraj.Project.html">runtraj.Project</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.Project.config.html">runtraj.Project.config</a></li>
@@ -441,11 +441,6 @@
 <li class="toctree-l3"><a class="reference internal" href="runtraj.Project.trajectories.html">runtraj.Project.trajectories</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">runtraj.check.check_project</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.check.CHECK_COLUMNS.html">runtraj.check.CHECK_COLUMNS</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.fetch.fetch_project.html">runtraj.fetch.fetch_project</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.fetch.FETCH_COLUMNS.html">runtraj.fetch.FETCH_COLUMNS</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.fetch.downloads.html">runtraj.fetch.downloads</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="runtraj.output.Output.html">runtraj.output.Output</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.output.Output.clear_failure.html">runtraj.output.Output.clear_failure</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.output.Output.failure.html">runtraj.output.Output.failure</a></li>
@@ -507,7 +502,6 @@
 <li class="toctree-l2 has-children"><a class="reference internal" href="runtraj.Simulation.html">runtraj.Simulation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.Simulation.concentration.html">runtraj.Simulation.concentration</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.Simulation.failure.html">runtraj.Simulation.failure</a></li>
-<li class="toctree-l3"><a class="reference internal" href="runtraj.Simulation.has_particles.html">runtraj.Simulation.has_particles</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.Simulation.has_result.html">runtraj.Simulation.has_result</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.Simulation.id.html">runtraj.Simulation.id</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.Simulation.is_complete.html">runtraj.Simulation.is_complete</a></li>
@@ -515,7 +509,6 @@
 <li class="toctree-l3"><a class="reference internal" href="runtraj.Simulation.log.html">runtraj.Simulation.log</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.Simulation.log_path.html">runtraj.Simulation.log_path</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.Simulation.particles.html">runtraj.Simulation.particles</a></li>
-<li class="toctree-l3"><a class="reference internal" href="runtraj.Simulation.particles_path.html">runtraj.Simulation.particles_path</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.Simulation.result.html">runtraj.Simulation.result</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.Simulation.result_path.html">runtraj.Simulation.result_path</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.Simulation.trajectories.html">runtraj.Simulation.trajectories</a></li>
@@ -582,7 +575,6 @@
 <li class="toctree-l2"><a class="reference internal" href="runtraj.results.ResultType.html">runtraj.results.ResultType</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.results.result_type.html">runtraj.results.result_type</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.results.model_result.html">runtraj.results.model_result</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.results.write_result.html">runtraj.results.write_result</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.concentration.CONCENTRATION_DIMS.html">runtraj.concentration.CONCENTRATION_DIMS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.concentration.SPLIT_DIMS.html">runtraj.concentration.SPLIT_DIMS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.concentration.check_concentration.html">runtraj.concentration.check_concentration</a></li>
@@ -713,7 +705,7 @@
 <li class="toctree-l2 has-children"><a class="reference internal" href="runtraj.models.hysplit.Met.html">runtraj.models.hysplit.Met</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.Met.catalog.html">runtraj.models.hysplit.Met.catalog</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.Met.crop_dir.html">runtraj.models.hysplit.Met.crop_dir</a></li>
-<li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.Met.check.html">runtraj.models.hysplit.Met.check</a></li>
+<li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.Met.check_files.html">runtraj.models.hysplit.Met.check_files</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.Met.check_releases.html">runtraj.models.hysplit.Met.check_releases</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.Met.fetch.html">runtraj.models.hysplit.Met.fetch</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.Met.files_for.html">runtraj.models.hysplit.Met.files_for</a></li>
@@ -735,9 +727,6 @@
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.submit.html">runtraj.execution.submit</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.pending.html">runtraj.execution.pending</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.task_share.html">runtraj.execution.task_share</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.runner.run_here.html">runtraj.execution.runner.run_here</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.runner.NOTHING_TO_SUBMIT.html">runtraj.execution.runner.NOTHING_TO_SUBMIT</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.config.TASKS_PER_WORKER.html">runtraj.execution.config.TASKS_PER_WORKER</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.runner.resolve_compute_root.html">runtraj.execution.runner.resolve_compute_root</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.worker.run_result.html">runtraj.execution.worker.run_result</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.worker.run_stage.html">runtraj.execution.worker.run_stage</a></li>
@@ -778,6 +767,8 @@
 <li class="toctree-l3"><a class="reference internal" href="runtraj.execution.kubernetes.KubernetesBackend.submit.html">runtraj.execution.kubernetes.KubernetesBackend.submit</a></li>
 </ul>
 </details></li>
+<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.arrays.write_submission.html">runtraj.execution.arrays.write_submission</a></li>
+<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.arrays.array_size.html">runtraj.execution.arrays.array_size</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.slurm.job_script.html">runtraj.execution.slurm.job_script</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.slurm.fetch_script.html">runtraj.execution.slurm.fetch_script</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.slurm.wait.html">runtraj.execution.slurm.wait</a></li>
@@ -792,12 +783,6 @@
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.pbs.wait.html">runtraj.execution.pbs.wait</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.pbs.max_array_size.html">runtraj.execution.pbs.max_array_size</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.pbs.PBS_MAX_ARRAY_SIZE.html">runtraj.execution.pbs.PBS_MAX_ARRAY_SIZE</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.arrays.write_submission.html">runtraj.execution.arrays.write_submission</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.arrays.array_size.html">runtraj.execution.arrays.array_size</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.arrays.submission_folder.html">runtraj.execution.arrays.submission_folder</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.arrays.task_command.html">runtraj.execution.arrays.task_command</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.arrays.status_after_job.html">runtraj.execution.arrays.status_after_job</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.arrays.RELIST_SECONDS.html">runtraj.execution.arrays.RELIST_SECONDS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.kubernetes.job_manifest.html">runtraj.execution.kubernetes.job_manifest</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.kubernetes.submit_job.html">runtraj.execution.kubernetes.submit_job</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.kubernetes.project_jobs.html">runtraj.execution.kubernetes.project_jobs</a></li>
@@ -808,23 +793,14 @@
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.inputs.copy_inputs.html">runtraj.execution.inputs.copy_inputs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.inputs.check_output_outside_copy.html">runtraj.execution.inputs.check_output_outside_copy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.inputs.hash_inputs.html">runtraj.execution.inputs.hash_inputs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.kubernetes.pod_args.html">runtraj.execution.kubernetes.pod_args</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.kubernetes.project_key.html">runtraj.execution.kubernetes.project_key</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.kubernetes.label_value.html">runtraj.execution.kubernetes.label_value</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.kubernetes.pull_policy.html">runtraj.execution.kubernetes.pull_policy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.kubernetes.count_indexes.html">runtraj.execution.kubernetes.count_indexes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.kubernetes.kubectl_apply.html">runtraj.execution.kubernetes.kubectl_apply</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.kubernetes.kubectl_create.html">runtraj.execution.kubernetes.kubectl_create</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.kubernetes.PROJECT_LABEL.html">runtraj.execution.kubernetes.PROJECT_LABEL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.kubernetes.PROJECT_ANNOTATION.html">runtraj.execution.kubernetes.PROJECT_ANNOTATION</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.kubernetes.RETRIES.html">runtraj.execution.kubernetes.RETRIES</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.kubernetes.KEEP_FINISHED.html">runtraj.execution.kubernetes.KEEP_FINISHED</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.kubernetes.FS_GROUP.html">runtraj.execution.kubernetes.FS_GROUP</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.config.SCRATCH.html">runtraj.execution.config.SCRATCH</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.kubernetes.SCRATCH_SIZE.html">runtraj.execution.kubernetes.SCRATCH_SIZE</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.config.check_url.html">runtraj.execution.config.check_url</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.runner.FETCH_LOCK.html">runtraj.execution.runner.FETCH_LOCK</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.inputs.has_file.html">runtraj.execution.inputs.has_file</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.inputs.INPUT_FILES.html">runtraj.execution.inputs.INPUT_FILES</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.inputs.RELEASES.html">runtraj.execution.inputs.RELEASES</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.inputs.SITES.html">runtraj.execution.inputs.SITES</a></li>
@@ -832,7 +808,6 @@
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.kubernetes.schedule_job.html">runtraj.execution.kubernetes.schedule_job</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.kubernetes.cron_job_manifest.html">runtraj.execution.kubernetes.cron_job_manifest</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.kubernetes.cron_job_name.html">runtraj.execution.kubernetes.cron_job_name</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.kubernetes.tick_args.html">runtraj.execution.kubernetes.tick_args</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.kubernetes.SCHEDULE.html">runtraj.execution.kubernetes.SCHEDULE</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.kubernetes.TICK_DEADLINE.html">runtraj.execution.kubernetes.TICK_DEADLINE</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.schedule.add_due_releases.html">runtraj.execution.schedule.add_due_releases</a></li>
@@ -934,7 +909,7 @@
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.backends.not_waited.html">runtraj.execution.backends.not_waited</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../hysplit.html">HYSPLIT Integration</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../hysplit.html">HYSPLIT Integration</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2 has-children"><a class="reference internal" href="runtraj.models.hysplit.HysplitConfig.html">runtraj.models.hysplit.HysplitConfig</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.HysplitConfig.UNRECORDED.html">runtraj.models.hysplit.HysplitConfig.UNRECORDED</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.HysplitConfig.hourly_ziscale.html">runtraj.models.hysplit.HysplitConfig.hourly_ziscale</a></li>
@@ -964,10 +939,9 @@
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.config.WIND_ERROR_SETTINGS.html">runtraj.models.hysplit.config.WIND_ERROR_SETTINGS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.config.ZI_ERROR_SETTINGS.html">runtraj.models.hysplit.config.ZI_ERROR_SETTINGS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.config.MAX_ZISCALE_HOURS.html">runtraj.models.hysplit.config.MAX_ZISCALE_HOURS</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.find_hycs_std.html">runtraj.models.hysplit.find_hycs_std</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.find_program.html">runtraj.models.hysplit.find_program</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.data_tables.html">runtraj.models.hysplit.data_tables</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.model.hysplit_version.html">runtraj.models.hysplit.model.hysplit_version</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">runtraj.models.hysplit.build.hysplit_version</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.write_inputs.html">runtraj.models.hysplit.write_inputs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.run_hycs_std.html">runtraj.models.hysplit.run_hycs_std</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.hysplit.run_hyts_std.html">runtraj.models.hysplit.run_hyts_std</a></li>
@@ -1009,7 +983,9 @@
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.flexpart.FlexpartModel.name.html">runtraj.models.flexpart.FlexpartModel.name</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.flexpart.FlexpartModel.check_releases.html">runtraj.models.flexpart.FlexpartModel.check_releases</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.flexpart.FlexpartModel.columns.html">runtraj.models.flexpart.FlexpartModel.columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="runtraj.models.flexpart.FlexpartModel.data_files.html">runtraj.models.flexpart.FlexpartModel.data_files</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.flexpart.FlexpartModel.release_rows.html">runtraj.models.flexpart.FlexpartModel.release_rows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="runtraj.models.flexpart.FlexpartModel.result_files.html">runtraj.models.flexpart.FlexpartModel.result_files</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.flexpart.FlexpartModel.run.html">runtraj.models.flexpart.FlexpartModel.run</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.flexpart.FlexpartModel.sha256.html">runtraj.models.flexpart.FlexpartModel.sha256</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.flexpart.FlexpartModel.version.html">runtraj.models.flexpart.FlexpartModel.version</a></li>
@@ -1022,6 +998,7 @@
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="runtraj.models.flexpart.FlexpartMetConfig.html">runtraj.models.flexpart.FlexpartMetConfig</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="runtraj.models.flexpart.FlexpartMetConfig.check.html">runtraj.models.flexpart.FlexpartMetConfig.check</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.flexpart.FlexpartMetConfig.model_post_init.html">runtraj.models.flexpart.FlexpartMetConfig.model_post_init</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.flexpart.FlexpartMetConfig.open.html">runtraj.models.flexpart.FlexpartMetConfig.open</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.flexpart.FlexpartMetConfig.settings.html">runtraj.models.flexpart.FlexpartMetConfig.settings</a></li>
@@ -1102,9 +1079,9 @@
     <li class="breadcrumb-item"><a href="../index.html" class="nav-link">API Reference</a></li>
     
     
-    <li class="breadcrumb-item"><a href="../core.html" class="nav-link">Core Objects</a></li>
+    <li class="breadcrumb-item"><a href="../hysplit.html" class="nav-link">HYSPLIT Integration</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">runtraj.check.check_project</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">runtraj.models.hysplit.build.hysplit_version</span></li>
   </ul>
 </nav>
 </div>
@@ -1121,25 +1098,38 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="runtraj-check-check-project">
-<h1>runtraj.check.check_project<a class="headerlink" href="#runtraj-check-check-project" title="Link to this heading">#</a></h1>
+  <section id="runtraj-models-hysplit-build-hysplit-version">
+<h1>runtraj.models.hysplit.build.hysplit_version<a class="headerlink" href="#runtraj-models-hysplit-build-hysplit-version" title="Link to this heading">#</a></h1>
 <dl class="py function">
-<dt class="sig sig-object py" id="runtraj.check.check_project">
-<span class="sig-prename descclassname"><span class="pre">runtraj.check.</span></span><span class="sig-name descname"><span class="pre">check_project</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">project</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/runtraj/check.html#check_project"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#runtraj.check.check_project" title="Link to this definition">#</a></dt>
-<dd><p>Return what would stop the simulations of <em>project</em>, one row for each thing found.</p>
-<p>The columns are <code class="docutils literal notranslate"><span class="pre">check</span></code>, <code class="docutils literal notranslate"><span class="pre">variant</span></code>, <code class="docutils literal notranslate"><span class="pre">release</span></code> (<code class="docutils literal notranslate"><span class="pre">NA</span></code> when the
-finding is not about one release), and <code class="docutils literal notranslate"><span class="pre">message</span></code>; the table is empty
-when nothing is found. Variants with the same finding share its row:
-<code class="docutils literal notranslate"><span class="pre">variant</span></code> then lists them, separated by commas.</p>
+<dt class="sig sig-object py" id="runtraj.models.hysplit.build.hysplit_version">
+<span class="sig-prename descclassname"><span class="pre">runtraj.models.hysplit.build.</span></span><span class="sig-name descname"><span class="pre">hysplit_version</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">directory</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">program</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'hycs_std'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/runtraj/models/hysplit/build.html#hysplit_version"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#runtraj.models.hysplit.build.hysplit_version" title="Link to this definition">#</a></dt>
+<dd><p>Return the version the <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code> of <em>directory</em>, or else on <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, prints when it starts.</p>
+<p><em>program</em> names another HYSPLIT program to ask, such as <code class="docutils literal notranslate"><span class="pre">hyts_std</span></code>,
+which prints the same line.</p>
+<p><code class="docutils literal notranslate"><span class="pre">hycs_std</span></code> prints a line such as <code class="docutils literal notranslate"><span class="pre">HYSPLIT</span> <span class="pre">version:</span> <span class="pre">hysplit.v5.1.0</span></code>
+before it reads its input; this returns <code class="docutils literal notranslate"><span class="pre">hysplit.v5.1.0</span></code>. It runs the
+binary for a moment in an empty temporary directory, where it stops for
+want of a <code class="docutils literal notranslate"><span class="pre">CONTROL</span></code> file. The version is recorded with a run’s
+settings, but it is not what tells two builds apart: the SHA-256 of
+<code class="docutils literal notranslate"><span class="pre">hycs_std</span></code> is (<a class="reference internal" href="runtraj.models.hysplit.HysplitModel.sha256.html#runtraj.models.hysplit.HysplitModel.sha256" title="runtraj.models.hysplit.HysplitModel.sha256"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sha256()</span></code></a>). Two builds of one
+release print the same version, and CHPC’s <code class="docutils literal notranslate"><span class="pre">hysplit/5.2.3</span></code> module
+prints <code class="docutils literal notranslate"><span class="pre">hysplit.v5.2.2</span></code>.</p>
 <dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The version, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code> printed none or could
+not be run here.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span></p>
+</dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> or <code class="docutils literal notranslate"><span class="pre">releases.csv</span></code> is invalid.</p>
+<dd class="field-odd"><p><a class="reference internal" href="runtraj.exceptions.ProgramNotFoundError.html#runtraj.exceptions.ProgramNotFoundError" title="runtraj.exceptions.ProgramNotFoundError"><strong>ProgramNotFoundError</strong></a> – If there is no such program (<a class="reference internal" href="runtraj.models.hysplit.find_program.html#runtraj.models.hysplit.find_program" title="runtraj.models.hysplit.find_program"><code class="xref py py-func docutils literal notranslate"><span class="pre">find_program()</span></code></a>).</p>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>project</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="runtraj.Project.html#runtraj.Project" title="runtraj.Project"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Project</span></code></a></span>)</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a></span></p>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>directory</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>)</p></li>
+<li><p><strong>program</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>)</p></li>
+</ul>
 </dd>
 </dl>
 </dd></dl>
@@ -1157,20 +1147,20 @@ when nothing is found. Variants with the same finding share its row:
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="runtraj.Project.trajectories.html"
+       href="runtraj.models.hysplit.data_tables.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">runtraj.Project.trajectories</p>
+        <p class="prev-next-title">runtraj.models.hysplit.data_tables</p>
       </div>
     </a>
     <a class="right-next"
-       href="runtraj.check.CHECK_COLUMNS.html"
+       href="runtraj.models.hysplit.write_inputs.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">runtraj.check.CHECK_COLUMNS</p>
+        <p class="prev-next-title">runtraj.models.hysplit.write_inputs</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1193,14 +1183,14 @@ when nothing is found. Variants with the same finding share its row:
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#runtraj.check.check_project"><code class="docutils literal notranslate"><span class="pre">check_project()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#runtraj.models.hysplit.build.hysplit_version"><code class="docutils literal notranslate"><span class="pre">hysplit_version()</span></code></a></li>
 </ul>
   </nav></div>
 
   <div class="sidebar-secondary-item">
 
   <div class="tocsection sourcelink">
-    <a href="../../_sources/reference/_api/runtraj.check.check_project.rst.txt">
+    <a href="../../_sources/reference/_api/runtraj.models.hysplit.build.hysplit_version.rst.txt">
       <i class="fa-solid fa-file-lines"></i> Show Source
     </a>
   </div>

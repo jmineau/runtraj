@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=e7a962a9"></script>
+    <script src="../../../_static/documentation_options.js?v=6639b3db"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev3+g25a21de96" />
+  <meta name="docsearch:version" content="0.1.0a10.dev39+g4070f2e24" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -473,6 +473,7 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span><span class="p">,</span> <span class="n">ConfigDict</span><span class="p">,</span> <span class="n">Field</span><span class="p">,</span> <span class="n">field_validator</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj._time</span><span class="w"> </span><span class="kn">import</span> <span class="n">naive_utc</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.particles</span><span class="w"> </span><span class="kn">import</span> <span class="n">PARTICLE_SCHEMA</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
@@ -481,11 +482,11 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_time</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Return *value* as a Timestamp, raising for a missing time."""</span>
+<span class="w">    </span><span class="sd">"""Return *value* as a naive UTC Timestamp, raising for a missing time."""</span>
     <span class="n">time</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">):</span>  <span class="c1"># NaT</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Not a time: </span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">time</span>
+    <span class="k">return</span> <span class="n">naive_utc</span><span class="p">(</span><span class="n">time</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="run_window">
@@ -797,7 +798,7 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; meta = runtraj.particles.particles_metadata(</span>
-<span class="sd">        ...     sim.particles_path</span>
+<span class="sd">        ...     sim.path("particles")</span>
 <span class="sd">        ... )  # doctest: +SKIP</span>
 <span class="sd">        &gt;&gt;&gt; met = variant.met_config.open(meta.met_files)  # doctest: +SKIP</span>
 <span class="sd">        &gt;&gt;&gt; runtraj.sampling.sample_met(sim.particles, met)  # doctest: +SKIP</span>
@@ -916,8 +917,8 @@
 <span class="sd">        Return the type of result the model makes with *config*: ``particles`` here.</span>
 
 <span class="sd">        A name in :data:`runtraj.results.RESULT_TYPES`, such as</span>
-<span class="sd">        ``"concentration"``. A variant's stages read particles, so a variant</span>
-<span class="sd">        whose model makes another type has none.</span>
+<span class="sd">        ``"concentration"``. A stage reads one type (``Stage.result``); a</span>
+<span class="sd">        variant of another type refuses it.</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="s2">"particles"</span></div>
 
@@ -993,13 +994,10 @@
 
 <span class="sd">        ``runtraj check`` lists them, and</span>
 <span class="sd">        :func:`run_model` fails them with the reason ``RELEASE_REFUSED``</span>
-<span class="sd">        before the model runs, so :meth:`run` never gets such a release. HYSPLIT refuses a</span>
-<span class="sd">        multipoint release whose points share a horizontal location, which</span>
-<span class="sd">        it would join into a line source, in its trajectory mode with</span>
-<span class="sd">        a ``hyts_std`` before 5.4.0 a release not on the hour, and a setting</span>
-<span class="sd">        its ``hycs_std`` would ignore (HYSPLIT's ``krand`` 10 to 13 before</span>
-<span class="sd">        5.1.0, HYSPLIT's ``dswf`` in ``varsiwant`` before 5.2.0, the wind</span>
-<span class="sd">        error in the concentration mode from 5.3.0).</span>
+<span class="sd">        before the model runs, so :meth:`run` never gets such a release. A</span>
+<span class="sd">        model also lists here a setting its program would ignore or change</span>
+<span class="sd">        without a word, as one row with no release. HYSPLIT's rules are in</span>
+<span class="sd">        :ref:`hysplit-versions`.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>

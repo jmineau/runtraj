@@ -117,10 +117,8 @@ differs and cannot be made again. ``krand`` in
 
 .. note::
 
-   HYSPLIT 5.0.x never seeds the random numbers of a column release or of
-   an ``ichem: 5`` run, so on it those runs differ every time whatever
-   ``seed`` is. Use HYSPLIT 5.1.0 or later to repeat them
-   (:ref:`hysplit-versions`).
+   On HYSPLIT 5.0.x a column release and an ``ichem: 5`` run cannot be
+   repeated, whatever ``seed`` is (:ref:`hysplit-versions`).
 
 What HYSPLIT chooses for you
 ----------------------------
@@ -128,7 +126,8 @@ What HYSPLIT chooses for you
 Every setting you leave out takes a default, and some of them shape the
 particles. These are the ones we would look at before trusting a
 sensitivity result. Unset, the mixing and turbulence choices are HYSPLIT's
-own for its particle output mode (``ICHEM=8``), which runtraj always uses.
+own for its particle output mode (``ICHEM=8``, which runtraj always uses in
+the particle mode).
 
 .. list-table::
    :header-rows: 1

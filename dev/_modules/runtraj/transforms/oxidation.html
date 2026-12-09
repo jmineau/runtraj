@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=e7a962a9"></script>
+    <script src="../../../_static/documentation_options.js?v=6639b3db"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev3+g25a21de96" />
+  <meta name="docsearch:version" content="0.1.0a10.dev39+g4070f2e24" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -468,8 +468,8 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span><span class="p">,</span> <span class="n">ConfigDict</span><span class="p">,</span> <span class="n">Field</span><span class="p">,</span> <span class="n">field_validator</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj._time</span><span class="w"> </span><span class="kn">import</span> <span class="n">naive_utc</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.sampling</span><span class="w"> </span><span class="kn">import</span> <span class="n">sample_field</span><span class="p">,</span> <span class="n">vertical_dim</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.sampling.field</span><span class="w"> </span><span class="kn">import</span> <span class="n">_utc</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.transforms._common</span><span class="w"> </span><span class="kn">import</span> <span class="n">weigh</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.transforms.lifetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">survival</span>
 
@@ -537,7 +537,7 @@
     <span class="n">index</span> <span class="o">=</span> <span class="n">field</span><span class="o">.</span><span class="n">indexes</span><span class="p">[</span><span class="s2">"time"</span><span class="p">]</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">index</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
         <span class="k">return</span>
-    <span class="n">stamps</span> <span class="o">=</span> <span class="n">_utc</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">times</span><span class="p">)))</span>
+    <span class="n">stamps</span> <span class="o">=</span> <span class="n">naive_utc</span><span class="p">(</span><span class="n">times</span><span class="p">)</span>
     <span class="n">ordered</span> <span class="o">=</span> <span class="n">index</span><span class="o">.</span><span class="n">sort_values</span><span class="p">()</span>
     <span class="n">first</span><span class="p">,</span> <span class="n">last</span> <span class="o">=</span> <span class="n">ordered</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">ordered</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
     <span class="n">outside</span> <span class="o">=</span> <span class="p">(</span><span class="n">stamps</span> <span class="o">&lt;</span> <span class="n">first</span> <span class="o">-</span> <span class="p">(</span><span class="n">ordered</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">first</span><span class="p">))</span> <span class="o">|</span> <span class="p">(</span>
@@ -612,11 +612,17 @@
 <span class="sd">    The temperature is the particles' ``temperature`` column when they have it.</span>
 <span class="sd">    Otherwise it is :math:`p / (\rho R_d)` from ``pressure`` and ``density``, which</span>
 <span class="sd">    are in HYSPLIT's default ``varsiwant``, so particles already run need no</span>
-<span class="sd">    rerun. That is the virtual temperature, above the temperature by about</span>
-<span class="sd">    :math:`0.6 \, q T` in moist air. On a HYSPLIT run from Salt Lake City</span>
-<span class="sd">    in January (HRRR, 72,000 rows) it was 0.5 to 0.9 K above HYSPLIT's</span>
-<span class="sd">    ``temperature`` (5th to 95th percentile), about 2 % in a rate with</span>
-<span class="sd">    ``e_over_r`` of 1775 K. Add ``temz`` to HYSPLIT's ``varsiwant`` when that matters.</span>
+<span class="sd">    rerun. From HYSPLIT 5.3.0 ``density`` is the density of the moist air, so</span>
+<span class="sd">    this is the virtual temperature, above the air temperature by about</span>
+<span class="sd">    :math:`0.6 \, q T`, and the same as ``temz`` (the ``temperature``</span>
+<span class="sd">    column): adding ``temz`` to HYSPLIT's ``varsiwant`` changes nothing.</span>
+<span class="sd">    Before 5.3.0 ``density`` is the density of the dry air alone,</span>
+<span class="sd">    :math:`(p - e) / (R_d T)`, so this is :math:`T p / (p - e)`, above the air</span>
+<span class="sd">    temperature by about :math:`1.6 \, q T`, and ``temz`` is the air</span>
+<span class="sd">    temperature: on a HYSPLIT run from Salt Lake City in January (HRRR,</span>
+<span class="sd">    72,000 rows) it was 0.5 to 0.9 K above ``temz`` (5th to 95th</span>
+<span class="sd">    percentile), about 2 % in a rate with ``e_over_r`` of 1775 K. Add</span>
+<span class="sd">    ``temz`` to such a run's HYSPLIT ``varsiwant`` when that matters.</span>
 
 <span class="sd">    A field with a ``time`` dimension is matched to each row's nearest</span>
 <span class="sd">    time, so a climatology must carry the dates of the run: a row more than</span>

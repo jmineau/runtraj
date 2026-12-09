@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=e7a962a9"></script>
+    <script src="../../_static/documentation_options.js?v=6639b3db"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev3+g25a21de96" />
+  <meta name="docsearch:version" content="0.1.0a10.dev39+g4070f2e24" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -545,7 +545,7 @@
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.particles.table</span><span class="w"> </span><span class="kn">import</span> <span class="n">OLD_FILE</span><span class="p">,</span> <span class="n">float64_schema</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.releases</span><span class="w"> </span><span class="kn">import</span> <span class="n">Release</span><span class="p">,</span> <span class="n">parse_release_id</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.results</span><span class="w"> </span><span class="kn">import</span> <span class="n">RESULT_TYPES</span><span class="p">,</span> <span class="n">result_type</span><span class="p">,</span> <span class="n">write_result</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.results</span><span class="w"> </span><span class="kn">import</span> <span class="n">RESULT_TYPES</span><span class="p">,</span> <span class="n">result_type</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.stages</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_stage</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
@@ -659,7 +659,7 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_read_record</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="n">UPath</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Return a failure record, or ``None`` when there is none: a worker removes it when the result is written, also while it is being listed."""</span>
+<span class="w">    </span><span class="sd">"""Return a failure record, or ``None`` when there is none: a worker removes it when the next run of the result starts, also while it is being listed."""</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">_read_yaml</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
     <span class="k">except</span> <span class="ne">FileNotFoundError</span><span class="p">:</span>
@@ -1696,12 +1696,11 @@
 <span class="sd">            If *result* is not one of the type, or holds nothing: its file</span>
 <span class="sd">            makes the simulation complete.</span>
 <span class="sd">        """</span>
-        <span class="n">made</span> <span class="o">=</span> <span class="n">variant</span><span class="o">.</span><span class="n">result</span>
-        <span class="n">result_type</span><span class="p">(</span><span class="n">made</span><span class="p">)</span><span class="o">.</span><span class="n">check</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
-        <span class="n">folder</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_made</span><span class="p">(</span><span class="n">made</span><span class="p">,</span> <span class="n">made</span><span class="p">,</span> <span class="n">variant</span><span class="p">,</span> <span class="n">realization</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">write_result</span><span class="p">(</span>
-            <span class="n">made</span><span class="p">,</span>
-            <span class="n">_release_file</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">release</span><span class="o">.</span><span class="n">id</span><span class="p">),</span> <span class="n">result_type</span><span class="p">(</span><span class="n">made</span><span class="p">)</span><span class="o">.</span><span class="n">suffix</span><span class="p">),</span>
+        <span class="n">made</span> <span class="o">=</span> <span class="n">result_type</span><span class="p">(</span><span class="n">variant</span><span class="o">.</span><span class="n">result</span><span class="p">)</span>
+        <span class="n">made</span><span class="o">.</span><span class="n">check</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+        <span class="n">folder</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_made</span><span class="p">(</span><span class="n">made</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">made</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">variant</span><span class="p">,</span> <span class="n">realization</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">made</span><span class="o">.</span><span class="n">write</span><span class="p">(</span>
+            <span class="n">_release_file</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">release</span><span class="o">.</span><span class="n">id</span><span class="p">),</span> <span class="n">made</span><span class="o">.</span><span class="n">suffix</span><span class="p">),</span>
             <span class="n">result</span><span class="p">,</span>
             <span class="n">release</span><span class="p">,</span>
             <span class="n">variant</span><span class="o">.</span><span class="n">run_settings</span><span class="p">,</span>

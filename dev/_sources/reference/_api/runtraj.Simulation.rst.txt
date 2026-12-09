@@ -22,7 +22,6 @@ Attributes
 
    ~Simulation.concentration
    ~Simulation.failure
-   ~Simulation.has_particles
    ~Simulation.has_result
    ~Simulation.id
    ~Simulation.is_complete
@@ -30,7 +29,6 @@ Attributes
    ~Simulation.log
    ~Simulation.log_path
    ~Simulation.particles
-   ~Simulation.particles_path
    ~Simulation.result
    ~Simulation.result_path
    ~Simulation.trajectories

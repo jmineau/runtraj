@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=e7a962a9"></script>
+    <script src="../_static/documentation_options.js?v=6639b3db"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev3+g25a21de96" />
+  <meta name="docsearch:version" content="0.1.0a10.dev39+g4070f2e24" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -512,28 +512,6 @@ cluster and the bucket.</p>
 <p>Each container runs one share of the releases, <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">run</span> <span class="pre">/project</span>
 <span class="pre">--task</span> <span class="pre">3/20</span></code>, as a task on any scheduler does (<a class="reference internal" href="any_scheduler.html"><span class="doc">On Any Scheduler</span></a>:
 how the releases are shared, what a task relies on, and its exit codes).</p>
-<section id="what-every-container-needs">
-<h2>What every container needs<a class="headerlink" href="#what-every-container-needs" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p>runtraj installed (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">runtraj</span></code>), and HYSPLIT’s <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code>
-on <code class="docutils literal notranslate"><span class="pre">PATH</span></code> or in the HYSPLIT folder <code class="docutils literal notranslate"><span class="pre">directory</span></code> names
-(<a class="reference internal" href="../getting_started/installation.html"><span class="doc">Installation</span></a>). Every container needs the same
-<code class="docutils literal notranslate"><span class="pre">hycs_std</span></code>: its checksum is part of each run’s settings, so another
-build writes to another settings folder. A container that only reports
-status needs none.</p></li>
-<li><p>The project folder (<code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> and <code class="docutils literal notranslate"><span class="pre">releases.csv</span></code>), the
-meteorology, and the output directory, on a volume all the containers
-share. Results are written there, one file per simulation, so the
-containers do not need to talk to each other. The output directory can
-instead be on an object store (<code class="docutils literal notranslate"><span class="pre">output:</span> <span class="pre">s3://bucket/...</span></code>), with the
-containers given its credentials.
-<code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">run</span> <span class="pre">--output</span> <span class="pre">s3://bucket/...</span></code> uses another output directory
-than <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> names, without editing it.</p></li>
-<li><p>A compute root, where each run gets its workdir. Set
-<code class="docutils literal notranslate"><span class="pre">RUNTRAJ_COMPUTE_ROOT</span></code> to a folder on fast local disk, such as an
-<code class="docutils literal notranslate"><span class="pre">emptyDir</span></code>.</p></li>
-</ul>
-</section>
 <section id="submitting-to-kubernetes">
 <span id="kubernetes-submit"></span><h2>Submitting to Kubernetes<a class="headerlink" href="#submitting-to-kubernetes" title="Link to this heading">#</a></h2>
 <p>With <code class="docutils literal notranslate"><span class="pre">backend:</span> <span class="pre">kubernetes</span></code>, <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">submit</span></code> makes one indexed Job and
@@ -699,9 +677,12 @@ a pod gets the met files of every unfinished simulation, as <code class="docutil
 <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>, on the bucket or the project’s volume). The pods take
 their turn. The first downloads the files while the others wait; each
 after it finds them there and downloads nothing, and starts its share. A
-pod that got every file leaves a note, <code class="docutils literal notranslate"><span class="pre">.fetch.done</span></code> beside the lock, so
-the pods after it do not list the project again; one that missed a file
-leaves none, so the next pod tries again. <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">submit</span></code> removes the
+pod that finished leaves a note, <code class="docutils literal notranslate"><span class="pre">.fetch.done</span></code> beside the lock, so
+the pods after it do not list the project again. A window the archive does
+not have counts as finished, since asking again gets the same answer: the
+runs that need it fail on their own met check. A pod whose download was
+cut off by an error a retry may get past leaves no note, so the next pod
+tries again. <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">submit</span></code> removes the
 note when it makes the next Job. The lock is rewritten every minute while
 it is held, so a long download keeps it. Pods with their own met directories gain nothing from waiting, so
 leave <code class="docutils literal notranslate"><span class="pre">fetch</span></code> off for them. With no met that downloads, the pods get no
@@ -1003,7 +984,6 @@ Cloud that is Filestore, whose driver the cluster above has:</p>
 <span class="w">  </span><span class="nt">hrrr</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">download</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">hrrr</span>
 <span class="w">    </span><span class="nt">directory</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/met/hrrr</span>
-<span class="w">    </span><span class="nt">subgrid_enable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">subgrid_bounds</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">xmin</span><span class="p">:</span><span class="w"> </span><span class="nv">-114.0</span><span class="p p-Indicator">,</span><span class="nt"> xmax</span><span class="p">:</span><span class="w"> </span><span class="nv">-110.0</span><span class="p p-Indicator">,</span><span class="nt"> ymin</span><span class="p">:</span><span class="w"> </span><span class="nv">39.0</span><span class="p p-Indicator">,</span><span class="nt"> ymax</span><span class="p">:</span><span class="w"> </span><span class="nv">42.0</span><span class="p p-Indicator">}</span>
 <span class="nt">execution</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">backend</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kubernetes</span>
@@ -1127,7 +1107,6 @@ gcloud<span class="w"> </span>container<span class="w"> </span>clusters<span cla
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-every-container-needs">What every container needs</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#submitting-to-kubernetes">Submitting to Kubernetes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#running-every-hour">Running every hour</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fetching-the-meteorology-once">Fetching the meteorology once</a></li>

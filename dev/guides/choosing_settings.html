@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=e7a962a9"></script>
+    <script src="../_static/documentation_options.js?v=6639b3db"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev3+g25a21de96" />
+  <meta name="docsearch:version" content="0.1.0a10.dev39+g4070f2e24" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -597,10 +597,8 @@ differs and cannot be made again. <code class="docutils literal notranslate"><sp
 <a class="reference internal" href="../reference/configuration.html"><span class="doc">Configuration</span></a> lists every mode.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>HYSPLIT 5.0.x never seeds the random numbers of a column release or of
-an <code class="docutils literal notranslate"><span class="pre">ichem:</span> <span class="pre">5</span></code> run, so on it those runs differ every time whatever
-<code class="docutils literal notranslate"><span class="pre">seed</span></code> is. Use HYSPLIT 5.1.0 or later to repeat them
-(<a class="reference internal" href="../reference/hysplit.html#hysplit-versions"><span class="std std-ref">HYSPLIT versions</span></a>).</p>
+<p>On HYSPLIT 5.0.x a column release and an <code class="docutils literal notranslate"><span class="pre">ichem:</span> <span class="pre">5</span></code> run cannot be
+repeated, whatever <code class="docutils literal notranslate"><span class="pre">seed</span></code> is (<a class="reference internal" href="../reference/hysplit.html#hysplit-versions"><span class="std std-ref">HYSPLIT versions</span></a>).</p>
 </div>
 </section>
 <section id="what-hysplit-chooses-for-you">
@@ -608,7 +606,8 @@ an <code class="docutils literal notranslate"><span class="pre">ichem:</span> <s
 <p>Every setting you leave out takes a default, and some of them shape the
 particles. These are the ones we would look at before trusting a
 sensitivity result. Unset, the mixing and turbulence choices are HYSPLIT’s
-own for its particle output mode (<code class="docutils literal notranslate"><span class="pre">ICHEM=8</span></code>), which runtraj always uses.</p>
+own for its particle output mode (<code class="docutils literal notranslate"><span class="pre">ICHEM=8</span></code>, which runtraj always uses in
+the particle mode).</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
 <col style="width: 18.0%" />

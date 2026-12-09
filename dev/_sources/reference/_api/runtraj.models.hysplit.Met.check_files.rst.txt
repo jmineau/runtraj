@@ -1,0 +1,5 @@
+runtraj.models.hysplit.Met.check\_files
+=======================================
+
+.. currentmodule:: runtraj.models.hysplit
+.. automethod:: Met.check_files

@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=e7a962a9"></script>
+    <script src="../../../_static/documentation_options.js?v=6639b3db"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev3+g25a21de96" />
+  <meta name="docsearch:version" content="0.1.0a10.dev39+g4070f2e24" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -489,7 +489,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj._paths</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_url</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">SchedulerError</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.arrays</span><span class="w"> </span><span class="kn">import</span> <span class="n">submission_folder</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.arrays</span><span class="w"> </span><span class="kn">import</span> <span class="n">slug</span><span class="p">,</span> <span class="n">submission_folder</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.backends</span><span class="w"> </span><span class="kn">import</span> <span class="n">Backend</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">SCRATCH</span><span class="p">,</span> <span class="n">ExecutionConfig</span><span class="p">,</span> <span class="n">KubernetesConfig</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.inputs</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
@@ -500,7 +500,6 @@
     <span class="n">push</span><span class="p">,</span>
     <span class="n">remove_file</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.runner</span><span class="w"> </span><span class="kn">import</span> <span class="n">slug</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.schedule</span><span class="w"> </span><span class="kn">import</span> <span class="n">DELAY_HOURS</span><span class="p">,</span> <span class="n">read_sites</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.fetch</span><span class="w"> </span><span class="kn">import</span> <span class="n">downloads</span>
 
@@ -533,8 +532,6 @@
 <span class="n">TICK_DEADLINE</span> <span class="o">=</span> <span class="mi">45</span> <span class="o">*</span> <span class="mi">60</span>
 
 
-<div class="viewcode-block" id="label_value">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.kubernetes.label_value.html#runtraj.execution.kubernetes.label_value">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">label_value</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return *name* as a Kubernetes label value and name prefix.</span>
@@ -547,12 +544,9 @@
 <span class="sd">    &gt;&gt;&gt; label_value("SLV_2015 winter")</span>
 <span class="sd">    'slv-2015-winter'</span>
 <span class="sd">    """</span>
-    <span class="k">return</span> <span class="n">slug</span><span class="p">(</span><span class="n">name</span><span class="p">)[:</span><span class="mi">40</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">"-"</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">slug</span><span class="p">(</span><span class="n">name</span><span class="p">)[:</span><span class="mi">40</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">"-"</span><span class="p">)</span>
 
 
-
-<div class="viewcode-block" id="pull_policy">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.kubernetes.pull_policy.html#runtraj.execution.kubernetes.pull_policy">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">pull_policy</span><span class="p">(</span><span class="n">image</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return the ``imagePullPolicy`` for *image*: ``Always`` for a ``:main`` tag.</span>
@@ -573,12 +567,9 @@
     <span class="n">name</span> <span class="o">=</span> <span class="n">image</span><span class="o">.</span><span class="n">rsplit</span><span class="p">(</span><span class="s2">"/"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
     <span class="k">if</span> <span class="s2">"@"</span> <span class="ow">in</span> <span class="n">name</span> <span class="ow">or</span> <span class="s2">":"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">name</span><span class="p">:</span>
         <span class="k">return</span> <span class="kc">None</span>
-    <span class="k">return</span> <span class="s2">"Always"</span> <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">rpartition</span><span class="p">(</span><span class="s2">":"</span><span class="p">)[</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"main"</span> <span class="k">else</span> <span class="kc">None</span></div>
+    <span class="k">return</span> <span class="s2">"Always"</span> <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">rpartition</span><span class="p">(</span><span class="s2">":"</span><span class="p">)[</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"main"</span> <span class="k">else</span> <span class="kc">None</span>
 
 
-
-<div class="viewcode-block" id="pod_args">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.kubernetes.pod_args.html#runtraj.execution.kubernetes.pod_args">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">pod_args</span><span class="p">(</span>
     <span class="n">project</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">n_tasks</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
@@ -613,8 +604,7 @@
         <span class="s2">"--inputs-hash"</span><span class="p">,</span>
         <span class="n">input_hash</span><span class="p">,</span>
         <span class="o">*</span><span class="p">([</span><span class="s2">"--fetch"</span><span class="p">]</span> <span class="k">if</span> <span class="n">fetch</span> <span class="k">else</span> <span class="p">[]),</span>
-    <span class="p">]</span></div>
-
+    <span class="p">]</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_metadata</span><span class="p">(</span>
@@ -759,7 +749,7 @@
 <span class="sd">    Return the indexed Job that runs a project in *n_tasks* pods, as a Kubernetes manifest.</span>
 
 <span class="sd">    Its name is ``runtraj-&lt;name&gt;-`` and a suffix Kubernetes picks, so a</span>
-<span class="sd">    project can be submitted again. Each pod runs :func:`pod_args`, with</span>
+<span class="sd">    project can be submitted again. Each pod runs ``pod_args``, with</span>
 <span class="sd">    the resources, volumes, secrets and service account of *execution*'s</span>
 <span class="sd">    ``kubernetes`` block, an ``emptyDir`` at :data:`~runtraj.execution.config.SCRATCH` as its</span>
 <span class="sd">    ``TMPDIR`` and one thread per worker (``OMP_NUM_THREADS=1``). The exit</span>
@@ -781,7 +771,7 @@
 <span class="sd">    input_hash : str</span>
 <span class="sd">        :func:`runtraj.execution.inputs.hash_inputs` of the inputs submitted.</span>
 <span class="sd">    fetch : bool</span>
-<span class="sd">        Each pod first gets the met files, one pod at a time (:func:`pod_args`).</span>
+<span class="sd">        Each pod first gets the met files, one pod at a time (``pod_args``).</span>
 <span class="sd">    """</span>
     <span class="n">kube</span> <span class="o">=</span> <span class="n">execution</span><span class="o">.</span><span class="n">kubernetes</span>
     <span class="n">spec</span> <span class="o">=</span> <span class="n">_job_spec</span><span class="p">(</span>
@@ -799,8 +789,6 @@
 
 
 
-<div class="viewcode-block" id="tick_args">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.kubernetes.tick_args.html#runtraj.execution.kubernetes.tick_args">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">tick_args</span><span class="p">(</span><span class="n">project</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">cpus</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">output</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">delay</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return the command line a schedule's pod runs each hour: ``runtraj tick &lt;project&gt;``.</span>
@@ -820,12 +808,9 @@
         <span class="nb">str</span><span class="p">(</span><span class="n">cpus</span><span class="p">),</span>
         <span class="s2">"--output"</span><span class="p">,</span>
         <span class="n">output</span><span class="p">,</span>
-    <span class="p">]</span></div>
+    <span class="p">]</span>
 
 
-
-<div class="viewcode-block" id="project_key">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.kubernetes.project_key.html#runtraj.execution.kubernetes.project_key">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">project_key</span><span class="p">(</span><span class="n">project</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return *project* as every spelling of it is written: no trailing slash, a lowercase scheme.</span>
@@ -840,8 +825,7 @@
     <span class="n">scheme</span><span class="p">,</span> <span class="n">sep</span><span class="p">,</span> <span class="n">rest</span> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">"://"</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">sep</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">project</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">"/"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">"/"</span>
-    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">scheme</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}{</span><span class="n">sep</span><span class="si">}{</span><span class="n">rest</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s1">'/'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span></div>
-
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">scheme</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}{</span><span class="n">sep</span><span class="si">}{</span><span class="n">rest</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s1">'/'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
 
 
 <div class="viewcode-block" id="cron_job_name">
@@ -850,7 +834,7 @@
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return the name of a project's CronJob: ``runtraj-&lt;name&gt;-&lt;hash&gt;``.</span>
 
-<span class="sd">    The hash is of where the pods open the project (:func:`project_key`), so</span>
+<span class="sd">    The hash is of where the pods open the project (``project_key``), so</span>
 <span class="sd">    two projects whose folders share a name (``s3://lab-a/winter``,</span>
 <span class="sd">    ``s3://lab-b/winter``) get two CronJobs, while scheduling one project</span>
 <span class="sd">    again replaces its own. The name is cut to 35 characters, which keeps</span>
@@ -939,8 +923,6 @@
 
 
 
-<div class="viewcode-block" id="kubectl_create">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.kubernetes.kubectl_create.html#runtraj.execution.kubernetes.kubectl_create">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">kubectl_create</span><span class="p">(</span><span class="n">manifest</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Create *manifest* on the cluster ``kubectl`` points at, and return the object's name.</span>
@@ -950,12 +932,9 @@
 <span class="sd">    SchedulerError</span>
 <span class="sd">        If ``kubectl`` is not on ``PATH`` or refuses it; the message is its error.</span>
 <span class="sd">    """</span>
-    <span class="k">return</span> <span class="n">_kubectl</span><span class="p">(</span><span class="s2">"create"</span><span class="p">,</span> <span class="n">manifest</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">_kubectl</span><span class="p">(</span><span class="s2">"create"</span><span class="p">,</span> <span class="n">manifest</span><span class="p">)</span>
 
 
-
-<div class="viewcode-block" id="kubectl_apply">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.kubernetes.kubectl_apply.html#runtraj.execution.kubernetes.kubectl_apply">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">kubectl_apply</span><span class="p">(</span><span class="n">manifest</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Create *manifest*, or update the object of its name, and return the name.</span>
@@ -968,8 +947,7 @@
 <span class="sd">    SchedulerError</span>
 <span class="sd">        If ``kubectl`` is not on ``PATH`` or refuses it; the message is its error.</span>
 <span class="sd">    """</span>
-    <span class="k">return</span> <span class="n">_kubectl</span><span class="p">(</span><span class="s2">"apply"</span><span class="p">,</span> <span class="n">manifest</span><span class="p">)</span></div>
-
+    <span class="k">return</span> <span class="n">_kubectl</span><span class="p">(</span><span class="s2">"apply"</span><span class="p">,</span> <span class="n">manifest</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_kubectl</span><span class="p">(</span><span class="n">verb</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">manifest</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
@@ -1328,7 +1306,6 @@
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
     <span class="s2">"FS_GROUP"</span><span class="p">,</span>
     <span class="s2">"KubernetesBackend"</span><span class="p">,</span>
-    <span class="s2">"KEEP_FINISHED"</span><span class="p">,</span>
     <span class="s2">"PROJECT_ANNOTATION"</span><span class="p">,</span>
     <span class="s2">"PROJECT_LABEL"</span><span class="p">,</span>
     <span class="s2">"RETRIES"</span><span class="p">,</span>
@@ -1341,16 +1318,9 @@
     <span class="s2">"cron_job_name"</span><span class="p">,</span>
     <span class="s2">"job_manifest"</span><span class="p">,</span>
     <span class="s2">"job_summary"</span><span class="p">,</span>
-    <span class="s2">"kubectl_apply"</span><span class="p">,</span>
-    <span class="s2">"kubectl_create"</span><span class="p">,</span>
-    <span class="s2">"label_value"</span><span class="p">,</span>
-    <span class="s2">"pod_args"</span><span class="p">,</span>
     <span class="s2">"project_jobs"</span><span class="p">,</span>
-    <span class="s2">"project_key"</span><span class="p">,</span>
-    <span class="s2">"pull_policy"</span><span class="p">,</span>
     <span class="s2">"schedule_job"</span><span class="p">,</span>
     <span class="s2">"submit_job"</span><span class="p">,</span>
-    <span class="s2">"tick_args"</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>
 

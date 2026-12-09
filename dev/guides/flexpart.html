@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=e7a962a9"></script>
+    <script src="../_static/documentation_options.js?v=6639b3db"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev3+g25a21de96" />
+  <meta name="docsearch:version" content="0.1.0a10.dev39+g4070f2e24" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -503,9 +503,9 @@
                   
   <section id="flexpart">
 <h1>FLEXPART<a class="headerlink" href="#flexpart" title="Link to this heading">#</a></h1>
-<p>A variant with <code class="docutils literal notranslate"><span class="pre">model:</span> <span class="pre">flexpart</span></code> runs <a class="reference external" href="https://www.flexpart.eu">FLEXPART 11</a> instead of HYSPLIT. Build FLEXPART first
-(<a class="reference internal" href="../getting_started/installation.html#get-flexpart"><span class="std std-ref">Get FLEXPART</span></a>), then name its checkout and a folder of GRIB files in
-<code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>:</p>
+<p>A project whose <code class="docutils literal notranslate"><span class="pre">models</span></code> block names <code class="docutils literal notranslate"><span class="pre">flexpart</span></code> runs <a class="reference external" href="https://www.flexpart.eu">FLEXPART 11</a> instead of HYSPLIT. Build FLEXPART first
+(<a class="reference internal" href="../getting_started/installation.html#get-flexpart"><span class="std std-ref">Get FLEXPART</span></a>), then name its checkout, a folder of GRIB files and a
+variant in <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>:</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">models</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">flexpart</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">directory</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/flexpart</span>
@@ -513,6 +513,8 @@
 <span class="w">    </span><span class="nt">numpar</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">mets</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">era5</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/era5</span>
+<span class="nt">variants</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">era5</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span>
 </pre></div>
 </div>
 <p>FLEXPART support is new, and two things about FLEXPART 11 itself limit

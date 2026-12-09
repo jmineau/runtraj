@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=e7a962a9"></script>
+    <script src="../../../_static/documentation_options.js?v=6639b3db"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev3+g25a21de96" />
+  <meta name="docsearch:version" content="0.1.0a10.dev39+g4070f2e24" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -478,13 +478,14 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">SchedulerError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.arrays</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">array_size</span><span class="p">,</span>
+    <span class="n">check_scheduler_answered</span><span class="p">,</span>
+    <span class="n">slug</span><span class="p">,</span>
     <span class="n">status_after_job</span><span class="p">,</span>
     <span class="n">task_command</span><span class="p">,</span>
     <span class="n">write_submission</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.backends</span><span class="w"> </span><span class="kn">import</span> <span class="n">Backend</span><span class="p">,</span> <span class="n">check_scheduler_answered</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.backends</span><span class="w"> </span><span class="kn">import</span> <span class="n">Backend</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExecutionConfig</span><span class="p">,</span> <span class="n">PbsConfig</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.runner</span><span class="w"> </span><span class="kn">import</span> <span class="n">_project_slug</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
@@ -535,7 +536,7 @@
         <span class="p">)</span>
     <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span>
         <span class="s2">"#!/bin/bash"</span><span class="p">,</span>
-        <span class="sa">f</span><span class="s2">"#PBS -N runtraj-</span><span class="si">{</span><span class="n">_project_slug</span><span class="p">(</span><span class="n">project</span><span class="o">.</span><span class="n">directory</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"#PBS -N runtraj-</span><span class="si">{</span><span class="n">slug</span><span class="p">(</span><span class="n">project</span><span class="o">.</span><span class="n">name</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
         <span class="o">*</span><span class="p">([</span><span class="sa">f</span><span class="s2">"#PBS -J </span><span class="si">{</span><span class="n">array</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="k">if</span> <span class="n">array</span> <span class="k">else</span> <span class="p">[]),</span>
         <span class="o">*</span><span class="p">(</span>
             <span class="sa">f</span><span class="s2">"#PBS -l </span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span>
@@ -709,7 +710,7 @@
 
 <span class="sd">    ``runtraj run`` waits for the array with ``qstat`` (:func:`wait`) and</span>
 <span class="sd">    then lists the results, once more a minute later when some look</span>
-<span class="sd">    unfinished (:func:`runtraj.execution.arrays.status_after_job`).</span>
+<span class="sd">    unfinished (``status_after_job``).</span>
 <span class="sd">    """</span>
 
     <span class="n">name</span> <span class="o">=</span> <span class="s2">"pbs"</span>

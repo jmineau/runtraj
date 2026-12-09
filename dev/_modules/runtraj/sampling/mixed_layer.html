@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=e7a962a9"></script>
+    <script src="../../../_static/documentation_options.js?v=6639b3db"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev3+g25a21de96" />
+  <meta name="docsearch:version" content="0.1.0a10.dev39+g4070f2e24" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -459,7 +459,7 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.sampling.field</span><span class="w"> </span><span class="kn">import</span> <span class="n">_utc</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj._time</span><span class="w"> </span><span class="kn">import</span> <span class="n">naive_utc</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.sampling.met</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">_DEFAULT_Z_TOP</span><span class="p">,</span>
     <span class="n">Met</span><span class="p">,</span>
@@ -674,16 +674,16 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; meta = runtraj.particles.particles_metadata(</span>
-<span class="sd">    ...     sim.particles_path</span>
+<span class="sd">    ...     sim.path("particles")</span>
 <span class="sd">    ... )  # doctest: +SKIP</span>
-<span class="sd">    &gt;&gt;&gt; mlht = runtraj.sampling.calc_pbl_height(</span>
+<span class="sd">    &gt;&gt;&gt; mixed_layer_height = runtraj.sampling.calc_pbl_height(</span>
 <span class="sd">    ...     sim.particles, meta.met_files</span>
 <span class="sd">    ... )  # doctest: +SKIP</span>
 
 <span class="sd">    A FLEXPART run on ERA5, with the met its transport model opens:</span>
 
 <span class="sd">    &gt;&gt;&gt; met = met_config.open(files, bounds)  # doctest: +SKIP</span>
-<span class="sd">    &gt;&gt;&gt; mlht = runtraj.sampling.calc_pbl_height(</span>
+<span class="sd">    &gt;&gt;&gt; mixed_layer_height = runtraj.sampling.calc_pbl_height(</span>
 <span class="sd">    ...     particles, met, method="flexpart"</span>
 <span class="sd">    ... )  # doctest: +SKIP</span>
 <span class="sd">    """</span>
@@ -707,7 +707,8 @@
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
             <span class="s2">"calc_pbl_height needs a 'time' column: the release time plus 'age' seconds."</span>
         <span class="p">)</span>
-    <span class="n">_check_z_top</span><span class="p">(</span><span class="n">particles</span><span class="p">,</span> <span class="n">z_top</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">method</span> <span class="o">!=</span> <span class="s2">"flexpart"</span><span class="p">:</span>  <span class="c1"># it reads the met's own levels, not HYSPLIT's</span>
+        <span class="n">_check_z_top</span><span class="p">(</span><span class="n">particles</span><span class="p">,</span> <span class="n">z_top</span><span class="p">)</span>
     <span class="n">internal_grid</span> <span class="o">=</span> <span class="n">_recorded_internal_grid</span><span class="p">(</span><span class="n">particles</span><span class="p">,</span> <span class="n">z_top</span><span class="p">)</span>
     <span class="k">with</span> <span class="n">_opened</span><span class="p">(</span><span class="n">met</span><span class="p">)</span> <span class="k">as</span> <span class="n">sources</span><span class="p">:</span>
         <span class="n">names</span> <span class="o">=</span> <span class="n">_met_variables</span><span class="p">(</span><span class="n">sources</span><span class="p">)</span>
@@ -724,9 +725,7 @@
                 <span class="s2">"the met lacks."</span>
             <span class="p">)</span>
         <span class="n">met_times</span> <span class="o">=</span> <span class="n">_met_times</span><span class="p">(</span><span class="n">sources</span><span class="p">)</span>
-        <span class="n">before</span><span class="p">,</span> <span class="n">after</span><span class="p">,</span> <span class="n">weight</span> <span class="o">=</span> <span class="n">_bracket</span><span class="p">(</span>
-            <span class="n">met_times</span><span class="p">,</span> <span class="n">_utc</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">(</span><span class="n">particles</span><span class="p">[</span><span class="s2">"time"</span><span class="p">]))</span>
-        <span class="p">)</span>
+        <span class="n">before</span><span class="p">,</span> <span class="n">after</span><span class="p">,</span> <span class="n">weight</span> <span class="o">=</span> <span class="n">_bracket</span><span class="p">(</span><span class="n">met_times</span><span class="p">,</span> <span class="n">naive_utc</span><span class="p">(</span><span class="n">particles</span><span class="p">[</span><span class="s2">"time"</span><span class="p">]))</span>
         <span class="n">header</span> <span class="o">=</span> <span class="n">_header</span><span class="p">(</span><span class="n">sources</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
         <span class="n">reads</span> <span class="o">=</span> <span class="n">_grid_points_read</span><span class="p">(</span>
             <span class="n">header</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span>

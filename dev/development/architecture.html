@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=e7a962a9"></script>
+    <script src="../_static/documentation_options.js?v=6639b3db"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev3+g25a21de96" />
+  <meta name="docsearch:version" content="0.1.0a10.dev39+g4070f2e24" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -563,7 +563,7 @@ the last rename winning. Results need no lock.</p>
 file exists, and so does the file of every stage its variant uses.
 <a class="reference internal" href="../reference/_api/runtraj.output.completed.html#runtraj.output.completed" title="runtraj.output.completed"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.output.completed()</span></code></a> is the one rule, read from folder listings.
 A failure record (<code class="docutils literal notranslate"><span class="pre">&lt;release</span> <span class="pre">id&gt;.failure.yaml</span></code> in the logs) is a note,
-removed when the result is written and never read by completion.</p>
+removed when the next run of that result starts and never read by completion.</p>
 <p><strong>Identity is content.</strong> A results folder is named from the settings that
 made it, so runtraj never deletes or overwrites one: a changed setting makes
 a new folder beside the old.</p>
@@ -648,7 +648,7 @@ met config of the model that reads it.</p></li>
 read alone. A simulation’s results are <code class="docutils literal notranslate"><span class="pre">cached_property</span></code> attributes of a
 frozen value. A missing file raises <code class="docutils literal notranslate"><span class="pre">FileNotFoundError</span></code>, which is never
 cached, so the next read tries again, where a cached <code class="docutils literal notranslate"><span class="pre">None</span></code> would hide the
-result when it lands. Test presence with <code class="docutils literal notranslate"><span class="pre">has_particles</span></code>; never write to a
+result when it lands. Test presence with <code class="docutils literal notranslate"><span class="pre">has(&quot;particles&quot;)</span></code>; never write to a
 simulation’s <code class="docutils literal notranslate"><span class="pre">__dict__</span></code>. <code class="docutils literal notranslate"><span class="pre">project.simulations</span></code> is built once and each
 access returns a copy, so a user’s new column stays theirs;
 <code class="docutils literal notranslate"><span class="pre">add_releases</span></code> drops the cache, and a <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> edited by hand needs
@@ -699,10 +699,11 @@ nothing of HYSPLIT’s, so another model that knows its domain can use it.</p>
 HYSPLIT sets its generator state to <code class="docutils literal notranslate"><span class="pre">-1</span> <span class="pre">+</span> <span class="pre">SEED</span></code>, and under <code class="docutils literal notranslate"><span class="pre">krand:</span> <span class="pre">2</span></code>
 its generator (<code class="docutils literal notranslate"><span class="pre">ran1</span></code>) re-initializes only from a negative state and
 gives every state of -1 or more one stream, so a positive <code class="docutils literal notranslate"><span class="pre">SEED</span></code> would do
-nothing. <code class="docutils literal notranslate"><span class="pre">krand:</span> <span class="pre">4</span></code> discards the seed (a clock draw with about 5000
-values), and <code class="docutils literal notranslate"><span class="pre">krand:</span> <span class="pre">1</span></code> uses it only for the initial turbulent velocity,
-so <code class="docutils literal notranslate"><span class="pre">seed</span></code> requires <code class="docutils literal notranslate"><span class="pre">krand:</span> <span class="pre">2</span></code>. <code class="docutils literal notranslate"><span class="pre">krand</span></code> is held to HYSPLIT’s
-documented modes because any other value silently breaks the turbulence
+nothing. <code class="docutils literal notranslate"><span class="pre">krand:</span> <span class="pre">4</span></code> is a clock draw with about 5000 values that HYSPLIT
+5.4.2 and earlier do not seed (the development branch does), so a seed
+under it is recorded and has no effect there; <code class="docutils literal notranslate"><span class="pre">krand:</span> <span class="pre">1</span></code> uses it only for
+the initial turbulent velocity, so <code class="docutils literal notranslate"><span class="pre">seed</span></code> requires <code class="docutils literal notranslate"><span class="pre">krand:</span> <span class="pre">2</span></code> or <code class="docutils literal notranslate"><span class="pre">4</span></code>. <code class="docutils literal notranslate"><span class="pre">krand</span></code> is held to
+HYSPLIT’s documented modes because any other value silently breaks the turbulence
 draws. Realization <code class="docutils literal notranslate"><span class="pre">k</span></code> of an ensemble runs with <code class="docutils literal notranslate"><span class="pre">seed</span> <span class="pre">+</span> <span class="pre">k</span></code>
 (<a class="reference internal" href="../reference/_api/runtraj.variant.Variant.transport_for.html#runtraj.variant.Variant.transport_for" title="runtraj.variant.Variant.transport_for"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Variant.transport_for</span></code></a>), so
 realization 0 shares the seed of the single run.</p>

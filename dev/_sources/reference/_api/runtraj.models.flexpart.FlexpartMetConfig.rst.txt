@@ -21,6 +21,7 @@ Methods
 .. autosummary::
    :toctree:
 
+   ~FlexpartMetConfig.check
    ~FlexpartMetConfig.model_post_init
    ~FlexpartMetConfig.open
    ~FlexpartMetConfig.settings
@@ -33,6 +34,6 @@ Inherited
 ---------
 
 
-From :class:`~.MetConfig`: :py:obj:`~.MetConfig.check`, :py:obj:`~.MetConfig.downloads`, :py:obj:`~.MetConfig.fetch`
+From :class:`~.MetConfig`: :py:obj:`~.MetConfig.downloads`, :py:obj:`~.MetConfig.fetch`
 
 

@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=e7a962a9"></script>
+    <script src="../_static/documentation_options.js?v=6639b3db"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev3+g25a21de96" />
+  <meta name="docsearch:version" content="0.1.0a10.dev39+g4070f2e24" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -497,7 +497,6 @@ into a folder you choose. This needs the <code class="docutils literal notransla
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">met</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">"download"</span><span class="p">:</span> <span class="s2">"hrrr"</span><span class="p">,</span>                   <span class="c1"># which NOAA ARL archive</span>
     <span class="s2">"directory"</span><span class="p">:</span> <span class="s2">"/path/to/download/folder"</span><span class="p">,</span>
-    <span class="s2">"subgrid_enable"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>               <span class="c1"># keep only your region</span>
     <span class="s2">"subgrid_bounds"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"xmin"</span><span class="p">:</span> <span class="o">-</span><span class="mi">114</span><span class="p">,</span> <span class="s2">"xmax"</span><span class="p">:</span> <span class="o">-</span><span class="mi">110</span><span class="p">,</span> <span class="s2">"ymin"</span><span class="p">:</span> <span class="mi">39</span><span class="p">,</span> <span class="s2">"ymax"</span><span class="p">:</span> <span class="mi">42</span><span class="p">},</span>
 <span class="p">}</span>
 </pre></div>
@@ -555,6 +554,10 @@ better but take longer. 100 is enough to see where the air went.</p>
 <dt><code class="docutils literal notranslate"><span class="pre">krand</span></code> and <code class="docutils literal notranslate"><span class="pre">seed</span></code></dt><dd><p>HYSPLIT draws random numbers for the turbulence that moves each particle.
 <code class="docutils literal notranslate"><span class="pre">krand=2</span></code> with a <code class="docutils literal notranslate"><span class="pre">seed</span></code> makes the draws the same on every run, so your
 particles match the ones on this page.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">directory</span></code></dt><dd><p>The transport model’s folder: where you unpacked HYSPLIT
+(<a class="reference internal" href="installation.html#get-hysplit"><span class="std std-ref">Get HYSPLIT</span></a>), or for <code class="docutils literal notranslate"><span class="pre">model=&quot;flexpart&quot;</span></code> its checkout. Leave it
+out when <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code> is on <code class="docutils literal notranslate"><span class="pre">PATH</span></code>.</p>
 </dd>
 </dl>
 <p>Every other HYSPLIT setting takes HYSPLIT’s own default.

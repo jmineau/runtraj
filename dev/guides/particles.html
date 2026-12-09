@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=e7a962a9"></script>
+    <script src="../_static/documentation_options.js?v=6639b3db"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev3+g25a21de96" />
+  <meta name="docsearch:version" content="0.1.0a10.dev39+g4070f2e24" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -523,7 +523,7 @@ its particles:</p>
 
 <span class="gp">In [3]: </span><span class="n">sim</span> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">simulation</span><span class="p">(</span><span class="s2">"202101150800_-111.848_40.766_10"</span><span class="p">,</span> <span class="s2">"hrrr"</span><span class="p">)</span>
 
-<span class="gp">In [4]: </span><span class="n">sim</span><span class="o">.</span><span class="n">has_particles</span>           <span class="c1"># True once the particle file exists</span>
+<span class="gp">In [4]: </span><span class="n">sim</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="s2">"particles"</span><span class="p">)</span>        <span class="c1"># True once the particle file exists</span>
 <span class="gh">Out[4]: </span><span class="go">True</span>
 
 <span class="gp">In [5]: </span><span class="n">particles</span> <span class="o">=</span> <span class="n">sim</span><span class="o">.</span><span class="n">particles</span>   <span class="c1"># raises FileNotFoundError before that</span>
@@ -744,7 +744,7 @@ a <code class="docutils literal notranslate"><span class="pre">site</span></code
 <p>A run of 1000 particles over 24 hours is about 1.4 million rows, some 250 MB
 in memory, so <code class="docutils literal notranslate"><span class="pre">project.particles</span></code> suits a selection of tens of
 simulations. For thousands, read the <code class="docutils literal notranslate"><span class="pre">particles/</span></code> tree with DuckDB or
-pyarrow (below). <code class="docutils literal notranslate"><span class="pre">sim.particles_path</span></code> is where one file is.</p>
+pyarrow (below). <code class="docutils literal notranslate"><span class="pre">sim.path(&quot;particles&quot;)</span></code> is where one file is.</p>
 </section>
 <section id="in-other-tools">
 <h2>In other tools<a class="headerlink" href="#in-other-tools" title="Link to this heading">#</a></h2>

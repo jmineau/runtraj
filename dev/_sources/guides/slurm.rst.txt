@@ -117,9 +117,9 @@ Any other key
           constraint: skl
           exclusive: true      # a bare flag, --exclusive
 
-   ``clusters: kingspeak`` sends the job to another cluster of a site that
+   ``clusters: my-other-cluster`` sends the job to another cluster of a site that
    has several. runtraj follows the job there. Give ``squeue`` and
-   ``scancel`` the cluster too: ``squeue -M kingspeak -j <job_id>``.
+   ``scancel`` the cluster too: ``squeue -M my-other-cluster -j <job_id>``.
 
 ``fetch``
    The Slurm resources of the job that gets the met files before the

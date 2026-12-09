@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=e7a962a9"></script>
+    <script src="../_static/documentation_options.js?v=6639b3db"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev3+g25a21de96" />
+  <meta name="docsearch:version" content="0.1.0a10.dev39+g4070f2e24" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -640,7 +640,13 @@ write yourself looks like this. An indexed Job gives each pod its index in
 <span class="w">          </span><span class="nt">emptyDir</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span>
 </pre></div>
 </div>
-<p>The met <code class="docutils literal notranslate"><span class="pre">directory</span></code> in <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> must be the path inside the
+<p>Every pod needs runtraj and the same <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code> in its image
+(<a class="reference internal" href="../getting_started/installation.html"><span class="doc">Installation</span></a>); the project folder, the met and
+the output directory on volumes all the pods mount, or the output on an
+object store (<code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">run</span> <span class="pre">--output</span> <span class="pre">s3://bucket/...</span></code>, with the pods given
+its credentials); and <code class="docutils literal notranslate"><span class="pre">RUNTRAJ_COMPUTE_ROOT</span></code> set to a folder on fast
+local disk, such as the <code class="docutils literal notranslate"><span class="pre">emptyDir</span></code> here, where each run gets its workdir.
+The met <code class="docutils literal notranslate"><span class="pre">directory</span></code> in <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> must be the path inside the
 container (<code class="docutils literal notranslate"><span class="pre">/met</span></code> here). <code class="docutils literal notranslate"><span class="pre">completions</span></code> and the <code class="docutils literal notranslate"><span class="pre">N</span></code> in <code class="docutils literal notranslate"><span class="pre">--task</span></code> must
 match. <code class="docutils literal notranslate"><span class="pre">--cpus</span> <span class="pre">4</span></code> runs four releases at once in each pod. <code class="docutils literal notranslate"><span class="pre">exec</span></code> makes
 <code class="docutils literal notranslate"><span class="pre">runtraj</span></code> the process that receives Kubernetes’ stop signal, so a stopped
