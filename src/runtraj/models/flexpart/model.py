@@ -21,9 +21,9 @@ from runtraj.models.base import CHECK_COLUMNS
 from runtraj.particles.table import column_release_rows
 from runtraj.releases import ColumnRelease, MultiPointRelease
 
-from .config import FlexpartConfig, FlexpartMetConfig, flexpart_version
+from .config import FlexpartConfig, flexpart_version
 from .inputs import DATA_FILES, SPECIES_FILE, split, write_inputs
-from .met import catalog, files_for
+from .met import FlexpartMetConfig, catalog, files_for
 from .output import PARTICLE_COLUMNS, read_partoutput
 
 if TYPE_CHECKING:
