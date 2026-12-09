@@ -16,6 +16,7 @@ directly.
 from __future__ import annotations
 
 import os
+import re
 import sys
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -43,6 +44,15 @@ def absolute(path: str | Path, base: str | Path | None = None) -> Path:
     if base is not None and not expanded.is_absolute():
         expanded = Path(base) / expanded
     return expanded.resolve()
+
+
+#: What a project table's name may be (``tables/<name>.parquet``); a stage's ``table`` setting that does not read so is a file path.
+TABLE_NAME = re.compile(r"[A-Za-z0-9_-]+")
+
+
+def table_file(name: str) -> str:
+    """Return where a project keeps its table *name*, relative to the project: ``tables/<name>.parquet``."""
+    return f"tables/{name}.parquet"
 
 
 def is_url(path: Any) -> bool:

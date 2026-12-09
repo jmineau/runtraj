@@ -38,13 +38,12 @@ from typing import Any, NoReturn
 
 import pandas as pd
 import typer
-import yaml
 from pydantic import ValidationError
 from typer.core import TyperGroup
 
 from runtraj._paths import is_url
 from runtraj._transient import is_transient
-from runtraj.config import _UniqueKeyLoader
+from runtraj.config import read_yaml
 from runtraj.exceptions import MissingClassError, SchedulerError, WorkerDiedError
 from runtraj.execution import schedule as schedules
 from runtraj.execution.backends import Backend, apply_options, get_backend
@@ -68,7 +67,8 @@ from runtraj.project import STATES, Project
 #: driver never takes a typo for a run to retry. 3 says "run it again": the
 #: run was stopped, or hit a connection or I/O error; what finished is on
 #: disk. 4 says "do not": an unexpected error that a retry would repeat. 1 is
-#: the code of a run whose simulations failed, and no other.
+#: the code of a run whose simulations failed, and of ``check`` and ``fetch``
+#: when they find a problem.
 EXIT_COMPLETE, EXIT_FAILED, EXIT_USAGE, EXIT_INTERRUPTED, EXIT_BUG = 0, 1, 2, 3, 4
 
 
@@ -77,7 +77,7 @@ class ExitCodeGroup(TyperGroup):
     The class of a command group (a Typer app with commands under it), which ends a command that raised in an exit code.
 
     ``runtraj`` is built from it (``typer.Typer(cls=ExitCodeGroup)``), and so
-    can another package's command that adds to runtraj's, such as ``stilt``.
+    can another package's command that adds to runtraj's.
 
     Python's own exit code for an uncaught error is 1, which is also the
     code of a run whose simulations failed. A driver that decides on a
@@ -442,13 +442,8 @@ def _start(
         settings = opened.config.execution.model_dump(exclude_unset=True)
     else:
         try:
-            settings = (
-                yaml.load(
-                    execution_file.read_text(encoding="utf-8"), Loader=_UniqueKeyLoader
-                )
-                or {}
-            )
-        except (OSError, yaml.YAMLError) as error:
+            settings = read_yaml(execution_file)
+        except (OSError, ValueError) as error:
             _fail(f"cannot read {execution_file}: {error}")
     if task is not None:
         if backend not in (None, "local"):

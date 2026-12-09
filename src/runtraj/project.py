@@ -19,8 +19,7 @@ opens the directory.
 
 from __future__ import annotations
 
-import re
-from collections.abc import Iterable, Iterator
+from collections.abc import Callable, Iterable, Iterator
 from functools import cached_property
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Self
@@ -29,7 +28,14 @@ import numpy as np
 import pandas as pd
 import pyarrow as pa
 
-from runtraj._paths import absolute, atomic_path, location, write_parquet
+from runtraj._paths import (
+    TABLE_NAME,
+    absolute,
+    atomic_path,
+    location,
+    table_file,
+    write_parquet,
+)
 from runtraj.check import check_project
 from runtraj.config import ProjectConfig
 from runtraj.execution.config import ExecutionConfig
@@ -440,6 +446,10 @@ class Project:
         then knows only those releases.
         """
         self._taken_rows = rows.reset_index(drop=True)
+        self._forget_rows()
+
+    def _forget_rows(self) -> None:
+        """Drop the views built from the rows, which changed."""
         for name in ("_rows", "_positions", "releases", "_simulations"):
             vars(self).pop(name, None)
 
@@ -473,8 +483,8 @@ class Project:
         self._refuse_reserved_labels(
             (k for r in batch for k in r.attrs), self.config.stages
         )
-        known = [self.release(r.id) for r in batch if r.id in self._positions]
-        check_distinct_ids([*known, *batch])
+        known = self._releases(r.id for r in batch if r.id in self._positions)
+        check_distinct_ids([*known.values(), *batch])
         new = list({r.id: r for r in batch if r.id not in self._positions}.values())
         if new:
             self.directory.mkdir(parents=True, exist_ok=True)
@@ -488,18 +498,16 @@ class Project:
             # several projects stays shared (the project is always local).
             with atomic_path(self.releases_path.resolve()) as tmp:
                 tmp.write_text(text, encoding="utf-8")
-            # These were read from the file that just changed.
-            for name in ("_rows", "_positions", "releases", "_simulations"):
-                vars(self).pop(name, None)
+            self._forget_rows()
         return [r.id for r in new]
 
     def table_path(self, name: str) -> Path:
         """Return where the project's table *name* is kept: ``tables/<name>.parquet``."""
-        if not re.fullmatch(r"[A-Za-z0-9_-]+", name):
+        if not TABLE_NAME.fullmatch(name):
             raise ValueError(
                 f"A table name is letters, digits, '_', and '-'; got {name!r}."
             )
-        return self.directory / "tables" / f"{name}.parquet"
+        return self.directory / table_file(name)
 
     def add_table(self, name: str, table: pd.DataFrame) -> Path:
         """
@@ -971,20 +979,41 @@ class Project:
             if with_time and "age" not in stored:
                 stored.append("age")
         frame = self._of_type("particles", sel)
+        particles = self._read_results(
+            "particles", frame, lambda t: particles_from_table(t, with_time), stored
+        )
+        if particles.empty:
+            return particles
+        rest = particles.columns if columns is None else columns
+        return particles.loc[:, first + [c for c in rest if c not in first]]
+
+    def _read_results(
+        self,
+        kind: str,
+        frame: pd.DataFrame,
+        read: Callable[[pa.Table], pd.DataFrame],
+        columns: list[str] | None = None,
+    ) -> pd.DataFrame:
+        """
+        Return the results of type *kind* of the simulations in *frame*, one table.
+
+        Each variant (and realization) that has files is read in one pass with
+        *read*, tagged with its name, and the tables are concatenated in the
+        order of *frame*. Empty, with the ``release``, ``variant`` and
+        ``realization`` columns, when no simulation has a file.
+        """
         parts = []
         for name, k, rows in _groups(frame):
             variant = self.variants[name]
-            present = self.output.present("particles", variant, rows["release"], k)
+            present = self.output.present(kind, variant, rows["release"], k)
             # In selection order: a set would follow each process's string hashing.
             releases = [r for r in dict.fromkeys(rows["release"]) if r in present]
-            table = self.output.table("particles", variant, releases, k, stored)
+            table = self.output.table(kind, variant, releases, k, columns)
             if table.num_rows:
-                parts.append(_tagged(particles_from_table(table, with_time), name, k))
+                parts.append(_tagged(read(table), name, k))
         if not parts:
-            return pd.DataFrame(columns=pd.Index(first))
-        particles = pd.concat(parts, ignore_index=True)
-        rest = particles.columns if columns is None else columns
-        return particles.loc[:, first + [c for c in rest if c not in first]]
+            return pd.DataFrame(columns=pd.Index(["release", "variant", "realization"]))
+        return pd.concat(parts, ignore_index=True)
 
     def _of_type(self, kind: str, sel: Any) -> pd.DataFrame:
         """
@@ -1111,18 +1140,9 @@ class Project:
         first = ["release", "variant", "realization"]
         self._require_type("trajectories", "trajectory")
         frame = self._of_type("trajectories", sel)
-        parts = []
-        for name, k, rows in _groups(frame):
-            variant = self.variants[name]
-            present = self.output.present("trajectories", variant, rows["release"], k)
-            # In selection order: a set would follow each process's string hashing.
-            releases = [r for r in dict.fromkeys(rows["release"]) if r in present]
-            table = self.output.table("trajectories", variant, releases, k)
-            if table.num_rows:
-                parts.append(_tagged(trajectories_from_table(table), name, k))
-        if not parts:
-            return pd.DataFrame(columns=pd.Index(first))
-        found = pd.concat(parts, ignore_index=True)
+        found = self._read_results("trajectories", frame, trajectories_from_table)
+        if found.empty:
+            return found
         return found.loc[:, first + [c for c in found.columns if c not in first]]
 
     # -- running ---------------------------------------------------------------
