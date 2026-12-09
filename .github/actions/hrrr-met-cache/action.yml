@@ -1,0 +1,39 @@
+name: HRRR met cache
+description: >-
+  Restore the HRRR files the tests and the docs build read (tests/met_cache),
+  downloading and saving them when no cache has them. Run it after `uv sync`.
+
+runs:
+  using: composite
+  steps:
+    - name: Restore HRRR met cache
+      id: met-cache
+      uses: actions/cache/restore@v6
+      with:
+        path: tests/met_cache
+        # Bump the version suffix when _MET_BLOCKS changes in tests/conftest.py.
+        # The recorded HYSPLIT runs were recorded on the files this fetch makes
+        # with the locked arlmet (their recorded.yaml); a replay stops when the
+        # files here differ. GitHub keeps a cache per operating system unless it
+        # is saved and restored with enableCrossOsArchive, as here, so the
+        # files one job downloads serve every job, macOS included.
+        key: met-hrrr-2021-v3
+        enableCrossOsArchive: true
+
+    - name: Prewarm HRRR met cache
+      if: steps.met-cache.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        RUNTRAJ_TEST_FETCH_MET: "1"
+      run: |
+        uv run pytest \
+          tests/models/hysplit/test_release_assignment.py::test_hysplit_multipoint_release_points_follow_control_order \
+          --setup-only -q
+
+    - name: Save HRRR met cache
+      if: steps.met-cache.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v6
+      with:
+        path: tests/met_cache
+        key: ${{ steps.met-cache.outputs.cache-primary-key }}
+        enableCrossOsArchive: true

@@ -16,7 +16,7 @@ from runtraj.models.hysplit.crop import _holds_as
 from runtraj.models.hysplit.met import MAX_MET_FILES
 from runtraj.spatial import Bounds
 
-from ...fixtures.factories import write_arl_file
+from ...fixtures.factories import make_archive_met, write_arl_file
 from ...fixtures.platform import WINDOWS
 
 # ---------------------------------------------------------------------------
@@ -118,78 +118,44 @@ def _make_download_met(tmp_path: Path, download: str = "hrrr", **kwargs) -> Met:
     return Met(HysplitMetConfig(directory=tmp_path, download=download, **kwargs))
 
 
-def test_met_download_calls_fetch(tmp_path):
-    """With download, files_for delegates to the arlmet archive's fetch()."""
+@pytest.mark.parametrize(
+    ("settings", "passed"),
+    [
+        ({}, {"mirror": "s3", "bbox": None, "levels": None}),
+        ({"download_from": "ftp"}, {"mirror": "ftp"}),
+        (
+            {"subgrid_bounds": Bounds(xmin=-114.0, xmax=-110.0, ymin=39.0, ymax=42.0)},
+            {"bbox": (-114.0, 39.0, -110.0, 42.0), "levels": None},
+        ),
+        (
+            {
+                "subgrid_bounds": Bounds(
+                    xmin=-114.0, xmax=-110.0, ymin=39.0, ymax=42.0
+                ),
+                "subgrid_levels": 3,
+            },
+            {"levels": [0, 1, 2]},
+        ),
+    ],
+    ids=["default", "download-from", "subgrid-bounds", "subgrid-levels"],
+)
+def test_met_download_passes_its_settings_to_fetch(tmp_path, settings, passed):
+    """With download, files_for delegates to the arlmet archive's fetch(), with the met's mirror, box and levels."""
     mock_archive = MagicMock(step=pd.Timedelta(hours=1))
     mock_archive.fetch.return_value = [tmp_path / "file1", tmp_path / "file2"]
     for f in mock_archive.fetch.return_value:
         f.touch()
 
-    met = _make_download_met(tmp_path)
+    met = _make_download_met(tmp_path, **settings)
     met._archive = mock_archive  # inject mock
 
     files = _run_files(met, "2024-07-18 12:00", -24)
 
     mock_archive.fetch.assert_called_once()
-    call_kwargs = mock_archive.fetch.call_args
-    assert call_kwargs.kwargs["dest_dir"] == tmp_path
-    assert call_kwargs.kwargs["mirror"] == "s3"
-    assert call_kwargs.kwargs["bbox"] is None
-    assert call_kwargs.kwargs["levels"] is None
+    kwargs = mock_archive.fetch.call_args.kwargs
+    assert kwargs["dest_dir"] == tmp_path
+    assert {k: kwargs[k] for k in passed} == passed
     assert len(files) == 2
-
-
-def test_met_download_from_is_passed_to_fetch(tmp_path):
-    mock_archive = MagicMock(step=pd.Timedelta(hours=1))
-    mock_archive.fetch.return_value = [tmp_path / "file1"]
-    (tmp_path / "file1").touch()
-
-    met = _make_download_met(tmp_path, download_from="ftp")
-    met._archive = mock_archive
-    _run_files(met, "2024-07-18 12:00", -24)
-
-    assert mock_archive.fetch.call_args.kwargs["mirror"] == "ftp"
-
-
-def test_met_download_with_subgrid_passes_bbox(tmp_path):
-    """``download`` + ``subgrid_bounds`` passes bbox to arlmet fetch."""
-    mock_archive = MagicMock(step=pd.Timedelta(hours=1))
-    mock_archive.fetch.return_value = [tmp_path / "file1"]
-    (tmp_path / "file1").touch()
-
-    bounds = Bounds(xmin=-114.0, xmax=-110.0, ymin=39.0, ymax=42.0)
-    met = Met(
-        HysplitMetConfig(
-            directory=tmp_path,
-            download="hrrr",
-            subgrid_bounds=bounds,
-        ),
-    )
-    met._archive = mock_archive
-
-    _run_files(met, "2024-07-18 12:00", -24)
-
-    bbox = mock_archive.fetch.call_args.kwargs["bbox"]
-    assert bbox == (-114.0, 39.0, -110.0, 42.0)
-    assert mock_archive.fetch.call_args.kwargs["levels"] is None
-
-
-def test_met_download_passes_subgrid_levels(tmp_path):
-    """``download`` + ``subgrid_levels=N`` asks arlmet to keep the lowest N levels."""
-    mock_archive = MagicMock(step=pd.Timedelta(hours=1))
-    mock_archive.fetch.return_value = [tmp_path / "file1"]
-    (tmp_path / "file1").touch()
-
-    met = _make_download_met(
-        tmp_path,
-        subgrid_bounds=Bounds(xmin=-114.0, xmax=-110.0, ymin=39.0, ymax=42.0),
-        subgrid_levels=3,
-    )
-    met._archive = mock_archive
-
-    _run_files(met, "2024-07-18 12:00", -24)
-
-    assert mock_archive.fetch.call_args.kwargs["levels"] == [0, 1, 2]
 
 
 def test_met_download_with_no_files_raises(tmp_path):
@@ -1242,21 +1208,7 @@ def test_a_forward_download_gets_the_file_of_the_met_step_after_its_end(tmp_path
 
 def _archive_files(tmp_path, download, release, hours):
     """The files of the real *download* archive that a run's download asks for (no network)."""
-    from arlmet.archives import get_archive
-
-    archive = get_archive(download)
-    asked: list[tuple[pd.Timestamp, pd.Timestamp]] = []
-
-    def fetch(start, end, **kwargs):
-        asked.append((start, end))
-        return [
-            tmp_path / path.split("/")[-1]
-            for path in archive.paths_for_range(start, end)
-        ]
-
-    archive.fetch = fetch  # type: ignore[method-assign]
-    met = _make_download_met(tmp_path, download)
-    met._archive = archive
+    met = make_archive_met(tmp_path, download)
     return [path.name for path in _run_files(met, release, hours)]
 
 

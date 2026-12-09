@@ -49,9 +49,7 @@ jobs:
           python-version: "3.13"
 
       - name: Install
-        run: |
-          uv sync --locked --extra download
-          uv pip install s3fs
+        run: uv sync --locked --extra download
 
       - name: Make the HYSPLIT folder
         # Programs that replay the recorded runs, in /opt/hysplit, with the

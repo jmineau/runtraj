@@ -5,10 +5,14 @@ from __future__ import annotations
 import importlib
 import os
 import sys
+from pathlib import Path
 
 import pytest
 
 WINDOWS = sys.platform == "win32"
+
+#: The repository's root, for a test that starts Python in a process of its own and must import this checkout.
+REPOSITORY = Path(__file__).parents[2]
 
 
 def not_on_windows(reason: str) -> pytest.MarkDecorator:

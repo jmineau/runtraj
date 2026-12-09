@@ -55,31 +55,8 @@ jobs:
         run: uv run just replay-folder 5.4.2 "$RUNNER_TEMP/hysplit" >> "$GITHUB_PATH"
 
       # The Getting Started page runs a real simulation on the met files the
-      # tests cache: the same cache and key as tests.yml.
-      - name: Restore HRRR met cache
-        id: met-cache
-        uses: actions/cache/restore@v6
-        with:
-          path: tests/met_cache
-          key: met-hrrr-2021-v3
-          enableCrossOsArchive: true
-
-      - name: Prewarm HRRR met cache
-        if: steps.met-cache.outputs.cache-hit != 'true'
-        env:
-          RUNTRAJ_TEST_FETCH_MET: "1"
-        run: |
-          uv run pytest \
-            tests/models/hysplit/test_release_assignment.py::test_hysplit_multipoint_release_points_follow_control_order \
-            --setup-only -q
-
-      - name: Save HRRR met cache
-        if: steps.met-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v6
-        with:
-          path: tests/met_cache
-          key: ${{ steps.met-cache.outputs.cache-primary-key }}
-          enableCrossOsArchive: true
+      # tests cache: the same cache as tests.yml (one action).
+      - uses: $/.github/actions/hrrr-met-cache
 
       - name: Build
         env:

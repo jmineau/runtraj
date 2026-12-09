@@ -67,32 +67,25 @@ def _model_run(tmp_path: Path, build: Path, outdt: int):
 
 
 @pytest.mark.parametrize("outdt", [0, 30])
-def test_a_hycs_std_killed_part_way_fails_with_its_signal(tmp_path, outdt):
+@pytest.mark.parametrize(
+    ("ending", "said"),
+    [("kill -KILL $$", "SIGKILL"), ("exit 1", "status 1")],
+    ids=["killed", "exit-1"],
+)
+def test_a_hycs_std_that_ends_badly_part_way_fails_with_how(
+    tmp_path, outdt, ending, said
+):
     """Its partial file is not read as a finished run, with ``outdt`` 0 or above."""
     partial = _particle_dat(tmp_path / "partial.dat", 120)
     build = _fake_hycs_std(
-        tmp_path / "build", f"cp {partial} {PARTICLE_FILE}\nkill -KILL $$\n"
+        tmp_path / "build", f"cp {partial} {PARTICLE_FILE}\n{ending}\n"
     )
 
     with pytest.raises(SimulationError) as caught:
         _model_run(tmp_path, build, outdt)
 
     assert caught.value.reason == FailureReason.EXIT_STATUS
-    assert "SIGKILL" in str(caught.value)
-
-
-@pytest.mark.parametrize("outdt", [0, 30])
-def test_a_hycs_std_that_exits_1_part_way_fails_with_its_status(tmp_path, outdt):
-    partial = _particle_dat(tmp_path / "partial.dat", 120)
-    build = _fake_hycs_std(
-        tmp_path / "build", f"cp {partial} {PARTICLE_FILE}\nexit 1\n"
-    )
-
-    with pytest.raises(SimulationError) as caught:
-        _model_run(tmp_path, build, outdt)
-
-    assert caught.value.reason == FailureReason.EXIT_STATUS
-    assert "status 1" in str(caught.value)
+    assert said in str(caught.value)
 
 
 @pytest.mark.parametrize(
