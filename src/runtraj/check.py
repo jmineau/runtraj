@@ -1,7 +1,7 @@
 """
 The check before a run: what would stop a project's simulations, found without running one.
 
-:func:`check_project` looks at the inputs of a project, never at its results.
+``check_project`` looks at the inputs of a project, never at its results.
 The checks are listed in :meth:`runtraj.Project.check`.
 ``Project.check`` and ``runtraj check`` call it.
 """
@@ -21,8 +21,8 @@ if TYPE_CHECKING:
     from runtraj.project import Project
     from runtraj.variant import Variant
 
-#: The columns of the table :func:`~runtraj.check.check_project` returns.
-CHECK_COLUMNS = ("check", "variant", "release", "message")
+#: The columns of the table ``check_project`` returns.
+_CHECK_COLUMNS = ("check", "variant", "release", "message")
 
 #: One thing found, a tuple of its check, the release it is about (``None`` when it is not about one), and what is wrong.
 _Finding = tuple[str, str | None, str]
@@ -73,7 +73,7 @@ def check_project(project: Project) -> pd.DataFrame:
         (check, ", ".join(names), release, message)
         for (check, release, message), names in found.items()
     ]
-    return pd.DataFrame(table, columns=list(CHECK_COLUMNS)).astype("string")
+    return pd.DataFrame(table, columns=list(_CHECK_COLUMNS)).astype("string")
 
 
 def look_alike_mets(variants: Iterable[Variant]) -> list[tuple[list[str], str]]:
@@ -240,6 +240,3 @@ def _terrain_height_checks(variant: Variant, rows: pd.DataFrame) -> Iterator[_Ch
         "made again"
     )
     yield ("terrain_height", message), lambda: [("terrain_height", None, message)]
-
-
-__all__ = ["CHECK_COLUMNS", "check_project"]

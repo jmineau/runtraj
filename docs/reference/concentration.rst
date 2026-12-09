@@ -47,7 +47,6 @@ another type refuses it.
    results.ResultType
    results.result_type
    results.model_result
-   results.write_result
 
 A concentration result
 ----------------------

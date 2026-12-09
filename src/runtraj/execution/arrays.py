@@ -179,7 +179,7 @@ def status_after_job(project: Project, release_ids: list[str]) -> pd.DataFrame:
     Return the status table of *release_ids* after a job array ended.
 
     When some simulations look unfinished, their results are listed once
-    more :data:`RELIST_SECONDS` later, since a network filesystem can show
+    more ``RELIST_SECONDS`` later, since a network filesystem can show
     the submitting node a compute node's new files late.
     """
     table = _status(project, release_ids)
@@ -200,10 +200,6 @@ def _unfinished(table: pd.DataFrame) -> bool:
 
 
 __all__ = [
-    "RELIST_SECONDS",
     "array_size",
-    "status_after_job",
-    "submission_folder",
-    "task_command",
     "write_submission",
 ]

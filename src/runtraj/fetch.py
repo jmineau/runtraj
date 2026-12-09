@@ -1,7 +1,7 @@
 """
 The fetch before a run: the met files a project's unfinished simulations need, got once.
 
-:func:`fetch_project` asks each variant's transport model for the files its
+``fetch_project`` asks each variant's transport model for the files its
 runs would ask for, so the runs that follow find them and download nothing.
 ``Project.fetch`` and ``runtraj fetch`` call it.
 """
@@ -18,7 +18,7 @@ from runtraj.models import run_window
 if TYPE_CHECKING:
     from runtraj.project import Project
 
-#: The columns of the table :func:`~runtraj.fetch.fetch_project` returns.
+#: The columns of the table ``fetch_project`` returns.
 FETCH_COLUMNS = ("met", "file", "message")
 
 
@@ -71,6 +71,3 @@ def downloads(project: Project, variants: Iterable[str]) -> bool:
         if variant.met_config.downloads():
             return True
     return False
-
-
-__all__ = ["FETCH_COLUMNS", "downloads", "fetch_project"]

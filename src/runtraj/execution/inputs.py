@@ -384,7 +384,6 @@ __all__ = [
     "check_output_outside_copy",
     "copy_inputs",
     "get",
-    "has_file",
     "hash_inputs",
     "lock",
     "pull",
