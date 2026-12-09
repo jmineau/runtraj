@@ -1,6 +1,6 @@
 """HYSPLIT, the transport model: its config and its met config, writing its input files, running ``hycs_std`` or ``hyts_std``, and reading what it writes."""
 
-from .build import data_tables, find_hycs_std, find_program
+from .build import data_tables, find_program
 from .cdump import read_cdump
 from .concentration_config import ConcentrationGrid, Conversion, Pollutant
 from .config import HysplitConfig
@@ -22,7 +22,6 @@ __all__ = [
     "HysplitMetConfig",
     "Pollutant",
     "data_tables",
-    "find_hycs_std",
     "find_program",
     "read_cdump",
     "read_namelist",

@@ -209,23 +209,6 @@ def _file_sha256(path: str, mtime_ns: int, size: int) -> str:
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def find_hycs_std(directory: str | Path | None = None) -> Path:
-    """
-    Return the ``hycs_std`` a run uses: ``exec/hycs_std`` under *directory*, else the first on ``PATH``.
-
-    runtraj does not include HYSPLIT, so the build is yours. *directory* is
-    the HYSPLIT folder as unpacked (``directory`` under ``models: hysplit:``
-    in ``config.yaml``), which holds ``exec/`` and ``bdyfiles/``.
-
-    Raises
-    ------
-    ProgramNotFoundError
-        If *directory* has no ``exec/hycs_std``, or its ``hycs_std`` is not
-        executable; without *directory*, if no ``hycs_std`` is on ``PATH``.
-    """
-    return find_program(HYCS_STD_FILE, directory)
-
-
 def data_tables(
     directory: str | Path | None = None, program: str = HYCS_STD_FILE
 ) -> dict[str, Path | bytes]:

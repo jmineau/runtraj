@@ -41,9 +41,10 @@ of the ``hysplit`` block under ``models:``.
 The HYSPLIT build
 -----------------
 
-runtraj includes no HYSPLIT. :func:`~runtraj.models.hysplit.find_hycs_std`
-returns the ``hycs_std`` a run uses: ``exec/hycs_std`` under ``directory``, or else the
-first on ``PATH`` (:doc:`../getting_started/installation`).
+runtraj includes no HYSPLIT. :func:`~runtraj.models.hysplit.find_program`
+returns the program a run uses, ``hycs_std`` or ``hyts_std`` in the trajectory mode:
+``exec/<name>`` under ``directory``, or else the first on ``PATH``
+(:doc:`../getting_started/installation`).
 :meth:`HysplitModel.sha256 <runtraj.models.hysplit.HysplitModel.sha256>`
 is its checksum, part of each run's settings, and
 :meth:`HysplitModel.version <runtraj.models.hysplit.HysplitModel.version>`
@@ -56,7 +57,6 @@ run uses, from the ``bdyfiles/`` folder of ``directory`` or beside the
    :toctree: _api
    :nosignatures:
 
-   runtraj.models.hysplit.find_hycs_std
    runtraj.models.hysplit.find_program
    runtraj.models.hysplit.data_tables
    runtraj.models.hysplit.build.hysplit_version
