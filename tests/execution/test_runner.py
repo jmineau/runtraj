@@ -9,14 +9,15 @@ from types import SimpleNamespace
 import pytest
 import yaml
 
-from runtraj.execution import arrays, backends, runner, slurm
+from runtraj.execution import arrays, runner, slurm
+from runtraj.execution.arrays import slug
 from runtraj.execution.config import (
     ExecutionConfig,
     FetchConfig,
     SlurmConfig,
     slurm_minutes,
 )
-from runtraj.execution.runner import _project_slug, resolve_compute_root, task_share
+from runtraj.execution.runner import resolve_compute_root, task_share
 from runtraj.project import Project
 from tests.fixtures.platform import not_on_windows
 
@@ -115,7 +116,7 @@ def test_submit_says_why_sbatch_refused(pending, commands, tmp_path):
 def test_waiting_stops_when_the_scheduler_says_nothing_for_too_long(
     commands, monkeypatch
 ):
-    monkeypatch.setattr(backends, "SILENT_SCHEDULER_SECONDS", 0)
+    monkeypatch.setattr(arrays, "SILENT_SCHEDULER_SECONDS", 0)
     commands.answers["sacct"] = [
         _out(returncode=1, stderr="Slurm accounting storage is disabled")
     ]
@@ -277,16 +278,15 @@ def test_a_slurm_run_needs_a_time_limit():
 
 
 @pytest.mark.parametrize(
-    ("directory", "expected"),
+    ("name", "expected"),
     [
-        ("/data/projects/My_Project", "my-project"),
-        ("/data/projects/My_Project/", "my-project"),
-        ("/data/Weird  Name!!", "weird-name"),
+        ("My_Project", "my-project"),
+        ("Weird  Name!!", "weird-name"),
         ("", "project"),
     ],
 )
-def test_project_slug_names_the_slurm_job(directory, expected):
-    assert _project_slug(directory) == expected
+def test_slug_names_the_slurm_job(name, expected):
+    assert slug(name) == expected
 
 
 # ---------------------------------------------------------------------------

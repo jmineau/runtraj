@@ -28,13 +28,14 @@ from typing import TYPE_CHECKING
 from runtraj.exceptions import SchedulerError
 from runtraj.execution.arrays import (
     array_size,
+    check_scheduler_answered,
+    slug,
     status_after_job,
     task_command,
     write_submission,
 )
-from runtraj.execution.backends import Backend, check_scheduler_answered
+from runtraj.execution.backends import Backend
 from runtraj.execution.config import ExecutionConfig, PbsConfig
-from runtraj.execution.runner import _project_slug
 
 if TYPE_CHECKING:
     import pandas as pd
@@ -83,7 +84,7 @@ def job_script(
         )
     lines = [
         "#!/bin/bash",
-        f"#PBS -N runtraj-{_project_slug(project.directory)}",
+        f"#PBS -N runtraj-{slug(project.name)}",
         *([f"#PBS -J {array}"] if array else []),
         *(
             f"#PBS -l {key}={value}"
