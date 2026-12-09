@@ -224,14 +224,14 @@ def calc_pbl_height(
     >>> meta = runtraj.particles.particles_metadata(
     ...     sim.particles_path
     ... )  # doctest: +SKIP
-    >>> mlht = runtraj.sampling.calc_pbl_height(
+    >>> mixed_layer_height = runtraj.sampling.calc_pbl_height(
     ...     sim.particles, meta.met_files
     ... )  # doctest: +SKIP
 
     A FLEXPART run on ERA5, with the met its transport model opens:
 
     >>> met = met_config.open(files, bounds)  # doctest: +SKIP
-    >>> mlht = runtraj.sampling.calc_pbl_height(
+    >>> mixed_layer_height = runtraj.sampling.calc_pbl_height(
     ...     particles, met, method="flexpart"
     ... )  # doctest: +SKIP
     """
@@ -255,7 +255,8 @@ def calc_pbl_height(
         raise ValueError(
             "calc_pbl_height needs a 'time' column: the release time plus 'age' seconds."
         )
-    _check_z_top(particles, z_top)
+    if method != "flexpart":  # it reads the met's own levels, not HYSPLIT's
+        _check_z_top(particles, z_top)
     internal_grid = _recorded_internal_grid(particles, z_top)
     with _opened(met) as sources:
         names = _met_variables(sources)
