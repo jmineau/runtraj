@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=6639b3db"></script>
+    <script src="../../../../_static/documentation_options.js?v=c4c32e59"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev39+g4070f2e24" />
+  <meta name="docsearch:version" content="0.1.0a10.dev40+g329033029" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -694,8 +694,9 @@
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
 <span class="sd">        MeteorologyError</span>
-<span class="sd">            Before FLEXPART runs, when the met files do not cover *window*</span>
-<span class="sd">            or one between is missing.</span>
+<span class="sd">            Before FLEXPART runs, when the met files do not cover *window*,</span>
+<span class="sd">            the run ends on the first or last of them, or one between is</span>
+<span class="sd">            missing (:func:`~runtraj.models.flexpart.met.files_for`).</span>
 <span class="sd">        SimulationError</span>
 <span class="sd">            With FLEXPART's output in ``log`` (:attr:`log_file`): ``reason`` ``TIMEOUT`` when</span>
 <span class="sd">            the run exceeded *timeout* seconds, ``EXIT_STATUS`` when</span>
@@ -704,7 +705,8 @@
 <span class="sd">            :func:`~runtraj.models.flexpart.read_partoutput` refuses.</span>
 <span class="sd">        """</span>
         <span class="k">assert</span> <span class="n">workdir</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"runtraj gives FLEXPART a workdir (needs_workdir)"</span>
-        <span class="n">met_files</span> <span class="o">=</span> <span class="n">files_for</span><span class="p">(</span><span class="n">catalog</span><span class="p">(</span><span class="n">met</span><span class="o">.</span><span class="n">directory</span><span class="p">,</span> <span class="n">met</span><span class="o">.</span><span class="n">pattern</span><span class="p">),</span> <span class="n">window</span><span class="p">)</span>
+        <span class="n">available</span> <span class="o">=</span> <span class="n">catalog</span><span class="p">(</span><span class="n">met</span><span class="o">.</span><span class="n">directory</span><span class="p">,</span> <span class="n">met</span><span class="o">.</span><span class="n">pattern</span><span class="p">)</span>
+        <span class="n">met_files</span> <span class="o">=</span> <span class="n">files_for</span><span class="p">(</span><span class="n">available</span><span class="p">,</span> <span class="n">release</span><span class="o">.</span><span class="n">time</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">n_hours</span><span class="p">)</span>
         <span class="n">write_inputs</span><span class="p">(</span><span class="n">workdir</span><span class="p">,</span> <span class="n">release</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">met</span><span class="p">,</span> <span class="n">window</span><span class="p">,</span> <span class="n">met_files</span><span class="p">)</span>
         <span class="n">run_flexpart</span><span class="p">(</span><span class="n">workdir</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">timeout</span><span class="p">)</span>
         <span class="n">outputs</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">((</span><span class="n">workdir</span> <span class="o">/</span> <span class="s2">"output"</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"partoutput_*.nc"</span><span class="p">))</span>

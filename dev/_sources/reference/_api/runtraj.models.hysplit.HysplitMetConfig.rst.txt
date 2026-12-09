@@ -45,6 +45,6 @@ Inherited
 ---------
 
 
-From :class:`~.MetConfig`: :py:obj:`~.MetConfig.open`
+From :class:`~.MetConfig`: :py:obj:`~.MetConfig.needs_next_step`, :py:obj:`~.MetConfig.open`
 
 

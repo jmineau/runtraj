@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=6639b3db"></script>
+    <script src="../../_static/documentation_options.js?v=c4c32e59"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev39+g4070f2e24" />
+  <meta name="docsearch:version" content="0.1.0a10.dev40+g329033029" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -481,16 +481,18 @@
 <span class="sd">is quicker; :func:`run_stage` checks the stage in a project.</span>
 
 <span class="sd">:func:`check_model` is for a transport model of your own: it checks the promises</span>
-<span class="sd">runtraj relies on.</span>
+<span class="sd">runtraj relies on. :func:`check_end_of_met` is for its met: it checks which</span>
+<span class="sd">files a run gets, whatever time the run ends at.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
+<span class="kn">import</span><span class="w"> </span><span class="nn">bisect</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Mapping</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">Mapping</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
@@ -498,7 +500,8 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConfigDict</span><span class="p">,</span> <span class="n">Field</span><span class="p">,</span> <span class="n">ValidationError</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj._plugins</span><span class="w"> </span><span class="kn">import</span> <span class="n">near_miss</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimulationError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj._time</span><span class="w"> </span><span class="kn">import</span> <span class="n">naive_utc</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">MeteorologyError</span><span class="p">,</span> <span class="n">SimulationError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">RESERVED_SETTINGS</span><span class="p">,</span>
     <span class="n">MetConfig</span><span class="p">,</span>
@@ -506,6 +509,7 @@
     <span class="n">ModelRun</span><span class="p">,</span>
     <span class="n">TransportConfig</span><span class="p">,</span>
     <span class="n">TransportModel</span><span class="p">,</span>
+    <span class="n">run_window</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">CHECK_COLUMNS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models.run</span><span class="w"> </span><span class="kn">import</span> <span class="n">_refused</span><span class="p">,</span> <span class="n">_release_points</span><span class="p">,</span> <span class="n">_run_one</span>
@@ -949,7 +953,135 @@
     <span class="n">path</span><span class="o">.</span><span class="n">unlink</span><span class="p">()</span>
 
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"ReplayModel"</span><span class="p">,</span> <span class="s2">"check_model"</span><span class="p">,</span> <span class="s2">"run_stage"</span><span class="p">]</span>
+<div class="viewcode-block" id="check_end_of_met">
+<a class="viewcode-back" href="../../reference/_api/runtraj.testing.check_end_of_met.html#runtraj.testing.check_end_of_met">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">check_end_of_met</span><span class="p">(</span>
+    <span class="n">met</span><span class="p">:</span> <span class="n">MetConfig</span><span class="p">,</span>
+    <span class="n">steps</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">],</span>
+    <span class="n">files</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">]],</span>
+    <span class="n">run</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Check that *met* gives a run the met steps around every time it computes at, whatever time the run ends at.</span>
+
+<span class="sd">    A transport model interpolates its meteorology in time, so a run needs</span>
+<span class="sd">    every met step from the one at or before its start to the one at or</span>
+<span class="sd">    after its end, and the one after that when it ends exactly on a step</span>
+<span class="sd">    and ``met.needs_next_step`` is set</span>
+<span class="sd">    (:attr:`~runtraj.models.MetConfig.needs_next_step`). A file search that</span>
+<span class="sd">    gets the end wrong fails a run that has its files, hands the model a</span>
+<span class="sd">    file it does not need, or leaves the last output without met values.</span>
+<span class="sd">    Call this from the tests of a met of your own, on files with steps an</span>
+<span class="sd">    hour apart and on files with steps several hours apart.</span>
+
+<span class="sd">    It asks for the files of backward and forward runs two met steps long</span>
+<span class="sd">    that end between two steps of one file, between two files, on a step</span>
+<span class="sd">    inside a file, on the last step of a file in the direction of the run,</span>
+<span class="sd">    and on the last step the folder has in that direction. Each must get</span>
+<span class="sd">    exactly the files that hold the steps it needs. A run that needs a step</span>
+<span class="sd">    beyond the last one the folder has must be refused with a</span>
+<span class="sd">    :class:`~runtraj.exceptions.MeteorologyError` that names the time the</span>
+<span class="sd">    run ends at.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    met : MetConfig</span>
+<span class="sd">        The met config, read for its ``needs_next_step``.</span>
+<span class="sd">    steps : mapping of datetime-like to path</span>
+<span class="sd">        Every met step the folder holds and the file that holds it: one</span>
+<span class="sd">        stretch of evenly spaced steps, six or more.</span>
+<span class="sd">    files : callable</span>
+<span class="sd">        ``files(release_time, n_hours)`` returns the files the transport</span>
+<span class="sd">        model is given for that run, found as its ``run`` finds them.</span>
+<span class="sd">    run : callable, optional</span>
+<span class="sd">        ``run(release_time, n_hours)`` runs the transport model on *met* and</span>
+<span class="sd">        returns its particles. Each run that gets files is then made, and</span>
+<span class="sd">        must leave no particle short of the end and no NaN in the last</span>
+<span class="sd">        output of a column that has values earlier. Release the particles</span>
+<span class="sd">        where none leaves the met's domain within the run.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    AssertionError</span>
+<span class="sd">        Naming the run and what it got.</span>
+<span class="sd">    """</span>
+    <span class="n">held</span> <span class="o">=</span> <span class="p">{</span><span class="n">naive_utc</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="n">t</span><span class="p">)):</span> <span class="n">Path</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">steps</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+    <span class="n">times</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">held</span><span class="p">)</span>
+    <span class="n">step</span> <span class="o">=</span> <span class="n">times</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">times</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">times</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">times</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">6</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span>
+        <span class="n">b</span> <span class="o">-</span> <span class="n">a</span> <span class="o">==</span> <span class="n">step</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">times</span><span class="p">,</span> <span class="n">times</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="p">),</span> <span class="s2">"steps must be one stretch of six or more evenly spaced met steps"</span>
+    <span class="n">hours</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">step</span> <span class="o">/</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">hours</span><span class="o">=</span><span class="mi">1</span><span class="p">)))</span>  <span class="c1"># two met steps</span>
+    <span class="k">for</span> <span class="n">sign</span> <span class="ow">in</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">way</span> <span class="o">=</span> <span class="n">times</span><span class="p">[::</span><span class="n">sign</span><span class="p">]</span>  <span class="c1"># the steps in the direction of the run</span>
+        <span class="n">pairs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">way</span><span class="p">,</span> <span class="n">way</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+        <span class="n">inside</span> <span class="o">=</span> <span class="p">[</span><span class="n">a</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">pairs</span> <span class="k">if</span> <span class="n">held</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">==</span> <span class="n">held</span><span class="p">[</span><span class="n">b</span><span class="p">]]</span>
+        <span class="n">edges</span> <span class="o">=</span> <span class="p">[</span><span class="n">a</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">pairs</span> <span class="k">if</span> <span class="n">held</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">!=</span> <span class="n">held</span><span class="p">[</span><span class="n">b</span><span class="p">]]</span>
+        <span class="n">ends</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"on the last step the folder has"</span><span class="p">:</span> <span class="n">way</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]}</span>
+        <span class="k">if</span> <span class="n">inside</span><span class="p">:</span>
+            <span class="n">ends</span><span class="p">[</span><span class="s2">"on a step inside a file"</span><span class="p">]</span> <span class="o">=</span> <span class="n">inside</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+            <span class="n">ends</span><span class="p">[</span><span class="s2">"between two steps of a file"</span><span class="p">]</span> <span class="o">=</span> <span class="n">inside</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">sign</span> <span class="o">*</span> <span class="n">step</span> <span class="o">/</span> <span class="mi">2</span>
+        <span class="k">if</span> <span class="n">edges</span><span class="p">:</span>
+            <span class="n">ends</span><span class="p">[</span><span class="s2">"on the last step of a file"</span><span class="p">]</span> <span class="o">=</span> <span class="n">edges</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+            <span class="n">ends</span><span class="p">[</span><span class="s2">"between two files"</span><span class="p">]</span> <span class="o">=</span> <span class="n">edges</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">sign</span> <span class="o">*</span> <span class="n">step</span> <span class="o">/</span> <span class="mi">2</span>
+        <span class="k">for</span> <span class="n">where</span><span class="p">,</span> <span class="n">end</span> <span class="ow">in</span> <span class="n">ends</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">_check_end</span><span class="p">(</span><span class="n">met</span><span class="p">,</span> <span class="n">held</span><span class="p">,</span> <span class="n">files</span><span class="p">,</span> <span class="n">run</span><span class="p">,</span> <span class="n">sign</span> <span class="o">*</span> <span class="n">hours</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="n">where</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_check_end</span><span class="p">(</span>
+    <span class="n">met</span><span class="p">:</span> <span class="n">MetConfig</span><span class="p">,</span>
+    <span class="n">held</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">,</span> <span class="n">Path</span><span class="p">],</span>
+    <span class="n">files</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">]],</span>
+    <span class="n">run</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">n_hours</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">end</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">,</span>
+    <span class="n">where</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Check the files, and the particles when *run* is given, of one run of *n_hours* that ends at *end*."""</span>
+    <span class="n">release</span> <span class="o">=</span> <span class="n">end</span> <span class="o">-</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">hours</span><span class="o">=</span><span class="n">n_hours</span><span class="p">)</span>
+    <span class="n">what</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"a </span><span class="si">{</span><span class="s1">'backward'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">n_hours</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'forward'</span><span class="si">}</span><span class="s2"> run from </span><span class="si">{</span><span class="n">release</span><span class="si">}</span><span class="s2"> "</span>
+        <span class="sa">f</span><span class="s2">"that ends </span><span class="si">{</span><span class="n">where</span><span class="si">}</span><span class="s2">, at </span><span class="si">{</span><span class="n">end</span><span class="si">}</span><span class="s2">"</span>
+    <span class="p">)</span>
+    <span class="n">times</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">held</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">times</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">release</span> <span class="o">&lt;=</span> <span class="n">times</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="sa">f</span><span class="s2">"steps do not hold the start of </span><span class="si">{</span><span class="n">what</span><span class="si">}</span><span class="s2">"</span>
+    <span class="c1"># The rule written out on the steps, apart from met_window, so each checks the other.</span>
+    <span class="n">start</span><span class="p">,</span> <span class="n">stop</span> <span class="o">=</span> <span class="n">run_window</span><span class="p">(</span><span class="n">release</span><span class="p">,</span> <span class="n">n_hours</span><span class="p">)</span>
+    <span class="n">first</span> <span class="o">=</span> <span class="n">bisect</span><span class="o">.</span><span class="n">bisect_right</span><span class="p">(</span><span class="n">times</span><span class="p">,</span> <span class="n">start</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>  <span class="c1"># the step at or before the start</span>
+    <span class="n">last</span> <span class="o">=</span> <span class="n">bisect</span><span class="o">.</span><span class="n">bisect_left</span><span class="p">(</span><span class="n">times</span><span class="p">,</span> <span class="n">stop</span><span class="p">)</span>  <span class="c1"># the step at or after the end</span>
+    <span class="k">if</span> <span class="n">end</span> <span class="ow">in</span> <span class="n">held</span> <span class="ow">and</span> <span class="n">met</span><span class="o">.</span><span class="n">needs_next_step</span><span class="p">:</span>
+        <span class="n">first</span><span class="p">,</span> <span class="n">last</span> <span class="o">=</span> <span class="p">(</span><span class="n">first</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">last</span><span class="p">)</span> <span class="k">if</span> <span class="n">n_hours</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">last</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">first</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">last</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">times</span><span class="p">):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">got</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">files</span><span class="p">(</span><span class="n">release</span><span class="p">,</span> <span class="n">n_hours</span><span class="p">))</span>
+        <span class="k">except</span> <span class="n">MeteorologyError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="k">assert</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">end</span><span class="si">:</span><span class="s2">%Y-%m-%d %H:%M</span><span class="si">}</span><span class="s2">"</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">),</span> <span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"the error for </span><span class="si">{</span><span class="n">what</span><span class="si">}</span><span class="s2"> must name that time: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">"</span>
+            <span class="p">)</span>
+            <span class="k">return</span>
+        <span class="k">raise</span> <span class="ne">AssertionError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">what</span><span class="si">}</span><span class="s2"> needs the met step beyond it, which the folder does not "</span>
+            <span class="sa">f</span><span class="s2">"have, so it must fail with a MeteorologyError; it got </span><span class="si">{</span><span class="n">got</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span>
+    <span class="n">needed</span> <span class="o">=</span> <span class="p">{</span><span class="n">held</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">times</span><span class="p">[</span><span class="n">first</span> <span class="p">:</span> <span class="n">last</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]}</span>
+    <span class="n">got</span> <span class="o">=</span> <span class="p">{</span><span class="n">Path</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">files</span><span class="p">(</span><span class="n">release</span><span class="p">,</span> <span class="n">n_hours</span><span class="p">)}</span>
+    <span class="k">assert</span> <span class="n">got</span> <span class="o">==</span> <span class="n">needed</span><span class="p">,</span> <span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">what</span><span class="si">}</span><span class="s2"> needs </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">name</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">needed</span><span class="p">)</span><span class="si">}</span><span class="s2"> "</span>
+        <span class="sa">f</span><span class="s2">"and got </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">name</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">got</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">run</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span>
+    <span class="n">particles</span> <span class="o">=</span> <span class="n">run</span><span class="p">(</span><span class="n">release</span><span class="p">,</span> <span class="n">n_hours</span><span class="p">)</span>
+    <span class="n">at_end</span> <span class="o">=</span> <span class="n">particles</span><span class="p">[</span><span class="n">particles</span><span class="p">[</span><span class="s2">"age"</span><span class="p">]</span> <span class="o">==</span> <span class="n">n_hours</span> <span class="o">*</span> <span class="mi">3600</span><span class="p">]</span>
+    <span class="n">short</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">particles</span><span class="p">[</span><span class="s2">"particle"</span><span class="p">])</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">at_end</span><span class="p">[</span><span class="s2">"particle"</span><span class="p">])</span>
+    <span class="k">assert</span> <span class="ow">not</span> <span class="n">short</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">short</span><span class="p">)</span><span class="si">}</span><span class="s2"> particles of </span><span class="si">{</span><span class="n">what</span><span class="si">}</span><span class="s2"> stop before its end"</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="n">at_end</span><span class="o">.</span><span class="n">select_dtypes</span><span class="p">(</span><span class="s2">"number"</span><span class="p">)</span>
+    <span class="n">nan</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">values</span> <span class="k">if</span> <span class="n">values</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">any</span><span class="p">()</span> <span class="ow">and</span> <span class="n">particles</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span><span class="o">.</span><span class="n">any</span><span class="p">()]</span>
+    <span class="k">assert</span> <span class="ow">not</span> <span class="n">nan</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"the last output of </span><span class="si">{</span><span class="n">what</span><span class="si">}</span><span class="s2"> has NaN in </span><span class="si">{</span><span class="n">nan</span><span class="si">}</span><span class="s2">"</span>
+
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"ReplayModel"</span><span class="p">,</span> <span class="s2">"check_end_of_met"</span><span class="p">,</span> <span class="s2">"check_model"</span><span class="p">,</span> <span class="s2">"run_stage"</span><span class="p">]</span>
 </pre></div>
 
                 </article>

@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=6639b3db"></script>
+    <script src="../../_static/documentation_options.js?v=c4c32e59"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -60,13 +60,13 @@
     <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="runtraj.models.MetConfig.check" href="runtraj.models.MetConfig.check.html" />
+    <link rel="next" title="runtraj.models.MetConfig.needs_next_step" href="runtraj.models.MetConfig.needs_next_step.html" />
     <link rel="prev" title="runtraj.models.ModelRun" href="runtraj.models.ModelRun.html" />
   
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev39+g4070f2e24" />
+  <meta name="docsearch:version" content="0.1.0a10.dev40+g329033029" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -714,6 +714,7 @@
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.run_window.html">runtraj.models.run_window</a></li>
+<li class="toctree-l2"><a class="reference internal" href="runtraj.models.met_window.html">runtraj.models.met_window</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.meteorology.variogram.html">runtraj.meteorology.variogram</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.meteorology.fit_variogram.html">runtraj.meteorology.fit_variogram</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="runtraj.meteorology.VariogramFit.html">runtraj.meteorology.VariogramFit</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -851,6 +852,7 @@
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.ModelRun.html">runtraj.models.ModelRun</a></li>
 <li class="toctree-l2 current active has-children"><a aria-current="page" class="current reference internal" href="#">runtraj.models.MetConfig</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="runtraj.models.MetConfig.needs_next_step.html">runtraj.models.MetConfig.needs_next_step</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.MetConfig.check.html">runtraj.models.MetConfig.check</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.MetConfig.downloads.html">runtraj.models.MetConfig.downloads</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.MetConfig.fetch.html">runtraj.models.MetConfig.fetch</a></li>
@@ -863,6 +865,7 @@
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.MODELS.html">runtraj.models.MODELS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.RESERVED_SETTINGS.html">runtraj.models.RESERVED_SETTINGS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.testing.check_model.html">runtraj.testing.check_model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="runtraj.testing.check_end_of_met.html">runtraj.testing.check_end_of_met</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="runtraj.stages.Stage.html">runtraj.stages.Stage</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.stages.Stage.config_class.html">runtraj.stages.Stage.config_class</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.stages.Stage.name.html">runtraj.stages.Stage.name</a></li>
@@ -998,6 +1001,7 @@
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="runtraj.models.flexpart.FlexpartMetConfig.html">runtraj.models.flexpart.FlexpartMetConfig</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="runtraj.models.flexpart.FlexpartMetConfig.needs_next_step.html">runtraj.models.flexpart.FlexpartMetConfig.needs_next_step</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.flexpart.FlexpartMetConfig.check.html">runtraj.models.flexpart.FlexpartMetConfig.check</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.flexpart.FlexpartMetConfig.model_post_init.html">runtraj.models.flexpart.FlexpartMetConfig.model_post_init</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.flexpart.FlexpartMetConfig.open.html">runtraj.models.flexpart.FlexpartMetConfig.open</a></li>
@@ -1111,6 +1115,11 @@ other methods have defaults for a met that names no files, such as a
 model’s built-in weather: nothing to check or fetch, nothing
 downloaded, and ARL files when the met is read at the particles. A met
 of files overrides the ones its files need.</p>
+<p>A met of files gives each run the met steps around every time the run
+computes at, found for the window <a class="reference internal" href="runtraj.models.met_window.html#runtraj.models.met_window" title="runtraj.models.met_window"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.models.met_window()</span></code></a>
+returns, and sets <a class="reference internal" href="runtraj.models.MetConfig.needs_next_step.html#runtraj.models.MetConfig.needs_next_step" title="runtraj.models.MetConfig.needs_next_step"><code class="xref py py-attr docutils literal notranslate"><span class="pre">needs_next_step</span></code></a> when its transport model needs
+the step after one a run ends on. <a class="reference internal" href="runtraj.testing.check_end_of_met.html#runtraj.testing.check_end_of_met" title="runtraj.testing.check_end_of_met"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.testing.check_end_of_met()</span></code></a>
+holds a met’s file search to that.</p>
 <p>Every met has <code class="docutils literal notranslate"><span class="pre">label</span></code>, which a run records beside <a class="reference internal" href="runtraj.models.MetConfig.settings.html#runtraj.models.MetConfig.settings" title="runtraj.models.MetConfig.settings"><code class="xref py py-meth docutils literal notranslate"><span class="pre">settings()</span></code></a>
 when it is set (<a class="reference internal" href="runtraj.variant.Variant.met_settings.html#runtraj.variant.Variant.met_settings" title="runtraj.variant.Variant.met_settings"><code class="xref py py-attr docutils literal notranslate"><span class="pre">runtraj.variant.Variant.met_settings</span></code></a>).</p>
 </dd></dl>
@@ -1133,6 +1142,17 @@ when it is set (<a class="reference internal" href="runtraj.variant.Variant.met_
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">label</span></code></p></td>
 <td><p>A name that tells this met’s runs apart from those of another met of the same weather product, such as <code class="docutils literal notranslate"><span class="pre">mynn</span></code> and <code class="docutils literal notranslate"><span class="pre">ysu</span></code> for two WRF runs with different boundary-layer schemes, whose ARL files carry the same source id. A run records it only when it is set, so a met without one keeps its settings folders, and setting one moves its runs to a new folder. <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">check</span></code> and a run refuse two mets of one transport model that record the same settings and no label to tell them apart, since their variants would share one run.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="attributes">
+<h2>Attributes<a class="headerlink" href="#attributes" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="runtraj.models.MetConfig.needs_next_step.html#runtraj.models.MetConfig.needs_next_step" title="runtraj.models.MetConfig.needs_next_step"><code class="xref py py-obj docutils literal notranslate"><span class="pre">needs_next_step</span></code></a></p></td>
+<td><p>Whether a run that ends exactly on a met step also needs the next one.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1183,11 +1203,11 @@ when it is set (<a class="reference internal" href="runtraj.variant.Variant.met_
       </div>
     </a>
     <a class="right-next"
-       href="runtraj.models.MetConfig.check.html"
+       href="runtraj.models.MetConfig.needs_next_step.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">runtraj.models.MetConfig.check</p>
+        <p class="prev-next-title">runtraj.models.MetConfig.needs_next_step</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1212,6 +1232,7 @@ when it is set (<a class="reference internal" href="runtraj.variant.Variant.met_
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#runtraj.models.MetConfig"><code class="docutils literal notranslate"><span class="pre">MetConfig</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#parameters">Parameters</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#attributes">Attributes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#methods">Methods</a></li>
 </ul>
   </nav></div>

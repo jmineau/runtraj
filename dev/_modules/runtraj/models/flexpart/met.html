@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=6639b3db"></script>
+    <script src="../../../../_static/documentation_options.js?v=c4c32e59"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev39+g4070f2e24" />
+  <meta name="docsearch:version" content="0.1.0a10.dev40+g329033029" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -459,14 +459,14 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConfigDict</span><span class="p">,</span> <span class="n">Field</span><span class="p">,</span> <span class="n">PrivateAttr</span><span class="p">,</span> <span class="n">model_validator</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">MeteorologyError</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">MetConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">MetConfig</span><span class="p">,</span> <span class="n">met_window</span><span class="p">,</span> <span class="n">run_window</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.spatial</span><span class="w"> </span><span class="kn">import</span> <span class="n">Bounds</span>
@@ -633,32 +633,53 @@
 <div class="viewcode-block" id="files_for">
 <a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.met.files_for.html#runtraj.models.flexpart.files_for">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">files_for</span><span class="p">(</span>
-    <span class="n">available</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">,</span> <span class="n">Path</span><span class="p">],</span> <span class="n">window</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">,</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">]</span>
+    <span class="n">available</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">,</span> <span class="n">Path</span><span class="p">],</span> <span class="n">r_time</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">n_hours</span><span class="p">:</span> <span class="nb">int</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">,</span> <span class="n">Path</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Return the files a run over *window* reads: from the last at or before its start to the first at or after its end.</span>
+<span class="sd">    Return the files a run of *n_hours* from *r_time* reads, by valid time.</span>
 
-<span class="sd">    FLEXPART interpolates in time between files, so it needs one at or</span>
-<span class="sd">    beyond each end.</span>
+<span class="sd">    FLEXPART interpolates in time between two files, the second of them</span>
+<span class="sd">    beyond the time it is at (``getfields_mod.f90``), so a run needs every</span>
+<span class="sd">    file from the last at or before its start to the first at or after its</span>
+<span class="sd">    end, and one more when it ends exactly on a file: the one before it for</span>
+<span class="sd">    a backward run, the one after it for a forward run. Without that file</span>
+<span class="sd">    FLEXPART interpolates between two fields of the same time and writes</span>
+<span class="sd">    NaN for every met value of the last output. The window is</span>
+<span class="sd">    :func:`runtraj.models.met_window`'s, with the</span>
+<span class="sd">    :attr:`~runtraj.models.MetConfig.needs_next_step` that FLEXPART's met sets.</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
 <span class="sd">    MeteorologyError</span>
-<span class="sd">        If no file is at or before the start or at or after the end, or two</span>
-<span class="sd">        files in between are further apart than the closest two files in</span>
-<span class="sd">        the directory (a missing file).</span>
+<span class="sd">        If no file is at or before the start or at or after the end, the run</span>
+<span class="sd">        ends on the first or last file, so the one it needs beyond it is not</span>
+<span class="sd">        there, or two files in between are further apart than the closest</span>
+<span class="sd">        two files in the directory (a missing file).</span>
 <span class="sd">    """</span>
-    <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="n">window</span>
+    <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="n">run_window</span><span class="p">(</span><span class="n">r_time</span><span class="p">,</span> <span class="n">n_hours</span><span class="p">)</span>
+    <span class="n">first</span><span class="p">,</span> <span class="n">last</span> <span class="o">=</span> <span class="n">met_window</span><span class="p">(</span><span class="n">r_time</span><span class="p">,</span> <span class="n">n_hours</span><span class="p">,</span> <span class="n">FlexpartMetConfig</span><span class="o">.</span><span class="n">needs_next_step</span><span class="p">)</span>
     <span class="n">times</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">available</span><span class="p">)</span>
-    <span class="n">before</span> <span class="o">=</span> <span class="p">[</span><span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">times</span> <span class="k">if</span> <span class="n">t</span> <span class="o">&lt;=</span> <span class="n">start</span><span class="p">]</span>
-    <span class="n">after</span> <span class="o">=</span> <span class="p">[</span><span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">times</span> <span class="k">if</span> <span class="n">t</span> <span class="o">&gt;=</span> <span class="n">end</span><span class="p">]</span>
+    <span class="n">before</span> <span class="o">=</span> <span class="p">[</span><span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">times</span> <span class="k">if</span> <span class="n">t</span> <span class="o">&lt;=</span> <span class="n">first</span><span class="p">]</span>
+    <span class="n">after</span> <span class="o">=</span> <span class="p">[</span><span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">times</span> <span class="k">if</span> <span class="n">t</span> <span class="o">&gt;=</span> <span class="n">last</span><span class="p">]</span>
+    <span class="n">step</span> <span class="o">=</span> <span class="nb">min</span><span class="p">((</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">times</span><span class="p">,</span> <span class="n">times</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">)),</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">times</span> <span class="ow">and</span> <span class="n">times</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">start</span> <span class="ow">and</span> <span class="n">end</span> <span class="o">&lt;=</span> <span class="n">times</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="ow">and</span> <span class="ow">not</span> <span class="p">(</span><span class="n">before</span> <span class="ow">and</span> <span class="n">after</span><span class="p">):</span>
+        <span class="c1"># Only the step past the run's end is missing.</span>
+        <span class="n">ends</span><span class="p">,</span> <span class="n">way</span> <span class="o">=</span> <span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="s2">"before"</span><span class="p">)</span> <span class="k">if</span> <span class="n">n_hours</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="p">(</span><span class="n">end</span><span class="p">,</span> <span class="s2">"after"</span><span class="p">)</span>
+        <span class="n">spacing</span> <span class="o">=</span> <span class="s2">""</span> <span class="k">if</span> <span class="n">step</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">" (the files are </span><span class="si">{</span><span class="n">step</span><span class="si">}</span><span class="s2"> apart)"</span>
+        <span class="k">raise</span> <span class="n">MeteorologyError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"The run from </span><span class="si">{</span><span class="n">start</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">end</span><span class="si">}</span><span class="s2"> ends at </span><span class="si">{</span><span class="n">ends</span><span class="si">}</span><span class="s2">, the time of the "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'first'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">n_hours</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'last'</span><span class="si">}</span><span class="s2"> GRIB file. FLEXPART "</span>
+            <span class="s2">"interpolates to the time a run ends at between the file at that "</span>
+            <span class="sa">f</span><span class="s2">"time and the one </span><span class="si">{</span><span class="n">way</span><span class="si">}</span><span class="s2"> it, and there is no file </span><span class="si">{</span><span class="n">way</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">ends</span><span class="si">}</span><span class="s2">"</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">spacing</span><span class="si">}</span><span class="s2">: the met values of the last output would be NaN. Add "</span>
+            <span class="s2">"that file, or end the run inside the files."</span>
+        <span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">before</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">after</span><span class="p">:</span>
         <span class="n">span</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">times</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">times</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">times</span> <span class="k">else</span> <span class="s2">"no files"</span>
         <span class="k">raise</span> <span class="n">MeteorologyError</span><span class="p">(</span>
             <span class="sa">f</span><span class="s2">"The GRIB files (</span><span class="si">{</span><span class="n">span</span><span class="si">}</span><span class="s2">) do not cover the run from </span><span class="si">{</span><span class="n">start</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">end</span><span class="si">}</span><span class="s2">."</span>
         <span class="p">)</span>
     <span class="n">chosen</span> <span class="o">=</span> <span class="p">[</span><span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">times</span> <span class="k">if</span> <span class="n">before</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">t</span> <span class="o">&lt;=</span> <span class="n">after</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
-    <span class="n">step</span> <span class="o">=</span> <span class="nb">min</span><span class="p">((</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">times</span><span class="p">,</span> <span class="n">times</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">)),</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
     <span class="n">gaps</span> <span class="o">=</span> <span class="p">[</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">chosen</span><span class="p">,</span> <span class="n">chosen</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">)]</span>
     <span class="k">if</span> <span class="n">step</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">gaps</span> <span class="ow">and</span> <span class="nb">max</span><span class="p">(</span><span class="n">gaps</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">step</span><span class="p">:</span>
         <span class="k">raise</span> <span class="n">MeteorologyError</span><span class="p">(</span>
@@ -744,6 +765,12 @@
 <span class="sd">    """</span>
 
     <span class="n">model_config</span> <span class="o">=</span> <span class="n">ConfigDict</span><span class="p">(</span><span class="n">extra</span><span class="o">=</span><span class="s2">"forbid"</span><span class="p">,</span> <span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="c1">#: A run that ends exactly on a file also needs the next one. FLEXPART</span>
+    <span class="c1">#: interpolates each met value between the two fields around the time it</span>
+    <span class="c1">#: is at, the second of them beyond that time; with no file beyond the</span>
+    <span class="c1">#: time a run ends at, both are that time's and the value is NaN.</span>
+    <span class="n">needs_next_step</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
 
     <span class="n">directory</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
         <span class="o">...</span><span class="p">,</span>
@@ -838,34 +865,46 @@
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return what would stop FLEXPART from running on this met, found before any run.</span>
 
-<span class="sd">        The read a run makes before it starts (:meth:`settings`), so only</span>
-<span class="sd">        the first GRIB file is opened and nothing is run: ``directory``</span>
-<span class="sd">        holds a GRIB file that matches ``pattern``, and the files are ERA5.</span>
-<span class="sd">        Whether the files cover each release's run is not checked.</span>
+<span class="sd">        The reads a run makes before it starts, and nothing is run:</span>
+<span class="sd">        ``directory`` holds a GRIB file that matches ``pattern``, the files</span>
+<span class="sd">        are ERA5 (:meth:`settings`), and they hold every time each release's</span>
+<span class="sd">        run needs (:func:`~runtraj.models.flexpart.met.files_for`), which</span>
+<span class="sd">        reads the valid time of each file's first message.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        releases : pandas.DataFrame</span>
-<span class="sd">            One row per release point. Not read: both findings are about the</span>
-<span class="sd">            met itself.</span>
+<span class="sd">            One row per release point, with ``release`` (the id) and</span>
+<span class="sd">            ``time`` columns.</span>
 <span class="sd">        n_hours : int</span>
-<span class="sd">            The length of the runs. Not read.</span>
+<span class="sd">            The length of the runs, negative for backward.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        pandas.DataFrame</span>
 <span class="sd">            ``check`` (``met_directory`` for a folder with no GRIB file,</span>
 <span class="sd">            ``met_source`` for files FLEXPART does not run on here, such as</span>
-<span class="sd">            GFS), ``release`` (always ``NA``), and ``message`` columns.</span>
-<span class="sd">            Empty when the met can be read.</span>
+<span class="sd">            GFS, ``met_files`` for a release whose run the files do not</span>
+<span class="sd">            cover), ``release`` (``NA`` when the finding is about the met),</span>
+<span class="sd">            and ``message`` columns. Empty when nothing would stop a run.</span>
 <span class="sd">        """</span>
-        <span class="n">found</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">found</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">settings</span><span class="p">()</span>
+            <span class="n">available</span> <span class="o">=</span> <span class="n">catalog</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">directory</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pattern</span><span class="p">)</span>
+        <span class="k">except</span> <span class="n">MeteorologyError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>  <span class="c1"># two files for one time</span>
+            <span class="n">found</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s2">"met_files"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">)))</span>
         <span class="k">except</span> <span class="ne">FileNotFoundError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
             <span class="n">found</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s2">"met_directory"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">)))</span>
         <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
             <span class="n">found</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s2">"met_source"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">)))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">first</span> <span class="o">=</span> <span class="n">releases</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="s2">"release"</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">rid</span><span class="p">,</span> <span class="n">time</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">first</span><span class="p">[</span><span class="s2">"release"</span><span class="p">],</span> <span class="n">first</span><span class="p">[</span><span class="s2">"time"</span><span class="p">],</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="n">files_for</span><span class="p">(</span><span class="n">available</span><span class="p">,</span> <span class="n">time</span><span class="p">,</span> <span class="n">n_hours</span><span class="p">)</span>
+                <span class="k">except</span> <span class="n">MeteorologyError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+                    <span class="n">found</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s2">"met_files"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">rid</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">)))</span>
         <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">found</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"check"</span><span class="p">,</span> <span class="s2">"release"</span><span class="p">,</span> <span class="s2">"message"</span><span class="p">])</span></div>
 
 

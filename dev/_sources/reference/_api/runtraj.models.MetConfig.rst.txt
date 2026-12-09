@@ -13,6 +13,15 @@
 .. class-parameters:: runtraj.models.MetConfig
 
 
+Attributes
+----------
+
+.. autosummary::
+   :toctree:
+   :nosignatures:
+
+   ~MetConfig.needs_next_step
+
 
 
 Methods

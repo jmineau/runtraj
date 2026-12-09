@@ -38,6 +38,7 @@ the tests of a model of your own.
    runtraj.models.MODELS
    runtraj.models.RESERVED_SETTINGS
    runtraj.testing.check_model
+   runtraj.testing.check_end_of_met
 
 Stages
 ------

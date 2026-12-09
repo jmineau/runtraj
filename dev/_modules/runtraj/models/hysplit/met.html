@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=6639b3db"></script>
+    <script src="../../../../_static/documentation_options.js?v=c4c32e59"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev39+g4070f2e24" />
+  <meta name="docsearch:version" content="0.1.0a10.dev40+g329033029" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -473,7 +473,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj._transient</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_transient</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">MeteorologyError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.identity</span><span class="w"> </span><span class="kn">import</span> <span class="n">settings_hash</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">MetConfig</span><span class="p">,</span> <span class="n">run_window</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">MetConfig</span><span class="p">,</span> <span class="n">met_window</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">CHECK_COLUMNS</span><span class="p">,</span> <span class="n">_time</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models.hysplit.crop</span><span class="w"> </span><span class="kn">import</span> <span class="n">crop_files</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.spatial</span><span class="w"> </span><span class="kn">import</span> <span class="n">Bounds</span>
@@ -696,7 +696,7 @@
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        windows : iterable of tuple of datetime</span>
-<span class="sd">            The time each run covers (:func:`runtraj.models.run_window`).</span>
+<span class="sd">            The time each run's met must cover (:func:`runtraj.models.met_window`).</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -919,10 +919,13 @@
 <span class="sd">        Return the met files that cover *window*, ``(start, end)`` in time order.</span>
 
 <span class="sd">        HYSPLIT steps through a run with the two met steps around each of</span>
-<span class="sd">        its times, so in either direction it needs the met step at or after</span>
-<span class="sd">        the window's end: the release of a backward run, the end of a</span>
-<span class="sd">        forward one. The files are the ones whose headers say they hold the</span>
-<span class="sd">        steps from the one at or before the start to that one</span>
+<span class="sd">        its times, so it needs every step from the one at or before the</span>
+<span class="sd">        window's start to the one at or after its end</span>
+<span class="sd">        (:func:`runtraj.models.met_window`). A run that ends exactly on a</span>
+<span class="sd">        step needs nothing past it, in either direction (seen in runs of</span>
+<span class="sd">        HYSPLIT 5.0.2 to 5.4.2 on hourly and 3-hourly files), so</span>
+<span class="sd">        ``needs_next_step`` is False for this met. The files are the ones</span>
+<span class="sd">        whose headers say they hold those steps</span>
 <span class="sd">        (:meth:`arlmet.Catalog.covering`), whatever they are named. When local files</span>
 <span class="sd">        are cropped, a crop in :attr:`crop_dir` that holds part of the</span>
 <span class="sd">        window is one of them, and the archive gives the rest. Downloads the</span>
@@ -931,7 +934,7 @@
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        window : tuple of datetime-like</span>
-<span class="sd">            The time to cover (:func:`~runtraj.models.run_window`).</span>
+<span class="sd">            The time to cover (:func:`~runtraj.models.met_window`).</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -980,7 +983,7 @@
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        window : tuple of datetime-like</span>
-<span class="sd">            The time to cover (:func:`~runtraj.models.run_window`).</span>
+<span class="sd">            The time to cover (:func:`~runtraj.models.met_window`).</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -1073,7 +1076,8 @@
             <span class="n">p</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">tables</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">t</span><span class="p">[</span><span class="s2">"path"</span><span class="p">][</span><span class="n">t</span><span class="p">[</span><span class="s2">"step"</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="s2">"error"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">""</span><span class="p">)]</span>
         <span class="p">}</span>
         <span class="k">for</span> <span class="n">time</span> <span class="ow">in</span> <span class="n">first</span><span class="p">[</span><span class="s2">"time"</span><span class="p">]</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">():</span>
-            <span class="n">earlier</span><span class="p">,</span> <span class="n">later</span> <span class="o">=</span> <span class="p">(</span><span class="n">_time</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">run_window</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">n_hours</span><span class="p">))</span>
+            <span class="n">needed</span> <span class="o">=</span> <span class="n">met_window</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">n_hours</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">needs_next_step</span><span class="p">)</span>
+            <span class="n">earlier</span><span class="p">,</span> <span class="n">later</span> <span class="o">=</span> <span class="p">(</span><span class="n">_time</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">needed</span><span class="p">)</span>
             <span class="n">cover</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cover</span><span class="p">(</span><span class="n">earlier</span><span class="p">,</span> <span class="n">later</span><span class="p">)</span>
             <span class="n">messages</span><span class="p">[</span><span class="n">time</span><span class="p">]</span> <span class="o">=</span> <span class="n">cover</span><span class="o">.</span><span class="n">clash</span> <span class="ow">or</span> <span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"no met file for </span><span class="si">{</span><span class="n">_spans</span><span class="p">(</span><span class="n">cover</span><span class="o">.</span><span class="n">gaps</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">cover</span><span class="o">.</span><span class="n">gaps</span> <span class="k">else</span> <span class="kc">None</span>
@@ -1200,7 +1204,7 @@
 <span class="sd">        files : list of Path</span>
 <span class="sd">            The files the transport model will read (:meth:`readable`).</span>
 <span class="sd">        window : tuple of datetime-like</span>
-<span class="sd">            The time the run covers (:func:`~runtraj.models.run_window`).</span>
+<span class="sd">            The time the run's met must cover (:func:`~runtraj.models.met_window`).</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
@@ -1293,7 +1297,7 @@
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        windows : iterable of tuple of datetime-like</span>
-<span class="sd">            The times to cover, each as :func:`~runtraj.models.run_window` returns it.</span>
+<span class="sd">            The times to cover, each as :func:`~runtraj.models.met_window` returns it.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>

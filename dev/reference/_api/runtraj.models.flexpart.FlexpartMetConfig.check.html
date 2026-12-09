@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=6639b3db"></script>
+    <script src="../../_static/documentation_options.js?v=c4c32e59"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,12 +61,12 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="runtraj.models.flexpart.FlexpartMetConfig.model_post_init" href="runtraj.models.flexpart.FlexpartMetConfig.model_post_init.html" />
-    <link rel="prev" title="runtraj.models.flexpart.FlexpartMetConfig" href="runtraj.models.flexpart.FlexpartMetConfig.html" />
+    <link rel="prev" title="runtraj.models.flexpart.FlexpartMetConfig.needs_next_step" href="runtraj.models.flexpart.FlexpartMetConfig.needs_next_step.html" />
   
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev39+g4070f2e24" />
+  <meta name="docsearch:version" content="0.1.0a10.dev40+g329033029" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -714,6 +714,7 @@
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.run_window.html">runtraj.models.run_window</a></li>
+<li class="toctree-l2"><a class="reference internal" href="runtraj.models.met_window.html">runtraj.models.met_window</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.meteorology.variogram.html">runtraj.meteorology.variogram</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.meteorology.fit_variogram.html">runtraj.meteorology.fit_variogram</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="runtraj.meteorology.VariogramFit.html">runtraj.meteorology.VariogramFit</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -851,6 +852,7 @@
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.ModelRun.html">runtraj.models.ModelRun</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="runtraj.models.MetConfig.html">runtraj.models.MetConfig</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="runtraj.models.MetConfig.needs_next_step.html">runtraj.models.MetConfig.needs_next_step</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.MetConfig.check.html">runtraj.models.MetConfig.check</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.MetConfig.downloads.html">runtraj.models.MetConfig.downloads</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.MetConfig.fetch.html">runtraj.models.MetConfig.fetch</a></li>
@@ -863,6 +865,7 @@
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.MODELS.html">runtraj.models.MODELS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.models.RESERVED_SETTINGS.html">runtraj.models.RESERVED_SETTINGS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.testing.check_model.html">runtraj.testing.check_model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="runtraj.testing.check_end_of_met.html">runtraj.testing.check_end_of_met</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="runtraj.stages.Stage.html">runtraj.stages.Stage</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.stages.Stage.config_class.html">runtraj.stages.Stage.config_class</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.stages.Stage.name.html">runtraj.stages.Stage.name</a></li>
@@ -998,6 +1001,7 @@
 </ul>
 </details></li>
 <li class="toctree-l2 current active has-children"><a class="reference internal" href="runtraj.models.flexpart.FlexpartMetConfig.html">runtraj.models.flexpart.FlexpartMetConfig</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="runtraj.models.flexpart.FlexpartMetConfig.needs_next_step.html">runtraj.models.flexpart.FlexpartMetConfig.needs_next_step</a></li>
 <li class="toctree-l3 current active"><a aria-current="page" class="current reference internal" href="#">runtraj.models.flexpart.FlexpartMetConfig.check</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.flexpart.FlexpartMetConfig.model_post_init.html">runtraj.models.flexpart.FlexpartMetConfig.model_post_init</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.flexpart.FlexpartMetConfig.open.html">runtraj.models.flexpart.FlexpartMetConfig.open</a></li>
@@ -1107,23 +1111,25 @@
 <dt class="sig sig-object py" id="runtraj.models.flexpart.FlexpartMetConfig.check">
 <span class="sig-prename descclassname"><span class="pre">FlexpartMetConfig.</span></span><span class="sig-name descname"><span class="pre">check</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">releases</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_hours</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/runtraj/models/flexpart/met.html#FlexpartMetConfig.check"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#runtraj.models.flexpart.FlexpartMetConfig.check" title="Link to this definition">#</a></dt>
 <dd><p>Return what would stop FLEXPART from running on this met, found before any run.</p>
-<p>The read a run makes before it starts (<a class="reference internal" href="runtraj.models.flexpart.FlexpartMetConfig.settings.html#runtraj.models.flexpart.FlexpartMetConfig.settings" title="runtraj.models.flexpart.FlexpartMetConfig.settings"><code class="xref py py-meth docutils literal notranslate"><span class="pre">settings()</span></code></a>), so only
-the first GRIB file is opened and nothing is run: <code class="docutils literal notranslate"><span class="pre">directory</span></code>
-holds a GRIB file that matches <code class="docutils literal notranslate"><span class="pre">pattern</span></code>, and the files are ERA5.
-Whether the files cover each release’s run is not checked.</p>
+<p>The reads a run makes before it starts, and nothing is run:
+<code class="docutils literal notranslate"><span class="pre">directory</span></code> holds a GRIB file that matches <code class="docutils literal notranslate"><span class="pre">pattern</span></code>, the files
+are ERA5 (<a class="reference internal" href="runtraj.models.flexpart.FlexpartMetConfig.settings.html#runtraj.models.flexpart.FlexpartMetConfig.settings" title="runtraj.models.flexpart.FlexpartMetConfig.settings"><code class="xref py py-meth docutils literal notranslate"><span class="pre">settings()</span></code></a>), and they hold every time each release’s
+run needs (<a class="reference internal" href="runtraj.models.flexpart.met.files_for.html#runtraj.models.flexpart.met.files_for" title="runtraj.models.flexpart.met.files_for"><code class="xref py py-func docutils literal notranslate"><span class="pre">files_for()</span></code></a>), which
+reads the valid time of each file’s first message.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>releases</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a></span>) – One row per release point. Not read: both findings are about the
-met itself.</p></li>
-<li><p><strong>n_hours</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – The length of the runs. Not read.</p></li>
+<li><p><strong>releases</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a></span>) – One row per release point, with <code class="docutils literal notranslate"><span class="pre">release</span></code> (the id) and
+<code class="docutils literal notranslate"><span class="pre">time</span></code> columns.</p></li>
+<li><p><strong>n_hours</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – The length of the runs, negative for backward.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">check</span></code> (<code class="docutils literal notranslate"><span class="pre">met_directory</span></code> for a folder with no GRIB file,
 <code class="docutils literal notranslate"><span class="pre">met_source</span></code> for files FLEXPART does not run on here, such as
-GFS), <code class="docutils literal notranslate"><span class="pre">release</span></code> (always <code class="docutils literal notranslate"><span class="pre">NA</span></code>), and <code class="docutils literal notranslate"><span class="pre">message</span></code> columns.
-Empty when the met can be read.</p>
+GFS, <code class="docutils literal notranslate"><span class="pre">met_files</span></code> for a release whose run the files do not
+cover), <code class="docutils literal notranslate"><span class="pre">release</span></code> (<code class="docutils literal notranslate"><span class="pre">NA</span></code> when the finding is about the met),
+and <code class="docutils literal notranslate"><span class="pre">message</span></code> columns. Empty when nothing would stop a run.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a></span></p>
@@ -1144,12 +1150,12 @@ Empty when the met can be read.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="runtraj.models.flexpart.FlexpartMetConfig.html"
+       href="runtraj.models.flexpart.FlexpartMetConfig.needs_next_step.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">runtraj.models.flexpart.FlexpartMetConfig</p>
+        <p class="prev-next-title">runtraj.models.flexpart.FlexpartMetConfig.needs_next_step</p>
       </div>
     </a>
     <a class="right-next"

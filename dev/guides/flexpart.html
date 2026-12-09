@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=6639b3db"></script>
+    <script src="../_static/documentation_options.js?v=c4c32e59"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev39+g4070f2e24" />
+  <meta name="docsearch:version" content="0.1.0a10.dev40+g329033029" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -533,6 +533,13 @@ reads each file’s valid time from its first message, so the files can have
 any names, except that a name cannot hold a space: FLEXPART reads a name up
 to its first space. Other files in the directory, such as the index cfgrib
 writes beside a GRIB file, are left out.</p>
+<p>Retrieve one file more than the hours your runs cover. FLEXPART interpolates
+to the time a run ends at between the file at or before that time and the
+next one, so a backward run of 24 hours released at 18:00 needs the files
+from 17:00 the day before, not from 18:00. Without that file every met value
+of the last output would be NaN, so runtraj stops the run before FLEXPART
+starts and names the time; <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">check</span></code> lists such a release as
+<code class="docutils literal notranslate"><span class="pre">met_files</span></code>.</p>
 <p>You don’t say which weather model the files come from: runtraj reads it
 from the first file’s first message, as it reads an ARL file’s header for
 HYSPLIT. A GRIB message names the center that made it (<code class="docutils literal notranslate"><span class="pre">centre</span></code>), and

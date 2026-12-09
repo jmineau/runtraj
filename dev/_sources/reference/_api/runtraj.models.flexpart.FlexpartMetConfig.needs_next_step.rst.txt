@@ -1,0 +1,6 @@
+runtraj.models.flexpart.FlexpartMetConfig.needs\_next\_step
+===========================================================
+
+.. currentmodule:: runtraj.models.flexpart
+
+.. autoattribute:: FlexpartMetConfig.needs_next_step

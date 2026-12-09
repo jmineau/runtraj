@@ -85,6 +85,13 @@ files keeps every default but ``settings()``.
 -  ``settings()`` is what a run records of the met: which weather it is,
    and anything else that changes the particles, never where its files are
    kept. HYSPLIT's are the source id in the ARL headers and the crop.
+-  ``needs_next_step`` says whether a run that ends exactly on a met step
+   also needs the next one. Every run needs the met steps around each time
+   it computes at; a met of files finds them for the window
+   ``runtraj.models.met_window(release.time, config.n_hours,
+   met.needs_next_step)`` when it searches, checks and downloads, so the
+   three agree (:doc:`../reference/meteorology`, "The met steps a run
+   needs"). It is False unless the subclass sets it, as FLEXPART's does.
 -  ``check(releases, n_hours)`` returns what ``runtraj check`` lists before
    any run.
 -  ``fetch(windows)`` gets what ``runtraj fetch`` gets, and
@@ -167,6 +174,17 @@ table's columns and every one ``columns`` promises, ages that go the way ``n_hou
 a particle file that stores them. A release its ``check_releases`` lists must
 be refused, not run. Call it in the tests of a model of your own, with a
 point, a column and a multipoint release.
+
+``runtraj.testing.check_end_of_met(met, steps, files, run)`` checks the
+files a run gets at its end. You give it the met steps a folder holds and
+the file of each, and a function that returns the files of a run; it asks
+for backward and forward runs that end between two steps, on a step, on the
+last step of a file and on the last step of the folder, and holds each to
+the steps it needs, with the next one where ``needs_next_step`` is set.
+Given a function that runs the model, it also checks that every particle
+reaches the end and that the last output has no NaN. Call it on files with
+steps an hour apart and with steps several hours apart;
+``tests/models/test_end_of_met.py`` does for HYSPLIT and FLEXPART.
 
 Adding a stage
 --------------

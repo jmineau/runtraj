@@ -38,6 +38,14 @@ any names, except that a name cannot hold a space: FLEXPART reads a name up
 to its first space. Other files in the directory, such as the index cfgrib
 writes beside a GRIB file, are left out.
 
+Retrieve one file more than the hours your runs cover. FLEXPART interpolates
+to the time a run ends at between the file at or before that time and the
+next one, so a backward run of 24 hours released at 18:00 needs the files
+from 17:00 the day before, not from 18:00. Without that file every met value
+of the last output would be NaN, so runtraj stops the run before FLEXPART
+starts and names the time; ``runtraj check`` lists such a release as
+``met_files``.
+
 You don't say which weather model the files come from: runtraj reads it
 from the first file's first message, as it reads an ARL file's header for
 HYSPLIT. A GRIB message names the center that made it (``centre``), and

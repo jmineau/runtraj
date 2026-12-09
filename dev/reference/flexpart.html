@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=6639b3db"></script>
+    <script src="../_static/documentation_options.js?v=c4c32e59"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev39+g4070f2e24" />
+  <meta name="docsearch:version" content="0.1.0a10.dev40+g329033029" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -714,6 +714,7 @@
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.run_window.html">runtraj.models.run_window</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.met_window.html">runtraj.models.met_window</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.meteorology.variogram.html">runtraj.meteorology.variogram</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.meteorology.fit_variogram.html">runtraj.meteorology.fit_variogram</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="_api/runtraj.meteorology.VariogramFit.html">runtraj.meteorology.VariogramFit</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -851,6 +852,7 @@
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.ModelRun.html">runtraj.models.ModelRun</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="_api/runtraj.models.MetConfig.html">runtraj.models.MetConfig</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.MetConfig.needs_next_step.html">runtraj.models.MetConfig.needs_next_step</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.MetConfig.check.html">runtraj.models.MetConfig.check</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.MetConfig.downloads.html">runtraj.models.MetConfig.downloads</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.MetConfig.fetch.html">runtraj.models.MetConfig.fetch</a></li>
@@ -863,6 +865,7 @@
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.MODELS.html">runtraj.models.MODELS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.RESERVED_SETTINGS.html">runtraj.models.RESERVED_SETTINGS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.testing.check_model.html">runtraj.testing.check_model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.testing.check_end_of_met.html">runtraj.testing.check_end_of_met</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="_api/runtraj.stages.Stage.html">runtraj.stages.Stage</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.stages.Stage.config_class.html">runtraj.stages.Stage.config_class</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.stages.Stage.name.html">runtraj.stages.Stage.name</a></li>
@@ -998,6 +1001,7 @@
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="_api/runtraj.models.flexpart.FlexpartMetConfig.html">runtraj.models.flexpart.FlexpartMetConfig</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.flexpart.FlexpartMetConfig.needs_next_step.html">runtraj.models.flexpart.FlexpartMetConfig.needs_next_step</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.flexpart.FlexpartMetConfig.check.html">runtraj.models.flexpart.FlexpartMetConfig.check</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.flexpart.FlexpartMetConfig.model_post_init.html">runtraj.models.flexpart.FlexpartMetConfig.model_post_init</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.flexpart.FlexpartMetConfig.open.html">runtraj.models.flexpart.FlexpartMetConfig.open</a></li>
@@ -1107,7 +1111,11 @@ FLEXPART, which met it runs on, and how its threads change a result are in
 <h2>What a run does<a class="headerlink" href="#what-a-run-does" title="Link to this heading">#</a></h2>
 <p>FLEXPART keeps each path to 120 characters, so it runs inside the workdir
 with relative paths, and the met files it needs are linked into <code class="docutils literal notranslate"><span class="pre">met/</span></code>
-there. runtraj writes <code class="docutils literal notranslate"><span class="pre">COMMAND</span></code>, <code class="docutils literal notranslate"><span class="pre">RELEASES</span></code>, <code class="docutils literal notranslate"><span class="pre">PARTOPTIONS</span></code>,
+there: every file from the last at or before the run’s start to the first
+at or after its end, and one more when the run ends exactly on a file, the
+one before it for a backward run (<a class="reference internal" href="meteorology.html"><span class="doc">Meteorology</span></a>, “The met steps a run
+needs”). A run that ends on the first or last file of the folder fails
+before FLEXPART starts, as <code class="docutils literal notranslate"><span class="pre">MET_COVERAGE</span></code>. runtraj writes <code class="docutils literal notranslate"><span class="pre">COMMAND</span></code>, <code class="docutils literal notranslate"><span class="pre">RELEASES</span></code>, <code class="docutils literal notranslate"><span class="pre">PARTOPTIONS</span></code>,
 <code class="docutils literal notranslate"><span class="pre">OUTGRID</span></code>, <code class="docutils literal notranslate"><span class="pre">AVAILABLE</span></code> and <code class="docutils literal notranslate"><span class="pre">pathnames</span></code> for each release, with
 particle output every <code class="docutils literal notranslate"><span class="pre">loutstep</span></code> seconds and no gridded output. The
 settings in the <code class="docutils literal notranslate"><span class="pre">flexpart</span></code> block keep the names they have in <code class="docutils literal notranslate"><span class="pre">COMMAND</span></code>
@@ -1170,7 +1178,7 @@ virtual temperature under this name (<a class="reference internal" href="particl
 </tbody>
 </table>
 </div>
-<p>Three things differ from a HYSPLIT table:</p>
+<p>Two things differ from a HYSPLIT table:</p>
 <ul class="simple">
 <li><p><strong>There is no row at</strong> <code class="docutils literal notranslate"><span class="pre">age</span> <span class="pre">=</span> <span class="pre">0</span></code>. FLEXPART skips a particle in the step
 it is released, so a particle’s first row is one output step later.
@@ -1179,10 +1187,6 @@ or multipoint release <code class="docutils literal notranslate"><span class="pr
 particle <em>k</em> of a column starts in slab <em>k</em>, and a multipoint release’s
 points take their particles in turn
 (<a class="reference internal" href="_api/runtraj.models.flexpart.FlexpartModel.release_rows.html#runtraj.models.flexpart.FlexpartModel.release_rows" title="runtraj.models.flexpart.FlexpartModel.release_rows"><code class="xref py py-meth docutils literal notranslate"><span class="pre">release_rows()</span></code></a>).</p></li>
-<li><p><strong>The met columns are NaN at the last output time.</strong> Without gridded
-output FLEXPART writes the positions there but none of the values it
-interpolates from the met. The eta build writes no height there either,
-so <code class="docutils literal notranslate"><span class="pre">zagl</span></code> is NaN in a run’s last rows.</p></li>
 <li><p><strong>In a run on GFS made outside runtraj,</strong> <code class="docutils literal notranslate"><span class="pre">pressure</span></code> <strong>and</strong> <code class="docutils literal notranslate"><span class="pre">density</span></code>
 <strong>near the ground are those of the lowest pressure level above the
 terrain.</strong> At a site at 1767 m where
@@ -1237,7 +1241,7 @@ about 792 hPa.</p></li>
 <td><p>Return the GRIB files in <em>directory</em> that match <em>pattern</em>, by valid time.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.models.flexpart.met.files_for.html#runtraj.models.flexpart.met.files_for" title="runtraj.models.flexpart.met.files_for"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.flexpart.met.files_for</span></code></a></p></td>
-<td><p>Return the files a run over <em>window</em> reads: from the last at or before its start to the first at or after its end.</p></td>
+<td><p>Return the files a run of <em>n_hours</em> from <em>r_time</em> reads, by valid time.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.models.flexpart.met.holds_grib.html#runtraj.models.flexpart.met.holds_grib" title="runtraj.models.flexpart.met.holds_grib"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.flexpart.met.holds_grib</span></code></a></p></td>
 <td><p>Return whether <em>path</em> holds a GRIB message.</p></td>

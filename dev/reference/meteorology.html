@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=6639b3db"></script>
+    <script src="../_static/documentation_options.js?v=c4c32e59"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev39+g4070f2e24" />
+  <meta name="docsearch:version" content="0.1.0a10.dev40+g329033029" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -714,6 +714,7 @@
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.run_window.html">runtraj.models.run_window</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.met_window.html">runtraj.models.met_window</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.meteorology.variogram.html">runtraj.meteorology.variogram</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.meteorology.fit_variogram.html">runtraj.meteorology.fit_variogram</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="_api/runtraj.meteorology.VariogramFit.html">runtraj.meteorology.VariogramFit</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -851,6 +852,7 @@
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.ModelRun.html">runtraj.models.ModelRun</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="_api/runtraj.models.MetConfig.html">runtraj.models.MetConfig</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.MetConfig.needs_next_step.html">runtraj.models.MetConfig.needs_next_step</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.MetConfig.check.html">runtraj.models.MetConfig.check</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.MetConfig.downloads.html">runtraj.models.MetConfig.downloads</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.MetConfig.fetch.html">runtraj.models.MetConfig.fetch</a></li>
@@ -863,6 +865,7 @@
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.MODELS.html">runtraj.models.MODELS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.RESERVED_SETTINGS.html">runtraj.models.RESERVED_SETTINGS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.testing.check_model.html">runtraj.testing.check_model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.testing.check_end_of_met.html">runtraj.testing.check_end_of_met</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="_api/runtraj.stages.Stage.html">runtraj.stages.Stage</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.stages.Stage.config_class.html">runtraj.stages.Stage.config_class</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.stages.Stage.name.html">runtraj.stages.Stage.name</a></li>
@@ -998,6 +1001,7 @@
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="_api/runtraj.models.flexpart.FlexpartMetConfig.html">runtraj.models.flexpart.FlexpartMetConfig</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.flexpart.FlexpartMetConfig.needs_next_step.html">runtraj.models.flexpart.FlexpartMetConfig.needs_next_step</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.flexpart.FlexpartMetConfig.check.html">runtraj.models.flexpart.FlexpartMetConfig.check</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.flexpart.FlexpartMetConfig.model_post_init.html">runtraj.models.flexpart.FlexpartMetConfig.model_post_init</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.flexpart.FlexpartMetConfig.open.html">runtraj.models.flexpart.FlexpartMetConfig.open</a></li>
@@ -1114,9 +1118,44 @@ when asked. See <a class="reference internal" href="../guides/meteorology.html">
 <tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.models.run_window.html#runtraj.models.run_window" title="runtraj.models.run_window"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.run_window</span></code></a></p></td>
 <td><p>Return the time a run covers, <code class="docutils literal notranslate"><span class="pre">(start,</span> <span class="pre">end)</span></code> in time order.</p></td>
 </tr>
+<tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.models.met_window.html#runtraj.models.met_window" title="runtraj.models.met_window"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.met_window</span></code></a></p></td>
+<td><p>Return the time a run's meteorology must cover, <code class="docutils literal notranslate"><span class="pre">(start,</span> <span class="pre">end)</span></code> in time order.</p></td>
+</tr>
 </tbody>
 </table>
 </div>
+<section id="the-met-steps-a-run-needs">
+<h2>The met steps a run needs<a class="headerlink" href="#the-met-steps-a-run-needs" title="Link to this heading">#</a></h2>
+<p>Every transport model interpolates its meteorology in time, so a run needs
+the met steps around every time it computes at: every step from the one at
+or before its start to the one at or after its end, whatever the length of
+a step or of a file. A met finds a run’s files, checks them and downloads
+them for that window (<a class="reference internal" href="_api/runtraj.models.met_window.html#runtraj.models.met_window" title="runtraj.models.met_window"><code class="xref py py-func docutils literal notranslate"><span class="pre">met_window()</span></code></a>), so the three
+agree.</p>
+<p>One thing differs between transport models, and each met states it as
+<code class="docutils literal notranslate"><span class="pre">needs_next_step</span></code>: whether a run that ends exactly on a met step also
+needs the next one, which is the step before it for a backward run.</p>
+<ul class="simple">
+<li><p><strong>HYSPLIT does not.</strong> A run that ends on a step is given no file past it,
+and reaches its end with values in every column (seen in runs of HYSPLIT
+5.0.2 to 5.4.2 on hourly and 3-hourly files, with that step the first or
+last one in the folder).</p></li>
+<li><p><strong>FLEXPART does.</strong> It interpolates each met value between the two fields
+around the time it is at, the second of them beyond that time
+(<code class="docutils literal notranslate"><span class="pre">getfields_mod.f90</span></code>). When a run ends on the last file FLEXPART is
+given, both fields are that time’s, and every met value of the last
+output is NaN. So a run that ends on a file gets the next one too.</p></li>
+</ul>
+<p>A run that needs a step the folder or the archive does not have fails
+before the transport model starts, as <code class="docutils literal notranslate"><span class="pre">MET_COVERAGE</span></code>, and the message
+names the time. For FLEXPART that includes a run that ends on the first or
+last file of the folder: add the file beyond it, or end the run inside the
+files.</p>
+<p>In the tests of a met of your own,
+<a class="reference internal" href="_api/runtraj.testing.check_end_of_met.html#runtraj.testing.check_end_of_met" title="runtraj.testing.check_end_of_met"><code class="xref py py-func docutils literal notranslate"><span class="pre">check_end_of_met()</span></code></a> asks for the files of runs that
+end between two steps, on a step, on the last step of a file and on the last
+step of the folder, and can run the transport model on each.</p>
+</section>
 <section id="how-a-met-finds-its-files">
 <h2>How a met finds its files<a class="headerlink" href="#how-a-met-finds-its-files" title="Link to this heading">#</a></h2>
 <p>These are the exact rules behind <a class="reference internal" href="../guides/meteorology.html"><span class="doc">Meteorology</span></a>.</p>
@@ -1129,10 +1168,9 @@ Files are found anywhere under <code class="docutils literal notranslate"><span 
 files, backup copies ending in <code class="docutils literal notranslate"><span class="pre">~</span></code>, names ending in <code class="docutils literal notranslate"><span class="pre">.partial</span></code> or
 <code class="docutils literal notranslate"><span class="pre">.bad</span></code>, and anything that is not an ARL file (such as a README) are
 skipped.</p>
-<p>HYSPLIT interpolates between the met steps on either side of each of its
-times, so a run needs the files from the step at or before its start to the
-step at or after its end: the release of a backward run, the end of a
-forward one (<a class="reference internal" href="_api/runtraj.models.hysplit.Met.files_for.html#runtraj.models.hysplit.Met.files_for" title="runtraj.models.hysplit.Met.files_for"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Met.files_for</span></code></a>).
+<p>A run needs the files from the step at or before its start to the step at
+or after its end (<a class="reference internal" href="#the-met-steps-a-run-needs">The met steps a run needs</a>;
+<a class="reference internal" href="_api/runtraj.models.hysplit.Met.files_for.html#runtraj.models.hysplit.Met.files_for" title="runtraj.models.hysplit.Met.files_for"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Met.files_for</span></code></a>).
 With 6-hour HRRR files of hourly steps, a backward run released at 23:30
 needs the next day’s first file, and one released at 23:00 does not. With
 daily NAM12 files of 3-hourly steps (00:00 to 21:00), a run released at
@@ -1264,6 +1302,7 @@ wind-error settings of a run.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-met-steps-a-run-needs">The met steps a run needs</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-a-met-finds-its-files">How a met finds its files</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#which-files-a-run-reads">Which files a run reads</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-catalog">The catalog</a></li>

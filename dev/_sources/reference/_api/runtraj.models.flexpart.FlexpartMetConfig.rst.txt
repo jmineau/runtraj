@@ -13,6 +13,15 @@
 .. class-parameters:: runtraj.models.flexpart.FlexpartMetConfig
 
 
+Attributes
+----------
+
+.. autosummary::
+   :toctree:
+   :nosignatures:
+
+   ~FlexpartMetConfig.needs_next_step
+
 
 
 Methods

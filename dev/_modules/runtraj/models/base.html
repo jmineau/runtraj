@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=6639b3db"></script>
+    <script src="../../../_static/documentation_options.js?v=c4c32e59"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev39+g4070f2e24" />
+  <meta name="docsearch:version" content="0.1.0a10.dev40+g329033029" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -504,6 +504,52 @@
 
 
 
+<div class="viewcode-block" id="met_window">
+<a class="viewcode-back" href="../../../reference/_api/runtraj.models.met_window.html#runtraj.models.met_window">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">met_window</span><span class="p">(</span>
+    <span class="n">r_time</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">n_hours</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">next_step</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return the time a run's meteorology must cover, ``(start, end)`` in time order.</span>
+
+<span class="sd">    A transport model interpolates its meteorology in time, so a run needs</span>
+<span class="sd">    the met steps around every time it computes at: every step from the one</span>
+<span class="sd">    at or before the start of this window to the one at or after its end. A</span>
+<span class="sd">    met finds its files, checks them and downloads them for this window,</span>
+<span class="sd">    whatever the length of its steps or of its files.</span>
+
+<span class="sd">    The window is the time the run covers (:func:`run_window`), with one</span>
+<span class="sd">    difference between transport models, which each met states as</span>
+<span class="sd">    :attr:`MetConfig.needs_next_step`: whether a run that ends exactly on a</span>
+<span class="sd">    met step also needs the next one. For a met that does (*next_step*), the</span>
+<span class="sd">    window reaches a microsecond past the time the run ends at, which is its</span>
+<span class="sd">    start for a backward run, so the step at or beyond it is the next one.</span>
+<span class="sd">    A run that ends between two steps needs the same steps either way.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    r_time : datetime-like</span>
+<span class="sd">        The release time.</span>
+<span class="sd">    n_hours : int</span>
+<span class="sd">        The length of the run in hours, negative for a backward run.</span>
+<span class="sd">    next_step : bool, default False</span>
+<span class="sd">        The met's :attr:`MetConfig.needs_next_step`.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    A backward run that ends at 12:00, on a met that needs the next step:</span>
+
+<span class="sd">    &gt;&gt;&gt; met_window("2023-06-01 18:00", -6, next_step=True)</span>
+<span class="sd">    (Timestamp('2023-06-01 11:59:59.999999'), Timestamp('2023-06-01 18:00:00'))</span>
+<span class="sd">    """</span>
+    <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="n">run_window</span><span class="p">(</span><span class="n">r_time</span><span class="p">,</span> <span class="n">n_hours</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">next_step</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span>
+    <span class="n">past</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">microseconds</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">start</span> <span class="o">-</span> <span class="n">past</span><span class="p">,</span> <span class="n">end</span><span class="p">)</span> <span class="k">if</span> <span class="n">n_hours</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">+</span> <span class="n">past</span><span class="p">)</span></div>
+
+
+
 <div class="viewcode-block" id="ModelRun">
 <a class="viewcode-back" href="../../../reference/_api/runtraj.models.ModelRun.html#runtraj.models.ModelRun">[docs]</a>
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -676,9 +722,24 @@
 <span class="sd">    downloaded, and ARL files when the met is read at the particles. A met</span>
 <span class="sd">    of files overrides the ones its files need.</span>
 
+<span class="sd">    A met of files gives each run the met steps around every time the run</span>
+<span class="sd">    computes at, found for the window :func:`runtraj.models.met_window`</span>
+<span class="sd">    returns, and sets :attr:`needs_next_step` when its transport model needs</span>
+<span class="sd">    the step after one a run ends on. :func:`runtraj.testing.check_end_of_met`</span>
+<span class="sd">    holds a met's file search to that.</span>
+
 <span class="sd">    Every met has ``label``, which a run records beside :meth:`settings`</span>
 <span class="sd">    when it is set (:attr:`runtraj.variant.Variant.met_settings`).</span>
 <span class="sd">    """</span>
+
+    <span class="c1">#: Whether a run that ends exactly on a met step also needs the next one.</span>
+    <span class="c1">#:</span>
+    <span class="c1">#: Every transport model needs the met steps around each time it computes</span>
+    <span class="c1">#: at. A model that needs nothing past a step the run ends on, as HYSPLIT</span>
+    <span class="c1">#: does, leaves this False. A model that interpolates to its last time</span>
+    <span class="c1">#: between that step and the one after it, as FLEXPART does, sets it, and</span>
+    <span class="c1">#: its runs get that step too (:func:`runtraj.models.met_window`).</span>
+    <span class="n">needs_next_step</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
 
     <span class="n">label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
         <span class="kc">None</span><span class="p">,</span>
@@ -742,8 +803,8 @@
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get the files runs of *windows* need before any starts, and return what was got; nothing here.</span>
 
-<span class="sd">        ``runtraj fetch`` calls it, with the time each run covers</span>
-<span class="sd">        (:func:`runtraj.models.run_window`). It gets the files a run of</span>
+<span class="sd">        ``runtraj fetch`` calls it, with the time each run's met must cover</span>
+<span class="sd">        (:func:`runtraj.models.met_window`). It gets the files a run of</span>
 <span class="sd">        those windows would ask for, downloading what the met downloads, and</span>
 <span class="sd">        returns a DataFrame with ``file`` and ``message`` columns: a row for</span>
 <span class="sd">        each file, then a row for each window whose files could not be had.</span>
@@ -893,7 +954,9 @@
 <span class="sd">            project its directories are absolute.</span>
 <span class="sd">        window : tuple of datetime</span>
 <span class="sd">            The time the run covers, ``(start, end)`` in time order</span>
-<span class="sd">            (:func:`runtraj.models.run_window`).</span>
+<span class="sd">            (:func:`runtraj.models.run_window`). The met files are found for</span>
+<span class="sd">            ``met_window(release.time, config.n_hours, met.needs_next_step)``</span>
+<span class="sd">            (:func:`runtraj.models.met_window`).</span>
 <span class="sd">        workdir : Path, optional</span>
 <span class="sd">            An empty directory for the run's files, kept when the run fails,</span>
 <span class="sd">            or a temporary one. ``None`` for a model that does not need one</span>
