@@ -15,8 +15,8 @@ A model says which type a config makes with an optional
 ``result(config)`` (:class:`runtraj.models.TransportModel`), and makes
 particles when it does not say. The type names the tree of the output
 directory its files are kept in (``particles/``, ``concentration/``, ``trajectories/``),
-beside the trees of the stages. A stage reads particles, so a variant that
-makes another type has no stages.
+beside the trees of the stages. A stage reads one type (``Stage.result``,
+particles when it does not say); a variant of another type refuses it.
 """
 
 from __future__ import annotations
