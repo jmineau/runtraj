@@ -463,7 +463,7 @@ def test_two_mets_of_one_source_with_labels_of_their_own_pass(tmp_path):
 
 def test_two_mets_of_one_source_cropped_apart_pass(tmp_path):
     """They record different settings, so their variants do not share a run."""
-    crop = {"subgrid_enable": True, "subgrid_dir": tmp_path / "crops"}
+    crop = {"subgrid_dir": tmp_path / "crops"}
     project = _two_mets(
         tmp_path,
         {**crop, "subgrid_bounds": BOX},

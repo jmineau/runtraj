@@ -226,7 +226,6 @@ memory, which matters most for global products and on cluster nodes.
    mets:
      hrrr:
        directory: /data/met/hrrr
-       subgrid_enable: true
        subgrid_bounds: {xmin: -114, xmax: -110, ymin: 39, ymax: 42}
        subgrid_dir: /scratch/met_crops
 

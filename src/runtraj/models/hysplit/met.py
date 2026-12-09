@@ -88,15 +88,12 @@ class HysplitMetConfig(MetConfig):
         "s3",
         description="Server to download from: ``s3``, ``ftp``, or ``http``.",
     )
-    subgrid_enable: bool = Field(
-        False,
-        description="Crop the meteorology to ``subgrid_bounds`` before running.",
-    )
     subgrid_bounds: Bounds | None = Field(
         None,
         description=(
-            "Longitude/latitude box to crop the meteorology to. Particles that "
-            "leave it stop, so make it wide enough for the whole run."
+            "Longitude/latitude box to crop the meteorology to before running; "
+            "unset, the meteorology is not cropped. Particles that leave it "
+            "stop, so make it wide enough for the whole run."
         ),
     )
     subgrid_levels: int | None = Field(
@@ -137,11 +134,13 @@ class HysplitMetConfig(MetConfig):
                 f"Unknown met settings {sorted(extra)}. Only a met with "
                 "download takes extra options."
             )
-        if self.subgrid_enable and self.subgrid_bounds is None:
-            raise ValueError("subgrid_bounds is required when subgrid_enable=True.")
-        if self.subgrid_enable and self.download is None and self.subgrid_dir is None:
+        if (
+            self.subgrid_bounds is not None
+            and self.download is None
+            and self.subgrid_dir is None
+        ):
             raise ValueError(
-                "subgrid_dir is required when subgrid_enable=True without "
+                "subgrid_dir is required with subgrid_bounds without "
                 "download. Set it to a directory for the cropped files, outside "
                 "the met archive."
             )
@@ -186,7 +185,7 @@ class HysplitMetConfig(MetConfig):
         ``None`` to keep all.
         """
         b = self.subgrid_bounds
-        if not self.subgrid_enable or b is None:
+        if b is None:
             return None
         return {"bbox": [b.xmin, b.ymin, b.xmax, b.ymax], "levels": self.subgrid_levels}
 
@@ -292,7 +291,9 @@ class Met:
         #: serves a run by the times its header says it holds, whatever it is
         #: named and whether or not the archive still has its source.
         self.crops = bool(
-            config.subgrid_enable and config.download is None and subgrid_dir
+            config.subgrid_bounds is not None
+            and config.download is None
+            and subgrid_dir
         )
         self._refreshed: set[Path] = set()
         self._archive: Archive | None = None
@@ -352,8 +353,9 @@ class Met:
         # at or after its end, the ones HYSPLIT interpolates between.
         t_start, t_end = (_time(t) for t in window)
 
-        bbox = self._bbox() if self.config.subgrid_enable else None
-        levels = self._level_indices() if self.config.subgrid_enable else None
+        cropped = self.config.subgrid_bounds is not None
+        bbox = self._bbox() if cropped else None
+        levels = self._level_indices() if cropped else None
 
         try:
             files = archive.fetch(
@@ -600,7 +602,7 @@ class Met:
             if messages[time] is None and len(cover.files) > MAX_MET_FILES:
                 counts[time] = _too_many_files_message(len(cover.files))
             single.update(dict.fromkeys(p for p in cover.files if p in one_step))
-            if cover.files and not self.config.subgrid_enable:
+            if cover.files and self.config.subgrid_bounds is None:
                 starts[time] = cover.files[0]
         found: list[tuple[str, str | None, str]] = [
             ("met_files", str(rid), message)
@@ -678,7 +680,7 @@ class Met:
     ) -> list[tuple[str, str | None, str]]:
         """List the releases with a release point outside the crop box, when the met is cropped."""
         bounds = self.config.subgrid_bounds
-        if not self.config.subgrid_enable or bounds is None:
+        if bounds is None:
             return []
         west, south, east, north = bounds.xmin, bounds.ymin, bounds.xmax, bounds.ymax
         outside = releases[

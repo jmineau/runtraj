@@ -30,7 +30,6 @@ into a folder you choose. This needs the ``download`` extra.
    met = {
        "download": "hrrr",                   # which NOAA ARL archive
        "directory": "/path/to/download/folder",
-       "subgrid_enable": True,               # keep only your region
        "subgrid_bounds": {"xmin": -114, "xmax": -110, "ymin": 39, "ymax": 42},
    }
 
