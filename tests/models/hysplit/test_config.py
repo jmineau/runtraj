@@ -54,10 +54,22 @@ def test_ziscale_empty_list_is_rejected():
         HysplitConfig(n_hours=-24, ziscale=[])
 
 
-@pytest.mark.parametrize("krand", [0, 1, 3, 4, 10, 13])
-def test_seed_requires_krand_2(krand):
-    with pytest.raises(ValueError, match="requires krand=2"):
+@pytest.mark.parametrize("krand", [0, 1, 3, 10, 13])
+def test_seed_requires_krand_2_or_4(krand):
+    with pytest.raises(ValueError, match="requires krand=2 or krand=4"):
         HysplitConfig(n_hours=-24, seed=1, krand=krand)
+
+
+def test_the_realizations_of_krand_4_are_configs_hysplitconfig_reads_back():
+    # Realization k of krand 4 has seed k: its record must validate.
+    config = HysplitConfig(n_hours=-24, krand=4)
+    for realization in config.realizations(3):
+        assert HysplitConfig.model_validate(realization.model_dump()) == realization
+
+
+def test_the_realizations_of_krand_4_keep_a_seed_that_is_set():
+    config = HysplitConfig(n_hours=-24, krand=4, seed=10)
+    assert [c.seed for c in config.realizations(3)] == [10, 11, 12]
 
 
 @pytest.mark.parametrize("seed", [-1, -2, -17])
