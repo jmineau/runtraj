@@ -281,12 +281,14 @@ spacing between the points of a slant column.
 
 runtraj recovers release heights in this order:
 
-1. If the release altitudes are all different, as they are in a slant
-   column, it matches particles by height. Height changes much less than
-   horizontal position over one timestep, so this is accurate to about
-   20 m.
-2. Otherwise it matches by horizontal position. It warns when the release
-   points are closer than 1 km, because the match cannot be trusted there.
+1. If the release altitudes are all different and two points are closer
+   than 1 km, as in a slant column, it matches particles by height. Height
+   changes much less than horizontal position over one timestep, so this
+   is accurate to about 20 m.
+2. Otherwise it matches by horizontal position, which tells points more
+   than 1 km apart reliably, whatever their altitudes. It warns when
+   points that share an altitude are closer than 1 km, because the match
+   cannot be trusted there.
 
 
 Working with releases in code
