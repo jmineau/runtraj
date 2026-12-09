@@ -376,7 +376,8 @@ class HysplitConfig(TransportConfig):
             "the tables of a ``bdyfiles/`` folder beside its folder; runtraj "
             "includes neither. The SHA-256 of ``hycs_std`` and of each table is "
             "part of each run's settings, so runs of different builds are kept "
-            "apart."
+            "apart. In a project, a relative path starts from the project "
+            "directory; ``~`` and ``$VARIABLES`` are expanded."
         ),
     )
     varsiwant: list[
