@@ -22,6 +22,7 @@ from pydantic import (
     model_validator,
 )
 
+from runtraj.exceptions import ProgramNotFoundError
 from runtraj.models import MetConfig, TransportConfig
 
 if TYPE_CHECKING:
@@ -186,11 +187,11 @@ class FlexpartConfig(TransportConfig):
 
         Raises
         ------
-        ValueError
+        ProgramNotFoundError
             If ``directory`` is not set.
         """
         if self.directory is None:
-            raise ValueError(
+            raise ProgramNotFoundError(
                 "Set directory to your FLEXPART 11 checkout to run FLEXPART."
             )
         return Path(self.directory)
