@@ -163,9 +163,7 @@ class ToyModel(TransportModel[ToyConfig]):
         if config.counts:
             return ModelRun(result=_counted(particles, release))
         if config.trajectories:
-            time = pd.Timestamp(release.time, tz="UTC") + pd.to_timedelta(
-                particles["age"], "s"
-            )
+            time = pd.Timestamp(release.time) + pd.to_timedelta(particles["age"], "s")
             return ModelRun(
                 result=particles.rename(columns={"particle": "trajectory"}).assign(
                     time=time
