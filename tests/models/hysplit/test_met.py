@@ -30,7 +30,7 @@ def _run_files(met, r_time, n_hours):
 
 
 def _make_met(tmp_path: Path) -> Met:
-    return Met("hrrr", HysplitMetConfig(directory=tmp_path))
+    return Met(HysplitMetConfig(directory=tmp_path))
 
 
 def _hrrr_files(directory: Path, names: list[str]) -> list[Path]:
@@ -115,9 +115,7 @@ def test_metconfig_rejects_an_option_the_archive_does_not_take(tmp_path):
 
 
 def _make_download_met(tmp_path: Path, download: str = "hrrr", **kwargs) -> Met:
-    return Met(
-        download, HysplitMetConfig(directory=tmp_path, download=download, **kwargs)
-    )
+    return Met(HysplitMetConfig(directory=tmp_path, download=download, **kwargs))
 
 
 def test_met_download_calls_fetch(tmp_path):
@@ -161,7 +159,6 @@ def test_met_download_with_subgrid_passes_bbox(tmp_path):
 
     bounds = Bounds(xmin=-114.0, xmax=-110.0, ymin=39.0, ymax=42.0)
     met = Met(
-        "hrrr",
         HysplitMetConfig(
             directory=tmp_path,
             download="hrrr",
@@ -227,10 +224,7 @@ def _archive_met(tmp_path: Path, **kwargs) -> Met:
         "subgrid_dir": tmp_path / "crops",
         **kwargs,
     }
-    return Met(
-        "hrrr",
-        HysplitMetConfig(directory=archive, **settings),
-    )
+    return Met(HysplitMetConfig(directory=archive, **settings))
 
 
 def _files(met: Met) -> list[Path]:
@@ -716,7 +710,7 @@ def test_missing_is_what_files_for_fails_for(tmp_path):
 
 
 def test_nothing_is_missing_for_a_download(tmp_path):
-    met = Met("hrrr", HysplitMetConfig(directory=tmp_path, download="hrrr"))
+    met = Met(HysplitMetConfig(directory=tmp_path, download="hrrr"))
 
     assert met.missing(run_window(dt.datetime(2023, 1, 1, 12), -3)) == []
 
@@ -768,7 +762,7 @@ def _outside_crop(tmp_path, west, east, longitudes, latitude=40.0):
             "latitude": latitude,
         }
     )
-    found = Met("hrrr", config).check_releases(releases, -3)
+    found = Met(config).check_releases(releases, -3)
     assert set(found["check"]) <= {"met_crop"}
     return [longitudes[int(r[1:])] for r in found["release"]]
 
@@ -1151,7 +1145,7 @@ def test_a_file_that_is_not_arl_beside_the_met_changes_nothing(tmp_path):
     files = met.files_for(window)
 
     assert [p.name for p in files] == ["20210115_00-05_hrrr"]
-    met.check(files, window)
+    met.check_files(files, window)
 
 
 def test_two_products_holding_one_time_are_refused_naming_both(tmp_path):
@@ -1216,7 +1210,7 @@ def test_a_3_hourly_met_beside_an_hourly_file_that_sorts_first(tmp_path):
     files = met.files_for(window)
 
     assert [p.name for p in files] == names
-    met.check(files, window)
+    met.check_files(files, window)
 
 
 def test_a_file_that_is_not_arl_is_no_file_for_its_time(tmp_path):
@@ -1436,8 +1430,8 @@ def test_a_relative_directory_with_a_variable_is_expanded(tmp_path, monkeypatch)
     monkeypatch.setenv("MET_ROOT", str(tmp_path))
     monkeypatch.chdir(tmp_path)
 
-    assert Met("hrrr", _local(Path("$MET_ROOT/hrrr"))).directory == tmp_path / "hrrr"
-    assert Met("hrrr", _local(Path("hrrr"))).directory == tmp_path / "hrrr"
+    assert Met(_local(Path("$MET_ROOT/hrrr"))).directory == tmp_path / "hrrr"
+    assert Met(_local(Path("hrrr"))).directory == tmp_path / "hrrr"
 
 
 # ---------------------------------------------------------------------------
@@ -1463,7 +1457,7 @@ def test_check_passes_files_that_hold_every_hour_the_run_needs(tmp_path):
     files = _six_hour_files(
         tmp_path, {"20230101_00": "2023-01-01 05:00", "20230101_06": "2023-01-01 11:00"}
     )
-    _make_met(tmp_path).check(files, _WINDOW)
+    _make_met(tmp_path).check_files(files, _WINDOW)
 
 
 def test_check_passes_files_of_two_time_periods(tmp_path):
@@ -1474,14 +1468,14 @@ def test_check_passes_files_of_two_time_periods(tmp_path):
         )
         for hour in range(2, 11, 2)
     ]
-    _make_met(tmp_path).check(files, _WINDOW)
+    _make_met(tmp_path).check_files(files, _WINDOW)
 
 
 def test_check_refuses_more_met_files_than_hysplit_reads(tmp_path):
     """HYSPLIT stops on more than 128 files in time; this is found before it starts."""
     files = [tmp_path / f"f{k:03d}" for k in range(MAX_MET_FILES + 1)]
     with pytest.raises(MeteorologyError, match="needs 129 met files"):
-        _make_met(tmp_path).check(files, _WINDOW)
+        _make_met(tmp_path).check_files(files, _WINDOW)
 
 
 def test_checking_releases_lists_a_run_that_needs_too_many_met_files(tmp_path):
@@ -1517,7 +1511,7 @@ def test_check_refuses_files_that_hold_one_time_period(tmp_path):
         match=f"met file {re.escape(str(files[0]))} holds one time period.*Only one time period of "
         "meteo data",
     ) as info:
-        met.check(files, _WINDOW)
+        met.check_files(files, _WINDOW)
     assert info.value.reason == "MET_COVERAGE"
 
 
@@ -1530,7 +1524,7 @@ def test_check_refuses_one_file_with_one_time_period_among_longer_ones(tmp_path)
     with pytest.raises(
         MeteorologyError, match=f"met file {re.escape(str(short))} holds one time"
     ):
-        met.check([*files, short], _WINDOW)
+        met.check_files([*files, short], _WINDOW)
 
 
 def test_a_file_cut_to_one_hour_is_reported_as_the_gap_it_leaves(tmp_path):
@@ -1540,7 +1534,7 @@ def test_a_file_cut_to_one_hour_is_reported_as_the_gap_it_leaves(tmp_path):
     )
     met = _make_met(tmp_path)
     with pytest.raises(MeteorologyError, match="no time step between 2023-01-01 00:00"):
-        met.check(files, _WINDOW)
+        met.check_files(files, _WINDOW)
 
 
 def test_check_fails_a_file_cut_after_a_whole_hour(tmp_path):
@@ -1553,7 +1547,7 @@ def test_check_fails_a_file_cut_after_a_whole_hour(tmp_path):
         MeteorologyError,
         match="no time step between 2023-01-01 03:00 and 2023-01-01 06:00",
     ) as info:
-        met.check(files, _WINDOW)
+        met.check_files(files, _WINDOW)
     assert info.value.reason == "MET_COVERAGE"
 
 
@@ -1567,7 +1561,7 @@ def test_check_fails_files_that_end_before_the_run_does(tmp_path):
         match="hold 2023-01-01 00:00 to 2023-01-01 09:00. The run needs "
         "2023-01-01 02:00 to 2023-01-01 10:00",
     ):
-        met.check(files, _WINDOW)
+        met.check_files(files, _WINDOW)
 
 
 def test_check_needs_the_step_after_a_forward_run_ends(tmp_path):
@@ -1577,13 +1571,13 @@ def test_check_needs_the_step_after_a_forward_run_ends(tmp_path):
     files = _six_hour_files(tmp_path, held)
     met = _make_met(tmp_path)
 
-    met.check(files, window)
+    met.check_files(files, window)
     with pytest.raises(
         MeteorologyError,
         match="hold 2021-01-14 18:00 to 2021-01-14 23:00. The run needs "
         "2021-01-14 20:31 to 2021-01-14 23:31",
     ):
-        met.check(files[:1], window)
+        met.check_files(files[:1], window)
 
 
 def test_check_names_a_damaged_file(tmp_path):
@@ -1603,7 +1597,7 @@ def test_check_names_a_damaged_file(tmp_path):
         match=f"met file {re.escape(str(damaged))} is damaged: 2023-01-01 11:00 has 1 of the 2 data "
         "records",
     ):
-        met.check(files, _WINDOW)
+        met.check_files(files, _WINDOW)
 
 
 def test_check_names_a_file_that_does_not_open(tmp_path):
@@ -1613,7 +1607,7 @@ def test_check_names_a_file_that_does_not_open(tmp_path):
     files[1].write_bytes(files[1].read_bytes()[:-10])  # cut inside a record
     met = _make_met(tmp_path)
     with pytest.raises(MeteorologyError, match="is damaged: .*not a whole number"):
-        met.check(files, _WINDOW)
+        met.check_files(files, _WINDOW)
 
 
 def test_check_reads_each_file_once_until_it_changes(tmp_path, monkeypatch):
@@ -1633,12 +1627,12 @@ def test_check_reads_each_file_once_until_it_changes(tmp_path, monkeypatch):
         tmp_path, {"20230101_00": "2023-01-01 05:00", "20230101_06": "2023-01-01 11:00"}
     )
     met = _make_met(tmp_path)
-    met.check(files, _WINDOW)
-    met.check(files, _WINDOW)
+    met.check_files(files, _WINDOW)
+    met.check_files(files, _WINDOW)
     assert opened == ["20230101_00", "20230101_06"]
 
     # Rewritten with fewer hours, the file is read again.
     _six_hour_files(tmp_path, {"20230101_06": "2023-01-01 09:00"})
     with pytest.raises(MeteorologyError, match="to 2023-01-01 09:00"):
-        met.check(files, _WINDOW)
+        met.check_files(files, _WINDOW)
     assert opened == ["20230101_00", "20230101_06", "20230101_06"]

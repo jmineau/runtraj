@@ -70,7 +70,7 @@ def test_hysplit_multipoint_release_points_follow_control_order(tmp_path, met_di
         numpar=12,
         varsiwant=["time", "indx", "long", "lati", "zagl", "foot"],
     )
-    met = Met("hrrr", make_met_config(met_dir))
+    met = Met(make_met_config(met_dir))
     result = _raw_particles(
         release, params, met, Path(tmp_path) / "hysplit_assignment", timeout=120
     )
@@ -120,7 +120,7 @@ def test_hysplit_multipoint_release_points_follow_control_order_nondivisible(
         numpar=10,
         varsiwant=["time", "indx", "long", "lati", "zagl", "foot"],
     )
-    met = Met("hrrr", make_met_config(met_dir))
+    met = Met(make_met_config(met_dir))
     result = _raw_particles(
         release,
         params,
@@ -160,7 +160,7 @@ def test_hysplit_column_release_spans_vertical_line_without_endpoint_chunking(
         seed=42,
         varsiwant=["time", "indx", "long", "lati", "zagl", "foot"],
     )
-    met = Met("hrrr", make_met_config(met_dir))
+    met = Met(make_met_config(met_dir))
     result = _raw_particles(
         release, params, met, Path(tmp_path) / "hysplit_column_assignment", timeout=120
     )
@@ -210,7 +210,7 @@ def test_close_spaced_slant_release_heights_are_recovered(tmp_path, met_dir):
         altitudes=altitudes,
     )
     params = HysplitConfig(n_hours=-1, numpar=200)
-    met = Met("hrrr", make_met_config(met_dir))
+    met = Met(make_met_config(met_dir))
     particles = _raw_particles(
         release, params, met, Path(tmp_path) / "close_slant", timeout=300
     )

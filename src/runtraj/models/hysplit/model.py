@@ -15,6 +15,7 @@ import xarray as xr
 from runtraj.concentration import require_netcdf4
 from runtraj.exceptions import FailureReason, ProgramNotFoundError, SimulationError
 from runtraj.models import ModelRun, TransportModel
+from runtraj.models.base import CHECK_COLUMNS
 
 from .build import (
     TRAJECTORY_FULL_HOURS,
@@ -228,7 +229,7 @@ class HysplitModel(TransportModel[HysplitConfig]):
                             "release": pd.NA,
                             "message": messages,
                         },
-                        columns=["check", "release", "message"],
+                        columns=list(CHECK_COLUMNS),
                     )
                     refused = pd.concat([refused, both], ignore_index=True)
         except ProgramNotFoundError:
@@ -292,15 +293,15 @@ class HysplitModel(TransportModel[HysplitConfig]):
         MeteorologyError
             Before HYSPLIT runs, when a met file the run needs is missing or
             damaged, or the files do not hold every time the run covers
-            (:meth:`Met.check`).
+            (:meth:`Met.check_files`).
         """
         assert workdir is not None, "runtraj gives HYSPLIT a workdir (needs_workdir)"
         if config.mode == "concentration":
             require_netcdf4()  # before the run, which could not be stored
-        files = Met("met", met)
+        files = Met(met)
         source = files.files_for(window)
         readable = files.readable(source)
-        files.check(readable, window)
+        files.check_files(readable, window)
         if config.mode == "particle":  # the default list, before 5.2.0
             config = without_unfilled_dswf(config, lambda: self.version(config))
         _write_inputs(workdir, release, config, readable)

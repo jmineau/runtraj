@@ -24,7 +24,7 @@ from runtraj._transient import is_transient
 from runtraj.exceptions import MeteorologyError
 from runtraj.identity import settings_hash
 from runtraj.models import MetConfig, run_window
-from runtraj.models.base import _time
+from runtraj.models.base import CHECK_COLUMNS, _time
 from runtraj.models.hysplit.crop import crop_files
 from runtraj.spatial import Bounds
 
@@ -217,7 +217,7 @@ class HysplitMetConfig(MetConfig):
             ``check``, ``release`` (``NA`` for a problem of the met
             itself), and ``message`` columns, one row for each problem.
         """
-        return Met("met", self).check_releases(releases, n_hours)
+        return Met(self).check_releases(releases, n_hours)
 
     def fetch(self, windows: Iterable[tuple[dt.datetime, dt.datetime]]) -> pd.DataFrame:
         """
@@ -238,7 +238,7 @@ class HysplitMetConfig(MetConfig):
             ``file`` and ``message`` columns: a row for each file, then a
             row for each window whose files could not be had.
         """
-        return Met("met", self).fetch(windows)
+        return Met(self).fetch(windows)
 
     def downloads(self) -> bool:
         """
@@ -274,14 +274,11 @@ class Met:
 
     Parameters
     ----------
-    name : str
-        Name of the met in the config.
     config : HysplitMetConfig
         Its settings.
     """
 
-    def __init__(self, name: str, config: HysplitMetConfig):
-        self.name = name
+    def __init__(self, config: HysplitMetConfig):
         self.config = config
         #: ``config.directory``, made absolute. A relative path starts from
         #: the working directory, and ``~`` and ``$VARIABLES`` are expanded.
@@ -534,7 +531,7 @@ class Met:
         This brings the tables of what the files and their crops hold up to
         date first (:func:`arlmet.catalog`), so it is the place to build
         them before a batch: a first read of a large archive takes minutes. It reads each
-        file's first two index records, not the rest. :meth:`check` reads
+        file's first two index records, not the rest. :meth:`check_files` reads
         each file at a run, and a run that passes this one can still fail as
         ``MET_COVERAGE`` when a file is damaged in the middle.
 
@@ -567,7 +564,7 @@ class Met:
             else:
                 found += self._file_problems(releases, n_hours)
         found += self._outside_crop(releases)
-        return pd.DataFrame(found, columns=["check", "release", "message"])
+        return pd.DataFrame(found, columns=list(CHECK_COLUMNS))
 
     def _directory_problem(self) -> str | None:
         """Return why ``directory`` cannot be a local met's, or ``None`` when it holds an ARL file."""
@@ -697,7 +694,7 @@ class Met:
             for row in outside.drop_duplicates("release").itertuples()
         ]
 
-    def check(self, files: list[Path], window: tuple[Any, Any]) -> None:
+    def check_files(self, files: list[Path], window: tuple[Any, Any]) -> None:
         """
         Raise unless *files* are whole and hold every time step *window* needs.
 

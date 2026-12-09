@@ -20,6 +20,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 import pandas as pd
 
+from runtraj.models.base import CHECK_COLUMNS
 from runtraj.particles.table import (
     _MIN_RELIABLE_SPACING_M,
     _closest_points_m,
@@ -99,14 +100,14 @@ def check_releases(
                 "release": columns,
                 "message": COLUMN_TRAJECTORY,
             },
-            columns=["check", "release", "message"],
+            columns=list(CHECK_COLUMNS),
         )
     multi = releases[releases["kind"] == "multipoint"]
     repeated = _repeated(multi["release"], multi["longitude"], multi["latitude"])
     bad = pd.unique(multi["release"].to_numpy()[repeated])
     refused = pd.DataFrame(
         {"check": "release_refused", "release": bad, "message": REPEATED_LOCATION},
-        columns=["check", "release", "message"],
+        columns=list(CHECK_COLUMNS),
     )
     if not sources:
         return refused
@@ -120,7 +121,7 @@ def check_releases(
                     "release": columns,
                     "message": COLUMN_SOURCES,
                 },
-                columns=["check", "release", "message"],
+                columns=list(CHECK_COLUMNS),
             ),
         ],
         ignore_index=True,
@@ -141,7 +142,7 @@ def off_the_hour(releases: pd.DataFrame) -> pd.DataFrame:
             "release": pd.unique(off),
             "message": TRAJECTORY_OFF_HOUR,
         },
-        columns=["check", "release", "message"],
+        columns=list(CHECK_COLUMNS),
     )
 
 

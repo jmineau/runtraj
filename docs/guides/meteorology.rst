@@ -83,7 +83,7 @@ hours back:
    from runtraj.models import run_window
    from runtraj.models.hysplit import Met, HysplitMetConfig
 
-   hrrr = Met("hrrr", HysplitMetConfig(directory=met_dir))
+   hrrr = Met(HysplitMetConfig(directory=met_dir))
    window = run_window("2021-01-14 19:00", n_hours=-12)
    window
 
