@@ -21,7 +21,11 @@ What a run does
 
 FLEXPART keeps each path to 120 characters, so it runs inside the workdir
 with relative paths, and the met files it needs are linked into ``met/``
-there. runtraj writes ``COMMAND``, ``RELEASES``, ``PARTOPTIONS``,
+there: every file from the last at or before the run's start to the first
+at or after its end, and one more when the run ends exactly on a file, the
+one before it for a backward run (:doc:`meteorology`, "The met steps a run
+needs"). A run that ends on the first or last file of the folder fails
+before FLEXPART starts, as ``MET_COVERAGE``. runtraj writes ``COMMAND``, ``RELEASES``, ``PARTOPTIONS``,
 ``OUTGRID``, ``AVAILABLE`` and ``pathnames`` for each release, with
 particle output every ``loutstep`` seconds and no gridded output. The
 settings in the ``flexpart`` block keep the names they have in ``COMMAND``
@@ -78,7 +82,7 @@ names as HYSPLIT's:
      - m
      - Height of the terrain above sea level.
 
-Three things differ from a HYSPLIT table:
+Two things differ from a HYSPLIT table:
 
 - **There is no row at** ``age = 0``. FLEXPART skips a particle in the step
   it is released, so a particle's first row is one output step later.
@@ -87,10 +91,6 @@ Three things differ from a HYSPLIT table:
   particle *k* of a column starts in slab *k*, and a multipoint release's
   points take their particles in turn
   (:meth:`~runtraj.models.flexpart.FlexpartModel.release_rows`).
-- **The met columns are NaN at the last output time.** Without gridded
-  output FLEXPART writes the positions there but none of the values it
-  interpolates from the met. The eta build writes no height there either,
-  so ``zagl`` is NaN in a run's last rows.
 - **In a run on GFS made outside runtraj,** ``pressure`` **and** ``density``
   **near the ground are those of the lowest pressure level above the
   terrain.** At a site at 1767 m where

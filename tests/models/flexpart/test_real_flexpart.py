@@ -20,9 +20,11 @@ import pytest
 import runtraj
 from runtraj import Project
 from runtraj.exceptions import SimulationError
+from runtraj.models.flexpart import FlexpartMetConfig
 from runtraj.models.flexpart.inputs import split
-from runtraj.models.flexpart.met import catalog
+from runtraj.models.flexpart.met import catalog, files_for
 from runtraj.releases import ColumnRelease, MultiPointRelease, PointRelease
+from runtraj.testing import check_end_of_met
 
 from ...conftest import integration
 
@@ -107,11 +109,9 @@ def test_point_release(flexpart_checkout, era5, tmp_path):
     assert project.status()["state"].tolist() == ["complete"]
     particles = Project(tmp_path / "proj").particles()
     every_particle_every_hour(particles)
-    # FLEXPART writes no met at the last output time (no gridded output).
-    last = particles["age"] == OUTPUT_AGES[-1]
-    assert particles.loc[last, "mixed_layer_height"].isna().all()
+    # At the last output time too: the run got the met file before it.
     assert (
-        particles.loc[~last, ["zagl", "mixed_layer_height", "density", "pressure"]]
+        particles[["zagl", "mixed_layer_height", "density", "pressure"]]
         .notna()
         .all()
         .all()
@@ -187,10 +187,50 @@ def test_eta_build(flexpart_checkout, era5):
     particles = run(release, flexpart_checkout, era5, eta=True)
 
     every_particle_every_hour(particles)
-    # The eta build writes no height at the last output time either.
-    last = particles["age"] == OUTPUT_AGES[-1]
-    assert particles.loc[last, "zagl"].isna().all()
-    assert particles.loc[~last, "zagl"].median() > 500
+    assert particles["zagl"].notna().all()
+    assert particles["zagl"].median() > 500
+
+
+@pytest.mark.parametrize("eta", [False, True])
+@pytest.mark.parametrize("every", [1, 3])
+def test_a_run_has_met_values_at_its_last_output_wherever_it_ends(
+    flexpart_checkout, era5, tmp_path, every, eta
+):
+    """
+    Hourly ERA5, and every third file of it: backward and forward runs that end on a file, or between two.
+
+    A run that ends exactly on a file gets the next one too, so FLEXPART
+    interpolates to its last time between two fields of different times;
+    with the file at the end as the last one, every met value of the last
+    output is NaN. A run that ends on the first or last file of the folder
+    is refused.
+    """
+    if eta and not (flexpart_checkout / "src" / "FLEXPART_ETA").is_file():
+        pytest.skip("The checkout has no src/FLEXPART_ETA (make eta=yes).")
+    folder = tmp_path / "met"
+    folder.mkdir()
+    known = [p for t, p in catalog(era5).items() if t <= dt.datetime(2023, 6, 1, 18)]
+    for path in known[-8 * every :: every]:
+        (folder / path.name).symlink_to(path)
+    steps = catalog(folder)
+
+    def run_one(release_time, n_hours):
+        return runtraj.run_trajectories(
+            PointRelease(time=release_time, altitude=25, **SITE),
+            {"directory": str(folder)},
+            model="flexpart",
+            directory=str(flexpart_checkout),
+            n_hours=n_hours,
+            numpar=100,
+            eta=eta,
+        )
+
+    check_end_of_met(
+        FlexpartMetConfig(directory=folder),
+        steps,
+        lambda t, n: files_for(steps, t, n).values(),
+        run_one,
+    )
 
 
 def test_a_run_flexpart_stops_with_exit_status_0_fails(
@@ -201,14 +241,15 @@ def test_a_run_flexpart_stops_with_exit_status_0_fails(
 
     The met is the test met with a large-scale precipitation message at step
     3, beyond the three that ``numpf = 3`` reads, added to the file FLEXPART
-    reads its grid from. In a backward run that is the earliest one: the same
-    message in the file at the release time does not stop it.
+    reads its grid from. In a backward run that is the earliest one, the file
+    before the time the run ends at: the same message in the file at the
+    release time does not stop it.
     """
     met = tmp_path / "met"
     met.mkdir()
     for path in era5.iterdir():
         (met / path.name).symlink_to(path)
-    original = catalog(era5)[dt.datetime(2023, 6, 1, 12)]
+    original = catalog(era5)[dt.datetime(2023, 6, 1, 11)]
     changed = met / original.name
     changed.unlink()
     shutil.copyfile(original, changed)

@@ -219,8 +219,9 @@ class FlexpartModel(TransportModel[FlexpartConfig]):
         Raises
         ------
         MeteorologyError
-            Before FLEXPART runs, when the met files do not cover *window*
-            or one between is missing.
+            Before FLEXPART runs, when the met files do not cover *window*,
+            the run ends on the first or last of them, or one between is
+            missing (:func:`~runtraj.models.flexpart.met.files_for`).
         SimulationError
             With FLEXPART's output in ``log`` (:attr:`log_file`): ``reason`` ``TIMEOUT`` when
             the run exceeded *timeout* seconds, ``EXIT_STATUS`` when
@@ -229,7 +230,8 @@ class FlexpartModel(TransportModel[FlexpartConfig]):
             :func:`~runtraj.models.flexpart.read_partoutput` refuses.
         """
         assert workdir is not None, "runtraj gives FLEXPART a workdir (needs_workdir)"
-        met_files = files_for(catalog(met.directory, met.pattern), window)
+        available = catalog(met.directory, met.pattern)
+        met_files = files_for(available, release.time, config.n_hours)
         write_inputs(workdir, release, config, met, window, met_files)
         run_flexpart(workdir, config, timeout)
         outputs = sorted((workdir / "output").glob("partoutput_*.nc"))

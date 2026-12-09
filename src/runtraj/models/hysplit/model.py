@@ -13,7 +13,7 @@ import xarray as xr
 
 from runtraj.concentration import require_netcdf4
 from runtraj.exceptions import FailureReason, ProgramNotFoundError, SimulationError
-from runtraj.models import ModelRun, TransportModel
+from runtraj.models import ModelRun, TransportModel, met_window
 from runtraj.models.base import CHECK_COLUMNS
 
 from .build import data_tables, hysplit_version, program_name, program_sha256
@@ -276,9 +276,10 @@ class HysplitModel(TransportModel[HysplitConfig]):
         if config.mode == "concentration":
             require_netcdf4()  # before the run, which could not be stored
         files = Met(met)
-        source = files.files_for(window)
+        needed = met_window(release.time, config.n_hours, met.needs_next_step)
+        source = files.files_for(needed)
         readable = files.readable(source)
-        files.check_files(readable, window)
+        files.check_files(readable, needed)
         if config.mode == "particle":  # the default list, before 5.2.0
             config = without_unfilled_dswf(config, lambda: self.version(config))
         _write_inputs(workdir, release, config, readable)

@@ -90,7 +90,8 @@ looks at share its rows. The command exits with 0 when it finds nothing and
    * - ``met_files``
      - A release's run needs a met file that is not there, or files of two
        products hold one of its times. The message names the hours or the
-       two files.
+       two files. A FLEXPART run that ends exactly on the first or last
+       file of the folder is listed too: it needs the file beyond it.
      - Add the files, or keep each product in its own folder
        (:doc:`meteorology`).
    * - ``met_domain``
@@ -118,8 +119,9 @@ looks at share its rows. The command exits with 0 when it finds nothing and
      - Download or crop the file again.
    * - ``met_source``
      - A FLEXPART met's files are not ERA5 as flex_extract writes it, such
-       as a folder that holds GFS. A FLEXPART met makes this check and
-       ``met_directory``; the other ``met_`` checks are HYSPLIT's.
+       as a folder that holds GFS. A FLEXPART met makes this check,
+       ``met_directory`` and ``met_files``; the other ``met_`` checks are
+       HYSPLIT's.
      - Use ERA5 files (:doc:`flexpart`).
    * - ``met_label``
      - Two mets of one transport model record the same settings, such as

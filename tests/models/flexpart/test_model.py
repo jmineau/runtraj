@@ -189,7 +189,7 @@ def test_a_project_without_a_checkout_still_reports_status_and_check(era5, tmp_p
 def _met_findings(project):
     """The (check, message) of each finding FLEXPART's met makes."""
     found = project.check()
-    found = found[found["check"].isin(["met_directory", "met_source"])]
+    found = found[found["check"].isin(["met_directory", "met_source", "met_files"])]
     return list(zip(found["check"], found["message"], strict=True))
 
 
@@ -238,6 +238,26 @@ def test_check_finds_nothing_for_a_readable_met(checkout, era5, tmp_path):
     assert _met_findings(project) == []
 
 
+def test_check_finds_a_release_whose_run_the_files_do_not_cover(
+    checkout, era5, tmp_path
+):
+    """The run ends at 05-31 06:00, the first file: FLEXPART needs one before it."""
+    early = RELEASE.model_copy(update={"time": dt.datetime(2023, 6, 1, 6)})
+    project = runtraj.Project.init(
+        tmp_path / "proj",
+        [RELEASE, early],
+        mets={"era5": {"directory": str(era5)}},
+        models={"flexpart": {"n_hours": -24, "directory": str(checkout)}},
+        variants={"era5": {}},
+    )
+
+    found = project.check()
+    found = found[found["check"] == "met_files"]
+
+    assert found["release"].tolist() == [str(early.id)]
+    assert "no file before 2023-05-31 06:00:00" in found["message"].iloc[0]
+
+
 def test_version_from_a_version_file(checkout):
     assert flexpart_version(checkout) == "11.0-test"
 
@@ -271,10 +291,8 @@ def test_get_model_finds_flexpart():
 # -- met files -----------------------------------------------------------------
 
 
-def test_files_for_a_window_include_one_beyond_each_end(era5):
-    files = files_for(
-        catalog(era5), (dt.datetime(2023, 5, 31, 20), dt.datetime(2023, 6, 1, 5))
-    )
+def test_files_for_a_run_include_one_beyond_each_end(era5):
+    files = files_for(catalog(era5), dt.datetime(2023, 6, 1, 5), -9)
     assert list(files) == [dt.datetime(2023, 5, 31, 18), dt.datetime(2023, 6, 1, 6)]
 
 
@@ -292,15 +310,15 @@ def test_available_refuses_a_file_name_with_a_space(tmp_path):
         available({dt.datetime(2023, 6, 1): tmp_path / "gfs 0p50.grb2"})
 
 
-def test_files_for_a_window_the_files_do_not_cover(era5):
+def test_files_for_a_run_the_files_do_not_cover(era5):
     with pytest.raises(MeteorologyError, match="do not cover"):
-        files_for(catalog(era5), (dt.datetime(2023, 6, 1, 12), dt.datetime(2023, 6, 2)))
+        files_for(catalog(era5), dt.datetime(2023, 6, 2), -12)
 
 
-def test_files_for_a_window_with_a_missing_file(era5):
+def test_files_for_a_run_with_a_missing_file(era5):
     (era5 / "era5_2023-06-01_06.grb2").unlink()
     with pytest.raises(MeteorologyError, match="a file is missing"):
-        files_for(catalog(era5), WINDOW)
+        files_for(catalog(era5), RELEASE.time, -24)
 
 
 # -- input files ---------------------------------------------------------------
@@ -490,7 +508,9 @@ def test_run_writes_the_inputs_and_reads_the_particles(checkout, era5, tmp_path)
 
     assert len(run.result) == 5 * 24
     assert "CONGRATULATIONS" in (workdir / FlexpartModel.log_file).read_text()
+    # The run ends on the 05-31 18:00 file, so it gets the one before it too.
     assert [p.name for p in run.met_files] == [
+        "era5_2023-05-31_06.grb2",
         "era5_2023-05-31_18.grb2",
         "era5_2023-06-01_06.grb2",
         "era5_2023-06-01_18.grb2",
@@ -727,7 +747,7 @@ def test_run_refuses_missing_met_before_running(checkout, era5, tmp_path):
 
     with pytest.raises(MeteorologyError):
         FlexpartModel().run(
-            RELEASE,
+            RELEASE.model_copy(update={"time": window[1]}),
             config(checkout),
             FlexpartMetConfig(directory=era5),
             window,

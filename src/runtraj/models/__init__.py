@@ -20,6 +20,7 @@ from runtraj.models.base import (
     ModelRun,
     TransportConfig,
     TransportModel,
+    met_window,
     run_window,
 )
 from runtraj.models.registry import MODELS, get_model
@@ -34,6 +35,7 @@ __all__ = [
     "TransportModel",
     "RESERVED_SETTINGS",
     "get_model",
+    "met_window",
     "run_model",
     "run_trajectories",
     "run_window",

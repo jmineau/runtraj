@@ -15,6 +15,42 @@ when asked. See :doc:`../guides/meteorology` for how to set it up.
    runtraj.models.hysplit.HysplitMetConfig
    runtraj.models.hysplit.Met
    runtraj.models.run_window
+   runtraj.models.met_window
+
+The met steps a run needs
+-------------------------
+
+Every transport model interpolates its meteorology in time, so a run needs
+the met steps around every time it computes at: every step from the one at
+or before its start to the one at or after its end, whatever the length of
+a step or of a file. A met finds a run's files, checks them and downloads
+them for that window (:func:`~runtraj.models.met_window`), so the three
+agree.
+
+One thing differs between transport models, and each met states it as
+``needs_next_step``: whether a run that ends exactly on a met step also
+needs the next one, which is the step before it for a backward run.
+
+- **HYSPLIT does not.** A run that ends on a step is given no file past it,
+  and reaches its end with values in every column (seen in runs of HYSPLIT
+  5.0.2 to 5.4.2 on hourly and 3-hourly files, with that step the first or
+  last one in the folder).
+- **FLEXPART does.** It interpolates each met value between the two fields
+  around the time it is at, the second of them beyond that time
+  (``getfields_mod.f90``). When a run ends on the last file FLEXPART is
+  given, both fields are that time's, and every met value of the last
+  output is NaN. So a run that ends on a file gets the next one too.
+
+A run that needs a step the folder or the archive does not have fails
+before the transport model starts, as ``MET_COVERAGE``, and the message
+names the time. For FLEXPART that includes a run that ends on the first or
+last file of the folder: add the file beyond it, or end the run inside the
+files.
+
+In the tests of a met of your own,
+:func:`~runtraj.testing.check_end_of_met` asks for the files of runs that
+end between two steps, on a step, on the last step of a file and on the last
+step of the folder, and can run the transport model on each.
 
 How a met finds its files
 -------------------------
@@ -32,10 +68,9 @@ files, backup copies ending in ``~``, names ending in ``.partial`` or
 ``.bad``, and anything that is not an ARL file (such as a README) are
 skipped.
 
-HYSPLIT interpolates between the met steps on either side of each of its
-times, so a run needs the files from the step at or before its start to the
-step at or after its end: the release of a backward run, the end of a
-forward one (:meth:`Met.files_for <runtraj.models.hysplit.Met.files_for>`).
+A run needs the files from the step at or before its start to the step at
+or after its end (`The met steps a run needs`_;
+:meth:`Met.files_for <runtraj.models.hysplit.Met.files_for>`).
 With 6-hour HRRR files of hourly steps, a backward run released at 23:30
 needs the next day's first file, and one released at 23:00 does not. With
 daily NAM12 files of 3-hourly steps (00:00 to 21:00), a run released at

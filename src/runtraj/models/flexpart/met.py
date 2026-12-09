@@ -9,14 +9,14 @@ import functools
 import os
 from collections.abc import Iterable
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, ClassVar
 
 import pandas as pd
 import xarray as xr
 from pydantic import ConfigDict, Field, PrivateAttr, model_validator
 
 from runtraj.exceptions import MeteorologyError
-from runtraj.models import MetConfig
+from runtraj.models import MetConfig, met_window, run_window
 
 if TYPE_CHECKING:
     from runtraj.spatial import Bounds
@@ -166,32 +166,53 @@ def catalog(directory: str | Path, pattern: str = "*") -> dict[dt.datetime, Path
 
 
 def files_for(
-    available: dict[dt.datetime, Path], window: tuple[dt.datetime, dt.datetime]
+    available: dict[dt.datetime, Path], r_time: Any, n_hours: int
 ) -> dict[dt.datetime, Path]:
     """
-    Return the files a run over *window* reads: from the last at or before its start to the first at or after its end.
+    Return the files a run of *n_hours* from *r_time* reads, by valid time.
 
-    FLEXPART interpolates in time between files, so it needs one at or
-    beyond each end.
+    FLEXPART interpolates in time between two files, the second of them
+    beyond the time it is at (``getfields_mod.f90``), so a run needs every
+    file from the last at or before its start to the first at or after its
+    end, and one more when it ends exactly on a file: the one before it for
+    a backward run, the one after it for a forward run. Without that file
+    FLEXPART interpolates between two fields of the same time and writes
+    NaN for every met value of the last output. The window is
+    :func:`runtraj.models.met_window`'s, with the
+    :attr:`~runtraj.models.MetConfig.needs_next_step` that FLEXPART's met sets.
 
     Raises
     ------
     MeteorologyError
-        If no file is at or before the start or at or after the end, or two
-        files in between are further apart than the closest two files in
-        the directory (a missing file).
+        If no file is at or before the start or at or after the end, the run
+        ends on the first or last file, so the one it needs beyond it is not
+        there, or two files in between are further apart than the closest
+        two files in the directory (a missing file).
     """
-    start, end = window
+    start, end = run_window(r_time, n_hours)
+    first, last = met_window(r_time, n_hours, FlexpartMetConfig.needs_next_step)
     times = list(available)
-    before = [t for t in times if t <= start]
-    after = [t for t in times if t >= end]
+    before = [t for t in times if t <= first]
+    after = [t for t in times if t >= last]
+    step = min((b - a for a, b in zip(times, times[1:], strict=False)), default=None)
+    if times and times[0] <= start and end <= times[-1] and not (before and after):
+        # Only the step past the run's end is missing.
+        ends, way = (start, "before") if n_hours < 0 else (end, "after")
+        spacing = "" if step is None else f" (the files are {step} apart)"
+        raise MeteorologyError(
+            f"The run from {start} to {end} ends at {ends}, the time of the "
+            f"{'first' if n_hours < 0 else 'last'} GRIB file. FLEXPART "
+            "interpolates to the time a run ends at between the file at that "
+            f"time and the one {way} it, and there is no file {way} {ends}"
+            f"{spacing}: the met values of the last output would be NaN. Add "
+            "that file, or end the run inside the files."
+        )
     if not before or not after:
         span = f"{times[0]} to {times[-1]}" if times else "no files"
         raise MeteorologyError(
             f"The GRIB files ({span}) do not cover the run from {start} to {end}."
         )
     chosen = [t for t in times if before[-1] <= t <= after[0]]
-    step = min((b - a for a, b in zip(times, times[1:], strict=False)), default=None)
     gaps = [b - a for a, b in zip(chosen, chosen[1:], strict=False)]
     if step is not None and gaps and max(gaps) > step:
         raise MeteorologyError(
@@ -271,6 +292,12 @@ class FlexpartMetConfig(MetConfig):
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
+
+    #: A run that ends exactly on a file also needs the next one. FLEXPART
+    #: interpolates each met value between the two fields around the time it
+    #: is at, the second of them beyond that time; with no file beyond the
+    #: time a run ends at, both are that time's and the value is NaN.
+    needs_next_step: ClassVar[bool] = True
 
     directory: Path = Field(
         ...,
@@ -357,34 +384,46 @@ class FlexpartMetConfig(MetConfig):
         """
         Return what would stop FLEXPART from running on this met, found before any run.
 
-        The read a run makes before it starts (:meth:`settings`), so only
-        the first GRIB file is opened and nothing is run: ``directory``
-        holds a GRIB file that matches ``pattern``, and the files are ERA5.
-        Whether the files cover each release's run is not checked.
+        The reads a run makes before it starts, and nothing is run:
+        ``directory`` holds a GRIB file that matches ``pattern``, the files
+        are ERA5 (:meth:`settings`), and they hold every time each release's
+        run needs (:func:`~runtraj.models.flexpart.met.files_for`), which
+        reads the valid time of each file's first message.
 
         Parameters
         ----------
         releases : pandas.DataFrame
-            One row per release point. Not read: both findings are about the
-            met itself.
+            One row per release point, with ``release`` (the id) and
+            ``time`` columns.
         n_hours : int
-            The length of the runs. Not read.
+            The length of the runs, negative for backward.
 
         Returns
         -------
         pandas.DataFrame
             ``check`` (``met_directory`` for a folder with no GRIB file,
             ``met_source`` for files FLEXPART does not run on here, such as
-            GFS), ``release`` (always ``NA``), and ``message`` columns.
-            Empty when the met can be read.
+            GFS, ``met_files`` for a release whose run the files do not
+            cover), ``release`` (``NA`` when the finding is about the met),
+            and ``message`` columns. Empty when nothing would stop a run.
         """
-        found = []
+        found: list[tuple[str, str | None, str]] = []
         try:
             self.settings()
+            available = catalog(self.directory, self.pattern)
+        except MeteorologyError as error:  # two files for one time
+            found.append(("met_files", None, str(error)))
         except FileNotFoundError as error:
             found.append(("met_directory", None, str(error)))
         except ValueError as error:
             found.append(("met_source", None, str(error)))
+        else:
+            first = releases.drop_duplicates("release")
+            for rid, time in zip(first["release"], first["time"], strict=True):
+                try:
+                    files_for(available, time, n_hours)
+                except MeteorologyError as error:
+                    found.append(("met_files", str(rid), str(error)))
         return pd.DataFrame(found, columns=["check", "release", "message"])
 
     def open(

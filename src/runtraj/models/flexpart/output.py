@@ -21,13 +21,15 @@ which the reader relies on:
   released, released in that same step, or gone for more than one output
   step has -1 in every field at that time.
 - ``z`` is height above ground in meters, ``prs`` pressure in Pa.
-- In a run without gridded output (``IOUT`` 0), as runtraj runs it,
-  FLEXPART writes the positions at the last output time but the fill value
-  in every field it interpolates from the met (``hmix``, ``rho``, ``prs``,
-  ``T``, ``sh``), so those are NaN there. With gridded output on they are
-  written (seen with FLEXPART 11 at git bb09a19 on GFS). The eta build
-  writes NaN for ``z`` there as well (seen on ERA5), so those rows have a
-  position and no height.
+- FLEXPART interpolates the met fields (``hmix``, ``rho``, ``prs``, ``T``,
+  ``sh``) to an output time between the two met files around it, the second
+  of them beyond that time. When the last output time is the time of the
+  last file in ``AVAILABLE``, both fields are that file's, and those values
+  are NaN there; the eta build writes NaN for ``z`` as well, so those rows
+  have a position and no height (seen with FLEXPART 11 at git bb09a19 on
+  ERA5, with gridded output on or off). runtraj gives a run the file beyond
+  its end (:func:`~runtraj.models.flexpart.met.files_for`), so its files
+  have values at every output time.
 - On GFS, FLEXPART gives its lowest level, the ground, the pressure,
   density, temperature, and wind of the lowest GFS pressure level above
   the terrain (``verttransform_mod.f90``), so ``prs`` and ``rho`` near the

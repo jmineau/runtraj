@@ -10,7 +10,7 @@ import pandas as pd
 import pytest
 
 from runtraj.exceptions import MeteorologyError
-from runtraj.models import run_window
+from runtraj.models import met_window, run_window
 from runtraj.models.hysplit import HysplitMetConfig, Met
 from runtraj.models.hysplit.crop import _holds_as
 from runtraj.models.hysplit.met import MAX_MET_FILES
@@ -26,7 +26,7 @@ from ...fixtures.platform import WINDOWS
 
 def _run_files(met, r_time, n_hours):
     """Return the met files of one run, as the HYSPLIT model asks for them."""
-    return met.files_for(run_window(r_time, n_hours))
+    return met.files_for(met_window(r_time, n_hours, met.config.needs_next_step))
 
 
 def _make_met(tmp_path: Path) -> Met:
