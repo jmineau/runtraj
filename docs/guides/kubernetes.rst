@@ -12,27 +12,6 @@ Each container runs one share of the releases, ``runtraj run /project
 --task 3/20``, as a task on any scheduler does (:doc:`any_scheduler`:
 how the releases are shared, what a task relies on, and its exit codes).
 
-What every container needs
---------------------------
-
-- runtraj installed (``pip install runtraj``), and HYSPLIT's ``hycs_std``
-  on ``PATH`` or in the HYSPLIT folder ``directory`` names
-  (:doc:`../getting_started/installation`). Every container needs the same
-  ``hycs_std``: its checksum is part of each run's settings, so another
-  build writes to another settings folder. A container that only reports
-  status needs none.
-- The project folder (``config.yaml`` and ``releases.csv``), the
-  meteorology, and the output directory, on a volume all the containers
-  share. Results are written there, one file per simulation, so the
-  containers do not need to talk to each other. The output directory can
-  instead be on an object store (``output: s3://bucket/...``), with the
-  containers given its credentials.
-  ``runtraj run --output s3://bucket/...`` uses another output directory
-  than ``config.yaml`` names, without editing it.
-- A compute root, where each run gets its workdir. Set
-  ``RUNTRAJ_COMPUTE_ROOT`` to a folder on fast local disk, such as an
-  ``emptyDir``.
-
 .. _kubernetes-submit:
 
 Submitting to Kubernetes
