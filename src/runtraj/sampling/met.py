@@ -270,7 +270,7 @@ def sample_met(
     Examples
     --------
     >>> meta = runtraj.particles.particles_metadata(
-    ...     sim.particles_path
+    ...     sim.path("particles")
     ... )  # doctest: +SKIP
     >>> hysplit = sim.particles  # doctest: +SKIP
     >>> sampled = runtraj.sampling.sample_met(  # doctest: +SKIP

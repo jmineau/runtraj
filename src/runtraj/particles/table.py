@@ -127,7 +127,7 @@ def particles_metadata(path: str | Path | UPath) -> ParticleMetadata:
     Examples
     --------
     >>> meta = runtraj.particles.particles_metadata(
-    ...     sim.particles_path
+    ...     sim.path("particles")
     ... )  # doctest: +SKIP
     >>> meta.settings["model"]["name"]  # doctest: +SKIP
     'hysplit'
@@ -238,7 +238,7 @@ def read_particles(
 
     Examples
     --------
-    >>> particles = runtraj.read_particles(sim.particles_path)  # doctest: +SKIP
+    >>> particles = runtraj.read_particles(sim.path("particles"))  # doctest: +SKIP
     >>> particles.runtraj.endpoints()  # doctest: +SKIP
     """
     where = location(path)

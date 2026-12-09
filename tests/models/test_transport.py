@@ -158,8 +158,10 @@ def test_run_particles_goes_through_the_model_the_settings_name(
     assert calls[0]["release"] == point_release
     assert calls[0]["timeout"] == 45  # the timeout reaches the model
     assert len(traj) == 1
-    assert sim.has_particles
-    assert particles_metadata(sim.particles_path).met_files == [tmp_path / "met_file"]
+    assert sim.has("particles")
+    assert particles_metadata(sim.path("particles")).met_files == [
+        tmp_path / "met_file"
+    ]
 
 
 class _Plain(TransportModel):

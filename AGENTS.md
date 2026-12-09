@@ -167,7 +167,7 @@ message the line a user would read: a pull request leaves `CHANGELOG.md` alone.
 
 - **Results are plain data**: `sim.particles` is a DataFrame with the
   `.runtraj` accessor; a missing one raises `FileNotFoundError` (test with
-  `has_particles`).
+  `has("particles")`).
 - **`project.simulations` is built once and copied** on each access; a
   hand-edited `config.yaml` needs a new `Project`.
 - **A failure record** (`<release id>.failure.yaml`) is a note completion never reads.

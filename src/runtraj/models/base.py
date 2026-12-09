@@ -313,7 +313,7 @@ class MetConfig(BaseModel):
         Examples
         --------
         >>> meta = runtraj.particles.particles_metadata(
-        ...     sim.particles_path
+        ...     sim.path("particles")
         ... )  # doctest: +SKIP
         >>> met = variant.met_config.open(meta.met_files)  # doctest: +SKIP
         >>> runtraj.sampling.sample_met(sim.particles, met)  # doctest: +SKIP

@@ -277,11 +277,10 @@ def test_output_can_be_shared_between_projects(tmp_path, point_release):
 
     rid = point_release.id
     assert a.output.directory == b.output.directory
-    assert b.simulation(rid, "hrrr").has_particles
-    assert (
-        a.simulation(rid, "hrrr").particles_path
-        == b.simulation(rid, "hrrr").particles_path
-    )
+    assert b.simulation(rid, "hrrr").has("particles")
+    assert a.simulation(rid, "hrrr").path("particles") == b.simulation(
+        rid, "hrrr"
+    ).path("particles")
 
 
 # ---------------------------------------------------------------------------

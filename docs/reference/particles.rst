@@ -303,7 +303,7 @@ its domain, which a stored run records:
    import runtraj
    from runtraj.sampling import sample_met
 
-   meta = runtraj.particles.particles_metadata(sim.particles_path)
+   meta = runtraj.particles.particles_metadata(sim.path("particles"))
    sampled = sample_met(
        sim.particles.drop(columns=["mixed_layer_height", "density"]),
        meta.met_files,

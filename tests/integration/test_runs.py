@@ -53,11 +53,11 @@ def test_particles(tmp_path, wbb_release, traj_only_config):
     sid = _sim_id(wbb_release)
     assert list(model.simulations["release"]) == [sid[0]]
     sim = model.simulation(*sid)
-    assert sim.has_particles
-    assert sim.particles_path is not None
-    assert sim.particles_path.parent.name == "date=2021-01-15"
-    assert sim.particles_path.parent.parent.name.startswith("settings=hrrr-")
-    assert len(pd.read_parquet(sim.particles_path)) > 0, "Particle file is empty"
+    assert sim.has("particles")
+    assert sim.path("particles") is not None
+    assert sim.path("particles").parent.name == "date=2021-01-15"
+    assert sim.path("particles").parent.parent.name.startswith("settings=hrrr-")
+    assert len(pd.read_parquet(sim.path("particles"))) > 0, "Particle file is empty"
     assert sim.particles is not None and len(sim.particles) > 0
     # The run's internal grid is read from its MESSAGE, recorded in the file and read back.
     assert sim.particles.attrs["internal_grid"] == (41, 15.0, -5.0, 0.0)
@@ -86,11 +86,11 @@ def test_idempotency(tmp_path, wbb_release, traj_only_config):
 
     model.run()
     sim = model.simulation(*_sim_id(wbb_release))
-    assert sim.has_particles
-    mtime_before = sim.particles_path.stat().st_mtime
+    assert sim.has("particles")
+    mtime_before = sim.path("particles").stat().st_mtime
 
     model.run()  # skip_existing=True is the default
-    assert sim.particles_path.stat().st_mtime == mtime_before, (
+    assert sim.path("particles").stat().st_mtime == mtime_before, (
         "Parquet was overwritten on second run"
     )
 
