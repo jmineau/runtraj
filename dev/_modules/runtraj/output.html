@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=41752bbc"></script>
+    <script src="../../_static/documentation_options.js?v=6e9ffb7e"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev41+g905b9e845" />
+  <meta name="docsearch:version" content="0.1.0a10.dev42+g9bc6f29ca" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -685,7 +685,9 @@
 <span class="sd">    Another worker may write the same settings between the check and the</span>
 <span class="sd">    write. Its file is kept, not replaced (``atomic_path``'s</span>
 <span class="sd">    ``replace=False``): on Windows a rename onto it fails while a third</span>
-<span class="sd">    worker reads it.</span>
+<span class="sd">    worker reads it. Windows can also refuse the read while the first</span>
+<span class="sd">    writer puts the file in place, so the read is tried again for up to</span>
+<span class="sd">    5 seconds.</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
         <span class="k">try</span><span class="p">:</span>
@@ -693,7 +695,17 @@
             <span class="k">return</span>
         <span class="k">except</span> <span class="ne">FileExistsError</span><span class="p">:</span>
             <span class="k">pass</span>  <span class="c1"># another worker wrote them first; check they are the same</span>
-    <span class="n">existing</span> <span class="o">=</span> <span class="n">_read_yaml</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="n">tries</span> <span class="o">=</span> <span class="mi">100</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">existing</span> <span class="o">=</span> <span class="n">_read_yaml</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+            <span class="k">break</span>
+        <span class="k">except</span> <span class="ne">PermissionError</span><span class="p">:</span>
+            <span class="c1"># Windows refuses the open while the first writer puts the file in place.</span>
+            <span class="n">tries</span> <span class="o">-=</span> <span class="mi">1</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">tries</span><span class="p">:</span>
+                <span class="k">raise</span>
+            <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.05</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">existing</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"hash"</span><span class="p">)</span> <span class="o">!=</span> <span class="n">record</span><span class="p">[</span><span class="s2">"hash"</span><span class="p">]:</span>
         <span class="k">raise</span> <span class="ne">FileExistsError</span><span class="p">(</span>
             <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2"> holds settings with hash </span><span class="si">{</span><span class="n">existing</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'hash'</span><span class="p">)</span><span class="si">}</span><span class="s2">, "</span>
