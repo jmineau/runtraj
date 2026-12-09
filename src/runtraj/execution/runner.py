@@ -413,8 +413,9 @@ def run_here(
 
 #: Why :func:`~runtraj.execution.submit` refuses the ``local`` backend.
 NOTHING_TO_SUBMIT = (
-    "submit sends work to a scheduler, and this run's backend is 'local'. "
-    "Use run(), or set execution.backend to slurm, pbs or kubernetes."
+    "submit sends work to a scheduler, and the backend is 'local'. Give "
+    "--backend or set execution.backend in config.yaml to slurm, pbs or "
+    "kubernetes; to run here, use run."
 )
 
 
