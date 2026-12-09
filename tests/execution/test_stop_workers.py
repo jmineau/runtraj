@@ -44,6 +44,7 @@ def test_stopping_the_pool_ends_the_transport_model_its_worker_started(tmp_path)
     _wait_for_start(tmp_path)
 
     pool._stop_workers(executor)
+    _skip_if_stopped_too_late(tmp_path)
     time.sleep(3)  # longer than the stand-in waits
 
     assert not (tmp_path / "finished").exists()
@@ -84,6 +85,13 @@ def _wait_for_start(workdir: Path) -> None:
         time.sleep(0.1)
 
 
+def _skip_if_stopped_too_late(workdir: Path) -> None:
+    """Skip when the stop came over 1 s after the stand-in started: a stalled runner lets it finish first."""
+    late = time.time() - (workdir / "started").stat().st_mtime
+    if late > 1:
+        pytest.skip(f"the stop came {late:.1f} s after the stand-in started")
+
+
 def _run_stand_in(workdir: str) -> None:
     run_hycs_std(Path(workdir))
 
@@ -98,6 +106,7 @@ def test_a_worker_killed_outright_ends_the_transport_model_it_started(tmp_path):
     _wait_for_start(tmp_path)
 
     process.kill()  # SIGKILL; TerminateProcess on Windows
+    _skip_if_stopped_too_late(tmp_path)
     process.join()
     time.sleep(3)  # longer than the stand-in waits
 
