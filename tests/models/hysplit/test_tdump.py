@@ -45,11 +45,17 @@ def test_a_forward_file_has_a_row_per_trajectory_per_output_time():
 def test_each_trajectory_starts_where_control_put_it():
     table = read_tdump(HERE / "forward")
     start = table[table["age"] == 0].set_index("trajectory")
-    assert (start["time"] == pd.Timestamp("2021-07-15 02:00", tz="UTC")).all()
+    assert (start["time"] == pd.Timestamp("2021-07-15 02:00")).all()
     assert start["lon"].tolist() == [-112.0, -112.0, -111.5]
     assert start["lat"].tolist() == [40.5, 40.5, 41.0]
     # Two trajectories from one place stay two: hyts_std joins no line source.
     assert start["zagl"].tolist() == [10.0, 500.0, 100.0]
+
+
+def test_times_have_no_time_zone_like_a_particle_table_s():
+    table = read_tdump(HERE / "backward")
+    assert table["time"].dt.tz is None
+    assert (table["time"] <= pd.Timestamp("2021-07-15 10:30")).all()
 
 
 def test_a_row_holds_the_values_of_its_line():
@@ -58,7 +64,7 @@ def test_a_row_holds_the_values_of_its_line():
     #  percent and specific humidity in g/kg there, as fractions and kg/kg here.
     table = read_tdump(HERE / "forward")
     row = table[(table["trajectory"] == 2) & (table["age"] == 9000)].iloc[0]
-    assert row["time"] == pd.Timestamp("2021-07-15 04:30", tz="UTC")
+    assert row["time"] == pd.Timestamp("2021-07-15 04:30")
     assert row.drop(["trajectory", "time", "age"]).to_dict() == pytest.approx(
         {
             "lon": -111.855,
@@ -82,7 +88,7 @@ def test_age_is_in_seconds_from_each_rows_time_and_negative_backward():
     table = read_tdump(HERE / "backward")
     assert table.attrs["direction"] == "BACKWARD"
     # The release was at 10:30, a minute the file's header does not hold.
-    assert table["time"].iloc[0] == pd.Timestamp("2021-07-15 10:30", tz="UTC")
+    assert table["time"].iloc[0] == pd.Timestamp("2021-07-15 10:30")
     assert table["age"].tolist() == [0, -3600, -7200, -10800, -14400]
     assert list(table.columns)[6:] == ["pressure"]
 

@@ -8,9 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from runtraj.config import ProjectConfig
 from runtraj.releases import ColumnRelease, MultiPointRelease, PointRelease
-from tests.fixtures.factories import blocks
 
 from .fixtures import replay
 from .fixtures.factories import make_hysplit_dir, make_met_config
@@ -21,27 +19,6 @@ from .fixtures.runs import FakeRuns
 # ---------------------------------------------------------------------------
 
 integration = pytest.mark.integration
-
-# Parametrized fixtures that run HYSPLIT once per parameter for several
-# tests. CI runs the integration tests on several workers
-# (pytest-xdist, ``--dist loadgroup``); grouping keeps the tests of one parameter
-# on one worker, so each run still happens once.
-_SHARED_RUNS = ("scenario_outputs", "hysplit_run")
-
-
-# tryfirst: xdist reads the groups in its own pytest_collection_modifyitems.
-@pytest.hookimpl(tryfirst=True)
-def pytest_collection_modifyitems(items):
-    """Put the tests that share one run of a ``_SHARED_RUNS`` fixture in one xdist group."""
-    for item in items:
-        callspec = getattr(item, "callspec", None)
-        if callspec is None:
-            continue
-        for name in _SHARED_RUNS:
-            if name in callspec.params:
-                value = callspec.params[name]
-                group = f"{name}-{getattr(value, 'name', value)}"
-                item.add_marker(pytest.mark.xdist_group(group))
 
 
 # ---------------------------------------------------------------------------
@@ -163,7 +140,7 @@ def _hycs_std_on_path(request, monkeypatch):
     """
     Put the stand-in ``hycs_std`` first on ``PATH`` for a unit test; skip a real-HYSPLIT test without one.
 
-    A test marked ``integration`` or ``fidelity`` runs the first ``hycs_std``
+    A test marked ``integration`` runs the first ``hycs_std``
     on ``PATH``, and is
     skipped when there is none.
     """
@@ -199,10 +176,10 @@ _MET_CACHE = _TESTS_DIR / "met_cache"
 # 3.42 GB full-domain file, cropped to 130 x 129 cells (30.2 MB) once it is down.
 _SLV_BBOX = (-114.0, 39.0, -110.0, 42.0)  # (west, south, east, north)
 
-# Individual 6h HRRR blocks needed by all 12 fidelity scenarios.
+# Individual 6h HRRR blocks the integration tests need.
 # Each entry is a (block_start, block_end) pair that maps to exactly one file.
 # Winter blocks cover day_backward (24h), which needs blocks from the previous day.
-# Bump the GHA cache key in tests.yml and docs.yml when you add blocks here.
+# Bump the cache key in .github/actions/hrrr-met-cache/action.yml when you add blocks here.
 _MET_BLOCKS: list[tuple[str, str]] = [
     # Winter 2021-01-15 (includes day_backward 24h)
     ("2021-01-14 06:00", "2021-01-14 11:59"),
@@ -262,7 +239,7 @@ def _check_recorded_met(cases: Path, met: Path) -> None:
 
 def _find_met_dir() -> Path:
     """
-    Path to HRRR ARL met files for fidelity tests.
+    Path to HRRR ARL met files for the integration tests.
 
     Resolution order:
     1. RUNTRAJ_TEST_MET_DIR env var — point at a pre-downloaded cache directory.
@@ -354,16 +331,6 @@ def multipoint_release():
 def met_config(tmp_path):
     """HysplitMetConfig pointing at a temporary directory."""
     return make_met_config(tmp_path / "met")
-
-
-@pytest.fixture
-def model_config(tmp_path, met_config):
-    """Minimal ProjectConfig with one met entry."""
-    return ProjectConfig(
-        **blocks(
-            n_hours=-24, numpar=100, mets={"hrrr": met_config}, variants={"hrrr": {}}
-        )
-    )
 
 
 @pytest.fixture

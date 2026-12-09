@@ -157,7 +157,7 @@ def test_runtraj_submit_refuses_the_local_backend(tmp_path):
     )
 
     assert result.exit_code == 2
-    assert "--backend for submit is a scheduler" in result.output
+    assert "submit sends work to a scheduler" in result.output
 
 
 def test_runtraj_run_names_a_backend_it_cannot_find(tmp_path):

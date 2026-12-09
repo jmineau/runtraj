@@ -1,8 +1,8 @@
 """
 Helpers for the docs pages that run real runtraj code when the docs are built.
 
-The pages run on the HRRR files the tests cache: 14 and 15 January 2021,
-cropped around Salt Lake. A page that works with a project on disk starts from
+The pages run on the HRRR files the tests cache: 14 and 15 January 2021 (the
+concentration and HYSPLIT-users pages run on 15 July 2021), cropped around Salt Lake. A page that works with a project on disk starts from
 a small sample project, which is built once per docs build (about 40 s) and
 copied into a temporary folder for each page that uses it.
 

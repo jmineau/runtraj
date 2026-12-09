@@ -24,7 +24,7 @@ simulation's and :meth:`runtraj.Project.trajectories` many.
        order of the points. Stored as int32.
    * - ``time``
      - UTC
-     - When the row is.
+     - When the row is, without a time zone, as in the particle table.
    * - ``age``
      - s
      - Time since the release, negative in a backward run. Each

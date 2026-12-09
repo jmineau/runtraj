@@ -245,10 +245,10 @@ def test_pwf_weights_match_cell_edges():
     result = PressureWeighting().apply(_column_particles(n))
 
     expected = _expected_pwf(n)
-    assert result["pwf"].to_numpy() == pytest.approx(expected, rel=1e-6)
+    assert result["pressure_weight"].to_numpy() == pytest.approx(expected, rel=1e-6)
     # Every particle carries real weight, including the one at the surface.
-    assert (result["pwf"].to_numpy() > 0).all()
-    # weight = pwf x n_particles, cancelling a stage's mean over particles.
+    assert (result["pressure_weight"].to_numpy() > 0).all()
+    # weight = pressure_weight x n_particles, cancelling a stage's mean over particles.
     assert result["weight"].to_numpy() == pytest.approx(expected * n, rel=1e-6)
 
 
@@ -256,29 +256,29 @@ def test_pwf_release_pressure_follows_hypsometric_fit():
     n = 6
     result = PressureWeighting().apply(_column_particles(n))
     expected = P_SFC * np.exp(-np.linspace(0.0, 3000.0, n) / SCALE_HEIGHT)
-    assert result["xpres"].to_numpy() == pytest.approx(expected, rel=1e-6)
+    assert result["release_pressure"].to_numpy() == pytest.approx(expected, rel=1e-6)
 
 
 def test_pwf_sums_to_fraction_of_column_covered():
     # A 0-3 km column holds 1 - exp(-3000/8000) ~ 31% of the atmosphere's mass.
     result = PressureWeighting().apply(_column_particles(200))
-    assert result["pwf"].sum() == pytest.approx(
+    assert result["pressure_weight"].sum() == pytest.approx(
         1.0 - np.exp(-3000.0 / SCALE_HEIGHT), rel=1e-2
     )
-    assert result["pwf"].sum() < 1.0
+    assert result["pressure_weight"].sum() < 1.0
 
 
 def test_pwf_taller_column_covers_more_mass():
     shallow = PressureWeighting().apply(_column_particles(100, z_top=1000.0))
     deep = PressureWeighting().apply(_column_particles(100, z_top=6000.0))
-    assert deep["pwf"].sum() > shallow["pwf"].sum()
+    assert deep["pressure_weight"].sum() > shallow["pressure_weight"].sum()
 
 
 def test_pwf_weights_decrease_with_height():
     # Equal height steps span less air mass higher up.
     result = PressureWeighting().apply(_column_particles(20))
-    pwf = result.sort_values("release_height")["pwf"].to_numpy()
-    assert (np.diff(pwf[1:]) < 0).all()
+    pressure_weight = result.sort_values("release_height")["pressure_weight"].to_numpy()
+    assert (np.diff(pressure_weight[1:]) < 0).all()
 
 
 def test_pwf_magnitude_independent_of_numpar():
@@ -309,7 +309,7 @@ def test_pwf_uses_release_row_not_drifted_rows():
     # One weight per particle, broadcast along its whole trajectory.
     assert (result.groupby("particle")["weight"].nunique() == 1).all()
     release = p.loc[p["age"] == -1.0].set_index("particle")["pressure"]
-    got = result.drop_duplicates("particle").set_index("particle")["xpres"]
+    got = result.drop_duplicates("particle").set_index("particle")["release_pressure"]
     assert got.to_numpy() == pytest.approx(release.to_numpy(), rel=1e-6)
 
 
@@ -323,7 +323,7 @@ def test_pwf_surface_pressure_closes_the_bottom_slab():
     lower = np.concatenate(([p_given], mids))
     upper = np.concatenate((mids, [2 * levels[-1] - mids[-1]]))
     expected = (lower - upper) / p_given
-    assert result["pwf"].to_numpy() == pytest.approx(expected, rel=1e-6)
+    assert result["pressure_weight"].to_numpy() == pytest.approx(expected, rel=1e-6)
 
 
 def test_pwf_surface_pressure_moves_weight_to_the_bottom_slab():
@@ -331,11 +331,11 @@ def test_pwf_surface_pressure_moves_weight_to_the_bottom_slab():
     fitted = PressureWeighting().apply(p)
     pinned = PressureWeighting(surface_pressure=P_SFC + 20.0).apply(p)
     # The release pressures stay on the fitted curve.
-    assert pinned["xpres"].to_numpy() == pytest.approx(
-        fitted["xpres"].to_numpy(), rel=1e-9
+    assert pinned["release_pressure"].to_numpy() == pytest.approx(
+        fitted["release_pressure"].to_numpy(), rel=1e-9
     )
     # The bottom slab gains weight, every other slab loses some.
-    gain = pinned["pwf"].to_numpy() - fitted["pwf"].to_numpy()
+    gain = pinned["pressure_weight"].to_numpy() - fitted["pressure_weight"].to_numpy()
     assert gain[0] > 0
     assert (gain[1:] < 0).all()
 
@@ -344,7 +344,9 @@ def test_pwf_surface_pressure_equal_to_fitted_changes_nothing():
     p = _column_particles(5)
     fitted = PressureWeighting().apply(p)
     pinned = PressureWeighting(surface_pressure=P_SFC).apply(p)
-    assert pinned["pwf"].to_numpy() == pytest.approx(fitted["pwf"].to_numpy(), rel=1e-9)
+    assert pinned["pressure_weight"].to_numpy() == pytest.approx(
+        fitted["pressure_weight"].to_numpy(), rel=1e-9
+    )
 
 
 def test_pwf_rejects_surface_pressure_below_the_lowest_release():
@@ -361,8 +363,8 @@ def test_pwf_elevated_column_bottom_assigns_air_below_to_lowest_particle():
     # A column starting at 500 m still measures the air beneath it; the lowest
     # particle carries that sub-column.
     result = PressureWeighting().apply(_column_particles(20, z_bottom=500.0))
-    lowest = result.sort_values("release_height")["pwf"].iloc[0]
-    second = result.sort_values("release_height")["pwf"].iloc[1]
+    lowest = result.sort_values("release_height")["pressure_weight"].iloc[0]
+    second = result.sort_values("release_height")["pressure_weight"].iloc[1]
     assert lowest > second
 
 
@@ -439,8 +441,8 @@ def test_pwf_multipoint_shares_each_point_among_its_particles():
     p = _multipoint_particles(heights, per_point=5)
     result = PressureWeighting().apply(p)
 
-    assert (result["pwf"] > 0).all()
-    per_point = result.groupby("release_height")["pwf"]
+    assert (result["pressure_weight"] > 0).all()
+    per_point = result.groupby("release_height")["pressure_weight"]
     # Every particle of a point carries the same weight ...
     assert (per_point.nunique() == 1).all()
     # ... and together they carry the point's slab.
@@ -453,7 +455,9 @@ def test_pwf_multipoint_matches_column_with_one_particle_per_point():
     heights = [500.0, 1500.0, 2500.0]
     many = PressureWeighting().apply(_multipoint_particles(heights, per_point=5))
     one = PressureWeighting().apply(_multipoint_particles(heights, per_point=1))
-    assert many["pwf"].sum() == pytest.approx(one["pwf"].sum(), rel=1e-9)
+    assert many["pressure_weight"].sum() == pytest.approx(
+        one["pressure_weight"].sum(), rel=1e-9
+    )
     # A stage averages over particles, so the weighted result
     # must not depend on how many particles each point released.
     assert many["weight"].sum() / len(many) == pytest.approx(
@@ -499,13 +503,13 @@ def test_pwf_msl_slant_across_terrain_closes_at_ground_under_lowest_point():
     heights = [1800.0, 2300.0, 2800.0]
     terrain = [1300.0, 1600.0, 2000.0]
     p = _multipoint_particles(heights, per_point=4, zsfc=terrain)
-    xpres, pwf = particle_pwf(p, altitude_ref="msl")
+    release_pressure, pressure_weight = particle_pwf(p, altitude_ref="msl")
 
-    assert xpres.to_numpy() == pytest.approx(
+    assert release_pressure.to_numpy() == pytest.approx(
         P_SFC * np.exp(-p["release_height"].to_numpy() / SCALE_HEIGHT), rel=1e-9
     )
     per_point = (
-        pd.Series(pwf.to_numpy(), index=p["release_height"].to_numpy())
+        pd.Series(pressure_weight.to_numpy(), index=p["release_height"].to_numpy())
         .groupby(level=0)
         .sum()
     )
@@ -528,7 +532,14 @@ def test_pwf_reads_altitude_ref_from_the_release():
     )
     _, expected = particle_pwf(msl, altitude_ref="msl")
     result = PressureWeighting().apply(msl, release)
-    assert result["pwf"].to_numpy() == pytest.approx(expected.to_numpy(), rel=1e-9)
+    assert result["pressure_weight"].to_numpy() == pytest.approx(
+        expected.to_numpy(), rel=1e-9
+    )
+
+
+def test_pressure_weighting_declares_it_reads_terrain_height():
+    # A stage's check reads this to warn when no terrain_height is written.
+    assert PressureWeighting.reads_zsfc is True
 
 
 def test_pwf_msl_requires_zsfc_variable():
@@ -564,7 +575,7 @@ def test_ak_then_pwf_is_product_of_the_two_weights():
         pwf_only["weight"].to_numpy() * 0.5
     )
     assert both["weight"].to_numpy() == pytest.approx(
-        both["ak_weight"].to_numpy() * both["pwf"].to_numpy() * 50
+        both["ak_weight"].to_numpy() * both["pressure_weight"].to_numpy() * 50
     )
 
 
@@ -590,8 +601,10 @@ def test_pwf_then_ak_kernel_on_pressure_coordinate():
     pwf_only = PressureWeighting().apply(p)
     result = kernel.apply(pwf_only)
     ratio = result["weight"].to_numpy() / pwf_only["weight"].to_numpy()
-    xpres = result["xpres"].to_numpy()
-    assert ratio == pytest.approx(np.clip((xpres - 500.0) / 500.0, 0.0, 1.0), rel=1e-6)
+    release_pressure = result["release_pressure"].to_numpy()
+    assert ratio == pytest.approx(
+        np.clip((release_pressure - 500.0) / 500.0, 0.0, 1.0), rel=1e-6
+    )
 
 
 def test_order_does_not_matter_for_multiplicative_weights():
@@ -613,9 +626,11 @@ def test_reapplying_pwf_compounds():
     p = _column_particles(10)
     once = PressureWeighting().apply(p)
     twice = PressureWeighting().apply(once)
-    expected = once["weight"].to_numpy() * once["pwf"].to_numpy() * 10
+    expected = once["weight"].to_numpy() * once["pressure_weight"].to_numpy() * 10
     assert twice["weight"].to_numpy() == pytest.approx(expected)
-    assert twice["pwf"].to_numpy() == pytest.approx(once["pwf"].to_numpy())
+    assert twice["pressure_weight"].to_numpy() == pytest.approx(
+        once["pressure_weight"].to_numpy()
+    )
 
 
 def test_reapplying_ak_compounds():
@@ -634,7 +649,7 @@ def test_reapplying_ak_compounds():
         PressureWeighting(),
         FirstOrderLifetime(lifetime_hours=1.0),
     ],
-    ids=["ak", "pwf", "lifetime"],
+    ids=["ak", "pressure_weight", "lifetime"],
 )
 def test_apply_does_not_mutate_input(transform):
     p = _column_particles(10)
@@ -1079,7 +1094,7 @@ def test_apply_transforms_runs_in_order(point_release):
     expected = PressureWeighting().apply(kernel.apply(p))["weight"].to_numpy() * 2.0
     assert result["weight"].to_numpy() == pytest.approx(expected)
     assert "ak_weight" in result.columns
-    assert "pwf" in result.columns
+    assert "pressure_weight" in result.columns
 
 
 def test_apply_transforms_passes_the_release_and_directory(point_release, tmp_path):
@@ -1233,7 +1248,7 @@ def test_load_transform_builtin_validates_fields():
         (DryDeposition(velocity=0.01), "kind", "dry_deposition"),
         (ScaleWeight(factor=1.5), "class", SCALE_WEIGHT_KIND),
     ],
-    ids=["ak", "pwf", "lifetime", "dry_deposition", "user_pydantic"],
+    ids=["ak", "pressure_weight", "lifetime", "dry_deposition", "user_pydantic"],
 )
 def test_dump_transform_round_trips(transform, key, name):
     dumped = dump_transform(transform)
@@ -1560,7 +1575,8 @@ def test_pressure_weighting_weighs_each_release_on_its_own():
     both = PressureWeighting().apply(_releases_a_and_b(a, b))
     alone = PressureWeighting().apply(b)
     np.testing.assert_allclose(
-        both.loc[both.release == "B", "pwf"].to_numpy(), alone["pwf"].to_numpy()
+        both.loc[both.release == "B", "pressure_weight"].to_numpy(),
+        alone["pressure_weight"].to_numpy(),
     )
     assert both.index.equals(_releases_a_and_b(a, b).index)
 

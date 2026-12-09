@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 import xarray as xr
 
-from runtraj.sampling.field import _utc
+from runtraj._time import naive_utc
 
 
 def _check_z_top(particles: pd.DataFrame, z_top: float | None) -> None:
@@ -115,7 +115,7 @@ def _met_times(sources: list[Any]) -> pd.DatetimeIndex:
             index = pd.DatetimeIndex(source.indexes["time"])
         else:
             index = pd.DatetimeIndex(source.times)
-        times.update(_utc(index))
+        times.update(naive_utc(index))
     return pd.DatetimeIndex(sorted(times))
 
 
@@ -202,7 +202,8 @@ def sample_met(
     - ``terrain_height`` is ``SHGT``, the terrain height, in m above sea level.
 
     ``pressure`` and ``density`` follow what HYSPLIT reads, to the differences
-    under Notes. ``mixed_layer_height`` is the met's. HYSPLIT's own ``mixed_layer_height`` is the met's
+    under Notes. The moist ``density`` is what HYSPLIT 5.3.0 and later write as
+    ``density``; before, HYSPLIT writes the density of the dry air. ``mixed_layer_height`` is the met's. HYSPLIT's own ``mixed_layer_height`` is the met's
     ``PBLH`` (at least ``kmix0``) only when HYSPLIT runs with ``kmixd: 0``;
     with HYSPLIT's default, ``kmixd: 3``, it finds the mixed layer from the
     profile, as :func:`calc_pbl_height` does.
@@ -269,7 +270,7 @@ def sample_met(
     Examples
     --------
     >>> meta = runtraj.particles.particles_metadata(
-    ...     sim.particles_path
+    ...     sim.path("particles")
     ... )  # doctest: +SKIP
     >>> hysplit = sim.particles  # doctest: +SKIP
     >>> sampled = runtraj.sampling.sample_met(  # doctest: +SKIP
@@ -320,7 +321,7 @@ def sample_met(
         # PRES is sampled as the pressure the met has (checked just above).
         names = [(pressure or v) if v == "PRES" else v for v in variables]
         met_times = _met_times(sources)
-        times = _utc(pd.DatetimeIndex(particles["time"]))
+        times = naive_utc(particles["time"])
         before, after, weight = _bracket(met_times, times)
         # Each row is sampled at the met time before it and, unless it is on
         # a met time, at the one after. One call samples both.

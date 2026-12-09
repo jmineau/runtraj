@@ -18,13 +18,12 @@ from runtraj.models.hysplit import (
     HysplitModel,
     build,
     driver,
-    find_hycs_std,
+    find_program,
     model,
     particle,
     read_particle_dat,
     write_inputs,
 )
-from runtraj.models.hysplit.build import version_at_least
 from runtraj.models.hysplit.config import FIXED_SETUP, HYSPLIT_VARSIWANT
 from runtraj.models.hysplit.control import ControlFile
 from runtraj.models.hysplit.driver import (
@@ -41,6 +40,7 @@ from runtraj.models.hysplit.particle import (
     check_met_stop,
 )
 from runtraj.models.hysplit.releases import maxpar_for
+from runtraj.models.hysplit.versions import version_at_least
 from runtraj.models.run import _release_points
 from tests.fixtures.platform import not_on_windows
 
@@ -361,6 +361,20 @@ def test_read_particle_dat_reads_hysplits_minutes_as_seconds(tmp_path):
     df = read_particle_dat(dat, ["time", "indx", "long", "lati", "zagl", "samt"])
     assert df["age"].tolist() == [-60.0, -5400.0]
     assert df["surface_layer_time"].tolist() == [30.0, 120.0]
+
+
+def test_read_particle_dat_reads_hysplits_no_data_values_as_nan(tmp_path):
+    dat = tmp_path / PARTICLE_FILE
+    _write_particle_dat(
+        dat,
+        rows=[[-60, 1, -99, -99, -999], [-120, 1, 20, 5, 1500]],
+    )
+
+    df = read_particle_dat(dat, ["time", "indx", "tcld", "lcld", "zloc"])
+    assert np.isnan(df.loc[0, ["total_cloud_cover", "low_cloud_cover"]]).all()
+    assert np.isnan(df.loc[0, "convection_limit_height"])
+    assert df.loc[1, ["total_cloud_cover", "low_cloud_cover"]].tolist() == [20, 5]
+    assert df.loc[1, "convection_limit_height"] == 1500
 
 
 def test_read_particle_dat_of_an_empty_file_is_an_empty_table(tmp_path):
@@ -1455,8 +1469,10 @@ def test_directory_comes_before_path(tmp_path, monkeypatch):
     build = _fake_build(tmp_path / "hysplit")
     elsewhere = _fake_build(tmp_path / "elsewhere")
     monkeypatch.setenv("PATH", str(elsewhere / "exec"))
-    assert find_hycs_std(build) == program_path(build / "exec")
-    assert find_hycs_std().resolve() == program_path(elsewhere / "exec").resolve()
+    assert find_program("hycs_std", build) == program_path(build / "exec")
+    assert (
+        find_program("hycs_std").resolve() == program_path(elsewhere / "exec").resolve()
+    )
 
 
 def test_without_directory_or_hycs_std_on_path_says_what_to_set(
@@ -1464,7 +1480,7 @@ def test_without_directory_or_hycs_std_on_path_says_what_to_set(
 ):
     """HYSPLIT is not included: the message names both places to put it."""
     monkeypatch.setenv("PATH", str(tmp_path))
-    with pytest.raises(ProgramNotFoundError, match="directory.*PATH"):
+    with pytest.raises(ProgramNotFoundError, match="directory=.*PATH"):
         _inputs(tmp_path, point_release)
 
 
@@ -1879,10 +1895,10 @@ def test_on_windows_a_hysplit_folder_holds_hycs_std_exe(tmp_path, monkeypatch):
     build = make_hysplit_dir(tmp_path / "hysplit")
     (build / "exec" / "hycs_std").rename(build / "exec" / "hycs_std.exe")
     _windows(monkeypatch)
-    assert find_hycs_std(build) == build / "exec" / "hycs_std.exe"
+    assert find_program("hycs_std", build) == build / "exec" / "hycs_std.exe"
     (build / "exec" / "hycs_std.exe").unlink()
     with pytest.raises(ProgramNotFoundError, match="No exec/hycs_std in"):
-        find_hycs_std(build)
+        find_program("hycs_std", build)
 
 
 @not_on_windows("the test renames the stand-in program to a .exe")

@@ -35,11 +35,6 @@ model, and each stage the project lists, and reads the results.
    :nosignatures:
 
    Project
-   check.check_project
-   check.CHECK_COLUMNS
-   fetch.fetch_project
-   fetch.FETCH_COLUMNS
-   fetch.downloads
 
 Output directory
 ----------------

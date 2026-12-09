@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import logging
 import math
+import re
 import shlex
 import sys
 import time
@@ -19,6 +20,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 from uuid import uuid4
 
+from runtraj.exceptions import SchedulerError
 from runtraj.execution.config import ExecutionConfig, PbsConfig
 from runtraj.execution.runner import _status, resolve_compute_root
 
@@ -31,10 +33,41 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
+#: How long a backend's ``wait`` goes on when the scheduler gives no answer
+#: about the job (``sacct`` or ``qstat`` failing, or not knowing it), before
+#: it stops with an error: long enough for an accounting database that is
+#: slow to hear of a new job, short of waiting for ever where it never will.
+SILENT_SCHEDULER_SECONDS = 1800
+
+
+def check_scheduler_answered(
+    answered: float, job_id: str, asked: str, see: str
+) -> None:
+    """
+    Raise :class:`~runtraj.exceptions.SchedulerError` once the scheduler has been silent too long about *job_id*.
+
+    *answered* is when it last said something (``time.monotonic()``),
+    *asked* names who was asked, with its verb (``"qstat has"``), and *see*
+    is the command to look at the job with.
+    """
+    if time.monotonic() - answered >= SILENT_SCHEDULER_SECONDS:
+        raise SchedulerError(
+            f"{asked} said nothing about job {job_id} for "
+            f"{SILENT_SCHEDULER_SECONDS // 60} minutes, so runtraj stopped "
+            f"waiting for it. The job may still be running: see {see}, and "
+            "runtraj status once it ends."
+        )
+
+
 #: Seconds :func:`~runtraj.execution.run` waits to list the results once more when some look
 #: unfinished after a job array ends. On a network filesystem the
 #: submitting node can see a compute node's new files up to a minute late.
 RELIST_SECONDS = 60
+
+
+def slug(name: str) -> str:
+    """Return *name* in lowercase letters, digits and single hyphens, as a job name or label needs it (``project`` when none are left)."""
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") or "project"
 
 
 def submission_folder(project: Project, scheduler: str) -> Path:
@@ -179,7 +212,7 @@ def status_after_job(project: Project, release_ids: list[str]) -> pd.DataFrame:
     Return the status table of *release_ids* after a job array ended.
 
     When some simulations look unfinished, their results are listed once
-    more :data:`RELIST_SECONDS` later, since a network filesystem can show
+    more ``RELIST_SECONDS`` later, since a network filesystem can show
     the submitting node a compute node's new files late.
     """
     table = _status(project, release_ids)
@@ -200,10 +233,6 @@ def _unfinished(table: pd.DataFrame) -> bool:
 
 
 __all__ = [
-    "RELIST_SECONDS",
     "array_size",
-    "status_after_job",
-    "submission_folder",
-    "task_command",
     "write_submission",
 ]

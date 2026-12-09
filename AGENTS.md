@@ -79,7 +79,8 @@ src/runtraj/
   transforms/     particle transforms, each multiplying the `weight` column
   sampling/       field (sample_field), met (sample_met), mixed_layer (calc_pbl_height)
   meteorology.py, spatial.py, visualization.py, exceptions.py, _paths.py
-  _process.py     a model's program in a session of its own, stopped and watched
+  _transient.py   whether a retry may get past an error (exit 3 against 4)
+  _process.py     a model's program in a session of its own, stopped and watched; `stop_once`, the first stop signal as KeyboardInterrupt
 ```
 
 **A run** happens where `execution.backend` says: in this process, or as tasks
@@ -107,6 +108,9 @@ parameter only when the core reads it.
   `Output.directory` is a `Path` (local fast path) or a `UPath` (`path.fs`);
   see `runtraj._paths`. A local output must stay as fast: time a large listing.
 - **Identity is content.** runtraj never deletes or overwrites a results folder.
+- **Time:** a naive time is UTC, and a time with a zone is converted to naive UTC
+  on the way in (`runtraj._time.naive_utc`), never refused or kept as it is: every
+  table runtraj gives has naive UTC times.
 - **The CLI stays thin.** Orchestration does not belong in `cli.py`.
 - **ARL met I/O goes through [arlmet](https://github.com/jmineau/arl-met)**; FLEXPART's GRIB, through eccodes (valid times) and cfgrib with arlmet's converters (`FlexpartMetConfig.open`).
 - **runtraj ships no HYSPLIT file**: `directory/exec/hycs_std` (or `hyts_std`)
@@ -166,7 +170,7 @@ message the line a user would read: a pull request leaves `CHANGELOG.md` alone.
 
 - **Results are plain data**: `sim.particles` is a DataFrame with the
   `.runtraj` accessor; a missing one raises `FileNotFoundError` (test with
-  `has_particles`).
+  `has("particles")`).
 - **`project.simulations` is built once and copied** on each access; a
   hand-edited `config.yaml` needs a new `Project`.
 - **A failure record** (`<release id>.failure.yaml`) is a note completion never reads.

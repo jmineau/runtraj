@@ -14,7 +14,6 @@ from __future__ import annotations
 import hashlib
 import logging
 import os
-import re
 import tempfile
 from collections.abc import Iterable
 from pathlib import Path
@@ -74,16 +73,6 @@ def task_share(release_ids: list[str], task: int, n_tasks: int) -> list[str]:
 # ---------------------------------------------------------------------------
 # Running a project
 # ---------------------------------------------------------------------------
-
-
-def slug(name: str) -> str:
-    """Return *name* in lowercase letters, digits and single hyphens, as a job name or label needs it (``project`` when none are left)."""
-    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") or "project"
-
-
-def _project_slug(directory: str | Path) -> str:
-    """Return a lowercase, hyphenated name for a project directory, for the scheduler's job name."""
-    return slug(Path(str(directory).rstrip("/")).name)
 
 
 def resolve_compute_root(
@@ -179,7 +168,7 @@ def _to_fetch(
     Return the simulations of *release_ids* whose met files are got once before they run, or ``None``.
 
     ``None`` when the backend's ``fetch`` is off, when no met of theirs
-    downloads (:func:`runtraj.fetch.downloads`), or when none of them runs
+    downloads (``downloads``), or when none of them runs
     its transport model: those whose particles are missing, or every one
     when not *skip_existing*, since such a run makes the particles again.
     The output is listed only when a met downloads.
@@ -198,12 +187,14 @@ def _fetch_here(
     project: Project, unrun: pd.DataFrame, setting: str = "execution.local.fetch"
 ) -> bool:
     """
-    Get the met files of the *unrun* simulations in this process, before a local run's workers start, and return whether every one was had.
+    Get the met files of the *unrun* simulations in this process, before a local run's workers start, and return whether the fetch ran to its end.
 
-    A file that could not be had, or a download that failed and that a
-    retry may get past (:func:`runtraj._transient.is_transient`), is only
-    logged: each run then tries again, and fails as it would have without
-    the fetch. Any other error is raised.
+    A download that failed and that a retry may get past
+    (:func:`runtraj._transient.is_transient`) is only logged, and the
+    return is False: each run then tries again, and fails as it would have
+    without the fetch. A window the archive lacks is logged too, but counts
+    as done, since asking again gets the same answer; each run still fails
+    on its own met check. Any other error is raised.
     """
     logger.info("Getting the met files first (%s).", setting)
     try:
@@ -220,7 +211,6 @@ def _fetch_here(
             len(problems),
             problems.iloc[0],
         )
-        return False
     return True
 
 
@@ -235,7 +225,7 @@ def fetch_shared(project: Project, location: str) -> None:
     For the tasks of one Job, such as pods that share a met directory on a
     volume (``runtraj run --task I/N --fetch``, which ``runtraj submit``
     gives each pod with ``execution.kubernetes.fetch``). Each holds the
-    lock :data:`FETCH_LOCK` at *location* while it fetches
+    lock ``FETCH_LOCK`` at *location* while it fetches
     (:func:`runtraj.execution.inputs.lock`), so the first downloads the
     files and the others, waiting their turn, find them and download
     nothing. A task that got every file writes
@@ -245,10 +235,11 @@ def fetch_shared(project: Project, location: str) -> None:
     project again. New inputs, such as more releases, hash to another value
     and are fetched again, and ``runtraj submit`` removes the note when it
     makes a Job, so it holds for one Job. Nothing is locked when no met
-    downloads. As for a local run's fetch, a file that could not be had, or
-    a download a retry may get past, is only logged; the task then writes
-    no note, so the next task tries again under the lock, and each run
-    tries again too.
+    downloads. As for a local run's fetch, a window the archive lacks is only
+    logged and counts as done: asking again gets the same answer, and each
+    run fails on its own met check. A download a retry may get past is only
+    logged too, but the task then writes no note, so the next task tries
+    again under the lock, and each run tries again too.
 
     Parameters
     ----------
@@ -304,7 +295,7 @@ def run(
     so the workers do not download the same file at once. With
     ``backend: slurm`` they are submitted as one job array (:func:`submit`)
     and this waits for it. When some simulations look unfinished after the
-    job ends, their results are listed once more :data:`~runtraj.execution.arrays.RELIST_SECONDS`
+    job ends, their results are listed once more ``RELIST_SECONDS``
     later, since a network filesystem can show this node new files late.
     Another backend runs them as its :meth:`~runtraj.execution.Backend.run`
     does, and one that runtraj does not wait for (``kubernetes``) is refused.
@@ -413,8 +404,9 @@ def run_here(
 
 #: Why :func:`~runtraj.execution.submit` refuses the ``local`` backend.
 NOTHING_TO_SUBMIT = (
-    "submit sends work to a scheduler, and this run's backend is 'local'. "
-    "Use run(), or set execution.backend to slurm, pbs or kubernetes."
+    "submit sends work to a scheduler, and the backend is 'local'. Give "
+    "--backend or set execution.backend in config.yaml to slurm, pbs or "
+    "kubernetes; to run here, use run."
 )
 
 
@@ -570,13 +562,10 @@ def submit(
 
 
 __all__ = [
-    "FETCH_LOCK",
     "LocalBackend",
-    "NOTHING_TO_SUBMIT",
     "fetch_shared",
     "resolve_compute_root",
     "run",
-    "run_here",
     "submit",
     "task_share",
 ]

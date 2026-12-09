@@ -138,18 +138,19 @@ def test_draw_bounds_box_adds_patch(box):
 # ---------------------------------------------------------------------------
 
 
-def test_release_map_point_returns_axes(point_release):
-    ax = point_release.plot.map()
-    assert ax is not None
-
-
-def test_release_map_column_returns_axes(col_release):
-    ax = col_release.plot.map()
-    assert ax is not None
-
-
-def test_release_map_multipoint_returns_axes(multi_release):
-    ax = multi_release.plot.map()
+@pytest.mark.parametrize(
+    ("release", "options"),
+    [
+        ("point_release", {}),
+        ("col_release", {}),
+        ("multi_release", {}),
+        ("point_release", {"domain": "box"}),
+        ("point_release", {"met_bounds": "box"}),
+    ],
+)
+def test_release_map_returns_axes(request, release, options):
+    options = {k: request.getfixturevalue(v) for k, v in options.items()}
+    ax = request.getfixturevalue(release).plot.map(**options)
     assert ax is not None
 
 
@@ -188,16 +189,6 @@ def test_release_map_multipoint_names_its_height_reference(multi_release):
         plt.close("all")
 
 
-def test_release_map_with_domain(point_release, box):
-    ax = point_release.plot.map(domain=box)
-    assert ax is not None
-
-
-def test_release_map_met_bounds(point_release, box):
-    ax = point_release.plot.map(met_bounds=box)
-    assert ax is not None
-
-
 def test_release_map_reuses_ax(point_release):
     _, existing = plt.subplots()
     ax = point_release.plot.map(ax=existing)
@@ -209,18 +200,11 @@ def test_release_map_reuses_ax(point_release):
 # ---------------------------------------------------------------------------
 
 
-def test_trajectories_map_default(minimal_trajectories):
-    ax = minimal_trajectories.runtraj.plot.map()
-    assert ax is not None
-
-
-def test_trajectories_map_color_by_zagl(minimal_trajectories):
-    ax = minimal_trajectories.runtraj.plot.map(color_by="zagl")
-    assert ax is not None
-
-
-def test_trajectories_map_color_by_foot(minimal_trajectories):
-    ax = minimal_trajectories.runtraj.plot.map(color_by="flux_sensitivity")
+@pytest.mark.parametrize(
+    "options", [{}, {"color_by": "zagl"}, {"color_by": "flux_sensitivity"}]
+)
+def test_trajectories_map_returns_axes(minimal_trajectories, options):
+    ax = minimal_trajectories.runtraj.plot.map(**options)
     assert ax is not None
 
 

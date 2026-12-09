@@ -27,13 +27,15 @@ from typing import TYPE_CHECKING, Any
 from runtraj.exceptions import SchedulerError
 from runtraj.execution.arrays import (
     array_size,
+    check_scheduler_answered,
+    slug,
     status_after_job,
     task_command,
     write_submission,
 )
-from runtraj.execution.backends import Backend, check_scheduler_answered
+from runtraj.execution.backends import Backend
 from runtraj.execution.config import ExecutionConfig, FetchConfig, SlurmConfig
-from runtraj.execution.runner import _project_slug, _to_fetch
+from runtraj.execution.runner import _to_fetch
 
 if TYPE_CHECKING:
     import pandas as pd
@@ -130,7 +132,7 @@ def job_script(
     """
     slurm = execution.slurm
     options: dict[str, Any] = {
-        "job-name": f"runtraj-{_project_slug(project.directory)}",
+        "job-name": f"runtraj-{slug(project.name)}",
         # At most n_workers tasks at once; Slurm starts the next as one ends.
         "array": f"0-{n_tasks - 1}"
         + (f"%{slurm.workers}" if slurm.workers < n_tasks else ""),
@@ -237,7 +239,7 @@ def fetch_script(
     slurm = execution.slurm
     fetch = slurm.fetch or FetchConfig()
     options: dict[str, Any] = {
-        "job-name": f"runtraj-fetch-{_project_slug(project.directory)}",
+        "job-name": f"runtraj-fetch-{slug(project.name)}",
         "time": fetch.time or slurm.time,
         "mem": fetch.mem or slurm.mem,
         "partition": fetch.partition or slurm.partition,
@@ -307,12 +309,13 @@ def submit_array(
     submitted before the array, which waits for it, and cancelled if
     ``sbatch`` refuses the array.
     """
-    folder = write_submission(project, pending, execution, "slurm")
+    # Before the folder, so a refusal leaves none behind.
     n_tasks = array_size(
         execution.slurm,
         len(pending),
         max_array_size(execution.slurm.options.get("clusters")),
     )
+    folder = write_submission(project, pending, execution, "slurm")
     script = folder / "job.sh"
     script.write_text(
         job_script(
@@ -528,7 +531,7 @@ class SlurmBackend(Backend):
 
     ``runtraj run`` waits for the array with ``sacct`` (:func:`wait`), and
     when some simulations look unfinished after it ends, lists their
-    results once more :data:`runtraj.execution.arrays.RELIST_SECONDS`
+    results once more ``RELIST_SECONDS``
     later, since a network filesystem can show this node new files late.
     """
 

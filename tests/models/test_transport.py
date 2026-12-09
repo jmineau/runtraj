@@ -43,12 +43,12 @@ def test_get_model_names_the_models_it_knows():
 def test_hysplit_model_build_is_the_hycs_std_on_path_or_in_directory(tmp_path):
     import hashlib
 
-    from runtraj.models.hysplit import find_hycs_std
+    from runtraj.models.hysplit import find_program
 
     from ..fixtures.factories import make_hysplit_dir, program_path
 
     model = HysplitModel()
-    on_path = find_hycs_std()
+    on_path = find_program("hycs_std")
     assert model.sha256(HysplitConfig(n_hours=-1)) == (
         hashlib.sha256(on_path.read_bytes()).hexdigest()
     )
@@ -103,7 +103,7 @@ def test_hysplit_model_reads_the_met_in_place_and_records_the_source(
     make_met_files(tmp_path / "archive", point_release.time, params.n_hours)
     met = make_met_config(tmp_path / "archive")
     window = run_window(point_release.time, params.n_hours)
-    source = Met("met", met).files_for(window)
+    source = Met(met).files_for(window)
     cropped = [tmp_path / "crops" / path.name for path in source]
     for path, crop in zip(source, cropped, strict=True):
         crop.parent.mkdir(exist_ok=True)
@@ -158,8 +158,10 @@ def test_run_particles_goes_through_the_model_the_settings_name(
     assert calls[0]["release"] == point_release
     assert calls[0]["timeout"] == 45  # the timeout reaches the model
     assert len(traj) == 1
-    assert sim.has_particles
-    assert particles_metadata(sim.particles_path).met_files == [tmp_path / "met_file"]
+    assert sim.has("particles")
+    assert particles_metadata(sim.path("particles")).met_files == [
+        tmp_path / "met_file"
+    ]
 
 
 class _Plain(TransportModel):

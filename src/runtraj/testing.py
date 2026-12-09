@@ -57,6 +57,7 @@ from runtraj.models import (
     TransportConfig,
     TransportModel,
 )
+from runtraj.models.base import CHECK_COLUMNS
 from runtraj.models.run import _refused, _release_points, _run_one
 from runtraj.particles import read_particles, write_particles
 from runtraj.project import Project
@@ -392,11 +393,9 @@ def _check_refusal(
     """Check the model's ``check_releases`` table, and return whether it refuses *release*."""
     name = type(model).__name__
     table = model.check_releases(_release_points([release]), config)
-    assert isinstance(table, pd.DataFrame) and list(table.columns) == [
-        "check",
-        "release",
-        "message",
-    ], f"{name}.check_releases must return a table of check, release and message"
+    assert isinstance(table, pd.DataFrame) and tuple(table.columns) == CHECK_COLUMNS, (
+        f"{name}.check_releases must return a table of check, release and message"
+    )
     if str(release.id) not in _refused(model, [release], config):
         return False
     try:

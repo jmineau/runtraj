@@ -15,8 +15,8 @@ import pandas as pd
 import xarray as xr
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from runtraj._time import naive_utc
 from runtraj.sampling import sample_field, vertical_dim
-from runtraj.sampling.field import _utc
 from runtraj.transforms._common import weigh
 from runtraj.transforms.lifetime import survival
 
@@ -84,7 +84,7 @@ def _check_times(field: xr.DataArray, times: np.ndarray) -> None:
     index = field.indexes["time"]
     if not isinstance(index, pd.DatetimeIndex) or len(index) < 2:
         return
-    stamps = _utc(pd.DatetimeIndex(pd.to_datetime(times)))
+    stamps = naive_utc(times)
     ordered = index.sort_values()
     first, last = ordered[0], ordered[-1]
     outside = (stamps < first - (ordered[1] - first)) | (
@@ -157,11 +157,17 @@ class Oxidation(BaseModel):
     The temperature is the particles' ``temperature`` column when they have it.
     Otherwise it is :math:`p / (\rho R_d)` from ``pressure`` and ``density``, which
     are in HYSPLIT's default ``varsiwant``, so particles already run need no
-    rerun. That is the virtual temperature, above the temperature by about
-    :math:`0.6 \, q T` in moist air. On a HYSPLIT run from Salt Lake City
-    in January (HRRR, 72,000 rows) it was 0.5 to 0.9 K above HYSPLIT's
-    ``temperature`` (5th to 95th percentile), about 2 % in a rate with
-    ``e_over_r`` of 1775 K. Add ``temz`` to HYSPLIT's ``varsiwant`` when that matters.
+    rerun. From HYSPLIT 5.3.0 ``density`` is the density of the moist air, so
+    this is the virtual temperature, above the air temperature by about
+    :math:`0.6 \, q T`, and the same as ``temz`` (the ``temperature``
+    column): adding ``temz`` to HYSPLIT's ``varsiwant`` changes nothing.
+    Before 5.3.0 ``density`` is the density of the dry air alone,
+    :math:`(p - e) / (R_d T)`, so this is :math:`T p / (p - e)`, above the air
+    temperature by about :math:`1.6 \, q T`, and ``temz`` is the air
+    temperature: on a HYSPLIT run from Salt Lake City in January (HRRR,
+    72,000 rows) it was 0.5 to 0.9 K above ``temz`` (5th to 95th
+    percentile), about 2 % in a rate with ``e_over_r`` of 1775 K. Add
+    ``temz`` to such a run's HYSPLIT ``varsiwant`` when that matters.
 
     A field with a ``time`` dimension is matched to each row's nearest
     time, so a climatology must carry the dates of the run: a row more than

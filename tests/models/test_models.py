@@ -21,10 +21,10 @@ from runtraj.testing import check_model
 
 from ..fixtures.factories import make_met_config
 from ..fixtures.models import TOY, ToyConfig, ToyMet, ToyModel
+from ..fixtures.platform import REPOSITORY
 from ..fixtures.stages import COUNT
 
 #: The repository, whose ``tests`` package holds the toy model.
-REPOSITORY = Path(__file__).parents[2]
 
 GRID = {"xmin": -112, "xmax": -111, "ymin": 40, "ymax": 41, "xres": 0.1, "yres": 0.1}
 
@@ -137,7 +137,7 @@ def test_a_met_is_checked_by_the_model_that_reads_it(tmp_path, toy):
 
 def test_with_several_models_a_met_no_variant_uses_is_not_checked(tmp_path, toy):
     """No variant pairs the spare met with a model, so there is no met config to check it with."""
-    mets = {**_mets(tmp_path), "spare": {"subgrid_enable": "maybe"}}
+    mets = {**_mets(tmp_path), "spare": {"subgrid_bounds": "maybe"}}
     config = ProjectConfig(
         mets=mets,
         models={"hysplit": {"n_hours": -24}, "toy": {"n_hours": -24}},
@@ -378,6 +378,20 @@ class _NoRun(TransportModel):
 def test_get_model_refuses_a_model_without_run():
     with pytest.raises(ValueError, match="is not a transport model: it has no run"):
         models.get_model("tests.models.test_models._NoRun")
+
+
+class _PhysicsConfig(ToyConfig):
+    model: str = "physics-a"  # the run settings' own key
+
+
+class _Physics(ToyModel):
+    name = "physics"
+    config_class = _PhysicsConfig
+
+
+def test_get_model_refuses_a_config_with_a_field_the_run_settings_use():
+    with pytest.raises(ValueError, match=r"may not have a field named \['model'\]"):
+        models.get_model("tests.models.test_models._Physics")
 
 
 def test_check_model_reports_a_name_spelled_almost_like_a_hook():

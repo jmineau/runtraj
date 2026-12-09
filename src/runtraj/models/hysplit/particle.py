@@ -78,6 +78,14 @@ def read_internal_grid(workdir: str | Path) -> tuple[int, float, float, float] |
 #: and ``surface_layer_time`` (HYSPLIT's ``samt``).
 MINUTE_COLUMNS = ("age", "surface_layer_time")
 
+#: The number HYSPLIT writes in a column where the met files have no value,
+#: which :func:`read_particle_dat` reads as ``NaN``, as FLEXPART's reader does.
+NO_DATA = {
+    "total_cloud_cover": -99.0,
+    "low_cloud_cover": -99.0,
+    "convection_limit_height": -999.0,
+}
+
 
 def read_particle_dat(path: str | Path, columns: Sequence[str]) -> pd.DataFrame:
     """
@@ -87,7 +95,8 @@ def read_particle_dat(path: str | Path, columns: Sequence[str]) -> pd.DataFrame:
     particle table's ``particle`` and ``pres`` its ``pressure``
     (:data:`~runtraj.models.hysplit.config.PARTICLE_COLUMNS`). HYSPLIT writes ``time`` and ``samt`` in
     minutes; they are read as seconds (``MINUTE_COLUMNS``), the particle
-    table's one time unit.
+    table's one time unit. The no-data value HYSPLIT writes where the met
+    files have none (``NO_DATA``) is read as ``NaN``.
 
     Parameters
     ----------
@@ -131,6 +140,9 @@ def read_particle_dat(path: str | Path, columns: Sequence[str]) -> pd.DataFrame:
             f"from varsiwant={list(columns)!r}."
         )
     particles.columns = pd.Index(names)
+    for name, value in NO_DATA.items():
+        if name in particles.columns:
+            particles[name] = particles[name].mask(particles[name] == value)
     for name in MINUTE_COLUMNS:
         if name in particles.columns:
             particles[name] *= 60.0

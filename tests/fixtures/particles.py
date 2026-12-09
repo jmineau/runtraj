@@ -8,7 +8,7 @@ import pandas as pd
 from runtraj.models.hysplit import HysplitConfig
 from runtraj.models.hysplit.releases import release_rows
 from runtraj.particles import add_release_heights
-from runtraj.releases import PointRelease, Release
+from runtraj.releases import Release
 
 
 def finished(
@@ -25,13 +25,6 @@ def finished(
         config = HysplitConfig(n_hours=-24, numpar=int(particles["particle"].max()))
     return add_release_heights(
         particles, release, lambda p, r: release_rows(p, r, config)
-    )
-
-
-def point_at(altitude: float) -> PointRelease:
-    """Return a point release at *altitude* m above ground."""
-    return PointRelease(
-        time="2023-01-01 12:00", longitude=-111.85, latitude=40.77, altitude=altitude
     )
 
 

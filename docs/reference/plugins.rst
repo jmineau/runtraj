@@ -83,7 +83,7 @@ own, named by the import path of its class:
 
    execution:
      backend: mypkg.backends.QueueBackend
-     myqueue:            # the class's name
+     myqueue:            # the backend's name attribute
        queue: short
        cpus: 4
 

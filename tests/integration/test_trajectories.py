@@ -12,7 +12,7 @@ from runtraj import MultiPointRelease, PointRelease, Project
 from runtraj.exceptions import SimulationError
 from runtraj.models import run_model
 from runtraj.models.hysplit import HysplitConfig, HysplitModel, read_tdump
-from runtraj.models.hysplit.build import TRAJECTORY_FULL_HOURS, version_at_least
+from runtraj.models.hysplit.versions import TRAJECTORY_FULL_HOURS, version_at_least
 
 from ..conftest import integration
 from .conftest import reference_met
@@ -76,7 +76,7 @@ def test_a_project_runs_a_trajectory_variant_beside_a_particles_one(tmp_path, me
     assert sim.result_path.parent.parent.parent.name == "trajectories"
     table = sim.trajectories
     assert table["age"].tolist() == [0, 3600, 7200, 10800]
-    assert table["time"].iloc[0] == pd.Timestamp(release.time, tz="UTC")
+    assert table["time"].iloc[0] == pd.Timestamp(release.time)
     assert (table["lon"].iloc[0], table["lat"].iloc[0], table["zagl"].iloc[0]) == (
         -112.0,
         40.5,

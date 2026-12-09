@@ -39,7 +39,7 @@ import yaml
 
 from runtraj._paths import is_url
 from runtraj.exceptions import SchedulerError
-from runtraj.execution.arrays import submission_folder
+from runtraj.execution.arrays import slug, submission_folder
 from runtraj.execution.backends import Backend
 from runtraj.execution.config import SCRATCH, ExecutionConfig, KubernetesConfig
 from runtraj.execution.inputs import (
@@ -50,7 +50,6 @@ from runtraj.execution.inputs import (
     push,
     remove_file,
 )
-from runtraj.execution.runner import slug
 from runtraj.execution.schedule import DELAY_HOURS, read_sites
 from runtraj.fetch import downloads
 
@@ -298,7 +297,7 @@ def job_manifest(
     Return the indexed Job that runs a project in *n_tasks* pods, as a Kubernetes manifest.
 
     Its name is ``runtraj-<name>-`` and a suffix Kubernetes picks, so a
-    project can be submitted again. Each pod runs :func:`pod_args`, with
+    project can be submitted again. Each pod runs ``pod_args``, with
     the resources, volumes, secrets and service account of *execution*'s
     ``kubernetes`` block, an ``emptyDir`` at :data:`~runtraj.execution.config.SCRATCH` as its
     ``TMPDIR`` and one thread per worker (``OMP_NUM_THREADS=1``). The exit
@@ -320,7 +319,7 @@ def job_manifest(
     input_hash : str
         :func:`runtraj.execution.inputs.hash_inputs` of the inputs submitted.
     fetch : bool
-        Each pod first gets the met files, one pod at a time (:func:`pod_args`).
+        Each pod first gets the met files, one pod at a time (``pod_args``).
     """
     kube = execution.kubernetes
     spec = _job_spec(
@@ -380,7 +379,7 @@ def cron_job_name(name: str, project: str) -> str:
     """
     Return the name of a project's CronJob: ``runtraj-<name>-<hash>``.
 
-    The hash is of where the pods open the project (:func:`project_key`), so
+    The hash is of where the pods open the project (``project_key``), so
     two projects whose folders share a name (``s3://lab-a/winter``,
     ``s3://lab-b/winter``) get two CronJobs, while scheduling one project
     again replaces its own. The name is cut to 35 characters, which keeps
@@ -821,7 +820,6 @@ def schedule_job(
 __all__ = [
     "FS_GROUP",
     "KubernetesBackend",
-    "KEEP_FINISHED",
     "PROJECT_ANNOTATION",
     "PROJECT_LABEL",
     "RETRIES",
@@ -834,14 +832,7 @@ __all__ = [
     "cron_job_name",
     "job_manifest",
     "job_summary",
-    "kubectl_apply",
-    "kubectl_create",
-    "label_value",
-    "pod_args",
     "project_jobs",
-    "project_key",
-    "pull_policy",
     "schedule_job",
     "submit_job",
-    "tick_args",
 ]

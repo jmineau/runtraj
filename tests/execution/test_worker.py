@@ -2,7 +2,6 @@
 
 import datetime as dt
 from concurrent.futures import Future
-from pathlib import Path
 
 import pandas as pd
 import pytest
@@ -10,7 +9,6 @@ from typer.testing import CliRunner
 
 from runtraj import Project
 from runtraj.cli import app
-from runtraj.config import ProjectConfig
 from runtraj.exceptions import MeteorologyError, SimulationError, WorkerDiedError
 from runtraj.execution import pool, worker
 from runtraj.execution.config import ExecutionConfig
@@ -21,7 +19,7 @@ from runtraj.models.hysplit import HysplitConfig, Met
 from runtraj.output import Output
 from runtraj.releases import PointRelease, Release
 from runtraj.simulation import Simulation
-from tests.fixtures.platform import not_on_windows
+from tests.fixtures.platform import REPOSITORY, not_on_windows
 
 from ..fixtures.factories import make_project_config, make_variant
 from ..fixtures.models import TOY
@@ -43,7 +41,7 @@ def other_release() -> Release:
 
 @pytest.fixture
 def met(met_config) -> Met:
-    return Met("hrrr", met_config)
+    return Met(met_config)
 
 
 @pytest.fixture
@@ -76,14 +74,10 @@ def _particles(release) -> pd.DataFrame:
     return data
 
 
-def _model_config(tmp_path, **kwargs) -> ProjectConfig:
-    return make_project_config(tmp_path, **kwargs)
-
-
 def _model(tmp_path, releases, **config_kwargs) -> Project:
     return Project.init(
         tmp_path / "proj",
-        config=_model_config(tmp_path, **config_kwargs),
+        config=make_project_config(tmp_path, **config_kwargs),
         releases=list(releases),
     )
 
@@ -165,7 +159,7 @@ def test_the_started_line_stays_only_on_a_run_that_was_cut_off(
     else:
         with pytest.raises(FileNotFoundError, match="No log"):
             sim.log  # noqa: B018
-    assert not sim.has_particles and sim.failure is None
+    assert not sim.has("particles") and sim.failure is None
 
 
 def test_a_model_that_needs_no_workdir_gets_none(sim, met, compute_root, monkeypatch):
@@ -372,6 +366,27 @@ def test_run_release_stops_on_preemption_with_what_finished_written(
         "hrrr-s2": "complete",
         "zi08": "pending",
     }
+
+
+def test_a_run_cut_off_after_a_failure_does_not_keep_the_old_reason(
+    sim, met, compute_root, monkeypatch
+):
+    """The record of the run before is removed when a run starts, so a cut-off rerun reads as interrupted."""
+    worker._failed(sim, "particles", SimulationError("met files do not cover the run"))
+    assert sim.failure is not None
+
+    class _Model(TransportModel):
+        name = "hysplit"
+
+        def run(self, release, params, met, window, workdir=None, timeout=None):
+            raise KeyboardInterrupt  # SIGTERM from Slurm
+
+    monkeypatch.setattr("runtraj.models.run.get_model", lambda name: _Model())
+    with pytest.raises(KeyboardInterrupt):
+        worker.run_result(sim, workdir=compute_root / "w")
+
+    assert sim.failure is None
+    assert "runtraj started this run" in sim.log
 
 
 # ---------------------------------------------------------------------------
@@ -776,7 +791,6 @@ def test_run_releases_pool_dead_worker_stops_the_run_and_names_what_was_running(
 
 
 #: The repository, whose ``tests`` package holds the toy model pool workers import by path.
-REPOSITORY = Path(__file__).parents[2]
 
 
 def test_a_run_on_two_cpus_writes_to_the_output_it_was_given(tmp_path):

@@ -26,7 +26,7 @@ from arlmet.archives import ARCHIVES, Archive, get_archive
 from runtraj.exceptions import MeteorologyError
 from runtraj.models.hysplit import HysplitMetConfig, Met
 
-from ...fixtures.factories import write_arl_file
+from ...fixtures.factories import make_archive_met, write_arl_file
 
 #: Where the runs end. Each is a boundary of the files of some archive, the
 #: first of its month or its week: the day a leap February ends, a new year, a
@@ -93,21 +93,6 @@ def _ends(center: str) -> pd.DatetimeIndex:
 # ---------------------------------------------------------------------------
 
 
-def _download_met(tmp_path: Path, name: str) -> Met:
-    """Return a met that downloads *name*, from the real archive with no network."""
-    archive = get_archive(name)
-
-    def fetch(start, end, **kwargs):
-        return [
-            tmp_path / p.split("/")[-1] for p in archive.paths_for_range(start, end)
-        ]
-
-    archive.fetch = fetch  # type: ignore[method-assign]
-    met = Met(name, HysplitMetConfig(directory=tmp_path, download=name))
-    met._archive = archive
-    return met
-
-
 def _local_met(tmp_path: Path, name: str, center: str) -> Met:
     """
     Return a met of local files named as *name*'s archive names them.
@@ -121,12 +106,12 @@ def _local_met(tmp_path: Path, name: str, center: str) -> Met:
         held.setdefault(_file_of(archive, step), []).append(step)
     for file_name, times in held.items():
         write_arl_file(tmp_path / file_name, times=times)
-    return Met(name, HysplitMetConfig(directory=tmp_path))
+    return Met(HysplitMetConfig(directory=tmp_path))
 
 
 def _met(kind: str, tmp_path: Path, name: str, center: str) -> Met:
     return (
-        _download_met(tmp_path, name)
+        make_archive_met(tmp_path, name)
         if kind == "download"
         else _local_met(tmp_path, name, center)
     )
@@ -162,7 +147,7 @@ def test_a_run_gets_the_files_of_every_met_step_it_reads(tmp_path, name, kind, c
             try:
                 found = met.files_for(window)
                 if kind == "local":
-                    met.check(found, window)
+                    met.check_files(found, window)
             except MeteorologyError as exc:
                 wrong.append(f"{window[0]} to {end}: {exc}")
                 continue

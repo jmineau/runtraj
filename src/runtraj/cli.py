@@ -38,13 +38,13 @@ from typing import Any, NoReturn
 
 import pandas as pd
 import typer
-import yaml
 from pydantic import ValidationError
 from typer.core import TyperGroup
 
 from runtraj._paths import is_url
+from runtraj._process import stop_once
 from runtraj._transient import is_transient
-from runtraj.config import _UniqueKeyLoader
+from runtraj.config import read_yaml
 from runtraj.exceptions import MissingClassError, SchedulerError, WorkerDiedError
 from runtraj.execution import schedule as schedules
 from runtraj.execution.backends import Backend, apply_options, get_backend
@@ -55,15 +55,20 @@ from runtraj.execution.inputs import (
     hash_inputs,
 )
 from runtraj.execution.kubernetes import schedule_job
-from runtraj.execution.runner import fetch_shared, pending, resolve_compute_root
-from runtraj.execution.worker import _stop_once
+from runtraj.execution.runner import (
+    NOTHING_TO_SUBMIT,
+    fetch_shared,
+    pending,
+    resolve_compute_root,
+)
 from runtraj.project import STATES, Project
 
 #: Exit codes. 2 is also Click's own for an unknown option or command, so a
 #: driver never takes a typo for a run to retry. 3 says "run it again": the
 #: run was stopped, or hit a connection or I/O error; what finished is on
 #: disk. 4 says "do not": an unexpected error that a retry would repeat. 1 is
-#: the code of a run whose simulations failed, and no other.
+#: the code of a run whose simulations failed, and of ``check`` and ``fetch``
+#: when they find a problem.
 EXIT_COMPLETE, EXIT_FAILED, EXIT_USAGE, EXIT_INTERRUPTED, EXIT_BUG = 0, 1, 2, 3, 4
 
 
@@ -72,7 +77,7 @@ class ExitCodeGroup(TyperGroup):
     The class of a command group (a Typer app with commands under it), which ends a command that raised in an exit code.
 
     ``runtraj`` is built from it (``typer.Typer(cls=ExitCodeGroup)``), and so
-    can another package's command that adds to runtraj's, such as ``stilt``.
+    can another package's command that adds to runtraj's.
 
     Python's own exit code for an uncaught error is 1, which is also the
     code of a run whose simulations failed. A driver that decides on a
@@ -414,9 +419,13 @@ def _start(
     execution_file: Path | None = None,
     output: str | None = None,
     copied: bool = False,
+    submitting: bool = False,
 ) -> tuple[Project, dict[str, Any]]:
     """
     Open the project, print what is about to run, and return the run's options.
+
+    With *submitting*, a backend that runs here is refused: there is nothing to
+    submit it to.
 
     With *release_rows* (from ``--releases releases.parquet``) the
     project takes its releases from them, not from ``releases.csv``.
@@ -424,6 +433,8 @@ def _start(
     (:func:`_local_inputs`), which is removed when this process exits.
     """
     opened = _open(project, output=output, rows=release_rows)
+    if submitting and _backend(backend or opened.config.execution.backend).here:
+        _fail(NOTHING_TO_SUBMIT)
     if copied:
         _require_outside_copy(opened)
     _require_build(opened)
@@ -431,13 +442,8 @@ def _start(
         settings = opened.config.execution.model_dump(exclude_unset=True)
     else:
         try:
-            settings = (
-                yaml.load(
-                    execution_file.read_text(encoding="utf-8"), Loader=_UniqueKeyLoader
-                )
-                or {}
-            )
-        except (OSError, yaml.YAMLError) as error:
+            settings = read_yaml(execution_file)
+        except (OSError, ValueError) as error:
             _fail(f"cannot read {execution_file}: {error}")
     if task is not None:
         if backend not in (None, "local"):
@@ -523,7 +529,7 @@ def fetch(
     count = len(opened.releases) if release_ids is None else len(release_ids)
     typer.echo(f"Project: {opened.directory}  releases={count}")
     try:
-        with _stop_once():
+        with stop_once():
             files = opened.fetch(sel, skip_existing=not no_skip)
     except (ImportError, ValueError) as error:
         _fail(str(error))
@@ -556,7 +562,7 @@ def run(
 
     Runs the transport model for each release and variant, then the variant's
     stages. Simulations whose outputs exist are skipped unless
-    --no-skip is given. With the Slurm backend this submits a job array and
+    --no-skip is given. With the Slurm or PBS backend this submits a job array and
     waits for it; use runtraj submit to return as soon as it is submitted.
 
     --releases limits the run to the releases listed in a file. --task
@@ -579,7 +585,7 @@ def run(
     other, which a retry would repeat.
     """
     # From the start: a task stopped while it opens the project exits 3, and is requeued.
-    with _stop_once():
+    with stop_once():
         release_ids, rows = (
             (None, None) if releases is None else _read_releases(releases)
         )
@@ -647,16 +653,6 @@ def _backend(name: str) -> Backend:
         _fail(str(error))
 
 
-def _configured_backend(project: str | None) -> str | None:
-    """Return ``execution.backend`` as ``config.yaml`` writes it, or ``None``; the file is checked when the project opens."""
-    path = Path(_resolve_project(project)) / "config.yaml"
-    try:
-        settings = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-        return settings.get("execution", {}).get("backend")
-    except (OSError, yaml.YAMLError, AttributeError):
-        return None
-
-
 _SUBMIT_BACKEND = typer.Option(
     None,
     "--backend",
@@ -688,18 +684,6 @@ def submit(
     --releases limits a job array to the releases listed in a file.
     Check on them with runtraj status.
     """
-    if backend is None:
-        backend = _configured_backend(project)
-        if backend in (None, "local"):
-            _fail(
-                "submit needs a scheduler: give --backend (slurm, pbs or "
-                "kubernetes) or set execution.backend in config.yaml."
-            )
-    if _backend(backend).here:
-        _fail(
-            f"--backend for submit is a scheduler, such as slurm or kubernetes, "
-            f"not {backend!r}."
-        )
     release_ids, rows = (None, None) if releases is None else _read_releases(releases)
     opened, options = _start(
         project,
@@ -712,6 +696,7 @@ def submit(
         release_ids=release_ids,
         release_rows=rows,
         output=output,
+        submitting=True,
     )
     try:
         job_id = opened.submit(releases=release_ids, **options)
@@ -799,7 +784,7 @@ def tick(
     exit codes are runtraj run's. A bucket that cannot be read exits with 3.
     """
     # From the start: a task stopped while it opens the project exits 3, and is requeued.
-    with _stop_once():
+    with stop_once():
         try:
             moment = schedules.check_now(now)
         except ValueError as error:
@@ -857,7 +842,7 @@ def status(
     exist. Otherwise it needs the met, and exits with 2, as it does when the
     command line is wrong or the project's files are invalid.
 
-    The hash also includes the checksum of hycs_std. On a machine without
+    The settings folder's name also includes the checksum of hycs_std. On a machine without
     hycs_std, a variant's folder is the one it made (by its name) with its
     other settings; status exits with 2 when the variant made two, with two
     builds of hycs_std.

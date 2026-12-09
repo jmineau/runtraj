@@ -24,8 +24,8 @@ other model, and what is made from the particles afterwards, plug in by the impo
 
 | Block in `config.yaml` | Transport model | How runtraj runs it |
 |---|---|---|
-| `hysplit` | [HYSPLIT](https://www.ready.noaa.gov/HYSPLIT.php), NOAA's model, on ARL met files | [HYSPLIT in runtraj](https://jmineau.github.io/runtraj/stable/reference/hysplit.html) |
-| `flexpart` | [FLEXPART 11](https://www.flexpart.eu), the University of Vienna's open-source model, on ERA5 | [FLEXPART in runtraj](https://jmineau.github.io/runtraj/stable/reference/flexpart.html) |
+| `hysplit` | [HYSPLIT](https://www.ready.noaa.gov/HYSPLIT.php), NOAA's model, on ARL met files | [runtraj for HYSPLIT users](https://jmineau.github.io/runtraj/stable/guides/hysplit_users.html) |
+| `flexpart` | [FLEXPART 11](https://www.flexpart.eu), the University of Vienna's open-source model, on ERA5 | [FLEXPART in runtraj](https://jmineau.github.io/runtraj/stable/guides/flexpart.html) |
 
 runtraj is not a model: it runs one, for every release and every set of settings, and
 keeps track of what is done.
@@ -53,7 +53,8 @@ It supports HYSPLIT 5.0 and later. Download HYSPLIT from [NOAA's Air Resources L
 which asks you to accept the
 [HYSPLIT terms of use](https://www.ready.noaa.gov/HYSPLIT_agreement.php) first. Unpack it, then
 set `directory` under `models: hysplit:` in `config.yaml` to the folder it makes, or put that
-folder's `exec/` on `PATH`:
+folder's `exec/` on `PATH`. In Python, `runtraj.run_trajectories` takes the model's folder as
+`directory=` (HYSPLIT's, or a FLEXPART checkout):
 
 ```yaml
 models:
@@ -108,7 +109,6 @@ setting, edit `config.yaml`.
 runtraj check ./my_project         # list what would stop a run, before any run
 runtraj run ./my_project           # run every release that is not done yet
 runtraj run ./my_project --cpus 8  # the same, eight releases at a time
-runtraj submit ./my_project --backend slurm  # the same, as a Slurm job array
 runtraj status ./my_project        # what has finished, and the settings folders
 ```
 

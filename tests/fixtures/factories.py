@@ -18,7 +18,7 @@ from typing import Any
 from runtraj import Project
 from runtraj.config import ProjectConfig
 from runtraj.models import TransportConfig
-from runtraj.models.hysplit import HysplitConfig, HysplitMetConfig
+from runtraj.models.hysplit import HysplitConfig, HysplitMetConfig, Met
 from runtraj.releases import PointRelease
 from runtraj.variant import Variant
 
@@ -305,3 +305,21 @@ def make_hysplit_dir(
         for name, text in STAND_IN_TABLES.items():
             (directory / "bdyfiles" / name).write_text(text)
     return directory
+
+
+def make_archive_met(tmp_path: Path, name: str) -> Met:
+    """Return a met that downloads *name*, from the real archive's own file names and no network."""
+    from arlmet.archives import get_archive
+
+    archive = get_archive(name)
+
+    def fetch(start, end, **kwargs):
+        return [
+            tmp_path / path.split("/")[-1]
+            for path in archive.paths_for_range(start, end)
+        ]
+
+    archive.fetch = fetch  # type: ignore[method-assign]
+    met = Met(HysplitMetConfig(directory=tmp_path, download=name))
+    met._archive = archive
+    return met

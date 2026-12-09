@@ -9,7 +9,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from runtraj.sampling.field import _utc
+from runtraj._time import naive_utc
 from runtraj.sampling.met import (
     _DEFAULT_Z_TOP,
     Met,
@@ -222,16 +222,16 @@ def calc_pbl_height(
     Examples
     --------
     >>> meta = runtraj.particles.particles_metadata(
-    ...     sim.particles_path
+    ...     sim.path("particles")
     ... )  # doctest: +SKIP
-    >>> mlht = runtraj.sampling.calc_pbl_height(
+    >>> mixed_layer_height = runtraj.sampling.calc_pbl_height(
     ...     sim.particles, meta.met_files
     ... )  # doctest: +SKIP
 
     A FLEXPART run on ERA5, with the met its transport model opens:
 
     >>> met = met_config.open(files, bounds)  # doctest: +SKIP
-    >>> mlht = runtraj.sampling.calc_pbl_height(
+    >>> mixed_layer_height = runtraj.sampling.calc_pbl_height(
     ...     particles, met, method="flexpart"
     ... )  # doctest: +SKIP
     """
@@ -255,7 +255,8 @@ def calc_pbl_height(
         raise ValueError(
             "calc_pbl_height needs a 'time' column: the release time plus 'age' seconds."
         )
-    _check_z_top(particles, z_top)
+    if method != "flexpart":  # it reads the met's own levels, not HYSPLIT's
+        _check_z_top(particles, z_top)
     internal_grid = _recorded_internal_grid(particles, z_top)
     with _opened(met) as sources:
         names = _met_variables(sources)
@@ -272,9 +273,7 @@ def calc_pbl_height(
                 "the met lacks."
             )
         met_times = _met_times(sources)
-        before, after, weight = _bracket(
-            met_times, _utc(pd.DatetimeIndex(particles["time"]))
-        )
+        before, after, weight = _bracket(met_times, naive_utc(particles["time"]))
         header = _header(sources[0])
         reads = _grid_points_read(
             header.grid,

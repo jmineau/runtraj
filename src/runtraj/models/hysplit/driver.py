@@ -26,15 +26,12 @@ from runtraj.exceptions import FailureReason, SimulationError
 from runtraj.models.hysplit.build import (
     HYCS_STD_FILE,
     HYTS_STD_FILE,
-    ZICONTROL_ADDS_TWO,
-    _printed_version,
-    _stamp,
     data_tables,
     find_program,
     hysplit_environment,
+    hysplit_version,
     program_file,
     program_name,
-    version_at_least,
 )
 from runtraj.models.hysplit.config import (
     CONCENTRATION_ONLY_SETTINGS,
@@ -56,6 +53,7 @@ from runtraj.models.hysplit.particle import (
     release_locations,
 )
 from runtraj.models.hysplit.releases import maxpar_for
+from runtraj.models.hysplit.versions import ZICONTROL_ADDS_TWO, version_at_least
 
 logger = logging.getLogger(__name__)
 
@@ -220,7 +218,7 @@ def winderrtf(params: HysplitConfig, version: str | None = None) -> int:
     Return the ``WINDERRTF`` to write for *params* to a ``hycs_std`` that prints *version*.
 
     HYSPLIT applies wind errors at 1, mixed-layer errors at 2, and both at
-    3. From HYSPLIT 5.3.0 (:data:`~runtraj.models.hysplit.build.ZICONTROL_ADDS_TWO`), ``hycs_std`` adds 2
+    3. From HYSPLIT 5.3.0 (:data:`~runtraj.models.hysplit.versions.ZICONTROL_ADDS_TWO`), ``hycs_std`` adds 2
     to the value it read once it has read ``ZICONTROL``, so with
     ``ziscale`` set the value written is 2 less, and the run gets the
     errors its settings ask for: -2 for none, -1 for wind errors alone. A
@@ -302,7 +300,7 @@ def write_inputs(
     found = find_program(program, config.directory)
     # Read only where a setting depends on it: the program is run for it.
     needs_version = not trajectory and ziscale_factors(config) is not None
-    version = _printed_version(*_stamp(found)) if needs_version else None
+    version = hysplit_version(config.directory, program) if needs_version else None
     # On Windows the link keeps the program's extension, which finds it again.
     linked = program + found.suffix.lower() if sys.platform == "win32" else program
     links = {linked: found}

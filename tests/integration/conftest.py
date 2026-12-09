@@ -23,10 +23,11 @@ from runtraj.models.hysplit import (
     run_hycs_std,
     write_inputs,
 )
-from runtraj.models.hysplit.build import hysplit_version, version_at_least
+from runtraj.models.hysplit.build import hysplit_version
 from runtraj.models.hysplit.driver import SETUP_FILE
 from runtraj.models.hysplit.particle import PARTICLE_FILE
-from runtraj.releases import ColumnRelease, MultiPointRelease, PointRelease, Release
+from runtraj.models.hysplit.versions import version_at_least
+from runtraj.releases import PointRelease, Release
 from tests.fixtures.factories import blocks, make_met_config
 
 #: A time the test met cache covers, with six hours before it.
@@ -81,7 +82,7 @@ def run_raw(
     *edit* changes the text of ``SETUP.CFG`` first, to give HYSPLIT a value
     runtraj never writes.
     """
-    met = Met("hrrr", reference_met(met_dir))
+    met = Met(reference_met(met_dir))
     files = met.files_for(run_window(release.time, config.n_hours))
     write_inputs(workdir, release.time, release.coords(), config, files)
     if edit is not None:
@@ -97,29 +98,6 @@ def wbb_release():
     """A point release 5 m above ground."""
     return PointRelease(
         time=REFERENCE_TIME, longitude=-112.0, latitude=40.5, altitude=5.0
-    )
-
-
-@pytest.fixture(scope="session")
-def wbb_column_release():
-    """Column release at the same place, 5 m to 1000 m."""
-    return ColumnRelease(
-        time=REFERENCE_TIME,
-        longitude=-112.0,
-        latitude=40.5,
-        bottom=5.0,
-        top=1000.0,
-    )
-
-
-@pytest.fixture(scope="session")
-def wbb_multipoint_release():
-    """Three-location multipoint release."""
-    return MultiPointRelease(
-        time=REFERENCE_TIME,
-        longitudes=[-112.0, -111.5, -111.0],
-        latitudes=[40.5, 41.0, 41.5],
-        altitudes=[5.0, 500.0, 1000.0],
     )
 
 

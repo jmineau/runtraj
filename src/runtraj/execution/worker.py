@@ -23,9 +23,7 @@ import datetime as dt
 import logging
 import os
 import shutil
-import signal
 import socket
-import threading
 import traceback
 import uuid
 from collections.abc import Iterator
@@ -46,50 +44,6 @@ if TYPE_CHECKING:
     from runtraj.project import Project
 
 logger = logging.getLogger(__name__)
-
-
-@contextlib.contextmanager
-def _stop_once(
-    signals: tuple[int, ...] = (signal.SIGINT, signal.SIGTERM),
-) -> Iterator[None]:
-    """
-    Turn the first of *signals* into ``KeyboardInterrupt`` inside the block, and ignore any after it.
-
-    Slurm, PBS and Kubernetes stop a task with SIGTERM, which ends Python at
-    once and skips the ``finally`` blocks that stop the transport model runs
-    and remove a download's partial file; this makes it raise instead. A
-    second signal while that cleanup runs would raise again and could skip
-    it, so after the first the rest stay ignored, through the exit.
-
-    A signal that already has a handler of the caller's (a Python function
-    other than Python's own Ctrl-C one) keeps it: the outermost block is in
-    charge. Handlers can be set only from the main thread; elsewhere this
-    does nothing.
-    """
-    if threading.current_thread() is not threading.main_thread():
-        yield
-        return
-
-    stopped = False
-    previous: dict[int, Any] = {}
-
-    def stop(signum: int, frame: object) -> None:
-        nonlocal stopped
-        stopped = True
-        for sig in previous:
-            signal.signal(sig, signal.SIG_IGN)
-        raise KeyboardInterrupt
-
-    for sig in signals:
-        handler = signal.getsignal(sig)
-        if not callable(handler) or handler is signal.default_int_handler:
-            previous[sig] = signal.signal(sig, stop)
-    try:
-        yield
-    finally:
-        if not stopped:
-            for sig, handler in previous.items():
-                signal.signal(sig, handler)
 
 
 # -- failure records ---------------------------------------------------------
@@ -173,7 +127,7 @@ def _unfinished(sim: Simulation, stage: str, error: Exception) -> str:
 
 
 def _succeeded(sim: Simulation, stage: str) -> None:
-    """Remove *sim*'s failure record for *stage*, whose result is now written."""
+    """Remove *sim*'s failure record for *stage*, whose run is starting or whose result is now written."""
     sim.output.clear_failure(stage, sim.variant, sim.release.id, sim.realization)
 
 
@@ -282,8 +236,10 @@ def _log_start(sim: Simulation) -> None:
     Write a log line saying the run of *sim*'s particles started, which the model's log replaces.
 
     A run cut off before it ends keeps only this line, so it reads as
-    interrupted rather than as never run.
+    interrupted rather than as never run. The failure record of the run before
+    is removed, so it does not stand for this one.
     """
+    _succeeded(sim, sim.variant.result)
     started = dt.datetime.now(dt.UTC).isoformat(timespec="seconds")
     sim.output.write_log(
         sim.variant,
@@ -434,6 +390,7 @@ def run_stages(
                 # stage's sim.particles reads no file (a cached property).
                 sim.__dict__.setdefault("particles", particles)
             try:
+                _succeeded(sim, name)  # the record of the run before is not this run's
                 run_stage(sim, name)
             except Exception as error:
                 problems.append(_failed(sim, name, error))
@@ -442,7 +399,6 @@ def run_stages(
             finally:
                 # What this stage read from the file serves the next one.
                 particles = sim.__dict__.get("particles", particles)
-            _succeeded(sim, name)
             made.add(key)
     return problems
 
@@ -556,7 +512,6 @@ def _run_group(
             )
         except Exception as error:
             return [_failed(first, made, error)]
-        _succeeded(first, made)
         if made == "particles":
             particles = result  # the stages read them in memory
     return run_stages(sims, particles, remade=rerun, skip_existing=skip_existing)

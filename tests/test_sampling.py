@@ -1141,6 +1141,16 @@ def test_a_z_top_that_is_not_the_runs_top_in_meters_is_refused(
         getattr(sampling, function)(_particles_at([_T0], [100.0]), [met], z_top=z_top)
 
 
+def test_calc_pbl_height_flexpart_ignores_z_top_so_high_particles_are_not_refused(
+    tmp_path,
+):
+    met = _met_file(tmp_path / "met.arl", winds=True)
+    with pytest.raises(KeyError, match="PRSS"):  # past the z_top check
+        sampling.calc_pbl_height(
+            _particles_at([_T0], [26000.0]), [met], method="flexpart"
+        )
+
+
 def test_sample_field_reads_a_time_with_a_zone_in_utc():
     utc = sample_field(_hourly(), [-111.0], [41.0], times=["2023-07-15 01:00"])
     local = pd.Timestamp("2023-07-14 19:00", tz="America/Denver")

@@ -62,10 +62,14 @@ class FetchConfig(BaseModel):
     --------
     >>> config = SlurmConfig(
     ...     time="02:00:00",
-    ...     fetch={"partition": "notchpeak-dtn", "account": "dtn", "time": "12:00:00"},
+    ...     fetch={
+    ...         "partition": "my-dtn-partition",
+    ...         "account": "my-dtn-account",
+    ...         "time": "12:00:00",
+    ...     },
     ... )
     >>> config.fetch.partition
-    'notchpeak-dtn'
+    'my-dtn-partition'
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -214,7 +218,7 @@ class SlurmConfig(_ArrayConfig):
 
     The releases are split among ``n_tasks`` array tasks, at most
     ``n_workers`` of them running at once, and each task runs ``cpus`` of
-    them at once. Unset, ``n_tasks`` is :data:`~runtraj.execution.config.TASKS_PER_WORKER` per worker,
+    them at once. Unset, ``n_tasks`` is ``TASKS_PER_WORKER`` per worker,
     so that a worker whose tasks run fast takes on more of them and one slow
     task does not hold up the run. Any key that is not a setting below is an
     ``sbatch`` option by its name, such as ``exclude: node1`` or
@@ -986,7 +990,6 @@ __all__ = [
     "LocalConfig",
     "PbsConfig",
     "SlurmConfig",
-    "TASKS_PER_WORKER",
     "Volume",
     "check_url",
     "slurm_minutes",

@@ -119,8 +119,8 @@ The starting points go in ``releases.csv``, one row each:
    2021-07-15 13:00:00,-111.85,40.77,500
 
 ``runtraj run ./my_project`` runs them here, and ``runtraj submit
-./my_project --backend slurm`` as a Slurm job array (:doc:`slurm`; PBS and
-Kubernetes have their own guides). Then read the particles
+./my_project``, with an ``execution: slurm`` block in ``config.yaml``, as a
+Slurm job array (:doc:`slurm`; PBS and Kubernetes have their own guides). Then read the particles
 of any selection of runs as one table:
 
 .. code-block:: python
@@ -177,8 +177,8 @@ rest itself:
      - ``seed``, written as ``-(seed + 1)``
    * - ``SETUP.CFG`` ``WINDERRTF``, ``ZICONTROLTF``
      - The wind and mixed-layer error settings, and ``ziscale``; with
-       ``ziscale`` on HYSPLIT 5.3.0 and later, ``WINDERRTF`` is 2 less,
-       because ``hycs_std`` adds 2 itself once it has read ``ZICONTROL``
+       ``ziscale`` on HYSPLIT 5.3.0 and later, ``WINDERRTF`` is 2 less
+       (:ref:`hysplit-versions`)
    * - ``SETUP.CFG`` ``ICHEM``, ``IDSP``
      - 8 and 2, the only values with which HYSPLIT writes particles
        (:data:`~runtraj.models.hysplit.config.FIXED_SETUP`; ``ichem`` may

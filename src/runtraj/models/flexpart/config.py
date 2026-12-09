@@ -1,5 +1,5 @@
 """
-FLEXPART's settings and its met.
+FLEXPART's settings.
 
 Settings keep FLEXPART's own names, lowercase (``loutstep``, ``ctl``,
 ``lconvection``), as they appear in its ``COMMAND`` file, so a FLEXPART
@@ -8,26 +8,19 @@ user finds them where they expect.
 
 from __future__ import annotations
 
-import os
 import subprocess
-from collections.abc import Iterable
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, ClassVar, Literal
+from typing import ClassVar, Literal
 
 from pydantic import (
     ConfigDict,
     Field,
-    PrivateAttr,
     field_validator,
     model_validator,
 )
 
-from runtraj.models import MetConfig, TransportConfig
-
-if TYPE_CHECKING:
-    import xarray as xr
-
-    from runtraj.spatial import Bounds
+from runtraj.exceptions import ProgramNotFoundError
+from runtraj.models import TransportConfig
 
 
 class FlexpartConfig(TransportConfig):
@@ -53,7 +46,9 @@ class FlexpartConfig(TransportConfig):
             "Your FLEXPART 11 checkout: runtraj runs ``src/FLEXPART`` (built "
             "with ``make eta=no``) or ``src/FLEXPART_ETA`` (``make eta=yes``), "
             "and links the land-use and species files FLEXPART reads from "
-            "``options/``. Needed to run; a stored run's settings leave it out."
+            "``options/``. Needed to run; a stored run's settings leave it out. In "
+            "a project, a relative path starts from the project directory; "
+            "``~`` and ``$VARIABLES`` are expanded."
         ),
     )
     eta: bool = Field(
@@ -186,12 +181,13 @@ class FlexpartConfig(TransportConfig):
 
         Raises
         ------
-        ValueError
+        ProgramNotFoundError
             If ``directory`` is not set.
         """
         if self.directory is None:
-            raise ValueError(
-                "Set directory to your FLEXPART 11 checkout to run FLEXPART."
+            raise ProgramNotFoundError(
+                "Set directory (under models: flexpart: in config.yaml, or directory= in "
+                "Python) to your FLEXPART 11 checkout to run FLEXPART."
             )
         return Path(self.directory)
 
@@ -233,144 +229,4 @@ def flexpart_version(directory: str | Path) -> str:
     return f"git {commit}"
 
 
-#: Why a ``flexpart`` block refuses GFS. FLEXPART 11 works out GFS's surface
-#: heat flux and stress from the 2 m and 10 m values against its lowest
-#: level, which GFS diagnoses from that same layer, so they come out near
-#: zero: at a mountain site at midday, 0 W m-2 and 0.0001 N m-2 against
-#: ERA5's -228 W m-2 and 0.40 N m-2. With no turbulence the particles
-#: stayed at a median 8 m in a 1000 m mixed layer.
-GFS_REFUSED = (
-    "On current GFS pgrb2 files FLEXPART 11 derives the surface heat flux and "
-    "stress near zero (the files hold no surface fluxes, so it derives them from "
-    "the 2 m and 10 m values), so particles released near the ground stay near "
-    "it. Use ERA5, as flex_extract writes it."
-)
-
-
-class FlexpartMetConfig(MetConfig):
-    """
-    The meteorology FLEXPART reads: a directory of GRIB files.
-
-    FLEXPART reads each file as ``AVAILABLE`` lists it, by valid time; runtraj
-    reads the valid time from each file's first message, so the names do
-    not matter. Which weather model the files come from is read from the
-    first file too (:meth:`source`): ERA5 as flex_extract writes it (``EA*``
-    files on model levels) runs, and GFS is refused, because on current GFS
-    ``pgrb2`` files FLEXPART 11 derives the surface heat flux and stress near
-    zero, so particles released near the ground stay near it
-    (:doc:`/guides/flexpart`).
-
-    A string in ``config.yaml`` is the ``directory``: ``era5: /path/to/era5``.
-    """
-
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-    directory: Path = Field(
-        ...,
-        description=(
-            "Directory of the GRIB files. A relative path starts from the "
-            "project directory."
-        ),
-    )
-    pattern: str = Field(
-        "*",
-        description=(
-            "Glob that picks the GRIB files in ``directory``. A file that "
-            "holds no GRIB message, such as an index cfgrib wrote, is left out."
-        ),
-    )
-
-    _source: str | None = PrivateAttr(None)
-
-    @model_validator(mode="before")
-    @classmethod
-    def _folder(cls, data: Any) -> Any:
-        """Take a bare string or path as the directory."""
-        if isinstance(data, str | Path):
-            return {"directory": data}
-        return data
-
-    def _first_file(self) -> Path:
-        """
-        Return the first GRIB file that matches ``pattern`` in ``directory``.
-
-        Raises
-        ------
-        FileNotFoundError
-            If ``directory`` holds no GRIB file that matches ``pattern``.
-        """
-        from runtraj.models.flexpart.met import holds_grib
-
-        files = sorted(
-            p for p in Path(self.directory).glob(self.pattern) if p.is_file()
-        )
-        first = next((p for p in files if holds_grib(p)), None)
-        if first is None:
-            raise FileNotFoundError(
-                f"No GRIB files match {self.pattern!r} in {self.directory}."
-            )
-        return first
-
-    def source(self) -> str:
-        """
-        Return the weather model the files come from, ``era5``, read from the first file once, and kept.
-
-        Raises
-        ------
-        FileNotFoundError
-            If ``directory`` holds no GRIB file that matches ``pattern``.
-        ValueError
-            If the files are GFS (FLEXPART 11 derives its surface fluxes
-            near zero), or are not ERA5.
-        """
-        if self._source is None:
-            from runtraj.models.flexpart.met import grib_source
-
-            source = grib_source(self._first_file())
-            if source == "gfs":
-                raise ValueError(f"{self.directory} holds GFS. {GFS_REFUSED}")
-            self._source = source
-        return self._source
-
-    def settings(self) -> dict[str, Any]:
-        """
-        Return what a run records of this met: its source and its grid.
-
-        Both are read from the first GRIB file: the source by :meth:`source`,
-        and the grid, such as ``0.5x0.5 deg, 720x361``, so ERA5 on two grids
-        runs in different settings folders. Where the files are kept is not
-        recorded.
-
-        Raises
-        ------
-        FileNotFoundError
-            If ``directory`` holds no GRIB file that matches ``pattern``.
-        ValueError
-            If the files are not ERA5 (:meth:`source`).
-        """
-        from runtraj.models.flexpart.met import grib_grid
-
-        return {"source": self.source(), "grid": grib_grid(self._first_file())}
-
-    def open(
-        self,
-        files: Iterable[str | os.PathLike[str]],
-        bounds: Bounds | None = None,
-    ) -> xr.Dataset:
-        """
-        Return the GRIB *files* a run read as one Dataset in :func:`arlmet.open_dataset`'s layout.
-
-        The met is read at the particles this way (:mod:`runtraj.sampling`).
-        The files are ERA5, since this config refuses any other. ERA5 files,
-        as flex_extract writes them, are converted with
-        :func:`arlmet.converters.from_flex_extract`
-        (:func:`~runtraj.models.flexpart.met.open_era5`); they are already
-        cropped to their domain, so *bounds* is not used, and they hold no
-        boundary layer height.
-        """
-        from runtraj.models.flexpart.met import open_era5
-
-        return open_era5(files)
-
-
-__all__ = ["FlexpartConfig", "FlexpartMetConfig", "flexpart_version"]
+__all__ = ["FlexpartConfig", "flexpart_version"]

@@ -23,6 +23,7 @@ import pandas as pd
 import xarray as xr
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from runtraj._time import naive_utc
 from runtraj.particles import PARTICLE_SCHEMA
 
 if TYPE_CHECKING:
@@ -31,11 +32,11 @@ if TYPE_CHECKING:
 
 
 def _time(value: Any) -> pd.Timestamp:
-    """Return *value* as a Timestamp, raising for a missing time."""
+    """Return *value* as a naive UTC Timestamp, raising for a missing time."""
     time = pd.Timestamp(value)
     if not isinstance(time, pd.Timestamp):  # NaT
         raise ValueError(f"Not a time: {value!r}")
-    return time
+    return naive_utc(time)
 
 
 def run_window(r_time: Any, n_hours: int) -> tuple[pd.Timestamp, pd.Timestamp]:
@@ -313,7 +314,7 @@ class MetConfig(BaseModel):
         Examples
         --------
         >>> meta = runtraj.particles.particles_metadata(
-        ...     sim.particles_path
+        ...     sim.path("particles")
         ... )  # doctest: +SKIP
         >>> met = variant.met_config.open(meta.met_files)  # doctest: +SKIP
         >>> runtraj.sampling.sample_met(sim.particles, met)  # doctest: +SKIP
@@ -423,8 +424,8 @@ class TransportModel(ABC, Generic[C]):
         Return the type of result the model makes with *config*: ``particles`` here.
 
         A name in :data:`runtraj.results.RESULT_TYPES`, such as
-        ``"concentration"``. A variant's stages read particles, so a variant
-        whose model makes another type has none.
+        ``"concentration"``. A stage reads one type (``Stage.result``); a
+        variant of another type refuses it.
         """
         return "particles"
 
@@ -482,13 +483,10 @@ class TransportModel(ABC, Generic[C]):
 
         ``runtraj check`` lists them, and
         :func:`run_model` fails them with the reason ``RELEASE_REFUSED``
-        before the model runs, so :meth:`run` never gets such a release. HYSPLIT refuses a
-        multipoint release whose points share a horizontal location, which
-        it would join into a line source, in its trajectory mode with
-        a ``hyts_std`` before 5.4.0 a release not on the hour, and a setting
-        its ``hycs_std`` would ignore (HYSPLIT's ``krand`` 10 to 13 before
-        5.1.0, HYSPLIT's ``dswf`` in ``varsiwant`` before 5.2.0, the wind
-        error in the concentration mode from 5.3.0).
+        before the model runs, so :meth:`run` never gets such a release. A
+        model also lists here a setting its program would ignore or change
+        without a word, as one row with no release. HYSPLIT's rules are in
+        :ref:`hysplit-versions`.
 
         Parameters
         ----------

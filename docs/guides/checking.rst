@@ -39,7 +39,7 @@ met files, and runs and downloads nothing:
    Variants: hrrr (met hrrr, particles only), hrrr-zi08 (met hrrr, particles only)
 
    check       variant          release                          message
-   model       hrrr, hrrr-zi08                                   No hycs_std on PATH. runtraj does not include HYSPLIT: get it (the installation guide says where), then set directory (under models: hysplit: in config.yaml) to the HYSPLIT folder, or put the folder that holds an executable hycs_std on PATH.
+   model       hrrr, hrrr-zi08                                   No hycs_std on PATH. runtraj does not include HYSPLIT: get it from NOAA ARL (https://www.ready.noaa.gov/HYSPLIT.php), then set directory (under models: hysplit: in config.yaml, or directory= in Python) to the HYSPLIT folder, or put the folder that holds an executable hycs_std on PATH.
    met_files   hrrr, hrrr-zi08  202101140200_-111.848_40.766_10  no met file for 2021-01-13 02:00 to 2021-01-14 02:00
    met_domain  hrrr, hrrr-zi08  202101150800_-115.5_40.766_10    longitude -115.5 and latitude 40.766 are outside the met's domain, the grid of /data/arl/hrrr/20210114_06-11_hrrr.crop_-114.00_39.00_-110.00_42.00: HYSPLIT cannot start particles there.
 
@@ -63,9 +63,10 @@ looks at share its rows. The command exits with 0 when it finds nothing and
        only its header.
      - Add releases (:doc:`releases`).
    * - ``model``
-     - No ``exec/hycs_std`` in ``directory``, or one that is not
+     - HYSPLIT: no ``exec/hycs_std`` in ``directory``, or one that is not
        executable; without ``directory``, no ``hycs_std`` on ``PATH``.
-     - Get HYSPLIT and set ``directory`` or ``PATH``
+       FLEXPART: no ``directory``, or a checkout that is not built.
+     - Get the model and set ``directory`` (``PATH`` for HYSPLIT)
        (:doc:`../getting_started/installation`).
    * - ``release_refused``
      - The transport model cannot run a release, and such a run fails as
@@ -76,11 +77,10 @@ looks at share its rows. The command exits with 0 when it finds nothing and
        ``PointRelease`` per height (:doc:`releases`).
    * - ``setting_refused``
      - A setting the HYSPLIT build here would ignore or change without a
-       word, which refuses every release (``release`` is empty): ``krand``
-       10 to 13 before HYSPLIT 5.1.0, ``dswf`` in a ``varsiwant`` you set
-       before 5.2.0, and the wind error settings in the
-       concentration mode from 5.3.0. A build that prints no version is
-       taken to be the oldest. Such a run fails as ``RELEASE_REFUSED``.
+       word, which refuses every release (``release`` is empty). Which
+       settings, and from which version: :ref:`hysplit-versions`. A build
+       that prints no version is taken to be the oldest. Such a run fails as
+       ``RELEASE_REFUSED``.
      - Change the setting, or use another HYSPLIT build
        (:ref:`hysplit-versions`).
    * - ``met_directory``
@@ -100,8 +100,7 @@ looks at share its rows. The command exits with 0 when it finds nothing and
      - Use met files whose domain holds the release, or check the sign of
        its longitude.
    * - ``met_crop``
-     - With ``subgrid_enable`` on, a release lies outside
-       ``subgrid_bounds``.
+     - A release lies outside ``subgrid_bounds``, the met's crop.
      - Widen ``subgrid_bounds`` to hold the whole run, not only the
        release.
    * - ``met_count``
@@ -117,6 +116,11 @@ looks at share its rows. The command exits with 0 when it finds nothing and
      - A file the releases need ends partway through a time step, so it is
        damaged.
      - Download or crop the file again.
+   * - ``met_source``
+     - A FLEXPART met's files are not ERA5 as flex_extract writes it, such
+       as a folder that holds GFS. A FLEXPART met makes this check and
+       ``met_directory``; the other ``met_`` checks are HYSPLIT's.
+     - Use ERA5 files (:doc:`flexpart`).
    * - ``met_label``
      - Two mets of one transport model record the same settings, such as
        two folders of WRF files with one source id, so variants that differ

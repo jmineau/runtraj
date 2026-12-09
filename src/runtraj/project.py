@@ -19,8 +19,7 @@ opens the directory.
 
 from __future__ import annotations
 
-import re
-from collections.abc import Iterable, Iterator
+from collections.abc import Callable, Iterable, Iterator
 from functools import cached_property
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Self
@@ -29,7 +28,14 @@ import numpy as np
 import pandas as pd
 import pyarrow as pa
 
-from runtraj._paths import absolute, atomic_path, location, write_parquet
+from runtraj._paths import (
+    TABLE_NAME,
+    absolute,
+    atomic_path,
+    location,
+    table_file,
+    write_parquet,
+)
 from runtraj.check import check_project
 from runtraj.config import ProjectConfig
 from runtraj.execution.config import ExecutionConfig
@@ -227,7 +233,9 @@ class Project:
             If both *config* and keyword settings are given.
         ValueError
             If a variant's settings are invalid, or *releases* is given but
-            holds none (an empty list, or a CSV file with only its header).
+            holds none (an empty list, or a CSV file with only its header),
+            or a release has a label named like a column of
+            :attr:`simulations` or :meth:`status`, a stage's name included.
             Nothing is written.
         """
         if config is not None and settings:
@@ -246,6 +254,9 @@ class Project:
         # The config checks a variant's own transport settings only when it is
         # resolved; do it now, so a bad config is never written.
         config.resolve(directory)
+        cls._refuse_reserved_labels(
+            (k for r in batch or () for k in r.attrs), config.stages
+        )
         if config_path.exists():
             raise FileExistsError(
                 f"{directory} already has a config.yaml. Open it with "
@@ -435,6 +446,10 @@ class Project:
         then knows only those releases.
         """
         self._taken_rows = rows.reset_index(drop=True)
+        self._forget_rows()
+
+    def _forget_rows(self) -> None:
+        """Drop the views built from the rows, which changed."""
         for name in ("_rows", "_positions", "releases", "_simulations"):
             vars(self).pop(name, None)
 
@@ -460,12 +475,16 @@ class Project:
         ------
         ValueError
             If a new release has the id of a different release, since an
-            id names a release's result files.
+            id names a release's result files, or has a label named like a
+            column of :attr:`simulations` or :meth:`status`, including a
+            stage's name.
         """
         batch = _as_releases(releases)
-        self._refuse_reserved_labels(k for r in batch for k in r.attrs)
-        known = [self.release(r.id) for r in batch if r.id in self._positions]
-        check_distinct_ids([*known, *batch])
+        self._refuse_reserved_labels(
+            (k for r in batch for k in r.attrs), self.config.stages
+        )
+        known = self._releases(r.id for r in batch if r.id in self._positions)
+        check_distinct_ids([*known.values(), *batch])
         new = list({r.id: r for r in batch if r.id not in self._positions}.values())
         if new:
             self.directory.mkdir(parents=True, exist_ok=True)
@@ -479,18 +498,16 @@ class Project:
             # several projects stays shared (the project is always local).
             with atomic_path(self.releases_path.resolve()) as tmp:
                 tmp.write_text(text, encoding="utf-8")
-            # These were read from the file that just changed.
-            for name in ("_rows", "_positions", "releases", "_simulations"):
-                vars(self).pop(name, None)
+            self._forget_rows()
         return [r.id for r in new]
 
     def table_path(self, name: str) -> Path:
         """Return where the project's table *name* is kept: ``tables/<name>.parquet``."""
-        if not re.fullmatch(r"[A-Za-z0-9_-]+", name):
+        if not TABLE_NAME.fullmatch(name):
             raise ValueError(
                 f"A table name is letters, digits, '_', and '-'; got {name!r}."
             )
-        return self.directory / "tables" / f"{name}.parquet"
+        return self.directory / table_file(name)
 
     def add_table(self, name: str, table: pd.DataFrame) -> Path:
         """
@@ -678,7 +695,8 @@ class Project:
         Raises
         ------
         ValueError
-            If the table lacks the ``release`` or ``variant`` column.
+            If the table lacks the ``release`` or ``variant`` column, or
+            names a release the project does not have.
         KeyError
             If it names a variant the project does not have.
         """
@@ -708,6 +726,12 @@ class Project:
         if unknown:
             raise KeyError(
                 f"No variant {unknown}; the variants are {list(self.variants)}."
+            )
+        unknown = frame.loc[~frame["release"].isin(self._positions), "release"]
+        if not unknown.empty:
+            raise ValueError(
+                f"{unknown.nunique()} release ids are not in this project, such "
+                f"as {unknown.drop_duplicates().tolist()[:3]}."
             )
         if "realization" not in frame.columns:
             # Every realization of an ensemble, and the rest of each row.
@@ -761,7 +785,8 @@ class Project:
             The simulations: rows of :attr:`simulations`, any table with
             ``release`` and ``variant`` columns (pandas, polars, pyarrow),
             or a boolean mask over :attr:`simulations`. All of them by
-            default.
+            default. A release id or variant the project does not have is an
+            error, so a typo is not read as a simulation that has not run.
 
         Returns
         -------
@@ -954,20 +979,41 @@ class Project:
             if with_time and "age" not in stored:
                 stored.append("age")
         frame = self._of_type("particles", sel)
+        particles = self._read_results(
+            "particles", frame, lambda t: particles_from_table(t, with_time), stored
+        )
+        if particles.empty:
+            return particles
+        rest = particles.columns if columns is None else columns
+        return particles.loc[:, first + [c for c in rest if c not in first]]
+
+    def _read_results(
+        self,
+        kind: str,
+        frame: pd.DataFrame,
+        read: Callable[[pa.Table], pd.DataFrame],
+        columns: list[str] | None = None,
+    ) -> pd.DataFrame:
+        """
+        Return the results of type *kind* of the simulations in *frame*, one table.
+
+        Each variant (and realization) that has files is read in one pass with
+        *read*, tagged with its name, and the tables are concatenated in the
+        order of *frame*. Empty, with the ``release``, ``variant`` and
+        ``realization`` columns, when no simulation has a file.
+        """
         parts = []
         for name, k, rows in _groups(frame):
             variant = self.variants[name]
-            present = self.output.present("particles", variant, rows["release"], k)
+            present = self.output.present(kind, variant, rows["release"], k)
             # In selection order: a set would follow each process's string hashing.
             releases = [r for r in dict.fromkeys(rows["release"]) if r in present]
-            table = self.output.table("particles", variant, releases, k, stored)
+            table = self.output.table(kind, variant, releases, k, columns)
             if table.num_rows:
-                parts.append(_tagged(particles_from_table(table, with_time), name, k))
+                parts.append(_tagged(read(table), name, k))
         if not parts:
-            return pd.DataFrame(columns=pd.Index(first))
-        particles = pd.concat(parts, ignore_index=True)
-        rest = particles.columns if columns is None else columns
-        return particles.loc[:, first + [c for c in rest if c not in first]]
+            return pd.DataFrame(columns=pd.Index(["release", "variant", "realization"]))
+        return pd.concat(parts, ignore_index=True)
 
     def _of_type(self, kind: str, sel: Any) -> pd.DataFrame:
         """
@@ -1094,18 +1140,9 @@ class Project:
         first = ["release", "variant", "realization"]
         self._require_type("trajectories", "trajectory")
         frame = self._of_type("trajectories", sel)
-        parts = []
-        for name, k, rows in _groups(frame):
-            variant = self.variants[name]
-            present = self.output.present("trajectories", variant, rows["release"], k)
-            # In selection order: a set would follow each process's string hashing.
-            releases = [r for r in dict.fromkeys(rows["release"]) if r in present]
-            table = self.output.table("trajectories", variant, releases, k)
-            if table.num_rows:
-                parts.append(_tagged(trajectories_from_table(table), name, k))
-        if not parts:
-            return pd.DataFrame(columns=pd.Index(first))
-        found = pd.concat(parts, ignore_index=True)
+        found = self._read_results("trajectories", frame, trajectories_from_table)
+        if found.empty:
+            return found
         return found.loc[:, first + [c for c in found.columns if c not in first]]
 
     # -- running ---------------------------------------------------------------
@@ -1127,6 +1164,8 @@ class Project:
           HYSPLIT build older than the one that added them ignores
           (``setting_refused``);
         - the met's ``directory`` exists and holds a met file (``met_directory``);
+        - a FLEXPART met's files are ERA5, the one product it runs on here
+          (``met_source``);
         - every met file each release's run needs is there, naming the
           hours (``met_files``), and a run needs at most the 128 files
           HYSPLIT reads (``met_count``);
@@ -1135,7 +1174,7 @@ class Project:
           (``met_cut``);
         - each release is inside the grid of the met files its run starts
           in, when the crop is off (``met_domain``), or inside the met's
-          crop box, ``subgrid_bounds``, when it is on (``met_crop``);
+          crop box, ``subgrid_bounds``, when it is set (``met_crop``);
         - no two mets of one transport model record the same settings,
           which a run refuses too: give each a ``label`` (``met_label``);
         - the transport model writes ``terrain_height``

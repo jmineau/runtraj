@@ -15,7 +15,7 @@ from runtraj.trajectories import (
 
 
 def _table(release) -> pd.DataFrame:
-    start = pd.Timestamp(release.time, tz="UTC")
+    start = pd.Timestamp(release.time)
     return pd.DataFrame(
         {
             "trajectory": [1, 2, 1, 2],

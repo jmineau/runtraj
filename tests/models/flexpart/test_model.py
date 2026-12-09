@@ -118,6 +118,10 @@ def test_config_needs_loutstep_of_twice_lsynctime_or_more():
     assert FlexpartConfig(n_hours=-24, loutstep=1800, lsynctime=900).loutstep == 1800
 
 
+def test_a_failed_runs_kept_workdir_leaves_out_the_particle_output():
+    assert FlexpartModel().result_files(FlexpartConfig(n_hours=-24)) == ("output",)
+
+
 def test_config_refuses_cblflag_with_time_steps_flexpart_would_change(checkout):
     """FLEXPART raises CTL to 5 and IFINE until CTL * IFINE is 50, and caps LSYNCTIME at 1200 s."""
     for steps in (
@@ -160,8 +164,78 @@ def test_config_records_threads_but_not_where_the_checkout_is(checkout):
 
 
 def test_config_without_a_checkout_cannot_run():
-    with pytest.raises(ValueError, match="Set directory"):
+    with pytest.raises(
+        ProgramNotFoundError, match="Set directory.*directory= in Python"
+    ):
         _ = FlexpartConfig(n_hours=-24).executable
+
+
+def test_a_project_without_a_checkout_still_reports_status_and_check(era5, tmp_path):
+    """A machine that only reads results has no FLEXPART: the model is a finding, not a traceback."""
+    project = runtraj.Project.init(
+        tmp_path / "proj",
+        [RELEASE],
+        mets={"era5": {"directory": str(era5)}},
+        models={"flexpart": {"n_hours": -24}},
+        variants={"era5": {}},
+    )
+
+    project.status()
+    found = project.check()
+
+    assert "directory= in Python" in found[found["check"] == "model"]["message"].iloc[0]
+
+
+def _met_findings(project):
+    """The (check, message) of each finding FLEXPART's met makes."""
+    found = project.check()
+    found = found[found["check"].isin(["met_directory", "met_source"])]
+    return list(zip(found["check"], found["message"], strict=True))
+
+
+def test_check_finds_a_met_it_cannot_read(checkout, tmp_path):
+    """A folder with no GRIB file is a finding of FLEXPART's met."""
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    project = runtraj.Project.init(
+        tmp_path / "proj",
+        [RELEASE],
+        mets={"era5": {"directory": str(empty)}},
+        models={"flexpart": {"n_hours": -24, "directory": str(checkout)}},
+        variants={"era5": {}},
+    )
+
+    [(check, message)] = _met_findings(project)
+
+    assert check == "met_directory"
+    assert "No GRIB files match" in message
+
+
+def test_check_finds_a_gfs_met(checkout, gfs, tmp_path):
+    project = runtraj.Project.init(
+        tmp_path / "proj",
+        [RELEASE],
+        mets={"gfs": {"directory": str(gfs)}},
+        models={"flexpart": {"n_hours": -24, "directory": str(checkout)}},
+        variants={"gfs": {}},
+    )
+
+    [(check, message)] = _met_findings(project)
+
+    assert check == "met_source"
+    assert "GFS" in message
+
+
+def test_check_finds_nothing_for_a_readable_met(checkout, era5, tmp_path):
+    project = runtraj.Project.init(
+        tmp_path / "proj",
+        [RELEASE],
+        mets={"era5": {"directory": str(era5)}},
+        models={"flexpart": {"n_hours": -24, "directory": str(checkout)}},
+        variants={"era5": {}},
+    )
+
+    assert _met_findings(project) == []
 
 
 def test_version_from_a_version_file(checkout):
@@ -474,6 +548,27 @@ def test_run_trajectories_returns_flexpart_s_particles(checkout, era5, tmp_path)
     assert {"mixed_layer_height", "density", "pressure", "terrain_height"} <= set(
         particles.columns
     )
+
+
+def test_data_files_are_hashed_so_a_changed_table_is_a_new_settings_folder(checkout):
+    model = FlexpartModel()
+    before = model.data_files(config(checkout))
+    (checkout / "options" / "sfcdata.t").write_text("rougher\n")
+    after = model.data_files(config(checkout))
+
+    assert set(before) == {
+        "IGBP_int1.dat",
+        "sfcdata.t",
+        "sfcdepo.t",
+        "SPECIES_AIRTRACER",
+    }
+    assert {name for name in before if before[name] != after[name]} == {"sfcdata.t"}
+
+
+def test_a_checkout_without_a_data_file_is_not_found(checkout):
+    (checkout / "options" / "sfcdepo.t").unlink()
+    with pytest.raises(ProgramNotFoundError, match="sfcdepo.t"):
+        FlexpartModel().data_files(config(checkout))
 
 
 def test_sha256_is_the_executable_s(checkout):

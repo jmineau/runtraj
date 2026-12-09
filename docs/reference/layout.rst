@@ -164,7 +164,8 @@ were made from:
    What the results were made with. In a particles folder, the transport
    model's parameters, ``met`` (the weather product and its crop), and
    ``model`` (the transport model and its build: the SHA-256 of
-   ``hycs_std``, and of each of HYSPLIT's data tables). An ensemble adds
+   ``hycs_std``, and of each of HYSPLIT's data tables; for FLEXPART, of its
+   executable, its land-use and surface tables and its species file). An ensemble adds
    ``ensemble: true``, and realization ``k`` ran with ``seed + k``. In a
    stage's folder, the stage's own settings: for a footprint, the
    footprint settings, with the grid.

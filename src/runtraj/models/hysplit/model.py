@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import contextlib
 import datetime as dt
-import functools
 import hashlib
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -15,18 +14,9 @@ import xarray as xr
 from runtraj.concentration import require_netcdf4
 from runtraj.exceptions import FailureReason, ProgramNotFoundError, SimulationError
 from runtraj.models import ModelRun, TransportModel
+from runtraj.models.base import CHECK_COLUMNS
 
-from .build import (
-    TRAJECTORY_FULL_HOURS,
-    _stamp,
-    data_tables,
-    find_program,
-    hysplit_version,
-    program_name,
-    setting_refusals,
-    version_at_least,
-    without_unfilled_dswf,
-)
+from .build import data_tables, hysplit_version, program_name, program_sha256
 from .cdump import read_cdump
 from .concentration_config import ConcentrationGrid
 from .config import PARTICLE_COLUMNS, HysplitConfig
@@ -40,24 +30,18 @@ from .particle import (
     read_internal_grid,
     read_particle_dat,
 )
-from .releases import check_releases, off_the_hour, release_rows
+from .releases import check_releases, release_rows
 from .tdump import read_tdump
+from .versions import (
+    off_the_hour_refusals,
+    setting_refusals,
+    without_unfilled_dswf,
+)
 
 if TYPE_CHECKING:
     from arlmet import Grid
 
     from runtraj.releases import Release
-
-
-@functools.lru_cache(maxsize=16)
-def _file_sha256(path: str, mtime_ns: int, size: int) -> str:
-    """Return the SHA-256 of the file at *path*, read once per file."""
-    return _sha256(Path(path))
-
-
-def _sha256(path: Path) -> str:
-    """Return the SHA-256 hex digest of a file."""
-    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 class HysplitModel(TransportModel[HysplitConfig]):
@@ -151,12 +135,10 @@ class HysplitModel(TransportModel[HysplitConfig]):
         ProgramNotFoundError
             If there is no such program.
         """
-        return _file_sha256(
-            *_stamp(find_program(program_name(config), config.directory))
-        )
+        return program_sha256(config.directory, program_name(config))
 
     def version(self, config: HysplitConfig) -> str | None:
-        """Return the version the program *config* runs prints when it starts (:func:`~runtraj.models.hysplit.model.hysplit_version`)."""
+        """Return the version the program *config* runs prints when it starts (:func:`~runtraj.models.hysplit.build.hysplit_version`)."""
         return hysplit_version(config.directory, program_name(config))
 
     def data_files(self, config: HysplitConfig) -> dict[str, str]:
@@ -190,18 +172,16 @@ class HysplitModel(TransportModel[HysplitConfig]):
 
         Multipoint releases whose points share a location, which
         ``hycs_std`` joins into a line source; in the trajectory mode,
-        column releases, since ``hyts_std`` has no line source, and, when
-        ``hyts_std`` is older than HYSPLIT 5.4.0, releases whose time is not
-        on the hour, whose run would come up short; and in a
+        column releases, since ``hyts_std`` has no line source, and releases
+        whose time is not on the hour before HYSPLIT 5.4.0; and in a
         concentration run with ``ichem: 1``, column releases too, which
         are one source at two locations. See
         :func:`runtraj.models.hysplit.releases.check_releases`.
 
         A setting the program would ignore or change without a word is
         one row with no release (``setting_refused``), which refuses every
-        release: ``krand`` 10 to 13 before HYSPLIT 5.1.0, a ``varsiwant`` that
-        asks for ``dswf`` before 5.2.0, and the wind error in the
-        concentration mode from 5.3.0 (``setting_refusals``).
+        release (``setting_refusals``). Which, and from which version:
+        :ref:`hysplit-versions`.
         """
         trajectory = config.mode == "trajectory"
         refused = check_releases(
@@ -214,10 +194,8 @@ class HysplitModel(TransportModel[HysplitConfig]):
         # says so.
         try:
             if trajectory:
-                off = off_the_hour(releases)
-                if not off.empty and not version_at_least(
-                    self.version(config), TRAJECTORY_FULL_HOURS
-                ):
+                off = off_the_hour_refusals(releases, lambda: self.version(config))
+                if not off.empty:
                     refused = pd.concat([refused, off], ignore_index=True)
             else:
                 if messages := setting_refusals(config, lambda: self.version(config)):
@@ -228,7 +206,7 @@ class HysplitModel(TransportModel[HysplitConfig]):
                             "release": pd.NA,
                             "message": messages,
                         },
-                        columns=["check", "release", "message"],
+                        columns=list(CHECK_COLUMNS),
                     )
                     refused = pd.concat([refused, both], ignore_index=True)
         except ProgramNotFoundError:
@@ -292,15 +270,15 @@ class HysplitModel(TransportModel[HysplitConfig]):
         MeteorologyError
             Before HYSPLIT runs, when a met file the run needs is missing or
             damaged, or the files do not hold every time the run covers
-            (:meth:`Met.check`).
+            (:meth:`Met.check_files`).
         """
         assert workdir is not None, "runtraj gives HYSPLIT a workdir (needs_workdir)"
         if config.mode == "concentration":
             require_netcdf4()  # before the run, which could not be stored
-        files = Met("met", met)
+        files = Met(met)
         source = files.files_for(window)
         readable = files.readable(source)
-        files.check(readable, window)
+        files.check_files(readable, window)
         if config.mode == "particle":  # the default list, before 5.2.0
             config = without_unfilled_dswf(config, lambda: self.version(config))
         _write_inputs(workdir, release, config, readable)
@@ -473,4 +451,4 @@ def _met_grid(path: Path) -> Grid:
         return met.grid
 
 
-__all__ = ["HysplitModel", "hysplit_version"]
+__all__ = ["HysplitModel"]

@@ -25,12 +25,12 @@ from typing import TYPE_CHECKING, Any
 
 from runtraj.releases import ColumnRelease, MultiPointRelease, PointRelease
 
-from .met import nxshift
+from .met import FlexpartMetConfig, nxshift
 
 if TYPE_CHECKING:
     from runtraj.releases import Release
 
-    from .config import FlexpartConfig, FlexpartMetConfig
+    from .config import FlexpartConfig
 
 #: The data files FLEXPART reads from ``options/`` on every run, linked from the checkout.
 DATA_FILES = ("IGBP_int1.dat", "sfcdata.t", "sfcdepo.t")

@@ -63,9 +63,9 @@ def test_a_models_block_name_is_plain_as_a_variants_is(tmp_path):
 
 def test_a_met_no_variant_uses_is_still_checked(tmp_path):
     """With one model, that model's met config checks every met, used or not."""
-    mets = {**_met_config(tmp_path), "spare": {"subgrid_enable": "maybe"}}
+    mets = {**_met_config(tmp_path), "spare": {"subgrid_bounds": "maybe"}}
     with pytest.raises(
-        ValueError, match=r"Met 'spare' \(hysplit\): [\s\S]*subgrid_enable"
+        ValueError, match=r"Met 'spare' \(hysplit\): [\s\S]*subgrid_bounds"
     ):
         ProjectConfig(
             mets=mets, models={"hysplit": {"n_hours": -24}}, variants={"hrrr": {}}

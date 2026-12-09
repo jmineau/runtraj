@@ -15,13 +15,13 @@ A model says which type a config makes with an optional
 ``result(config)`` (:class:`runtraj.models.TransportModel`), and makes
 particles when it does not say. The type names the tree of the output
 directory its files are kept in (``particles/``, ``concentration/``, ``trajectories/``),
-beside the trees of the stages. A stage reads particles, so a variant that
-makes another type has no stages.
+beside the trees of the stages. A stage reads one type (``Stage.result``,
+particles when it does not say); a variant of another type refuses it.
 """
 
 from __future__ import annotations
 
-from collections.abc import Callable, Mapping
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -44,8 +44,6 @@ from runtraj.trajectories import (
 
 if TYPE_CHECKING:
     from upath import UPath
-
-    from runtraj.releases import Release
 
 
 def _check_particle_table(result: Any) -> None:
@@ -142,25 +140,9 @@ def model_result(model: Any, config: Any) -> str:
     return result_type(model.result(config)).name
 
 
-def write_result(
-    name: str,
-    path: str | Path | UPath,
-    result: Any,
-    release: Release,
-    settings: Mapping[str, Any],
-    met_files: list[Path],
-    metadata: dict[bytes, bytes] | None = None,
-) -> Path | UPath:
-    """Write *result*, of the type called *name*, as that type writes a release's file."""
-    return result_type(name).write(
-        path, result, release, settings, met_files, metadata=metadata
-    )
-
-
 __all__ = [
     "RESULT_TYPES",
     "ResultType",
     "model_result",
     "result_type",
-    "write_result",
 ]

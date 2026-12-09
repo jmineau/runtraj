@@ -17,12 +17,13 @@ import pandas as pd
 from runtraj._process import read_log, run_program
 from runtraj.exceptions import FailureReason, ProgramNotFoundError, SimulationError
 from runtraj.models import ModelRun, TransportModel
+from runtraj.models.base import CHECK_COLUMNS
 from runtraj.particles.table import column_release_rows
 from runtraj.releases import ColumnRelease, MultiPointRelease
 
-from .config import FlexpartConfig, FlexpartMetConfig, flexpart_version
-from .inputs import split, write_inputs
-from .met import catalog, files_for
+from .config import FlexpartConfig, flexpart_version
+from .inputs import DATA_FILES, SPECIES_FILE, split, write_inputs
+from .met import FlexpartMetConfig, catalog, files_for
 from .output import PARTICLE_COLUMNS, read_partoutput
 
 if TYPE_CHECKING:
@@ -84,9 +85,8 @@ class FlexpartModel(TransportModel[FlexpartConfig]):
         Raises
         ------
         ProgramNotFoundError
-            If the checkout has no such executable.
-        ValueError
-            If ``config.directory`` is not set.
+            If ``config.directory`` is not set, or the checkout has no such
+            executable.
         """
         path = config.executable
         if not path.is_file():
@@ -96,12 +96,46 @@ class FlexpartModel(TransportModel[FlexpartConfig]):
             )
         return hashlib.sha256(path.read_bytes()).hexdigest()
 
+    def data_files(self, config: FlexpartConfig) -> dict[str, str]:
+        """
+        Return the SHA-256 of each data file a run reads from the checkout's ``options/``, by name.
+
+        The land-use and surface tables, and the species file: the particles
+        change with them, so a changed file makes a new settings folder.
+
+        Raises
+        ------
+        ProgramNotFoundError
+            If the checkout lacks one of them, or ``config.directory`` is not set.
+        """
+        options = config.checkout / "options"
+        paths = {name: options / name for name in DATA_FILES}
+        paths[SPECIES_FILE] = options / "SPECIES" / SPECIES_FILE
+        for path in paths.values():
+            if not path.is_file():
+                raise ProgramNotFoundError(f"The FLEXPART checkout has no {path}.")
+        return {
+            name: hashlib.sha256(path.read_bytes()).hexdigest()
+            for name, path in paths.items()
+        }
+
     def version(self, config: FlexpartConfig) -> str | None:
         """Return the version of the checkout in ``config.directory``, recorded but not hashed; ``None`` when it has none."""
         try:
             return flexpart_version(config.checkout)
         except FileNotFoundError:
             return None
+
+    def result_files(self, config: FlexpartConfig) -> tuple[str, ...]:
+        """
+        Return the folder of a run's particle output, left out of a failed run's kept workdir.
+
+        Examples
+        --------
+        >>> FlexpartModel().result_files(FlexpartConfig(n_hours=-24))
+        ('output',)
+        """
+        return ("output",)
 
     def check_releases(
         self, releases: pd.DataFrame, config: FlexpartConfig
@@ -129,7 +163,7 @@ class FlexpartModel(TransportModel[FlexpartConfig]):
                     for n in bad
                 ],
             },
-            columns=["check", "release", "message"],
+            columns=list(CHECK_COLUMNS),
         )
 
     def release_rows(

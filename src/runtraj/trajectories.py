@@ -55,7 +55,7 @@ TRAJECTORIES_SUFFIX = ".parquet"
 #: adds a column for each value it writes along the trajectory.
 TRAJECTORY_SCHEMA: dict[str, str] = {
     "trajectory": "The trajectory's number in its release, from 1.",
-    "time": "Time of the row, in UTC.",
+    "time": "Time of the row, in UTC, without a time zone.",
     "age": "Seconds since the release, negative in a backward run.",
     "lon": "Longitude, in degrees east.",
     "lat": "Latitude, in degrees north.",
