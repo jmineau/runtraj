@@ -38,15 +38,21 @@ def _run_in_worker(workdir: str) -> None:
 
 def test_stopping_the_pool_ends_the_transport_model_its_worker_started(tmp_path):
     """On Windows a stopped worker's HYSPLIT used to run on: terminate ends the worker alone."""
-    _write_stand_in(tmp_path)
-    executor = ProcessPoolExecutor(1, mp_context=multiprocessing.get_context("spawn"))
-    executor.submit(_run_in_worker, str(tmp_path))
-    _wait_for_start(tmp_path)
+    for workdir in _attempts(tmp_path):
+        _write_stand_in(workdir)
+        executor = ProcessPoolExecutor(
+            1, mp_context=multiprocessing.get_context("spawn")
+        )
+        executor.submit(_run_in_worker, str(workdir))
+        _wait_for_start(workdir)
 
-    pool._stop_workers(executor)
-    time.sleep(3)  # longer than the stand-in waits
+        pool._stop_workers(executor)
+        if _stopped_too_late(workdir):
+            continue
+        time.sleep(3)  # longer than the stand-in waits
 
-    assert not (tmp_path / "finished").exists()
+        assert not (workdir / "finished").exists()
+        break
 
 
 def _stopped_as_it_starts(workdir: str) -> None:
@@ -84,24 +90,43 @@ def _wait_for_start(workdir: Path) -> None:
         time.sleep(0.1)
 
 
+def _attempts(tmp_path: Path):
+    """Yield a new workdir up to five times: a test takes the next one when its stop came too late to tell."""
+    for attempt in range(5):
+        workdir = tmp_path / str(attempt)
+        workdir.mkdir()
+        yield workdir
+    pytest.fail("five times the stop came over 1 s after the stand-in started")
+
+
+def _stopped_too_late(workdir: Path) -> bool:
+    """Return whether the stop came over 1 s after the stand-in started: a stalled runner lets it finish first."""
+    return time.time() - (workdir / "started").stat().st_mtime > 1
+
+
 def _run_stand_in(workdir: str) -> None:
     run_hycs_std(Path(workdir))
 
 
 def test_a_worker_killed_outright_ends_the_transport_model_it_started(tmp_path):
     """A worker the out-of-memory killer ends runs no finally block; its HYSPLIT used to run on."""
-    _write_stand_in(tmp_path)
-    process = multiprocessing.get_context("spawn").Process(
-        target=_run_stand_in, args=(str(tmp_path),)
-    )
-    process.start()
-    _wait_for_start(tmp_path)
+    for workdir in _attempts(tmp_path):
+        _write_stand_in(workdir)
+        process = multiprocessing.get_context("spawn").Process(
+            target=_run_stand_in, args=(str(workdir),)
+        )
+        process.start()
+        _wait_for_start(workdir)
 
-    process.kill()  # SIGKILL; TerminateProcess on Windows
-    process.join()
-    time.sleep(3)  # longer than the stand-in waits
+        process.kill()  # SIGKILL; TerminateProcess on Windows
+        late = _stopped_too_late(workdir)
+        process.join()
+        if late:
+            continue
+        time.sleep(3)  # longer than the stand-in waits
 
-    assert not (tmp_path / "finished").exists()
+        assert not (workdir / "finished").exists()
+        break
 
 
 def test_a_finished_run_leaves_no_process_behind(tmp_path, monkeypatch):
