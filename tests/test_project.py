@@ -26,6 +26,7 @@ from .fixtures.factories import (
 )
 from .fixtures.output import fake_particles
 from .fixtures.platform import not_on_windows
+from .fixtures.stages import chain
 
 matplotlib.use("Agg")
 
@@ -658,6 +659,98 @@ def test_status_without_hycs_std_leaves_a_folder_another_variant_made(
     assert list(status.folders()["variant"]) == [""]
 
 
+def test_status_opens_no_result_file_and_builds_no_release(tmp_path, monkeypatch):
+    """On a large project, opening a file or building a release per row took minutes."""
+    import pyarrow.parquet as pq
+
+    import runtraj.project
+
+    a, b = _release(12), _release(13)
+    project = _project(tmp_path, [a, b])
+    _write_particles(project, a)
+    sims = project.simulations
+
+    def refuse(*args, **kwargs):
+        raise AssertionError("status() read what it should only list")
+
+    for name in ("read_schema", "read_metadata", "read_table", "ParquetFile"):
+        monkeypatch.setattr(pq, name, refuse)
+    monkeypatch.setattr(runtraj.project, "releases_from_rows", refuse)
+
+    assert project.status(sims)["state"].tolist() == ["complete", "pending"]
+
+
+def _write_stage_files(project: Project, release, variant, *stages, text="1") -> None:
+    """Write *stages*' files of one simulation, as the stages do."""
+    sim = project.simulation(release.id, variant)
+    for stage in stages:
+        path = project.output.make_path(stage, sim.variant, release.id)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text)
+
+
+def test_status_and_incomplete_in_every_state(tmp_path):
+    """Each simulation's results and state, from the folder listings, for variants that share particles and variants that make none of a stage."""
+    a, b, c, d, e = releases = [_release(hour) for hour in range(10, 15)]
+    project = _project(
+        tmp_path,
+        releases,
+        stages=chain(),
+        variants={
+            "hrrr": {},
+            "tripled": {"stages": {"count": {"scale": 3}}},  # shares hrrr's particles
+            "bare": {"ziscale": 0.8, "stages": {"count": None, "double": None}},
+        },
+    )
+    _write_particles(project, a)  # particles, no stage files
+    _write_particles(project, b)
+    _write_stage_files(project, b, "hrrr", "count", "double")
+    _write_particles(project, c)
+    _write_stage_files(project, c, "hrrr", "count", "double", text="")  # empty counts
+    _write_stage_files(project, c, "tripled", "count", "double")
+    _write_particles(project, c, "bare")
+    _write_particles(project, e, "bare")
+
+    status = project.status()
+
+    mark = {True: "T", False: "F"}
+    got = {
+        (t.hour, v): (state, "".join(mark.get(x, "-") for x in (p, n, m)))
+        for t, v, state, p, n, m in zip(
+            status["time"],
+            status["variant"],
+            status["state"],
+            status["particles"],
+            status["count"],
+            status["double"],
+            strict=True,
+        )
+    }
+    pending, complete = "pending", "complete"
+    # By release hour: 10 is a, 11 b, ..., 14 e.
+    assert got == {
+        (10, "hrrr"): (pending, "TFF"),
+        (10, "tripled"): (pending, "TFF"),
+        (10, "bare"): (pending, "F--"),
+        (11, "hrrr"): (complete, "TTT"),
+        (11, "tripled"): (pending, "TFF"),
+        (11, "bare"): (pending, "F--"),
+        (12, "hrrr"): (complete, "TTT"),
+        (12, "tripled"): (complete, "TTT"),
+        (12, "bare"): (complete, "T--"),
+        (13, "hrrr"): (pending, "FFF"),
+        (13, "tripled"): (pending, "FFF"),
+        (13, "bare"): (pending, "F--"),
+        (14, "hrrr"): (pending, "FFF"),
+        (14, "tripled"): (pending, "FFF"),
+        (14, "bare"): (complete, "T--"),
+    }
+    assert len(project.incomplete()) == int((status["state"] != "complete").sum())
+    sims = project.simulations
+    tripled = project.incomplete(sims[sims["variant"] == "tripled"])
+    assert [t.hour for t in tripled["time"]] == [10, 11, 13, 14]
+
+
 # ---------------------------------------------------------------------------
 # Loading results
 # ---------------------------------------------------------------------------
@@ -707,6 +800,60 @@ def test_particles_leave_out_simulations_without_them(tmp_path, transport_runs):
     particles = project.particles()
 
     assert set(particles["release"]) == {_release(12).id}
+
+
+def test_particles_come_in_the_order_of_the_selection(tmp_path):
+    """Python hashes strings differently in each process; the rows must not follow it."""
+    releases = [_release(hour) for hour in range(8, 20)]
+    project = _project(tmp_path, releases)
+    for release in releases:
+        _write_particles(project, release)
+    sims = project.simulations
+
+    for selected in (sims, sims.iloc[::-1], sims.iloc[[5, 2, 9, 0, 11, 7]]):
+        got = project.particles(selected, ["particle"])
+        assert list(dict.fromkeys(got["release"])) == list(selected["release"])
+
+
+def test_particles_name_their_variant_and_realization(tmp_path):
+    release = _release(12)
+    project = _project(
+        tmp_path,
+        [release],
+        variants={"single": {}, "ens": {"realizations": 2, "krand": 4}},
+    )
+    _write_particles(project, release, "single")
+    for k in (1, 0):  # written out of order
+        _write_particles(project, release, "ens", k)
+
+    got = project.particles(columns=["particle"])
+
+    n = len(project.simulation(release.id, "single").particles)
+    assert got["realization"].dtype == "Int64"
+    assert got["variant"].tolist() == ["single"] * n + ["ens"] * 2 * n
+    assert got["realization"].isna().tolist() == [True] * n + [False] * 2 * n
+    assert got["realization"].tolist()[n:] == [0] * n + [1] * n
+
+
+def test_particles_read_only_the_columns_asked_for_and_refuse_another(tmp_path):
+    release = _release(12)
+    project = _project(tmp_path, [release])
+    _write_particles(project, release)
+    every = project.particles()
+
+    some = project.particles(columns=["lon", "lat", "flux_sensitivity"])
+
+    assert list(some.columns) == [
+        "release",
+        "variant",
+        "realization",
+        "lon",
+        "lat",
+        "flux_sensitivity",
+    ]
+    pd.testing.assert_frame_equal(some, every[list(some.columns)])
+    with pytest.raises(ValueError, match="No column 'height'"):
+        project.particles(columns=["height"])
 
 
 def test_variants_that_share_a_run_each_get_its_particles(tmp_path, transport_runs):
