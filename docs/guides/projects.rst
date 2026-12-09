@@ -85,11 +85,11 @@ and install the model yourself. runtraj supports two:
      - `HYSPLIT <https://www.ready.noaa.gov/HYSPLIT.php>`_, NOAA's
        Lagrangian model, on ARL met files. Its ``mode`` also makes
        concentration grids or single trajectories.
-     - :doc:`../reference/hysplit`
+     - :ref:`config-hysplit`
    * - ``flexpart``
      - `FLEXPART 11 <https://www.flexpart.eu>`_, the University of
        Vienna's open-source Lagrangian model, on ERA5 GRIB files.
-     - :doc:`../reference/flexpart`
+     - :ref:`config-flexpart`
 
 A model from another package gets a block of any name with ``class:`` and
 the import path of its class, such as ``class: mypkg.models.MyModel``
