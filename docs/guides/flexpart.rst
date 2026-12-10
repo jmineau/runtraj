@@ -71,9 +71,11 @@ median 8 m in a 1000 m mixed layer. GFS comes back once FLEXPART reads GFS's own
 other GRIB, such as ECMWF's operational analysis (class ``od``), is refused
 too, naming what its first file says it is.
 
-``runtraj check`` and ``runtraj fetch`` do nothing for a FLEXPART met yet.
-A run still stops before FLEXPART starts when the files do not cover it or
-one in between is missing.
+``runtraj fetch`` downloads nothing for a FLEXPART met: retrieve the files
+with flex_extract. ``runtraj check`` lists a folder with no GRIB file, files
+that are not ERA5, and each release whose run the files do not cover or that
+has one missing in between (:doc:`checking`); a run stops on the same before
+FLEXPART starts.
 
 Threads
 -------
