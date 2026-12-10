@@ -29,7 +29,7 @@ STACKED = MultiPointRelease(
     time=dt.datetime(2021, 7, 15, 2, 0),
     longitudes=[-112.0, -112.0, -111.5],
     latitudes=[40.5, 40.5, 41.0],
-    altitudes=[10.0, 500.0, 100.0],
+    heights=[10.0, 500.0, 100.0],
 )
 EVERY_VALUE = {
     "mode": "trajectory",
@@ -57,7 +57,7 @@ def test_a_project_runs_a_trajectory_variant_beside_a_particles_one(tmp_path, me
         time=dt.datetime(2021, 7, 15, 2, 0),
         longitude=-112.0,
         latitude=40.5,
-        altitude=10.0,
+        height=10.0,
     )
     project = Project.init(
         tmp_path / "project",
@@ -115,7 +115,7 @@ def test_a_backward_trajectory_goes_back_in_time(tmp_path, met_dir):
         time=dt.datetime(2021, 7, 15, 10, 30),
         longitude=-112.0,
         latitude=40.5,
-        altitude=10.0,
+        height=10.0,
     )
     # One release without a project, as the guide runs it.
     table = runtraj.run_trajectories(
@@ -139,7 +139,7 @@ def test_an_off_hour_release_is_refused_before_hyts_std_5_4_0(tmp_path, met_dir)
         time=dt.datetime(2021, 7, 15, 10, 30),
         longitude=-112.0,
         latitude=40.5,
-        altitude=10.0,
+        height=10.0,
     )
     with pytest.raises(SimulationError, match="Release on the hour") as raised:
         run_model("hysplit", release, config, reference_met(met_dir))
@@ -152,7 +152,7 @@ def test_a_location_outside_the_mets_domain_fails_the_run(tmp_path, met_dir):
         time=dt.datetime(2021, 7, 15, 2, 0),
         longitudes=[-112.0, -112.0],
         latitudes=[40.5, 45.0],
-        altitudes=[10.0, 10.0],
+        heights=[10.0, 10.0],
     )
     config = HysplitConfig(n_hours=3, mode="trajectory")
     with pytest.raises(SimulationError) as raised:
@@ -168,7 +168,7 @@ def test_met_that_runs_out_fails_a_trajectory_run(tmp_path, met_dir):
         time=dt.datetime(2021, 7, 15, 9, 0),
         longitude=-112.0,
         latitude=40.5,
-        altitude=10.0,
+        height=10.0,
     )
     config = HysplitConfig(n_hours=6, mode="trajectory")
     with pytest.raises(SimulationError):

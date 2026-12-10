@@ -63,7 +63,7 @@ def test_hysplit_multipoint_release_points_follow_control_order(tmp_path, met_di
         time=dt.datetime(2021, 1, 15, 6, 0),
         longitudes=[-112.0, -111.8, -111.6],
         latitudes=[40.5, 40.5, 40.5],
-        altitudes=[100.0, 500.0, 900.0],
+        heights=[100.0, 500.0, 900.0],
     )
     params = HysplitConfig(
         n_hours=-1,
@@ -99,7 +99,7 @@ def test_hysplit_multipoint_release_points_follow_control_order(tmp_path, met_di
         release_rows.iloc[start : start + 4]["zagl"].to_numpy(dtype=float)
         for start in (0, 4, 8)
     ]
-    expected_heights = list(release.altitudes)
+    expected_heights = list(release.heights)
     for block, expected in zip(grouped_heights, expected_heights, strict=False):
         assert abs(float(block.mean()) - expected) < 100.0
 
@@ -113,7 +113,7 @@ def test_hysplit_multipoint_release_points_follow_control_order_nondivisible(
         time=dt.datetime(2021, 1, 15, 6, 0),
         longitudes=[-112.0, -111.8, -111.6],
         latitudes=[40.5, 40.5, 40.5],
-        altitudes=[100.0, 500.0, 900.0],
+        heights=[100.0, 500.0, 900.0],
     )
     params = HysplitConfig(
         n_hours=-1,
@@ -201,13 +201,13 @@ def test_close_spaced_slant_release_heights_are_recovered(tmp_path, met_dir):
     height recovers it to within the vertical drift.
     """
     n_levels = 10
-    altitudes = np.linspace(300.0, 3000.0, n_levels)
+    heights = np.linspace(300.0, 3000.0, n_levels)
     metres_per_deg_lon = 111_320.0 * np.cos(np.radians(40.766))
     release = MultiPointRelease(
         time=dt.datetime(2021, 1, 15, 6, 0),
         longitudes=-111.8479 + np.arange(n_levels) * 173.0 / metres_per_deg_lon,
         latitudes=np.full(n_levels, 40.766),
-        altitudes=altitudes,
+        heights=heights,
     )
     params = HysplitConfig(n_hours=-1, numpar=200)
     met = Met(make_met_config(met_dir))
@@ -217,10 +217,10 @@ def test_close_spaced_slant_release_heights_are_recovered(tmp_path, met_dir):
     data = finished(particles, release)
 
     release = _release_time_rows(data).drop_duplicates("particle")
-    # Each group's actual height should sit at the altitude it was assigned.
+    # Each group's actual height should sit at the height it was assigned.
     errors = release.groupby("release_height")["zagl"].mean() - sorted(
         set(release["release_height"])
     )
     assert float(np.sqrt((errors**2).mean())) < 60.0
     # and every level received particles
-    assert set(release["release_height"]) == set(altitudes.tolist())
+    assert set(release["release_height"]) == set(heights.tolist())

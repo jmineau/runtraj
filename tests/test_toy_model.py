@@ -40,7 +40,7 @@ def _release(hour: int = 12) -> PointRelease:
         time=NOON + dt.timedelta(hours=hour - 12),
         longitude=-111.85,
         latitude=40.77,
-        altitude=5.0,
+        height=5.0,
     )
 
 
@@ -239,7 +239,7 @@ def test_a_toy_multipoint_release_may_repeat_a_location():
         time=NOON,
         longitudes=[-111.85, -111.85, -111.80],
         latitudes=[40.77, 40.77, 40.80],
-        altitudes=[5.0, 50.0, 20.0],
+        heights=[5.0, 50.0, 20.0],
     )
     particles = runtraj.run_trajectories(
         release, {}, model=TOY, n_hours=-1, n_particles=6
@@ -281,7 +281,7 @@ def test_check_lists_a_release_only_for_the_model_that_refuses_it(tmp_path):
         time=NOON,
         longitudes=[-111.85, -111.85, -111.80],
         latitudes=[40.77, 40.77, 40.80],
-        altitudes=[5.0, 50.0, 20.0],
+        heights=[5.0, 50.0, 20.0],
     )
     toy = _project(tmp_path / "toy", [release])
     assert toy.check().empty
@@ -312,8 +312,8 @@ def test_check_reads_the_columns_each_transport_model_writes(tmp_path):
         time=NOON,
         longitudes=[-111.85, -111.8508],
         latitudes=[40.77, 40.77],
-        altitudes=[5.0, 10.0],
-        altitude_ref="msl",
+        heights=[5.0, 10.0],
+        height_ref="msl",
     )
     project = _project(
         tmp_path,

@@ -182,7 +182,7 @@ class AveragingKernel(BaseModel):
 
     ``levels`` are release heights in meters by default, in the release's
     vertical reference: above ground, or above sea level for a release with
-    ``altitude_ref: msl``. Set
+    ``height_ref: msl``. Set
     ``coordinate: pressure`` for a kernel on pressure levels in hPa. Fold any
     instrument-specific factor, such as TCCON's wet-air scaling, into the
     values. The kernel weight is added as an ``ak_weight`` column.
@@ -193,7 +193,7 @@ class AveragingKernel(BaseModel):
     kind: Literal["averaging_kernel"] = "averaging_kernel"
     levels: list[float] | None = Field(
         default=None,
-        description="Levels of the kernel, in meters in the release's vertical reference (above ground, or above sea level for ``altitude_ref: msl``) or hPa (see ``coordinate``).",
+        description="Levels of the kernel, in meters in the release's vertical reference (above ground, or above sea level for ``height_ref: msl``) or hPa (see ``coordinate``).",
     )
     values: list[float] | None = Field(
         default=None, description="Normalized averaging-kernel value at each level."

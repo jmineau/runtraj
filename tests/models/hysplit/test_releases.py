@@ -33,7 +33,7 @@ def _multipoint(longitudes, latitudes) -> MultiPointRelease:
         time=TIME,
         longitudes=longitudes,
         latitudes=latitudes,
-        altitudes=[100.0 * (i + 1) for i in range(len(longitudes))],
+        heights=[100.0 * (i + 1) for i in range(len(longitudes))],
     )
 
 
@@ -58,7 +58,7 @@ def test_hysplit_refuses_a_multipoint_release_whose_points_share_a_location(
 
 def test_hysplit_runs_points_at_their_own_locations():
     release = _multipoint([-111.85, -111.86, -111.87], [40.77, 40.78, 40.79])
-    point = PointRelease(time=TIME, longitude=-111.85, latitude=40.77, altitude=5)
+    point = PointRelease(time=TIME, longitude=-111.85, latitude=40.77, height=5)
     rows = releases_to_frame([release, point])
     rows["release"] = [*[release.id] * 3, point.id]
     rows["kind"] = [*["multipoint"] * 3, "point"]
@@ -69,7 +69,7 @@ def test_hysplit_runs_points_at_their_own_locations():
 def test_check_releases_names_each_refused_release_once():
     bad = _multipoint([-111.85, -111.86, -111.85], [40.77, 40.78, 40.77])
     good = _multipoint([-111.85, -111.86, -111.87], [40.77, 40.78, 40.79])
-    point = PointRelease(time=TIME, longitude=-111.85, latitude=40.77, altitude=5)
+    point = PointRelease(time=TIME, longitude=-111.85, latitude=40.77, height=5)
     rows = releases_to_frame([point, bad, good])
     rows["release"] = [point.id, *[bad.id] * 3, *[good.id] * 3]
     rows["kind"] = ["point", *["multipoint"] * 6]
@@ -159,12 +159,12 @@ def test_a_column_released_over_several_steps_starts_each_step_at_the_bottom():
 
 
 def test_far_apart_multipoint_particles_are_matched_by_position():
-    """Points 85 km apart with distinct altitudes: a particle's height must not pick its point."""
+    """Points 85 km apart with distinct heights: a particle's height must not pick its point."""
     release = MultiPointRelease(
         time=TIME,
         longitudes=[-111.0, -112.0],
         latitudes=[40.5, 40.5],
-        altitudes=[10.0, 20.0],
+        heights=[10.0, 20.0],
     )
     first = pd.DataFrame(
         {

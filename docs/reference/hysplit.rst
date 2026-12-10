@@ -130,7 +130,7 @@ latitude and height, like ``release.coords()``; the ``CONTROL`` file lists
 each latitude first, and the writer swaps them), with ``kmsl`` 0 for heights
 above ground and 1 above sea level, as ``SETUP.CFG``'s ``KMSL``.
 :class:`~runtraj.models.hysplit.HysplitModel` passes a release's time,
-release points (``release.coords()``) and ``altitude_ref``.
+release points (``release.coords()``) and ``height_ref``.
 :func:`~runtraj.models.hysplit.run_hycs_std` runs ``hycs_std`` in the
 folder, and :func:`~runtraj.models.hysplit.read_particle_dat` reads its
 particle file as a particle table, under the readable names of
@@ -161,7 +161,7 @@ the input files of a run. A project run then adds the release heights
        locations=release.coords(),
        config=config,
        met_files=met_files,
-       kmsl=1 if release.altitude_ref == "msl" else 0,
+       kmsl=1 if release.height_ref == "msl" else 0,
    )
    run_hycs_std(Path("run"))
    particles = read_particle_dat(Path("run") / PARTICLE_FILE, config.varsiwant)
@@ -335,7 +335,7 @@ trajectories. So a trajectory run's ``SETUP.CFG`` holds only:
      - Fixed at 1: heights above ground, ``zagl``. A config that sets
        ``kagl`` to another value is refused.
    * - ``KMSL``
-     - The release's ``altitude_ref``
+     - The release's ``height_ref``
    * - ``TOUT``
      - ``tout``, 60 unless set. Under an hour it must divide 60;
        ``hyts_std`` lowers any other value to one that does, so the

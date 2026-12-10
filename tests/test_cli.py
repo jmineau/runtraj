@@ -61,7 +61,7 @@ def _write_minimal_config(tmp_path):
     )
     cfg.to_yaml(tmp_path / "config.yaml")
     (tmp_path / "releases.csv").write_text(
-        "time,longitude,latitude,altitude\n2023-01-01 12:00:00,-111.85,40.77,5.0\n"
+        "time,longitude,latitude,height\n2023-01-01 12:00:00,-111.85,40.77,5.0\n"
     )
 
 
@@ -265,7 +265,7 @@ def test_status_of_a_directory_that_is_not_a_project_exits_2(tmp_path):
 def test_status_of_a_project_with_a_bad_release_row_exits_2(tmp_path):
     project = _project(tmp_path)
     project.releases_path.write_text(
-        "time,longitude,latitude,altitude\nnot a time,-111.85,40.77,5\n"
+        "time,longitude,latitude,height\nnot a time,-111.85,40.77,5\n"
     )
 
     result = _invoke("status", project=project)
@@ -1139,7 +1139,7 @@ def test_status_lists_no_jobs_on_another_backend(tmp_path, monkeypatch):
 # Kubernetes: schedule, and each hour's tick
 # ---------------------------------------------------------------------------
 
-TOWER = "longitude,latitude,altitude\n-112.0,40.5,10\n"
+TOWER = "longitude,latitude,height\n-112.0,40.5,10\n"
 
 
 def test_a_tick_adds_the_due_hours_on_the_bucket_and_runs_them_here(
@@ -1203,7 +1203,7 @@ def test_a_tick_refuses_a_now_later_than_the_clock(tmp_path, calls):
 def test_a_tick_names_the_line_of_a_site_it_refuses(tmp_path, calls):
     project = _project(tmp_path)
     (project.directory / "sites.csv").write_text(
-        "longitude,latitude,altitude\n-111.85,95,5\n"
+        "longitude,latitude,height\n-111.85,95,5\n"
     )
 
     result = _invoke("tick", project=project)

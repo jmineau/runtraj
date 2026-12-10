@@ -184,11 +184,15 @@ def stored_release(meta: Mapping[bytes, bytes], path: str | Path | UPath) -> Rel
     ------
     ValueError
         If the file was written before the receptor was renamed the release,
-        so it records a ``receptor`` and not ``runtraj:release``, or
+        so it records a ``receptor`` and not ``runtraj:release``, if it
+        records the release's ``altitude`` (now ``height``), or if it
         records neither.
     """
     if b"runtraj:release" in meta:
-        return Release.from_json(meta[b"runtraj:release"])
+        text = meta[b"runtraj:release"]
+        if b'"altitude' in text:
+            raise ValueError(OLD_HEIGHT.format(path=path))
+        return Release.from_json(text)
     if any(key.endswith(b":receptor") for key in meta):
         raise ValueError(OLD_FILE.format(what=f"The file {path}"))
     raise ValueError(f"{path} does not record its release.")
@@ -200,6 +204,14 @@ OLD_FILE = (
     "read. Delete it and run again to make it with the current names: its "
     "settings folder is the same, so the simulation counts as unfinished "
     "once the file is gone."
+)
+
+
+#: The message for a stored file whose release has an ``altitude`` where it now has a ``height``.
+OLD_HEIGHT = (
+    "The file {path} records its release with the names altitude and "
+    "altitude_ref, which are now height and height_ref, and is not read. "
+    "Rename them in the file's runtraj:release metadata."
 )
 
 
@@ -419,24 +431,24 @@ def _closest_points_m(longitudes: np.ndarray, latitudes: np.ndarray) -> float:
 def needs_height_to_match(
     longitudes: Iterable[float],
     latitudes: Iterable[float],
-    altitudes: Iterable[float],
+    heights: Iterable[float],
 ) -> bool:
     """
     Return whether a multipoint release's particles can be told from their points only by height.
 
     HYSPLIT's release rows match them by height when every point has its
-    own altitude and the run wrote no release (``t = 0``) rows
+    own height and the run wrote no release (``t = 0``) rows
     (:func:`runtraj.models.hysplit.releases.release_rows`); for a
     release above sea level that height is ``zagl + terrain_height``. Points that share
-    an altitude are matched by position, and so are points more than
+    a height are matched by position, and so are points more than
     ``1000 m`` apart, which position tells apart reliably. This is the one
-    case left: every altitude differs and two points are closer than that.
+    case left: every height differs and two points are closer than that.
     A model that writes release rows needs no height at all; this function
     does not know the model.
     """
     lons = np.asarray(list(longitudes), dtype=float)
     lats = np.asarray(list(latitudes), dtype=float)
-    alts = np.asarray(list(altitudes), dtype=float)
+    alts = np.asarray(list(heights), dtype=float)
     return (
         len(alts) > 1
         and len(np.unique(alts)) == len(alts)
@@ -486,7 +498,7 @@ def add_release_heights(
     ``age = 0``, or, for a transport model that writes none, the row
     *release_rows* gives (the model's ``release_rows``,
     :class:`runtraj.models.TransportModel`). For a multipoint release
-    ``release_height`` is the altitude of the point the particle started
+    ``release_height`` is the height of the point the particle started
     at. For a column release it is the center of the particle's slab: the
     column is split into slabs of equal depth, one per release row, and the
     slab is what the particle stands for, not the random height inside it.
@@ -604,7 +616,7 @@ def _height(rows: pd.DataFrame, release: Release) -> np.ndarray | float:
     """Return the rows' heights in the release's vertical reference, ``nan`` when they cannot be known."""
     if "zagl" not in rows.columns:
         return np.nan
-    if release.altitude_ref == "agl":
+    if release.height_ref == "agl":
         return rows["zagl"].to_numpy(dtype=float)
     if "terrain_height" in rows.columns:
         return (rows["zagl"] + rows["terrain_height"]).to_numpy(dtype=float)
@@ -630,12 +642,12 @@ def _multipoint_heights(
     started: pd.DataFrame, release: MultiPointRelease
 ) -> np.ndarray:
     """
-    Return the altitude of the point each particle started at.
+    Return the height of the point each particle started at.
 
     A particle started at the point nearest its release row horizontally;
     among points at one location, at the one nearest its height.
     """
-    alts = np.asarray(release.altitudes, dtype=float)
+    alts = np.asarray(release.heights, dtype=float)
     xy = started[["lon", "lat"]].to_numpy(dtype=float)
     points = np.column_stack(
         (

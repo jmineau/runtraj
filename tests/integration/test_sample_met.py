@@ -64,9 +64,7 @@ def _run(
     z_top: float = 25000.0,
 ) -> tuple[pd.DataFrame, list]:
     """Run HYSPLIT from the WBB tower for 6 hours and return its particles and met files."""
-    release = PointRelease(
-        time=time, longitude=-111.8479, latitude=40.7660, altitude=5.0
-    )
+    release = PointRelease(time=time, longitude=-111.8479, latitude=40.7660, height=5.0)
     config = HysplitConfig(
         n_hours=-6,
         numpar=200,
@@ -184,7 +182,7 @@ def test_calc_pbl_height_finds_the_mixed_layer_hysplit_finds(
     met_dir, tmp_path, time, method, kmixd
 ):
     """HYSPLIT's ``mixed_layer_height`` is the height its ``kmixd`` finds, at least ``kmix0``."""
-    release = PointRelease(time=time, longitude=-112.0, latitude=40.5, altitude=5.0)
+    release = PointRelease(time=time, longitude=-112.0, latitude=40.5, height=5.0)
     config = HysplitConfig(
         n_hours=-6,
         numpar=200,

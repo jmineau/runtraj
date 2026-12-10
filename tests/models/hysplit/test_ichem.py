@@ -245,7 +245,7 @@ def test_a_column_release_is_no_two_sources():
         time=time,
         longitudes=[-111.848, -112.0],
         latitudes=[40.766, 40.5],
-        altitudes=[10.0, 10.0],
+        heights=[10.0, 10.0],
     )
     rows = _release_points([column, points])
     model = HysplitModel()
@@ -329,7 +329,7 @@ def test_a_matrix_is_a_concentration_result_and_is_stored(tmp_path):
         time=dt.datetime(2021, 7, 15, 1, 30),
         longitude=-111.848,
         latitude=40.766,
-        altitude=10.0,
+        height=10.0,
     )
     path = write_concentration(tmp_path / "r.nc", tree, release, {}, [])
     back = read_concentration(path)

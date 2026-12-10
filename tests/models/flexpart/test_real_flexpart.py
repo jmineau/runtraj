@@ -88,7 +88,7 @@ def every_particle_every_hour(particles):
 
 
 def test_point_release(flexpart_checkout, era5, tmp_path):
-    release = PointRelease(time=NOON, altitude=25, **SITE)
+    release = PointRelease(time=NOON, height=25, **SITE)
     project = Project.init(
         tmp_path / "proj",
         [release],
@@ -140,7 +140,7 @@ def test_multipoint_release(flexpart_checkout, era5):
     points = {
         "longitudes": [-111.848, -112.5, -111.0],
         "latitudes": [40.766, 41.5, 40.0],
-        "altitudes": [25.0, 500.0, 1000.0],
+        "heights": [25.0, 500.0, 1000.0],
     }
     release = MultiPointRelease(time=NIGHT, **points)
 
@@ -158,7 +158,7 @@ def test_multipoint_release(flexpart_checkout, era5):
 
 
 def test_one_thread_repeats_exactly(flexpart_checkout, era5):
-    release = PointRelease(time=NOON, altitude=25, **SITE)
+    release = PointRelease(time=NOON, height=25, **SITE)
 
     first = run(release, flexpart_checkout, era5, threads=1)
     again = run(release, flexpart_checkout, era5, threads=1)
@@ -167,7 +167,7 @@ def test_one_thread_repeats_exactly(flexpart_checkout, era5):
 
 
 def test_several_threads(flexpart_checkout, era5):
-    release = PointRelease(time=NOON, altitude=25, **SITE)
+    release = PointRelease(time=NOON, height=25, **SITE)
 
     one = run(release, flexpart_checkout, era5, threads=1)
     four = run(release, flexpart_checkout, era5, threads=4)
@@ -182,7 +182,7 @@ def test_several_threads(flexpart_checkout, era5):
 def test_eta_build(flexpart_checkout, era5):
     if not (flexpart_checkout / "src" / "FLEXPART_ETA").is_file():
         pytest.skip("The checkout has no src/FLEXPART_ETA (make eta=yes).")
-    release = PointRelease(time=NOON, altitude=25, **SITE)
+    release = PointRelease(time=NOON, height=25, **SITE)
 
     particles = run(release, flexpart_checkout, era5, eta=True)
 
@@ -216,7 +216,7 @@ def test_a_run_has_met_values_at_its_last_output_wherever_it_ends(
 
     def run_one(release_time, n_hours):
         return runtraj.run_trajectories(
-            PointRelease(time=release_time, altitude=25, **SITE),
+            PointRelease(time=release_time, height=25, **SITE),
             {"directory": str(folder)},
             model="flexpart",
             directory=str(flexpart_checkout),
@@ -263,7 +263,7 @@ def test_a_run_flexpart_stops_with_exit_status_0_fails(
     with changed.open("ab") as out:
         eccodes.codes_write(message, out)
     eccodes.codes_release(message)
-    release = PointRelease(time=NOON, altitude=25, **SITE)
+    release = PointRelease(time=NOON, height=25, **SITE)
 
     with pytest.raises(SimulationError, match="exit status 0") as caught:
         run(release, flexpart_checkout, met)

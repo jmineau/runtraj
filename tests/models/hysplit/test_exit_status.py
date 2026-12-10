@@ -23,7 +23,7 @@ pytestmark = not_on_windows("its stand-in HYSPLIT is a shell script")
 VARS = ["time", "indx", "long", "lati", "zagl", "foot"]
 N_HOURS = -24
 RELEASE = PointRelease(
-    time=dt.datetime(2023, 1, 1, 12, 0), longitude=-111.85, latitude=40.77, altitude=5.0
+    time=dt.datetime(2023, 1, 1, 12, 0), longitude=-111.85, latitude=40.77, height=5.0
 )
 
 

@@ -161,7 +161,7 @@ def test_the_settings_a_hysplit_build_would_ignore_are_found(tmp_path):
 def test_a_project_with_no_releases_is_listed_once(tmp_path):
     """An empty project ran nothing, with no warning."""
     project = _project(tmp_path, variants={"hrrr": {}, "hrrr-zi": {"ziscale": 0.8}})
-    project.releases_path.write_text("time,longitude,latitude,altitude\n")
+    project.releases_path.write_text("time,longitude,latitude,height\n")
     project = Project(project.directory)
 
     table = project.check()
@@ -518,14 +518,14 @@ def test_a_release_on_the_edge_of_the_grid_is_inside_it(tmp_path):
 NO_ZSFC = ["time", "indx", "long", "lati", "zagl"]
 
 
-def _multipoint(altitudes, altitude_ref="msl") -> MultiPointRelease:
-    """Two points 70 m apart, at *altitudes*."""
+def _multipoint(heights, height_ref="msl") -> MultiPointRelease:
+    """Two points 70 m apart, at *heights*."""
     return MultiPointRelease(
         time=NOON,
         longitudes=[-111.85, -111.8508],
         latitudes=[40.77, 40.77],
-        altitudes=altitudes,
-        altitude_ref=altitude_ref,
+        heights=heights,
+        height_ref=height_ref,
     )
 
 
@@ -558,10 +558,10 @@ def test_variants_without_zsfc_share_one_row(tmp_path):
     ("release", "varsiwant"),
     [
         (_multipoint([5.0, 10.0], "agl"), NO_ZSFC),  # heights above ground need no zsfc
-        (_multipoint([5.0, 5.0]), NO_ZSFC),  # points at one altitude match by position
+        (_multipoint([5.0, 5.0]), NO_ZSFC),  # points at one height match by position
         (_multipoint([5.0, 10.0]), [*NO_ZSFC, "zsfc"]),  # it is there
     ],
-    ids=["above-ground", "one-altitude", "zsfc-in-varsiwant"],
+    ids=["above-ground", "one-height", "zsfc-in-varsiwant"],
 )
 def test_no_zsfc_is_asked_for_where_it_is_not_needed(tmp_path, release, varsiwant):
     assert _zsfc_found(tmp_path, release, varsiwant).empty

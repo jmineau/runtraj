@@ -175,7 +175,7 @@ def release_rows(
     because that row's height is not exactly where the particle started
     (HYSPLIT scales it by the terrain a minute downwind of the source).
     A multipoint release's particles are matched to a point from their first
-    row: by height when every point has its own altitude and two points are
+    row: by height when every point has its own height and two points are
     too close for position to tell them apart (``needs_height_to_match``),
     since height drifts about 30 times less than horizontal position over
     the first step, and otherwise by position, with a warning when the
@@ -298,7 +298,7 @@ def _multipoint_rows(p: pd.DataFrame, release: MultiPointRelease) -> pd.DataFram
     )
     lons = np.asarray(release.longitudes, dtype=float)
     lats = np.asarray(release.latitudes, dtype=float)
-    alts = np.asarray(release.altitudes, dtype=float)
+    alts = np.asarray(release.heights, dtype=float)
     has_t0 = bool((first["_age"] == 0).all())
     height = _height(first, release)
 
@@ -319,7 +319,7 @@ def _multipoint_rows(p: pd.DataFrame, release: MultiPointRelease) -> pd.DataFram
             if spacing < _MIN_RELIABLE_SPACING_M:
                 warnings.warn(
                     f"MultiPointRelease release points are as close as "
-                    f"{spacing:.0f} m and cannot be separated by altitude, and this "
+                    f"{spacing:.0f} m and cannot be separated by height, and this "
                     "HYSPLIT build writes no t=0 row, so particles cannot be "
                     "reliably matched to their release points; 'release_height' may be wrong. "
                     "Use a HYSPLIT build that writes release-time rows "

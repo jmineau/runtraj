@@ -330,7 +330,7 @@ def _release():
     from runtraj.releases import PointRelease
 
     return PointRelease(
-        time="2023-01-01 12:00", longitude=-111.9, latitude=40.7, altitude=5.0
+        time="2023-01-01 12:00", longitude=-111.9, latitude=40.7, height=5.0
     )
 
 

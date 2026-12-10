@@ -28,7 +28,7 @@ COLUMNS = ["time", "indx", "long", "lati", "zagl"]
 
 #: Midday in Salt Lake City, when the shortwave flux is well above 0.
 MIDDAY = PointRelease(
-    time=dt.datetime(2021, 1, 14, 20), longitude=-112.0, latitude=40.5, altitude=5.0
+    time=dt.datetime(2021, 1, 14, 20), longitude=-112.0, latitude=40.5, height=5.0
 )
 
 
@@ -141,7 +141,7 @@ def test_the_wind_falls_to_zero_below_the_first_level(
         time=REFERENCE_TIME,
         longitudes=[-112.0, -111.99],
         latitudes=[40.5, 40.5],
-        altitudes=[1.0, 8.0],
+        heights=[1.0, 8.0],
     )
     config = HysplitConfig(n_hours=-1, numpar=1000, krand=2, seed=42, varsiwant=COLUMNS)
     particles = run_raw(tmp_path, release, config, met_dir)

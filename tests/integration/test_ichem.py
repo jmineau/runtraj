@@ -23,7 +23,7 @@ GRID = {"name": "local", "levels": [0, 100]}
 
 def _run(tmp_path, met_dir, release=None, **fields):
     release = release or PointRelease(
-        time=TIME, longitude=-112.0, latitude=40.5, altitude=10.0
+        time=TIME, longitude=-112.0, latitude=40.5, height=10.0
     )
     fields.setdefault("pollutants", [{"name": "TRCA"}])
     fields.setdefault("grids", [GRID])
@@ -39,7 +39,7 @@ def test_each_point_of_a_release_gets_its_own_grid(tmp_path, met_dir):
         time=TIME,
         longitudes=[-112.0, -111.8],
         latitudes=[40.5, 40.7],
-        altitudes=[10.0, 10.0],
+        heights=[10.0, 10.0],
     )
     ds, _ = _run(tmp_path, met_dir, release, ichem=1)
     assert ds["TRCA"].dims == ("source", *CONCENTRATION_DIMS)

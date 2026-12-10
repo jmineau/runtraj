@@ -119,11 +119,11 @@ each hour gets a release at each site once its met is out. List the sites in
 
 .. code-block:: text
 
-   name,longitude,latitude,altitude,altitude_ref
+   name,longitude,latitude,height,height_ref
    tower,-111.8476,40.7663,35,agl
    valley,-112.1155,40.5385,5,
 
-``longitude``, ``latitude`` and ``altitude`` are required; ``altitude_ref``
+``longitude``, ``latitude`` and ``height`` are required; ``height_ref``
 (``agl``, the default, or ``msl``) is optional, and other columns, such as a
 name, are ignored. A site that repeats an earlier line is used once, with a
 warning that names both lines; a header without the required columns is

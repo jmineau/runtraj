@@ -23,7 +23,7 @@ from runtraj.transforms._common import per_simulation, release_coordinate, weigh
 def particle_pwf(
     particles: pd.DataFrame,
     surface_pressure: float | None = None,
-    altitude_ref: Literal["agl", "msl"] = "agl",
+    height_ref: Literal["agl", "msl"] = "agl",
 ) -> tuple[pd.Series, pd.Series]:
     """
     Return each particle's release pressure and pressure weight.
@@ -61,8 +61,8 @@ def particle_pwf(
         gives the bottom slab more weight and the others less. Defaults to
         the fitted curve at the ground. It must not be below the pressure at
         the lowest release height.
-    altitude_ref : {"agl", "msl"}, default "agl"
-        Vertical reference of the release heights, ``release.altitude_ref``.
+    height_ref : {"agl", "msl"}, default "agl"
+        Vertical reference of the release heights, ``release.height_ref``.
         With ``"msl"`` the fit is made against ``zagl + terrain_height`` so that it can
         be evaluated at the release heights, and the ground closing the
         bottom slab is the terrain under the lowest release height.
@@ -95,10 +95,10 @@ def particle_pwf(
 
     # Particle heights in the release's own vertical reference, so the fit
     # can be evaluated at the release heights.
-    if altitude_ref == "msl":
+    if height_ref == "msl":
         if "terrain_height" not in particles.columns:
             raise ValueError(
-                "Pressure weighting for a release with altitude_ref='msl' "
+                "Pressure weighting for a release with height_ref='msl' "
                 "requires the 'terrain_height' particle variable; run the transport model "
                 "with it (HYSPLIT: add zsfc to varsiwant)."
             )
@@ -174,7 +174,7 @@ class PressureWeighting(BaseModel):
     weight evenly. Adds ``release_pressure`` (release pressure, hPa) and ``pressure_weight``
     columns. Requires ``pressure`` and ``zagl`` among the particle variables (both
     in HYSPLIT's default ``varsiwant``), and ``terrain_height`` for a release with
-    ``altitude_ref="msl"``.
+    ``height_ref="msl"``.
     """
 
     model_config = ConfigDict(frozen=True)
@@ -204,15 +204,15 @@ class PressureWeighting(BaseModel):
         """
         Return the particles with ``weight`` multiplied by the pressure weight.
 
-        The release heights are in the release's ``altitude_ref``, and
+        The release heights are in the release's ``height_ref``, and
         taken to be above ground without a release. A table of several
         simulations is weighted one simulation at a time.
         """
-        altitude_ref = release.altitude_ref if release is not None else "agl"
+        height_ref = release.height_ref if release is not None else "agl"
 
         def one(rows: pd.DataFrame) -> pd.DataFrame:
             release_pressure, pressure_weight = particle_pwf(
-                rows, self.surface_pressure, altitude_ref
+                rows, self.surface_pressure, height_ref
             )
             out = rows.copy()
             ids = out["particle"].to_numpy()

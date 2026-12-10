@@ -552,7 +552,7 @@ class TransportModel(ABC, Generic[C]):
         ----------
         releases : pandas.DataFrame
             One row per release point: ``release``, ``kind``, ``time``,
-            ``longitude``, ``latitude``, ``altitude``, ``altitude_ref``.
+            ``longitude``, ``latitude``, ``height``, ``height_ref``.
         config : TransportConfig
             The model's config, of its ``config_class``.
 

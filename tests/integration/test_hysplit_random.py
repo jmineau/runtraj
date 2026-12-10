@@ -22,9 +22,7 @@ from .conftest import REFERENCE_TIME, reference_met, run_raw, since
 
 pytestmark = [integration, pytest.mark.usefixtures("hysplit_build")]
 
-RELEASE = PointRelease(
-    time=REFERENCE_TIME, longitude=-112.0, latitude=40.5, altitude=5.0
-)
+RELEASE = PointRelease(time=REFERENCE_TIME, longitude=-112.0, latitude=40.5, height=5.0)
 
 #: A short particle run; ``seed`` 42 is written as ``SEED=-43``.
 PARTICLES = {"n_hours": -1, "numpar": 100, "krand": 2}

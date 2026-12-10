@@ -42,7 +42,7 @@ def hourly_project(tmp_path, n: int) -> Project:
             time=dt.datetime(2023, 1, 1, h),
             longitude=-111.85,
             latitude=40.77,
-            altitude=5.0,
+            height=5.0,
         )
         for h in range(n)
     ]

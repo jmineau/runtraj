@@ -43,7 +43,7 @@ def test_a_concentration_file_gives_its_release_back(tmp_path):
         time=dt.datetime(2024, 1, 1),
         longitudes=[-111.85, -111.86],
         latitudes=[40.77, 40.78],
-        altitudes=[5.0, 10.0],
+        heights=[5.0, 10.0],
     )
     path = write_concentration(tmp_path / "r.nc", _tree(), release, {}, [])
     back = read_concentration(path)

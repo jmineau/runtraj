@@ -157,7 +157,7 @@ def test_a_path_that_is_not_a_project_is_refused_when_opened(tmp_path):
     assert not (tmp_path / "my_projcet").exists()
     (tmp_path / "loose").mkdir()
     (tmp_path / "loose" / "releases.csv").write_text(
-        "time,longitude,latitude,altitude\n2023-01-01 12:00,-111.85,40.77,5\n"
+        "time,longitude,latitude,height\n2023-01-01 12:00,-111.85,40.77,5\n"
     )
     with pytest.raises(FileNotFoundError, match="No config.yaml"):
         Project(tmp_path / "loose")
@@ -336,7 +336,7 @@ def test_releases_are_built_only_when_asked_for(tmp_path, monkeypatch):
 def test_a_bad_releases_file_fails_when_the_project_is_read(tmp_path):
     project = _project(tmp_path)
     project.releases_path.write_text(
-        "time,longitude,latitude,altitude\n2023-01-01 12:00:00,-111.85,95.0,5\n"
+        "time,longitude,latitude,height\n2023-01-01 12:00:00,-111.85,95.0,5\n"
     )
 
     with pytest.raises(ValueError, match="latitude must be a number within"):
@@ -1318,7 +1318,7 @@ def test_a_label_named_like_a_column_the_project_adds_is_refused_when_read(
 ):
     project = _project(tmp_path, [_release(12)])
     project.releases_path.write_text(
-        f"time,longitude,latitude,altitude,{label}\n2023-01-01 12:00,-111.85,40.77,5,x\n",
+        f"time,longitude,latitude,height,{label}\n2023-01-01 12:00,-111.85,40.77,5,x\n",
         encoding="utf-8",
     )
     with pytest.raises(ValueError, match=rf"label may not be named \['{label}'\]"):
@@ -1365,7 +1365,7 @@ def test_a_label_named_like_a_stage_is_refused_in_the_simulations(tmp_path):
         stages={"count": {"class": "tests.fixtures.stages.CountStage"}},
     )
     project.releases_path.write_text(
-        "time,longitude,latitude,altitude,count\n2023-01-01 12:00,-111.85,40.77,5,x\n",
+        "time,longitude,latitude,height,count\n2023-01-01 12:00,-111.85,40.77,5,x\n",
         encoding="utf-8",
     )
     project = Project(project.directory)
@@ -1388,7 +1388,7 @@ def test_add_releases_appends_in_the_files_own_columns(tmp_path, column_release)
     """A hand-written file keeps its columns, its group values, and extra columns."""
     project = make_project(tmp_path)
     text = (
-        "group,time,latitude,longitude,altitude,scene\n"
+        "group,time,latitude,longitude,height,scene\n"
         "1155,2023-01-01 12:00:00,40.77,-111.85,5.0,A\n"
     )
     project.releases_path.write_text(text)
@@ -1404,6 +1404,6 @@ def test_add_releases_appends_in_the_files_own_columns(tmp_path, column_release)
 
 def test_add_releases_refuses_a_group_without_a_group_column(tmp_path, column_release):
     project = make_project(tmp_path)
-    project.releases_path.write_text("time,latitude,longitude,altitude\n")
+    project.releases_path.write_text("time,latitude,longitude,height\n")
     with pytest.raises(ValueError, match="group"):
         project.add_releases([column_release])

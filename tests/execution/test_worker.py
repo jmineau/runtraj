@@ -35,7 +35,7 @@ def other_release() -> Release:
         time=dt.datetime(2023, 1, 1, 13),
         longitude=-111.86,
         latitude=40.78,
-        altitude=10.0,
+        height=10.0,
     )
 
 
@@ -807,7 +807,7 @@ def test_a_run_on_two_cpus_writes_to_the_output_it_was_given(tmp_path):
         "variants:\n  toy: {}\n"
     )
     (project / "releases.csv").write_text(
-        "time,longitude,latitude,altitude\n"
+        "time,longitude,latitude,height\n"
         + "".join(f"2023-01-01 {h:02d}:00:00,-111.85,40.77,5.0\n" for h in range(4))
     )
     override = tmp_path / "elsewhere"
@@ -825,7 +825,7 @@ def test_a_run_on_two_cpus_writes_to_the_output_it_was_given(tmp_path):
     assert not (project / "output").exists()
 
 
-#: A toy model whose run at altitude 99 is killed outright, as the out-of-memory
+#: A toy model whose run at height 99 is killed outright, as the out-of-memory
 #: killer would, when ``TOY_KILL`` is set; the others wait, so they are still
 #: in progress when the pool finds its worker dead.
 _KILLING_TOY_PACKAGE = """
@@ -838,7 +838,7 @@ from tests.fixtures.models import ToyModel
 class KillingToy(ToyModel):
     def run(self, release, config, met, window, workdir=None, timeout=None):
         if os.environ.get("TOY_KILL"):
-            if release.altitude == 99.0:
+            if release.height == 99.0:
                 os.kill(os.getpid(), signal.SIGKILL)  # the worker's own pid
             time.sleep(30)  # until the pool stops it
         return super().run(release, config, met, window, workdir, timeout)
@@ -862,12 +862,12 @@ def test_a_worker_killed_outright_stops_the_run_and_a_rerun_finishes_it(tmp_path
         "variants:\n  toy: {}\n"
     )
     # The first two start together on two cpus; the killed one is the first.
-    altitudes = [99.0, 5.0, 5.0, 5.0]
+    heights = [99.0, 5.0, 5.0, 5.0]
     (project / "releases.csv").write_text(
-        "time,longitude,latitude,altitude\n"
+        "time,longitude,latitude,height\n"
         + "".join(
-            f"2023-01-01 {h:02d}:00:00,-111.85,40.77,{altitude}\n"
-            for h, altitude in enumerate(altitudes)
+            f"2023-01-01 {h:02d}:00:00,-111.85,40.77,{height}\n"
+            for h, height in enumerate(heights)
         )
     )
     command = [sys.executable, "-m", "runtraj", "run", str(project), "--cpus", "2"]

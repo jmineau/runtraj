@@ -335,7 +335,7 @@ class Project:
         if self._taken_rows is not None:
             return self._taken_rows
         if not self.releases_path.exists():
-            empty = pd.DataFrame(columns=["time", "longitude", "latitude", "altitude"])
+            empty = pd.DataFrame(columns=["time", "longitude", "latitude", "height"])
             return release_rows(empty)
         rows = release_rows(read_release_frame(self.releases_path))
         self._refuse_reserved_labels(_labels(rows))
@@ -1179,8 +1179,8 @@ class Project:
           which a run refuses too: give each a ``label`` (``met_label``);
         - the transport model writes ``terrain_height``
           (:meth:`runtraj.models.TransportModel.columns`) when a multipoint
-          release is above sea level (``altitude_ref="msl"``) and its points
-          are less than 1 km apart at different altitudes, since the run
+          release is above sea level (``height_ref="msl"``) and its points
+          are less than 1 km apart at different heights, since the run
           reads it to match their release heights (``terrain_height``);
         - what each stage of the project finds in its own settings, the
           releases and the particle columns the transport model writes,

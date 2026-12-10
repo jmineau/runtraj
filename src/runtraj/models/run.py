@@ -124,7 +124,7 @@ def _release_points(releases: Iterable[Release]) -> pd.DataFrame:
     Return *releases* as a model's ``check_releases`` gets them: one row per release point.
 
     The columns are ``release`` (the release id), ``kind``, ``time``,
-    ``longitude``, ``latitude``, ``altitude`` and ``altitude_ref``, the
+    ``longitude``, ``latitude``, ``height`` and ``height_ref``, the
     columns of a project's release rows that a model reads.
     """
     releases = list(releases)
@@ -139,8 +139,8 @@ def _release_points(releases: Iterable[Release]) -> pd.DataFrame:
             "time",
             "longitude",
             "latitude",
-            "altitude",
-            "altitude_ref",
+            "height",
+            "height_ref",
         ]
     ]
 
@@ -279,7 +279,7 @@ def run_trajectories(
     Examples
     --------
     >>> release = runtraj.PointRelease(  # doctest: +SKIP
-    ...     time="2023-07-15 18:00", longitude=-111.848, latitude=40.766, altitude=10
+    ...     time="2023-07-15 18:00", longitude=-111.848, latitude=40.766, height=10
     ... )
     >>> particles = runtraj.run_trajectories(
     ...     release,

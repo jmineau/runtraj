@@ -30,7 +30,7 @@ back from 10 m above Salt Lake Valley:
    import runtraj
 
    release = runtraj.PointRelease(
-       time="2021-07-15 10:30", longitude=-112.0, latitude=40.5, altitude=10
+       time="2021-07-15 10:30", longitude=-112.0, latitude=40.5, height=10
    )
    trajectories = runtraj.run_trajectories(
        release, "/data/hrrr", model="hysplit", n_hours=-6, mode="trajectory"
@@ -121,7 +121,7 @@ at one place, at different heights, which is how you compare levels:
        time="2021-07-15 02:00",
        longitudes=[-112.0, -112.0, -111.5],
        latitudes=[40.5, 40.5, 41.0],
-       altitudes=[10, 500, 100],
+       heights=[10, 500, 100],
    )
    trajectories = runtraj.run_trajectories(
        levels, "/data/hrrr", model="hysplit", n_hours=6, mode="trajectory", tout=30, tm_tpot=1, tm_mixd=1

@@ -295,7 +295,7 @@ def point_release():
         time=dt.datetime(2023, 1, 1, 12, 0),
         longitude=-111.85,
         latitude=40.77,
-        altitude=5.0,
+        height=5.0,
     )
 
 
@@ -318,7 +318,7 @@ def multipoint_release():
         time=dt.datetime(2023, 1, 1, 12, 0),
         longitudes=[-111.85, -111.86, -111.84],
         latitudes=[40.77, 40.78, 40.76],
-        altitudes=[5.0, 5.0, 5.0],
+        heights=[5.0, 5.0, 5.0],
     )
 
 

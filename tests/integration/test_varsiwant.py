@@ -30,7 +30,7 @@ def test_hycs_std_writes_a_column_for_every_name_varsiwant_accepts(tmp_path, met
         time=dt.datetime(2021, 1, 15, 3, 0),
         longitude=-111.85,
         latitude=40.77,
-        altitude=30.0,
+        height=30.0,
     )
     # Before 5.2.0 dswf is 0 in every row, and runtraj refuses it.
     version = HysplitModel().version(HysplitConfig(n_hours=-2))

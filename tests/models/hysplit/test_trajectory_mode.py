@@ -270,7 +270,7 @@ def test_a_column_release_is_refused_and_a_repeated_location_is_not():
         time=time,
         longitudes=[-112.0, -112.0, -111.5],
         latitudes=[40.5, 40.5, 41.0],
-        altitudes=[10.0, 500.0, 100.0],
+        heights=[10.0, 500.0, 100.0],
     )
     model = HysplitModel()
     refused = model.check_releases(_points(column, stacked), _trajectory())
@@ -286,7 +286,7 @@ def _point(minute: int) -> PointRelease:
         time=dt.datetime(2021, 7, 15, 10, minute),
         longitude=-112.0,
         latitude=40.5,
-        altitude=10.0,
+        height=10.0,
     )
 
 
@@ -389,7 +389,7 @@ def test_a_project_stores_and_reads_trajectories_beside_particles(
             time=dt.datetime(2021, 7, 15, 2 + k, 0),
             longitude=-112.0,
             latitude=40.5,
-            altitude=10.0,
+            height=10.0,
         )
         for k in range(2)
     ]

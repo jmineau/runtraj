@@ -1333,9 +1333,7 @@ def test_a_refused_setting_fails_a_run_before_hycs_std_is_run_for_it(
 
 
 def test_setup_cfg_takes_kmsl_from_an_msl_release(tmp_path, point_release):
-    release = point_release.model_copy(
-        update={"altitude": 1500.0, "altitude_ref": "msl"}
-    )
+    release = point_release.model_copy(update={"height": 1500.0, "height_ref": "msl"})
     assert "kmsl=1" in _setup_cfg(tmp_path, release)
 
 
@@ -1365,7 +1363,7 @@ def test_read_namelist_rejects_a_file_that_is_not_one(tmp_path):
 
 
 def test_kmsl_comes_only_from_the_release():
-    """KMSL follows each release's altitude_ref; there is no setting to contradict it."""
+    """KMSL follows each release's height_ref; there is no setting to contradict it."""
     with pytest.raises(ValueError, match="kmsl"):
         HysplitConfig(n_hours=-24, kmsl=0)
 

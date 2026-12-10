@@ -37,7 +37,7 @@ from ...fixtures.platform import not_on_windows
 
 SAMPLE = Path(__file__).parent / "data" / "partoutput_20230601180000_init.nc"
 RELEASE = PointRelease(
-    time="2023-06-01 18:00", longitude=-111.848, latitude=40.766, altitude=25
+    time="2023-06-01 18:00", longitude=-111.848, latitude=40.766, height=25
 )
 WINDOW = (dt.datetime(2023, 5, 31, 18), dt.datetime(2023, 6, 1, 18))
 
@@ -139,7 +139,7 @@ def _three_points():
         time="2023-06-01 18:00",
         longitudes=[-111.8, -111.9, -112.0],
         latitudes=[40.7, 40.8, 40.9],
-        altitudes=[10, 10, 10],
+        heights=[10, 10, 10],
     )
 
 
@@ -358,7 +358,7 @@ def test_releases_of_a_point(checkout):
 def test_outgrid_is_a_cell_at_the_release():
     """FLEXPART stops when the grid is outside the met, so it must be where the release is."""
     release = PointRelease(
-        time="2023-06-01 18:00", longitude=-111.85, latitude=40.77, altitude=5
+        time="2023-06-01 18:00", longitude=-111.85, latitude=40.77, height=5
     )
     text = outgrid(release)
     assert " OUTLON0=-112.35,\n" in text
@@ -381,8 +381,8 @@ def test_releases_of_a_multipoint_split_the_particles():
         time="2023-06-01 18:00",
         longitudes=[-111.8, -111.9, -112.0],
         latitudes=[40.7, 40.8, 40.9],
-        altitudes=[1000, 2000, 3000],
-        altitude_ref="msl",
+        heights=[1000, 2000, 3000],
+        height_ref="msl",
     )
     text = releases(release, 10)
     assert [line for line in text.splitlines() if "PARTS" in line] == [
@@ -412,8 +412,8 @@ def test_release_rows_of_a_multipoint_follow_the_releases_split():
         time="2023-06-01 18:00",
         longitudes=[-111.8, -111.9, -112.0],
         latitudes=[40.7, 40.8, 40.9],
-        altitudes=[1000, 2000, 3000],
-        altitude_ref="msl",
+        heights=[1000, 2000, 3000],
+        height_ref="msl",
     )
     particles = pd.DataFrame({"particle": range(1, 11), "age": -60})
 
@@ -432,7 +432,7 @@ def test_release_rows_of_a_multipoint_with_the_last_particles_missing():
         time="2023-06-01 18:00",
         longitudes=[-111.8, -111.9, -112.0],
         latitudes=[40.7, 40.8, 40.9],
-        altitudes=[10, 10, 10],
+        heights=[10, 10, 10],
     )
     config = FlexpartConfig(n_hours=-24, numpar=999)  # 333 particles a point
     particles = pd.DataFrame({"particle": np.arange(1, 667), "age": -60})
@@ -795,8 +795,8 @@ def test_check_finds_no_missing_zsfc_for_flexpart(checkout, era5, tmp_path):
         time="2023-06-01 18:00",
         longitudes=[-111.848, -111.8488],
         latitudes=[40.766, 40.766],
-        altitudes=[1500.0, 1510.0],
-        altitude_ref="msl",
+        heights=[1500.0, 1510.0],
+        height_ref="msl",
     )
     project = Project.init(
         tmp_path / "proj",

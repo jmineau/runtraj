@@ -63,7 +63,7 @@ def test_submit_writes_a_submission_and_hands_it_to_sbatch(pending, commands, tm
     # The tasks read the checked rows, in the order they split them.
     rows = pd.read_parquet(folder / "releases.parquet")
     assert rows["release"].tolist() == pending
-    assert {"kind", "location", "altitude_ref"} <= set(rows.columns)
+    assert {"kind", "location", "height_ref"} <= set(rows.columns)
     stored = yaml.safe_load((folder / "execution.yaml").read_text())
     assert ExecutionConfig.model_validate(stored) == execution
     text = Path(script).read_text(encoding="utf-8")
@@ -448,7 +448,7 @@ def _downloading_project(tmp_path, n: int) -> Project:
             time=dt.datetime(2023, 1, 1, h),
             longitude=-111.85,
             latitude=40.77,
-            altitude=5.0,
+            height=5.0,
         )
         for h in range(n)
     ]
