@@ -189,7 +189,9 @@ three variants make 300 simulations. A variant may set:
    Run the variant ``N`` times, as realizations ``0`` to ``N - 1`` of one
    ensemble, each with its own random numbers. With ``krand: 2`` and a
    ``seed``, realization ``k`` runs with ``seed + k``, so the ensemble can
-   be made again. Raising ``N`` later only adds realizations.
+   be made again. Raising ``N`` later only adds realizations. FLEXPART has
+   no seed: its realizations differ only with several threads
+   (:doc:`flexpart`).
 
 ``model``
    Which block under ``models`` it runs. You need it only when ``models``

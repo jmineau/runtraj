@@ -101,3 +101,8 @@ ERA5 with the eta build and 1000 particles were identical at every output
 time with ``threads: 1``. With ``threads: 8`` every particle differed from
 the first output on, and the median heights over the first three hours
 were 1285 m and 1314 m.
+
+So ``realizations`` above 1 is refused with ``threads: 1``, where every
+realization would be the same run. With several threads the realizations
+differ, but by how the threads happen to interleave and not by a seed, so
+none of them can be made again.
