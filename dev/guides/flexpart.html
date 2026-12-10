@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=65936ea9"></script>
+    <script src="../_static/documentation_options.js?v=94a34f20"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev45+gad95f12bf" />
+  <meta name="docsearch:version" content="0.1.0a10.dev46+g8d51719fb" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -563,9 +563,11 @@ where ERA5 has -228, and particles released near the ground stayed at a
 median 8 m in a 1000 m mixed layer. GFS comes back once FLEXPART reads GFS’s own fluxes. Any
 other GRIB, such as ECMWF’s operational analysis (class <code class="docutils literal notranslate"><span class="pre">od</span></code>), is refused
 too, naming what its first file says it is.</p>
-<p><code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">check</span></code> and <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">fetch</span></code> do nothing for a FLEXPART met yet.
-A run still stops before FLEXPART starts when the files do not cover it or
-one in between is missing.</p>
+<p><code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">fetch</span></code> downloads nothing for a FLEXPART met: retrieve the files
+with flex_extract. <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">check</span></code> lists a folder with no GRIB file, files
+that are not ERA5, and each release whose run the files do not cover or that
+has one missing in between (<a class="reference internal" href="checking.html"><span class="doc">Checking A Run</span></a>); a run stops on the same before
+FLEXPART starts.</p>
 </section>
 <section id="threads">
 <h2>Threads<a class="headerlink" href="#threads" title="Link to this heading">#</a></h2>
