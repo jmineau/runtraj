@@ -26,6 +26,14 @@ Attributes
 
 
 
+Methods
+-------
+
+.. autosummary::
+   :toctree:
+
+   ~FlexpartConfig.realizations
+
 
 
 
@@ -33,6 +41,6 @@ Inherited
 ---------
 
 
-From :class:`~.TransportConfig`: :py:obj:`~.TransportConfig.realizations`, :py:obj:`~.TransportConfig.settings`
+From :class:`~.TransportConfig`: :py:obj:`~.TransportConfig.settings`
 
 

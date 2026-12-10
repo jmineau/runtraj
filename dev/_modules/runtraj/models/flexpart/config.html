@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=94a34f20"></script>
+    <script src="../../../../_static/documentation_options.js?v=632ca015"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev46+g8d51719fb" />
+  <meta name="docsearch:version" content="0.1.0a10.dev49+gb5e3da15a" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -460,7 +460,7 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClassVar</span><span class="p">,</span> <span class="n">Literal</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClassVar</span><span class="p">,</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">Self</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">ConfigDict</span><span class="p">,</span>
@@ -625,6 +625,31 @@
                 <span class="s2">"would not be the ones it ran with."</span>
             <span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span>
+
+<div class="viewcode-block" id="FlexpartConfig.realizations">
+<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.FlexpartConfig.realizations.html#runtraj.models.flexpart.FlexpartConfig.realizations">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">realizations</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Self</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return *n* realizations of this config, each the same config: FLEXPART has no seed.</span>
+
+<span class="sd">        The realizations differ only because several threads interleave</span>
+<span class="sd">        differently from run to run, so nothing makes one of them again.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If *n* is more than one with ``threads`` of 1: a run with one</span>
+<span class="sd">            thread repeats exactly, so the runs would repeat one another.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">threads</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"realizations=</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> with threads: 1 would run the same simulation "</span>
+                <span class="s2">"each time: FLEXPART has no seed, and a run with one thread "</span>
+                <span class="s2">"repeats exactly. Leave realizations out, or set threads above 1, "</span>
+                <span class="s2">"where the runs differ and none can be made again."</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">realizations</span><span class="p">(</span><span class="n">n</span><span class="p">)</span></div>
+
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">checkout</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>

@@ -95,9 +95,9 @@ looks at share its rows. The command exits with 0 when it finds nothing and
      - Add the files, or keep each product in its own folder
        (:doc:`meteorology`).
    * - ``met_domain``
-     - A release lies outside the grid of the met files its run starts in,
-       where HYSPLIT cannot start particles. The grid is read from a file's
-       header.
+     - A release lies outside the grid of the met files its run starts in
+       (for FLEXPART, the grid of the folder's first file), where the model
+       cannot start particles. The grid is read from a file's header.
      - Use met files whose domain holds the release, or check the sign of
        its longitude.
    * - ``met_crop``
@@ -120,8 +120,8 @@ looks at share its rows. The command exits with 0 when it finds nothing and
    * - ``met_source``
      - A FLEXPART met's files are not ERA5 as flex_extract writes it, such
        as a folder that holds GFS. A FLEXPART met makes this check,
-       ``met_directory`` and ``met_files``; the other ``met_`` checks are
-       HYSPLIT's.
+       ``met_directory``, ``met_files`` and ``met_domain``; the other
+       ``met_`` checks are HYSPLIT's.
      - Use ERA5 files (:doc:`flexpart`).
    * - ``met_label``
      - Two mets of one transport model record the same settings, such as

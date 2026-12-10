@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=94a34f20"></script>
+    <script src="../../../../_static/documentation_options.js?v=632ca015"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev46+g8d51719fb" />
+  <meta name="docsearch:version" content="0.1.0a10.dev49+gb5e3da15a" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -576,6 +576,38 @@
 
 
 
+<div class="viewcode-block" id="grib_bounds">
+<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.met.grib_bounds.html#runtraj.models.flexpart.grib_bounds">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">grib_bounds</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Bounds</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return the box the grid of the first GRIB message in *path* covers.</span>
+
+<span class="sd">    A grid that goes round the earth holds every longitude: FLEXPART wraps</span>
+<span class="sd">    it, so the gap between its last and first columns is inside too.</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.spatial</span><span class="w"> </span><span class="kn">import</span> <span class="n">Bounds</span>
+
+    <span class="n">lat0</span><span class="p">,</span> <span class="n">lat1</span><span class="p">,</span> <span class="n">lon0</span><span class="p">,</span> <span class="n">lon1</span><span class="p">,</span> <span class="n">di</span><span class="p">,</span> <span class="n">ni</span> <span class="o">=</span> <span class="n">_first_message_keys</span><span class="p">(</span>
+        <span class="n">path</span><span class="p">,</span>
+        <span class="p">(</span>
+            <span class="s2">"latitudeOfFirstGridPointInDegrees"</span><span class="p">,</span>
+            <span class="s2">"latitudeOfLastGridPointInDegrees"</span><span class="p">,</span>
+            <span class="s2">"longitudeOfFirstGridPointInDegrees"</span><span class="p">,</span>
+            <span class="s2">"longitudeOfLastGridPointInDegrees"</span><span class="p">,</span>
+            <span class="s2">"iDirectionIncrementInDegrees"</span><span class="p">,</span>
+            <span class="s2">"Ni"</span><span class="p">,</span>
+        <span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">width</span> <span class="o">=</span> <span class="mf">360.0</span> <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">di</span> <span class="o">*</span> <span class="n">ni</span> <span class="o">-</span> <span class="mf">360.0</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-6</span> <span class="k">else</span> <span class="p">(</span><span class="n">lon1</span> <span class="o">-</span> <span class="n">lon0</span><span class="p">)</span> <span class="o">%</span> <span class="mf">360.0</span>
+    <span class="k">return</span> <span class="n">Bounds</span><span class="p">(</span>
+        <span class="n">xmin</span><span class="o">=</span><span class="n">lon0</span><span class="p">,</span>
+        <span class="n">xmax</span><span class="o">=</span><span class="n">lon0</span> <span class="o">+</span> <span class="n">width</span><span class="p">,</span>
+        <span class="n">ymin</span><span class="o">=</span><span class="nb">min</span><span class="p">(</span><span class="n">lat0</span><span class="p">,</span> <span class="n">lat1</span><span class="p">),</span>
+        <span class="n">ymax</span><span class="o">=</span><span class="nb">max</span><span class="p">(</span><span class="n">lat0</span><span class="p">,</span> <span class="n">lat1</span><span class="p">),</span>
+    <span class="p">)</span></div>
+
+
+
 <div class="viewcode-block" id="nxshift">
 <a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.met.nxshift.html#runtraj.models.flexpart.nxshift">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">nxshift</span><span class="p">(</span><span class="n">source</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
@@ -869,13 +901,15 @@
 <span class="sd">        ``directory`` holds a GRIB file that matches ``pattern``, the files</span>
 <span class="sd">        are ERA5 (:meth:`settings`), and they hold every time each release's</span>
 <span class="sd">        run needs (:func:`~runtraj.models.flexpart.met.files_for`), which</span>
-<span class="sd">        reads the valid time of each file's first message.</span>
+<span class="sd">        reads the valid time of each file's first message, and each release</span>
+<span class="sd">        point lies on the grid of the first file</span>
+<span class="sd">        (:func:`~runtraj.models.flexpart.met.grib_bounds`).</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        releases : pandas.DataFrame</span>
 <span class="sd">            One row per release point, with ``release`` (the id) and</span>
-<span class="sd">            ``time`` columns.</span>
+<span class="sd">            ``time``, ``longitude`` and ``latitude`` columns.</span>
 <span class="sd">        n_hours : int</span>
 <span class="sd">            The length of the runs, negative for backward.</span>
 
@@ -885,7 +919,8 @@
 <span class="sd">            ``check`` (``met_directory`` for a folder with no GRIB file,</span>
 <span class="sd">            ``met_source`` for files FLEXPART does not run on here, such as</span>
 <span class="sd">            GFS, ``met_files`` for a release whose run the files do not</span>
-<span class="sd">            cover), ``release`` (``NA`` when the finding is about the met),</span>
+<span class="sd">            cover, ``met_domain`` for a release with a point outside the</span>
+<span class="sd">            grid of the first file), ``release`` (``NA`` when the finding is about the met),</span>
 <span class="sd">            and ``message`` columns. Empty when nothing would stop a run.</span>
 <span class="sd">        """</span>
         <span class="n">found</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
@@ -905,6 +940,21 @@
                     <span class="n">files_for</span><span class="p">(</span><span class="n">available</span><span class="p">,</span> <span class="n">time</span><span class="p">,</span> <span class="n">n_hours</span><span class="p">)</span>
                 <span class="k">except</span> <span class="n">MeteorologyError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
                     <span class="n">found</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s2">"met_files"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">rid</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">)))</span>
+            <span class="n">box</span> <span class="o">=</span> <span class="n">grib_bounds</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_first_file</span><span class="p">())</span>
+            <span class="n">outside</span> <span class="o">=</span> <span class="n">releases</span><span class="p">[</span>
+                <span class="o">~</span><span class="n">box</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="n">releases</span><span class="p">[</span><span class="s2">"longitude"</span><span class="p">],</span> <span class="n">releases</span><span class="p">[</span><span class="s2">"latitude"</span><span class="p">])</span>
+            <span class="p">]</span>
+            <span class="n">found</span> <span class="o">+=</span> <span class="p">[</span>
+                <span class="p">(</span>
+                    <span class="s2">"met_domain"</span><span class="p">,</span>
+                    <span class="nb">str</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">release</span><span class="p">),</span>
+                    <span class="sa">f</span><span class="s2">"longitude </span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">longitude</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> and latitude </span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">latitude</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> are "</span>
+                    <span class="sa">f</span><span class="s2">"outside the met's domain, longitude </span><span class="si">{</span><span class="n">box</span><span class="o">.</span><span class="n">xmin</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> to "</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">box</span><span class="o">.</span><span class="n">xmax</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> and latitude </span><span class="si">{</span><span class="n">box</span><span class="o">.</span><span class="n">ymin</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">box</span><span class="o">.</span><span class="n">ymax</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">: "</span>
+                    <span class="s2">"FLEXPART cannot start particles there."</span><span class="p">,</span>
+                <span class="p">)</span>
+                <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">outside</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="s2">"release"</span><span class="p">)</span><span class="o">.</span><span class="n">itertuples</span><span class="p">()</span>
+            <span class="p">]</span>
         <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">found</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"check"</span><span class="p">,</span> <span class="s2">"release"</span><span class="p">,</span> <span class="s2">"message"</span><span class="p">])</span></div>
 
 
@@ -935,6 +985,7 @@
     <span class="s2">"FlexpartMetConfig"</span><span class="p">,</span>
     <span class="s2">"catalog"</span><span class="p">,</span>
     <span class="s2">"files_for"</span><span class="p">,</span>
+    <span class="s2">"grib_bounds"</span><span class="p">,</span>
     <span class="s2">"grib_grid"</span><span class="p">,</span>
     <span class="s2">"grib_valid_time"</span><span class="p">,</span>
     <span class="s2">"holds_grib"</span><span class="p">,</span>

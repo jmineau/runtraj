@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=94a34f20"></script>
+    <script src="../_static/documentation_options.js?v=632ca015"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev46+g8d51719fb" />
+  <meta name="docsearch:version" content="0.1.0a10.dev49+gb5e3da15a" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -479,6 +479,10 @@
 <p>This page runs HYSPLIT for one release and looks at its particles, then
 runs the same release as a project, which is how many releases are run.
 Install runtraj and get HYSPLIT first (<a class="reference internal" href="installation.html"><span class="doc">Installation</span></a>).</p>
+<p>FLEXPART runs through the same steps, with <code class="docutils literal notranslate"><span class="pre">model=&quot;flexpart&quot;</span></code> and a
+<code class="docutils literal notranslate"><span class="pre">flexpart</span></code> block in place of the <code class="docutils literal notranslate"><span class="pre">hysplit</span></code> one:
+<a class="reference internal" href="../guides/flexpart_users.html"><span class="doc">runtraj For FLEXPART Users</span></a> has the same first run, and
+<a class="reference internal" href="../guides/flexpart.html"><span class="doc">FLEXPART</span></a> the project.</p>
 <section id="before-you-start">
 <h2>Before you start<a class="headerlink" href="#before-you-start" title="Link to this heading">#</a></h2>
 <p>A transport model moves particles with wind fields from a weather model,
@@ -710,6 +714,7 @@ prints <code class="docutils literal notranslate"><span class="pre">No</span> <s
 <section id="next-steps">
 <h2>Next steps<a class="headerlink" href="#next-steps" title="Link to this heading">#</a></h2>
 <ul class="simple">
+<li><p>Run FLEXPART in place of HYSPLIT: <a class="reference internal" href="../guides/flexpart.html"><span class="doc">FLEXPART</span></a></p></li>
 <li><p>Set up a project of your own, with variants: <a class="reference internal" href="../guides/projects.html"><span class="doc">Projects And Variants</span></a></p></li>
 <li><p>Understand the different release types: <a class="reference internal" href="../guides/releases.html"><span class="doc">Releases</span></a></p></li>
 <li><p>Read and plot the particles of many simulations: <a class="reference internal" href="../guides/particles.html"><span class="doc">Reading And Plotting Particles</span></a></p></li>

@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=94a34f20"></script>
+    <script src="../_static/documentation_options.js?v=632ca015"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev46+g8d51719fb" />
+  <meta name="docsearch:version" content="0.1.0a10.dev49+gb5e3da15a" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -441,6 +441,7 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">FLEXPART</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="flexpart.html">FLEXPART</a></li>
+<li class="toctree-l1"><a class="reference internal" href="flexpart_users.html">runtraj For FLEXPART Users</a></li>
 </ul>
 </div>
 </nav></div>
@@ -578,6 +579,12 @@ listed in its <code class="docutils literal notranslate"><span class="pre">varsi
 </table>
 </div>
 <p><a class="reference internal" href="../reference/particles.html"><span class="doc">The Particle Table</span></a> lists every column with its units.</p>
+<p>A FLEXPART table has the same columns under the same names, with the six
+met variables it writes at each particle (<a class="reference internal" href="../reference/flexpart.html"><span class="doc">FLEXPART Integration</span></a>,
+“The particles”). Neither model writes a row at <code class="docutils literal notranslate"><span class="pre">age</span> <span class="pre">=</span> <span class="pre">0</span></code>, the release
+itself. HYSPLIT’s first row is one time step after it, a minute. FLEXPART’s
+is one output step after it, <code class="docutils literal notranslate"><span class="pre">loutstep</span></code> seconds, an hour unless set, and
+its rows are that far apart.</p>
 </section>
 <section id="plots">
 <h2>Plots<a class="headerlink" href="#plots" title="Link to this heading">#</a></h2>

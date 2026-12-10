@@ -25,7 +25,9 @@ repeat exactly. Read `Meteorology`_ and
 `Repeating a run`_ before you rely on a result.
 
 The settings in the ``flexpart`` block keep the names they have in
-FLEXPART's ``COMMAND`` file (:doc:`../reference/configuration`), and
+FLEXPART's ``COMMAND`` file (:doc:`../reference/configuration`);
+:doc:`flexpart_users` says where each line of FLEXPART's input files comes
+from and where the other guides differ for FLEXPART, and
 :doc:`../reference/flexpart` lists the files runtraj writes for FLEXPART
 and the columns of its particles.
 
@@ -73,9 +75,9 @@ too, naming what its first file says it is.
 
 ``runtraj fetch`` downloads nothing for a FLEXPART met: retrieve the files
 with flex_extract. ``runtraj check`` lists a folder with no GRIB file, files
-that are not ERA5, and each release whose run the files do not cover or that
-has one missing in between (:doc:`checking`); a run stops on the same before
-FLEXPART starts.
+that are not ERA5, each release whose run the files do not cover or that
+has one missing in between, and each release outside the files' grid
+(:doc:`checking`); a run stops on the first three before FLEXPART starts.
 
 Threads
 -------
@@ -101,3 +103,8 @@ ERA5 with the eta build and 1000 particles were identical at every output
 time with ``threads: 1``. With ``threads: 8`` every particle differed from
 the first output on, and the median heights over the first three hours
 were 1285 m and 1314 m.
+
+So ``realizations`` above 1 is refused with ``threads: 1``, where every
+realization would be the same run. With several threads the realizations
+differ, but by how the threads happen to interleave and not by a seed, so
+none of them can be made again.

@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=94a34f20"></script>
+    <script src="../_static/documentation_options.js?v=632ca015"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev46+g8d51719fb" />
+  <meta name="docsearch:version" content="0.1.0a10.dev49+gb5e3da15a" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -441,6 +441,7 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">FLEXPART</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="flexpart.html">FLEXPART</a></li>
+<li class="toctree-l1"><a class="reference internal" href="flexpart_users.html">runtraj For FLEXPART Users</a></li>
 </ul>
 </div>
 </nav></div>
@@ -697,7 +698,9 @@ by habit.</p>
 <dt><code class="docutils literal notranslate"><span class="pre">realizations</span></code></dt><dd><p>Run the variant <code class="docutils literal notranslate"><span class="pre">N</span></code> times, as realizations <code class="docutils literal notranslate"><span class="pre">0</span></code> to <code class="docutils literal notranslate"><span class="pre">N</span> <span class="pre">-</span> <span class="pre">1</span></code> of one
 ensemble, each with its own random numbers. With <code class="docutils literal notranslate"><span class="pre">krand:</span> <span class="pre">2</span></code> and a
 <code class="docutils literal notranslate"><span class="pre">seed</span></code>, realization <code class="docutils literal notranslate"><span class="pre">k</span></code> runs with <code class="docutils literal notranslate"><span class="pre">seed</span> <span class="pre">+</span> <span class="pre">k</span></code>, so the ensemble can
-be made again. Raising <code class="docutils literal notranslate"><span class="pre">N</span></code> later only adds realizations.</p>
+be made again. Raising <code class="docutils literal notranslate"><span class="pre">N</span></code> later only adds realizations. FLEXPART has
+no seed: its realizations differ only with several threads
+(<a class="reference internal" href="flexpart.html"><span class="doc">FLEXPART</span></a>).</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">model</span></code></dt><dd><p>Which block under <code class="docutils literal notranslate"><span class="pre">models</span></code> it runs. You need it only when <code class="docutils literal notranslate"><span class="pre">models</span></code>
 has more than one entry.</p>

@@ -84,8 +84,10 @@ names as HYSPLIT's:
 
 Two things differ from a HYSPLIT table:
 
-- **There is no row at** ``age = 0``. FLEXPART skips a particle in the step
-  it is released, so a particle's first row is one output step later.
+- **A particle's first row is one output step after its release**,
+  ``loutstep`` seconds, where HYSPLIT's is one time step after. FLEXPART
+  skips a particle in the step it is released, so like HYSPLIT it writes no
+  row at ``age = 0``.
   FLEXPART numbers particles in the order it releases them, so for a column
   or multipoint release ``release_height`` comes from the particle's number:
   particle *k* of a column starts in slab *k*, and a multipoint release's
@@ -120,6 +122,7 @@ API
    runtraj.models.flexpart.met.catalog
    runtraj.models.flexpart.met.files_for
    runtraj.models.flexpart.met.holds_grib
+   runtraj.models.flexpart.met.grib_bounds
    runtraj.models.flexpart.met.grib_grid
    runtraj.models.flexpart.met.grib_valid_time
    runtraj.models.flexpart.met.nxshift

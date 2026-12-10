@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=94a34f20"></script>
+    <script src="../_static/documentation_options.js?v=632ca015"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev46+g8d51719fb" />
+  <meta name="docsearch:version" content="0.1.0a10.dev49+gb5e3da15a" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -441,6 +441,7 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">FLEXPART</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="flexpart.html">FLEXPART</a></li>
+<li class="toctree-l1"><a class="reference internal" href="flexpart_users.html">runtraj For FLEXPART Users</a></li>
 </ul>
 </div>
 </nav></div>
@@ -581,7 +582,7 @@ sample at one height.</p>
 <section id="columnrelease">
 <h2>ColumnRelease<a class="headerlink" href="#columnrelease" title="Link to this heading">#</a></h2>
 <p>Use it when the measurement covers a range of heights above one spot.
-HYSPLIT releases the particles evenly in height between <code class="docutils literal notranslate"><span class="pre">bottom</span></code> and
+The particles are released evenly in height between <code class="docutils literal notranslate"><span class="pre">bottom</span></code> and
 <code class="docutils literal notranslate"><span class="pre">top</span></code>.</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [4]: </span><span class="n">release</span> <span class="o">=</span> <span class="n">runtraj</span><span class="o">.</span><span class="n">ColumnRelease</span><span class="p">(</span>
 <span class="gp">   ...: </span>    <span class="n">time</span><span class="o">=</span><span class="s2">"2023-07-15 18:00:00"</span><span class="p">,</span>
@@ -632,7 +633,7 @@ one vertical line source, and releases particles only between the last
 two heights. Stacking several heights at one location would silently drop
 all but the top segment, so HYSPLIT refuses such a release: <code class="docutils literal notranslate"><span class="pre">runtraj</span>
 <span class="pre">check</span></code> lists it, and its run fails with the reason <code class="docutils literal notranslate"><span class="pre">RELEASE_REFUSED</span></code>.
-Another transport model may run it.</p>
+FLEXPART runs it, each point with its own particles.</p>
 <p>For a vertical column, use <a class="reference internal" href="../reference/_api/runtraj.ColumnRelease.html#runtraj.ColumnRelease" title="runtraj.ColumnRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">ColumnRelease</span></code></a>. For several separate
 heights at one location, run one <a class="reference internal" href="../reference/_api/runtraj.PointRelease.html#runtraj.PointRelease" title="runtraj.PointRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">PointRelease</span></code></a> per height (a
 distinct <code class="docutils literal notranslate"><span class="pre">group</span></code> in the CSV) and combine the results afterward.</p>
@@ -739,6 +740,14 @@ that averages over one, set <code class="docutils literal notranslate"><span cla
 </div>
 <p>The particles are then spread evenly over the hour. <a class="reference internal" href="choosing_settings.html"><span class="doc">Choosing Settings</span></a>
 lists the other settings HYSPLIT chooses for you.</p>
+<p>FLEXPART releases exactly <code class="docutils literal notranslate"><span class="pre">numpar</span></code> particles, all at the release’s time:
+it has no <code class="docutils literal notranslate"><span class="pre">maxpar</span></code> and no <code class="docutils literal notranslate"><span class="pre">emisshrs</span></code> here. A <a class="reference internal" href="../reference/_api/runtraj.ColumnRelease.html#runtraj.ColumnRelease" title="runtraj.ColumnRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">ColumnRelease</span></code></a> puts
+one particle in each of <code class="docutils literal notranslate"><span class="pre">numpar</span></code> slabs of equal depth from <code class="docutils literal notranslate"><span class="pre">bottom</span></code> to
+<code class="docutils literal notranslate"><span class="pre">top</span></code>. A <a class="reference internal" href="../reference/_api/runtraj.MultiPointRelease.html#runtraj.MultiPointRelease" title="runtraj.MultiPointRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiPointRelease</span></code></a> shares <code class="docutils literal notranslate"><span class="pre">numpar</span></code> between its
+locations as evenly as it goes, the first locations taking any extra: 1000
+particles over 40 locations is 25 each, and over 56 locations 18 for the
+first 48 and 17 for the rest. <code class="docutils literal notranslate"><span class="pre">numpar</span></code> must be at least the number of
+locations, or <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">check</span></code> lists the release.</p>
 <p>A <a class="reference internal" href="../reference/_api/runtraj.ColumnRelease.html#runtraj.ColumnRelease" title="runtraj.ColumnRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">ColumnRelease</span></code></a> released over more than a minute is a column of
 particles every minute. With <code class="docutils literal notranslate"><span class="pre">numpar:</span> <span class="pre">1000</span></code> and <code class="docutils literal notranslate"><span class="pre">emisshrs:</span> <span class="pre">0.5</span></code>, HYSPLIT
 releases 34 particles a minute, each in one of 34 slabs from <code class="docutils literal notranslate"><span class="pre">bottom</span></code> to
@@ -766,6 +775,9 @@ than 1 km apart reliably, whatever their heights. It warns when
 points that share a height are closer than 1 km, because the match
 cannot be trusted there.</p></li>
 </ol>
+<p>FLEXPART needs no matching. It numbers particles in the order it releases
+them, so a particle’s number says which point, or which slab of a column,
+it started from, however close the points are.</p>
 </section>
 <section id="working-with-releases-in-code">
 <h2>Working with releases in code<a class="headerlink" href="#working-with-releases-in-code" title="Link to this heading">#</a></h2>

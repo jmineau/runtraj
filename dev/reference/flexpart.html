@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=94a34f20"></script>
+    <script src="../_static/documentation_options.js?v=632ca015"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev46+g8d51719fb" />
+  <meta name="docsearch:version" content="0.1.0a10.dev49+gb5e3da15a" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -998,6 +998,7 @@
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.flexpart.FlexpartConfig.checkout.html">runtraj.models.flexpart.FlexpartConfig.checkout</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.flexpart.FlexpartConfig.executable.html">runtraj.models.flexpart.FlexpartConfig.executable</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.flexpart.FlexpartConfig.UNRECORDED.html">runtraj.models.flexpart.FlexpartConfig.UNRECORDED</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_api/runtraj.models.flexpart.FlexpartConfig.realizations.html">runtraj.models.flexpart.FlexpartConfig.realizations</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="_api/runtraj.models.flexpart.FlexpartMetConfig.html">runtraj.models.flexpart.FlexpartMetConfig</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -1022,6 +1023,7 @@
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.flexpart.met.catalog.html">runtraj.models.flexpart.met.catalog</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.flexpart.met.files_for.html">runtraj.models.flexpart.met.files_for</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.flexpart.met.holds_grib.html">runtraj.models.flexpart.met.holds_grib</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.flexpart.met.grib_bounds.html">runtraj.models.flexpart.met.grib_bounds</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.flexpart.met.grib_grid.html">runtraj.models.flexpart.met.grib_grid</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.flexpart.met.grib_valid_time.html">runtraj.models.flexpart.met.grib_valid_time</a></li>
 <li class="toctree-l2"><a class="reference internal" href="_api/runtraj.models.flexpart.met.nxshift.html">runtraj.models.flexpart.met.nxshift</a></li>
@@ -1180,8 +1182,10 @@ virtual temperature under this name (<a class="reference internal" href="particl
 </div>
 <p>Two things differ from a HYSPLIT table:</p>
 <ul class="simple">
-<li><p><strong>There is no row at</strong> <code class="docutils literal notranslate"><span class="pre">age</span> <span class="pre">=</span> <span class="pre">0</span></code>. FLEXPART skips a particle in the step
-it is released, so a particle’s first row is one output step later.
+<li><p><strong>A particle’s first row is one output step after its release</strong>,
+<code class="docutils literal notranslate"><span class="pre">loutstep</span></code> seconds, where HYSPLIT’s is one time step after. FLEXPART
+skips a particle in the step it is released, so like HYSPLIT it writes no
+row at <code class="docutils literal notranslate"><span class="pre">age</span> <span class="pre">=</span> <span class="pre">0</span></code>.
 FLEXPART numbers particles in the order it releases them, so for a column
 or multipoint release <code class="docutils literal notranslate"><span class="pre">release_height</span></code> comes from the particle’s number:
 particle <em>k</em> of a column starts in slab <em>k</em>, and a multipoint release’s
@@ -1246,16 +1250,19 @@ about 792 hPa.</p></li>
 <tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.models.flexpart.met.holds_grib.html#runtraj.models.flexpart.met.holds_grib" title="runtraj.models.flexpart.met.holds_grib"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.flexpart.met.holds_grib</span></code></a></p></td>
 <td><p>Return whether <em>path</em> holds a GRIB message.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.models.flexpart.met.grib_grid.html#runtraj.models.flexpart.met.grib_grid" title="runtraj.models.flexpart.met.grib_grid"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.flexpart.met.grib_grid</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.models.flexpart.met.grib_bounds.html#runtraj.models.flexpart.met.grib_bounds" title="runtraj.models.flexpart.met.grib_bounds"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.flexpart.met.grib_bounds</span></code></a></p></td>
+<td><p>Return the box the grid of the first GRIB message in <em>path</em> covers.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.models.flexpart.met.grib_grid.html#runtraj.models.flexpart.met.grib_grid" title="runtraj.models.flexpart.met.grib_grid"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.flexpart.met.grib_grid</span></code></a></p></td>
 <td><p>Return the grid of the first GRIB message in <em>path</em>, such as <code class="docutils literal notranslate"><span class="pre">0.5x0.5</span> <span class="pre">deg,</span> <span class="pre">720x361</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.models.flexpart.met.grib_valid_time.html#runtraj.models.flexpart.met.grib_valid_time" title="runtraj.models.flexpart.met.grib_valid_time"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.flexpart.met.grib_valid_time</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.models.flexpart.met.grib_valid_time.html#runtraj.models.flexpart.met.grib_valid_time" title="runtraj.models.flexpart.met.grib_valid_time"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.flexpart.met.grib_valid_time</span></code></a></p></td>
 <td><p>Return the valid time of the first GRIB message in <em>path</em>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.models.flexpart.met.nxshift.html#runtraj.models.flexpart.met.nxshift" title="runtraj.models.flexpart.met.nxshift"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.flexpart.met.nxshift</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.models.flexpart.met.nxshift.html#runtraj.models.flexpart.met.nxshift" title="runtraj.models.flexpart.met.nxshift"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.flexpart.met.nxshift</span></code></a></p></td>
 <td><p>Return FLEXPART's <code class="docutils literal notranslate"><span class="pre">NXSHIFT</span></code> for the files of <em>source</em>, from the first one at <em>path</em>.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="_api/runtraj.models.flexpart.met.open_era5.html#runtraj.models.flexpart.met.open_era5" title="runtraj.models.flexpart.met.open_era5"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.flexpart.met.open_era5</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="_api/runtraj.models.flexpart.met.open_era5.html#runtraj.models.flexpart.met.open_era5" title="runtraj.models.flexpart.met.open_era5"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.models.flexpart.met.open_era5</span></code></a></p></td>
 <td><p>Return flex_extract's ERA5 <em>files</em> as one Dataset in <a class="reference external" href="https://jmineau.github.io/arl-met/stable/_autosummary/arlmet.open_dataset.html#arlmet.open_dataset" title="(in arl-met v0.1.0b16)"><code class="xref py py-func docutils literal notranslate"><span class="pre">arlmet.open_dataset()</span></code></a>'s layout.</p></td>
 </tr>
 </tbody>

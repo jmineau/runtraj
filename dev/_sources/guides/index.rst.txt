@@ -13,7 +13,7 @@ word in the :doc:`../getting_started/glossary`.
   (a point, a vertical column, or many points at once)
 - :doc:`meteorology`: use your own ARL files or download them from NOAA
 - :doc:`choosing_settings`: how long to run, how many particles, random
-  numbers, and what HYSPLIT chooses for you
+  numbers, and what HYSPLIT chooses for you; FLEXPART's defaults
 
 **Running**
 
@@ -50,6 +50,8 @@ word in the :doc:`../getting_started/glossary`.
 
 - :doc:`flexpart`: run FLEXPART 11 on ERA5, its met files, threads, and
   repeating a run
+- :doc:`flexpart_users`: FLEXPART's releases, ``COMMAND`` settings and
+  particle output in runtraj, and where the other guides differ for it
 
 .. toctree::
    :hidden:
@@ -92,3 +94,4 @@ word in the :doc:`../getting_started/glossary`.
    :caption: FLEXPART
 
    flexpart
+   flexpart_users
