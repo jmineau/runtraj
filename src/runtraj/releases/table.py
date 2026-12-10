@@ -39,7 +39,7 @@ _EXACT_FLOATS: dict[str, Any] = (
 )
 
 #: The columns of a release table, one row per release point.
-COLUMNS = ("group", "time", "longitude", "latitude", "altitude", "altitude_ref")
+COLUMNS = ("group", "time", "longitude", "latitude", "height", "height_ref")
 
 #: Column names a release table once took, and the name each is now.
 _OLD_NAMES = {
@@ -47,10 +47,11 @@ _OLD_NAMES = {
     "lon": "longitude",
     "lati": "latitude",
     "lat": "latitude",
-    "zagl": "altitude",
-    "zmsl": "altitude",
-    "z": "altitude",
-    "height_ref": "altitude_ref",
+    "zagl": "height",
+    "zmsl": "height",
+    "z": "height",
+    "altitude": "height",
+    "altitude_ref": "height_ref",
 }
 
 
@@ -65,7 +66,7 @@ def releases_to_frame(releases: Iterable[Release]) -> pd.DataFrame:
 
     The columns are ``group`` (the release's position, shared by the rows
     of a column or multipoint release), ``time``, ``longitude``,
-    ``latitude``, ``altitude``, ``altitude_ref``, and one column per label
+    ``latitude``, ``height``, ``height_ref``, and one column per label
     in any release's ``attrs``.
     """
     releases = list(releases)
@@ -76,8 +77,8 @@ def releases_to_frame(releases: Iterable[Release]) -> pd.DataFrame:
             "time": r.time,
             "longitude": lon,
             "latitude": lat,
-            "altitude": alt,
-            "altitude_ref": r.altitude_ref,
+            "height": alt,
+            "height_ref": r.height_ref,
             **{k: r.attrs.get(k) for k in labels},
         }
         for idx, r in enumerate(releases)
@@ -101,9 +102,12 @@ def _check_column_names(columns: Iterable[Any]) -> None:
         if new is None or col == new:
             continue
         extra = (
-            ", and add an altitude_ref column of msl (a zmsl column was read as "
+            ", and add a height_ref column of msl (a zmsl column was read as "
             "heights above sea level)"
             if name == "zmsl"
+            else ", and set height_ref to msl if the values are above sea level "
+            "(a GPS altitude is); without height_ref they are read as above ground"
+            if name == "altitude"
             else ""
         )
         raise ValueError(
@@ -112,17 +116,17 @@ def _check_column_names(columns: Iterable[Any]) -> None:
         )
 
 
-def _with_altitude_ref(frame: pd.DataFrame) -> pd.DataFrame:
-    """Return *frame* with an ``altitude_ref`` column, ``agl`` on every row when it has none."""
-    if "altitude_ref" in frame.columns:
+def _with_height_ref(frame: pd.DataFrame) -> pd.DataFrame:
+    """Return *frame* with an ``height_ref`` column, ``agl`` on every row when it has none."""
+    if "height_ref" in frame.columns:
         return frame
-    _refuse_misnamed_altitude_ref(frame)
-    return frame.assign(altitude_ref="agl")
+    _refuse_misnamed_height_ref(frame)
+    return frame.assign(height_ref="agl")
 
 
-def _refuse_misnamed_altitude_ref(frame: pd.DataFrame) -> None:
+def _refuse_misnamed_height_ref(frame: pd.DataFrame) -> None:
     """
-    Raise if a label column holds only ``agl`` and ``msl``, as an ``altitude_ref`` column would.
+    Raise if a label column holds only ``agl`` and ``msl``, as an ``height_ref`` column would.
 
     Under another name, such as ``alt_ref``, the column would be kept as a
     label and every height read as above ground: 1500 m above sea level as
@@ -135,10 +139,10 @@ def _refuse_misnamed_altitude_ref(frame: pd.DataFrame) -> None:
         refs = {str(v).strip().lower() for v in values}
         if refs and refs <= {"agl", "msl"}:
             raise ValueError(
-                f"The column {col!r} holds altitude references "
+                f"The column {col!r} holds height references "
                 f"({', '.join(sorted(refs))}), but only a column named "
-                "'altitude_ref' is read as one, so every height would be taken "
-                "as agl. Did you mean 'altitude_ref'? Rename the column."
+                "'height_ref' is read as one, so every height would be taken "
+                "as agl. Did you mean 'height_ref'? Rename the column."
             )
 
 
@@ -151,8 +155,8 @@ def release_rows(frame: pd.DataFrame) -> pd.DataFrame:
     Check a release table and return it with each row's release id, kind, and location.
 
     The table has a row per release point, as ``releases.csv`` does, with
-    ``time``, ``longitude``, ``latitude``, and ``altitude`` columns (see
-    :func:`~runtraj.releases.releases_from_frame`). The result has ``altitude_ref`` and three
+    ``time``, ``longitude``, ``latitude``, and ``height`` columns (see
+    :func:`~runtraj.releases.releases_from_frame`). The result has ``height_ref`` and three
     more columns:
     ``release`` (the id), ``kind`` (``point``, ``column``, or
     ``multipoint``), and ``location`` (the location id). A release listed
@@ -165,20 +169,20 @@ def release_rows(frame: pd.DataFrame) -> pd.DataFrame:
         For anything a release would refuse: a missing column, a longitude
         or latitude out of range or empty, a height that is empty or not
         finite, a negative height above ground, rows of one group that
-        differ in time or altitude reference, a column whose two heights are
+        differ in time or height reference, a column whose two heights are
         equal, or two different releases with one id. Also for a release
         column under another name, such as ``lat``, and a misnamed
-        ``altitude_ref`` column (:func:`~runtraj.releases.releases_from_frame`).
+        ``height_ref`` column (:func:`~runtraj.releases.releases_from_frame`).
     """
     _check_column_names(frame.columns)
-    required = ("time", "longitude", "latitude", "altitude")
+    required = ("time", "longitude", "latitude", "height")
     missing = [c for c in required if c not in frame.columns]
     if missing:
         raise ValueError(
             f"The release table has no {' or '.join(missing)} column; its "
             f"columns are {[str(c) for c in frame.columns]}."
         )
-    frame = _with_altitude_ref(frame)
+    frame = _with_height_ref(frame)
     clash = [c for c in frame.columns if c in ROW_COLUMNS]
     if clash:
         raise ValueError(
@@ -186,7 +190,7 @@ def release_rows(frame: pd.DataFrame) -> pd.DataFrame:
             "those names. Rename the column."
         )
     n = len(frame)
-    ref = frame["altitude_ref"].astype(str).str.lower().to_numpy()
+    ref = frame["height_ref"].astype(str).str.lower().to_numpy()
     # Group keys as text: a file that mixes numeric and string ids must not
     # split one release into two. A row with no group (no column, or a blank
     # cell) is a release of its own: its key starts with NUL, so no group
@@ -221,9 +225,9 @@ def release_rows(frame: pd.DataFrame) -> pd.DataFrame:
 
     lon = numbers("longitude")
     lat = numbers("latitude")
-    alt = numbers("altitude")
+    alt = numbers("height")
     time = _times(frame["time"], fail)
-    fail(~np.isin(ref, ("agl", "msl")), "altitude_ref must be 'agl' or 'msl'.")
+    fail(~np.isin(ref, ("agl", "msl")), "height_ref must be 'agl' or 'msl'.")
     for bad, message in point_errors(lon, lat, alt, ref):
         fail(bad, message)
 
@@ -240,7 +244,7 @@ def release_rows(frame: pd.DataFrame) -> pd.DataFrame:
     size = g["code"].transform("size").to_numpy()
     fail(
         g["ref"].transform("nunique").to_numpy() > 1,
-        "All rows in one release group must share the same altitude_ref.",
+        "All rows in one release group must share the same height_ref.",
     )
     fail(
         g["time"].transform("nunique").to_numpy() > 1,
@@ -291,7 +295,7 @@ def release_rows(frame: pd.DataFrame) -> pd.DataFrame:
     location = group_location[codes]
     ids = group_ids[codes]
     out = frame.assign(
-        time=time, altitude_ref=ref, release=ids, kind=kind, location=location
+        time=time, height_ref=ref, release=ids, kind=kind, location=location
     )
 
     # A release id names its result files: one id, one release.
@@ -345,7 +349,7 @@ def _times(column: pd.Series, fail: Callable[[np.ndarray, str], None]) -> pd.Ser
 def _build(
     kind: str,
     time: dt.datetime,
-    altitude_ref: VerticalReference,
+    height_ref: VerticalReference,
     attrs: dict[str, Any],
     lon: np.ndarray,
     lat: np.ndarray,
@@ -361,9 +365,9 @@ def _build(
         return PointRelease.model_construct(
             longitude=float(lon[0]),
             latitude=float(lat[0]),
-            altitude=float(alt[0]),
+            height=float(alt[0]),
             time=time,
-            altitude_ref=altitude_ref,
+            height_ref=height_ref,
             attrs=attrs,
         )
     if kind == "column":
@@ -373,15 +377,15 @@ def _build(
             bottom=float(alt.min()),
             top=float(alt.max()),
             time=time,
-            altitude_ref=altitude_ref,
+            height_ref=height_ref,
             attrs=attrs,
         )
     return MultiPointRelease.model_construct(
         longitudes=tuple(lon.tolist()),
         latitudes=tuple(lat.tolist()),
-        altitudes=tuple(alt.tolist()),
+        heights=tuple(alt.tolist()),
         time=time,
-        altitude_ref=altitude_ref,
+        height_ref=height_ref,
         attrs=attrs,
     )
 
@@ -403,9 +407,9 @@ def releases_from_rows(rows: pd.DataFrame) -> list[Release]:
     times = pd.DatetimeIndex(rows["time"]).to_pydatetime()
     lon = rows["longitude"].to_numpy(dtype=float)
     lat = rows["latitude"].to_numpy(dtype=float)
-    alt = rows["altitude"].to_numpy(dtype=float)
+    alt = rows["height"].to_numpy(dtype=float)
     kind = rows["kind"].to_numpy()
-    ref = rows["altitude_ref"].to_numpy()
+    ref = rows["height_ref"].to_numpy()
     releases = []
     for idx in rows.groupby("release", sort=False).indices.values():
         i = idx[0]
@@ -431,20 +435,20 @@ def releases_from_frame(frame: pd.DataFrame) -> list[Release]:
     """
     Check a table with a row per release point and build its releases.
 
-    The table needs ``time``, ``longitude``, ``latitude``, and ``altitude``
+    The table needs ``time``, ``longitude``, ``latitude``, and ``height``
     columns. Each row is one :class:`~runtraj.PointRelease`, unless a ``group``
     column groups rows into one release: a group of two rows at one
     location is a :class:`~runtraj.ColumnRelease`, any other group a
     :class:`~runtraj.MultiPointRelease`.
 
-    The columns are ``time``, ``longitude``, ``latitude``, ``altitude`` (m),
-    ``group``, and ``altitude_ref`` (``agl`` or ``msl``), each by that name
-    in lower case. Without an ``altitude_ref`` column, altitudes are above
+    The columns are ``time``, ``longitude``, ``latitude``, ``height`` (m),
+    ``group``, and ``height_ref`` (``agl`` or ``msl``), each by that name
+    in lower case. Without an ``height_ref`` column, heights are above
     ground level. Any other column becomes a label in each release's
     ``attrs``; for a group, labels come from its first row. A release column
-    under another name, such as ``lat``, ``zagl`` or ``Time``, is refused,
+    under another name, such as ``lat``, ``zagl``, ``altitude`` or ``Time``, is refused,
     naming the one to use, and so is a label column that holds only ``agl``
-    and ``msl``, such as ``alt_ref``, when there is no ``altitude_ref``
+    and ``msl``, such as ``alt_ref``, when there is no ``height_ref``
     column, since its heights would be read with the wrong reference.
 
     Returns
@@ -499,7 +503,7 @@ def read_release_frame(path: str | Path | IO[str]) -> pd.DataFrame:
         name = path if isinstance(path, (str, Path)) else "The releases file"
         raise ValueError(
             f"{name} is empty. A releases file needs a header row, such as "
-            "time,longitude,latitude,altitude, and a row per release."
+            "time,longitude,latitude,height, and a row per release."
         ) from None
     if hasattr(path, "seek"):
         path.seek(0)
@@ -519,7 +523,7 @@ def read_releases(path: str | Path | IO[str]) -> list[Release]:
     """
     Read releases from a CSV file.
 
-    The file needs columns for time, longitude, latitude, and altitude, and
+    The file needs columns for time, longitude, latitude, and height, and
     may group rows into one release with ``group``. See
     :func:`~runtraj.releases.releases_from_frame` for the rules and the column names.
 
@@ -566,13 +570,13 @@ def append_releases_csv(text: str, releases: Iterable[Release]) -> str:
     as written. Label columns are filled from each release's ``attrs`` or
     left empty. New releases are numbered after the largest ``group`` in
     the file. When a new release's heights are above sea level and the file
-    has no ``altitude_ref`` column, the column is added, with ``agl`` on the
+    has no ``height_ref`` column, the column is added, with ``agl`` on the
     existing rows.
 
     Raises
     ------
     ValueError
-        If the file lacks a time, longitude, latitude, or altitude column,
+        If the file lacks a time, longitude, latitude, or height column,
         names one of the release columns another way (``lat``), or has no
         ``group`` column for a column or multipoint release.
     """
@@ -582,7 +586,7 @@ def append_releases_csv(text: str, releases: Iterable[Release]) -> str:
     columns = list(pd.read_csv(StringIO(text), nrows=0).columns)
     _check_column_names(columns)
     missing = [
-        f for f in ("time", "longitude", "latitude", "altitude") if f not in columns
+        f for f in ("time", "longitude", "latitude", "height") if f not in columns
     ]
     if missing:
         raise ValueError(f"releases.csv lacks a column for {missing}; cannot append.")
@@ -591,13 +595,13 @@ def append_releases_csv(text: str, releases: Iterable[Release]) -> str:
             "releases.csv has no group column, so a column or multipoint release "
             "cannot be appended; add a group column to the file."
         )
-    if "altitude_ref" not in columns and any(r.altitude_ref != "agl" for r in releases):
+    if "height_ref" not in columns and any(r.height_ref != "agl" for r in releases):
         # The one case that rewrites the existing rows: they gain the column.
         existing = pd.read_csv(StringIO(text), dtype=str, keep_default_na=False)
-        text = existing.assign(altitude_ref="agl").to_csv(
+        text = existing.assign(height_ref="agl").to_csv(
             index=False, lineterminator="\n"
         )
-        columns.append("altitude_ref")
+        columns.append("height_ref")
 
     new = _csv_frame(releases)
     if "group" in columns:

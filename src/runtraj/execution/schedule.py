@@ -43,6 +43,7 @@ from runtraj._paths import is_url
 from runtraj.execution.inputs import RELEASES, SITES, get, lock, put
 from runtraj.project import Project
 from runtraj.releases import PointRelease
+from runtraj.releases.table import _check_column_names
 
 logger = logging.getLogger(__name__)
 
@@ -58,8 +59,8 @@ MAX_BACKFILL_HOURS = 24 * 7
 #: The most ``--delay`` may be: a week. A longer delay is a typo (``100000`` is
 #: 11 years), and every hour it covers would be run against met that is not there yet.
 MAX_DELAY_HOURS = 24 * 7
-#: The columns ``sites.csv`` needs; ``altitude_ref`` (``agl`` or ``msl``) is optional.
-SITE_COLUMNS = ("longitude", "latitude", "altitude")
+#: The columns ``sites.csv`` needs; ``height_ref`` (``agl`` or ``msl``) is optional.
+SITE_COLUMNS = ("longitude", "latitude", "height")
 
 
 def check_now(now: datetime | None) -> datetime:
@@ -127,8 +128,8 @@ def read_sites(directory: str | Path) -> list[dict[str, Any]]:
     """
     Return the sites in a project's ``sites.csv``.
 
-    Each row needs ``longitude``, ``latitude`` and ``altitude``; an
-    ``altitude_ref`` column (``agl``, the default, or ``msl``) is kept.
+    Each row needs ``longitude``, ``latitude`` and ``height``; an
+    ``height_ref`` column (``agl``, the default, or ``msl``) is kept.
     Other columns, such as a site's name, are ignored.
 
     Raises
@@ -137,7 +138,8 @@ def read_sites(directory: str | Path) -> list[dict[str, Any]]:
         If the project has no ``sites.csv``.
     ValueError
         If a column is missing (the message names the columns the file
-        has), a value is empty or not a number, a site would not make a
+        has) or is named ``altitude`` or ``altitude_ref``, as it was before
+        ``height`` and ``height_ref``, a value is empty or not a number, a site would not make a
         valid release (a latitude beyond 90, say), or there are no rows.
         The message names the line.
 
@@ -150,12 +152,15 @@ def read_sites(directory: str | Path) -> list[dict[str, Any]]:
     if not path.is_file():
         raise FileNotFoundError(
             f"{Path(directory).name} has no {SITES}: a schedule needs the places "
-            "to add a release at each hour (longitude, latitude, altitude)."
+            "to add a release at each hour (longitude, latitude, height)."
         )
     with path.open(newline="", encoding="utf-8-sig") as file:
         reader = csv.DictReader(file)
         rows = list(reader)
     header = reader.fieldnames or []
+    _check_column_names(
+        [c for c in header if c.lower() in ("altitude", "altitude_ref")]
+    )
     missing = [c for c in SITE_COLUMNS if c not in header]
     if not rows or missing:
         found = ", ".join(map(repr, header)) if header else "none"
@@ -177,8 +182,8 @@ def read_sites(directory: str | Path) -> list[dict[str, Any]]:
             raise ValueError(
                 f"{SITES} line {line}: {numbers} is not all numbers."
             ) from None
-        if (row.get("altitude_ref") or "").strip():
-            site["altitude_ref"] = row["altitude_ref"].strip()
+        if (row.get("height_ref") or "").strip():
+            site["height_ref"] = row["height_ref"].strip()
         if not all(math.isfinite(site[c]) for c in SITE_COLUMNS):
             raise ValueError(f"{SITES} line {line}: not all numbers.")
         try:
@@ -188,7 +193,7 @@ def read_sites(directory: str | Path) -> list[dict[str, Any]]:
                 str(e["msg"]).removeprefix("Value error, ") for e in error.errors()
             )
             raise ValueError(f"{SITES} line {line}: {reasons}") from None
-        key = tuple(site.get(c) for c in (*SITE_COLUMNS, "altitude_ref"))
+        key = tuple(site.get(c) for c in (*SITE_COLUMNS, "height_ref"))
         if key in lines:
             logger.warning(
                 "%s line %d repeats line %d: the site is used once.",
@@ -210,7 +215,7 @@ def hourly_releases(
 
     Examples
     --------
-    >>> site = {"longitude": -111.85, "latitude": 40.77, "altitude": 5.0}
+    >>> site = {"longitude": -111.85, "latitude": 40.77, "height": 5.0}
     >>> [r.id for r in hourly_releases([site], [datetime(2026, 10, 29, 10)])]
     ['202610291000_-111.85_40.77_5']
     """

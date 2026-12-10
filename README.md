@@ -73,7 +73,7 @@ release = runtraj.PointRelease(
     time="2023-07-15 18:00",   # UTC
     longitude=-111.848,
     latitude=40.766,
-    altitude=10,               # meters above ground
+    height=10,               # meters above ground
 )
 met = "/data/hrrr"             # a folder of ARL files; their headers say what they hold
 

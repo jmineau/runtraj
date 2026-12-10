@@ -53,23 +53,17 @@ def test_format_coord_small_positive():
 
 
 def test_location_id_point_basic():
-    r = PointRelease(
-        time="202301011200", longitude=-111.85, latitude=40.77, altitude=5.0
-    )
+    r = PointRelease(time="202301011200", longitude=-111.85, latitude=40.77, height=5.0)
     assert r.location_id == "-111.85_40.77_5"
 
 
 def test_location_id_point_integer_coords():
-    r = PointRelease(
-        time="202301011200", longitude=-112.0, latitude=40.0, altitude=10.0
-    )
+    r = PointRelease(time="202301011200", longitude=-112.0, latitude=40.0, height=10.0)
     assert r.location_id == "-112_40_10"
 
 
 def test_location_id_point_fractional_height():
-    r = PointRelease(
-        time="202301011200", longitude=-111.85, latitude=40.77, altitude=2.5
-    )
+    r = PointRelease(time="202301011200", longitude=-111.85, latitude=40.77, height=2.5)
     assert r.location_id == "-111.85_40.77_2.5"
 
 
@@ -105,7 +99,7 @@ def test_columns_that_differ_only_in_top_get_different_ids():
 
 
 # ---------------------------------------------------------------------------
-# location_id - altitude reference
+# location_id - height reference
 # ---------------------------------------------------------------------------
 
 
@@ -117,8 +111,8 @@ def test_columns_that_differ_only_in_top_get_different_ids():
                 time="202101150600",
                 longitude=-112,
                 latitude=40.5,
-                altitude=100,
-                altitude_ref=ref,
+                height=100,
+                height_ref=ref,
             ),
             "202101150600_-112_40.5_100",
         ),
@@ -129,7 +123,7 @@ def test_columns_that_differ_only_in_top_get_different_ids():
                 latitude=40.5,
                 bottom=0,
                 top=3000,
-                altitude_ref=ref,
+                height_ref=ref,
             ),
             "202101150600_-112_40.5_X0-3000",
         ),
@@ -138,8 +132,8 @@ def test_columns_that_differ_only_in_top_get_different_ids():
                 time="202101150600",
                 longitudes=[-112, -112.1],
                 latitudes=[40.5, 40.6],
-                altitudes=[100, 200],
-                altitude_ref=ref,
+                heights=[100, 200],
+                height_ref=ref,
             ),
             None,
         ),
@@ -147,7 +141,7 @@ def test_columns_that_differ_only_in_top_get_different_ids():
     ids=["point", "column", "multipoint"],
 )
 def test_msl_and_agl_releases_get_different_ids(make, agl_id):
-    """Releases that differ only in altitude reference once shared an id."""
+    """Releases that differ only in height reference once shared an id."""
     agl, msl = make("agl"), make("msl")
     assert msl.id == agl.id + "msl"
     assert not agl.id.endswith("msl")
@@ -165,10 +159,10 @@ def test_location_id_multipoint_stable():
     lats = [40.77, 40.78, 40.76]
     alts = [5, 5, 5]
     r1 = MultiPointRelease(
-        time="202301011200", longitudes=lons, latitudes=lats, altitudes=alts
+        time="202301011200", longitudes=lons, latitudes=lats, heights=alts
     )
     r2 = MultiPointRelease(
-        time="202301011200", longitudes=lons, latitudes=lats, altitudes=alts
+        time="202301011200", longitudes=lons, latitudes=lats, heights=alts
     )
     assert r1.location_id == r2.location_id
 
@@ -178,13 +172,13 @@ def test_location_id_multipoint_order_independent():
         time="202301011200",
         longitudes=[-111.85, -111.86],
         latitudes=[40.77, 40.78],
-        altitudes=[5, 5],
+        heights=[5, 5],
     )
     r_b = MultiPointRelease(
         time="202301011200",
         longitudes=[-111.86, -111.85],
         latitudes=[40.78, 40.77],
-        altitudes=[5, 5],
+        heights=[5, 5],
     )
     assert r_a.location_id == r_b.location_id
 
@@ -194,7 +188,7 @@ def test_location_id_multipoint_starts_with_multi():
         time="202301011200",
         longitudes=[-111.85, -111.86],
         latitudes=[40.77, 40.78],
-        altitudes=[5, 5],
+        heights=[5, 5],
     )
     assert r.location_id.startswith("multi_")
 
@@ -204,7 +198,7 @@ def test_location_id_multipoint_hash_length():
         time="202301011200",
         longitudes=[-111.85, -111.86],
         latitudes=[40.77, 40.78],
-        altitudes=[5, 5],
+        heights=[5, 5],
     )
     hash_part = r.location_id.replace("multi_", "")
     assert len(hash_part) == 10
@@ -223,7 +217,7 @@ def test_location_id_multipoint_matches_spec():
         time="202301011200",
         longitudes=[-111.85, -111.86],
         latitudes=[40.77, 40.78],
-        altitudes=[5, 5],
+        heights=[5, 5],
     )
     assert r.location_id == f"multi_{expected_hash}"
 
@@ -233,13 +227,13 @@ def test_location_id_multipoint_differs_for_different_points():
         time="202301011200",
         longitudes=[-111.85, -111.86],
         latitudes=[40.77, 40.78],
-        altitudes=[5, 5],
+        heights=[5, 5],
     )
     r_b = MultiPointRelease(
         time="202301011200",
         longitudes=[-111.85, -111.87],
         latitudes=[40.77, 40.79],
-        altitudes=[5, 5],
+        heights=[5, 5],
     )
     assert r_a.location_id != r_b.location_id
 
@@ -268,8 +262,8 @@ def test_release_points_multipoint(multipoint_release):
 def test_release_coordinates(point_release):
     assert point_release.longitude == -111.85
     assert point_release.latitude == 40.77
-    assert point_release.altitude == 5.0
-    assert point_release.altitude_ref == "agl"
+    assert point_release.height == 5.0
+    assert point_release.height_ref == "agl"
 
 
 def test_release_column_top_bottom(column_release):
@@ -278,21 +272,19 @@ def test_release_column_top_bottom(column_release):
 
 
 def test_point_has_no_bottom():
-    r = PointRelease(
-        time="202301011200", longitude=-111.85, latitude=40.77, altitude=5.0
-    )
+    r = PointRelease(time="202301011200", longitude=-111.85, latitude=40.77, height=5.0)
     with pytest.raises(AttributeError):
         _ = r.bottom
     with pytest.raises(AttributeError):
         _ = r.top
 
 
-def test_column_has_no_altitude():
+def test_column_has_no_height():
     r = ColumnRelease(
         time="202301011200", longitude=-111.85, latitude=40.77, bottom=5.0, top=50.0
     )
     with pytest.raises(AttributeError):
-        _ = r.altitude
+        _ = r.height
 
 
 def test_release_time_iso_string():
@@ -300,7 +292,7 @@ def test_release_time_iso_string():
         time="2023-01-01T12:00:00",
         longitude=-111.85,
         latitude=40.77,
-        altitude=5.0,
+        height=5.0,
     )
     assert r.time == dt.datetime(2023, 1, 1, 12, 0)
 
@@ -310,7 +302,7 @@ def test_release_time_compact_string():
         time="202301011200",
         longitude=-111.85,
         latitude=40.77,
-        altitude=5.0,
+        height=5.0,
     )
     assert r.time == dt.datetime(2023, 1, 1, 12, 0)
 
@@ -320,7 +312,7 @@ def test_release_time_aware_input_normalizes_to_naive_utc():
         time="2023-01-01T05:00:00-07:00",
         longitude=-111.85,
         latitude=40.77,
-        altitude=5.0,
+        height=5.0,
     )
     assert r.time == dt.datetime(2023, 1, 1, 12, 0)
     assert r.time.tzinfo is None
@@ -330,18 +322,18 @@ def test_release_time_aware_input_normalizes_to_naive_utc():
 def test_release_time_text_that_is_not_iso_or_compact_is_refused(text):
     """05/07/2023 was read as 7 May, and refused only when the day was above 12."""
     with pytest.raises(ValueError, match="is not ISO 8601"):
-        PointRelease(time=text, longitude=-111.85, latitude=40.77, altitude=5.0)
+        PointRelease(time=text, longitude=-111.85, latitude=40.77, height=5.0)
 
 
 def test_read_releases_refuses_a_day_first_time_and_names_the_row():
-    text = "time,longitude,latitude,altitude\n2023-07-15 18:00,-111.8,40.7,10\n05/07/2023 18:00,-111.8,40.7,10\n"
+    text = "time,longitude,latitude,height\n2023-07-15 18:00,-111.8,40.7,10\n05/07/2023 18:00,-111.8,40.7,10\n"
     with pytest.raises(ValueError, match="row 1: time is '05/07/2023 18:00'"):
         read_releases(io.StringIO(text))
 
 
 def test_read_releases_reads_iso_and_compact_times_with_or_without_an_offset():
     text = (
-        "time,longitude,latitude,altitude\n"
+        "time,longitude,latitude,height\n"
         "2023-07-15 18:00,-111.8,40.7,10\n"
         "202307151900,-111.8,40.7,10\n"
         "2023-07-15T14:00:00-06:00,-111.8,40.7,10\n"
@@ -353,9 +345,7 @@ def test_read_releases_reads_iso_and_compact_times_with_or_without_an_offset():
 
 def test_read_releases_refuses_an_empty_time():
     with pytest.raises(ValueError, match="row 0: time is empty"):
-        read_releases(
-            io.StringIO("time,longitude,latitude,altitude\n,-111.8,40.7,10\n")
-        )
+        read_releases(io.StringIO("time,longitude,latitude,height\n,-111.8,40.7,10\n"))
 
 
 def test_release_time_keeps_its_seconds_and_drops_anything_finer():
@@ -364,7 +354,7 @@ def test_release_time_keeps_its_seconds_and_drops_anything_finer():
         time=pd.Timestamp("2026-02-08T19:37:37.282009602"),
         longitude=-94.91,
         latitude=29.22,
-        altitude=5.0,
+        height=5.0,
     )
     assert r.time == dt.datetime(2026, 2, 8, 19, 37, 37)
 
@@ -372,10 +362,10 @@ def test_release_time_keeps_its_seconds_and_drops_anything_finer():
 def test_a_release_id_has_seconds_only_when_its_time_does():
     """An id on the minute is the one it always was; seconds add two digits."""
     on_minute = PointRelease(
-        time="2024-07-18 12:00", longitude=-111.8, latitude=40.7, altitude=5
+        time="2024-07-18 12:00", longitude=-111.8, latitude=40.7, height=5
     )
     later = PointRelease(
-        time="2024-07-18 12:00:40", longitude=-111.8, latitude=40.7, altitude=5
+        time="2024-07-18 12:00:40", longitude=-111.8, latitude=40.7, height=5
     )
 
     assert on_minute.id == "202407181200_-111.8_40.7_5"
@@ -383,14 +373,14 @@ def test_a_release_id_has_seconds_only_when_its_time_does():
     # The id dates the particles, so it must give back the release's own time.
     assert parse_release_id(later.id) == (later.time, "-111.8_40.7_5")
     assert (
-        PointRelease(time="20240718120040", longitude=0, latitude=0, altitude=1).time
+        PointRelease(time="20240718120040", longitude=0, latitude=0, height=1).time
         == later.time
     )
 
 
 def test_two_releases_seconds_apart_at_one_place_are_two_releases():
     table = io.StringIO(
-        "time,longitude,latitude,altitude\n"
+        "time,longitude,latitude,height\n"
         "2024-07-18 12:00:00,-111.8,40.7,5\n"
         "2024-07-18 12:00:40,-111.8,40.7,5\n"
     )
@@ -400,39 +390,39 @@ def test_two_releases_seconds_apart_at_one_place_are_two_releases():
 def test_a_release_with_seconds_reads_back_from_csv_as_it_was_made():
     """The CSV holds whole seconds, so a time with a fraction of a second came back unequal."""
     r = PointRelease(
-        time="2023-07-15T18:00:30.5", longitude=-111.85, latitude=40.77, altitude=5
+        time="2023-07-15T18:00:30.5", longitude=-111.85, latitude=40.77, height=5
     )
     assert r.time == dt.datetime(2023, 7, 15, 18, 0, 30)
     assert read_releases(io.StringIO(releases_to_csv([r]))) == [r]
     table = io.StringIO(
-        "time,longitude,latitude,altitude\n2023-07-15T18:00:30.5,-111.85,40.77,5\n"
+        "time,longitude,latitude,height\n2023-07-15T18:00:30.5,-111.85,40.77,5\n"
     )
     assert read_releases(table) == [r]
 
 
 def test_release_equality():
     r1 = PointRelease(
-        time="202301011200", longitude=-111.85, latitude=40.77, altitude=5.0
+        time="202301011200", longitude=-111.85, latitude=40.77, height=5.0
     )
     r2 = PointRelease(
-        time="202301011200", longitude=-111.85, latitude=40.77, altitude=5.0
+        time="202301011200", longitude=-111.85, latitude=40.77, height=5.0
     )
     assert r1 == r2
 
 
 def test_release_inequality_time():
     r1 = PointRelease(
-        time="202301011200", longitude=-111.85, latitude=40.77, altitude=5.0
+        time="202301011200", longitude=-111.85, latitude=40.77, height=5.0
     )
     r2 = PointRelease(
-        time="202301011300", longitude=-111.85, latitude=40.77, altitude=5.0
+        time="202301011300", longitude=-111.85, latitude=40.77, height=5.0
     )
     assert r1 != r2
 
 
 def test_release_inequality_across_types():
     r1 = PointRelease(
-        time="202301011200", longitude=-111.85, latitude=40.77, altitude=5.0
+        time="202301011200", longitude=-111.85, latitude=40.77, height=5.0
     )
     r2 = ColumnRelease(
         time="202301011200", longitude=-111.85, latitude=40.77, bottom=5.0, top=50.0
@@ -442,15 +432,15 @@ def test_release_inequality_across_types():
 
 def test_release_init_rejects_missing_time():
     with pytest.raises(ValueError, match="'time' must be provided"):
-        PointRelease(time=None, longitude=-111.85, latitude=40.77, altitude=5.0)
+        PointRelease(time=None, longitude=-111.85, latitude=40.77, height=5.0)
 
 
 def test_release_init_parses_iso_and_compact_strings():
     r_iso = PointRelease(
-        time="2023-01-01T12:00:00", longitude=-111.85, latitude=40.77, altitude=5.0
+        time="2023-01-01T12:00:00", longitude=-111.85, latitude=40.77, height=5.0
     )
     r_compact = PointRelease(
-        time="202301011200", longitude=-111.85, latitude=40.77, altitude=5.0
+        time="202301011200", longitude=-111.85, latitude=40.77, height=5.0
     )
     expected = dt.datetime(2023, 1, 1, 12, 0)
     assert r_iso.time == expected
@@ -501,14 +491,12 @@ def test_release_geometry_without_shapely_names_the_extra(monkeypatch, point_rel
 
 def test_longitude_out_of_range_raises():
     with pytest.raises(ValueError, match="longitude"):
-        PointRelease(time="202301011200", longitude=200.0, latitude=40.77, altitude=5.0)
+        PointRelease(time="202301011200", longitude=200.0, latitude=40.77, height=5.0)
 
 
 def test_latitude_out_of_range_raises():
     with pytest.raises(ValueError, match="latitude"):
-        PointRelease(
-            time="202301011200", longitude=-111.85, latitude=-95.0, altitude=5.0
-        )
+        PointRelease(time="202301011200", longitude=-111.85, latitude=-95.0, height=5.0)
 
 
 @pytest.mark.parametrize(
@@ -517,20 +505,20 @@ def test_latitude_out_of_range_raises():
         ("longitude", np.nan, "longitude must be a number"),
         ("latitude", np.nan, "latitude must be a number"),
         ("longitude", np.inf, "longitude must be a number"),
-        ("altitude", np.nan, "altitude must be a finite number"),
-        ("altitude", np.inf, "altitude must be a finite number"),
+        ("height", np.nan, "height must be a finite number"),
+        ("height", np.inf, "height must be a finite number"),
     ],
 )
 def test_a_point_with_a_nan_or_infinite_coordinate_is_refused(field, value, message):
     """A NaN passed the range checks and failed later at ``.id``, naming no field."""
-    point = {"longitude": -111.85, "latitude": 40.77, "altitude": 5.0}
+    point = {"longitude": -111.85, "latitude": 40.77, "height": 5.0}
     with pytest.raises(ValueError, match=message):
         PointRelease(time="202301011200", **{**point, field: value})
 
 
 @pytest.mark.parametrize(("bottom", "top"), [(np.nan, 100.0), (0.0, np.inf)])
 def test_a_column_with_a_nan_or_infinite_height_is_refused(bottom, top):
-    with pytest.raises(ValueError, match="altitude must be a finite number"):
+    with pytest.raises(ValueError, match="height must be a finite number"):
         ColumnRelease(
             time="202301011200",
             longitude=-111.85,
@@ -546,33 +534,33 @@ def test_a_multipoint_release_with_a_nan_point_is_refused():
             time="202301011200",
             longitudes=[-111.0, np.nan],
             latitudes=[40.0, 40.5],
-            altitudes=[10.0, 20.0],
+            heights=[10.0, 20.0],
         )
 
 
 def test_a_releases_file_with_an_empty_longitude_names_the_row():
-    text = "time,longitude,latitude,altitude\n2023-07-15 18:00,-111.8,40.7,10\n2023-07-15 18:00,,40.7,10\n"
+    text = "time,longitude,latitude,height\n2023-07-15 18:00,-111.8,40.7,10\n2023-07-15 18:00,,40.7,10\n"
     with pytest.raises(ValueError, match="row 1: longitude must be a number"):
         read_releases(io.StringIO(text))
 
 
-def test_negative_agl_altitude_raises():
-    with pytest.raises(ValueError, match="AGL altitudes"):
+def test_negative_agl_height_raises():
+    with pytest.raises(ValueError, match="AGL heights"):
         PointRelease(
-            time="202301011200", longitude=-111.85, latitude=40.77, altitude=-1.0
+            time="202301011200", longitude=-111.85, latitude=40.77, height=-1.0
         )
 
 
-def test_negative_msl_altitude_is_allowed():
+def test_negative_msl_height_is_allowed():
     r = PointRelease(
         time="202301011200",
         longitude=-111.85,
         latitude=40.77,
-        altitude=-50.0,
-        altitude_ref="msl",
+        height=-50.0,
+        height_ref="msl",
     )
-    assert r.altitude == -50.0
-    assert r.altitude_ref == "msl"
+    assert r.height == -50.0
+    assert r.height_ref == "msl"
 
 
 def test_column_bottom_ge_top_raises():
@@ -595,7 +583,7 @@ def test_multipoint_length_mismatch_raises():
             time="202301011200",
             longitudes=[-111.85, -111.86],
             latitudes=[40.77],
-            altitudes=[5.0, 5.0],
+            heights=[5.0, 5.0],
         )
 
 
@@ -641,11 +629,9 @@ def test_release_from_points_two_different_xy_makes_multipoint():
 @pytest.mark.parametrize(
     "release",
     [
+        PointRelease(time="2021-01-15 12:00", longitude=10.0, latitude=50.0, height=10),
         PointRelease(
-            time="2021-01-15 12:00", longitude=10.0, latitude=50.0, altitude=10
-        ),
-        PointRelease(
-            time="2021-01-15 12:00", longitude=-111.85, latitude=40.77, altitude=5
+            time="2021-01-15 12:00", longitude=-111.85, latitude=40.77, height=5
         ),
         ColumnRelease(
             time="2021-01-15 12:00", longitude=-111.85, latitude=40.77, bottom=0, top=50
@@ -654,7 +640,7 @@ def test_release_from_points_two_different_xy_makes_multipoint():
             time="2021-01-15 12:00",
             longitudes=[-111.85, -111.86],
             latitudes=[40.77, 40.78],
-            altitudes=[5, 5],
+            heights=[5, 5],
         ),
     ],
 )
@@ -682,9 +668,7 @@ def test_release_from_points_column_sorts_bottom_top():
 
 
 def test_release_from_dict_point_round_trip():
-    r = PointRelease(
-        time="202301011200", longitude=-111.85, latitude=40.77, altitude=5.0
-    )
+    r = PointRelease(time="202301011200", longitude=-111.85, latitude=40.77, height=5.0)
     r2 = Release.from_dict(r.to_dict())
     assert isinstance(r2, PointRelease)
     assert r2 == r
@@ -704,7 +688,7 @@ def test_release_from_dict_multipoint_round_trip():
         time="202301011200",
         longitudes=[-111.85, -111.86],
         latitudes=[40.77, 40.78],
-        altitudes=[5.0, 5.0],
+        heights=[5.0, 5.0],
     )
     r2 = Release.from_dict(r.to_dict())
     assert isinstance(r2, MultiPointRelease)
@@ -719,21 +703,21 @@ def test_release_from_dict_multipoint_round_trip():
 def test_read_releases_basic(tmp_path):
     csv = tmp_path / "releases.csv"
     csv.write_text(
-        "time,latitude,longitude,altitude\n2023-01-01 12:00:00,40.77,-111.85,5.0\n"
+        "time,latitude,longitude,height\n2023-01-01 12:00:00,40.77,-111.85,5.0\n"
     )
     releases = read_releases(csv)
     assert len(releases) == 1
     assert isinstance(releases[0], PointRelease)
     assert releases[0].latitude == 40.77
     assert releases[0].longitude == -111.85
-    assert releases[0].altitude == 5.0
-    assert releases[0].altitude_ref == "agl"
+    assert releases[0].height == 5.0
+    assert releases[0].height_ref == "agl"
 
 
 def test_read_releases_multiple_rows(tmp_path):
     csv = tmp_path / "releases.csv"
     csv.write_text(
-        "time,latitude,longitude,altitude\n"
+        "time,latitude,longitude,height\n"
         "2023-01-01 12:00:00,40.77,-111.85,5.0\n"
         "2023-01-01 13:00:00,40.78,-111.86,5.0\n"
     )
@@ -744,7 +728,7 @@ def test_read_releases_multiple_rows(tmp_path):
 def test_read_releases_multipoint_via_group(tmp_path):
     csv = tmp_path / "releases.csv"
     csv.write_text(
-        "time,latitude,longitude,altitude,group\n"
+        "time,latitude,longitude,height,group\n"
         "2023-01-01 12:00:00,40.77,-111.85,5.0,0\n"
         "2023-01-01 12:00:00,40.78,-111.86,5.0,0\n"
         "2023-01-01 13:00:00,40.79,-111.87,5.0,1\n"
@@ -756,7 +740,7 @@ def test_read_releases_multipoint_via_group(tmp_path):
 
 
 def test_blank_group_cell_is_a_release_of_its_own():
-    csv = """time,longitude,latitude,altitude,group
+    csv = """time,longitude,latitude,height,group
 2024-01-15 18:00,-111.85,40.77,10,
 2024-01-15 18:00,-112.00,40.50,10,
 2024-01-15 18:00,-111.90,40.70,0,col
@@ -767,7 +751,7 @@ def test_blank_group_cell_is_a_release_of_its_own():
 
 
 def test_blank_group_rows_at_different_times_are_separate_releases():
-    csv = """time,longitude,latitude,altitude,group
+    csv = """time,longitude,latitude,height,group
 2024-01-15 18:00,-111.85,40.77,10,
 2024-01-15 19:00,-112.00,40.50,10,
 """
@@ -777,7 +761,7 @@ def test_blank_group_rows_at_different_times_are_separate_releases():
 def test_read_releases_group_with_mixed_times_raises(tmp_path):
     csv = tmp_path / "releases.csv"
     csv.write_text(
-        "time,latitude,longitude,altitude,group\n"
+        "time,latitude,longitude,height,group\n"
         "2023-01-01 12:00:00,40.77,-111.85,5.0,0\n"
         "2023-01-01 13:00:00,40.78,-111.86,5.0,0\n"
     )
@@ -788,21 +772,21 @@ def test_read_releases_group_with_mixed_times_raises(tmp_path):
 def test_read_releases_alt_column_names(tmp_path):
     csv = tmp_path / "releases.csv"
     csv.write_text(
-        "time,latitude,longitude,altitude\n2023-01-01 12:00:00,40.77,-111.85,5.0\n"
+        "time,latitude,longitude,height\n2023-01-01 12:00:00,40.77,-111.85,5.0\n"
     )
     releases = read_releases(csv)
     assert len(releases) == 1
     assert releases[0].latitude == 40.77
 
 
-def test_a_zmsl_column_names_altitude_and_altitude_ref(tmp_path):
-    """A zmsl column was read as heights above sea level; read as altitude now, it would be above ground."""
+def test_a_zmsl_column_names_height_and_height_ref(tmp_path):
+    """A zmsl column was read as heights above sea level; read as height now, it would be above ground."""
     csv = tmp_path / "releases.csv"
     csv.write_text(
         "time,latitude,longitude,zmsl\n2023-01-01 12:00:00,40.77,-111.85,1500.0\n"
     )
     with pytest.raises(
-        ValueError, match="'zmsl'.*Rename it to 'altitude', and add an altitude_ref"
+        ValueError, match="'zmsl'.*Rename it to 'height', and add a height_ref"
     ):
         read_releases(csv)
 
@@ -818,7 +802,7 @@ def test_multipoint_may_stack_heights_at_one_location(tmp_path):
         time="202508110440",
         longitudes=[-76.68869] * 5,
         latitudes=[37.76396] * 5,
-        altitudes=[100.0, 200.0, 300.0, 400.0, 500.0],
+        heights=[100.0, 200.0, 300.0, 400.0, 500.0],
     )
     path = tmp_path / "releases.csv"
     write_releases([release], path)
@@ -833,7 +817,7 @@ def test_multipoint_of_two_points_at_one_location_is_a_column():
             time="202301011200",
             longitudes=[-111.85, -111.85],
             latitudes=[40.77, 40.77],
-            altitudes=[100.0, 200.0],
+            heights=[100.0, 200.0],
         )
 
 
@@ -843,7 +827,7 @@ def test_two_points_apart_by_less_than_5_decimals_are_a_multipoint(tmp_path):
         time="202301011200",
         longitudes=[-111.850001, -111.85],
         latitudes=[40.77, 40.77],
-        altitudes=[100.0, 200.0],
+        heights=[100.0, 200.0],
     )
     path = tmp_path / "releases.csv"
     write_releases([release], path)
@@ -860,7 +844,7 @@ def test_releases_to_csv_header_and_rows(point_release, column_release):
     text = releases_to_csv([point_release, column_release])
     lines = text.splitlines()
 
-    assert lines[0] == "group,time,longitude,latitude,altitude,altitude_ref"
+    assert lines[0] == "group,time,longitude,latitude,height,height_ref"
     # One row per constituent point: 1 (point) + 2 (column).
     assert len(lines) == 1 + 1 + 2
     assert [line.split(",")[0] for line in lines[1:]] == ["0", "1", "1"]
@@ -869,7 +853,7 @@ def test_releases_to_csv_header_and_rows(point_release, column_release):
 
 def test_releases_to_csv_empty_has_only_header():
     assert releases_to_csv([]).splitlines() == [
-        "group,time,longitude,latitude,altitude,altitude_ref"
+        "group,time,longitude,latitude,height,height_ref"
     ]
 
 
@@ -885,7 +869,7 @@ def test_write_releases_round_trip_keeps_every_digit_of_a_coordinate(tmp_path):
         time="2023-07-15 18:00",
         longitude=-112.77728611209807,
         latitude=40.77,
-        altitude=5,
+        height=5,
     )
     loaded = read_releases(write_releases([release], tmp_path / "r.csv"))
     assert loaded[0].id == release.id
@@ -923,8 +907,8 @@ def test_write_releases_round_trip_preserves_msl_reference(tmp_path):
             time="202301011200",
             longitude=-111.85,
             latitude=40.77,
-            altitude=1500.0,
-            altitude_ref="msl",
+            height=1500.0,
+            height_ref="msl",
         ),
         ColumnRelease(
             time="202301011200",
@@ -932,12 +916,12 @@ def test_write_releases_round_trip_preserves_msl_reference(tmp_path):
             latitude=40.77,
             bottom=1300.0,
             top=1800.0,
-            altitude_ref="msl",
+            height_ref="msl",
         ),
     ]
     loaded = read_releases(write_releases(original, tmp_path / "r.csv"))
     assert loaded == original
-    assert all(r.altitude_ref == "msl" for r in loaded)
+    assert all(r.height_ref == "msl" for r in loaded)
 
 
 def test_write_releases_creates_parent_directories(tmp_path, point_release):
@@ -949,7 +933,7 @@ def test_write_releases_creates_parent_directories(tmp_path, point_release):
 def test_read_releases_keeps_extra_columns_as_attrs(tmp_path):
     csv = tmp_path / "releases.csv"
     csv.write_text(
-        "time,latitude,longitude,altitude,group,Scene,note\n"
+        "time,latitude,longitude,height,group,Scene,note\n"
         "2023-01-01 12:00:00,40.77,-111.85,5.0,0,A,\n"
         "2023-01-01 12:00:00,40.78,-111.86,5.0,0,A,\n"
         "2023-01-01 13:00:00,40.79,-111.87,5.0,1,B,hello\n"
@@ -965,7 +949,7 @@ def test_release_attrs_round_trip_through_csv(tmp_path, point_release, column_re
 
     labelled = point_release.model_copy(update={"attrs": {"scene": "A"}})
     text = releases_to_csv([labelled, column_release])
-    assert text.splitlines()[0].endswith(",altitude_ref,scene")
+    assert text.splitlines()[0].endswith(",height_ref,scene")
     back = read_releases(io.StringIO(text))
     assert back[0].attrs == {"scene": "A"}
     assert back[1].attrs == {"scene": None}
@@ -974,7 +958,7 @@ def test_release_attrs_round_trip_through_csv(tmp_path, point_release, column_re
         time="2023-02-01 00:00",
         longitude=-111.0,
         latitude=40.0,
-        altitude=1.0,
+        height=1.0,
         attrs={"scene": "C", "ignored": 1},
     )
     grown = read_releases(io.StringIO(append_releases_csv(text, [extra])))
@@ -990,12 +974,12 @@ def test_releases_are_frozen_values(point_release):
     from pydantic import ValidationError
 
     with pytest.raises(ValidationError, match="frozen"):
-        point_release.altitude = 20.0
+        point_release.height = 20.0
     twin = PointRelease(
         time=point_release.time,
         longitude=point_release.longitude,
         latitude=point_release.latitude,
-        altitude=point_release.altitude,
+        height=point_release.height,
     )
     assert twin == point_release and hash(twin) == hash(point_release)
     assert len({twin, point_release}) == 1
@@ -1012,15 +996,15 @@ def test_attrs_do_not_count_for_equality_or_the_dict(point_release):
 def test_unknown_field_is_rejected():
     from pydantic import ValidationError
 
-    with pytest.raises(ValidationError, match="height"):
+    with pytest.raises(ValidationError, match="altitude"):
         Release.from_dict(
             {
                 "kind": "point",
                 "time": "2023-01-01T12:00:00",
                 "longitude": -111.85,
                 "latitude": 40.77,
-                "altitude": 5,
                 "height": 5,
+                "altitude": 5,
             }
         )
 
@@ -1034,7 +1018,7 @@ def test_from_dict_needs_the_kind_key():
         "latitude": 40.77,
         "bottom": 0.0,
         "top": 3000.0,
-        "altitude_ref": "agl",
+        "height_ref": "agl",
     }
     with pytest.raises(ValueError, match="'kind'"):
         Release.from_dict(old)
@@ -1058,7 +1042,7 @@ def test_parse_release_id_splits_time_and_location(
 
 
 # ---------------------------------------------------------------------------
-# Multipoint ids and altitude
+# Multipoint ids and height
 # ---------------------------------------------------------------------------
 
 
@@ -1067,7 +1051,7 @@ def _multi(alts, **kwargs):
         time="2023-01-01 12:00",
         longitudes=[-111.85, -111.86],
         latitudes=[40.77, 40.78],
-        altitudes=alts,
+        heights=alts,
         **kwargs,
     )
 
@@ -1128,8 +1112,8 @@ def test_frame_has_a_row_per_release_point(
         "time",
         "longitude",
         "latitude",
-        "altitude",
-        "altitude_ref",
+        "height",
+        "height_ref",
         "site",
     ]
     assert len(frame) == 1 + 2 + len(multipoint_release.coords())
@@ -1150,10 +1134,11 @@ def test_frame_has_a_row_per_release_point(
         ("LON", "longitude"),
         ("lati", "latitude"),
         ("lat", "latitude"),
-        ("zagl", "altitude"),
-        ("z", "altitude"),
+        ("zagl", "height"),
+        ("z", "height"),
         ("Time", "time"),
-        ("height_ref", "altitude_ref"),
+        ("altitude", "height"),
+        ("altitude_ref", "height_ref"),
     ],
 )
 def test_a_release_column_under_another_name_is_refused(old, new):
@@ -1164,8 +1149,8 @@ def test_a_release_column_under_another_name_is_refused(old, new):
             "time": ["2023-01-01 12:00"],
             "longitude": [-111.85],
             "latitude": [40.77],
-            "altitude": [10.0],
-            "altitude_ref": ["agl"],
+            "height": [10.0],
+            "height_ref": ["agl"],
         }
     ).rename(columns={new: old})
     with pytest.raises(ValueError, match=f"'{old}'.*Rename it to '{new}'"):
@@ -1173,47 +1158,49 @@ def test_a_release_column_under_another_name_is_refused(old, new):
 
 
 # ---------------------------------------------------------------------------
-# Appending keeps the altitude reference
+# Appending keeps the height reference
 # ---------------------------------------------------------------------------
 
 
-def test_append_msl_release_to_plain_altitude_file_keeps_its_reference():
+def test_append_msl_release_to_plain_height_file_keeps_its_reference():
     """An MSL release appended to a file with no reference column read back as AGL."""
     from runtraj.releases.table import append_releases_csv
 
-    text = "time,longitude,latitude,altitude\n2023-01-01 12:00:00,-111.85,40.77,5\n"
+    text = "time,longitude,latitude,height\n2023-01-01 12:00:00,-111.85,40.77,5\n"
     msl = PointRelease(
         time="2023-01-02 12:00",
         longitude=-111.9,
         latitude=40.7,
-        altitude=1500.0,
-        altitude_ref="msl",
+        height=1500.0,
+        height_ref="msl",
     )
 
     grown = append_releases_csv(text, [msl])
 
-    assert grown.splitlines()[0] == "time,longitude,latitude,altitude,altitude_ref"
+    assert grown.splitlines()[0] == "time,longitude,latitude,height,height_ref"
     assert grown.splitlines()[1] == "2023-01-01 12:00:00,-111.85,40.77,5,agl"
     first, second = read_releases(io.StringIO(grown))
-    assert first.altitude_ref == "agl"
-    assert second == msl and second.altitude_ref == "msl"
+    assert first.height_ref == "agl"
+    assert second == msl and second.height_ref == "msl"
 
 
 def test_append_agl_release_leaves_a_plain_file_without_the_column():
     from runtraj.releases.table import append_releases_csv
 
-    text = "time,longitude,latitude,altitude,site\n2023-01-01 12:00:00,-111.85,40.77,5,WBB\n"
+    text = (
+        "time,longitude,latitude,height,site\n2023-01-01 12:00:00,-111.85,40.77,5,WBB\n"
+    )
     agl = PointRelease(
         time="2023-01-02 12:00",
         longitude=-111.9,
         latitude=40.7,
-        altitude=10.0,
+        height=10.0,
         attrs={"site": "UOU"},
     )
 
     grown = append_releases_csv(text, [agl])
 
-    assert grown.splitlines()[0] == "time,longitude,latitude,altitude,site"
+    assert grown.splitlines()[0] == "time,longitude,latitude,height,site"
     assert grown.splitlines()[1] == "2023-01-01 12:00:00,-111.85,40.77,5,WBB"
     assert grown.splitlines()[2] == "2023-01-02 12:00:00,-111.9,40.7,10.0,UOU"
 
@@ -1223,9 +1210,9 @@ def test_append_to_a_file_with_an_old_column_name_is_refused():
 
     text = "time,longitude,latitude,zagl\n2023-01-01 12:00:00,-111.85,40.77,5\n"
     release = PointRelease(
-        time="2023-01-02 12:00", longitude=-111.9, latitude=40.7, altitude=10.0
+        time="2023-01-02 12:00", longitude=-111.9, latitude=40.7, height=10.0
     )
-    with pytest.raises(ValueError, match="'zagl'.*Rename it to 'altitude'"):
+    with pytest.raises(ValueError, match="'zagl'.*Rename it to 'height'"):
         append_releases_csv(text, [release])
 
 
@@ -1248,11 +1235,11 @@ def test_release_rows_ids_match_the_releases(
         time="2023-01-01 13:00",
         longitudes=[-111.85, -111.86],
         latitudes=[40.77, 40.78],
-        altitudes=[10.25, 500.0],
-        altitude_ref="msl",
+        heights=[10.25, 500.0],
+        height_ref="msl",
     )
-    msl_point = point_release.model_copy(update={"altitude_ref": "msl"})
-    msl_column = column_release.model_copy(update={"altitude_ref": "msl"})
+    msl_point = point_release.model_copy(update={"height_ref": "msl"})
+    msl_column = column_release.model_copy(update={"height_ref": "msl"})
     releases = [
         point_release,
         column_release,
@@ -1288,7 +1275,7 @@ def test_release_rows_column_id_does_not_depend_on_row_order():
             "time": ["2021-01-15 06:00", "2021-01-15 06:00"],
             "longitude": [-112.0, -112.0],
             "latitude": [40.5, 40.5],
-            "altitude": [3000.0, 0.0],
+            "height": [3000.0, 0.0],
         }
     )
     rows = release_rows(frame)
@@ -1303,14 +1290,14 @@ def test_release_rows_checks_every_row_without_building(tmp_path):
             "time": ["2023-01-01 12:00"],
             "longitude": [-111.85],
             "latitude": [40.77],
-            "altitude": [5.0],
+            "height": [5.0],
         }
         return pd.DataFrame({**base, **columns})
 
     with pytest.raises(ValueError, match="row 0: latitude must be a number within"):
         release_rows(table(latitude=[95.0]))
-    with pytest.raises(ValueError, match="AGL altitudes must be >= 0"):
-        release_rows(table(altitude=[-1.0]))
+    with pytest.raises(ValueError, match="AGL heights must be >= 0"):
+        release_rows(table(height=[-1.0]))
     with pytest.raises(ValueError, match="column named \\['kind'\\]"):
         release_rows(table(kind=["tower"]))
     column = pd.DataFrame(
@@ -1319,7 +1306,7 @@ def test_release_rows_checks_every_row_without_building(tmp_path):
             "time": ["2023-01-01 12:00"] * 2,
             "longitude": [-111.85] * 2,
             "latitude": [40.77] * 2,
-            "altitude": [5.0, 5.0],
+            "height": [5.0, 5.0],
         }
     )
     with pytest.raises(ValueError, match="group=7: 'bottom' must be less than 'top'"):
@@ -1345,7 +1332,7 @@ def test_many_releases_listed_twice_are_checked_quickly():
             "time": pd.date_range("2024-01-01", periods=10_000, freq="h"),
             "longitude": -111.85,
             "latitude": 40.77,
-            "altitude": 5.0,
+            "height": 5.0,
         }
     )
     start = time.perf_counter()
@@ -1363,7 +1350,7 @@ def test_a_repeated_id_among_many_still_names_two_different_releases():
             time=dt.datetime(2024, 1, 1, h),
             longitude=-111.85,
             latitude=40.77,
-            altitude=5,
+            height=5,
         )
         for h in range(3)
     ]
@@ -1402,23 +1389,23 @@ def test_releases_from_checked_rows_are_not_checked_again(
     ]
 
 
-def _multipoint_location_as_first_written(lons, lats, alts, altitude_ref):
+def _multipoint_location_as_first_written(lons, lats, alts, height_ref):
     """The multipoint id as it was first written, kept to check the faster one."""
 
-    def hash_altitude(alt):
+    def hash_height(alt):
         rounded = round(alt, 2)
         return int(rounded) if rounded == int(rounded) else rounded
 
     points = sorted(zip(lons, lats, alts, strict=True))
     canonical = json.dumps(
         [
-            [round(float(lon), 5), round(float(lat), 5), hash_altitude(float(alt))]
+            [round(float(lon), 5), round(float(lat), 5), hash_height(float(alt))]
             for lon, lat, alt in points
         ],
         separators=(",", ":"),
     )
     digest = hashlib.sha256(canonical.encode()).hexdigest()[:10]
-    return f"multi_{digest}{'msl' if altitude_ref == 'msl' else ''}"
+    return f"multi_{digest}{'msl' if height_ref == 'msl' else ''}"
 
 
 def test_multipoint_ids_are_the_same_as_first_written():
@@ -1458,17 +1445,17 @@ def test_multipoint_ids_are_the_same_as_first_written():
 
 
 @pytest.mark.parametrize("name", ["alt_ref", "height_reference", "ref"])
-def test_a_misnamed_altitude_ref_column_is_refused(name):
+def test_a_misnamed_height_ref_column_is_refused(name):
     """Kept as a label, it left 1500 m above sea level as 1500 m above ground."""
-    text = f"time,longitude,latitude,altitude,{name}\n2023-07-15 18:00,-111.8,40.7,1500,MSL\n"
-    with pytest.raises(ValueError, match=f"'{name}'.*Did you mean 'altitude_ref'"):
+    text = f"time,longitude,latitude,height,{name}\n2023-07-15 18:00,-111.8,40.7,1500,MSL\n"
+    with pytest.raises(ValueError, match=f"'{name}'.*Did you mean 'height_ref'"):
         read_releases(io.StringIO(text))
 
 
 def test_a_label_column_that_is_not_a_reference_is_kept():
-    text = "time,longitude,latitude,altitude,site,altitude_ref,note\n2023-07-15 18:00,-111.8,40.7,1500,WBB,msl,agl\n"
+    text = "time,longitude,latitude,height,site,height_ref,note\n2023-07-15 18:00,-111.8,40.7,1500,WBB,msl,agl\n"
     (release,) = read_releases(io.StringIO(text))
-    assert release.altitude_ref == "msl"
+    assert release.height_ref == "msl"
     assert release.attrs == {"site": "WBB", "note": "agl"}
 
 
@@ -1480,7 +1467,7 @@ def test_a_table_of_numeric_times_is_refused():
             "time": [202307151800],
             "longitude": [-111.8],
             "latitude": [40.7],
-            "altitude": [10.0],
+            "height": [10.0],
         }
     )
     with pytest.raises(ValueError, match="row 0: time must be ISO 8601.*the number"):
@@ -1495,7 +1482,7 @@ def test_a_table_of_datetimes_with_a_missing_one_names_the_row():
             "time": pd.to_datetime(["2023-07-15 18:00", None]),
             "longitude": [-111.8, -111.7],
             "latitude": [40.7, 40.7],
-            "altitude": [10.0, 10.0],
+            "height": [10.0, 10.0],
         }
     )
     with pytest.raises(ValueError, match="row 1: time is empty"):
@@ -1505,23 +1492,23 @@ def test_a_table_of_datetimes_with_a_missing_one_names_the_row():
 def test_read_releases_takes_a_release_listed_twice_with_the_same_labels(tmp_path):
     path = tmp_path / "releases.csv"
     row = "2023-07-15 18:00,-111.848,40.766,10,WBB\n"
-    path.write_text("time,longitude,latitude,altitude,site\n" + row + row)
+    path.write_text("time,longitude,latitude,height,site\n" + row + row)
     assert len(read_releases(path)) == 1
 
 
 @pytest.mark.parametrize(
     ("points", "message"),
     [
-        (dict(longitudes=[], latitudes=[], altitudes=[]), "at least one point"),
+        (dict(longitudes=[], latitudes=[], heights=[]), "at least one point"),
         (
             dict(
                 longitudes=[[-111.80, -111.81], [-111.82, -111.83]],
                 latitudes=[[40.70, 40.71], [40.72, 40.73]],
-                altitudes=[0, 0, 0, 0],
+                heights=[0, 0, 0, 0],
             ),
             "1-D",
         ),
-        (dict(longitudes="-111.8", latitudes=[40.7], altitudes=[10]), "text"),
+        (dict(longitudes="-111.8", latitudes=[40.7], heights=[10]), "text"),
     ],
     ids=["empty", "2-D", "text"],
 )
@@ -1535,22 +1522,32 @@ def test_multipoint_release_refuses_points_that_are_not_a_list(points, message):
     [
         ("", "releases.csv is empty"),
         (
-            "time,longitude,latitude,height\n2023-07-15 18:00,-111.8,40.7,10\n",
-            "no altitude column; its columns are.*'height'",
+            "time,longitude,latitude,elevation\n2023-07-15 18:00,-111.8,40.7,10\n",
+            "no height column; its columns are.*'elevation'",
         ),
         (
-            "time,longitude,latitude,altitude,zagl\n"
+            "time,longitude,latitude,altitude\n2023-07-15 18:00,-111.8,40.7,1500\n",
+            "'altitude'.*Rename it to 'height', and set height_ref to msl if the "
+            "values are above sea level.*GPS altitude",
+        ),
+        (
+            "time,longitude,latitude,height,altitude_ref\n"
+            "2023-07-15 18:00,-111.8,40.7,1500,msl\n",
+            "'altitude_ref'.*Rename it to 'height_ref'",
+        ),
+        (
+            "time,longitude,latitude,height,zagl\n"
             "2023-07-15 18:00,-111.8,40.7,10,500\n",
-            "'zagl'.*Rename it to 'altitude'",
+            "'zagl'.*Rename it to 'height'",
         ),
         (
-            "time,longitude,latitude,altitude\n"
+            "time,longitude,latitude,height\n"
             "2023-07-15 18:00,-111.8,40.7,10\n"
             "2023-07-15 18:00,-111.8,40.7,ten\n",
-            "row 1: altitude must be a number; got 'ten'",
+            "row 1: height must be a number; got 'ten'",
         ),
         (
-            "time,longitude,latitude,altitude,site\n"
+            "time,longitude,latitude,height,site\n"
             "2023-07-15 18:00,-111.848,40.766,10,WBB\n"
             "2023-07-15 18:00,-111.848,40.766,10,UOU\n",
             "different labels",
@@ -1559,7 +1556,9 @@ def test_multipoint_release_refuses_points_that_are_not_a_list(points, message):
     ids=[
         "empty-file",
         "missing-column",
-        "old-height-column",
+        "altitude-column",
+        "altitude-ref-column",
+        "old-zagl-column",
         "height-not-a-number",
         "other-labels",
     ],
@@ -1578,7 +1577,7 @@ def test_read_releases_refuses_a_file_and_says_why(tmp_path, text, message):
 def test_groups_that_read_as_the_same_number_stay_two_releases(tmp_path):
     path = tmp_path / "releases.csv"
     path.write_text(
-        "group,time,longitude,latitude,altitude\n"
+        "group,time,longitude,latitude,height\n"
         "007,2024-06-01 21:00:00,-111.9,40.7,4\n"
         "007,2024-06-01 21:00:00,-111.8,40.7,4\n"
         "7,2024-06-01 21:00:00,-111.7,40.6,4\n"
@@ -1588,3 +1587,71 @@ def test_groups_that_read_as_the_same_number_stay_two_releases(tmp_path):
     recs = read_releases(path)
 
     assert [len(r.coords()) for r in recs] == [2, 2]
+
+
+@pytest.mark.parametrize(
+    ("release", "release_id"),
+    [
+        (
+            PointRelease(
+                time="2023-07-15 18:00:30", longitude=-111.85, latitude=40.77, height=5
+            ),
+            "20230715180030_-111.85_40.77_5",
+        ),
+        (
+            PointRelease(
+                time="2023-07-15 18:00:30",
+                longitude=-111.85,
+                latitude=40.77,
+                height=5,
+                height_ref="msl",
+            ),
+            "20230715180030_-111.85_40.77_5msl",
+        ),
+        (
+            ColumnRelease(
+                time="2023-07-15 18:00:30",
+                longitude=-111.85,
+                latitude=40.77,
+                bottom=1400,
+                top=3000,
+                height_ref="msl",
+            ),
+            "20230715180030_-111.85_40.77_X1400-3000msl",
+        ),
+        (
+            MultiPointRelease(
+                time="2023-07-15 18:00:30",
+                longitudes=[-111.85, -111.9],
+                latitudes=[40.77, 40.8],
+                heights=[5, 10.25],
+            ),
+            "20230715180030_multi_6657b301e1",
+        ),
+        (
+            MultiPointRelease(
+                time="2023-07-15 18:00:30",
+                longitudes=[-111.85, -111.9],
+                latitudes=[40.77, 40.8],
+                heights=[1500, 1600],
+                height_ref="msl",
+            ),
+            "20230715180030_multi_2f56d6c1eemsl",
+        ),
+    ],
+)
+def test_release_ids_are_those_made_when_heights_were_called_altitudes(
+    release, release_id
+):
+    """The rename leaves every id as it was, so results already on disk keep their names."""
+    assert release.id == release_id
+
+
+def test_a_keyword_altitude_is_not_a_field():
+    with pytest.raises(
+        ValueError,
+        match="(?s)Extra inputs are not permitted.*altitude|altitude.*Extra inputs are not permitted",
+    ):
+        PointRelease(
+            time="2023-07-15 18:00", longitude=-111.85, latitude=40.77, altitude=5
+        )

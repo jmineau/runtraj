@@ -16,7 +16,7 @@ breaks your stage then fails your tests, not a user's run.
 
    def test_my_stage_runs_in_a_project(tmp_path):
        release = PointRelease(
-           time="2023-01-01 12:00", longitude=-111.85, latitude=40.77, altitude=5.0
+           time="2023-01-01 12:00", longitude=-111.85, latitude=40.77, height=5.0
        )
        sim = run_stage(
            "mypkg.stages.MyStage",

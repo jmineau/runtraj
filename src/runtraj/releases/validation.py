@@ -16,18 +16,18 @@ import numpy as np
 
 
 def point_errors(
-    lon: Any, lat: Any, alt: Any, altitude_ref: Any
+    lon: Any, lat: Any, alt: Any, height_ref: Any
 ) -> list[tuple[np.ndarray, str]]:
     """
     Return the checks every release point must pass, as ``(bad, message)``.
 
-    *lon*, *lat*, and *alt* hold one value per point; *altitude_ref* holds
+    *lon*, *lat*, and *alt* hold one value per point; *height_ref* holds
     one per point or one for all.
     """
     lon = np.asarray(lon, dtype=float)
     lat = np.asarray(lat, dtype=float)
     alt = np.asarray(alt, dtype=float)
-    agl = np.asarray(altitude_ref) == "agl"
+    agl = np.asarray(height_ref) == "agl"
     # Written as "not inside", so a NaN, which compares False, fails too.
     return [
         (
@@ -35,8 +35,8 @@ def point_errors(
             "longitude must be a number within [-180, 180].",
         ),
         (~((lat >= -90) & (lat <= 90)), "latitude must be a number within [-90, 90]."),
-        (~np.isfinite(alt), "altitude must be a finite number."),
-        (agl & (alt < 0), "AGL altitudes must be >= 0."),
+        (~np.isfinite(alt), "height must be a finite number."),
+        (agl & (alt < 0), "AGL heights must be >= 0."),
     ]
 
 

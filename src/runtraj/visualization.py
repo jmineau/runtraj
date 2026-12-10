@@ -342,7 +342,7 @@ class ReleasePlotAccessor:
             fig.colorbar(
                 sc,
                 ax=ax,
-                label=f"Height {r.altitude_ref.upper()} (m)",
+                label=f"Height {r.height_ref.upper()} (m)",
                 shrink=0.7,
                 pad=0.02,
             )
@@ -359,7 +359,7 @@ class ReleasePlotAccessor:
             )
             if isinstance(r, ColumnRelease):
                 ax.annotate(
-                    f"{r.bottom:.0f}–{r.top:.0f} m {r.altitude_ref.upper()}",
+                    f"{r.bottom:.0f}–{r.top:.0f} m {r.height_ref.upper()}",
                     xy=(lons[0], lats[0]),
                     xycoords=_data_crs(ax).get("transform", "data"),
                     xytext=(6, 4),

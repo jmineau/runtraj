@@ -143,7 +143,7 @@ class SlowModel(TransportModel):
             "age": [0, 0, -60, -60],
             "lon": release.longitude,
             "lat": release.latitude,
-            "zagl": release.altitude,
+            "zagl": release.height,
             "flux_sensitivity": [0.0, 0.0, 0.01, 0.01],
         }))
 """
@@ -186,7 +186,7 @@ def test_sigterm_stops_a_run_on_two_cpus_with_exit_3(tmp_path, method):
         "variants:\n  slow: {}\n"
     )
     (project / "releases.csv").write_text(
-        "time,longitude,latitude,altitude\n"
+        "time,longitude,latitude,height\n"
         + "".join(f"2023-01-01 {h:02d}:00:00,-111.85,40.77,5.0\n" for h in range(2))
     )
     command = [

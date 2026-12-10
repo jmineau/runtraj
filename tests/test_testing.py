@@ -18,7 +18,7 @@ from .fixtures.output import fake_particles
 from .fixtures.stages import COUNT, DOUBLE
 
 RELEASE = PointRelease(
-    time=dt.datetime(2023, 1, 1, 12), longitude=-111.85, latitude=40.77, altitude=5.0
+    time=dt.datetime(2023, 1, 1, 12), longitude=-111.85, latitude=40.77, height=5.0
 )
 
 

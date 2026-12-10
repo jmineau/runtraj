@@ -483,7 +483,7 @@ def _msl_column_particles(n: int, station: float, z_top: float = 3000.0):
 def test_pwf_msl_column_matches_the_same_column_above_ground():
     agl, msl = _msl_column_particles(10, station=1300.0)
     xpres_agl, pwf_agl = particle_pwf(agl)
-    xpres_msl, pwf_msl = particle_pwf(msl, altitude_ref="msl")
+    xpres_msl, pwf_msl = particle_pwf(msl, height_ref="msl")
     assert xpres_msl.to_numpy() == pytest.approx(xpres_agl.to_numpy(), rel=1e-9)
     assert pwf_msl.to_numpy() == pytest.approx(pwf_agl.to_numpy(), rel=1e-9)
     # The fitted surface pressure is the station's, not sea level's.
@@ -494,8 +494,8 @@ def test_pwf_msl_column_evaluated_above_ground_would_be_wrong():
     # The bug this guards: evaluating an above-ground fit at MSL release
     # heights puts every particle 1300 m too high.
     _, msl = _msl_column_particles(10, station=1300.0)
-    _, wrong = particle_pwf(msl)  # altitude_ref left at "agl"
-    _, right = particle_pwf(msl, altitude_ref="msl")
+    _, wrong = particle_pwf(msl)  # height_ref left at "agl"
+    _, right = particle_pwf(msl, height_ref="msl")
     assert wrong.sum() != pytest.approx(right.sum(), rel=0.05)
 
 
@@ -503,7 +503,7 @@ def test_pwf_msl_slant_across_terrain_closes_at_ground_under_lowest_point():
     heights = [1800.0, 2300.0, 2800.0]
     terrain = [1300.0, 1600.0, 2000.0]
     p = _multipoint_particles(heights, per_point=4, zsfc=terrain)
-    release_pressure, pressure_weight = particle_pwf(p, altitude_ref="msl")
+    release_pressure, pressure_weight = particle_pwf(p, height_ref="msl")
 
     assert release_pressure.to_numpy() == pytest.approx(
         P_SFC * np.exp(-p["release_height"].to_numpy() / SCALE_HEIGHT), rel=1e-9
@@ -518,7 +518,7 @@ def test_pwf_msl_slant_across_terrain_closes_at_ground_under_lowest_point():
     )
 
 
-def test_pwf_reads_altitude_ref_from_the_release():
+def test_pwf_reads_height_ref_from_the_release():
     from runtraj.releases import ColumnRelease
 
     _, msl = _msl_column_particles(10, station=1300.0)
@@ -528,9 +528,9 @@ def test_pwf_reads_altitude_ref_from_the_release():
         latitude=40.77,
         bottom=1300.0,
         top=4300.0,
-        altitude_ref="msl",
+        height_ref="msl",
     )
-    _, expected = particle_pwf(msl, altitude_ref="msl")
+    _, expected = particle_pwf(msl, height_ref="msl")
     result = PressureWeighting().apply(msl, release)
     assert result["pressure_weight"].to_numpy() == pytest.approx(
         expected.to_numpy(), rel=1e-9
@@ -545,7 +545,7 @@ def test_pressure_weighting_declares_it_reads_terrain_height():
 def test_pwf_msl_requires_zsfc_variable():
     _, msl = _msl_column_particles(5, station=1300.0)
     with pytest.raises(ValueError, match="'terrain_height'"):
-        particle_pwf(msl.drop(columns=["terrain_height"]), altitude_ref="msl")
+        particle_pwf(msl.drop(columns=["terrain_height"]), height_ref="msl")
 
 
 def test_pwf_rejects_pressure_increasing_with_height():
@@ -1426,7 +1426,7 @@ def test_ak_table_missing_release_raises(tmp_path):
     path = tmp_path / "kernels.parquet"
     _write_table(path, a, b)
     other = PointRelease(
-        time="2023-01-01 12:00", longitude=-111.0, latitude=40.0, altitude=10.0
+        time="2023-01-01 12:00", longitude=-111.0, latitude=40.0, height=10.0
     )
 
     with pytest.raises(KeyError, match="no kernel for release"):

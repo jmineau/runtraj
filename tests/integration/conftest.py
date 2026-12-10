@@ -97,7 +97,7 @@ def run_raw(
 def wbb_release():
     """A point release 5 m above ground."""
     return PointRelease(
-        time=REFERENCE_TIME, longitude=-112.0, latitude=40.5, altitude=5.0
+        time=REFERENCE_TIME, longitude=-112.0, latitude=40.5, height=5.0
     )
 
 

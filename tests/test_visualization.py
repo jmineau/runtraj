@@ -48,7 +48,7 @@ def multi_release():
         time=dt.datetime(2023, 1, 1, 12),
         longitudes=[-111.85, -111.86, -111.84],
         latitudes=[40.77, 40.78, 40.76],
-        altitudes=[5.0, 5.0, 5.0],
+        heights=[5.0, 5.0, 5.0],
     )
 
 
@@ -175,7 +175,7 @@ def test_release_map_legend_has_a_fixed_place(point_release, monkeypatch):
 def test_release_map_column_names_its_height_reference(col_release):
     """A column's heights are labeled with the reference they are given in."""
     for ref in ("agl", "msl"):
-        ax = col_release.model_copy(update={"altitude_ref": ref}).plot.map()
+        ax = col_release.model_copy(update={"height_ref": ref}).plot.map()
         assert any(f"m {ref.upper()}" in t.get_text() for t in ax.texts)
         plt.close("all")
 
@@ -183,7 +183,7 @@ def test_release_map_column_names_its_height_reference(col_release):
 def test_release_map_multipoint_names_its_height_reference(multi_release):
     """The height colorbar names the reference the release's heights are in."""
     for ref in ("agl", "msl"):
-        ax = multi_release.model_copy(update={"altitude_ref": ref}).plot.map()
+        ax = multi_release.model_copy(update={"height_ref": ref}).plot.map()
         labels = [a.get_ylabel() for a in ax.figure.axes]
         assert f"Height {ref.upper()} (m)" in labels
         plt.close("all")

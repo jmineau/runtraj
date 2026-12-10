@@ -112,7 +112,7 @@ blocks you pass it to ``config.yaml`` and your releases to
            time=f"2021-01-15 {hour:02d}:00",   # UTC
            longitude=-111.848,
            latitude=40.766,
-           altitude=10,                       # meters above ground
+           height=10,                       # meters above ground
        )
        for hour in (6, 7, 8, 9)
    ]

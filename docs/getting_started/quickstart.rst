@@ -55,7 +55,7 @@ ground on the University of Utah campus, at noon local time (19:00 UTC) on
        time="2021-01-14 19:00",   # UTC
        longitude=-111.848,
        latitude=40.766,
-       altitude=10,               # meters above ground level
+       height=10,               # meters above ground level
    )
 
 .. This page runs when the docs are built. It uses the met files the tests
@@ -246,7 +246,7 @@ line:
 
 .. code-block:: text
 
-   time,longitude,latitude,altitude
+   time,longitude,latitude,height
    2021-01-14 19:00:00,-111.848,40.766,10
 
 Then check the project, run it, and look at the result:

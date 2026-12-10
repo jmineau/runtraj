@@ -91,7 +91,7 @@ class CountStage(Stage[CountConfig]):
             ("count", str(rid), "is south of the equator") for rid in south["release"]
         ]
         if "terrain_height" not in columns:
-            msl = releases[releases["altitude_ref"] == "msl"]["release"].unique()
+            msl = releases[releases["height_ref"] == "msl"]["release"].unique()
             found += [
                 ("count_terrain_height", str(rid), "needs terrain_height")
                 for rid in msl

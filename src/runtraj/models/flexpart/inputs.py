@@ -202,22 +202,22 @@ def releases(release: Release, numpar: int) -> str:
     (``split``). FLEXPART writes no release row, so
     :meth:`~runtraj.models.flexpart.FlexpartModel.release_rows` reads where
     each particle started from its number. Heights are above ground (``ZKIND`` 1) or above sea level
-    (``ZKIND`` 2), as the release's ``altitude_ref`` says.
+    (``ZKIND`` 2), as the release's ``height_ref`` says.
 
     Raises
     ------
     TypeError
         If *release* is not a point, column, or multipoint release.
     """
-    zkind = 2 if release.altitude_ref == "msl" else 1
+    zkind = 2 if release.height_ref == "msl" else 1
     boxes: list[tuple[float, float, float, float, int]] = []
     if isinstance(release, PointRelease):
         boxes.append(
             (
                 release.longitude,
                 release.latitude,
-                release.altitude,
-                release.altitude,
+                release.height,
+                release.height,
                 numpar,
             )
         )
@@ -232,7 +232,7 @@ def releases(release: Release, numpar: int) -> str:
         for lon, lat, alt, parts in zip(
             release.longitudes,
             release.latitudes,
-            release.altitudes,
+            release.heights,
             split(numpar, len(release.longitudes)),
             strict=True,
         ):

@@ -40,7 +40,7 @@ def _rows_only(build):
 
 def test_which_versions_write_release_rows(tmp_path, met_dir, hysplit_build):
     release = PointRelease(
-        time=REFERENCE_TIME, longitude=-112.0, latitude=40.5, altitude=5.0
+        time=REFERENCE_TIME, longitude=-112.0, latitude=40.5, height=5.0
     )
     config = HysplitConfig(n_hours=-1, numpar=20, varsiwant=COLUMNS)
     particles = run_raw(tmp_path, release, config, met_dir)
@@ -55,7 +55,7 @@ def test_a_release_over_half_an_hour_runs(tmp_path, met_dir):
     # The release rows first read met flags that initdat.f never set, and this
     # run crashed at the start.
     release = PointRelease(
-        time=dt.datetime(2021, 1, 15, 6), longitude=-112.0, latitude=40.5, altitude=5.0
+        time=dt.datetime(2021, 1, 15, 6), longitude=-112.0, latitude=40.5, height=5.0
     )
     particles = runtraj.run_trajectories(
         release, reference_met(met_dir), model="hysplit", workdir=tmp_path,
@@ -74,7 +74,7 @@ def test_a_release_row_is_one_step_before_its_particles_first_row(
         time=REFERENCE_TIME,
         longitudes=[-112.0, -111.5],
         latitudes=[40.5, 41.0],
-        altitudes=[5.0, 500.0],
+        heights=[5.0, 500.0],
     )
     config = HysplitConfig(n_hours=-1, numpar=100, emisshrs=0.5, varsiwant=COLUMNS)
     particles = run_raw(tmp_path, release, config, met_dir)
@@ -106,7 +106,7 @@ def test_a_release_row_is_at_the_control_height(
         time=REFERENCE_TIME,
         longitudes=[-111.848, -111.65],
         latitudes=[40.766, 40.6],
-        altitudes=[3000.0, 3000.0],
+        heights=[3000.0, 3000.0],
     )
     config = HysplitConfig(n_hours=-1, numpar=20, varsiwant=COLUMNS)
     particles = run_raw(tmp_path, release, config, met_dir)
@@ -128,7 +128,7 @@ def test_sphu_is_the_specific_humidity_of_rhfr_temz_and_pres(
         )
     )
     release = PointRelease(
-        time=REFERENCE_TIME, longitude=-112.0, latitude=40.5, altitude=5.0
+        time=REFERENCE_TIME, longitude=-112.0, latitude=40.5, height=5.0
     )
     config = HysplitConfig(
         n_hours=-1, numpar=20, varsiwant=[*COLUMNS, "temz", "rhfr", "pres", "sphu"]

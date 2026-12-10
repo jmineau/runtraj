@@ -213,13 +213,13 @@ def _terrain_height_checks(variant: Variant, rows: pd.DataFrame) -> Iterator[_Ch
 
     The run reads ``terrain_height`` to match the release heights of a multipoint
     release's particles when its points are close together at different
-    altitudes. A stage that reads ``terrain_height`` says so in its own check.
+    heights. A stage that reads ``terrain_height`` says so in its own check.
     """
     if variant.result != "particles" or "terrain_height" in _columns(variant):
         return
-    above_sea_level = rows[rows["altitude_ref"] == "msl"]
+    above_sea_level = rows[rows["height_ref"] == "msl"]
     n_by_height = sum(
-        needs_height_to_match(g["longitude"], g["latitude"], g["altitude"])
+        needs_height_to_match(g["longitude"], g["latitude"], g["height"])
         for _, g in above_sea_level[above_sea_level["kind"] == "multipoint"].groupby(
             "release"
         )
@@ -234,7 +234,7 @@ def _terrain_height_checks(variant: Variant, rows: pd.DataFrame) -> Iterator[_Ch
     message = (
         f"The transport model {variant.model} is not asked for terrain_height, "
         f"the terrain height, and {releases} points less than 1 km apart at different "
-        "altitudes, so the release heights of the particles are matched by "
+        "heights, so the release heights of the particles are matched by "
         "position and can come out wrong. Ask the transport model for it in "
         "config.yaml. That changes the settings folder, so the particles are "
         "made again"

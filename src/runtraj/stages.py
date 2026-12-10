@@ -195,7 +195,7 @@ class Stage(ABC, Generic[C]):
             The stage's config, of its :attr:`config_class`.
         releases : pandas.DataFrame
             One row per release point: ``release``, ``time``, ``longitude``,
-            ``latitude``, ``altitude``, ``altitude_ref``, ``kind``.
+            ``latitude``, ``height``, ``height_ref``, ``kind``.
         directory : Path or None
             The project's directory, or ``None`` outside a project.
         columns : tuple of str

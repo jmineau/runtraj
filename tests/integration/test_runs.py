@@ -105,7 +105,7 @@ def _forty_points() -> MultiPointRelease:
     lons = -112.4 + 0.03 * np.arange(40)
     lats = 40.76 + 0.0001 * np.arange(40)
     return MultiPointRelease(
-        time=REFERENCE_TIME, longitudes=lons, latitudes=lats, altitudes=[4.0] * 40
+        time=REFERENCE_TIME, longitudes=lons, latitudes=lats, heights=[4.0] * 40
     )
 
 
@@ -144,7 +144,7 @@ def test_a_multipoint_release_over_several_steps_is_not_cut_short(tmp_path, met_
         time=REFERENCE_TIME,
         longitudes=[-112.0, -111.5, -111.0],
         latitudes=[40.5, 41.0, 41.5],
-        altitudes=[5.0, 500.0, 1000.0],
+        heights=[5.0, 500.0, 1000.0],
     )
     particles = runtraj.run_trajectories(
         release, reference_met(met_dir), workdir=tmp_path, model="hysplit", n_hours=-1,
@@ -183,7 +183,7 @@ def test_cli_tasks_split_the_releases(tmp_path, traj_only_config):
     project_dir.mkdir()
     traj_only_config.to_yaml(project_dir / "config.yaml")
     (project_dir / "releases.csv").write_text(
-        "time,latitude,longitude,altitude\n"
+        "time,latitude,longitude,height\n"
         "2021-01-15 06:00:00,40.5,-112.0,5.0\n"
         "2021-01-15 06:00:00,40.6,-111.9,5.0\n"
         "2021-01-15 06:00:00,40.7,-111.8,5.0\n"

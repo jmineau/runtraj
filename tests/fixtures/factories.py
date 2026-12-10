@@ -230,7 +230,7 @@ def make_release(
     time: dt.datetime = dt.datetime(2023, 1, 1, 12),
     longitude: float = -111.85,
     latitude: float = 40.77,
-    altitude: float = 5.0,
+    height: float = 5.0,
     **attrs: Any,
 ) -> PointRelease:
     """Return a point release at the University of Utah's WBB site; *attrs* become its extra columns."""
@@ -238,7 +238,7 @@ def make_release(
         time=time,
         longitude=longitude,
         latitude=latitude,
-        altitude=altitude,
+        height=height,
         attrs=attrs,
     )
 

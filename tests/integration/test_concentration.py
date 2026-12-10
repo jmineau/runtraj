@@ -47,7 +47,7 @@ def _forward_release() -> PointRelease:
         time=dt.datetime(2021, 1, 15, 0, 30),
         longitude=-112.0,
         latitude=40.5,
-        altitude=10.0,
+        height=10.0,
     )
 
 
@@ -92,7 +92,7 @@ def test_a_project_runs_a_concentration_variant_beside_a_particles_one(
 @integration
 def test_a_backward_concentration_run_samples_back_in_time(tmp_path, met_dir):
     release = PointRelease(
-        time=REFERENCE_TIME, longitude=-112.0, latitude=40.5, altitude=10.0
+        time=REFERENCE_TIME, longitude=-112.0, latitude=40.5, height=10.0
     )
     config = HysplitConfig(n_hours=-3, **CONCENTRATION)
     run = run_model(
@@ -114,7 +114,7 @@ def test_a_release_from_two_points_is_counted_whole(tmp_path, met_dir):
         time=dt.datetime(2021, 1, 15, 0, 30),
         longitudes=[-112.0, -111.8],
         latitudes=[40.5, 40.7],
-        altitudes=[10.0, 10.0],
+        heights=[10.0, 10.0],
     )
     config = HysplitConfig(
         n_hours=3,
@@ -155,7 +155,7 @@ def test_a_whole_run_writes_the_samples_the_check_expects(
         _forward_release()
         if n_hours > 0
         else PointRelease(
-            time=REFERENCE_TIME, longitude=-112.0, latitude=40.5, altitude=10.0
+            time=REFERENCE_TIME, longitude=-112.0, latitude=40.5, height=10.0
         )
     )
     config = HysplitConfig(

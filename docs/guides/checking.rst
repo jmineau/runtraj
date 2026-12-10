@@ -132,7 +132,7 @@ looks at share its rows. The command exits with 0 when it finds nothing and
    * - ``terrain_height``
      - The transport model is not asked for ``terrain_height``, the terrain height,
        and a multipoint release given above sea level has points less than
-       1 km apart at different altitudes, so the release heights of its
+       1 km apart at different heights, so the release heights of its
        particles are matched by position and can come out wrong.
      - Ask the transport model for ``terrain_height`` before the runs
        (HYSPLIT: add ``zsfc`` to ``varsiwant``). It is a run setting, so adding it later makes the
@@ -290,8 +290,8 @@ The time
    with it every trajectory.
 
 The release height
-   Altitudes are above ground unless the release says
-   ``altitude_ref="msl"``. A tower inlet given above sea level as if above
+   Heights are above ground unless the release says
+   ``height_ref="msl"``. A tower inlet given above sea level as if above
    ground starts the particles high above the mixed layer, far from the
    surface.
 

@@ -37,7 +37,7 @@ def test_a_run_needs_nothing_past_a_met_step_it_ends_on(met_dir, hysplit_build):
 
     def run(release_time, n_hours):
         release = PointRelease(
-            time=release_time, longitude=-112.0, latitude=40.5, altitude=5.0
+            time=release_time, longitude=-112.0, latitude=40.5, height=5.0
         )
         return runtraj.run_trajectories(
             release, met, model="hysplit", n_hours=n_hours, numpar=100

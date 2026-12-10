@@ -23,7 +23,7 @@ from ..fixtures.factories import make_project_config
 IMAGE = "registry.example.org/runtraj-hysplit:1"
 NOW = datetime(2026, 10, 29, 18, 15)
 SITES = (
-    "name,longitude,latitude,altitude,altitude_ref\n"
+    "name,longitude,latitude,height,height_ref\n"
     "tower,-111.8476,40.7663,35,agl\n"
     "valley,-112.1155,40.5385,5,\n"
 )
@@ -130,10 +130,10 @@ def test_read_sites(tmp_path):
         {
             "longitude": -111.8476,
             "latitude": 40.7663,
-            "altitude": 35.0,
-            "altitude_ref": "agl",
+            "height": 35.0,
+            "height_ref": "agl",
         },
-        {"longitude": -112.1155, "latitude": 40.5385, "altitude": 5.0},
+        {"longitude": -112.1155, "latitude": 40.5385, "height": 5.0},
     ]
 
 
@@ -146,21 +146,21 @@ def test_read_sites_without_the_file(tmp_path):
     ("text", "message"),
     [
         ("longitude,latitude\n-111.8,40.7\n", "needs rows with columns"),
-        ("longitude,latitude,altitude\n", "needs rows with columns"),
+        ("longitude,latitude,height\n", "needs rows with columns"),
         (
             "lon,lat,alt\n-111.8,40.7,35\n",
-            r"needs rows with columns longitude, latitude, altitude; "
+            r"needs rows with columns longitude, latitude, height; "
             r"its columns are 'lon', 'lat', 'alt' and it has 1 rows",
         ),
-        ("longitude,latitude,altitude\nwest,40.7,5\n", "line 2: .*not all numbers"),
-        ("longitude,latitude,altitude\n-111.8,40.7\n", r"line 2: no altitude\."),
-        ("longitude,latitude,altitude\n-111.8,nan,35\n", "line 2: not all numbers"),
+        ("longitude,latitude,height\nwest,40.7,5\n", "line 2: .*not all numbers"),
+        ("longitude,latitude,height\n-111.8,40.7\n", r"line 2: no height\."),
+        ("longitude,latitude,height\n-111.8,nan,35\n", "line 2: not all numbers"),
         (
-            "longitude,latitude,altitude\n-111.8,40.7,35\n-111.8,95,35\n",
+            "longitude,latitude,height\n-111.8,40.7,35\n-111.8,95,35\n",
             r"line 3: latitude must be a number within \[-90, 90\]",
         ),
         (
-            "longitude,latitude,altitude,altitude_ref\n-111.8,40.7,35,above\n",
+            "longitude,latitude,height,height_ref\n-111.8,40.7,35,above\n",
             "line 2: .*agl.*msl",
         ),
     ],
@@ -171,9 +171,19 @@ def test_read_sites_names_the_line_it_refuses(tmp_path, text, message):
         schedule.read_sites(tmp_path)
 
 
+def test_read_sites_refuses_an_altitude_column_and_says_how_to_rename_it(tmp_path):
+    (tmp_path / "sites.csv").write_text(
+        "longitude,latitude,altitude\n-111.8,40.7,1500\n"
+    )
+    with pytest.raises(
+        ValueError, match="'altitude'.*Rename it to 'height'.*height_ref to msl"
+    ):
+        schedule.read_sites(tmp_path)
+
+
 def test_read_sites_keeps_a_repeated_site_once_and_says_so(tmp_path, caplog):
     (tmp_path / "sites.csv").write_text(
-        "name,longitude,latitude,altitude\n"
+        "name,longitude,latitude,height\n"
         "tower,-111.8,40.7,35\n"
         "valley,-112.1,40.5,5\n"
         "tower again,-111.8,40.7,35\n"
@@ -185,9 +195,9 @@ def test_read_sites_keeps_a_repeated_site_once_and_says_so(tmp_path, caplog):
     assert "sites.csv line 4 repeats line 2" in caplog.text
 
 
-def test_the_same_place_at_two_altitudes_is_two_sites(tmp_path, caplog):
+def test_the_same_place_at_two_heights_is_two_sites(tmp_path, caplog):
     (tmp_path / "sites.csv").write_text(
-        "longitude,latitude,altitude\n-111.8,40.7,35\n-111.8,40.7,125\n"
+        "longitude,latitude,height\n-111.8,40.7,35\n-111.8,40.7,125\n"
     )
 
     assert len(schedule.read_sites(tmp_path)) == 2
@@ -197,10 +207,10 @@ def test_the_same_place_at_two_altitudes_is_two_sites(tmp_path, caplog):
 def test_read_sites_takes_a_file_saved_with_a_byte_order_mark(tmp_path):
     """Excel's "CSV UTF-8" puts one before the first column name."""
     (tmp_path / "sites.csv").write_text(
-        "longitude,latitude,altitude\n-111.8,40.7,35\n", encoding="utf-8-sig"
+        "longitude,latitude,height\n-111.8,40.7,35\n", encoding="utf-8-sig"
     )
     assert schedule.read_sites(tmp_path) == [
-        {"longitude": -111.8, "latitude": 40.7, "altitude": 35.0}
+        {"longitude": -111.8, "latitude": 40.7, "height": 35.0}
     ]
 
 
@@ -310,7 +320,7 @@ def test_a_tick_reads_the_bucket_s_releases_not_an_old_copy(tmp_path, bucket):
 def test_releases_in_the_future_do_not_hide_a_gap(tmp_path, bucket):
     project = _project(tmp_path)
     (project.directory / "releases.csv").write_text(
-        "time,longitude,latitude,altitude\n"
+        "time,longitude,latitude,height\n"
         "2026-10-28 10:00:00,-111.8476,40.7663,35\n"
         "2030-01-01 00:00:00,-111.8476,40.7663,35\n"
     )
@@ -520,7 +530,7 @@ def test_put_on_a_folder_is_never_seen_half_written(tmp_path):
     pod, shared = tmp_path / "pod", tmp_path / "shared"
     pod.mkdir()
     shared.mkdir()
-    content = b"time,longitude,latitude,altitude\n" + b"x" * 50_000 + b"\n"
+    content = b"time,longitude,latitude,height\n" + b"x" * 50_000 + b"\n"
     (pod / "releases.csv").write_bytes(content)
     path = shared / "releases.csv"
     path.write_bytes(content)

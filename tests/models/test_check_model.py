@@ -20,13 +20,13 @@ from ..fixtures.models import ToyConfig, ToyMet, ToyModel
 NOON = dt.datetime(2023, 1, 1, 12)
 
 RELEASES = [
-    PointRelease(time=NOON, longitude=-111.85, latitude=40.77, altitude=5),
+    PointRelease(time=NOON, longitude=-111.85, latitude=40.77, height=5),
     ColumnRelease(time=NOON, longitude=-111.85, latitude=40.77, bottom=0, top=100),
     MultiPointRelease(
         time=NOON,
         longitudes=[-111.85, -111.85, -111.80],
         latitudes=[40.77, 40.77, 40.80],
-        altitudes=[5.0, 50.0, 20.0],
+        heights=[5.0, 50.0, 20.0],
     ),
 ]
 

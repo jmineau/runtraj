@@ -199,7 +199,7 @@ class FlexpartModel(TransportModel[FlexpartConfig]):
                     "particle": np.arange(1, numpar + 1),
                     "lon": np.asarray(release.longitudes, dtype=float)[point],
                     "lat": np.asarray(release.latitudes, dtype=float)[point],
-                    "height": np.asarray(release.altitudes, dtype=float)[point],
+                    "height": np.asarray(release.heights, dtype=float)[point],
                 }
             )
         raise ValueError(f"A {release.kind} release needs no release rows.")

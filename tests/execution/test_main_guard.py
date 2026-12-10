@@ -25,7 +25,7 @@ import runtraj
 
 _RUN = """\
 releases = [
-    runtraj.PointRelease(time=f"2023-01-01 0{h}:00", longitude=-111.85, latitude=40.77, altitude=5)
+    runtraj.PointRelease(time=f"2023-01-01 0{h}:00", longitude=-111.85, latitude=40.77, height=5)
     for h in range(3)
 ]
 project = runtraj.Project.init(

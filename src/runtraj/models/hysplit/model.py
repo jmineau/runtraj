@@ -431,7 +431,7 @@ def _write_inputs(
 
     The one place a release becomes what HYSPLIT's ``CONTROL`` holds: its
     time is the release time, its release points are the release
-    locations, and its ``altitude_ref`` is ``KMSL`` (0 above ground, 1
+    locations, and its ``height_ref`` is ``KMSL`` (0 above ground, 1
     above sea level).
     """
     write_inputs(
@@ -440,7 +440,7 @@ def _write_inputs(
         locations=release.coords(),
         config=config,
         met_files=met_files,
-        kmsl=1 if release.altitude_ref == "msl" else 0,
+        kmsl=1 if release.height_ref == "msl" else 0,
     )
 
 

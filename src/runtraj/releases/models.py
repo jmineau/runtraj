@@ -60,7 +60,7 @@ def _shapely() -> ModuleType:
 
 TimeLike: TypeAlias = dt.datetime | pd.Timestamp | np.datetime64 | str
 
-#: Whether an altitude is above ground level or above mean sea level.
+#: Whether a height is above ground level or above mean sea level.
 VerticalReference: TypeAlias = Literal["agl", "msl"]
 
 
@@ -179,26 +179,26 @@ def _format_coord(val: float) -> str:
     return str(int(val)) if val == int(val) else str(val)
 
 
-def _ref_suffix(altitude_ref: str) -> str:
+def _ref_suffix(height_ref: str) -> str:
     """Return the end of a location id for a vertical reference: ``"msl"`` or nothing."""
-    return "msl" if altitude_ref == "msl" else ""
+    return "msl" if height_ref == "msl" else ""
 
 
-def _point_location(lon: float, lat: float, alt: float, altitude_ref: str) -> str:
+def _point_location(lon: float, lat: float, alt: float, height_ref: str) -> str:
     """Location id of a point release, ``"<lon>_<lat>_<alt>"`` (``msl`` appended above sea level)."""
     return (
         f"{_format_coord(lon)}_{_format_coord(lat)}_{_format_coord(alt)}"
-        f"{_ref_suffix(altitude_ref)}"
+        f"{_ref_suffix(height_ref)}"
     )
 
 
 def _column_location(
-    lon: float, lat: float, bottom: float, top: float, altitude_ref: str
+    lon: float, lat: float, bottom: float, top: float, height_ref: str
 ) -> str:
     """Location id of a column release, ``"<lon>_<lat>_X<bottom>-<top>"`` (``msl`` appended above sea level)."""
     return (
         f"{_format_coord(lon)}_{_format_coord(lat)}"
-        f"_X{_format_coord(bottom)}-{_format_coord(top)}{_ref_suffix(altitude_ref)}"
+        f"_X{_format_coord(bottom)}-{_format_coord(top)}{_ref_suffix(height_ref)}"
     )
 
 
@@ -206,18 +206,18 @@ def _multipoint_location(
     lons: Iterable[float],
     lats: Iterable[float],
     alts: Iterable[float],
-    altitude_ref: str,
+    height_ref: str,
 ) -> str:
     """
     Location id of a multipoint release, ``"multi_<hash>"`` (``msl`` appended above sea level).
 
     The hash covers the sorted points, with longitudes and latitudes rounded
-    to 5 decimals and altitudes to 0.01 m. A whole-meter altitude hashes as
+    to 5 decimals and heights to 0.01 m. A whole-meter height hashes as
     its integer, so ids made before heights were kept to 0.01 m still match.
     """
     lon = np.asarray(list(lons), dtype=float)
     group = np.zeros(len(lon), dtype=np.int64)
-    return _multipoint_locations(group, lon, lats, alts, [altitude_ref])[0]
+    return _multipoint_locations(group, lon, lats, alts, [height_ref])[0]
 
 
 def _rounded(values: np.ndarray, decimals: int) -> np.ndarray:
@@ -289,7 +289,7 @@ class Release(BaseModel):
     A release is a frozen value: its release time, its release points, and
     the vertical reference of their heights. ``coords()`` gives
     ``(lon, lat, alt)`` for each release point. Two releases are equal when
-    their type, time, points, and ``altitude_ref`` match; ``attrs`` do not
+    their type, time, points, and ``height_ref`` match; ``attrs`` do not
     count.
     """
 
@@ -304,7 +304,7 @@ class Release(BaseModel):
             "``05/07/2023``, are refused."
         )
     )
-    altitude_ref: VerticalReference = Field(
+    height_ref: VerticalReference = Field(
         default="agl",
         description="Whether heights are above ground (agl) or sea level (msl).",
     )
@@ -327,10 +327,10 @@ class Release(BaseModel):
         """Parse the release time to a naive UTC datetime."""
         return parse_time(value)
 
-    @field_validator("altitude_ref", mode="before")
+    @field_validator("height_ref", mode="before")
     @classmethod
     def _lower_ref(cls, value: Any) -> Any:
-        """Accept the altitude reference in any case."""
+        """Accept the height reference in any case."""
         return value.lower() if isinstance(value, str) else value
 
     # -- identity ----------------------------------------------------------
@@ -356,13 +356,13 @@ class Release(BaseModel):
             return False
         return (
             self.time == other.time
-            and self.altitude_ref == other.altitude_ref
+            and self.height_ref == other.height_ref
             and self.coords() == other.coords()
         )
 
     def __hash__(self) -> int:
         return hash(
-            (type(self).__name__, self.time, self.altitude_ref, tuple(self.coords()))
+            (type(self).__name__, self.time, self.height_ref, tuple(self.coords()))
         )
 
     def __str__(self) -> str:
@@ -428,7 +428,7 @@ class Release(BaseModel):
         time: TimeLike,
         points: Iterable[tuple[float, float, float]],
         *,
-        altitude_ref: VerticalReference = "agl",
+        height_ref: VerticalReference = "agl",
         attrs: Mapping[str, Any] | None = None,
     ) -> Release:
         """
@@ -439,9 +439,9 @@ class Release(BaseModel):
         time : datetime-like or str
             Release time (UTC).
         points : iterable of tuple of float
-            ``(longitude, latitude, altitude)`` of each release point.
-        altitude_ref : {"agl", "msl"}, default "agl"
-            Whether altitudes are above ground level or above mean sea level.
+            ``(longitude, latitude, height)`` of each release point.
+        height_ref : {"agl", "msl"}, default "agl"
+            Whether heights are above ground level or above mean sea level.
         attrs : mapping, optional
             Extra labels.
 
@@ -463,8 +463,8 @@ class Release(BaseModel):
                 time=time,
                 longitude=lon,
                 latitude=lat,
-                altitude=alt,
-                altitude_ref=altitude_ref,
+                height=alt,
+                height_ref=height_ref,
                 attrs=labels,
             )
         if len(pts) == 2 and pts[0][:2] == pts[1][:2]:
@@ -475,7 +475,7 @@ class Release(BaseModel):
                 latitude=pts[0][1],
                 bottom=bottom,
                 top=top,
-                altitude_ref=altitude_ref,
+                height_ref=height_ref,
                 attrs=labels,
             )
         lons, lats, alts = zip(*pts, strict=True)
@@ -483,8 +483,8 @@ class Release(BaseModel):
             time=time,
             longitudes=lons,
             latitudes=lats,
-            altitudes=alts,
-            altitude_ref=altitude_ref,
+            heights=alts,
+            height_ref=height_ref,
             attrs=labels,
         )
 
@@ -496,7 +496,7 @@ class PointRelease(Release):
     Examples
     --------
     >>> r = PointRelease(
-    ...     time="2023-07-15 18:00", longitude=-111.848, latitude=40.766, altitude=10
+    ...     time="2023-07-15 18:00", longitude=-111.848, latitude=40.766, height=10
     ... )
     >>> r.id
     '202307151800_-111.848_40.766_10'
@@ -505,8 +505,8 @@ class PointRelease(Release):
     kind: Literal["point"] = Field(default="point", description="Release type.")
     longitude: float = Field(description="Longitude in degrees, from -180 to 180.")
     latitude: float = Field(description="Latitude in degrees, from -90 to 90.")
-    altitude: float = Field(
-        description="Release height in meters, above ground or sea level (``altitude_ref``)."
+    height: float = Field(
+        description="Release height in meters, above ground or sea level (``height_ref``)."
     )
 
     @model_validator(mode="after")
@@ -514,7 +514,7 @@ class PointRelease(Release):
         """Check the coordinates and the height."""
         _raise_first(
             point_errors(
-                [self.longitude], [self.latitude], [self.altitude], self.altitude_ref
+                [self.longitude], [self.latitude], [self.height], self.height_ref
             )
         )
         return self
@@ -523,22 +523,22 @@ class PointRelease(Release):
     def location_id(self) -> str:
         """Location id, ``"<lon>_<lat>_<alt>"``, ending in ``msl`` above sea level."""
         return _point_location(
-            self.longitude, self.latitude, self.altitude, self.altitude_ref
+            self.longitude, self.latitude, self.height, self.height_ref
         )
 
     def coords(self) -> list[tuple[float, float, float]]:
         """Return ``(lon, lat, alt)`` of the release point."""
-        return [(self.longitude, self.latitude, self.altitude)]
+        return [(self.longitude, self.latitude, self.height)]
 
     def __repr__(self) -> str:
         return (
             f"PointRelease(id={self.id!r}, lon={self.longitude:.5f}, "
-            f"lat={self.latitude:.5f}, alt={self.altitude:g} {self.altitude_ref})"
+            f"lat={self.latitude:.5f}, alt={self.height:g} {self.height_ref})"
         )
 
     def _build_geometry(self) -> Point:
         """Return a shapely Point at the release point."""
-        return _shapely().Point(self.longitude, self.latitude, self.altitude)
+        return _shapely().Point(self.longitude, self.latitude, self.height)
 
 
 class ColumnRelease(Release):
@@ -563,7 +563,7 @@ class ColumnRelease(Release):
                     [self.longitude] * 2,
                     [self.latitude] * 2,
                     [self.bottom, self.top],
-                    self.altitude_ref,
+                    self.height_ref,
                 ),
                 *column_errors([self.bottom], [self.top]),
             ]
@@ -574,7 +574,7 @@ class ColumnRelease(Release):
     def location_id(self) -> str:
         """Location id, ``"<lon>_<lat>_X<bottom>-<top>"``, ending in ``msl`` above sea level."""
         return _column_location(
-            self.longitude, self.latitude, self.bottom, self.top, self.altitude_ref
+            self.longitude, self.latitude, self.bottom, self.top, self.height_ref
         )
 
     def coords(self) -> list[tuple[float, float, float]]:
@@ -587,8 +587,8 @@ class ColumnRelease(Release):
     def __repr__(self) -> str:
         return (
             f"ColumnRelease(id={self.id!r}, lon={self.longitude:.5f}, "
-            f"lat={self.latitude:.5f}, bottom={self.bottom:g} {self.altitude_ref}, "
-            f"top={self.top:g} {self.altitude_ref})"
+            f"lat={self.latitude:.5f}, bottom={self.bottom:g} {self.height_ref}, "
+            f"top={self.top:g} {self.height_ref})"
         )
 
     def _build_geometry(self) -> LineString:
@@ -630,9 +630,9 @@ class MultiPointRelease(Release):
     latitudes: tuple[float, ...] = Field(
         description="Latitude of each point in degrees, from -90 to 90."
     )
-    altitudes: tuple[float, ...] = Field(description="Height of each point in meters.")
+    heights: tuple[float, ...] = Field(description="Height of each point in meters.")
 
-    @field_validator("longitudes", "latitudes", "altitudes", mode="before")
+    @field_validator("longitudes", "latitudes", "heights", mode="before")
     @classmethod
     def _as_floats(cls, value: Any) -> tuple[float, ...]:
         """Return the values, a list or 1-D array of numbers, as a tuple of floats."""
@@ -648,16 +648,16 @@ class MultiPointRelease(Release):
     @model_validator(mode="after")
     def _check(self) -> MultiPointRelease:
         """Check the points, and that two points are not at one location, which releases.csv reads as a column."""
-        if not (len(self.longitudes) == len(self.latitudes) == len(self.altitudes)):
+        if not (len(self.longitudes) == len(self.latitudes) == len(self.heights)):
             raise ValueError(
-                "longitudes, latitudes, and altitudes must have the same length."
+                "longitudes, latitudes, and heights must have the same length."
             )
         if not self.longitudes:
             raise ValueError("A MultiPointRelease needs at least one point.")
         _raise_first(
             [
                 *point_errors(
-                    self.longitudes, self.latitudes, self.altitudes, self.altitude_ref
+                    self.longitudes, self.latitudes, self.heights, self.height_ref
                 ),
                 *two_points_errors(self.longitudes, self.latitudes),
             ]
@@ -670,27 +670,27 @@ class MultiPointRelease(Release):
         Location id, ``"multi_<hash>"``, ending in ``msl`` above sea level.
 
         The hash covers the sorted points, with longitudes and latitudes
-        rounded to 5 decimals and altitudes to 0.01 m. A whole-meter
-        altitude hashes as its integer.
+        rounded to 5 decimals and heights to 0.01 m. A whole-meter
+        height hashes as its integer.
         """
         return _multipoint_location(
-            self.longitudes, self.latitudes, self.altitudes, self.altitude_ref
+            self.longitudes, self.latitudes, self.heights, self.height_ref
         )
 
     def coords(self) -> list[tuple[float, float, float]]:
         """Return ``(lon, lat, alt)`` of each release point."""
-        return list(zip(self.longitudes, self.latitudes, self.altitudes, strict=True))
+        return list(zip(self.longitudes, self.latitudes, self.heights, strict=True))
 
     def __repr__(self) -> str:
         return (
             f"MultiPointRelease(id={self.id!r}, n_points={len(self.coords())}, "
-            f"altitude_ref={self.altitude_ref})"
+            f"height_ref={self.height_ref})"
         )
 
     def _build_geometry(self) -> MultiPoint:
         """Return a shapely MultiPoint of the release points."""
         return _shapely().MultiPoint(
-            list(zip(self.longitudes, self.latitudes, self.altitudes, strict=True))
+            list(zip(self.longitudes, self.latitudes, self.heights, strict=True))
         )
 
 

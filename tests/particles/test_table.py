@@ -341,7 +341,7 @@ def test_finished_particles_multipoint_release_assigns_release_height_from_relea
         time="2023-01-01 12:00:00",
         longitudes=[-112.0, -111.8, -111.6],
         latitudes=[40.5, 40.5, 40.5],
-        altitudes=[100.0, 500.0, 900.0],
+        heights=[100.0, 500.0, 900.0],
     )
     particles = _particles_release_rows(
         indices=list(range(1, 13)),
@@ -416,7 +416,7 @@ def test_finished_particles_multipoint_nondivisible_particle_blocks_follow_relea
         time="2023-01-01 12:00:00",
         longitudes=[-112.0, -111.8, -111.6],
         latitudes=[40.5, 40.5, 40.5],
-        altitudes=[100.0, 500.0, 900.0],
+        heights=[100.0, 500.0, 900.0],
     )
     particles = _particles_release_rows(
         indices=list(range(1, 11)),
@@ -470,7 +470,7 @@ def _slant(spacing_deg: float = 0.002, n: int = 4, **kwargs) -> MultiPointReleas
         time="2023-01-01 12:00:00",
         longitudes=[-111.85 + i * spacing_deg for i in range(n)],
         latitudes=[40.77] * n,
-        altitudes=[300.0 * (i + 1) for i in range(n)],
+        heights=[300.0 * (i + 1) for i in range(n)],
         **kwargs,
     )
 
@@ -489,7 +489,7 @@ def test_multipoint_close_points_are_matched_on_height_not_position():
         longs=[release.longitudes[k] + 0.007 for k in true_level],
         lats=[40.77] * 8,
         zagl=[
-            release.altitudes[k] + dz
+            release.heights[k] + dz
             for k, dz in zip(true_level, [-12, 9, 15, -6, 4, -18, 11, -3], strict=True)
         ],
     )
@@ -566,8 +566,8 @@ def test_multipoint_msl_release_matches_on_height_above_sea_level():
         time="2023-01-01 12:00:00",
         longitudes=[-111.85, -111.848],
         latitudes=[40.77, 40.77],
-        altitudes=[1800.0, 2400.0],
-        altitude_ref="msl",
+        heights=[1800.0, 2400.0],
+        height_ref="msl",
     )
     particles = _particles_release_rows(
         [1, 2], [-111.843, -111.841], [40.77] * 2, zagl=[905.0, 292.0]
@@ -577,12 +577,12 @@ def test_multipoint_msl_release_matches_on_height_above_sea_level():
     assert data["release_height"].tolist() == [2400.0, 1800.0]
 
 
-def test_multipoint_same_altitude_close_points_warn():
+def test_multipoint_same_height_close_points_warn():
     release = MultiPointRelease(
         time="2023-01-01 12:00:00",
         longitudes=[-111.85, -111.848],  # ~170 m apart
         latitudes=[40.77, 40.77],
-        altitudes=[500.0, 500.0],
+        heights=[500.0, 500.0],
     )
     particles = _particles_release_rows(
         [1, 2], [-111.85, -111.848], [40.77] * 2, zagl=[500.0, 500.0]
@@ -591,12 +591,12 @@ def test_multipoint_same_altitude_close_points_warn():
         _finish(particles, release)
 
 
-def test_multipoint_same_altitude_wide_points_do_not_warn(recwarn):
+def test_multipoint_same_height_wide_points_do_not_warn(recwarn):
     release = MultiPointRelease(
         time="2023-01-01 12:00:00",
         longitudes=[-112.0, -111.8],  # ~17 km apart
         latitudes=[40.5, 40.5],
-        altitudes=[500.0, 500.0],
+        heights=[500.0, 500.0],
     )
     particles = _particles_release_rows(
         [1, 2], [-111.995, -111.795], [40.5] * 2, zagl=[500.0, 500.0]
@@ -611,7 +611,7 @@ def test_multipoint_release_time_rows_silence_the_warning(recwarn):
         time="2023-01-01 12:00:00",
         longitudes=[-111.85, -111.848],
         latitudes=[40.77, 40.77],
-        altitudes=[500.0, 500.0],
+        heights=[500.0, 500.0],
     )
     particles = _particles_release_rows(
         [1, 2], [-111.85, -111.848], [40.77] * 2, zagl=[500.0, 500.0], age=0
@@ -741,7 +741,7 @@ def test_a_column_of_one_fewer_particle_than_slabs_keeps_one_slab_each():
 
 
 @pytest.mark.parametrize(
-    ("longitudes", "latitudes", "altitudes", "expected"),
+    ("longitudes", "latitudes", "heights", "expected"),
     [
         ([-111.85, -111.848], [40.77, 40.77], [1800.0, 2400.0], True),
         ([-111.85, -111.848], [40.77, 40.77], [2000.0, 2000.0], False),
@@ -750,31 +750,31 @@ def test_a_column_of_one_fewer_particle_than_slabs_keeps_one_slab_each():
         ([-111.85], [40.77], [1800.0], False),
     ],
 )
-def test_needs_height_to_match_is_true_for_close_points_at_different_altitudes(
-    longitudes, latitudes, altitudes, expected
+def test_needs_height_to_match_is_true_for_close_points_at_different_heights(
+    longitudes, latitudes, heights, expected
 ):
-    assert needs_height_to_match(longitudes, latitudes, altitudes) is expected
+    assert needs_height_to_match(longitudes, latitudes, heights) is expected
 
 
 @pytest.mark.filterwarnings("ignore:MultiPointRelease release points")
 @pytest.mark.parametrize(
-    ("longitudes", "altitudes"),
+    ("longitudes", "heights"),
     [
-        ([-111.85, -111.848], [2000.0, 2000.0]),  # one altitude
+        ([-111.85, -111.848], [2000.0, 2000.0]),  # one height
         ([-111.85, -111.80], [1800.0, 2400.0]),  # 4 km apart
     ],
 )
 def test_msl_multipoint_release_heights_do_not_read_zsfc_when_it_is_not_needed(
-    longitudes, altitudes
+    longitudes, heights
 ):
     release = MultiPointRelease(
         time="2023-01-01 12:00:00",
         longitudes=longitudes,
         latitudes=[40.77, 40.77],
-        altitudes=altitudes,
-        altitude_ref="msl",
+        heights=heights,
+        height_ref="msl",
     )
-    assert not needs_height_to_match(longitudes, [40.77, 40.77], altitudes)
+    assert not needs_height_to_match(longitudes, [40.77, 40.77], heights)
     particles = _particles_release_rows(
         [1, 2], [lon + 0.003 for lon in longitudes], [40.77] * 2, zagl=[300.0, 900.0]
     )
@@ -823,7 +823,7 @@ def test_the_core_matches_points_at_one_location_by_height():
         time="2023-01-01 12:00",
         longitudes=[-111.85, -111.85, -111.80],
         latitudes=[40.77, 40.77, 40.80],
-        altitudes=[10.0, 200.0, 50.0],
+        heights=[10.0, 200.0, 50.0],
     )
     p = pd.DataFrame(
         {
@@ -841,7 +841,7 @@ def test_the_core_matches_points_at_one_location_by_height():
 
 
 def test_the_core_needs_zsfc_for_a_column_above_sea_level():
-    column = _COLUMN.model_copy(update={"altitude_ref": "msl"})
+    column = _COLUMN.model_copy(update={"height_ref": "msl"})
 
     with pytest.raises(ValueError, match="no terrain_height"):
         _add_release_heights(_column_rows_at_release(), column)
@@ -882,7 +882,7 @@ def test_stored_release_reads_what_release_metadata_writes():
         time=dt.datetime(2023, 1, 1, 12),
         longitude=-111.85,
         latitude=40.77,
-        altitude=5.0,
+        height=5.0,
     )
 
     meta = release_metadata(release)
@@ -895,3 +895,16 @@ def test_stored_release_names_a_file_that_records_no_release():
 
     with pytest.raises(ValueError, match="a.parquet does not record its release"):
         stored_release({}, "a.parquet")
+
+
+def test_stored_release_with_the_old_altitude_names_says_to_rename_them():
+    from runtraj.particles import stored_release
+
+    meta = {
+        b"runtraj:release": b'{"kind": "point", "time": "2024-07-15T18:30:00", '
+        b'"altitude_ref": "agl", "longitude": -111.85, "latitude": 40.77, "altitude": 5.0}'
+    }
+    with pytest.raises(
+        ValueError, match="a.parquet.*altitude.*now height and height_ref"
+    ):
+        stored_release(meta, "a.parquet")
