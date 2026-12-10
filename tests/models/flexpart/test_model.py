@@ -106,6 +106,13 @@ def test_config_refuses_a_seed(checkout):
         config(checkout, seed=1)
 
 
+def test_realizations_with_one_thread_are_refused_since_they_would_repeat(checkout):
+    assert len(config(checkout).realizations(1)) == 1
+    assert len(config(checkout, threads=2).realizations(3)) == 3
+    with pytest.raises(ValueError, match="would run the same simulation"):
+        config(checkout).realizations(3)
+
+
 def test_config_needs_lsynctime_to_divide_loutstep(checkout):
     with pytest.raises(ValidationError, match="must divide loutstep"):
         config(checkout, loutstep=3600, lsynctime=700)

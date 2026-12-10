@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import subprocess
 from pathlib import Path
-from typing import ClassVar, Literal
+from typing import ClassVar, Literal, Self
 
 from pydantic import (
     ConfigDict,
@@ -173,6 +173,28 @@ class FlexpartConfig(TransportConfig):
                 "would not be the ones it ran with."
             )
         return self
+
+    def realizations(self, n: int) -> list[Self]:
+        """
+        Return *n* realizations of this config, each the same config: FLEXPART has no seed.
+
+        The realizations differ only because several threads interleave
+        differently from run to run, so nothing makes one of them again.
+
+        Raises
+        ------
+        ValueError
+            If *n* is more than one with ``threads`` of 1: a run with one
+            thread repeats exactly, so the runs would repeat one another.
+        """
+        if n > 1 and self.threads == 1:
+            raise ValueError(
+                f"realizations={n} with threads: 1 would run the same simulation "
+                "each time: FLEXPART has no seed, and a run with one thread "
+                "repeats exactly. Leave realizations out, or set threads above 1, "
+                "where the runs differ and none can be made again."
+            )
+        return super().realizations(n)
 
     @property
     def checkout(self) -> Path:
