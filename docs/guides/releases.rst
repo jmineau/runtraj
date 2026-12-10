@@ -163,8 +163,10 @@ row: ``05/07/2023`` could be 5 July or 7 May.
 Heights are in meters above ground. For heights above sea level, or to
 mix the two in one file, add a ``height_ref`` column with ``agl`` or
 ``msl`` on each row. Each column has only the name shown here, in lower
-case: a file with ``lat``, ``zagl`` or ``Time`` is refused, naming the column
-to use, since under another name the column would be kept as a label. So is
+case: a file with ``lat``, ``zagl``, ``altitude`` or ``Time`` is refused, naming the column
+to use, since under another name the column would be kept as a label. An
+``altitude`` column is above sea level as the word says, so the message tells you
+to add ``height_ref`` of ``msl`` as well when that is what it holds. So is
 a column under another name that holds only ``agl`` and ``msl``, such as
 ``alt_ref``: every height would be read as above ground.
 

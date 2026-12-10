@@ -446,7 +446,7 @@ def releases_from_frame(frame: pd.DataFrame) -> list[Release]:
     in lower case. Without an ``height_ref`` column, heights are above
     ground level. Any other column becomes a label in each release's
     ``attrs``; for a group, labels come from its first row. A release column
-    under another name, such as ``lat``, ``zagl`` or ``Time``, is refused,
+    under another name, such as ``lat``, ``zagl``, ``altitude`` or ``Time``, is refused,
     naming the one to use, and so is a label column that holds only ``agl``
     and ``msl``, such as ``alt_ref``, when there is no ``height_ref``
     column, since its heights would be read with the wrong reference.
