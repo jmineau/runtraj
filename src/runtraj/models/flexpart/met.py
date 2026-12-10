@@ -117,6 +117,35 @@ def grib_grid(path: str | Path) -> str:
     return f"{di:g}x{dj:g} deg, {ni}x{nj}"
 
 
+def grib_bounds(path: str | Path) -> Bounds:
+    """
+    Return the box the grid of the first GRIB message in *path* covers.
+
+    A grid that goes round the earth holds every longitude: FLEXPART wraps
+    it, so the gap between its last and first columns is inside too.
+    """
+    from runtraj.spatial import Bounds
+
+    lat0, lat1, lon0, lon1, di, ni = _first_message_keys(
+        path,
+        (
+            "latitudeOfFirstGridPointInDegrees",
+            "latitudeOfLastGridPointInDegrees",
+            "longitudeOfFirstGridPointInDegrees",
+            "longitudeOfLastGridPointInDegrees",
+            "iDirectionIncrementInDegrees",
+            "Ni",
+        ),
+    )
+    width = 360.0 if abs(di * ni - 360.0) < 1e-6 else (lon1 - lon0) % 360.0
+    return Bounds(
+        xmin=lon0,
+        xmax=lon0 + width,
+        ymin=min(lat0, lat1),
+        ymax=max(lat0, lat1),
+    )
+
+
 def nxshift(source: str, path: str | Path) -> int:
     """
     Return FLEXPART's ``NXSHIFT`` for the files of *source*, from the first one at *path*.
@@ -388,13 +417,15 @@ class FlexpartMetConfig(MetConfig):
         ``directory`` holds a GRIB file that matches ``pattern``, the files
         are ERA5 (:meth:`settings`), and they hold every time each release's
         run needs (:func:`~runtraj.models.flexpart.met.files_for`), which
-        reads the valid time of each file's first message.
+        reads the valid time of each file's first message, and each release
+        point lies on the grid of the first file
+        (:func:`~runtraj.models.flexpart.met.grib_bounds`).
 
         Parameters
         ----------
         releases : pandas.DataFrame
             One row per release point, with ``release`` (the id) and
-            ``time`` columns.
+            ``time``, ``longitude`` and ``latitude`` columns.
         n_hours : int
             The length of the runs, negative for backward.
 
@@ -404,7 +435,8 @@ class FlexpartMetConfig(MetConfig):
             ``check`` (``met_directory`` for a folder with no GRIB file,
             ``met_source`` for files FLEXPART does not run on here, such as
             GFS, ``met_files`` for a release whose run the files do not
-            cover), ``release`` (``NA`` when the finding is about the met),
+            cover, ``met_domain`` for a release with a point outside the
+            grid of the first file), ``release`` (``NA`` when the finding is about the met),
             and ``message`` columns. Empty when nothing would stop a run.
         """
         found: list[tuple[str, str | None, str]] = []
@@ -424,6 +456,21 @@ class FlexpartMetConfig(MetConfig):
                     files_for(available, time, n_hours)
                 except MeteorologyError as error:
                     found.append(("met_files", str(rid), str(error)))
+            box = grib_bounds(self._first_file())
+            outside = releases[
+                ~box.contains(releases["longitude"], releases["latitude"])
+            ]
+            found += [
+                (
+                    "met_domain",
+                    str(row.release),
+                    f"longitude {row.longitude:g} and latitude {row.latitude:g} are "
+                    f"outside the met's domain, longitude {box.xmin:g} to "
+                    f"{box.xmax:g} and latitude {box.ymin:g} to {box.ymax:g}: "
+                    "FLEXPART cannot start particles there.",
+                )
+                for row in outside.drop_duplicates("release").itertuples()
+            ]
         return pd.DataFrame(found, columns=["check", "release", "message"])
 
     def open(
@@ -449,6 +496,7 @@ __all__ = [
     "FlexpartMetConfig",
     "catalog",
     "files_for",
+    "grib_bounds",
     "grib_grid",
     "grib_valid_time",
     "holds_grib",

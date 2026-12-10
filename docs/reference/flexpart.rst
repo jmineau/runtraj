@@ -120,6 +120,7 @@ API
    runtraj.models.flexpart.met.catalog
    runtraj.models.flexpart.met.files_for
    runtraj.models.flexpart.met.holds_grib
+   runtraj.models.flexpart.met.grib_bounds
    runtraj.models.flexpart.met.grib_grid
    runtraj.models.flexpart.met.grib_valid_time
    runtraj.models.flexpart.met.nxshift

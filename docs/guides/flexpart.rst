@@ -73,9 +73,9 @@ too, naming what its first file says it is.
 
 ``runtraj fetch`` downloads nothing for a FLEXPART met: retrieve the files
 with flex_extract. ``runtraj check`` lists a folder with no GRIB file, files
-that are not ERA5, and each release whose run the files do not cover or that
-has one missing in between (:doc:`checking`); a run stops on the same before
-FLEXPART starts.
+that are not ERA5, each release whose run the files do not cover or that
+has one missing in between, and each release outside the files' grid
+(:doc:`checking`); a run stops on the first three before FLEXPART starts.
 
 Threads
 -------

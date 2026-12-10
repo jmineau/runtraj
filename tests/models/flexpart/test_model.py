@@ -24,7 +24,7 @@ from runtraj.models.flexpart.inputs import (
     partoptions,
     releases,
 )
-from runtraj.models.flexpart.met import catalog, files_for
+from runtraj.models.flexpart.met import catalog, files_for, grib_bounds
 from runtraj.models.flexpart.model import run_flexpart
 from runtraj.models.run import _release_points
 from runtraj.releases import ColumnRelease, MultiPointRelease, PointRelease
@@ -263,6 +263,38 @@ def test_check_finds_a_release_whose_run_the_files_do_not_cover(
 
     assert found["release"].tolist() == [str(early.id)]
     assert "no file before 2023-05-31 06:00:00" in found["message"].iloc[0]
+
+
+def test_check_finds_a_release_outside_the_mets_grid(checkout, era5, tmp_path):
+    """The files cover 248 to 250 E and 40 to 42 N; one point of the multipoint release is west of them."""
+    west = MultiPointRelease(
+        time=RELEASE.time,
+        longitudes=[-111.848, -115.5],
+        latitudes=[40.766, 40.766],
+        heights=[25.0, 25.0],
+    )
+    project = runtraj.Project.init(
+        tmp_path / "proj",
+        [RELEASE, west],
+        mets={"era5": {"directory": str(era5)}},
+        models={"flexpart": {"n_hours": -12, "directory": str(checkout)}},
+        variants={"era5": {}},
+    )
+
+    found = project.check()
+    found = found[found["check"] == "met_domain"]
+
+    assert found["release"].tolist() == [str(west.id)]
+    assert "longitude -115.5 and latitude 40.766" in found["message"].iloc[0]
+
+
+def test_a_grid_that_goes_round_the_earth_holds_every_longitude(tmp_path):
+    write_gfs(tmp_path / "global.grb2", "2023-06-01 18:00", global_grid=True)
+
+    box = grib_bounds(tmp_path / "global.grb2")
+
+    assert box.contains([-179.0, 0.0, 300.0], 40.0).all()
+    assert not box.contains(0.0, 50.0)
 
 
 def test_version_from_a_version_file(checkout):
