@@ -70,6 +70,13 @@ step. The columns you are most likely to use:
 
 :doc:`../reference/particles` lists every column with its units.
 
+A FLEXPART table has the same columns under the same names, with the six
+met variables it writes at each particle (:doc:`../reference/flexpart`,
+"The particles"). Neither model writes a row at ``age = 0``, the release
+itself. HYSPLIT's first row is one time step after it, a minute. FLEXPART's
+is one output step after it, ``loutstep`` seconds, an hour unless set, and
+its rows are that far apart.
+
 Plots
 -----
 

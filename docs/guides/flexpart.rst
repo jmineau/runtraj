@@ -25,7 +25,9 @@ repeat exactly. Read `Meteorology`_ and
 `Repeating a run`_ before you rely on a result.
 
 The settings in the ``flexpart`` block keep the names they have in
-FLEXPART's ``COMMAND`` file (:doc:`../reference/configuration`), and
+FLEXPART's ``COMMAND`` file (:doc:`../reference/configuration`);
+:doc:`flexpart_users` says where each line of FLEXPART's input files comes
+from and where the other guides differ for FLEXPART, and
 :doc:`../reference/flexpart` lists the files runtraj writes for FLEXPART
 and the columns of its particles.
 

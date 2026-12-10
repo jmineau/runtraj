@@ -5,6 +5,11 @@ This page runs HYSPLIT for one release and looks at its particles, then
 runs the same release as a project, which is how many releases are run.
 Install runtraj and get HYSPLIT first (:doc:`installation`).
 
+FLEXPART runs through the same steps, with ``model="flexpart"`` and a
+``flexpart`` block in place of the ``hysplit`` one:
+:doc:`../guides/flexpart_users` has the same first run, and
+:doc:`../guides/flexpart` the project.
+
 Before you start
 ----------------
 
@@ -269,6 +274,7 @@ prints ``No problems found.`` and exits with 0.
 Next steps
 ----------
 
+- Run FLEXPART in place of HYSPLIT: :doc:`../guides/flexpart`
 - Set up a project of your own, with variants: :doc:`../guides/projects`
 - Understand the different release types: :doc:`../guides/releases`
 - Read and plot the particles of many simulations: :doc:`../guides/particles`

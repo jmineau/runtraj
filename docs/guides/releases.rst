@@ -80,7 +80,7 @@ ColumnRelease
 --------------
 
 Use it when the measurement covers a range of heights above one spot.
-HYSPLIT releases the particles evenly in height between ``bottom`` and
+The particles are released evenly in height between ``bottom`` and
 ``top``.
 
 .. ipython:: python
@@ -134,7 +134,7 @@ same ID.
    two heights. Stacking several heights at one location would silently drop
    all but the top segment, so HYSPLIT refuses such a release: ``runtraj
    check`` lists it, and its run fails with the reason ``RELEASE_REFUSED``.
-   Another transport model may run it.
+   FLEXPART runs it, each point with its own particles.
 
    For a vertical column, use :class:`ColumnRelease`. For several separate
    heights at one location, run one :class:`PointRelease` per height (a
@@ -262,6 +262,15 @@ that averages over one, set ``emisshrs`` to that period in hours:
 The particles are then spread evenly over the hour. :doc:`choosing_settings`
 lists the other settings HYSPLIT chooses for you.
 
+FLEXPART releases exactly ``numpar`` particles, all at the release's time:
+it has no ``maxpar`` and no ``emisshrs`` here. A :class:`ColumnRelease` puts
+one particle in each of ``numpar`` slabs of equal depth from ``bottom`` to
+``top``. A :class:`MultiPointRelease` shares ``numpar`` between its
+locations as evenly as it goes, the first locations taking any extra: 1000
+particles over 40 locations is 25 each, and over 56 locations 18 for the
+first 48 and 17 for the rest. ``numpar`` must be at least the number of
+locations, or ``runtraj check`` lists the release.
+
 A :class:`ColumnRelease` released over more than a minute is a column of
 particles every minute. With ``numpar: 1000`` and ``emisshrs: 0.5``, HYSPLIT
 releases 34 particles a minute, each in one of 34 slabs from ``bottom`` to
@@ -291,6 +300,10 @@ runtraj recovers release heights in this order:
    than 1 km apart reliably, whatever their heights. It warns when
    points that share a height are closer than 1 km, because the match
    cannot be trusted there.
+
+FLEXPART needs no matching. It numbers particles in the order it releases
+them, so a particle's number says which point, or which slab of a column,
+it started from, however close the points are.
 
 
 Working with releases in code
