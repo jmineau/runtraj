@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=5ab73d7c"></script>
+    <script src="../../_static/documentation_options.js?v=65936ea9"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev44+g9a1cdfb33" />
+  <meta name="docsearch:version" content="0.1.0a10.dev45+gad95f12bf" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1106,7 +1106,7 @@
 <h1>runtraj.ColumnRelease<a class="headerlink" href="#runtraj-columnrelease" title="Link to this heading">#</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="runtraj.ColumnRelease">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">runtraj.</span></span><span class="sig-name descname"><span class="pre">ColumnRelease</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'column'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">altitude_ref</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'agl'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attrs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">longitude</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">latitude</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bottom</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">top</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/runtraj/releases/models.html#ColumnRelease"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#runtraj.ColumnRelease" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">runtraj.</span></span><span class="sig-name descname"><span class="pre">ColumnRelease</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'column'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height_ref</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'agl'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attrs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">longitude</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">latitude</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bottom</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">top</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/runtraj/releases/models.html#ColumnRelease"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#runtraj.ColumnRelease" title="Link to this definition">#</a></dt>
 <dd><p>Release that releases particles evenly along a vertical line.</p>
 </dd></dl>
 
@@ -1133,7 +1133,7 @@
 <td><p>Release time, UTC. A time-zone-aware value is converted to UTC and a naive one taken as UTC, kept to the second. A string must be ISO 8601 or <code class="docutils literal notranslate"><span class="pre">YYYYMMDDHHMM[SS]</span></code>; other forms, such as the day-first <code class="docutils literal notranslate"><span class="pre">05/07/2023</span></code>, are refused.</p></td>
 <td><p>Required</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">altitude_ref</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">height_ref</span></code></p></td>
 <td><p>Whether heights are above ground (agl) or sea level (msl).</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">'agl'</span></code></p></td>
 </tr>

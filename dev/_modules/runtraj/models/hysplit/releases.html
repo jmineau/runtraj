@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=5ab73d7c"></script>
+    <script src="../../../../_static/documentation_options.js?v=65936ea9"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev44+g9a1cdfb33" />
+  <meta name="docsearch:version" content="0.1.0a10.dev45+gad95f12bf" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -630,7 +630,7 @@
 <span class="sd">    because that row's height is not exactly where the particle started</span>
 <span class="sd">    (HYSPLIT scales it by the terrain a minute downwind of the source).</span>
 <span class="sd">    A multipoint release's particles are matched to a point from their first</span>
-<span class="sd">    row: by height when every point has its own altitude and two points are</span>
+<span class="sd">    row: by height when every point has its own height and two points are</span>
 <span class="sd">    too close for position to tell them apart (``needs_height_to_match``),</span>
 <span class="sd">    since height drifts about 30 times less than horizontal position over</span>
 <span class="sd">    the first step, and otherwise by position, with a warning when the</span>
@@ -757,7 +757,7 @@
     <span class="p">)</span>
     <span class="n">lons</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">release</span><span class="o">.</span><span class="n">longitudes</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
     <span class="n">lats</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">release</span><span class="o">.</span><span class="n">latitudes</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
-    <span class="n">alts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">release</span><span class="o">.</span><span class="n">altitudes</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">alts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">release</span><span class="o">.</span><span class="n">heights</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
     <span class="n">has_t0</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">((</span><span class="n">first</span><span class="p">[</span><span class="s2">"_age"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">())</span>
     <span class="n">height</span> <span class="o">=</span> <span class="n">_height</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">release</span><span class="p">)</span>
 
@@ -778,7 +778,7 @@
             <span class="k">if</span> <span class="n">spacing</span> <span class="o">&lt;</span> <span class="n">_MIN_RELIABLE_SPACING_M</span><span class="p">:</span>
                 <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
                     <span class="sa">f</span><span class="s2">"MultiPointRelease release points are as close as "</span>
-                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">spacing</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> m and cannot be separated by altitude, and this "</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">spacing</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> m and cannot be separated by height, and this "</span>
                     <span class="s2">"HYSPLIT build writes no t=0 row, so particles cannot be "</span>
                     <span class="s2">"reliably matched to their release points; 'release_height' may be wrong. "</span>
                     <span class="s2">"Use a HYSPLIT build that writes release-time rows "</span>

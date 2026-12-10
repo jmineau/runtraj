@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=5ab73d7c"></script>
+    <script src="../../_static/documentation_options.js?v=65936ea9"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev44+g9a1cdfb33" />
+  <meta name="docsearch:version" content="0.1.0a10.dev45+gad95f12bf" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1108,15 +1108,16 @@
 <dt class="sig sig-object py" id="runtraj.execution.schedule.read_sites">
 <span class="sig-prename descclassname"><span class="pre">runtraj.execution.schedule.</span></span><span class="sig-name descname"><span class="pre">read_sites</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">directory</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/runtraj/execution/schedule.html#read_sites"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#runtraj.execution.schedule.read_sites" title="Link to this definition">#</a></dt>
 <dd><p>Return the sites in a project’s <code class="docutils literal notranslate"><span class="pre">sites.csv</span></code>.</p>
-<p>Each row needs <code class="docutils literal notranslate"><span class="pre">longitude</span></code>, <code class="docutils literal notranslate"><span class="pre">latitude</span></code> and <code class="docutils literal notranslate"><span class="pre">altitude</span></code>; an
-<code class="docutils literal notranslate"><span class="pre">altitude_ref</span></code> column (<code class="docutils literal notranslate"><span class="pre">agl</span></code>, the default, or <code class="docutils literal notranslate"><span class="pre">msl</span></code>) is kept.
+<p>Each row needs <code class="docutils literal notranslate"><span class="pre">longitude</span></code>, <code class="docutils literal notranslate"><span class="pre">latitude</span></code> and <code class="docutils literal notranslate"><span class="pre">height</span></code>; an
+<code class="docutils literal notranslate"><span class="pre">height_ref</span></code> column (<code class="docutils literal notranslate"><span class="pre">agl</span></code>, the default, or <code class="docutils literal notranslate"><span class="pre">msl</span></code>) is kept.
 Other columns, such as a site’s name, are ignored.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#FileNotFoundError" title="(in Python v3.15)"><strong>FileNotFoundError</strong></a> – If the project has no <code class="docutils literal notranslate"><span class="pre">sites.csv</span></code>.</p></li>
 <li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If a column is missing (the message names the columns the file
-    has), a value is empty or not a number, a site would not make a
+    has) or is named <code class="docutils literal notranslate"><span class="pre">altitude</span></code> or <code class="docutils literal notranslate"><span class="pre">altitude_ref</span></code>, as it was before
+    <code class="docutils literal notranslate"><span class="pre">height</span></code> and <code class="docutils literal notranslate"><span class="pre">height_ref</span></code>, a value is empty or not a number, a site would not make a
     valid release (a latitude beyond 90, say), or there are no rows.
     The message names the line.</p></li>
 </ul>

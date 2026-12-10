@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=5ab73d7c"></script>
+    <script src="../_static/documentation_options.js?v=65936ea9"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -67,7 +67,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev44+g9a1cdfb33" />
+  <meta name="docsearch:version" content="0.1.0a10.dev45+gad95f12bf" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -1242,7 +1242,7 @@ latitude and height, like <code class="docutils literal notranslate"><span class
 each latitude first, and the writer swaps them), with <code class="docutils literal notranslate"><span class="pre">kmsl</span></code> 0 for heights
 above ground and 1 above sea level, as <code class="docutils literal notranslate"><span class="pre">SETUP.CFG</span></code>’s <code class="docutils literal notranslate"><span class="pre">KMSL</span></code>.
 <a class="reference internal" href="_api/runtraj.models.hysplit.HysplitModel.html#runtraj.models.hysplit.HysplitModel" title="runtraj.models.hysplit.HysplitModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">HysplitModel</span></code></a> passes a release’s time,
-release points (<code class="docutils literal notranslate"><span class="pre">release.coords()</span></code>) and <code class="docutils literal notranslate"><span class="pre">altitude_ref</span></code>.
+release points (<code class="docutils literal notranslate"><span class="pre">release.coords()</span></code>) and <code class="docutils literal notranslate"><span class="pre">height_ref</span></code>.
 <a class="reference internal" href="_api/runtraj.models.hysplit.run_hycs_std.html#runtraj.models.hysplit.run_hycs_std" title="runtraj.models.hysplit.run_hycs_std"><code class="xref py py-func docutils literal notranslate"><span class="pre">run_hycs_std()</span></code></a> runs <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code> in the
 folder, and <a class="reference internal" href="_api/runtraj.models.hysplit.read_particle_dat.html#runtraj.models.hysplit.read_particle_dat" title="runtraj.models.hysplit.read_particle_dat"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_particle_dat()</span></code></a> reads its
 particle file as a particle table, under the readable names of
@@ -1270,7 +1270,7 @@ the input files of a run. A project run then adds the release heights
     <span class="n">locations</span><span class="o">=</span><span class="n">release</span><span class="o">.</span><span class="n">coords</span><span class="p">(),</span>
     <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">,</span>
     <span class="n">met_files</span><span class="o">=</span><span class="n">met_files</span><span class="p">,</span>
-    <span class="n">kmsl</span><span class="o">=</span><span class="mi">1</span> <span class="k">if</span> <span class="n">release</span><span class="o">.</span><span class="n">altitude_ref</span> <span class="o">==</span> <span class="s2">"msl"</span> <span class="k">else</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="n">kmsl</span><span class="o">=</span><span class="mi">1</span> <span class="k">if</span> <span class="n">release</span><span class="o">.</span><span class="n">height_ref</span> <span class="o">==</span> <span class="s2">"msl"</span> <span class="k">else</span> <span class="mi">0</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="n">run_hycs_std</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"run"</span><span class="p">))</span>
 <span class="n">particles</span> <span class="o">=</span> <span class="n">read_particle_dat</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"run"</span><span class="p">)</span> <span class="o">/</span> <span class="n">PARTICLE_FILE</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">varsiwant</span><span class="p">)</span>
@@ -1495,7 +1495,7 @@ trajectories. So a trajectory run’s <code class="docutils literal notranslate"
 <code class="docutils literal notranslate"><span class="pre">kagl</span></code> to another value is refused.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">KMSL</span></code></p></td>
-<td><p>The release’s <code class="docutils literal notranslate"><span class="pre">altitude_ref</span></code></p></td>
+<td><p>The release’s <code class="docutils literal notranslate"><span class="pre">height_ref</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TOUT</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">tout</span></code>, 60 unless set. Under an hour it must divide 60;

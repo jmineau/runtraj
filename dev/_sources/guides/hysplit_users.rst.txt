@@ -38,7 +38,7 @@ you it is the starting time and starting locations of ``CONTROL``:
    * - Two heights at one location, a line source
      - A :class:`~runtraj.ColumnRelease`
    * - ``KMSL``, heights above ground or above sea level
-     - The release's ``altitude_ref``, ``"agl"`` or ``"msl"``
+     - The release's ``height_ref``, ``"agl"`` or ``"msl"``
    * - The settings of one ``CONTROL`` and ``SETUP.CFG``
      - A variant, a named set of settings
    * - The particle positions you read after a run
@@ -56,7 +56,7 @@ hour and are followed 6 hours forward:
    import runtraj
 
    start = runtraj.PointRelease(
-       time="2021-07-15 01:00", longitude=-111.85, latitude=40.77, altitude=500
+       time="2021-07-15 01:00", longitude=-111.85, latitude=40.77, height=500
    )
    cloud = runtraj.run_trajectories(
        start, met_dir, model="hysplit", n_hours=6, numpar=200, emisshrs=1.0,
@@ -114,7 +114,7 @@ The starting points go in ``releases.csv``, one row each:
 
 .. code-block:: text
 
-   time,longitude,latitude,altitude
+   time,longitude,latitude,height
    2021-07-15 01:00:00,-111.85,40.77,500
    2021-07-15 13:00:00,-111.85,40.77,500
 
@@ -168,7 +168,7 @@ rest itself:
        (:doc:`concentration`); with ``mode: trajectory``, the two lines
        ``hyts_std`` reads in their place (:doc:`trajectories`)
    * - ``SETUP.CFG`` ``KMSL``
-     - The release's ``altitude_ref``
+     - The release's ``height_ref``
    * - ``SETUP.CFG`` ``MAXPAR``
      - ``maxpar``, or when unset enough for ``numpar`` shared over the locations
    * - ``SETUP.CFG`` ``IVMAX``

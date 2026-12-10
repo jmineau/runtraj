@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=5ab73d7c"></script>
+    <script src="../../../_static/documentation_options.js?v=65936ea9"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev44+g9a1cdfb33" />
+  <meta name="docsearch:version" content="0.1.0a10.dev45+gad95f12bf" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -478,7 +478,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">particle_pwf</span><span class="p">(</span>
     <span class="n">particles</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
     <span class="n">surface_pressure</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">altitude_ref</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"agl"</span><span class="p">,</span> <span class="s2">"msl"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"agl"</span><span class="p">,</span>
+    <span class="n">height_ref</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"agl"</span><span class="p">,</span> <span class="s2">"msl"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"agl"</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return each particle's release pressure and pressure weight.</span>
@@ -516,8 +516,8 @@
 <span class="sd">        gives the bottom slab more weight and the others less. Defaults to</span>
 <span class="sd">        the fitted curve at the ground. It must not be below the pressure at</span>
 <span class="sd">        the lowest release height.</span>
-<span class="sd">    altitude_ref : {"agl", "msl"}, default "agl"</span>
-<span class="sd">        Vertical reference of the release heights, ``release.altitude_ref``.</span>
+<span class="sd">    height_ref : {"agl", "msl"}, default "agl"</span>
+<span class="sd">        Vertical reference of the release heights, ``release.height_ref``.</span>
 <span class="sd">        With ``"msl"`` the fit is made against ``zagl + terrain_height`` so that it can</span>
 <span class="sd">        be evaluated at the release heights, and the ground closing the</span>
 <span class="sd">        bottom slab is the terrain under the lowest release height.</span>
@@ -550,10 +550,10 @@
 
     <span class="c1"># Particle heights in the release's own vertical reference, so the fit</span>
     <span class="c1"># can be evaluated at the release heights.</span>
-    <span class="k">if</span> <span class="n">altitude_ref</span> <span class="o">==</span> <span class="s2">"msl"</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">height_ref</span> <span class="o">==</span> <span class="s2">"msl"</span><span class="p">:</span>
         <span class="k">if</span> <span class="s2">"terrain_height"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">particles</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">"Pressure weighting for a release with altitude_ref='msl' "</span>
+                <span class="s2">"Pressure weighting for a release with height_ref='msl' "</span>
                 <span class="s2">"requires the 'terrain_height' particle variable; run the transport model "</span>
                 <span class="s2">"with it (HYSPLIT: add zsfc to varsiwant)."</span>
             <span class="p">)</span>
@@ -632,7 +632,7 @@
 <span class="sd">    weight evenly. Adds ``release_pressure`` (release pressure, hPa) and ``pressure_weight``</span>
 <span class="sd">    columns. Requires ``pressure`` and ``zagl`` among the particle variables (both</span>
 <span class="sd">    in HYSPLIT's default ``varsiwant``), and ``terrain_height`` for a release with</span>
-<span class="sd">    ``altitude_ref="msl"``.</span>
+<span class="sd">    ``height_ref="msl"``.</span>
 <span class="sd">    """</span>
 
     <span class="n">model_config</span> <span class="o">=</span> <span class="n">ConfigDict</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -664,15 +664,15 @@
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the particles with ``weight`` multiplied by the pressure weight.</span>
 
-<span class="sd">        The release heights are in the release's ``altitude_ref``, and</span>
+<span class="sd">        The release heights are in the release's ``height_ref``, and</span>
 <span class="sd">        taken to be above ground without a release. A table of several</span>
 <span class="sd">        simulations is weighted one simulation at a time.</span>
 <span class="sd">        """</span>
-        <span class="n">altitude_ref</span> <span class="o">=</span> <span class="n">release</span><span class="o">.</span><span class="n">altitude_ref</span> <span class="k">if</span> <span class="n">release</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">"agl"</span>
+        <span class="n">height_ref</span> <span class="o">=</span> <span class="n">release</span><span class="o">.</span><span class="n">height_ref</span> <span class="k">if</span> <span class="n">release</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">"agl"</span>
 
         <span class="k">def</span><span class="w"> </span><span class="nf">one</span><span class="p">(</span><span class="n">rows</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
             <span class="n">release_pressure</span><span class="p">,</span> <span class="n">pressure_weight</span> <span class="o">=</span> <span class="n">particle_pwf</span><span class="p">(</span>
-                <span class="n">rows</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">surface_pressure</span><span class="p">,</span> <span class="n">altitude_ref</span>
+                <span class="n">rows</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">surface_pressure</span><span class="p">,</span> <span class="n">height_ref</span>
             <span class="p">)</span>
             <span class="n">out</span> <span class="o">=</span> <span class="n">rows</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
             <span class="n">ids</span> <span class="o">=</span> <span class="n">out</span><span class="p">[</span><span class="s2">"particle"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>

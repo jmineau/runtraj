@@ -46,7 +46,7 @@ re-exports them. This one leaves every particle where it was released:
                    "age": np.repeat(hours * 3600, config.n_particles),  # seconds
                    "lon": release.longitude,
                    "lat": release.latitude,
-                   "zagl": release.altitude,
+                   "zagl": release.height,
                }
            )
            return ModelRun(result=particles)

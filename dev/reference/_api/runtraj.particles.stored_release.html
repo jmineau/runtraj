@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=5ab73d7c"></script>
+    <script src="../../_static/documentation_options.js?v=65936ea9"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev44+g9a1cdfb33" />
+  <meta name="docsearch:version" content="0.1.0a10.dev45+gad95f12bf" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1117,7 +1117,8 @@
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
 <dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If the file was written before the receptor was renamed the release,
-    so it records a <code class="docutils literal notranslate"><span class="pre">receptor</span></code> and not <code class="docutils literal notranslate"><span class="pre">runtraj:release</span></code>, or
+    so it records a <code class="docutils literal notranslate"><span class="pre">receptor</span></code> and not <code class="docutils literal notranslate"><span class="pre">runtraj:release</span></code>, if it
+    records the release’s <code class="docutils literal notranslate"><span class="pre">altitude</span></code> (now <code class="docutils literal notranslate"><span class="pre">height</span></code>), or if it
     records neither.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>

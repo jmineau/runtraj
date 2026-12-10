@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=5ab73d7c"></script>
+    <script src="../_static/documentation_options.js?v=65936ea9"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev44+g9a1cdfb33" />
+  <meta name="docsearch:version" content="0.1.0a10.dev45+gad95f12bf" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -635,7 +635,7 @@ only in their met would share one run. A run refuses them too.</p></td>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">terrain_height</span></code></p></td>
 <td><p>The transport model is not asked for <code class="docutils literal notranslate"><span class="pre">terrain_height</span></code>, the terrain height,
 and a multipoint release given above sea level has points less than
-1 km apart at different altitudes, so the release heights of its
+1 km apart at different heights, so the release heights of its
 particles are matched by position and can come out wrong.</p></td>
 <td><p>Ask the transport model for <code class="docutils literal notranslate"><span class="pre">terrain_height</span></code> before the runs
 (HYSPLIT: add <code class="docutils literal notranslate"><span class="pre">zsfc</span></code> to <code class="docutils literal notranslate"><span class="pre">varsiwant</span></code>). It is a run setting, so adding it later makes the
@@ -804,8 +804,8 @@ check, in order:</p>
 <dt>The time</dt><dd><p>Release times are UTC. A time in local time shifts the release, and
 with it every trajectory.</p>
 </dd>
-<dt>The release height</dt><dd><p>Altitudes are above ground unless the release says
-<code class="docutils literal notranslate"><span class="pre">altitude_ref=&quot;msl&quot;</span></code>. A tower inlet given above sea level as if above
+<dt>The release height</dt><dd><p>Heights are above ground unless the release says
+<code class="docutils literal notranslate"><span class="pre">height_ref=&quot;msl&quot;</span></code>. A tower inlet given above sea level as if above
 ground starts the particles high above the mixed layer, far from the
 surface.</p>
 </dd>

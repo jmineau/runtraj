@@ -109,9 +109,9 @@ Glossary
    release id
       The name of a release and of its result files, such as
       ``202101150800_-111.848_40.766_10``: the release time as
-      ``YYYYMMDDHHMM`` in UTC (``YYYYMMDDHHMMSS`` when it has seconds), then the longitude, latitude, and altitude.
+      ``YYYYMMDDHHMM`` in UTC (``YYYYMMDDHHMMSS`` when it has seconds), then the longitude, latitude, and height.
       Column releases end in ``X`` and the bottom and top (``_X0-3000``)
-      instead of an altitude. Multipoint releases use ``multi_`` and a short
+      instead of a height. Multipoint releases use ``multi_`` and a short
       hash instead of coordinates. Heights above mean sea level add ``msl``
       at the end.
 
@@ -201,8 +201,8 @@ Glossary
       back.
 
    AGL
-      Above ground level. Release altitudes are AGL unless the release sets
-      ``altitude_ref="msl"``.
+      Above ground level. Release heights are AGL unless the release sets
+      ``height_ref="msl"``.
 
    MSL
       Above mean sea level.

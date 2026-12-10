@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=5ab73d7c"></script>
+    <script src="../../_static/documentation_options.js?v=65936ea9"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev44+g9a1cdfb33" />
+  <meta name="docsearch:version" content="0.1.0a10.dev45+gad95f12bf" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1108,19 +1108,19 @@
 <dt class="sig sig-object py" id="runtraj.releases.releases_from_frame">
 <span class="sig-prename descclassname"><span class="pre">runtraj.releases.</span></span><span class="sig-name descname"><span class="pre">releases_from_frame</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frame</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/runtraj/releases/table.html#releases_from_frame"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#runtraj.releases.releases_from_frame" title="Link to this definition">#</a></dt>
 <dd><p>Check a table with a row per release point and build its releases.</p>
-<p>The table needs <code class="docutils literal notranslate"><span class="pre">time</span></code>, <code class="docutils literal notranslate"><span class="pre">longitude</span></code>, <code class="docutils literal notranslate"><span class="pre">latitude</span></code>, and <code class="docutils literal notranslate"><span class="pre">altitude</span></code>
+<p>The table needs <code class="docutils literal notranslate"><span class="pre">time</span></code>, <code class="docutils literal notranslate"><span class="pre">longitude</span></code>, <code class="docutils literal notranslate"><span class="pre">latitude</span></code>, and <code class="docutils literal notranslate"><span class="pre">height</span></code>
 columns. Each row is one <a class="reference internal" href="runtraj.PointRelease.html#runtraj.PointRelease" title="runtraj.PointRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">PointRelease</span></code></a>, unless a <code class="docutils literal notranslate"><span class="pre">group</span></code>
 column groups rows into one release: a group of two rows at one
 location is a <a class="reference internal" href="runtraj.ColumnRelease.html#runtraj.ColumnRelease" title="runtraj.ColumnRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">ColumnRelease</span></code></a>, any other group a
 <a class="reference internal" href="runtraj.MultiPointRelease.html#runtraj.MultiPointRelease" title="runtraj.MultiPointRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiPointRelease</span></code></a>.</p>
-<p>The columns are <code class="docutils literal notranslate"><span class="pre">time</span></code>, <code class="docutils literal notranslate"><span class="pre">longitude</span></code>, <code class="docutils literal notranslate"><span class="pre">latitude</span></code>, <code class="docutils literal notranslate"><span class="pre">altitude</span></code> (m),
-<code class="docutils literal notranslate"><span class="pre">group</span></code>, and <code class="docutils literal notranslate"><span class="pre">altitude_ref</span></code> (<code class="docutils literal notranslate"><span class="pre">agl</span></code> or <code class="docutils literal notranslate"><span class="pre">msl</span></code>), each by that name
-in lower case. Without an <code class="docutils literal notranslate"><span class="pre">altitude_ref</span></code> column, altitudes are above
+<p>The columns are <code class="docutils literal notranslate"><span class="pre">time</span></code>, <code class="docutils literal notranslate"><span class="pre">longitude</span></code>, <code class="docutils literal notranslate"><span class="pre">latitude</span></code>, <code class="docutils literal notranslate"><span class="pre">height</span></code> (m),
+<code class="docutils literal notranslate"><span class="pre">group</span></code>, and <code class="docutils literal notranslate"><span class="pre">height_ref</span></code> (<code class="docutils literal notranslate"><span class="pre">agl</span></code> or <code class="docutils literal notranslate"><span class="pre">msl</span></code>), each by that name
+in lower case. Without an <code class="docutils literal notranslate"><span class="pre">height_ref</span></code> column, heights are above
 ground level. Any other column becomes a label in each release’s
 <code class="docutils literal notranslate"><span class="pre">attrs</span></code>; for a group, labels come from its first row. A release column
-under another name, such as <code class="docutils literal notranslate"><span class="pre">lat</span></code>, <code class="docutils literal notranslate"><span class="pre">zagl</span></code> or <code class="docutils literal notranslate"><span class="pre">Time</span></code>, is refused,
+under another name, such as <code class="docutils literal notranslate"><span class="pre">lat</span></code>, <code class="docutils literal notranslate"><span class="pre">zagl</span></code>, <code class="docutils literal notranslate"><span class="pre">altitude</span></code> or <code class="docutils literal notranslate"><span class="pre">Time</span></code>, is refused,
 naming the one to use, and so is a label column that holds only <code class="docutils literal notranslate"><span class="pre">agl</span></code>
-and <code class="docutils literal notranslate"><span class="pre">msl</span></code>, such as <code class="docutils literal notranslate"><span class="pre">alt_ref</span></code>, when there is no <code class="docutils literal notranslate"><span class="pre">altitude_ref</span></code>
+and <code class="docutils literal notranslate"><span class="pre">msl</span></code>, such as <code class="docutils literal notranslate"><span class="pre">alt_ref</span></code>, when there is no <code class="docutils literal notranslate"><span class="pre">height_ref</span></code>
 column, since its heights would be read with the wrong reference.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>

@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=5ab73d7c"></script>
+    <script src="../../_static/documentation_options.js?v=65936ea9"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev44+g9a1cdfb33" />
+  <meta name="docsearch:version" content="0.1.0a10.dev45+gad95f12bf" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1115,7 +1115,7 @@ is relative to the project root. A release missing from the table is
 an error.</p>
 <p><code class="docutils literal notranslate"><span class="pre">levels</span></code> are release heights in meters by default, in the release’s
 vertical reference: above ground, or above sea level for a release with
-<code class="docutils literal notranslate"><span class="pre">altitude_ref:</span> <span class="pre">msl</span></code>. Set
+<code class="docutils literal notranslate"><span class="pre">height_ref:</span> <span class="pre">msl</span></code>. Set
 <code class="docutils literal notranslate"><span class="pre">coordinate:</span> <span class="pre">pressure</span></code> for a kernel on pressure levels in hPa. Fold any
 instrument-specific factor, such as TCCON’s wet-air scaling, into the
 values. The kernel weight is added as an <code class="docutils literal notranslate"><span class="pre">ak_weight</span></code> column.</p>
@@ -1144,7 +1144,7 @@ values. The kernel weight is added as an <code class="docutils literal notransla
 <td><p><code class="docutils literal notranslate"><span class="pre">'averaging_kernel'</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">levels</span></code></p></td>
-<td><p>Levels of the kernel, in meters in the release’s vertical reference (above ground, or above sea level for <code class="docutils literal notranslate"><span class="pre">altitude_ref:</span> <span class="pre">msl</span></code>) or hPa (see <code class="docutils literal notranslate"><span class="pre">coordinate</span></code>).</p></td>
+<td><p>Levels of the kernel, in meters in the release’s vertical reference (above ground, or above sea level for <code class="docutils literal notranslate"><span class="pre">height_ref:</span> <span class="pre">msl</span></code>) or hPa (see <code class="docutils literal notranslate"><span class="pre">coordinate</span></code>).</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">values</span></code></p></td>

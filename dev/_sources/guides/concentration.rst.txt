@@ -31,7 +31,7 @@ deep, as hourly averages:
    import runtraj
 
    start = runtraj.PointRelease(
-       time="2021-07-15 01:00", longitude=-111.85, latitude=40.77, altitude=10
+       time="2021-07-15 01:00", longitude=-111.85, latitude=40.77, height=10
    )
    tree = runtraj.run_trajectories(
        start,

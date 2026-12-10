@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=5ab73d7c"></script>
+    <script src="../_static/documentation_options.js?v=65936ea9"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev44+g9a1cdfb33" />
+  <meta name="docsearch:version" content="0.1.0a10.dev45+gad95f12bf" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -525,7 +525,7 @@ back from 10 m above Salt Lake Valley:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">runtraj</span>
 
 <span class="n">release</span> <span class="o">=</span> <span class="n">runtraj</span><span class="o">.</span><span class="n">PointRelease</span><span class="p">(</span>
-    <span class="n">time</span><span class="o">=</span><span class="s2">"2021-07-15 10:30"</span><span class="p">,</span> <span class="n">longitude</span><span class="o">=-</span><span class="mf">112.0</span><span class="p">,</span> <span class="n">latitude</span><span class="o">=</span><span class="mf">40.5</span><span class="p">,</span> <span class="n">altitude</span><span class="o">=</span><span class="mi">10</span>
+    <span class="n">time</span><span class="o">=</span><span class="s2">"2021-07-15 10:30"</span><span class="p">,</span> <span class="n">longitude</span><span class="o">=-</span><span class="mf">112.0</span><span class="p">,</span> <span class="n">latitude</span><span class="o">=</span><span class="mf">40.5</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">10</span>
 <span class="p">)</span>
 <span class="n">trajectories</span> <span class="o">=</span> <span class="n">runtraj</span><span class="o">.</span><span class="n">run_trajectories</span><span class="p">(</span>
     <span class="n">release</span><span class="p">,</span> <span class="s2">"/data/hrrr"</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"hysplit"</span><span class="p">,</span> <span class="n">n_hours</span><span class="o">=-</span><span class="mi">6</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"trajectory"</span>
@@ -624,7 +624,7 @@ at one place, at different heights, which is how you compare levels:</p>
     <span class="n">time</span><span class="o">=</span><span class="s2">"2021-07-15 02:00"</span><span class="p">,</span>
     <span class="n">longitudes</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mf">112.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">112.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">111.5</span><span class="p">],</span>
     <span class="n">latitudes</span><span class="o">=</span><span class="p">[</span><span class="mf">40.5</span><span class="p">,</span> <span class="mf">40.5</span><span class="p">,</span> <span class="mf">41.0</span><span class="p">],</span>
-    <span class="n">altitudes</span><span class="o">=</span><span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">500</span><span class="p">,</span> <span class="mi">100</span><span class="p">],</span>
+    <span class="n">heights</span><span class="o">=</span><span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">500</span><span class="p">,</span> <span class="mi">100</span><span class="p">],</span>
 <span class="p">)</span>
 <span class="n">trajectories</span> <span class="o">=</span> <span class="n">runtraj</span><span class="o">.</span><span class="n">run_trajectories</span><span class="p">(</span>
     <span class="n">levels</span><span class="p">,</span> <span class="s2">"/data/hrrr"</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"hysplit"</span><span class="p">,</span> <span class="n">n_hours</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"trajectory"</span><span class="p">,</span> <span class="n">tout</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">tm_tpot</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">tm_mixd</span><span class="o">=</span><span class="mi">1</span>

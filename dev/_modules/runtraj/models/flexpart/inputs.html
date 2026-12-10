@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=5ab73d7c"></script>
+    <script src="../../../../_static/documentation_options.js?v=65936ea9"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev44+g9a1cdfb33" />
+  <meta name="docsearch:version" content="0.1.0a10.dev45+gad95f12bf" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -657,22 +657,22 @@
 <span class="sd">    (``split``). FLEXPART writes no release row, so</span>
 <span class="sd">    :meth:`~runtraj.models.flexpart.FlexpartModel.release_rows` reads where</span>
 <span class="sd">    each particle started from its number. Heights are above ground (``ZKIND`` 1) or above sea level</span>
-<span class="sd">    (``ZKIND`` 2), as the release's ``altitude_ref`` says.</span>
+<span class="sd">    (``ZKIND`` 2), as the release's ``height_ref`` says.</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
 <span class="sd">    TypeError</span>
 <span class="sd">        If *release* is not a point, column, or multipoint release.</span>
 <span class="sd">    """</span>
-    <span class="n">zkind</span> <span class="o">=</span> <span class="mi">2</span> <span class="k">if</span> <span class="n">release</span><span class="o">.</span><span class="n">altitude_ref</span> <span class="o">==</span> <span class="s2">"msl"</span> <span class="k">else</span> <span class="mi">1</span>
+    <span class="n">zkind</span> <span class="o">=</span> <span class="mi">2</span> <span class="k">if</span> <span class="n">release</span><span class="o">.</span><span class="n">height_ref</span> <span class="o">==</span> <span class="s2">"msl"</span> <span class="k">else</span> <span class="mi">1</span>
     <span class="n">boxes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">release</span><span class="p">,</span> <span class="n">PointRelease</span><span class="p">):</span>
         <span class="n">boxes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
             <span class="p">(</span>
                 <span class="n">release</span><span class="o">.</span><span class="n">longitude</span><span class="p">,</span>
                 <span class="n">release</span><span class="o">.</span><span class="n">latitude</span><span class="p">,</span>
-                <span class="n">release</span><span class="o">.</span><span class="n">altitude</span><span class="p">,</span>
-                <span class="n">release</span><span class="o">.</span><span class="n">altitude</span><span class="p">,</span>
+                <span class="n">release</span><span class="o">.</span><span class="n">height</span><span class="p">,</span>
+                <span class="n">release</span><span class="o">.</span><span class="n">height</span><span class="p">,</span>
                 <span class="n">numpar</span><span class="p">,</span>
             <span class="p">)</span>
         <span class="p">)</span>
@@ -687,7 +687,7 @@
         <span class="k">for</span> <span class="n">lon</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">alt</span><span class="p">,</span> <span class="n">parts</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span>
             <span class="n">release</span><span class="o">.</span><span class="n">longitudes</span><span class="p">,</span>
             <span class="n">release</span><span class="o">.</span><span class="n">latitudes</span><span class="p">,</span>
-            <span class="n">release</span><span class="o">.</span><span class="n">altitudes</span><span class="p">,</span>
+            <span class="n">release</span><span class="o">.</span><span class="n">heights</span><span class="p">,</span>
             <span class="n">split</span><span class="p">(</span><span class="n">numpar</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">release</span><span class="o">.</span><span class="n">longitudes</span><span class="p">)),</span>
             <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="p">):</span>

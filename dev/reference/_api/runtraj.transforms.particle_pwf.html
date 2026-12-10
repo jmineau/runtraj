@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=5ab73d7c"></script>
+    <script src="../../_static/documentation_options.js?v=65936ea9"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev44+g9a1cdfb33" />
+  <meta name="docsearch:version" content="0.1.0a10.dev45+gad95f12bf" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1106,7 +1106,7 @@
 <h1>runtraj.transforms.particle_pwf<a class="headerlink" href="#runtraj-transforms-particle-pwf" title="Link to this heading">#</a></h1>
 <dl class="py function">
 <dt class="sig sig-object py" id="runtraj.transforms.particle_pwf">
-<span class="sig-prename descclassname"><span class="pre">runtraj.transforms.</span></span><span class="sig-name descname"><span class="pre">particle_pwf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">particles</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">surface_pressure</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">altitude_ref</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'agl'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/runtraj/transforms/pressure_weighting.html#particle_pwf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#runtraj.transforms.particle_pwf" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">runtraj.transforms.</span></span><span class="sig-name descname"><span class="pre">particle_pwf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">particles</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">surface_pressure</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height_ref</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'agl'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/runtraj/transforms/pressure_weighting.html#particle_pwf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#runtraj.transforms.particle_pwf" title="Link to this definition">#</a></dt>
 <dd><p>Return each particle’s release pressure and pressure weight.</p>
 <p>Following Wu et al. (2018, <em>Geosci. Model Dev.</em> 11, 4843), a hypsometric curve
 <code class="docutils literal notranslate"><span class="pre">ln</span> <span class="pre">p</span> <span class="pre">=</span> <span class="pre">b</span> <span class="pre">+</span> <span class="pre">a·z</span></code> is fit to the particles’ first-step heights and
@@ -1137,7 +1137,7 @@ the bottom slab and divides every slab’s depth, so a higher value
 gives the bottom slab more weight and the others less. Defaults to
 the fitted curve at the ground. It must not be below the pressure at
 the lowest release height.</p></li>
-<li><p><strong>altitude_ref</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Literal</span></code></a>[<span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="s1"><span class="pre">'agl'</span></span></code></span>, <span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="s1"><span class="pre">'msl'</span></span></code></span>]</span>) – Vertical reference of the release heights, <code class="docutils literal notranslate"><span class="pre">release.altitude_ref</span></code>.
+<li><p><strong>height_ref</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Literal</span></code></a>[<span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="s1"><span class="pre">'agl'</span></span></code></span>, <span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="s1"><span class="pre">'msl'</span></span></code></span>]</span>) – Vertical reference of the release heights, <code class="docutils literal notranslate"><span class="pre">release.height_ref</span></code>.
 With <code class="docutils literal notranslate"><span class="pre">&quot;msl&quot;</span></code> the fit is made against <code class="docutils literal notranslate"><span class="pre">zagl</span> <span class="pre">+</span> <span class="pre">terrain_height</span></code> so that it can
 be evaluated at the release heights, and the ground closing the
 bottom slab is the terrain under the lowest release height.</p></li>
