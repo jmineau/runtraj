@@ -720,7 +720,7 @@ class KubernetesConfig(BackendConfig):
 
     @property
     def tasks(self) -> int:
-        """The number of tasks, ``completions``, which :meth:`check` requires for the backend that runs."""
+        """The number of tasks, ``completions``, which the backend that runs requires."""
         if self.completions is None:
             raise ValueError(
                 "execution.kubernetes.completions is required with backend: "
