@@ -1336,7 +1336,7 @@ def test_a_label_named_like_a_column_the_project_adds_is_refused_when_added(
     assert project.releases_path.read_text(encoding="utf-8") == before
 
 
-@pytest.mark.parametrize("label", ["group", "height_ref"])
+@pytest.mark.parametrize("label", ["group", "height_ref", "lat", "altitude", "Group"])
 def test_a_label_named_like_a_releases_csv_column_is_refused(tmp_path, label):
     with pytest.raises(ValueError, match=rf"label may not be named \['{label}'\]"):
         _project(tmp_path, [_release(12, **{label: "x"})])
