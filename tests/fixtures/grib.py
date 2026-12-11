@@ -9,13 +9,21 @@ LEVELS = {1000: 100.0, 900: 1000.0, 800: 2000.0}
 
 
 def write_gfs(
-    path, time, sp=95000.0, orog=500.0, levels=None, global_grid=False, era5=False
+    path,
+    time,
+    sp=95000.0,
+    orog=500.0,
+    levels=None,
+    global_grid=False,
+    era5=False,
+    west=248.0,
 ):
     """
     Write a GFS-like GRIB2 file: sp and orog at the surface, gh on pressure levels.
 
     With *era5*, the messages say ERA5 as flex_extract writes it: centre
-    ``ecmf`` and MARS class ``ea``, where GFS says ``kwbc``.
+    ``ecmf`` and MARS class ``ea``, where GFS says ``kwbc``. The regional
+    grid spans *west* to *west* + 2 degrees east.
     """
     levels = LEVELS if levels is None else levels
     if global_grid:
@@ -31,7 +39,7 @@ def write_gfs(
             "Ni": 3,
             "Nj": 3,
             "lat": (42.0, 40.0),
-            "lon": (248.0, 250.0),
+            "lon": (west, west + 2.0),
             "step": (1.0, 1.0),
         }
     fields = [("sp", "surface", 0, sp), ("orog", "surface", 0, orog)]
