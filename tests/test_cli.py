@@ -472,6 +472,22 @@ def test_run_with_a_failed_simulation_exits_1(tmp_path, transport_runs):
     assert "failed: MET_COVERAGE 1" in result.output
 
 
+def test_a_stopped_no_skip_run_exits_3_though_the_old_results_are_complete(
+    tmp_path, transport_runs, monkeypatch
+):
+    project = _project(tmp_path)
+    assert _run(project).exit_code == 0
+
+    def stopped(model, release, *args, **kwargs):
+        raise KeyboardInterrupt  # what a stop raises in the run
+
+    monkeypatch.setattr("runtraj.execution.worker.run_model", stopped)
+    result = _run(project, "--no-skip")
+
+    assert result.exit_code == 3, result.output
+    assert "complete=2" in result.output
+
+
 def test_run_exits_3_after_a_connection_error_and_1_once_it_is_mended(
     tmp_path, transport_runs, monkeypatch
 ):

@@ -389,7 +389,9 @@ def _read_releases(path: Path) -> tuple[list[str], pd.DataFrame | None]:
 
 def _exit_code(table: pd.DataFrame) -> int:
     """Return the exit code for the status table of the simulations a run ran."""
-    if bool(table["state"].isin(["pending", "interrupted"]).any()):
+    if table.attrs.get("stopped") or bool(
+        table["state"].isin(["pending", "interrupted"]).any()
+    ):
         return EXIT_INTERRUPTED
     if (table["state"] == "failed").any():
         return EXIT_FAILED
