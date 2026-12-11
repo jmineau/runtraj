@@ -44,6 +44,7 @@ from runtraj.output import Output, completed
 from runtraj.particles import particles_from_table
 from runtraj.releases import Release, read_releases
 from runtraj.releases.table import (
+    _OLD_NAMES,
     COLUMNS,
     ROW_COLUMNS,
     append_releases_csv,
@@ -346,20 +347,29 @@ class Project:
         labels: Iterable[str], stages: Iterable[str] = ()
     ) -> None:
         """
-        Raise if a release label is named like a column of :attr:`simulations` or :meth:`status`.
+        Raise if a release label is named like a column of ``releases.csv``, :attr:`simulations` or :meth:`status`.
 
-        Those columns are the core's (:data:`runtraj.stages.COLUMN_NAMES`) and
-        one per stage, so a label of that name would be replaced by them, or
-        break the table. The stages are named only where the config is
+        Those columns are the file's own (:data:`runtraj.releases.table.COLUMNS`,
+        in any case, or under an old name such as ``lat``),
+        the core's (:data:`runtraj.stages.COLUMN_NAMES`) and one per stage, so
+        a label of that name would be written over a column of the file, or
+        replaced by one of the tables'. The stages are named only where the config is
         loaded, which reading the releases does not need.
         """
-        reserved = COLUMN_NAMES | set(stages)
-        clash = sorted(set(labels) & reserved)
+        reserved = COLUMN_NAMES | set(COLUMNS) | set(stages)
+        file_names = {*COLUMNS, *_OLD_NAMES}  # reading refuses these in any case
+        clash = sorted(
+            {
+                label
+                for label in labels
+                if label in reserved or label.lower() in file_names
+            }
+        )
         if clash:
             raise ValueError(
                 f"A release label may not be named {clash}: runtraj uses "
-                f"{sorted(reserved)} for columns of project.simulations and "
-                "project.status(). Rename the label."
+                f"{sorted(reserved)} for columns of releases.csv, "
+                "project.simulations and project.status(). Rename the label."
             )
 
     @cached_property
