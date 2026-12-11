@@ -356,6 +356,25 @@ def test_add_releases_appends_the_new_ones_and_returns_their_ids(tmp_path):
     assert project.add_releases(_release(14)) == []
 
 
+def test_add_releases_keeps_labels_through_the_file(tmp_path):
+    """A label read back from releases.csv was re-typed, so adding the release again was refused."""
+    project = _project(tmp_path, [_release(12, site="001")])
+    assert project.add_releases(_release(12, site="001")) == []
+    assert Project(project.directory).release(_release(12).id).attrs == {"site": "001"}
+
+    with pytest.raises(ValueError, match="different labels"):
+        project.add_releases([_release(14, site="a"), _release(14, site="b")])
+
+
+def test_add_releases_adds_a_label_the_file_has_no_column_for(tmp_path):
+    project = _project(tmp_path, [_release(12)])
+    project.add_releases(_release(14, site="WBB"))
+
+    again = Project(project.directory)
+    assert again.release(_release(14).id).attrs == {"site": "WBB"}
+    assert again.release(_release(12).id).attrs == {"site": None}
+
+
 def test_add_releases_of_a_release_with_seconds_again_adds_nothing(tmp_path):
     """The same release came back from releases.csv unequal and was refused as a second one (#142)."""
     project = _project(tmp_path)

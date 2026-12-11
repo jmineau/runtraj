@@ -962,7 +962,13 @@ def test_release_attrs_round_trip_through_csv(tmp_path, point_release, column_re
         attrs={"scene": "C", "ignored": 1},
     )
     grown = read_releases(io.StringIO(append_releases_csv(text, [extra])))
-    assert grown[-1].attrs == {"scene": "C"}
+    assert grown[-1].attrs == {"scene": "C", "ignored": "1"}
+    assert grown[0].attrs == {"scene": "A", "ignored": None}
+
+
+def test_labels_are_read_back_as_the_text_written():
+    csv = "time,longitude,latitude,height,site,elev\n2023-07-01 12:00,-111.9,40.7,10,001,1.50\n"
+    assert read_releases(io.StringIO(csv))[0].attrs == {"site": "001", "elev": "1.50"}
 
 
 # ---------------------------------------------------------------------------

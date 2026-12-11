@@ -464,13 +464,14 @@ def releases_from_frame(frame: pd.DataFrame) -> list[Release]:
     return releases_from_rows(release_rows(frame))
 
 
-def check_distinct_ids(releases: Iterable[Release]) -> None:
+def check_distinct_ids(releases: Iterable[Release], *, labels: bool = True) -> None:
     """
     Raise if two different releases share an id.
 
     An id names a release's result files, so two releases with one id
     would overwrite each other. Equal releases listed twice are fine, but
-    not with different labels (``attrs``): only one set could be kept.
+    not with different labels (``attrs``): only one set could be kept,
+    unless *labels* is false.
     """
     seen: dict[str, Release] = {}
     for r in releases:
@@ -482,7 +483,7 @@ def check_distinct_ids(releases: Iterable[Release]) -> None:
                 f"Two different releases share the id {r.id!r}: {other!r} at "
                 f"{other.time} and {r!r} at {r.time}."
             )
-        if other.attrs != r.attrs:
+        if labels and other.attrs != r.attrs:
             raise ValueError(
                 f"The release {r.id!r} is listed twice with different labels, "
                 f"{other.attrs} and {r.attrs}. Only one set can be kept: list it "
@@ -496,7 +497,7 @@ def check_distinct_ids(releases: Iterable[Release]) -> None:
 
 
 def read_release_frame(path: str | Path | IO[str]) -> pd.DataFrame:
-    """Read a releases CSV as a table, with ``group`` and ``time`` as text, without building releases."""
+    """Read a releases CSV as a table, with every column but the coordinates and ``height`` as text, without building releases."""
     try:
         header = pd.read_csv(path, nrows=0).columns
     except pd.errors.EmptyDataError:
@@ -508,12 +509,14 @@ def read_release_frame(path: str | Path | IO[str]) -> pd.DataFrame:
     if hasattr(path, "seek"):
         path.seek(0)
     # With type inference, pandas types each chunk of a large file on its
-    # own, so a group column that mixes numbers and text would come back
-    # part int and part str.
+    # own, so a group or label column that mixes numbers and text would come
+    # back part int and part str, and a label "001" would come back as 1.
     # Times are read as text, and parsed by release_rows in the forms the
     # docs give, never guessed: pandas would read 05/07/2023 month-first.
     dtype: dict[Any, Any] = {
-        c: str for c in header if str(c).lower() in ("group", "time")
+        c: str
+        for c in header
+        if str(c).lower() not in ("longitude", "latitude", "height")
     }
     # A coordinate read one digit off would change the release's id.
     return pd.read_csv(path, dtype=dtype, **_EXACT_FLOATS)
@@ -571,7 +574,8 @@ def append_releases_csv(text: str, releases: Iterable[Release]) -> str:
     left empty. New releases are numbered after the largest ``group`` in
     the file. When a new release's heights are above sea level and the file
     has no ``height_ref`` column, the column is added, with ``agl`` on the
-    existing rows.
+    existing rows; a label the file has no column for is added too, empty
+    on the existing rows.
 
     Raises
     ------
@@ -595,15 +599,15 @@ def append_releases_csv(text: str, releases: Iterable[Release]) -> str:
             "releases.csv has no group column, so a column or multipoint release "
             "cannot be appended; add a group column to the file."
         )
-    if "height_ref" not in columns and any(r.height_ref != "agl" for r in releases):
-        # The one case that rewrites the existing rows: they gain the column.
-        existing = pd.read_csv(StringIO(text), dtype=str, keep_default_na=False)
-        text = existing.assign(height_ref="agl").to_csv(
-            index=False, lineterminator="\n"
-        )
-        columns.append("height_ref")
-
     new = _csv_frame(releases)
+    # The one case that rewrites the existing rows: they gain the columns.
+    fill = {c: "" for c in new.columns if c not in columns and c not in COLUMNS}
+    if "height_ref" not in columns and any(r.height_ref != "agl" for r in releases):
+        fill["height_ref"] = "agl"
+    if fill:
+        existing = pd.read_csv(StringIO(text), dtype=str, keep_default_na=False)
+        text = existing.assign(**fill).to_csv(index=False, lineterminator="\n")
+        columns += list(fill)
     if "group" in columns:
         ids = pd.read_csv(
             StringIO(text),
