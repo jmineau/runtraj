@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=86c01231"></script>
+    <script src="../../_static/documentation_options.js?v=fd3d2e97"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev54+gc9a6d97be" />
+  <meta name="docsearch:version" content="0.1.0a10.dev59+ge30da9264" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1113,8 +1113,9 @@
 <span class="sig-prename descclassname"><span class="pre">FlexpartMetConfig.</span></span><span class="sig-name descname"><span class="pre">settings</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/runtraj/models/flexpart/met.html#FlexpartMetConfig.settings"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#runtraj.models.flexpart.FlexpartMetConfig.settings" title="Link to this definition">#</a></dt>
 <dd><p>Return what a run records of this met: its source and its grid.</p>
 <p>Both are read from the first GRIB file: the source by <a class="reference internal" href="runtraj.models.flexpart.FlexpartMetConfig.source.html#runtraj.models.flexpart.FlexpartMetConfig.source" title="runtraj.models.flexpart.FlexpartMetConfig.source"><code class="xref py py-meth docutils literal notranslate"><span class="pre">source()</span></code></a>,
-and the grid, such as <code class="docutils literal notranslate"><span class="pre">0.5x0.5</span> <span class="pre">deg,</span> <span class="pre">720x361</span></code>, so ERA5 on two grids
-runs in different settings folders. Where the files are kept is not
+and the grid, such as <code class="docutils literal notranslate"><span class="pre">0.5x0.5</span> <span class="pre">deg,</span> <span class="pre">720x361,</span> <span class="pre">from</span> <span class="pre">lat</span> <span class="pre">90</span> <span class="pre">lon</span> <span class="pre">0</span></code>
+(spacing, size and first grid point), so ERA5 on two grids, or two
+crops of one grid, runs in different settings folders. Where the files are kept is not
 recorded.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Raises<span class="colon">:</span></dt>

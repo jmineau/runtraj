@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=86c01231"></script>
+    <script src="../_static/documentation_options.js?v=fd3d2e97"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -65,7 +65,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev54+gc9a6d97be" />
+  <meta name="docsearch:version" content="0.1.0a10.dev59+ge30da9264" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -590,8 +590,9 @@ what a stage reads, and a release row at <code class="docutils literal notransla
 write one (<a class="reference internal" href="../reference/particles.html"><span class="doc">The Particle Table</span></a>).</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">release_rows(particles,</span> <span class="pre">release,</span> <span class="pre">config)</span></code> is for a model that writes no
 row at <code class="docutils literal notranslate"><span class="pre">age</span> <span class="pre">=</span> <span class="pre">0</span></code>: where each particle of a column or multipoint release
-started, from the particles and the run’s config. Without either, such a
-release fails.</p></li>
+started, from the particles and the run’s config. For a column release the
+height is the center of the slab the particle stands for, and becomes its
+<code class="docutils literal notranslate"><span class="pre">release_height</span></code> as it is. Without either, such a release fails.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">columns(config)</span></code> names the particle columns a run with <code class="docutils literal notranslate"><span class="pre">config</span></code>
 writes, by the particle table’s names: the required ones by default.
 HYSPLIT’s are its <code class="docutils literal notranslate"><span class="pre">varsiwant</span></code>, FLEXPART’s a fixed set. <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">check</span></code>

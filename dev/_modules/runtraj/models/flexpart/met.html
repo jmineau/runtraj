@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=86c01231"></script>
+    <script src="../../../../_static/documentation_options.js?v=fd3d2e97"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev54+gc9a6d97be" />
+  <meta name="docsearch:version" content="0.1.0a10.dev59+ge30da9264" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -562,17 +562,19 @@
 <div class="viewcode-block" id="grib_grid">
 <a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.met.grib_grid.html#runtraj.models.flexpart.grib_grid">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">grib_grid</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Return the grid of the first GRIB message in *path*, such as ``0.5x0.5 deg, 720x361``."""</span>
-    <span class="n">di</span><span class="p">,</span> <span class="n">dj</span><span class="p">,</span> <span class="n">ni</span><span class="p">,</span> <span class="n">nj</span> <span class="o">=</span> <span class="n">_first_message_keys</span><span class="p">(</span>
+<span class="w">    </span><span class="sd">"""Return the grid of the first GRIB message in *path*, such as ``0.5x0.5 deg, 720x361, from lat 90 lon 0``."""</span>
+    <span class="n">di</span><span class="p">,</span> <span class="n">dj</span><span class="p">,</span> <span class="n">ni</span><span class="p">,</span> <span class="n">nj</span><span class="p">,</span> <span class="n">lat0</span><span class="p">,</span> <span class="n">lon0</span> <span class="o">=</span> <span class="n">_first_message_keys</span><span class="p">(</span>
         <span class="n">path</span><span class="p">,</span>
         <span class="p">(</span>
             <span class="s2">"iDirectionIncrementInDegrees"</span><span class="p">,</span>
             <span class="s2">"jDirectionIncrementInDegrees"</span><span class="p">,</span>
             <span class="s2">"Ni"</span><span class="p">,</span>
             <span class="s2">"Nj"</span><span class="p">,</span>
+            <span class="s2">"latitudeOfFirstGridPointInDegrees"</span><span class="p">,</span>
+            <span class="s2">"longitudeOfFirstGridPointInDegrees"</span><span class="p">,</span>
         <span class="p">),</span>
     <span class="p">)</span>
-    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">di</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">x</span><span class="si">{</span><span class="n">dj</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> deg, </span><span class="si">{</span><span class="n">ni</span><span class="si">}</span><span class="s2">x</span><span class="si">{</span><span class="n">nj</span><span class="si">}</span><span class="s2">"</span></div>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">di</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">x</span><span class="si">{</span><span class="n">dj</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> deg, </span><span class="si">{</span><span class="n">ni</span><span class="si">}</span><span class="s2">x</span><span class="si">{</span><span class="n">nj</span><span class="si">}</span><span class="s2">, from lat </span><span class="si">{</span><span class="n">lat0</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> lon </span><span class="si">{</span><span class="n">lon0</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">"</span></div>
 
 
 
@@ -877,8 +879,9 @@
 <span class="sd">        Return what a run records of this met: its source and its grid.</span>
 
 <span class="sd">        Both are read from the first GRIB file: the source by :meth:`source`,</span>
-<span class="sd">        and the grid, such as ``0.5x0.5 deg, 720x361``, so ERA5 on two grids</span>
-<span class="sd">        runs in different settings folders. Where the files are kept is not</span>
+<span class="sd">        and the grid, such as ``0.5x0.5 deg, 720x361, from lat 90 lon 0``</span>
+<span class="sd">        (spacing, size and first grid point), so ERA5 on two grids, or two</span>
+<span class="sd">        crops of one grid, runs in different settings folders. Where the files are kept is not</span>
 <span class="sd">        recorded.</span>
 
 <span class="sd">        Raises</span>
