@@ -148,12 +148,14 @@ class HysplitMetConfig(MetConfig):
 
     def settings(self) -> dict[str, Any]:
         """
-        Return what a run records of this met: its weather product and its crop.
+        Return what a run records of this met: its weather product, its crop and its download options.
 
         The product is the source id the files' headers carry, such as
         ``HRRR`` or ``NAM``: the archive's for ``download``, otherwise read
         from the first ARL file under ``directory``. The crop is
-        :meth:`crop`. Nothing about where the files are kept or how they
+        :meth:`crop`. ``download_options`` (``kind`` of ``wrf27km``, ``domain``
+        of ``nams``) pick other data from the same archive, so they are
+        recorded when set. Nothing about where the files are kept or how they
         are named is recorded.
 
         Raises
@@ -161,7 +163,10 @@ class HysplitMetConfig(MetConfig):
         FileNotFoundError
             If ``directory`` holds no ARL file to read the product from.
         """
-        return {"source": self.source(), "crop": self.crop()}
+        record: dict[str, Any] = {"source": self.source(), "crop": self.crop()}
+        if self.download_options:
+            record["options"] = self.download_options
+        return record
 
     def source(self) -> str:
         """

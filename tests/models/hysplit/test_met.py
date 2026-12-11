@@ -96,6 +96,19 @@ def test_metconfig_extra_fields_as_download_options(tmp_path):
     assert cfg.download_options == {"domain": "ak"}
 
 
+def test_download_options_change_the_recorded_settings(tmp_path):
+    """Another kind or domain of one archive is other data, so it is another settings folder."""
+
+    def settings(download, **options):
+        return HysplitMetConfig(
+            directory=tmp_path, download=download, **options
+        ).settings()
+
+    assert settings("wrf27km") == {"source": "AWRF", "crop": None}
+    assert settings("wrf27km", kind="inst") != settings("wrf27km", kind="avg")
+    assert settings("nams", domain="ak")["options"] == {"domain": "ak"}
+
+
 def test_metconfig_rejects_an_unknown_key_without_download(tmp_path):
     """A typo in a plain met entry is an error, as elsewhere in config.yaml."""
     with pytest.raises(ValueError, match="subgrid_enabel"):
