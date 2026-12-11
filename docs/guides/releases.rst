@@ -183,8 +183,11 @@ share the same ``time``:
 Two rows at the same location make a :class:`ColumnRelease`. Rows at
 different locations make a :class:`MultiPointRelease`.
 
-Any other column is kept on the release in ``attrs``, as the text the file
-holds (a ``site`` of ``001`` stays ``'001'``). A ``scene`` or
+Any other column is kept on the release in ``attrs``. A column is read as
+numbers when every value in it is a plain number (digits, with a minus sign or
+a fraction, no leading zero, plus sign or exponent), so ``elev > 1000`` works,
+and as text otherwise: a ``site`` of ``001`` or ``1e5``, or a column that
+mixes numbers and names, stays as written. A ``scene`` or
 ``site`` label you add to the file is also a column of
 ``project.releases`` and ``project.simulations``, so you can select
 results by it with pandas:

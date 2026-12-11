@@ -962,13 +962,31 @@ def test_release_attrs_round_trip_through_csv(tmp_path, point_release, column_re
         attrs={"scene": "C", "ignored": 1},
     )
     grown = read_releases(io.StringIO(append_releases_csv(text, [extra])))
-    assert grown[-1].attrs == {"scene": "C", "ignored": "1"}
+    assert grown[-1].attrs == {"scene": "C", "ignored": 1}
     assert grown[0].attrs == {"scene": "A", "ignored": None}
 
 
-def test_labels_are_read_back_as_the_text_written():
-    csv = "time,longitude,latitude,height,site,elev\n2023-07-01 12:00,-111.9,40.7,10,001,1.50\n"
-    assert read_releases(io.StringIO(csv))[0].attrs == {"site": "001", "elev": "1.50"}
+def test_a_label_column_of_plain_numbers_is_read_as_numbers():
+    csv = "time,longitude,latitude,height,elev,n\n2023-07-01 12:00,-111.9,40.7,10,1.50,-3\n"
+    attrs = read_releases(io.StringIO(csv))[0].attrs
+    assert attrs == {"elev": 1.5, "n": -3}
+    assert isinstance(attrs["n"], int)
+
+
+@pytest.mark.parametrize(
+    "text", ["001", "1e5", "+5", "inf", ".5", "12345678901234567890"]
+)
+def test_a_label_that_is_not_a_plain_number_is_read_as_the_text_written(text):
+    """One such value makes the whole column text, as written."""
+    csv = (
+        "time,longitude,latitude,height,site\n"
+        f"2023-07-01 12:00,-111.9,40.7,10,{text}\n"
+        "2023-07-02 12:00,-111.9,40.7,10,12\n"
+    )
+    assert [r.attrs for r in read_releases(io.StringIO(csv))] == [
+        {"site": text},
+        {"site": "12"},
+    ]
 
 
 # ---------------------------------------------------------------------------

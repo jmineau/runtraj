@@ -366,6 +366,24 @@ def test_add_releases_keeps_labels_through_the_file(tmp_path):
         project.add_releases([_release(14, site="a"), _release(14, site="b")])
 
 
+def test_a_label_column_of_numbers_filters_as_numbers_and_one_of_text_stays_text(
+    tmp_path,
+):
+    project = _project(
+        tmp_path,
+        [
+            _release(12, elev=500, site="001", mixed="7"),
+            _release(13, elev=1500.5, site="002", mixed="a"),
+        ],
+    )
+    for read in (project, Project(project.directory)):
+        sims = read.simulations
+        assert list(sims[sims.elev > 1000].release) == [_release(13).id]
+        assert list(read.releases.site) == ["001", "002"]
+        assert list(read.releases.mixed) == ["7", "a"]
+    assert project.add_releases(_release(13, elev=1500.5, site="002", mixed="a")) == []
+
+
 def test_add_releases_adds_a_label_the_file_has_no_column_for(tmp_path):
     project = _project(tmp_path, [_release(12)])
     project.add_releases(_release(14, site="WBB"))

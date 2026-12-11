@@ -38,6 +38,10 @@ _EXACT_FLOATS: dict[str, Any] = (
     {"float_precision": "round_trip"} if int(pd.__version__.split(".")[0]) < 3 else {}
 )
 
+# A number that reads back as the digits written: at most 15 significant
+# digits, so a float holds it exactly.
+_PLAIN_NUMBER = r"-?(?:0|[1-9]\d{0,14})(?:\.\d{1,15})?"
+
 #: The columns of a release table, one row per release point.
 COLUMNS = ("group", "time", "longitude", "latitude", "height", "height_ref")
 
@@ -497,7 +501,15 @@ def check_distinct_ids(releases: Iterable[Release], *, labels: bool = True) -> N
 
 
 def read_release_frame(path: str | Path | IO[str]) -> pd.DataFrame:
-    """Read a releases CSV as a table, with every column but the coordinates and ``height`` as text, without building releases."""
+    """
+    Read a releases CSV as a table, without building releases.
+
+    The coordinates and ``height`` are numbers; ``group``, ``time`` and
+    ``height_ref`` are text. A label column is numbers when every value in it
+    is a plain number (digits, with a minus sign or a fraction, no leading
+    zero, plus sign or exponent), and text otherwise, so ``001`` and ``1e5``
+    stay as written.
+    """
     try:
         header = pd.read_csv(path, nrows=0).columns
     except pd.errors.EmptyDataError:
@@ -510,7 +522,8 @@ def read_release_frame(path: str | Path | IO[str]) -> pd.DataFrame:
         path.seek(0)
     # With type inference, pandas types each chunk of a large file on its
     # own, so a group or label column that mixes numbers and text would come
-    # back part int and part str, and a label "001" would come back as 1.
+    # back part int and part str, and a label "001" would come back as 1. Label
+    # columns are read as text, then made numbers only when every value is plain.
     # Times are read as text, and parsed by release_rows in the forms the
     # docs give, never guessed: pandas would read 05/07/2023 month-first.
     dtype: dict[Any, Any] = {
@@ -519,7 +532,13 @@ def read_release_frame(path: str | Path | IO[str]) -> pd.DataFrame:
         if str(c).lower() not in ("longitude", "latitude", "height")
     }
     # A coordinate read one digit off would change the release's id.
-    return pd.read_csv(path, dtype=dtype, **_EXACT_FLOATS)
+    frame = pd.read_csv(path, dtype=dtype, **_EXACT_FLOATS)
+    for c in frame.columns:
+        if c not in COLUMNS and c in dtype:
+            values = frame[c].dropna()
+            if len(values) and values.str.fullmatch(_PLAIN_NUMBER).all():
+                frame[c] = pd.to_numeric(frame[c])
+    return frame
 
 
 def read_releases(path: str | Path | IO[str]) -> list[Release]:
