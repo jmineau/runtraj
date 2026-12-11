@@ -5,6 +5,7 @@ from __future__ import annotations
 import datetime as dt
 from functools import partial
 
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -178,3 +179,53 @@ def test_far_apart_multipoint_particles_are_matched_by_position():
     rows = release_rows(first, release, HysplitConfig(n_hours=-24))
     assert rows["lon"].tolist() == [-112.0, -111.0]
     assert rows["height"].tolist() == [20.0, 10.0]
+
+
+def _lon_east(meters: float, lat: float) -> float:
+    return meters / (111_320.0 * np.cos(np.radians(lat)))
+
+
+def test_multipoint_particles_are_matched_by_distance_in_meters_away_from_the_equator():
+    """At 60 N a degree of longitude is half as long as one of latitude: 499 m from a point beats 945 m."""
+    lat = 60.0
+    east = _lon_east(500.0, lat)
+    release = MultiPointRelease(
+        time=TIME,
+        longitudes=[10.0, 10.0 + east],
+        latitudes=[lat, lat + 0.0085],  # 1070 m apart
+        heights=[10.0, 500.0],
+    )
+    first = pd.DataFrame(
+        {
+            "particle": [1],
+            "age": [-60],
+            "lon": [10.0 + east],
+            "lat": [lat],
+            "zagl": [12.0],
+        }
+    )
+    config = HysplitConfig(n_hours=-1, numpar=1)
+    assert release_rows(first, release, config)["height"].tolist() == [10.0]
+    heights = add_release_heights(first, release, partial(release_rows, config=config))
+    assert heights["release_height"].tolist() == [10.0]
+
+
+def test_multipoint_particles_are_matched_across_the_dateline():
+    """Points 222 m apart on either side of 180 degrees are near each other, not 360 degrees apart."""
+    release = MultiPointRelease(
+        time=TIME,
+        longitudes=[179.999, -179.999, 170.0],
+        latitudes=[0.0, 0.0, 0.0],
+        heights=[10.0, 20.0, 30.0],
+    )
+    first = pd.DataFrame(
+        {
+            "particle": [1, 2],
+            "age": [-60, -60],
+            "lon": [179.9991, -179.9991],
+            "lat": [0.0, 0.0],
+            "zagl": [12.0, 18.0],
+        }
+    )
+    rows = release_rows(first, release, HysplitConfig(n_hours=-1))
+    assert rows["height"].tolist() == [10.0, 20.0]
