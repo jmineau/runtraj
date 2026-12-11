@@ -698,8 +698,9 @@ class Project:
 
         *sel* is ``None`` (every simulation), a pandas table with
         ``release`` and ``variant`` columns (returned as it is, extra
-        columns and all), a boolean mask over :attr:`simulations` (a missing
-        value in it selects nothing), or a polars or pyarrow table with those two columns. A table without a
+        columns and all), a boolean mask over :attr:`simulations` (a Series is
+        matched to it by its index, as pandas does, and a missing value or
+        simulation it lacks selects nothing), or a polars or pyarrow table with those two columns. A table without a
         ``realization`` column selects every realization of an ensemble.
 
         Raises
@@ -716,6 +717,8 @@ class Project:
             frame = sel
         elif _is_mask(sel):
             # A missing value selects nothing: the nullable and pyarrow masks have them.
+            if isinstance(sel, pd.Series):
+                sel = sel.reindex(self.simulations.index, fill_value=False)
             mask = pd.Series(sel).fillna(False).to_numpy(dtype=bool)
             frame = self.simulations.loc[mask]
         else:
