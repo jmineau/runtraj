@@ -197,7 +197,8 @@ results by it with pandas:
    releases[releases.site.isin(["WBB", "UOU"])]
 
 A label may not be named like a column of ``releases.csv`` (``group``,
-``longitude``, ``latitude``, ``height``, ``height_ref``) or like a column
+``longitude``, ``latitude``, ``height``, ``height_ref``, in any case, or
+an old name such as ``lat``) or like a column
 runtraj adds to those tables (``variant``, ``realization``, ``model``, ``state``, ``stage``, ``reason``,
 ``message``, a result type such as ``particles``, or the name of one of the
 project's stages). Reading or adding such a release is an error that lists
