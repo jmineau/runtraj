@@ -166,7 +166,7 @@ block, beside ``execution`` and ``output``
 - **What is recorded.** A model config's fields that change no result are
   in its ``UNRECORDED`` class variable and stay out of the settings records.
   A met's record is built, not dumped: its config's ``settings()``, for
-  HYSPLIT the source id in the ARL headers and the crop. Where the files
+  HYSPLIT the source id in the ARL headers, the crop and a download's options. Where the files
   are, and their names, are never recorded, so moving them keeps every
   result, and two products named alike hash apart. The grid and levels are
   not recorded either, since a product's header changes over its archive's

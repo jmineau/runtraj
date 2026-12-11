@@ -84,7 +84,7 @@ files keeps every default but ``settings()``.
 
 -  ``settings()`` is what a run records of the met: which weather it is,
    and anything else that changes the particles, never where its files are
-   kept. HYSPLIT's are the source id in the ARL headers and the crop.
+   kept. HYSPLIT's are the source id in the ARL headers, the crop and a download's options.
 -  ``needs_next_step`` says whether a run that ends exactly on a met step
    also needs the next one. Every run needs the met steps around each time
    it computes at; a met of files finds them for the window
