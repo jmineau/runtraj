@@ -27,7 +27,7 @@ Base class
 ----------
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    runtraj.RuntrajError
@@ -45,7 +45,7 @@ run of any transport model: ``RELEASE_REFUSED``, a release the model's
 ``check_releases`` refused before the run, and ``NO_RELEASE_ROWS``.
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    runtraj.exceptions.SimulationError
@@ -60,7 +60,7 @@ worker process is killed outright, as the out-of-memory killer does. It is not
 a failed simulation: nothing is recorded, and running again continues.
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    runtraj.exceptions.WorkerDiedError
@@ -75,7 +75,7 @@ model or a stage in another package. The message names the package to
 install, and the ``runtraj`` commands exit with 2.
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    runtraj.exceptions.MissingClassError

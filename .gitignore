@@ -10,8 +10,6 @@ tests/met_cache/
 hysplit-builds.toml
 # Inputs a replayed HYSPLIT run had no recording of (tests/fixtures/replay.py)
 tests/recorded/.misses/
-# Autosummary's generated API pages (docs/conf.py)
-docs/reference/_api/
 
 # Python
 __pycache__/

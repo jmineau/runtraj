@@ -103,7 +103,7 @@ API
 ---
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    runtraj.models.flexpart.FlexpartModel
