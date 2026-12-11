@@ -589,7 +589,9 @@ class TransportModel(ABC, Generic[C]):
         pandas.DataFrame or None
             One row per particle with ``particle``, ``lon``, ``lat``, and
             ``height`` in the release's vertical reference
-            (:func:`runtraj.particles.add_release_heights`).
+            (:func:`runtraj.particles.add_release_heights`). For a column
+            release the ``height`` is the center of the slab the particle
+            stands for, and is the particle's ``release_height`` as it is.
         """
         return None
 

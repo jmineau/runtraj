@@ -507,9 +507,11 @@ def add_release_heights(
     *release_rows* gives (the model's ``release_rows``,
     :class:`runtraj.models.TransportModel`). For a multipoint release
     ``release_height`` is the height of the point the particle started
-    at. For a column release it is the center of the particle's slab: the
-    column is split into slabs of equal depth, one per release row, and the
-    slab is what the particle stands for, not the random height inside it.
+    at. For a column release it is the center of the particle's slab, the
+    slab the particle stands for, not the random height inside it: the
+    ``height`` of *release_rows* as it is, since the model knows its slabs,
+    and otherwise (rows at ``age = 0``) the center of the slab of the
+    column's split into slabs of equal depth, one per release row.
     A column's rows come from *release_rows* whenever it is given, even when
     the particles have rows at ``age = 0``: a particle does not start at the
     height its row at ``age = 0`` reports, so near a slab's edge that row can
@@ -547,9 +549,15 @@ def add_release_heights(
     """
     if not isinstance(release, ColumnRelease | MultiPointRelease):
         return particles
-    started = _started(particles, release, release_rows)
+    started, from_model = _started(particles, release, release_rows)
     if isinstance(release, ColumnRelease):
-        heights = _column_heights(started, release)
+        # The model's rows are its own slab centers; rows at age = 0 are only
+        # near where each particle started, so they are put into slabs.
+        heights = (
+            started["height"].to_numpy(dtype=float)
+            if from_model
+            else _column_heights(started, release)
+        )
     else:
         heights = _multipoint_heights(started, release)
     mapping = dict(zip(started["particle"].to_numpy(), heights, strict=True))
@@ -564,14 +572,14 @@ def _started(
     p: pd.DataFrame,
     release: Release,
     release_rows: Callable[[pd.DataFrame, Release], pd.DataFrame | None] | None,
-) -> pd.DataFrame:
-    """Return each particle's release row, with ``RELEASE_ROW_COLUMNS``."""
+) -> tuple[pd.DataFrame, bool]:
+    """Return each particle's release row, with ``RELEASE_ROW_COLUMNS``, and whether *release_rows* gave it."""
     # A column's slab is its particle's number, which the model's release_rows
     # knows; a row at age = 0 is only near the height the model chose.
     if isinstance(release, ColumnRelease) and release_rows is not None:
         given = release_rows(p, release)
         if given is not None:
-            return _checked_rows(given, p, release_rows)
+            return _checked_rows(given, p, release_rows), True
     released = p.loc[p["age"] == 0].drop_duplicates(subset="particle")
     rows = None
     if not released.empty and len(released) == p["particle"].nunique():
@@ -584,15 +592,15 @@ def _started(
             }
         )
         if not rows["height"].isna().any():
-            return rows
+            return rows, False
     # No row at age = 0, or heights a release above sea level cannot have
     # without terrain_height: the model's own release rows may know them.
     if release_rows is not None:
         given = release_rows(p, release)
         if given is not None:
-            return _checked_rows(given, p, release_rows)
+            return _checked_rows(given, p, release_rows), True
     if rows is not None:
-        return rows
+        return rows, False
     raise ValueError(
         f"The particles of {release.kind} release {release.id} have no row "
         "at age = 0, so where each one started is not known. A transport "
