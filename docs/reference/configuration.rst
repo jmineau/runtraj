@@ -224,7 +224,7 @@ where each run's workdir is made. It never changes a result, and projects
 can share one.
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    ProjectConfig

@@ -19,7 +19,7 @@ releases and stores the results.
    particles = runtraj.run_trajectories(release, met, model="hysplit", n_hours=-24, numpar=200)
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    run_trajectories
@@ -31,7 +31,7 @@ Project interface
 model, and each stage the project lists, and reads the results.
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    Project
@@ -44,7 +44,7 @@ one tree per kind of result with a folder per set of settings
 (:doc:`layout`). ``project.output`` is its :class:`~runtraj.output.Output`.
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    output.Output
@@ -54,7 +54,7 @@ Release objects
 ----------------
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    Release
@@ -78,7 +78,7 @@ them from a config. :class:`Simulation` is one release under one variant,
 which ``project.simulation(release_id, variant)`` returns.
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    Simulation
@@ -99,7 +99,7 @@ read back through the current config classes, so a setting added since, with
 a default, still matches.
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    identity.run_settings
@@ -120,7 +120,7 @@ are under ``.runtraj`` (:class:`~runtraj.particles.ParticlesAccessor`). The
 functions below read and write particle files without a project.
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    read_particles
@@ -155,7 +155,7 @@ A :class:`Bounds` is documented under :doc:`configuration`.
 :mod:`runtraj.spatial` also names the horizontal dimensions of a gridded field.
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    spatial.horizontal_dims

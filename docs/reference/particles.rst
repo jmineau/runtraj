@@ -252,7 +252,7 @@ Checking a table
 ----------------
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    PARTICLE_SCHEMA
@@ -267,7 +267,7 @@ file's metadata with :func:`~runtraj.particles.release_metadata`, and
 schema metadata. Neither names the metadata key, which is runtraj's.
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    release_metadata
@@ -282,7 +282,7 @@ That, with the columns the model wrote, is what a particle file stores and
 none there.
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    add_release_heights
@@ -353,7 +353,7 @@ returns the Dataset, cropped to where the particles are, or the paths of
 ARL files as they are.
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    sample_met

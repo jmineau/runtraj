@@ -40,7 +40,7 @@ one type (``Stage.result``, particles when it does not say); a variant of
 another type refuses it.
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    results.RESULT_TYPES
@@ -107,7 +107,7 @@ multipoint release cannot give back), ``runtraj:settings`` and
 ``pip install 'runtraj[concentration]'`` installs.
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    CONCENTRATION_DIMS

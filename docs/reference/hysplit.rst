@@ -24,7 +24,7 @@ shapes the particles HYSPLIT makes. In ``config.yaml`` they are the keys
 of the ``hysplit`` block under ``models:``.
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    runtraj.models.hysplit.HysplitConfig
@@ -54,7 +54,7 @@ run uses, from the ``bdyfiles/`` folder of ``directory`` or beside the
 ``hycs_std`` on ``PATH``.
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    runtraj.models.hysplit.find_program
@@ -170,7 +170,7 @@ the input files of a run. A project run then adds the release heights
    )
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    runtraj.models.hysplit.write_inputs
@@ -295,7 +295,7 @@ HYSPLIT 5.4.2:
      - Refused: HYSPLIT ran ``ICHEM=12`` as 0 without a message.
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    runtraj.models.hysplit.Pollutant
@@ -383,7 +383,7 @@ found as in any run, from the files before it starts and from HYSPLIT's
 warning after.
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    runtraj.models.hysplit.read_tdump
@@ -408,7 +408,7 @@ dict by lowercase name. Use them to look at the input files of a run that
 was made without runtraj.
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    runtraj.models.hysplit.ControlFile
@@ -430,7 +430,7 @@ of them up the column at each minute of ``emisshrs``, and a multipoint
 release's particles matched to a point from their first row (:doc:`particles`).
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    runtraj.models.hysplit.releases.check_releases
