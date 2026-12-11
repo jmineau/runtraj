@@ -470,8 +470,8 @@ class Project:
         Add releases to ``releases.csv`` and return the ids of the new ones.
 
         The file is created if needed, and otherwise only appended to, in its
-        own columns (``append_releases_csv``). Releases
-        it already holds are skipped. The new file replaces the old one in one
+        own columns (``append_releases_csv``), with a new column for a label the
+        file lacks. Releases it already holds are skipped, whatever their labels. The new file replaces the old one in one
         step, so a program reading it, or a stop part way, never sees half a
         file. A ``releases.csv`` that is a link to another file is left a link,
         and the file it names gets the new releases.
@@ -494,7 +494,10 @@ class Project:
             (k for r in batch for k in r.attrs), self.config.stages
         )
         known = self._releases(r.id for r in batch if r.id in self._positions)
-        check_distinct_ids([*known.values(), *batch])
+        check_distinct_ids(batch)
+        # A release held already is the same release whatever its labels, which
+        # a file read back may have typed differently.
+        check_distinct_ids([*known.values(), *batch], labels=False)
         new = list({r.id: r for r in batch if r.id not in self._positions}.values())
         if new:
             self.directory.mkdir(parents=True, exist_ok=True)
