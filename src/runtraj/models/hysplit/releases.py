@@ -24,6 +24,7 @@ from runtraj.models.base import CHECK_COLUMNS
 from runtraj.particles.table import (
     _MIN_RELIABLE_SPACING_M,
     _closest_points_m,
+    _distances_m,
     _height,
     column_release_rows,
     needs_height_to_match,
@@ -309,10 +310,14 @@ def _multipoint_rows(p: pd.DataFrame, release: MultiPointRelease) -> pd.DataFram
     ):
         nearest = np.argmin(np.abs(np.asarray(height)[:, None] - alts[None, :]), axis=1)
     else:
-        xy = first[["lon", "lat"]].to_numpy(dtype=float)
-        pts = np.column_stack((lons, lats))
         nearest = np.argmin(
-            np.sum((xy[:, None, :] - pts[None, :, :]) ** 2, axis=2), axis=1
+            _distances_m(
+                first["lon"].to_numpy(dtype=float),
+                first["lat"].to_numpy(dtype=float),
+                lons,
+                lats,
+            ),
+            axis=1,
         )
         if not has_t0 and len(alts) > 1:
             spacing = _closest_points_m(lons, lats)

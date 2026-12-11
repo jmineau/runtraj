@@ -22,6 +22,7 @@ from runtraj.releases import (
     Release,
     parse_release_id,
 )
+from runtraj.spatial import haversine_km
 
 if TYPE_CHECKING:
     from upath import UPath
@@ -420,12 +421,19 @@ def write_particles(
 _MIN_RELIABLE_SPACING_M = 1000.0
 
 
+def _distances_m(
+    lons1: np.ndarray, lats1: np.ndarray, lons2: np.ndarray, lats2: np.ndarray
+) -> np.ndarray:
+    """Return the great-circle distances in meters from each of the first points to each of the second."""
+    return 1000.0 * haversine_km(
+        lons1[:, None], lats1[:, None], lons2[None, :], lats2[None, :]
+    )
+
+
 def _closest_points_m(longitudes: np.ndarray, latitudes: np.ndarray) -> float:
     """Return the horizontal distance in meters between the two closest of at least two points."""
-    x = longitudes * np.cos(np.radians(latitudes.mean())) * 111_320.0
-    y = latitudes * 111_320.0
-    gaps = np.hypot(x[:, None] - x[None, :], y[:, None] - y[None, :])
-    return float(gaps[np.triu_indices(len(x), k=1)].min())
+    gaps = _distances_m(longitudes, latitudes, longitudes, latitudes)
+    return float(gaps[np.triu_indices(len(longitudes), k=1)].min())
 
 
 def needs_height_to_match(
@@ -648,15 +656,14 @@ def _multipoint_heights(
     among points at one location, at the one nearest its height.
     """
     alts = np.asarray(release.heights, dtype=float)
-    xy = started[["lon", "lat"]].to_numpy(dtype=float)
-    points = np.column_stack(
-        (
-            np.asarray(release.longitudes, dtype=float),
-            np.asarray(release.latitudes, dtype=float),
-        )
+    d = _distances_m(
+        started["lon"].to_numpy(dtype=float),
+        started["lat"].to_numpy(dtype=float),
+        np.asarray(release.longitudes, dtype=float),
+        np.asarray(release.latitudes, dtype=float),
     )
-    d2 = np.sum((xy[:, None, :] - points[None, :, :]) ** 2, axis=2)
-    nearest = d2 <= d2.min(axis=1, keepdims=True) + 1e-12
+    # Points less than 0.1 m apart are one location.
+    nearest = d <= d.min(axis=1, keepdims=True) + 0.1
     if (nearest.sum(axis=1) > 1).any():
         height = started["height"].to_numpy(dtype=float)
         if np.isnan(height).any():
@@ -667,4 +674,4 @@ def _multipoint_heights(
             )
         dz = np.where(nearest, np.abs(height[:, None] - alts[None, :]), np.inf)
         return alts[np.argmin(dz, axis=1)]
-    return alts[np.argmin(d2, axis=1)]
+    return alts[np.argmin(d, axis=1)]
