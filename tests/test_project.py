@@ -1186,6 +1186,21 @@ def test_a_table_without_realization_selects_every_realization(tmp_path):
     assert list(status["realization"]) == [0, 1]
 
 
+def test_a_table_selects_the_realizations_it_names_once(tmp_path):
+    import pyarrow as pa
+
+    project = _project(
+        tmp_path, [_release(12)], variants={"ens": {"realizations": 3, "krand": 4}}
+    )
+    sims = project.simulations
+    one = sims[sims["realization"] == 0]
+
+    assert list(project.status(pa.Table.from_pandas(one))["realization"]) == [0]
+    assert len(project.status(pa.Table.from_pandas(sims))) == 3
+    # Rows listed twice do not multiply the simulations.
+    assert len(project.status(sims[["release", "variant"]])) == 3
+
+
 @pytest.mark.parametrize(
     ("sel", "error", "match"),
     [

@@ -141,13 +141,13 @@ def _is_mask(sel: Any) -> bool:
     return isinstance(sel, list) and bool(sel) and all(isinstance(v, bool) for v in sel)
 
 
-def _column(table: Any, name: str) -> list[str]:
-    """Return one column of a pandas, polars, or pyarrow table as a list of strings."""
+def _column(table: Any, name: str) -> list[Any]:
+    """Return one column of a pandas, polars, or pyarrow table as a list."""
     column = table[name]
     for convert in ("to_pylist", "to_list", "tolist"):  # pyarrow, polars, pandas
         if hasattr(column, convert):
-            return [str(v) for v in getattr(column, convert)()]
-    return [str(v) for v in column]
+            return getattr(column, convert)()
+    return list(column)
 
 
 class Project:
@@ -703,8 +703,9 @@ class Project:
         ``release`` and ``variant`` columns (returned as it is, extra
         columns and all), a boolean mask over :attr:`simulations` (a Series is
         matched to it by its index, as pandas does, and a missing value or
-        simulation it lacks selects nothing), or a polars or pyarrow table with those two columns. A table without a
-        ``realization`` column selects every realization of an ensemble.
+        simulation it lacks selects nothing), or a polars or pyarrow table with those two columns, and ``realization``
+        if it has it. A table without a ``realization`` column selects every
+        realization of an ensemble, and a row listed twice counts once.
 
         Raises
         ------
@@ -727,8 +728,18 @@ class Project:
         else:
             try:
                 frame = pd.DataFrame(
-                    {name: _column(sel, name) for name in ("release", "variant")}
+                    {
+                        name: [str(v) for v in _column(sel, name)]
+                        for name in ("release", "variant")
+                    }
                 )
+                names = getattr(sel, "column_names", None) or getattr(
+                    sel, "columns", sel
+                )
+                if "realization" in names:
+                    frame["realization"] = pd.array(
+                        _column(sel, "realization"), dtype="Int64"
+                    )
             except (KeyError, TypeError, ValueError, IndexError):
                 frame = pd.DataFrame()
         missing = [c for c in ("release", "variant") if c not in frame.columns]
@@ -753,7 +764,7 @@ class Project:
             # Every realization of an ensemble, and the rest of each row.
             sims = self.simulations
             keep = [c for c in sims.columns if c not in frame.columns]
-            frame = frame.merge(
+            frame = frame.drop_duplicates().merge(
                 sims[["release", "variant", *keep]],
                 on=["release", "variant"],
                 how="left",
