@@ -113,7 +113,7 @@ def test_run_particles_starts_in_an_empty_directory(
     class _Model(TransportModel):
         name = "hysplit"
 
-        def run(self, release, params, met, window, workdir=None, timeout=None):
+        def run(self, release, params, met, workdir=None, timeout=None):
             seen.append(sorted(p.name for p in workdir.iterdir()))
             raise RuntimeError("stop here")
 
@@ -147,7 +147,7 @@ def test_the_started_line_stays_only_on_a_run_that_was_cut_off(
     class _Model(TransportModel):
         name = "hysplit"
 
-        def run(self, release, params, met, window, workdir=None, timeout=None):
+        def run(self, release, params, met, workdir=None, timeout=None):
             raise error
 
     monkeypatch.setattr("runtraj.models.run.get_model", lambda name: _Model())
@@ -169,7 +169,7 @@ def test_a_model_that_needs_no_workdir_gets_none(sim, met, compute_root, monkeyp
         name = "hysplit"
         needs_workdir = False
 
-        def run(self, release, params, met, window, workdir=None, timeout=None):
+        def run(self, release, params, met, workdir=None, timeout=None):
             seen.append(workdir)
             raise SimulationError("stop here", log="model log\n")
 
@@ -191,7 +191,7 @@ def test_run_particles_keeps_no_empty_scratch_copy(sim, met, compute_root, monke
     class _Model(TransportModel):
         name = "hysplit"
 
-        def run(self, release, params, met, window, workdir=None, timeout=None):
+        def run(self, release, params, met, workdir=None, timeout=None):
             raise MeteorologyError("No met file for 2023-01-01 11:00.")
 
     monkeypatch.setattr("runtraj.models.run.get_model", lambda name: _Model())
@@ -209,7 +209,7 @@ def test_run_particles_without_particles_is_a_simulation_error(
     class _Model(TransportModel):
         name = "hysplit"
 
-        def run(self, release, params, met, window, workdir=None, timeout=None):
+        def run(self, release, params, met, workdir=None, timeout=None):
             return ModelRun(result=pd.DataFrame(), met_files=[])
 
     monkeypatch.setattr("runtraj.models.run.get_model", lambda name: _Model())
@@ -240,7 +240,7 @@ def test_a_release_leaves_no_folders_under_the_compute_root(
     class _Model(TransportModel):
         name = "hysplit"
 
-        def run(self, release, params, met, window, workdir=None, timeout=None):
+        def run(self, release, params, met, workdir=None, timeout=None):
             (workdir / "CONTROL").write_text("")
             raise RuntimeError("stop here")
 
@@ -264,7 +264,7 @@ def test_runs_that_share_a_compute_root_never_share_a_workdir(
         name = "hysplit"
         started = 0
 
-        def run(self, release, params, met, window, workdir=None, timeout=None):
+        def run(self, release, params, met, workdir=None, timeout=None):
             mine = f"run {_Model.started}"
             _Model.started += 1
             (workdir / "CONTROL").write_text(mine)
@@ -378,7 +378,7 @@ def test_a_run_cut_off_after_a_failure_does_not_keep_the_old_reason(
     class _Model(TransportModel):
         name = "hysplit"
 
-        def run(self, release, params, met, window, workdir=None, timeout=None):
+        def run(self, release, params, met, workdir=None, timeout=None):
             raise KeyboardInterrupt  # SIGTERM from Slurm
 
     monkeypatch.setattr("runtraj.models.run.get_model", lambda name: _Model())
@@ -458,7 +458,7 @@ def test_a_failed_run_keeps_its_log_and_working_directory(
     class _Model(TransportModel):
         name = "hysplit"
 
-        def run(self, release, params, met, window, workdir=None, timeout=None):
+        def run(self, release, params, met, workdir=None, timeout=None):
             (workdir / "CONTROL").write_text("...")
             raise SimulationError(
                 "HYSPLIT failed (FORTRAN_RUNTIME_ERROR).",
@@ -836,12 +836,12 @@ import time
 from tests.fixtures.models import ToyModel
 
 class KillingToy(ToyModel):
-    def run(self, release, config, met, window, workdir=None, timeout=None):
+    def run(self, release, config, met, workdir=None, timeout=None):
         if os.environ.get("TOY_KILL"):
             if release.height == 99.0:
                 os.kill(os.getpid(), signal.SIGKILL)  # the worker's own pid
             time.sleep(30)  # until the pool stops it
-        return super().run(release, config, met, window, workdir, timeout)
+        return super().run(release, config, met, workdir, timeout)
 """
 
 

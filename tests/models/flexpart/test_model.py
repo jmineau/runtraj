@@ -542,7 +542,7 @@ def test_run_writes_the_inputs_and_reads_the_particles(checkout, era5, tmp_path)
     workdir = tmp_path / "work"
     workdir.mkdir()
     run = FlexpartModel().run(
-        RELEASE, config(checkout), FlexpartMetConfig(directory=era5), WINDOW, workdir
+        RELEASE, config(checkout), FlexpartMetConfig(directory=era5), workdir
     )
 
     assert len(run.result) == 5 * 24
@@ -650,7 +650,7 @@ def test_eta_runs_the_eta_build(checkout):
 def test_era5_runs_on_the_meter_build(checkout, era5, tmp_path):
     """FLEXPART's meter build reads ECMWF data too (seen on a real ERA5 run)."""
     met = FlexpartMetConfig(directory=era5)
-    run = FlexpartModel().run(RELEASE, config(checkout), met, WINDOW, tmp_path)
+    run = FlexpartModel().run(RELEASE, config(checkout), met, tmp_path)
     assert len(run.result)
 
 
@@ -671,7 +671,6 @@ def test_run_raises_the_stack_limit_to_the_hard_limit(checkout, era5, tmp_path):
             RELEASE,
             config(checkout),
             FlexpartMetConfig(directory=era5),
-            WINDOW,
             tmp_path,
         )
     finally:
@@ -691,7 +690,7 @@ def test_run_goes_on_where_the_stack_limit_cannot_be_raised(
 
     monkeypatch.setattr(resource, "setrlimit", refuse)
     run = FlexpartModel().run(
-        RELEASE, config(checkout), FlexpartMetConfig(directory=era5), WINDOW, tmp_path
+        RELEASE, config(checkout), FlexpartMetConfig(directory=era5), tmp_path
     )
     assert len(run.result)
 
@@ -712,7 +711,6 @@ def test_run_fails_with_flexpart_s_output(checkout, era5, tmp_path):
             RELEASE,
             config(checkout),
             FlexpartMetConfig(directory=era5),
-            WINDOW,
             workdir,
         )
     assert caught.value.reason == "EXIT_STATUS"
@@ -731,7 +729,6 @@ def test_run_without_particle_output(checkout, era5, tmp_path):
             RELEASE,
             config(checkout),
             FlexpartMetConfig(directory=era5),
-            WINDOW,
             workdir,
         )
     assert caught.value.reason == "NO_PARTICLE_DATA"
@@ -753,7 +750,6 @@ def test_run_with_a_particle_file_that_cannot_be_read(checkout, era5, tmp_path):
             RELEASE,
             config(checkout),
             FlexpartMetConfig(directory=era5),
-            WINDOW,
             workdir,
         )
     assert caught.value.reason == "NO_PARTICLE_DATA"
@@ -771,7 +767,6 @@ def test_run_timeout(checkout, era5, tmp_path):
             RELEASE,
             config(checkout),
             FlexpartMetConfig(directory=era5),
-            WINDOW,
             workdir,
             timeout=1,
         )
@@ -789,7 +784,6 @@ def test_run_refuses_missing_met_before_running(checkout, era5, tmp_path):
             RELEASE.model_copy(update={"time": window[1]}),
             config(checkout),
             FlexpartMetConfig(directory=era5),
-            window,
             workdir,
         )
     assert not np.any([p.name == "options" for p in workdir.iterdir()])
@@ -856,7 +850,6 @@ def test_run_on_windows_says_flexpart_does_not_run_there(checkout, era5, tmp_pat
             RELEASE,
             config(checkout),
             FlexpartMetConfig(directory=era5),
-            WINDOW,
             tmp_path,
         )
 

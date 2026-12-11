@@ -350,7 +350,7 @@ class _Defaults(TransportModel):
 
     name = "defaults"
 
-    def run(self, release, config, met, window, workdir=None, timeout=None):
+    def run(self, release, config, met, workdir=None, timeout=None):
         raise NotImplementedError
 
 

@@ -31,7 +31,6 @@ it imports only runtraj's public names.
 
 from __future__ import annotations
 
-import datetime as dt
 from pathlib import Path
 from typing import Any, ClassVar
 
@@ -138,7 +137,6 @@ class ToyModel(TransportModel[ToyConfig]):
         release: Release,
         config: ToyConfig,
         met: ToyMet,
-        window: tuple[dt.datetime, dt.datetime],
         workdir: Path | None = None,
         timeout: int | None = None,
     ) -> ModelRun:

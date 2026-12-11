@@ -23,7 +23,7 @@ from runtraj.results import model_result, result_type
 
 if TYPE_CHECKING:
     from runtraj.releases import Release
-from runtraj.models.base import ModelRun, TransportConfig, TransportModel, run_window
+from runtraj.models.base import ModelRun, TransportConfig, TransportModel
 from runtraj.models.registry import get_model
 
 
@@ -95,12 +95,9 @@ def _run_one(
     refused = _refused(model, [release], config).get(str(release.id))
     if refused is not None:
         raise refused
-    window = run_window(release.time, config.n_hours)
     log = workdir / model.log_file if workdir is not None and model.log_file else None
     try:
-        run = _returned(
-            model.run(release, config, met, window, workdir, timeout=timeout)
-        )
+        run = _returned(model.run(release, config, met, workdir, timeout=timeout))
     except SimulationError as error:
         if log is not None:
             error.log = read_log(log)

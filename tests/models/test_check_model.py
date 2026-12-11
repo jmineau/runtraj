@@ -74,16 +74,16 @@ def test_a_config_whose_record_does_not_read_back_fails(config_class, message):
 class _Forward(ToyModel):
     """Writes positive ages for a backward run."""
 
-    def run(self, release, config, met, window, workdir=None, timeout=None):
-        run = super().run(release, config, met, window, workdir, timeout)
+    def run(self, release, config, met, workdir=None, timeout=None):
+        run = super().run(release, config, met, workdir, timeout)
         return ModelRun(run.result.assign(age=run.result["age"].abs()))
 
 
 class _TooLong(ToyModel):
     """Writes rows past the end of the run."""
 
-    def run(self, release, config, met, window, workdir=None, timeout=None):
-        run = super().run(release, config, met, window, workdir, timeout)
+    def run(self, release, config, met, workdir=None, timeout=None):
+        run = super().run(release, config, met, workdir, timeout)
         return ModelRun(run.result.assign(age=run.result["age"] * 2))
 
 
@@ -92,8 +92,8 @@ class _NoReleaseRows(ToyModel):
 
 
 class _NoLon(ToyModel):
-    def run(self, release, config, met, window, workdir=None, timeout=None):
-        run = super().run(release, config, met, window, workdir, timeout)
+    def run(self, release, config, met, workdir=None, timeout=None):
+        run = super().run(release, config, met, workdir, timeout)
         return ModelRun(run.result.drop(columns="lon"))
 
 
@@ -132,8 +132,8 @@ def test_a_run_needs_a_met_of_the_models_own():
 class _NoTimeout(ToyModel):
     """A run that does not take the timeout the core passes."""
 
-    def run(self, release, config, met, window, workdir=None):
-        return super().run(release, config, met, window, workdir)
+    def run(self, release, config, met, workdir=None):
+        return super().run(release, config, met, workdir)
 
 
 class _ModelField(ToyConfig):
@@ -167,19 +167,19 @@ class _IntKeys(ToyModel):
 
 
 class _Frame(ToyModel):
-    def run(self, release, config, met, window, workdir=None, timeout=None):
-        return super().run(release, config, met, window, workdir, timeout).result
+    def run(self, release, config, met, workdir=None, timeout=None):
+        return super().run(release, config, met, workdir, timeout).result
 
 
 class _ByteLog(ToyModel):
-    def run(self, release, config, met, window, workdir=None, timeout=None):
-        run = super().run(release, config, met, window, workdir, timeout)
+    def run(self, release, config, met, workdir=None, timeout=None):
+        run = super().run(release, config, met, workdir, timeout)
         return ModelRun(run.result, log=b"done")
 
 
 class _HalfMinutes(ToyModel):
-    def run(self, release, config, met, window, workdir=None, timeout=None):
-        run = super().run(release, config, met, window, workdir, timeout)
+    def run(self, release, config, met, workdir=None, timeout=None):
+        run = super().run(release, config, met, workdir, timeout)
         return ModelRun(run.result.assign(age=run.result["age"] + 0.5))
 
 
