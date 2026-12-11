@@ -621,7 +621,7 @@ def test_a_local_run_on_several_cpus_fetches_before_the_workers_start(
         pool, "run_releases", lambda project, ids, **_: steps.append("run")
     )
     monkeypatch.setattr(
-        runner, "_status", lambda project, ids: pd.DataFrame({"state": ["pending"]})
+        runner, "_status", lambda project, ids, *_: pd.DataFrame({"state": ["pending"]})
     )
 
     runner.run(project, execution=ExecutionConfig(local={"cpus": 2}))
@@ -651,7 +651,7 @@ def test_a_local_fetch_that_cannot_reach_the_archive_lets_the_run_go(
         pool, "run_releases", lambda project, ids, **_: ran.append("run")
     )
     monkeypatch.setattr(
-        runner, "_status", lambda project, ids: pd.DataFrame({"state": ["pending"]})
+        runner, "_status", lambda project, ids, *_: pd.DataFrame({"state": ["pending"]})
     )
 
     with caplog.at_level("WARNING", logger="runtraj.execution.runner"):
@@ -786,7 +786,7 @@ def test_a_local_fetch_lets_the_run_go_after_a_dropped_ftp_connection(
         pool, "run_releases", lambda project, ids, **_: ran.append("run")
     )
     monkeypatch.setattr(
-        runner, "_status", lambda project, ids: pd.DataFrame({"state": ["pending"]})
+        runner, "_status", lambda project, ids, *_: pd.DataFrame({"state": ["pending"]})
     )
 
     with caplog.at_level("WARNING", logger="runtraj.execution.runner"):

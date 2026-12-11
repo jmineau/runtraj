@@ -198,6 +198,11 @@ requeue``. The cluster may hold a requeued task in the queue for some
 minutes before it starts again. A task is requeued at most 10 times, so
 give ``time`` some room. ``scancel`` stops a task without requeuing it.
 
+A task of a run with ``--no-skip`` runs everything again only on its first
+start: once requeued it skips what exists, so the releases it had not
+reached keep their old results, and the status counts them as complete.
+After a requeue in such a run, submit it again with ``--no-skip``.
+
 Watch progress and rerun
 ------------------------
 

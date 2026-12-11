@@ -104,7 +104,9 @@ Slurm or Kubernetes), also while it is still opening the project, and
 ``runtraj run`` exits with 3. Another Ctrl-C or ``SIGTERM`` while it stops
 is ignored, so that it can end its workers. Releases that finished stay
 finished, and running again starts the ones that were cut off from the
-beginning. On Windows, a
+beginning. A run with ``--no-skip`` that is stopped exits with 3 as well,
+though the results it did not reach are the old ones, which count as
+finished: run it again with ``--no-skip`` to make them all again. On Windows, a
 run with ``cpus`` above 1 stops its HYSPLIT runs too, but it leaves their
 workdirs in the compute root, since Windows ends a worker before it can
 remove them.

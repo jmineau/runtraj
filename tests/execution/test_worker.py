@@ -587,7 +587,7 @@ def test_run_releases_inline_stops_after_interrupt(
         pool, "run_release", _fake_run_release(calls, {ids[0]: "interrupted"})
     )
 
-    run_releases(
+    stopped = run_releases(
         model,
         ids,
         compute_root=tmp_path / "scratch",
@@ -595,6 +595,7 @@ def test_run_releases_inline_stops_after_interrupt(
     )
 
     assert [c["release"] for c in calls] == [ids[0]]
+    assert stopped is True
 
 
 # ---------------------------------------------------------------------------

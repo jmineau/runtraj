@@ -226,9 +226,9 @@ def _run_in_pool(
     compute_root: Path,
     execution: ExecutionConfig,
     skip_existing: bool,
-) -> None:
+) -> bool:
     """
-    Run *release_ids* in ``execution.cpus`` worker processes, one release in each at a time.
+    Run *release_ids* in ``execution.cpus`` worker processes, one release in each at a time, and return whether the run was stopped.
 
     Only as many releases are given to the pool as there are workers, so a
     release given to it is a release in progress. If a worker dies without
@@ -278,6 +278,7 @@ def _run_in_pool(
                     _log_progress(rid, problems, done, total)
             # Normal completion: let the workers exit on their own.
             executor.shutdown()
+            return False
         except KeyboardInterrupt:
             # Preempted or Ctrl-C: SIGTERM the workers, which end their runs
             # and exit; what finished is written.
@@ -285,6 +286,7 @@ def _run_in_pool(
                 "stopped after %d of %d releases; the rest did not run", done, total
             )
             _stop_workers(executor)
+            return True
         except BrokenProcessPool as error:
             # A release that finished in the same moment is not lost.
             lost = [
@@ -316,14 +318,14 @@ def run_releases(
     compute_root: Path,
     execution: ExecutionConfig | None = None,
     skip_existing: bool = True,
-) -> None:
+) -> bool:
     """
-    Run a list of releases, in this process or in a process pool.
+    Run a list of releases, in this process or in a process pool, and return whether the run was stopped.
 
     Pool workers open the project again from its
     directory, with the same output directory. Ctrl-C, or a SIGTERM such as Slurm preemption or a stopped
     pod, stops the batch: the transport model runs in progress are ended, the workers exit, and this logs
-    how many releases had finished and returns. What finished is in the output directory, with a failure
+    how many releases had finished and returns True. What finished is in the output directory, with a failure
     record for each simulation that failed; a run that was cut off leaves only its log line, so it is
     ``interrupted`` in :meth:`runtraj.Project.status`.
 
@@ -346,9 +348,16 @@ def run_releases(
         to each run. Defaults to the project's.
     skip_existing : bool, default True
         Keep particles and stage files that already exist.
+
+    Returns
+    -------
+    bool
+        Whether the run was stopped before every release was run. Without
+        ``skip_existing`` the results the stopped run did not reach are
+        still the old ones, which the status counts as complete.
     """
     if not release_ids:
-        return
+        return False
     execution = execution if execution is not None else project.config.execution
     total = len(release_ids)
 
@@ -365,11 +374,11 @@ def run_releases(
                     )
                 except KeyboardInterrupt:
                     logger.info("stopped at %s; the rest did not run", release_id)
-                    return
+                    return True
                 _log_progress(release_id, problems, i, total)
-        return
+        return False
 
-    _run_in_pool(
+    return _run_in_pool(
         project,
         release_ids,
         compute_root=compute_root,

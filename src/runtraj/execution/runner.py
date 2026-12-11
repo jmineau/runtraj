@@ -268,10 +268,15 @@ def fetch_shared(project: Project, location: str) -> None:
             write_text(location, FETCH_DONE, inputs)
 
 
-def _status(project: Project, release_ids: list[str]) -> pd.DataFrame:
-    """Return the status table of the simulations of *release_ids*."""
+def _status(
+    project: Project, release_ids: list[str], stopped: bool = False
+) -> pd.DataFrame:
+    """Return the status table of the simulations of *release_ids*, with ``attrs["stopped"]`` set when the run that made them was stopped."""
     sims = project.simulations
-    return project.status(sims[sims["release"].isin(release_ids)])
+    table = project.status(sims[sims["release"].isin(release_ids)])
+    if stopped:
+        table.attrs["stopped"] = True
+    return table
 
 
 def run(
@@ -346,7 +351,9 @@ def run(
     A run stopped with SIGTERM or Ctrl-C does not raise: the workers stop,
     what finished is kept, and this returns the status table, which marks
     the rest ``pending`` or ``interrupted``, so ``runtraj run`` exits with
-    3. Whoever started the task decides whether it runs again: the Slurm job array
+    3. With ``skip_existing=False`` the results the run did not reach are
+    the old ones, which the status counts as complete, so the table has
+    ``attrs["stopped"]`` set, and ``runtraj run`` exits with 3 for it. Whoever started the task decides whether it runs again: the Slurm job array
     script requeues it after the time-limit notice or a preemption
     (:func:`runtraj.execution.slurm.job_script`), and a Kubernetes Job retries it
     (:mod:`runtraj.execution.kubernetes`). It then skips what it finished.
@@ -364,8 +371,8 @@ def run(
         # One task of a job array, in this process, whatever the backend. A
         # task stopped with work left exits with 3, and its scheduler starts
         # it again (the Slurm job script, a Kubernetes pod failure policy).
-        run_here(project, todo, execution, skip_existing, compute_root)
-        return _status(project, todo)
+        stopped = run_here(project, todo, execution, skip_existing, compute_root)
+        return _status(project, todo, stopped)
     return backend.run(
         project,
         todo,
@@ -388,12 +395,12 @@ def run_here(
     execution: ExecutionConfig,
     skip_existing: bool,
     compute_root: str | Path | None,
-) -> None:
-    """Run *release_ids* in this process, ``cpus`` at a time, so Ctrl-C and SIGTERM stop the workers and progress prints as it happens."""
+) -> bool:
+    """Run *release_ids* in this process, ``cpus`` at a time, so Ctrl-C and SIGTERM stop the workers and progress prints as it happens, and return whether the run was stopped."""
     from .pool import run_releases
 
     logger.info("run(%s): %d releases", ", ".join(project.variants), len(release_ids))
-    run_releases(
+    return run_releases(
         project,
         release_ids,
         compute_root=resolve_compute_root(project, compute_root),
@@ -460,8 +467,8 @@ class LocalBackend(Backend):
         )
         if unrun is not None:
             _fetch_here(project, unrun)
-        run_here(project, releases, execution, skip_existing, compute_root)
-        return _status(project, releases)
+        stopped = run_here(project, releases, execution, skip_existing, compute_root)
+        return _status(project, releases, stopped)
 
     def describe(self, waits: bool) -> str:
         """Return the line a local run prints before it starts."""
