@@ -195,6 +195,7 @@ Put the met ``directory`` on a volume every pod mounts
      backend: kubernetes
      kubernetes:
        image: registry.example.org/runtraj-hysplit:1
+       completions: 20
        fetch: true
        volumes:
          - {claim_name: hrrr-arl, mount_path: /met}
@@ -279,6 +280,7 @@ and name it in the project's ``config.yaml``:
      backend: kubernetes
      kubernetes:
        image: us-central1-docker.pkg.dev/my-project/runs/runtraj-hysplit:1
+       completions: 20
 
 We recommend a private registry: the image holds HYSPLIT, whose terms are
 NOAA ARL's. Every pod must run the same ``hycs_std``, since its checksum is
@@ -472,6 +474,7 @@ The inputs go under ``gs://my-runs/projects/``, and the results under
      backend: kubernetes
      kubernetes:
        image: us-central1-docker.pkg.dev/my-project/runs/runtraj-hysplit:1
+       completions: 20
        inputs: gs://my-runs/projects/my_project
 
 The cluster
@@ -526,6 +529,7 @@ only. Name the service account in the ``kubernetes`` block:
      backend: kubernetes
      kubernetes:
        image: us-central1-docker.pkg.dev/my-project/runs/runtraj-hysplit:1
+       completions: 20
        service_account: runs
 
 Your own computer reads and writes the bucket too (``runtraj submit``
@@ -575,6 +579,7 @@ Then point the met at it, cropped to your region, and mount it:
      backend: kubernetes
      kubernetes:
        image: us-central1-docker.pkg.dev/my-project/runs/runtraj-hysplit:1
+       completions: 20
        fetch: true
        volumes:
          - {claim_name: met, mount_path: /met}
@@ -628,6 +633,7 @@ environment:
      backend: kubernetes
      kubernetes:
        image: registry.example.org/runtraj-hysplit:1
+       completions: 20
        inputs: s3://my-bucket/projects/my_project
        secrets: [bucket-creds]
 
