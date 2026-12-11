@@ -3,6 +3,8 @@
 import pytest
 from pydantic import ValidationError
 
+from runtraj.config import ProjectConfig
+from runtraj.identity import read_run_settings
 from runtraj.models.hysplit import HysplitConfig
 from runtraj.models.hysplit.config import PARTICLE_COLUMNS
 
@@ -244,7 +246,9 @@ def test_a_negative_ziscale_is_kept_as_hysplits_switch_to_the_met_pbl_height():
         ("trajectory", {"p10f": 2.0}),
     ],
 )
-def test_a_setting_no_program_reads_in_the_mode_is_refused(mode, setting):
+def test_a_config_yaml_setting_no_program_reads_in_the_mode_is_refused(
+    tmp_path, mode, setting
+):
     extra = (
         {"pollutants": [{"name": "TRCA"}], "grids": [{"name": "g"}]}
         if mode == "concentration"
@@ -252,14 +256,34 @@ def test_a_setting_no_program_reads_in_the_mode_is_refused(mode, setting):
     )
     (name,) = setting
     with pytest.raises(
-        ValidationError, match=rf"{name}=.* is not read in mode: {mode}"
+        ValueError, match=rf"Not read in mode: {mode}: {name}=.*Delete each such line"
     ):
-        HysplitConfig(n_hours=6, mode=mode, **setting, **extra)
+        make_project_config(tmp_path, n_hours=6, mode=mode, **setting, **extra)
 
 
-def test_a_setting_a_mode_reads_or_its_default_is_not_refused():
+def test_every_unread_setting_of_a_config_yaml_is_named_at_once(tmp_path):
+    path = tmp_path / "config.yaml"
+    path.write_text(
+        f"mets:\n  hrrr:\n    directory: {(tmp_path / 'met').as_posix()}\n"
+        "models:\n  hysplit:\n    n_hours: -24\n    delt: 1\n    kagl: 1\n"
+        "    mhrs: 9999\nvariants:\n  hrrr: {}\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match=r"kagl=1 .*mhrs=9999 .*delt=1\.0 "):
+        ProjectConfig.from_yaml(path)
+
+
+def test_a_config_yaml_setting_a_mode_reads_or_its_default_is_not_refused(tmp_path):
     # delt is read in the concentration and trajectory modes; a default is never refused.
     grids = {"pollutants": [{"name": "TRCA"}], "grids": [{"name": "g"}]}
-    assert HysplitConfig(n_hours=6, mode="concentration", delt=5.0, **grids)
-    assert HysplitConfig(n_hours=6, mode="trajectory", delt=5.0)
-    assert HysplitConfig(n_hours=6, delt=0.0, kagl=0, mhrs=0, p10f=1.0)
+    make_project_config(tmp_path, n_hours=6, mode="concentration", delt=5.0, **grids)
+    make_project_config(tmp_path, n_hours=6, mode="trajectory", delt=5.0)
+    make_project_config(tmp_path, n_hours=6, delt=0.0, kagl=0, mhrs=0, p10f=1.0)
+
+
+def test_a_stored_run_record_with_settings_no_program_reads_still_reads(tmp_path):
+    # Records written before these were refused hold delt: 1, kagl: 1, mhrs: 9999.
+    variant = make_project_config(tmp_path, n_hours=-24).resolve()["hrrr"]
+    stored = {**variant.run_settings, "delt": 1, "kagl": 1, "mhrs": 9999}
+    record = read_run_settings(stored)
+    assert (record["delt"], record["kagl"], record["mhrs"]) == (1, 1, 9999)

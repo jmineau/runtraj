@@ -24,11 +24,7 @@ from runtraj.models.hysplit import (
     read_particle_dat,
     write_inputs,
 )
-from runtraj.models.hysplit.config import (
-    FIXED_SETUP,
-    HYSPLIT_VARSIWANT,
-    UNREAD_SETTINGS,
-)
+from runtraj.models.hysplit.config import FIXED_SETUP, HYSPLIT_VARSIWANT
 from runtraj.models.hysplit.control import ControlFile
 from runtraj.models.hysplit.driver import (
     setup_entries,
@@ -1741,9 +1737,7 @@ def test_settings_hysplit_chooses_are_unset_and_left_out_of_setup_cfg():
     [
         n
         for n, t in HYSPLIT_SETUP_TYPES.items()
-        if t == "REAL"
-        and n in HysplitConfig.model_fields
-        and n not in UNREAD_SETTINGS  # a value no program reads is refused
+        if t == "REAL" and n in HysplitConfig.model_fields
     ],
 )
 def test_real_setup_fields_accept_fractions(name):
@@ -1803,13 +1797,13 @@ def test_setup_cfg_can_hold_the_entries_it_held_when_they_were_fixed():
     # given as settings, with a seed and maxpar.
     before = {
         "veght": 0.5, "numpar": 200, "capemin": -1, "cmass": 0, "conage": 48,
-        "cpack": 1, "delt": 0, "dxf": 1, "dyf": 1, "dzf": 0.01, "efile": "",
+        "cpack": 1, "delt": 1, "dxf": 1, "dyf": 1, "dzf": 0.01, "efile": "",
         "frhmax": 3, "frhs": 1, "frme": 0.1, "frmr": 0, "frts": 0.1,
         "frvs": 0.01, "hscale": 10800, "ichem": 8, "idsp": 2, "initd": 0,
-        "k10m": 1, "kagl": 0, "kbls": 1, "kblt": 5, "kdef": 0, "khinp": 0,
+        "k10m": 1, "kagl": 1, "kbls": 1, "kblt": 5, "kdef": 0, "khinp": 0,
         "khmax": 9999, "kmix0": 150, "kmixd": 3, "kpuff": 0, "krand": 2,
         "krnd": 6, "kspl": 1, "kwet": 1, "kzmix": 0, "maxdim": 1,
-        "maxpar": 1000, "mgmin": 10, "mhrs": 0, "nbptyp": 1, "ncycl": 0,
+        "maxpar": 1000, "mgmin": 10, "mhrs": 9999, "nbptyp": 1, "ncycl": 0,
         "ndump": 0, "ninit": 1, "nstr": 0, "nturb": 0, "nver": 0, "outdt": 0,
         "p10f": 1, "pinbc": "", "pinpf": "", "poutf": "", "qcycle": 0,
         "rhb": 80, "rht": 60, "seed": -4, "splitf": 1, "tkerd": 0.18,
@@ -1830,6 +1824,9 @@ def test_setup_cfg_can_hold_the_entries_it_held_when_they_were_fixed():
         maxpar=1000,
         conage=48,
         cpack=1,
+        delt=1.0,
+        kagl=1,
+        mhrs=9999,
         pinbc="",
         pinpf="",
         poutf="",

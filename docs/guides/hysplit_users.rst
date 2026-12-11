@@ -143,10 +143,11 @@ file (``capemin``, ``cpack``, ``kblt``, ``kmixd``, ``krand``,
 ``vscales``) is left out unless you give it, so HYSPLIT chooses. Some act
 only with another: the puff settings when ``initd`` releases puffs, and
 ``pinpf`` when ``ninit`` reads particles from a file. ``delt`` has no
-effect, since HYSPLIT steps 1 minute with ``ICHEM=8``, so a value other than
-0 is refused. ``kagl``, ``nstr``, ``nver``, ``mhrs`` and ``p10f`` are refused
-too unless at their defaults: no program reads them in this mode. runtraj writes the
-rest itself:
+effect, since HYSPLIT steps 1 minute with ``ICHEM=8``, and no program reads
+``kagl``, ``nstr``, ``nver``, ``mhrs`` or ``p10f`` in this mode, so
+``config.yaml`` may not set them to anything but their defaults: delete such a
+line (``delt``, ``kagl`` and ``mhrs`` are the common ones). A run record that
+already holds one still reads. runtraj writes the rest itself:
 
 .. list-table::
    :header-rows: 1

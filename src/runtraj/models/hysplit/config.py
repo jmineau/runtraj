@@ -15,7 +15,13 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, ClassVar, Literal, Self
 
-from pydantic import ConfigDict, Field, field_validator, model_validator
+from pydantic import (
+    ConfigDict,
+    Field,
+    ValidationInfo,
+    field_validator,
+    model_validator,
+)
 
 from runtraj.models import TransportConfig
 from runtraj.particles import PARTICLE_SCHEMA
@@ -235,10 +241,11 @@ TRAJECTORY_FIXED = {
     "nver": (0, "runtraj does not read the file of a run that splits trajectories"),
 }
 
-#: Settings no program reads in some modes, with those modes and why. A config
-#: that sets one to anything but its default there is refused: it would write
-#: and record a value that changes nothing, so the same run would get a new
-#: settings folder. (``kagl``, ``nstr`` and ``nver`` are refused by
+#: Settings no program reads in some modes, with those modes and why. A
+#: ``config.yaml`` that sets one to anything but its default there is refused:
+#: it would write and record a value that changes nothing, so the same run
+#: would get a new settings folder. A stored run record that holds one still
+#: reads back. (``kagl``, ``nstr`` and ``nver`` are refused by
 #: :data:`~runtraj.models.hysplit.config.TRAJECTORY_FIXED` in the trajectory mode.)
 UNREAD_SETTINGS: dict[str, tuple[tuple[str, ...], str]] = {
     "kagl": (("particle", "concentration"), "only HYSPLIT's trajectory model reads it"),
@@ -287,8 +294,8 @@ class HysplitConfig(TransportConfig):
     ``splitf`` and the ``fr`` group) when ``initd`` releases puffs, and
     ``khinp`` and ``pinpf`` when ``ninit`` reads particles from a file. A few
     are read only for HYSPLIT's concentration grid or deposition, which
-    runtraj does not read. ``delt`` has no effect in this mode, and is
-    refused unless 0.
+    runtraj does not read. ``delt`` has no effect in this mode, and
+    ``config.yaml`` may not set it to anything but 0.
 
     The defaults are HYSPLIT's own for a dispersion run in this mode
     (``ICHEM=8``). HYSPLIT decides ``capemin``, ``cpack``, ``kblt``,
@@ -1078,17 +1085,26 @@ class HysplitConfig(TransportConfig):
         return data
 
     @model_validator(mode="after")
+    def _refuse_unread_settings(self, info: ValidationInfo) -> Self:
+        """Refuse, in ``config.yaml``, a setting no program reads in this mode (:data:`~runtraj.models.hysplit.config.UNREAD_SETTINGS`); a stored run record that holds one still reads."""
+        if not (info.context or {}).get("config_yaml"):
+            return self
+        unread = [
+            f"{name}={getattr(self, name)} ({why})"
+            for name, (modes, why) in UNREAD_SETTINGS.items()
+            if self.mode in modes
+            and getattr(self, name) != type(self).model_fields[name].default
+        ]
+        if unread:
+            raise ValueError(
+                f"Not read in mode: {self.mode}: {'; '.join(unread)}. Delete "
+                "each such line from config.yaml: its value changes nothing."
+            )
+        return self
+
+    @model_validator(mode="after")
     def _validate_mode(self) -> Self:
-        """Refuse the settings of another mode or that no program reads in this one, a concentration run without a pollutant or a grid, and a trajectory run HYSPLIT would change."""
-        for name, (modes, why) in UNREAD_SETTINGS.items():
-            if (
-                self.mode in modes
-                and getattr(self, name) != type(self).model_fields[name].default
-            ):
-                raise ValueError(
-                    f"{name}={getattr(self, name)} is not read in mode: "
-                    f"{self.mode}: {why}. Leave {name} out."
-                )
+        """Refuse the settings of another mode, a concentration run without a pollutant or a grid, and a trajectory run HYSPLIT would change."""
         if self.mode != "trajectory":
             # tout is not in TRAJECTORY_ONLY_SETTINGS: other modes record it (0), so it
             # stays in their settings folder; it is refused only when set.
