@@ -568,10 +568,13 @@ class KubernetesConfig(BackendConfig):
             "the project's stages. Required with ``backend: kubernetes``."
         ),
     )
-    completions: int = Field(
-        1,
+    completions: int | None = Field(
+        None,
         ge=1,
-        description="Number of tasks (pods to complete), which the releases are split evenly among.",
+        description=(
+            "Number of tasks (pods to complete), which the releases are split "
+            "evenly among, required."
+        ),
     )
     parallelism: int | None = Field(
         None,
@@ -717,17 +720,24 @@ class KubernetesConfig(BackendConfig):
 
     @property
     def tasks(self) -> int:
-        """The number of tasks, ``completions``."""
+        """The number of tasks, ``completions``, which the backend that runs requires."""
+        if self.completions is None:
+            raise ValueError(
+                "execution.kubernetes.completions is required with backend: "
+                "kubernetes: how many pods the releases are split among, such "
+                "as completions: 20. Without it the whole project runs in one pod."
+            )
         return self.completions
 
     def check(self) -> None:
-        """Raise when the pods have no image."""
+        """Raise when the pods have no image, or when ``completions`` is unset."""
         if self.image is None:
             raise ValueError(
                 "execution.kubernetes.image is required with backend: kubernetes: "
                 "an image with runtraj, the transport model and the project's "
                 "stages (runtraj publishes none)."
             )
+        _ = self.tasks
 
 
 def check_url(location: str) -> None:

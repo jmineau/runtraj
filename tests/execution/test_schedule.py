@@ -560,7 +560,9 @@ def test_put_on_a_folder_is_never_seen_half_written(tmp_path):
 
 
 def _execution(**kube) -> ExecutionConfig:
-    return ExecutionConfig(backend="kubernetes", kubernetes={"image": IMAGE, **kube})
+    return ExecutionConfig(
+        backend="kubernetes", kubernetes={"image": IMAGE, "completions": 20, **kube}
+    )
 
 
 def test_the_cron_job_runs_one_tick_an_hour_at_a_time():

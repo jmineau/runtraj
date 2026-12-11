@@ -703,7 +703,7 @@ def submit_job(project: Project, pending: list[str], execution: ExecutionConfig)
         push(project.directory, kube.inputs)
     # The last Job's note that the met was fetched: this Job fetches again.
     remove_file(target, FETCH_DONE)
-    n_tasks = max(1, min(kube.completions, len(pending)))
+    n_tasks = max(1, min(kube.tasks, len(pending)))
     sims = project.simulations
     variants = sims.loc[sims["release"].isin(pending), "variant"].unique()
     manifest = job_manifest(

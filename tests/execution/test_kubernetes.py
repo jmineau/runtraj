@@ -46,7 +46,9 @@ def _project(tmp_path: Path, n: int = 3, output: str | None = None) -> Project:
 
 
 def _execution(**kube) -> ExecutionConfig:
-    return ExecutionConfig(backend="kubernetes", kubernetes={"image": IMAGE, **kube})
+    return ExecutionConfig(
+        backend="kubernetes", kubernetes={"image": IMAGE, "completions": 20, **kube}
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -70,6 +72,12 @@ def test_a_kubernetes_run_needs_an_image():
         ExecutionConfig(backend="kubernetes")
     # Only the block backend names is read.
     assert ExecutionConfig(backend="local").kubernetes.image is None
+
+
+def test_a_kubernetes_run_needs_completions():
+    with pytest.raises(ValidationError, match="kubernetes.completions is required"):
+        ExecutionConfig(backend="kubernetes", kubernetes={"image": IMAGE})
+    assert ExecutionConfig(backend="local").kubernetes.completions is None
 
 
 def test_cpus_and_fetch_come_from_the_kubernetes_block():
