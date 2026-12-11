@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=256958c1"></script>
+    <script src="../../_static/documentation_options.js?v=af8ae62b"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev64+g8caf34ba3" />
+  <meta name="docsearch:version" content="0.1.0a10.dev66+g248af4092" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -591,13 +591,13 @@
     <span class="k">return</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">sel</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">bool</span><span class="p">(</span><span class="n">sel</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">sel</span><span class="p">)</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_column</span><span class="p">(</span><span class="n">table</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""Return one column of a pandas, polars, or pyarrow table as a list of strings."""</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_column</span><span class="p">(</span><span class="n">table</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Return one column of a pandas, polars, or pyarrow table as a list."""</span>
     <span class="n">column</span> <span class="o">=</span> <span class="n">table</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
     <span class="k">for</span> <span class="n">convert</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"to_pylist"</span><span class="p">,</span> <span class="s2">"to_list"</span><span class="p">,</span> <span class="s2">"tolist"</span><span class="p">):</span>  <span class="c1"># pyarrow, polars, pandas</span>
         <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">column</span><span class="p">,</span> <span class="n">convert</span><span class="p">):</span>
-            <span class="k">return</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">column</span><span class="p">,</span> <span class="n">convert</span><span class="p">)()]</span>
-    <span class="k">return</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">column</span><span class="p">]</span>
+            <span class="k">return</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">column</span><span class="p">,</span> <span class="n">convert</span><span class="p">)()</span>
+    <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">column</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="Project">
@@ -942,8 +942,8 @@
 <span class="sd">        Add releases to ``releases.csv`` and return the ids of the new ones.</span>
 
 <span class="sd">        The file is created if needed, and otherwise only appended to, in its</span>
-<span class="sd">        own columns (``append_releases_csv``). Releases</span>
-<span class="sd">        it already holds are skipped. The new file replaces the old one in one</span>
+<span class="sd">        own columns (``append_releases_csv``), with a new column for a label the</span>
+<span class="sd">        file lacks. Releases it already holds are skipped, whatever their labels. The new file replaces the old one in one</span>
 <span class="sd">        step, so a program reading it, or a stop part way, never sees half a</span>
 <span class="sd">        file. A ``releases.csv`` that is a link to another file is left a link,</span>
 <span class="sd">        and the file it names gets the new releases.</span>
@@ -966,7 +966,10 @@
             <span class="p">(</span><span class="n">k</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">batch</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">r</span><span class="o">.</span><span class="n">attrs</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">stages</span>
         <span class="p">)</span>
         <span class="n">known</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_releases</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">id</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">batch</span> <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">id</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_positions</span><span class="p">)</span>
-        <span class="n">check_distinct_ids</span><span class="p">([</span><span class="o">*</span><span class="n">known</span><span class="o">.</span><span class="n">values</span><span class="p">(),</span> <span class="o">*</span><span class="n">batch</span><span class="p">])</span>
+        <span class="n">check_distinct_ids</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span>
+        <span class="c1"># A release held already is the same release whatever its labels, which</span>
+        <span class="c1"># a file read back may have typed differently.</span>
+        <span class="n">check_distinct_ids</span><span class="p">([</span><span class="o">*</span><span class="n">known</span><span class="o">.</span><span class="n">values</span><span class="p">(),</span> <span class="o">*</span><span class="n">batch</span><span class="p">],</span> <span class="n">labels</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
         <span class="n">new</span> <span class="o">=</span> <span class="nb">list</span><span class="p">({</span><span class="n">r</span><span class="o">.</span><span class="n">id</span><span class="p">:</span> <span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">batch</span> <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">id</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_positions</span><span class="p">}</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
         <span class="k">if</span> <span class="n">new</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">directory</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -1188,8 +1191,9 @@
 <span class="sd">        ``release`` and ``variant`` columns (returned as it is, extra</span>
 <span class="sd">        columns and all), a boolean mask over :attr:`simulations` (a Series is</span>
 <span class="sd">        matched to it by its index, as pandas does, and a missing value or</span>
-<span class="sd">        simulation it lacks selects nothing), or a polars or pyarrow table with those two columns. A table without a</span>
-<span class="sd">        ``realization`` column selects every realization of an ensemble.</span>
+<span class="sd">        simulation it lacks selects nothing), or a polars or pyarrow table with those two columns, and ``realization``</span>
+<span class="sd">        if it has it. A table without a ``realization`` column selects every</span>
+<span class="sd">        realization of an ensemble, and a row listed twice counts once.</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
@@ -1212,8 +1216,18 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="n">frame</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
-                    <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">_column</span><span class="p">(</span><span class="n">sel</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"release"</span><span class="p">,</span> <span class="s2">"variant"</span><span class="p">)}</span>
+                    <span class="p">{</span>
+                        <span class="n">name</span><span class="p">:</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">_column</span><span class="p">(</span><span class="n">sel</span><span class="p">,</span> <span class="n">name</span><span class="p">)]</span>
+                        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"release"</span><span class="p">,</span> <span class="s2">"variant"</span><span class="p">)</span>
+                    <span class="p">}</span>
                 <span class="p">)</span>
+                <span class="n">names</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">sel</span><span class="p">,</span> <span class="s2">"column_names"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">getattr</span><span class="p">(</span>
+                    <span class="n">sel</span><span class="p">,</span> <span class="s2">"columns"</span><span class="p">,</span> <span class="n">sel</span>
+                <span class="p">)</span>
+                <span class="k">if</span> <span class="s2">"realization"</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span>
+                    <span class="n">frame</span><span class="p">[</span><span class="s2">"realization"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
+                        <span class="n">_column</span><span class="p">(</span><span class="n">sel</span><span class="p">,</span> <span class="s2">"realization"</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"Int64"</span>
+                    <span class="p">)</span>
             <span class="k">except</span> <span class="p">(</span><span class="ne">KeyError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">,</span> <span class="ne">IndexError</span><span class="p">):</span>
                 <span class="n">frame</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">()</span>
         <span class="n">missing</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"release"</span><span class="p">,</span> <span class="s2">"variant"</span><span class="p">)</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">frame</span><span class="o">.</span><span class="n">columns</span><span class="p">]</span>
@@ -1238,7 +1252,7 @@
             <span class="c1"># Every realization of an ensemble, and the rest of each row.</span>
             <span class="n">sims</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">simulations</span>
             <span class="n">keep</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">sims</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">frame</span><span class="o">.</span><span class="n">columns</span><span class="p">]</span>
-            <span class="n">frame</span> <span class="o">=</span> <span class="n">frame</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
+            <span class="n">frame</span> <span class="o">=</span> <span class="n">frame</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">()</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
                 <span class="n">sims</span><span class="p">[[</span><span class="s2">"release"</span><span class="p">,</span> <span class="s2">"variant"</span><span class="p">,</span> <span class="o">*</span><span class="n">keep</span><span class="p">]],</span>
                 <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="s2">"release"</span><span class="p">,</span> <span class="s2">"variant"</span><span class="p">],</span>
                 <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span>

@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=256958c1"></script>
+    <script src="../_static/documentation_options.js?v=af8ae62b"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev64+g8caf34ba3" />
+  <meta name="docsearch:version" content="0.1.0a10.dev66+g248af4092" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -673,7 +673,11 @@ share the same <code class="docutils literal notranslate"><span class="pre">time
 </div>
 <p>Two rows at the same location make a <a class="reference internal" href="../reference/api/runtraj.ColumnRelease.html#runtraj.ColumnRelease" title="runtraj.ColumnRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">ColumnRelease</span></code></a>. Rows at
 different locations make a <a class="reference internal" href="../reference/api/runtraj.MultiPointRelease.html#runtraj.MultiPointRelease" title="runtraj.MultiPointRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiPointRelease</span></code></a>.</p>
-<p>Any other column is kept on the release in <code class="docutils literal notranslate"><span class="pre">attrs</span></code>. A <code class="docutils literal notranslate"><span class="pre">scene</span></code> or
+<p>Any other column is kept on the release in <code class="docutils literal notranslate"><span class="pre">attrs</span></code>. A column is read as
+numbers when every value in it is a plain number (digits, with a minus sign or
+a fraction, no leading zero, plus sign or exponent), so <code class="docutils literal notranslate"><span class="pre">elev</span> <span class="pre">&gt;</span> <span class="pre">1000</span></code> works,
+and as text otherwise: a <code class="docutils literal notranslate"><span class="pre">site</span></code> of <code class="docutils literal notranslate"><span class="pre">001</span></code> or <code class="docutils literal notranslate"><span class="pre">1e5</span></code>, or a column that
+mixes numbers and names, stays as written. A <code class="docutils literal notranslate"><span class="pre">scene</span></code> or
 <code class="docutils literal notranslate"><span class="pre">site</span></code> label you add to the file is also a column of
 <code class="docutils literal notranslate"><span class="pre">project.releases</span></code> and <code class="docutils literal notranslate"><span class="pre">project.simulations</span></code>, so you can select
 results by it with pandas:</p>
