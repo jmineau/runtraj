@@ -13,15 +13,6 @@
 .. class-parameters:: runtraj.transforms.PressureWeighting
 
 
-Attributes
-----------
-
-.. autosummary::
-   :toctree:
-   :nosignatures:
-
-   ~PressureWeighting.reads_zsfc
-
 
 
 Methods

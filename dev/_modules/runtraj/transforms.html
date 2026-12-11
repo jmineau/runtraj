@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=c6805470"></script>
+    <script src="../../_static/documentation_options.js?v=86c01231"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev53+gffe6ec778" />
+  <meta name="docsearch:version" content="0.1.0a10.dev54+gc9a6d97be" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -500,11 +500,9 @@
 <span class="sd">has a ``kind``), and the class must be a pydantic model so its settings</span>
 <span class="sd">can be written back.</span>
 
-<span class="sd">Two optional parts let a stage check a project before it runs: a</span>
-<span class="sd">``check(releases, directory)`` method that returns what is wrong with the</span>
-<span class="sd">transform's inputs for those release ids, as ``(check, release id or</span>
-<span class="sd">None, message)`` tuples, and ``reads_zsfc = True`` for a transform that</span>
-<span class="sd">reads ``terrain_height`` for a release above sea level.</span>
+<span class="sd">An optional ``check(releases, directory)`` method lets a stage check a</span>
+<span class="sd">project before it runs: it returns what is wrong with the transform's inputs</span>
+<span class="sd">for those release ids, as ``(check, release id or None, message)`` tuples.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
