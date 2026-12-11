@@ -741,6 +741,35 @@ def test_a_column_of_one_fewer_particle_than_slabs_keeps_one_slab_each():
 
 
 @pytest.mark.parametrize(
+    ("numpar", "emisshrs", "first"),
+    [(1000, 0.5, [50, 150, 250, 350]), (100, 2, [1700])],
+)
+def test_a_columns_release_height_is_the_slab_center_the_model_gave(
+    numpar, emisshrs, first
+):
+    """The model's slabs are used as they are, not put into one slab per particle again."""
+    column = ColumnRelease(
+        time="2023-07-15 18:00", longitude=-111.9, latitude=40.7, bottom=0, top=3400
+    )
+    particles = pd.DataFrame(
+        {
+            "particle": np.arange(1, numpar + 1),
+            "age": -60,
+            "lon": -111.9,
+            "lat": 40.7,
+            "zagl": 100.0,
+        }
+    )
+    config = HysplitConfig(n_hours=-24, numpar=numpar, emisshrs=emisshrs)
+
+    found = _add_release_heights(
+        particles, column, partial(HysplitModel().release_rows, config=config)
+    )
+
+    assert found["release_height"].head(len(first)).tolist() == first
+
+
+@pytest.mark.parametrize(
     ("longitudes", "latitudes", "heights", "expected"),
     [
         ([-111.85, -111.848], [40.77, 40.77], [1800.0, 2400.0], True),

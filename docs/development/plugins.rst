@@ -123,8 +123,9 @@ it.
    write one (:doc:`../reference/particles`).
 -  ``release_rows(particles, release, config)`` is for a model that writes no
    row at ``age = 0``: where each particle of a column or multipoint release
-   started, from the particles and the run's config. Without either, such a
-   release fails.
+   started, from the particles and the run's config. For a column release the
+   height is the center of the slab the particle stands for, and becomes its
+   ``release_height`` as it is. Without either, such a release fails.
 -  ``columns(config)`` names the particle columns a run with ``config``
    writes, by the particle table's names: the required ones by default.
    HYSPLIT's are its ``varsiwant``, FLEXPART's a fixed set. ``runtraj check``

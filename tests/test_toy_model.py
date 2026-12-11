@@ -230,8 +230,11 @@ def test_a_toy_column_releases_heights_are_inside_the_column():
     )
     particles = runtraj.run_trajectories(release, {}, model=TOY, n_hours=-1, seed=1)
 
-    # Four particles, so four slabs of 25 m: each height is a slab's center.
-    assert set(particles["release_height"]) <= {12.5, 37.5, 62.5, 87.5}
+    # The toy's release rows say where each particle started, and are used as they are.
+    heights = particles.drop_duplicates("particle")["release_height"]
+    assert heights.between(0, 100).all()
+    rows = ToyModel().release_rows(particles, release, ToyConfig(n_hours=-1))
+    assert heights.tolist() == rows["height"].tolist()
 
 
 def test_a_toy_multipoint_release_may_repeat_a_location():
