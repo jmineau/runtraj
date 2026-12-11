@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=632ca015"></script>
+    <script src="../_static/documentation_options.js?v=8ad137b1"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev49+gb5e3da15a" />
+  <meta name="docsearch:version" content="0.1.0a10.dev51+ga70398f75" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -1209,10 +1209,11 @@ the met’s grid fails the same way (<a class="reference internal" href="hysplit
 </section>
 <section id="crops">
 <h3>Crops<a class="headerlink" href="#crops" title="Link to this heading">#</a></h3>
-<p>Each crop gets a folder inside <code class="docutils literal notranslate"><span class="pre">subgrid_dir</span></code>, named by a hash of
-<code class="docutils literal notranslate"><span class="pre">subgrid_bounds</span></code> and <code class="docutils literal notranslate"><span class="pre">subgrid_levels</span></code>
+<p>Each crop gets a folder inside <code class="docutils literal notranslate"><span class="pre">subgrid_dir</span></code>, named by a hash of the met’s
+product, <code class="docutils literal notranslate"><span class="pre">subgrid_bounds</span></code> and <code class="docutils literal notranslate"><span class="pre">subgrid_levels</span></code>
 (<a class="reference internal" href="_api/runtraj.models.hysplit.Met.crop_dir.html#runtraj.models.hysplit.Met.crop_dir" title="runtraj.models.hysplit.Met.crop_dir"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Met.crop_dir</span></code></a>), so a new crop
-box starts a new folder and projects with the same box share one. Old
+box or another product starts a new folder and projects with the same
+product and box share one. Old
 folders are not deleted. The crops have a catalog of their own, so a crop
 serves a run by the hours its header holds, whatever it is named and
 whether or not the archive still has its source. A crop that holds fewer
@@ -1230,7 +1231,8 @@ first file in <code class="docutils literal notranslate"><span class="pre">direc
 project’s settings folders are first needed, to run or to read results. So
 <code class="docutils literal notranslate"><span class="pre">directory</span></code> must hold the files on the machine that opens the project
 (<a class="reference internal" href="_api/runtraj.models.hysplit.HysplitMetConfig.settings.html#runtraj.models.hysplit.HysplitMetConfig.settings" title="runtraj.models.hysplit.HysplitMetConfig.settings"><code class="xref py py-meth docutils literal notranslate"><span class="pre">HysplitMetConfig.settings</span></code></a>).
-A met’s <code class="docutils literal notranslate"><span class="pre">label</span></code> is recorded beside them when it is set, and not at all
+A download’s options, such as <code class="docutils literal notranslate"><span class="pre">wrf27km</span></code>’s <code class="docutils literal notranslate"><span class="pre">kind</span></code> or <code class="docutils literal notranslate"><span class="pre">nams</span></code>’s <code class="docutils literal notranslate"><span class="pre">domain</span></code>,
+are recorded when set. A met’s <code class="docutils literal notranslate"><span class="pre">label</span></code> is recorded beside them when it is set, and not at all
 when it is not (<a class="reference internal" href="_api/runtraj.variant.Variant.met_settings.html#runtraj.variant.Variant.met_settings" title="runtraj.variant.Variant.met_settings"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Variant.met_settings</span></code></a>).
 <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">check</span></code> lists two mets of one transport model that record the
 same settings, as <code class="docutils literal notranslate"><span class="pre">met_label</span></code>, and a run refuses them: give each a label.</p>

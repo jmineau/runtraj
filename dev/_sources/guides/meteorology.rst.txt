@@ -211,6 +211,10 @@ Some archives take an option of their own, written beside the others.
        domain: ak
        directory: /data/met/nams-ak
 
+An option is part of what a run records of its met, so a met with another
+option makes new results. Give each option its own ``directory``: the
+files of ``wrf27km``'s two kinds have the same names.
+
 Files come from NOAA's archive on Amazon S3. If that is slow or blocked
 where you are, set ``download_from`` to ``ftp`` or ``http``.
 

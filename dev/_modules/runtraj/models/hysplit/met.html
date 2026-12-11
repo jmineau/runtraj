@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=632ca015"></script>
+    <script src="../../../../_static/documentation_options.js?v=8ad137b1"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev49+gb5e3da15a" />
+  <meta name="docsearch:version" content="0.1.0a10.dev51+ga70398f75" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -602,12 +602,14 @@
 <a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.HysplitMetConfig.settings.html#runtraj.models.hysplit.HysplitMetConfig.settings">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">settings</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Return what a run records of this met: its weather product and its crop.</span>
+<span class="sd">        Return what a run records of this met: its weather product, its crop and its download options.</span>
 
 <span class="sd">        The product is the source id the files' headers carry, such as</span>
 <span class="sd">        ``HRRR`` or ``NAM``: the archive's for ``download``, otherwise read</span>
 <span class="sd">        from the first ARL file under ``directory``. The crop is</span>
-<span class="sd">        :meth:`crop`. Nothing about where the files are kept or how they</span>
+<span class="sd">        :meth:`crop`. ``download_options`` (``kind`` of ``wrf27km``, ``domain``</span>
+<span class="sd">        of ``nams``) pick other data from the same archive, so they are</span>
+<span class="sd">        recorded when set. Nothing about where the files are kept or how they</span>
 <span class="sd">        are named is recorded.</span>
 
 <span class="sd">        Raises</span>
@@ -615,7 +617,10 @@
 <span class="sd">        FileNotFoundError</span>
 <span class="sd">            If ``directory`` holds no ARL file to read the product from.</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="p">{</span><span class="s2">"source"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">source</span><span class="p">(),</span> <span class="s2">"crop"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">crop</span><span class="p">()}</span></div>
+        <span class="n">record</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"source"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">source</span><span class="p">(),</span> <span class="s2">"crop"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">crop</span><span class="p">()}</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">download_options</span><span class="p">:</span>
+            <span class="n">record</span><span class="p">[</span><span class="s2">"options"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">download_options</span>
+        <span class="k">return</span> <span class="n">record</span></div>
 
 
 <div class="viewcode-block" id="HysplitMetConfig.source">
@@ -797,13 +802,16 @@
 <span class="sd">        Directory holding this met's cropped files.</span>
 
 <span class="sd">        It is a folder inside ``subgrid_dir`` named by a short hash of the</span>
-<span class="sd">        crop box (``subgrid_bounds``) and ``subgrid_levels``. Changing</span>
-<span class="sd">        either gives a new folder, so old crops are never reused for a</span>
-<span class="sd">        different crop.</span>
+<span class="sd">        met's product (:meth:`~HysplitMetConfig.source`), the crop box</span>
+<span class="sd">        (``subgrid_bounds``) and ``subgrid_levels``. Changing any of them</span>
+<span class="sd">        gives a new folder, so old crops are never reused for a different</span>
+<span class="sd">        crop, and two products with one box do not share one.</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">subgrid_dir</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"subgrid_dir is required to crop local files."</span><span class="p">)</span>
-        <span class="n">key</span> <span class="o">=</span> <span class="n">settings_hash</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">crop</span><span class="p">()</span> <span class="ow">or</span> <span class="p">{})[:</span><span class="mi">12</span><span class="p">]</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="n">settings_hash</span><span class="p">(</span>
+            <span class="p">{</span><span class="s2">"source"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">source</span><span class="p">(),</span> <span class="o">**</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">crop</span><span class="p">()</span> <span class="ow">or</span> <span class="p">{})}</span>
+        <span class="p">)[:</span><span class="mi">12</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">absolute</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">subgrid_dir</span><span class="p">)</span> <span class="o">/</span> <span class="n">key</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_level_indices</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>

@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=632ca015"></script>
+    <script src="../../_static/documentation_options.js?v=8ad137b1"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev49+gb5e3da15a" />
+  <meta name="docsearch:version" content="0.1.0a10.dev51+ga70398f75" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1112,11 +1112,13 @@
 <dl class="py method">
 <dt class="sig sig-object py" id="runtraj.models.hysplit.HysplitMetConfig.settings">
 <span class="sig-prename descclassname"><span class="pre">HysplitMetConfig.</span></span><span class="sig-name descname"><span class="pre">settings</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/runtraj/models/hysplit/met.html#HysplitMetConfig.settings"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#runtraj.models.hysplit.HysplitMetConfig.settings" title="Link to this definition">#</a></dt>
-<dd><p>Return what a run records of this met: its weather product and its crop.</p>
+<dd><p>Return what a run records of this met: its weather product, its crop and its download options.</p>
 <p>The product is the source id the files’ headers carry, such as
 <code class="docutils literal notranslate"><span class="pre">HRRR</span></code> or <code class="docutils literal notranslate"><span class="pre">NAM</span></code>: the archive’s for <code class="docutils literal notranslate"><span class="pre">download</span></code>, otherwise read
 from the first ARL file under <code class="docutils literal notranslate"><span class="pre">directory</span></code>. The crop is
-<a class="reference internal" href="runtraj.models.hysplit.HysplitMetConfig.crop.html#runtraj.models.hysplit.HysplitMetConfig.crop" title="runtraj.models.hysplit.HysplitMetConfig.crop"><code class="xref py py-meth docutils literal notranslate"><span class="pre">crop()</span></code></a>. Nothing about where the files are kept or how they
+<a class="reference internal" href="runtraj.models.hysplit.HysplitMetConfig.crop.html#runtraj.models.hysplit.HysplitMetConfig.crop" title="runtraj.models.hysplit.HysplitMetConfig.crop"><code class="xref py py-meth docutils literal notranslate"><span class="pre">crop()</span></code></a>. <code class="docutils literal notranslate"><span class="pre">download_options</span></code> (<code class="docutils literal notranslate"><span class="pre">kind</span></code> of <code class="docutils literal notranslate"><span class="pre">wrf27km</span></code>, <code class="docutils literal notranslate"><span class="pre">domain</span></code>
+of <code class="docutils literal notranslate"><span class="pre">nams</span></code>) pick other data from the same archive, so they are
+recorded when set. Nothing about where the files are kept or how they
 are named is recorded.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Raises<span class="colon">:</span></dt>

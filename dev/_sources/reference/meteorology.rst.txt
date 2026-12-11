@@ -110,10 +110,11 @@ the met's grid fails the same way (:doc:`hysplit`, "Failure reasons").
 Crops
 ~~~~~
 
-Each crop gets a folder inside ``subgrid_dir``, named by a hash of
-``subgrid_bounds`` and ``subgrid_levels``
+Each crop gets a folder inside ``subgrid_dir``, named by a hash of the met's
+product, ``subgrid_bounds`` and ``subgrid_levels``
 (:attr:`Met.crop_dir <runtraj.models.hysplit.Met.crop_dir>`), so a new crop
-box starts a new folder and projects with the same box share one. Old
+box or another product starts a new folder and projects with the same
+product and box share one. Old
 folders are not deleted. The crops have a catalog of their own, so a crop
 serves a run by the hours its header holds, whatever it is named and
 whether or not the archive still has its source. A crop that holds fewer
@@ -132,7 +133,8 @@ first file in ``directory`` (a download's comes from its archive) when the
 project's settings folders are first needed, to run or to read results. So
 ``directory`` must hold the files on the machine that opens the project
 (:meth:`HysplitMetConfig.settings <runtraj.models.hysplit.HysplitMetConfig.settings>`).
-A met's ``label`` is recorded beside them when it is set, and not at all
+A download's options, such as ``wrf27km``'s ``kind`` or ``nams``'s ``domain``,
+are recorded when set. A met's ``label`` is recorded beside them when it is set, and not at all
 when it is not (:attr:`Variant.met_settings <runtraj.variant.Variant.met_settings>`).
 ``runtraj check`` lists two mets of one transport model that record the
 same settings, as ``met_label``, and a run refuses them: give each a label.

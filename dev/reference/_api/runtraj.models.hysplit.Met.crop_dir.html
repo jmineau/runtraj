@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=632ca015"></script>
+    <script src="../../_static/documentation_options.js?v=8ad137b1"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev49+gb5e3da15a" />
+  <meta name="docsearch:version" content="0.1.0a10.dev51+ga70398f75" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1114,9 +1114,10 @@
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">Met.</span></span><span class="sig-name descname"><span class="pre">crop_dir</span></span><a class="headerlink" href="#runtraj.models.hysplit.Met.crop_dir" title="Link to this definition">#</a></dt>
 <dd><p>Directory holding this met’s cropped files.</p>
 <p>It is a folder inside <code class="docutils literal notranslate"><span class="pre">subgrid_dir</span></code> named by a short hash of the
-crop box (<code class="docutils literal notranslate"><span class="pre">subgrid_bounds</span></code>) and <code class="docutils literal notranslate"><span class="pre">subgrid_levels</span></code>. Changing
-either gives a new folder, so old crops are never reused for a
-different crop.</p>
+met’s product (<a class="reference internal" href="runtraj.models.hysplit.HysplitMetConfig.source.html#runtraj.models.hysplit.HysplitMetConfig.source" title="runtraj.models.hysplit.HysplitMetConfig.source"><code class="xref py py-meth docutils literal notranslate"><span class="pre">source()</span></code></a>), the crop box
+(<code class="docutils literal notranslate"><span class="pre">subgrid_bounds</span></code>) and <code class="docutils literal notranslate"><span class="pre">subgrid_levels</span></code>. Changing any of them
+gives a new folder, so old crops are never reused for a different
+crop, and two products with one box do not share one.</p>
 </dd></dl>
 
 </section>
