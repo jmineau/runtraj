@@ -1090,6 +1090,16 @@ def test_a_selection_is_a_mask_over_simulations(selecting):
         assert list(table["variant"]) == ["hrrr", "long"]
 
 
+def test_a_series_mask_is_read_by_its_index_not_its_position(selecting):
+    sims = selecting.simulations.sort_values("time", ascending=False)
+    mask = sims["release"] == _release(13).id
+
+    status = selecting.status(mask)
+
+    assert set(status["release"]) == {_release(13).id}
+    assert list(status["variant"]) == ["hrrr", "long"]
+
+
 @pytest.mark.parametrize("dtype", ["boolean", "bool[pyarrow]"])
 def test_a_mask_with_missing_values_selects_nothing_there(selecting, dtype):
     sims = selecting.simulations
