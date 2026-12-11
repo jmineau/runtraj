@@ -38,7 +38,7 @@ Extras add optional features. List them in the brackets, for example
    * - ``concentration``
      - Running in the concentration mode (:doc:`../guides/concentration`), whose result is a NetCDF file.
    * - ``flexpart``
-     - Reading GRIB meteorology, to run FLEXPART (:doc:`../guides/flexpart`).
+     - Reading GRIB meteorology and NetCDF-4 particles, to run FLEXPART (:doc:`../guides/flexpart`).
    * - ``complete``
      - Everything above.
 
@@ -105,8 +105,9 @@ runtraj runs ``src/FLEXPART`` (``make eta=no``), or ``src/FLEXPART_ETA``
 (``make eta=yes``) with ``eta: true``, and reads the land-use, surface and
 species files from the checkout's ``options/`` folder. Install the
 ``flexpart`` extra too (``pip install "runtraj[flexpart]"``): it adds
-eccodes, which reads the valid time of each GRIB file, and cfgrib, which
-opens them for :func:`runtraj.sampling.sample_met`.
+eccodes, which reads the valid time of each GRIB file, cfgrib, which
+opens them for :func:`runtraj.sampling.sample_met`, and netcdf4, which reads
+the particle files FLEXPART writes.
 
 The SHA-256 of the executable is part of each run's settings, so a rebuilt
 FLEXPART gets a new settings folder. The checkout's version is recorded
