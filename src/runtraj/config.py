@@ -68,6 +68,10 @@ def transport_config(model: str, fields: dict[str, Any], where: str) -> Any:
     """
     Return *fields* validated by the config class of the transport model called *model*.
 
+    This is how ``config.yaml`` is read. Validation gets the context
+    ``{"config_yaml": True}``, so a config class can refuse a value a user
+    must not write and still read a stored run record that holds it.
+
     Raises
     ------
     ValueError
@@ -75,7 +79,7 @@ def transport_config(model: str, fields: dict[str, Any], where: str) -> Any:
     """
     config_class = get_model(model).config_class
     try:
-        return config_class.model_validate(fields)
+        return config_class.model_validate(fields, context={"config_yaml": True})
     except ValidationError as error:
         raise ValueError(f"{where}: {error}") from None
 
