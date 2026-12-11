@@ -3967,6 +3967,7 @@ flexpart = [
     { name = "cfgrib" },
     { name = "eccodes" },
     { name = "eccodeslib", marker = "sys_platform != 'win32'" },
+    { name = "netcdf4" },
 ]
 geometry = [
     { name = "shapely" },
@@ -4028,6 +4029,7 @@ requires-dist = [
     { name = "fsspec", specifier = ">=2024.12.0" },
     { name = "matplotlib", marker = "extra == 'visualization'", specifier = ">=3.8" },
     { name = "netcdf4", marker = "extra == 'concentration'", specifier = ">=1.6.5" },
+    { name = "netcdf4", marker = "extra == 'flexpart'", specifier = ">=1.6.5" },
     { name = "numpy", specifier = ">=1.26" },
     { name = "pandas", specifier = ">=2.1" },
     { name = "pyarrow", specifier = ">=14.0" },

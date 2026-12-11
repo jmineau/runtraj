@@ -58,6 +58,7 @@ flexpart = [
     "eccodes>=2.39",
     # eccodes' pure-Python wheel does not name its C library, so uv leaves it out.
     "eccodeslib>=2.39; platform_system != 'Windows'",
+    "netcdf4>=1.6.5",  # FLEXPART 11 writes its particles as NetCDF-4, which xarray opens only with it
 ]
 complete = [
     "runtraj[visualization]",
@@ -78,7 +79,7 @@ dev = [
     "eccodeslib>=2.39; platform_system != 'Windows'",
     "cartopy>=0.26",
     "cf-xarray>=0.10",  # the CF trajectory export is read back with it
-    "netcdf4>=1.6.5",  # the concentration extra; the CF export's tests write a file with it
+    "netcdf4>=1.6.5",  # the concentration and flexpart extras; the CF export's tests write a file with it
     "docstr-coverage>=2.3",
     "git-cliff>=2.10",  # `just changelog`
     "import-linter>=2.0",  # `just imports`
