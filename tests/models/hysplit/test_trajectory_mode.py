@@ -145,9 +145,8 @@ def test_an_output_interval_hysplit_would_lower_is_refused(tout, lowered):
 def test_what_runtraj_fixes_cannot_be_set(setting, match):
     with pytest.raises(ValidationError, match=match):
         _trajectory(**setting)
-    # Its fixed value, or the setting in another mode, is fine.
+    # Its fixed value is fine.
     assert _trajectory(kagl=1).kagl == 1
-    assert HysplitConfig(n_hours=6, **setting)
 
 
 def test_realizations_are_refused_since_nothing_is_random():

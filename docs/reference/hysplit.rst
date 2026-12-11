@@ -396,6 +396,7 @@ warning after.
    runtraj.models.hysplit.config.TRAJECTORY_FIXED
    runtraj.models.hysplit.config.FIXED_TRAJECTORY_SETUP
    runtraj.models.hysplit.config.TRAJECTORY_DIAGNOSTICS
+   runtraj.models.hysplit.config.UNREAD_SETTINGS
 
 Reading the input files
 -----------------------

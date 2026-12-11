@@ -235,6 +235,26 @@ TRAJECTORY_FIXED = {
     "nver": (0, "runtraj does not read the file of a run that splits trajectories"),
 }
 
+#: Settings no program reads in some modes, with those modes and why. A config
+#: that sets one to anything but its default there is refused: it would write
+#: and record a value that changes nothing, so the same run would get a new
+#: settings folder. (``kagl``, ``nstr`` and ``nver`` are refused by
+#: :data:`~runtraj.models.hysplit.config.TRAJECTORY_FIXED` in the trajectory mode.)
+UNREAD_SETTINGS: dict[str, tuple[tuple[str, ...], str]] = {
+    "kagl": (("particle", "concentration"), "only HYSPLIT's trajectory model reads it"),
+    "nstr": (("particle", "concentration"), "only HYSPLIT's trajectory model reads it"),
+    "nver": (("particle", "concentration"), "only HYSPLIT's trajectory model reads it"),
+    "mhrs": (
+        ("particle", "concentration", "trajectory"),
+        "only HYSPLIT's trajectory model reads it, and runtraj does not write it there",
+    ),
+    "p10f": (
+        ("particle", "concentration", "trajectory"),
+        "only HYSPLIT's dust emission module reads it, and runtraj does not run that",
+    ),
+    "delt": (("particle",), "with ICHEM=8 HYSPLIT always steps 1 minute"),
+}
+
 #: ``SETUP.CFG`` entries written in every run of the trajectory mode:
 #: heights above ground (``KAGL=1``), as ``zagl`` is in the particle table.
 FIXED_TRAJECTORY_SETUP: dict[str, Any] = {"kagl": TRAJECTORY_FIXED["kagl"][0]}
@@ -267,7 +287,8 @@ class HysplitConfig(TransportConfig):
     ``splitf`` and the ``fr`` group) when ``initd`` releases puffs, and
     ``khinp`` and ``pinpf`` when ``ninit`` reads particles from a file. A few
     are read only for HYSPLIT's concentration grid or deposition, which
-    runtraj does not read, and ``delt`` is overridden in this mode.
+    runtraj does not read. ``delt`` has no effect in this mode, and is
+    refused unless 0.
 
     The defaults are HYSPLIT's own for a dispersion run in this mode
     (``ICHEM=8``). HYSPLIT decides ``capemin``, ``cpack``, ``kblt``,
@@ -436,7 +457,7 @@ class HysplitConfig(TransportConfig):
         description=(
             "Integration time step, in minutes. 0 lets HYSPLIT choose; a "
             "negative value sets the minimum step. With ``ICHEM=8`` HYSPLIT "
-            "always steps 1 minute, so this setting has no effect."
+            "always steps 1 minute, so ``mode: particle`` refuses another value."
         ),
     )
     dxf: float = Field(
@@ -532,7 +553,8 @@ class HysplitConfig(TransportConfig):
         0,
         description=(
             "Trajectory heights above ground (1) or above sea level (0). "
-            "Read only by HYSPLIT's trajectory model, not by ``hycs_std``. "
+            "Read only by HYSPLIT's trajectory model, not by ``hycs_std``, so "
+            "the other modes refuse another value than 0. "
             "In ``mode: trajectory`` runtraj always writes 1, and refuses "
             "another value."
         ),
@@ -679,7 +701,9 @@ class HysplitConfig(TransportConfig):
         0,
         description=(
             "Trajectory restart duration limit, in hours. "
-            "Read only by HYSPLIT's trajectory model, not by ``hycs_std``."
+            "Read only by HYSPLIT's trajectory model, not by ``hycs_std``, "
+            "and runtraj does not write it there, so every mode refuses "
+            "another value than 0."
         ),
     )
     nbptyp: int = Field(
@@ -709,7 +733,8 @@ class HysplitConfig(TransportConfig):
         0,
         description=(
             "Trajectory restart interval, in hours. "
-            "Read only by HYSPLIT's trajectory model, not by ``hycs_std``. "
+            "Read only by HYSPLIT's trajectory model, not by ``hycs_std``, so "
+            "the other modes refuse another value than 0. "
             "Refused in ``mode: trajectory``, where each release starts its "
             "own trajectories."
         ),
@@ -722,7 +747,8 @@ class HysplitConfig(TransportConfig):
         0,
         description=(
             "Trajectory vertical split number. "
-            "Read only by HYSPLIT's trajectory model, not by ``hycs_std``. "
+            "Read only by HYSPLIT's trajectory model, not by ``hycs_std``, so "
+            "the other modes refuse another value than 0. "
             "Refused in ``mode: trajectory``."
         ),
     )
@@ -742,7 +768,8 @@ class HysplitConfig(TransportConfig):
         1.0,
         description=(
             "Dust threshold velocity sensitivity factor, read only by "
-            "HYSPLIT's dust emission module."
+            "HYSPLIT's dust emission module, which runtraj does not run, so "
+            "every mode refuses another value than 1."
         ),
     )
     pinbc: str = Field(
@@ -1052,7 +1079,16 @@ class HysplitConfig(TransportConfig):
 
     @model_validator(mode="after")
     def _validate_mode(self) -> Self:
-        """Refuse the settings of another mode, a concentration run without a pollutant or a grid, and a trajectory run HYSPLIT would change."""
+        """Refuse the settings of another mode or that no program reads in this one, a concentration run without a pollutant or a grid, and a trajectory run HYSPLIT would change."""
+        for name, (modes, why) in UNREAD_SETTINGS.items():
+            if (
+                self.mode in modes
+                and getattr(self, name) != type(self).model_fields[name].default
+            ):
+                raise ValueError(
+                    f"{name}={getattr(self, name)} is not read in mode: "
+                    f"{self.mode}: {why}. Leave {name} out."
+                )
         if self.mode != "trajectory":
             # tout is not in TRAJECTORY_ONLY_SETTINGS: other modes record it (0), so it
             # stays in their settings folder; it is refused only when set.

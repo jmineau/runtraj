@@ -226,3 +226,40 @@ def test_a_negative_mixed_layer_error_setting_is_refused(field):
 def test_a_negative_ziscale_is_kept_as_hysplits_switch_to_the_met_pbl_height():
     """HYSPLIT reads a negative factor as: use the met files' own PBL height."""
     assert HysplitConfig(n_hours=-24, ziscale=-1.0).ziscale == -1.0
+
+
+@pytest.mark.parametrize(
+    ("mode", "setting"),
+    [
+        ("particle", {"kagl": 1}),
+        ("particle", {"nstr": 6}),
+        ("particle", {"nver": 2}),
+        ("particle", {"mhrs": 24}),
+        ("particle", {"p10f": 2.0}),
+        ("particle", {"delt": 5.0}),
+        ("concentration", {"kagl": 1}),
+        ("concentration", {"mhrs": 24}),
+        ("concentration", {"p10f": 2.0}),
+        ("trajectory", {"mhrs": 24}),
+        ("trajectory", {"p10f": 2.0}),
+    ],
+)
+def test_a_setting_no_program_reads_in_the_mode_is_refused(mode, setting):
+    extra = (
+        {"pollutants": [{"name": "TRCA"}], "grids": [{"name": "g"}]}
+        if mode == "concentration"
+        else {}
+    )
+    (name,) = setting
+    with pytest.raises(
+        ValidationError, match=rf"{name}=.* is not read in mode: {mode}"
+    ):
+        HysplitConfig(n_hours=6, mode=mode, **setting, **extra)
+
+
+def test_a_setting_a_mode_reads_or_its_default_is_not_refused():
+    # delt is read in the concentration and trajectory modes; a default is never refused.
+    grids = {"pollutants": [{"name": "TRCA"}], "grids": [{"name": "g"}]}
+    assert HysplitConfig(n_hours=6, mode="concentration", delt=5.0, **grids)
+    assert HysplitConfig(n_hours=6, mode="trajectory", delt=5.0)
+    assert HysplitConfig(n_hours=6, delt=0.0, kagl=0, mhrs=0, p10f=1.0)

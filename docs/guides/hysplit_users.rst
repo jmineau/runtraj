@@ -143,7 +143,9 @@ file (``capemin``, ``cpack``, ``kblt``, ``kmixd``, ``krand``,
 ``vscales``) is left out unless you give it, so HYSPLIT chooses. Some act
 only with another: the puff settings when ``initd`` releases puffs, and
 ``pinpf`` when ``ninit`` reads particles from a file. ``delt`` has no
-effect, since HYSPLIT steps 1 minute with ``ICHEM=8``. runtraj writes the
+effect, since HYSPLIT steps 1 minute with ``ICHEM=8``, so a value other than
+0 is refused. ``kagl``, ``nstr``, ``nver``, ``mhrs`` and ``p10f`` are refused
+too unless at their defaults: no program reads them in this mode. runtraj writes the
 rest itself:
 
 .. list-table::
