@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=b014e292"></script>
+    <script src="../../_static/documentation_options.js?v=256958c1"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev61+g17ed9ff0d" />
+  <meta name="docsearch:version" content="0.1.0a10.dev64+g8caf34ba3" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -479,7 +479,7 @@
 
 
 <div class="viewcode-block" id="Simulation">
-<a class="viewcode-back" href="../../reference/_api/runtraj.Simulation.html#runtraj.Simulation">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.Simulation.html#runtraj.Simulation">[docs]</a>
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Simulation</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
@@ -567,7 +567,7 @@
     <span class="c1"># -- where the results are ---------------------------------------------</span>
 
 <div class="viewcode-block" id="Simulation.path">
-<a class="viewcode-back" href="../../reference/_api/runtraj.Simulation.path.html#runtraj.Simulation.path">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.Simulation.path.html#runtraj.Simulation.path">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">path</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span> <span class="o">|</span> <span class="n">UPath</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the path of this simulation's file of *kind* in the output directory.</span>
@@ -588,7 +588,7 @@
 
 
 <div class="viewcode-block" id="Simulation.has">
-<a class="viewcode-back" href="../../reference/_api/runtraj.Simulation.has.html#runtraj.Simulation.has">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.Simulation.has.html#runtraj.Simulation.has">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">has</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return whether this simulation's file of *kind* exists.</span>
@@ -714,7 +714,7 @@
         <span class="k">return</span> <span class="n">log_path</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
 
 <div class="viewcode-block" id="Simulation.particles">
-<a class="viewcode-back" href="../../reference/_api/runtraj.Simulation.particles.html#runtraj.Simulation.particles">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.Simulation.particles.html#runtraj.Simulation.particles">[docs]</a>
     <span class="nd">@cached_property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">particles</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -738,7 +738,7 @@
 
 
 <div class="viewcode-block" id="Simulation.result">
-<a class="viewcode-back" href="../../reference/_api/runtraj.Simulation.result.html#runtraj.Simulation.result">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.Simulation.result.html#runtraj.Simulation.result">[docs]</a>
     <span class="nd">@cached_property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">result</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -772,7 +772,7 @@
         <span class="k">return</span> <span class="n">result_type</span><span class="p">(</span><span class="n">kind</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
 
 <div class="viewcode-block" id="Simulation.concentration">
-<a class="viewcode-back" href="../../reference/_api/runtraj.Simulation.concentration.html#runtraj.Simulation.concentration">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.Simulation.concentration.html#runtraj.Simulation.concentration">[docs]</a>
     <span class="nd">@cached_property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">concentration</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataTree</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -797,7 +797,7 @@
 
 
 <div class="viewcode-block" id="Simulation.trajectories">
-<a class="viewcode-back" href="../../reference/_api/runtraj.Simulation.trajectories.html#runtraj.Simulation.trajectories">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.Simulation.trajectories.html#runtraj.Simulation.trajectories">[docs]</a>
     <span class="nd">@cached_property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">trajectories</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>

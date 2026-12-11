@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=b014e292"></script>
+    <script src="../../../_static/documentation_options.js?v=256958c1"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev61+g17ed9ff0d" />
+  <meta name="docsearch:version" content="0.1.0a10.dev64+g8caf34ba3" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -499,7 +499,7 @@
 
 
 <div class="viewcode-block" id="job_script">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.pbs.job_script.html#runtraj.execution.pbs.job_script">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.pbs.job_script.html#runtraj.execution.pbs.job_script">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">job_script</span><span class="p">(</span>
     <span class="n">project</span><span class="p">:</span> <span class="n">Project</span><span class="p">,</span>
     <span class="n">execution</span><span class="p">:</span> <span class="n">ExecutionConfig</span><span class="p">,</span>
@@ -599,7 +599,7 @@
 
 
 <div class="viewcode-block" id="max_array_size">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.pbs.max_array_size.html#runtraj.execution.pbs.max_array_size">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.pbs.max_array_size.html#runtraj.execution.pbs.max_array_size">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">max_array_size</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return the most subjobs a job array may have: the server's ``max_array_size``, from ``qstat -Bf``.</span>
@@ -619,7 +619,7 @@
 
 
 <div class="viewcode-block" id="submit_array">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.pbs.submit_array.html#runtraj.execution.pbs.submit_array">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.pbs.submit_array.html#runtraj.execution.pbs.submit_array">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">submit_array</span><span class="p">(</span>
     <span class="n">project</span><span class="p">:</span> <span class="n">Project</span><span class="p">,</span>
     <span class="n">pending</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
@@ -680,7 +680,7 @@
 
 
 <div class="viewcode-block" id="wait">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.pbs.wait.html#runtraj.execution.pbs.wait">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.pbs.wait.html#runtraj.execution.pbs.wait">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">wait</span><span class="p">(</span><span class="n">job_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">poll</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">30.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Wait until a PBS job array has finished, polling ``qstat`` every *poll* seconds.</span>
@@ -703,7 +703,7 @@
 
 
 <div class="viewcode-block" id="PbsBackend">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.pbs.PbsBackend.html#runtraj.execution.pbs.PbsBackend">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.pbs.PbsBackend.html#runtraj.execution.pbs.PbsBackend">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">PbsBackend</span><span class="p">(</span><span class="n">Backend</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    The ``pbs`` backend: the releases as the subjobs of one PBS job array (:func:`~runtraj.execution.pbs.submit_array`).</span>
@@ -718,7 +718,7 @@
     <span class="n">waits</span> <span class="o">=</span> <span class="kc">True</span>
 
 <div class="viewcode-block" id="PbsBackend.submit">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.pbs.PbsBackend.submit.html#runtraj.execution.pbs.PbsBackend.submit">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.pbs.PbsBackend.submit.html#runtraj.execution.pbs.PbsBackend.submit">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">submit</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">project</span><span class="p">:</span> <span class="n">Project</span><span class="p">,</span>
@@ -733,7 +733,7 @@
 
 
 <div class="viewcode-block" id="PbsBackend.run">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.pbs.PbsBackend.run.html#runtraj.execution.pbs.PbsBackend.run">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.pbs.PbsBackend.run.html#runtraj.execution.pbs.PbsBackend.run">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">project</span><span class="p">:</span> <span class="n">Project</span><span class="p">,</span>
@@ -750,7 +750,7 @@
 
 
 <div class="viewcode-block" id="PbsBackend.describe">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.pbs.PbsBackend.describe.html#runtraj.execution.pbs.PbsBackend.describe">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.pbs.PbsBackend.describe.html#runtraj.execution.pbs.PbsBackend.describe">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">waits</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Return the line ``runtraj run`` or ``runtraj submit`` prints before it submits."""</span>
         <span class="k">if</span> <span class="n">waits</span><span class="p">:</span>

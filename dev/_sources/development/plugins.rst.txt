@@ -38,7 +38,7 @@ re-exports them. This one leaves every particle where it was released:
        met_config_class = StillMet
        needs_workdir = False  # it writes no files
 
-       def run(self, release, config, met, window, workdir=None, timeout=None):
+       def run(self, release, config, met, workdir=None, timeout=None):
            hours = np.arange(abs(config.n_hours) + 1) * np.sign(config.n_hours)
            particles = pd.DataFrame(
                {
@@ -108,11 +108,11 @@ particles. runtraj calls each member directly, so a misspelled one
 (``release_row`` for ``release_rows``) is never called; ``check_model`` reports
 it.
 
--  ``run(release, config, met, window, workdir=None, timeout=None)``
+-  ``run(release, config, met, workdir=None, timeout=None)``
    runs one release. ``met`` is the met config, with a field named
-   ``directory`` or ``subgrid_dir`` made absolute from the project directory,
-   and ``window`` the ``(start, end)`` the run covers; the model finds its own
-   met from them. It returns a ``ModelRun``: the result, the log as text, and
+   ``directory`` or ``subgrid_dir`` made absolute from the project directory;
+   the model finds its own met for the time the run covers
+   (``runtraj.models.run_window``, ``met_window``). It returns a ``ModelRun``: the result, the log as text, and
    the met files it read. A failed run raises ``SimulationError`` with its
    log. runtraj adds the release heights itself
    (``runtraj.models.run_model``).

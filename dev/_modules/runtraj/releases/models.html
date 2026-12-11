@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=b014e292"></script>
+    <script src="../../../_static/documentation_options.js?v=256958c1"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev61+g17ed9ff0d" />
+  <meta name="docsearch:version" content="0.1.0a10.dev64+g8caf34ba3" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -596,7 +596,7 @@
 
 
 <div class="viewcode-block" id="parse_release_id">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.releases.parse_release_id.html#runtraj.parse_release_id">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.releases.parse_release_id.html#runtraj.parse_release_id">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">parse_release_id</span><span class="p">(</span><span class="n">release_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Split a release id into its release time and location id.</span>
@@ -736,7 +736,7 @@
 
 
 <div class="viewcode-block" id="Release">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.Release.html#runtraj.Release">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.Release.html#runtraj.Release">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Release</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Base class of the release types.</span>
@@ -803,7 +803,7 @@
         <span class="p">)</span>
 
 <div class="viewcode-block" id="Release.coords">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.Release.coords.html#runtraj.Release.coords">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.Release.coords.html#runtraj.Release.coords">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">coords</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]:</span>
 <span class="w">        </span><span class="sd">"""Return ``(lon, lat, alt)`` of each release point, the order ``from_points`` takes."""</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span></div>
@@ -833,7 +833,7 @@
         <span class="k">raise</span> <span class="ne">NotImplementedError</span>
 
 <div class="viewcode-block" id="Release.geometry">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.Release.geometry.html#runtraj.Release.geometry">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.Release.geometry.html#runtraj.Release.geometry">[docs]</a>
     <span class="nd">@cached_property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">geometry</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Geometry</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Shapely geometry of the release points."""</span>
@@ -847,7 +847,7 @@
         <span class="k">return</span> <span class="p">[</span><span class="n">shapely</span><span class="o">.</span><span class="n">Point</span><span class="p">(</span><span class="n">lon</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">alt</span><span class="p">)</span> <span class="k">for</span> <span class="n">lon</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">alt</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">()]</span>
 
 <div class="viewcode-block" id="Release.plot">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.Release.plot.html#runtraj.Release.plot">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.Release.plot.html#runtraj.Release.plot">[docs]</a>
     <span class="nd">@cached_property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">plot</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ReleasePlotAccessor</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Plotting methods, such as ``release.plot.map()``."""</span>
@@ -859,21 +859,21 @@
     <span class="c1"># -- dicts -------------------------------------------------------------</span>
 
 <div class="viewcode-block" id="Release.to_dict">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.Release.to_dict.html#runtraj.Release.to_dict">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.Release.to_dict.html#runtraj.Release.to_dict">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">to_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Return this release as a plain dict that :meth:`~runtraj.Release.from_dict` reads back."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">model_dump</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"json"</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Release.to_json">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.Release.to_json.html#runtraj.Release.to_json">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.Release.to_json.html#runtraj.Release.to_json">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">to_json</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Return this release as JSON, as result files record it; :meth:`~runtraj.Release.from_json` reads it back."""</span>
         <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span></div>
 
 
 <div class="viewcode-block" id="Release.from_json">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.Release.from_json.html#runtraj.Release.from_json">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.Release.from_json.html#runtraj.Release.from_json">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">from_json</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Release</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Build a release from the JSON :meth:`~runtraj.Release.to_json` wrote."""</span>
@@ -881,7 +881,7 @@
 
 
 <div class="viewcode-block" id="Release.from_dict">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.Release.from_dict.html#runtraj.Release.from_dict">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.Release.from_dict.html#runtraj.Release.from_dict">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">from_dict</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">d</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Release</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -899,7 +899,7 @@
 
 
 <div class="viewcode-block" id="Release.from_points">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.Release.from_points.html#runtraj.Release.from_points">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.Release.from_points.html#runtraj.Release.from_points">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">from_points</span><span class="p">(</span>
         <span class="bp">cls</span><span class="p">,</span>
@@ -970,7 +970,7 @@
 
 
 <div class="viewcode-block" id="PointRelease">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.PointRelease.html#runtraj.PointRelease">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.PointRelease.html#runtraj.PointRelease">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">PointRelease</span><span class="p">(</span><span class="n">Release</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Release that releases particles from one point.</span>
@@ -1009,7 +1009,7 @@
         <span class="p">)</span>
 
 <div class="viewcode-block" id="PointRelease.coords">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.PointRelease.coords.html#runtraj.PointRelease.coords">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.PointRelease.coords.html#runtraj.PointRelease.coords">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">coords</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]:</span>
 <span class="w">        </span><span class="sd">"""Return ``(lon, lat, alt)`` of the release point."""</span>
         <span class="k">return</span> <span class="p">[(</span><span class="bp">self</span><span class="o">.</span><span class="n">longitude</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">latitude</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">height</span><span class="p">)]</span></div>
@@ -1028,7 +1028,7 @@
 
 
 <div class="viewcode-block" id="ColumnRelease">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.ColumnRelease.html#runtraj.ColumnRelease">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.ColumnRelease.html#runtraj.ColumnRelease">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ColumnRelease</span><span class="p">(</span><span class="n">Release</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Release that releases particles evenly along a vertical line.</span>
@@ -1066,7 +1066,7 @@
         <span class="p">)</span>
 
 <div class="viewcode-block" id="ColumnRelease.coords">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.ColumnRelease.coords.html#runtraj.ColumnRelease.coords">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.ColumnRelease.coords.html#runtraj.ColumnRelease.coords">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">coords</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]:</span>
 <span class="w">        </span><span class="sd">"""Return ``(lon, lat, alt)`` of the bottom and the top of the column."""</span>
         <span class="k">return</span> <span class="p">[</span>
@@ -1094,7 +1094,7 @@
 
 
 <div class="viewcode-block" id="MultiPointRelease">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.MultiPointRelease.html#runtraj.MultiPointRelease">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.MultiPointRelease.html#runtraj.MultiPointRelease">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">MultiPointRelease</span><span class="p">(</span><span class="n">Release</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Release that releases particles from several points at once.</span>
@@ -1172,7 +1172,7 @@
         <span class="p">)</span>
 
 <div class="viewcode-block" id="MultiPointRelease.coords">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.MultiPointRelease.coords.html#runtraj.MultiPointRelease.coords">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.MultiPointRelease.coords.html#runtraj.MultiPointRelease.coords">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">coords</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]:</span>
 <span class="w">        </span><span class="sd">"""Return ``(lon, lat, alt)`` of each release point."""</span>
         <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">longitudes</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">latitudes</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">heights</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span></div>

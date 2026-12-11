@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=b014e292"></script>
+    <script src="../_static/documentation_options.js?v=256958c1"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -65,7 +65,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev61+g17ed9ff0d" />
+  <meta name="docsearch:version" content="0.1.0a10.dev64+g8caf34ba3" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -506,7 +506,7 @@ re-exports them. This one leaves every particle where it was released:</p>
     <span class="n">met_config_class</span> <span class="o">=</span> <span class="n">StillMet</span>
     <span class="n">needs_workdir</span> <span class="o">=</span> <span class="kc">False</span>  <span class="c1"># it writes no files</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">release</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">met</span><span class="p">,</span> <span class="n">window</span><span class="p">,</span> <span class="n">workdir</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">release</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">met</span><span class="p">,</span> <span class="n">workdir</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="n">hours</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">n_hours</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">n_hours</span><span class="p">)</span>
         <span class="n">particles</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
             <span class="p">{</span>
@@ -575,11 +575,11 @@ particles. runtraj calls each member directly, so a misspelled one
 (<code class="docutils literal notranslate"><span class="pre">release_row</span></code> for <code class="docutils literal notranslate"><span class="pre">release_rows</span></code>) is never called; <code class="docutils literal notranslate"><span class="pre">check_model</span></code> reports
 it.</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">run(release,</span> <span class="pre">config,</span> <span class="pre">met,</span> <span class="pre">window,</span> <span class="pre">workdir=None,</span> <span class="pre">timeout=None)</span></code>
+<li><p><code class="docutils literal notranslate"><span class="pre">run(release,</span> <span class="pre">config,</span> <span class="pre">met,</span> <span class="pre">workdir=None,</span> <span class="pre">timeout=None)</span></code>
 runs one release. <code class="docutils literal notranslate"><span class="pre">met</span></code> is the met config, with a field named
-<code class="docutils literal notranslate"><span class="pre">directory</span></code> or <code class="docutils literal notranslate"><span class="pre">subgrid_dir</span></code> made absolute from the project directory,
-and <code class="docutils literal notranslate"><span class="pre">window</span></code> the <code class="docutils literal notranslate"><span class="pre">(start,</span> <span class="pre">end)</span></code> the run covers; the model finds its own
-met from them. It returns a <code class="docutils literal notranslate"><span class="pre">ModelRun</span></code>: the result, the log as text, and
+<code class="docutils literal notranslate"><span class="pre">directory</span></code> or <code class="docutils literal notranslate"><span class="pre">subgrid_dir</span></code> made absolute from the project directory;
+the model finds its own met for the time the run covers
+(<code class="docutils literal notranslate"><span class="pre">runtraj.models.run_window</span></code>, <code class="docutils literal notranslate"><span class="pre">met_window</span></code>). It returns a <code class="docutils literal notranslate"><span class="pre">ModelRun</span></code>: the result, the log as text, and
 the met files it read. A failed run raises <code class="docutils literal notranslate"><span class="pre">SimulationError</span></code> with its
 log. runtraj adds the release heights itself
 (<code class="docutils literal notranslate"><span class="pre">runtraj.models.run_model</span></code>).</p></li>

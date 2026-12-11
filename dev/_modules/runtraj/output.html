@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=b014e292"></script>
+    <script src="../../_static/documentation_options.js?v=256958c1"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev61+g17ed9ff0d" />
+  <meta name="docsearch:version" content="0.1.0a10.dev64+g8caf34ba3" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -841,7 +841,7 @@
 
 
 <div class="viewcode-block" id="completed">
-<a class="viewcode-back" href="../../reference/_api/runtraj.output.completed.html#runtraj.output.completed">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.output.completed.html#runtraj.output.completed">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">completed</span><span class="p">(</span><span class="n">particles</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="o">*</span><span class="n">stages</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return the releases that are complete, from the ones with particles and the ones with each stage's file.</span>
@@ -948,7 +948,7 @@
 
 
 <div class="viewcode-block" id="Output">
-<a class="viewcode-back" href="../../reference/_api/runtraj.output.Output.html#runtraj.output.Output">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.output.Output.html#runtraj.output.Output">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Output</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    An output directory: particles and the files of each stage, by their settings.</span>
@@ -990,7 +990,7 @@
     <span class="c1"># -- folders -----------------------------------------------------------</span>
 
 <div class="viewcode-block" id="Output.hashes">
-<a class="viewcode-back" href="../../reference/_api/runtraj.output.Output.hashes.html#runtraj.output.Output.hashes">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.output.Output.hashes.html#runtraj.output.Output.hashes">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">hashes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="n">Kind</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return every folder of *kind*, as ``{name: settings hash}`` in name order.</span>
@@ -1006,7 +1006,7 @@
 
 
 <div class="viewcode-block" id="Output.kinds">
-<a class="viewcode-back" href="../../reference/_api/runtraj.output.Output.kinds.html#runtraj.output.Output.kinds">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.output.Output.kinds.html#runtraj.output.Output.kinds">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">kinds</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Kind</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the kinds of result the directory holds a tree for: ``particles``, the other result types, then the stages in name order.</span>
@@ -1027,7 +1027,7 @@
 
 
 <div class="viewcode-block" id="Output.folders">
-<a class="viewcode-back" href="../../reference/_api/runtraj.output.Output.folders.html#runtraj.output.Output.folders">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.output.Output.folders.html#runtraj.output.Output.folders">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">folders</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">variants</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Variant</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return every settings folder in the output directory, one row each.</span>
@@ -1245,7 +1245,7 @@
         <span class="k">return</span> <span class="kc">None</span>
 
 <div class="viewcode-block" id="Output.folder">
-<a class="viewcode-back" href="../../reference/_api/runtraj.output.Output.folder.html#runtraj.output.Output.folder">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.output.Output.folder.html#runtraj.output.Output.folder">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">folder</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="n">Kind</span><span class="p">,</span> <span class="n">variant</span><span class="p">:</span> <span class="n">Variant</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span> <span class="o">|</span> <span class="n">UPath</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return *variant*'s folder of *kind*, or ``None`` before it exists.</span>
@@ -1356,7 +1356,7 @@
     <span class="c1"># -- one release's files ------------------------------------------------</span>
 
 <div class="viewcode-block" id="Output.path">
-<a class="viewcode-back" href="../../reference/_api/runtraj.output.Output.path.html#runtraj.output.Output.path">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.output.Output.path.html#runtraj.output.Output.path">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">path</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">kind</span><span class="p">:</span> <span class="n">Kind</span><span class="p">,</span>
@@ -1378,7 +1378,7 @@
 
 
 <div class="viewcode-block" id="Output.make_path">
-<a class="viewcode-back" href="../../reference/_api/runtraj.output.Output.make_path.html#runtraj.output.Output.make_path">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.output.Output.make_path.html#runtraj.output.Output.make_path">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">make_path</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">kind</span><span class="p">:</span> <span class="n">Kind</span><span class="p">,</span>
@@ -1409,7 +1409,7 @@
         <span class="k">return</span> <span class="n">variant</span><span class="o">.</span><span class="n">stage</span><span class="p">(</span><span class="n">kind</span><span class="p">)</span><span class="o">.</span><span class="n">suffix</span>
 
 <div class="viewcode-block" id="Output.read">
-<a class="viewcode-back" href="../../reference/_api/runtraj.output.Output.read.html#runtraj.output.Output.read">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.output.Output.read.html#runtraj.output.Output.read">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">kind</span><span class="p">:</span> <span class="n">Kind</span><span class="p">,</span>
@@ -1456,7 +1456,7 @@
 
 
 <div class="viewcode-block" id="Output.log_path">
-<a class="viewcode-back" href="../../reference/_api/runtraj.output.Output.log_path.html#runtraj.output.Output.log_path">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.output.Output.log_path.html#runtraj.output.Output.log_path">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">log_path</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">variant</span><span class="p">:</span> <span class="n">Variant</span><span class="p">,</span> <span class="n">release_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">realization</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span> <span class="o">|</span> <span class="n">UPath</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
@@ -1466,7 +1466,7 @@
 
 
 <div class="viewcode-block" id="Output.kept_workdir">
-<a class="viewcode-back" href="../../reference/_api/runtraj.output.Output.kept_workdir.html#runtraj.output.Output.kept_workdir">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.output.Output.kept_workdir.html#runtraj.output.Output.kept_workdir">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">kept_workdir</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">variant</span><span class="p">:</span> <span class="n">Variant</span><span class="p">,</span> <span class="n">release_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">realization</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span> <span class="o">|</span> <span class="n">UPath</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
@@ -1478,7 +1478,7 @@
     <span class="c1"># -- many releases' files ----------------------------------------------</span>
 
 <div class="viewcode-block" id="Output.present">
-<a class="viewcode-back" href="../../reference/_api/runtraj.output.Output.present.html#runtraj.output.Output.present">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.output.Output.present.html#runtraj.output.Output.present">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">present</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">kind</span><span class="p">:</span> <span class="n">Kind</span><span class="p">,</span>
@@ -1500,7 +1500,7 @@
 
 
 <div class="viewcode-block" id="Output.table">
-<a class="viewcode-back" href="../../reference/_api/runtraj.output.Output.table.html#runtraj.output.Output.table">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.output.Output.table.html#runtraj.output.Output.table">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">table</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">kind</span><span class="p">:</span> <span class="n">Kind</span><span class="p">,</span>
@@ -1596,7 +1596,7 @@
     <span class="c1"># -- failure records ---------------------------------------------------</span>
 
 <div class="viewcode-block" id="Output.failure">
-<a class="viewcode-back" href="../../reference/_api/runtraj.output.Output.failure.html#runtraj.output.Output.failure">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.output.Output.failure.html#runtraj.output.Output.failure">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">failure</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">kind</span><span class="p">:</span> <span class="n">Kind</span><span class="p">,</span>
@@ -1618,7 +1618,7 @@
 
 
 <div class="viewcode-block" id="Output.failures">
-<a class="viewcode-back" href="../../reference/_api/runtraj.output.Output.failures.html#runtraj.output.Output.failures">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.output.Output.failures.html#runtraj.output.Output.failures">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">failures</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">kind</span><span class="p">:</span> <span class="n">Kind</span><span class="p">,</span>
@@ -1647,7 +1647,7 @@
 
 
 <div class="viewcode-block" id="Output.record_failure">
-<a class="viewcode-back" href="../../reference/_api/runtraj.output.Output.record_failure.html#runtraj.output.Output.record_failure">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.output.Output.record_failure.html#runtraj.output.Output.record_failure">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">record_failure</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">kind</span><span class="p">:</span> <span class="n">Kind</span><span class="p">,</span>
@@ -1668,7 +1668,7 @@
 
 
 <div class="viewcode-block" id="Output.clear_failure">
-<a class="viewcode-back" href="../../reference/_api/runtraj.output.Output.clear_failure.html#runtraj.output.Output.clear_failure">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.output.Output.clear_failure.html#runtraj.output.Output.clear_failure">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">clear_failure</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">kind</span><span class="p">:</span> <span class="n">Kind</span><span class="p">,</span>
@@ -1685,7 +1685,7 @@
     <span class="c1"># -- writing -----------------------------------------------------------</span>
 
 <div class="viewcode-block" id="Output.write_result">
-<a class="viewcode-back" href="../../reference/_api/runtraj.output.Output.write_result.html#runtraj.output.Output.write_result">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.output.Output.write_result.html#runtraj.output.Output.write_result">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">write_result</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">variant</span><span class="p">:</span> <span class="n">Variant</span><span class="p">,</span>
@@ -1722,7 +1722,7 @@
 
 
 <div class="viewcode-block" id="Output.logged">
-<a class="viewcode-back" href="../../reference/_api/runtraj.output.Output.logged.html#runtraj.output.Output.logged">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.output.Output.logged.html#runtraj.output.Output.logged">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">logged</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">variant</span><span class="p">:</span> <span class="n">Variant</span><span class="p">,</span>
@@ -1743,7 +1743,7 @@
 
 
 <div class="viewcode-block" id="Output.write_log">
-<a class="viewcode-back" href="../../reference/_api/runtraj.output.Output.write_log.html#runtraj.output.Output.write_log">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.output.Output.write_log.html#runtraj.output.Output.write_log">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">write_log</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">variant</span><span class="p">:</span> <span class="n">Variant</span><span class="p">,</span>
@@ -1760,7 +1760,7 @@
 
 
 <div class="viewcode-block" id="Output.keep_workdir">
-<a class="viewcode-back" href="../../reference/_api/runtraj.output.Output.keep_workdir.html#runtraj.output.Output.keep_workdir">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.output.Output.keep_workdir.html#runtraj.output.Output.keep_workdir">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">keep_workdir</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">variant</span><span class="p">:</span> <span class="n">Variant</span><span class="p">,</span>

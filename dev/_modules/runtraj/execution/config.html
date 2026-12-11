@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=b014e292"></script>
+    <script src="../../../_static/documentation_options.js?v=256958c1"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev61+g17ed9ff0d" />
+  <meta name="docsearch:version" content="0.1.0a10.dev64+g8caf34ba3" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -499,7 +499,7 @@
 
 
 <div class="viewcode-block" id="FetchConfig">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.FetchConfig.html#runtraj.FetchConfig">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.FetchConfig.html#runtraj.FetchConfig">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">FetchConfig</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    The Slurm resources of the job that gets the met files before a job array.</span>
@@ -553,7 +553,7 @@
 
 
 <div class="viewcode-block" id="BackendConfig">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.BackendConfig.html#runtraj.BackendConfig">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.BackendConfig.html#runtraj.BackendConfig">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">BackendConfig</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    A backend's block under ``execution``: the settings of one place a project runs.</span>
@@ -586,7 +586,7 @@
         <span class="k">return</span> <span class="mi">1</span>
 
 <div class="viewcode-block" id="BackendConfig.check">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.BackendConfig.check.html#runtraj.BackendConfig.check">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.BackendConfig.check.html#runtraj.BackendConfig.check">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Raise ``ValueError`` when the block lacks a setting its backend needs.</span>
@@ -599,7 +599,7 @@
 
 
 <div class="viewcode-block" id="LocalConfig">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.LocalConfig.html#runtraj.LocalConfig">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.LocalConfig.html#runtraj.LocalConfig">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">LocalConfig</span><span class="p">(</span><span class="n">BackendConfig</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    How a project's releases run on this machine: the ``local`` block of ``execution``.</span>
@@ -675,7 +675,7 @@
 
 
 <div class="viewcode-block" id="SlurmConfig">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.SlurmConfig.html#runtraj.SlurmConfig">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.SlurmConfig.html#runtraj.SlurmConfig">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">SlurmConfig</span><span class="p">(</span><span class="n">_ArrayConfig</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    The Slurm job array a project's releases run as: the ``slurm`` block of ``execution``.</span>
@@ -785,7 +785,7 @@
         <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model_extra</span> <span class="ow">or</span> <span class="p">{})</span>
 
 <div class="viewcode-block" id="SlurmConfig.check">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.SlurmConfig.check.html#runtraj.SlurmConfig.check">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.SlurmConfig.check.html#runtraj.SlurmConfig.check">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Raise when ``n_workers`` is unset, or when the array has no time limit."""</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">check</span><span class="p">()</span>
@@ -804,7 +804,7 @@
 
 
 <div class="viewcode-block" id="PbsConfig">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.PbsConfig.html#runtraj.PbsConfig">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.PbsConfig.html#runtraj.PbsConfig">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">PbsConfig</span><span class="p">(</span><span class="n">_ArrayConfig</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    The PBS job array a project's releases run as: the ``pbs`` block of ``execution``.</span>
@@ -906,7 +906,7 @@
         <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model_extra</span> <span class="ow">or</span> <span class="p">{})</span>
 
 <div class="viewcode-block" id="PbsConfig.check">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.PbsConfig.check.html#runtraj.PbsConfig.check">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.PbsConfig.check.html#runtraj.PbsConfig.check">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Raise when ``n_workers`` is unset, or when the subjobs have no walltime."""</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">check</span><span class="p">()</span>
@@ -960,7 +960,7 @@
 
 
 <div class="viewcode-block" id="Volume">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.Volume.html#runtraj.Volume">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.Volume.html#runtraj.Volume">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Volume</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    A PersistentVolumeClaim mounted in every pod: one entry of ``volumes`` in the ``kubernetes`` block.</span>
@@ -1013,7 +1013,7 @@
 
 
 <div class="viewcode-block" id="KubernetesConfig">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.KubernetesConfig.html#runtraj.KubernetesConfig">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.KubernetesConfig.html#runtraj.KubernetesConfig">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">KubernetesConfig</span><span class="p">(</span><span class="n">BackendConfig</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    The Kubernetes indexed Job a project's releases run as: the ``kubernetes`` block of ``execution``.</span>
@@ -1209,7 +1209,7 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">completions</span>
 
 <div class="viewcode-block" id="KubernetesConfig.check">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.KubernetesConfig.check.html#runtraj.KubernetesConfig.check">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.KubernetesConfig.check.html#runtraj.KubernetesConfig.check">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Raise when the pods have no image, or when ``completions`` is unset."""</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">image</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -1224,7 +1224,7 @@
 
 
 <div class="viewcode-block" id="check_url">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.config.check_url.html#runtraj.check_url">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.config.check_url.html#runtraj.check_url">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">check_url</span><span class="p">(</span><span class="n">location</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Refuse a URL typed without its two slashes, such as ``s3:/bucket``.</span>
@@ -1268,7 +1268,7 @@
 
 
 <div class="viewcode-block" id="ExecutionConfig">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.ExecutionConfig.html#runtraj.ExecutionConfig">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.ExecutionConfig.html#runtraj.ExecutionConfig">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ExecutionConfig</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Where a project's releases run, and with what resources.</span>
@@ -1439,7 +1439,7 @@
 
 
 <div class="viewcode-block" id="slurm_minutes">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.config.slurm_minutes.html#runtraj.slurm_minutes">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.config.slurm_minutes.html#runtraj.slurm_minutes">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">slurm_minutes</span><span class="p">(</span><span class="n">time</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return a Slurm time limit in whole minutes, rounded up.</span>

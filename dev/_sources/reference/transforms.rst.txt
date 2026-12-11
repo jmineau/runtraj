@@ -22,7 +22,7 @@ Built-in transforms
 -------------------
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    AveragingKernel
@@ -35,7 +35,7 @@ Averaging-kernel tables
 -----------------------
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    averaging_kernel_table
@@ -44,7 +44,7 @@ Science helpers
 ---------------
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    weigh
@@ -59,7 +59,7 @@ Loading and dumping
 -------------------
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    load_transform
@@ -78,7 +78,7 @@ dimension and ``time``) in the cell nearest each point: an oxidant along
 each trajectory, or a mole fraction where each particle ends.
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    sample_field

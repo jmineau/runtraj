@@ -9,7 +9,7 @@ simulation needs, downloads them when ``download`` is set, and crops them
 when asked. See :doc:`../guides/meteorology` for how to set it up.
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    runtraj.models.hysplit.HysplitMetConfig
@@ -146,7 +146,7 @@ Variograms of analysis-minus-observation winds. Fit them to get the
 wind-error settings of a run.
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    runtraj.meteorology.variogram

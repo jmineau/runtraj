@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=b014e292"></script>
+    <script src="../../../_static/documentation_options.js?v=256958c1"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev61+g17ed9ff0d" />
+  <meta name="docsearch:version" content="0.1.0a10.dev64+g8caf34ba3" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -493,7 +493,7 @@
 
 
 <div class="viewcode-block" id="Backend">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.Backend.html#runtraj.execution.Backend">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.Backend.html#runtraj.execution.Backend">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Backend</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    A place a project's releases run: a scheduler that starts ``runtraj run --task i/N`` tasks.</span>
@@ -534,7 +534,7 @@
     <span class="n">takes_releases</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
 
 <div class="viewcode-block" id="Backend.submit">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.Backend.submit.html#runtraj.execution.Backend.submit">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.Backend.submit.html#runtraj.execution.Backend.submit">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">submit</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -574,7 +574,7 @@
 
 
 <div class="viewcode-block" id="Backend.run">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.Backend.run.html#runtraj.execution.Backend.run">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.Backend.run.html#runtraj.execution.Backend.run">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">project</span><span class="p">:</span> <span class="n">Project</span><span class="p">,</span>
@@ -605,7 +605,7 @@
 
 
 <div class="viewcode-block" id="Backend.jobs">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.Backend.jobs.html#runtraj.execution.Backend.jobs">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.Backend.jobs.html#runtraj.execution.Backend.jobs">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">jobs</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">project</span><span class="p">:</span> <span class="n">Project</span><span class="p">,</span> <span class="n">execution</span><span class="p">:</span> <span class="n">ExecutionConfig</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
@@ -636,7 +636,7 @@
 
 
 <div class="viewcode-block" id="Backend.describe">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.Backend.describe.html#runtraj.execution.Backend.describe">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.Backend.describe.html#runtraj.execution.Backend.describe">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">waits</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Return the line ``runtraj run`` and ``runtraj submit`` print on what they do next."""</span>
         <span class="k">if</span> <span class="n">waits</span><span class="p">:</span>
@@ -647,7 +647,7 @@
 
 
 <div class="viewcode-block" id="not_waited">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.backends.not_waited.html#runtraj.execution.not_waited">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.backends.not_waited.html#runtraj.execution.not_waited">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">not_waited</span><span class="p">(</span><span class="n">backend</span><span class="p">:</span> <span class="n">Backend</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Return why ``run()`` refuses a backend that does not wait for its tasks."""</span>
     <span class="k">return</span> <span class="p">(</span>
@@ -670,7 +670,7 @@
 
 
 <div class="viewcode-block" id="get_backend">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.get_backend.html#runtraj.execution.get_backend">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.get_backend.html#runtraj.execution.get_backend">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_backend</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Backend</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return the backend *name* names.</span>
@@ -711,7 +711,7 @@
 
 
 <div class="viewcode-block" id="apply_options">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.backends.apply_options.html#runtraj.execution.apply_options">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.backends.apply_options.html#runtraj.execution.apply_options">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">apply_options</span><span class="p">(</span>
     <span class="n">settings</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
     <span class="o">*</span><span class="p">,</span>

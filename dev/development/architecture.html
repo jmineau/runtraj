@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=b014e292"></script>
+    <script src="../_static/documentation_options.js?v=256958c1"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev61+g17ed9ff0d" />
+  <meta name="docsearch:version" content="0.1.0a10.dev64+g8caf34ba3" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -482,17 +482,17 @@ the rules a change must keep.</p>
 <section id="the-design-in-brief">
 <h2>The design in brief<a class="headerlink" href="#the-design-in-brief" title="Link to this heading">#</a></h2>
 <p><strong>There is no index, manifest, or registry.</strong> A project is a directory of
-inputs (<a class="reference internal" href="../reference/_api/runtraj.Project.html#runtraj.Project" title="runtraj.Project"><code class="xref py py-class docutils literal notranslate"><span class="pre">runtraj.Project</span></code></a>: <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> and <code class="docutils literal notranslate"><span class="pre">releases.csv</span></code>) and
-an output directory (<a class="reference internal" href="../reference/_api/runtraj.output.Output.html#runtraj.output.Output" title="runtraj.output.Output"><code class="xref py py-class docutils literal notranslate"><span class="pre">runtraj.output.Output</span></code></a>) that <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>
+inputs (<a class="reference internal" href="../reference/api/runtraj.Project.html#runtraj.Project" title="runtraj.Project"><code class="xref py py-class docutils literal notranslate"><span class="pre">runtraj.Project</span></code></a>: <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> and <code class="docutils literal notranslate"><span class="pre">releases.csv</span></code>) and
+an output directory (<a class="reference internal" href="../reference/api/runtraj.output.Output.html#runtraj.output.Output" title="runtraj.output.Output"><code class="xref py py-class docutils literal notranslate"><span class="pre">runtraj.output.Output</span></code></a>) that <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>
 names and several projects can share. Its simulations are its releases
-crossed with its variants. Each <a class="reference internal" href="../reference/_api/runtraj.variant.Variant.html#runtraj.variant.Variant" title="runtraj.variant.Variant"><code class="xref py py-class docutils literal notranslate"><span class="pre">Variant</span></code></a> has run
+crossed with its variants. Each <a class="reference internal" href="../reference/api/runtraj.variant.Variant.html#runtraj.variant.Variant" title="runtraj.variant.Variant"><code class="xref py py-class docutils literal notranslate"><span class="pre">Variant</span></code></a> has run
 settings, whose hash names its particles folder, and the settings of each
 stage it uses, hashed with what the stage reads (<a class="reference internal" href="../reference/core.html#module-runtraj.identity" title="runtraj.identity"><code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.identity</span></code></a>).
 Variants with equal run settings share one run per release, and a changed
 setting hashes to a new folder (<a class="reference internal" href="../reference/layout.html"><span class="doc">Output Layout</span></a>).</p>
 <p><strong>A project reads; the workers write results.</strong> A project writes only its
-inputs and knows no scheduler: <a class="reference internal" href="../reference/_api/runtraj.execution.run.html#runtraj.execution.run" title="runtraj.execution.run"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.execution.run()</span></code></a> and
-<a class="reference internal" href="../reference/_api/runtraj.execution.submit.html#runtraj.execution.submit" title="runtraj.execution.submit"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.execution.submit()</span></code></a> start the workers. The tables a project
+inputs and knows no scheduler: <a class="reference internal" href="../reference/api/runtraj.execution.run.html#runtraj.execution.run" title="runtraj.execution.run"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.execution.run()</span></code></a> and
+<a class="reference internal" href="../reference/api/runtraj.execution.submit.html#runtraj.execution.submit" title="runtraj.execution.submit"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.execution.submit()</span></code></a> start the workers. The tables a project
 gives (<code class="docutils literal notranslate"><span class="pre">project.releases</span></code>, <code class="docutils literal notranslate"><span class="pre">project.simulations</span></code>) are plain pandas
 DataFrames, and a selection of rows goes back to the project’s methods
 (<code class="docutils literal notranslate"><span class="pre">status</span></code>, <code class="docutils literal notranslate"><span class="pre">incomplete</span></code>, <code class="docutils literal notranslate"><span class="pre">particles</span></code>).</p>
@@ -500,9 +500,9 @@ DataFrames, and a selection of rows goes back to the project’s methods
 <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> names a model in another package, and each stage, by the
 import path of its class, so the config, the settings records, the output
 directory and the worker reach them without importing them by name. A
-model subclasses <a class="reference internal" href="../reference/_api/runtraj.models.TransportModel.html#runtraj.models.TransportModel" title="runtraj.models.TransportModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">runtraj.models.TransportModel</span></code></a>; a stage, which
+model subclasses <a class="reference internal" href="../reference/api/runtraj.models.TransportModel.html#runtraj.models.TransportModel" title="runtraj.models.TransportModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">runtraj.models.TransportModel</span></code></a>; a stage, which
 makes one file per release after the model runs, subclasses
-<a class="reference internal" href="../reference/_api/runtraj.stages.Stage.html#runtraj.stages.Stage" title="runtraj.stages.Stage"><code class="xref py py-class docutils literal notranslate"><span class="pre">runtraj.stages.Stage</span></code></a>. Each base class implements every optional
+<a class="reference internal" href="../reference/api/runtraj.stages.Stage.html#runtraj.stages.Stage" title="runtraj.stages.Stage"><code class="xref py py-class docutils literal notranslate"><span class="pre">runtraj.stages.Stage</span></code></a>. Each base class implements every optional
 member with its default, so runtraj calls them directly and a plug-in
 overrides only what it does differently. HYSPLIT and FLEXPART are the
 models runtraj supports, and each one’s package (<a class="reference internal" href="../reference/hysplit.html#module-runtraj.models.hysplit" title="runtraj.models.hysplit"><code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.models.hysplit</span></code></a>,
@@ -521,20 +521,20 @@ results and runs nothing.</p>
 </section>
 <section id="how-a-run-goes">
 <h2>How a run goes<a class="headerlink" href="#how-a-run-goes" title="Link to this heading">#</a></h2>
-<p>A run (<code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">run</span></code>, <a class="reference internal" href="../reference/_api/runtraj.Project.run.html#runtraj.Project.run" title="runtraj.Project.run"><code class="xref py py-meth docutils literal notranslate"><span class="pre">runtraj.Project.run()</span></code></a>,
-<a class="reference internal" href="../reference/_api/runtraj.Project.submit.html#runtraj.Project.submit" title="runtraj.Project.submit"><code class="xref py py-meth docutils literal notranslate"><span class="pre">runtraj.Project.submit()</span></code></a>) happens in this process or as a job array
+<p>A run (<code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">run</span></code>, <a class="reference internal" href="../reference/api/runtraj.Project.run.html#runtraj.Project.run" title="runtraj.Project.run"><code class="xref py py-meth docutils literal notranslate"><span class="pre">runtraj.Project.run()</span></code></a>,
+<a class="reference internal" href="../reference/api/runtraj.Project.submit.html#runtraj.Project.submit" title="runtraj.Project.submit"><code class="xref py py-meth docutils literal notranslate"><span class="pre">runtraj.Project.submit()</span></code></a>) happens in this process or as a job array
 (Slurm, PBS or a Kubernetes indexed Job) whose tasks each run <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">run</span> <span class="pre">--task</span> <span class="pre">i/N</span></code>. The unit of work is a
 release: the worker runs the model once per run-settings hash, then each
 missing stage file of the variants that share the particles, a stage after
 the ones it reads. A Slurm task rebuilds the project in another process, so
 anything a worker needs must be in the project or the output directory.</p>
 <p>What a job array’s folder holds, and the fetch job that goes before it, are
-in <a class="reference internal" href="../reference/_api/runtraj.execution.submit.html#runtraj.execution.submit" title="runtraj.execution.submit"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.execution.submit()</span></code></a>; how a task is put back in the queue is
+in <a class="reference internal" href="../reference/api/runtraj.execution.submit.html#runtraj.execution.submit" title="runtraj.execution.submit"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.execution.submit()</span></code></a>; how a task is put back in the queue is
 in <a class="reference internal" href="../guides/slurm.html"><span class="doc">On An HPC Cluster (Slurm)</span></a>. A task’s share
-(<a class="reference internal" href="../reference/_api/runtraj.execution.task_share.html#runtraj.execution.task_share" title="runtraj.execution.task_share"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.execution.task_share()</span></code></a>) is taken of a list fixed before any
+(<a class="reference internal" href="../reference/api/runtraj.execution.task_share.html#runtraj.execution.task_share" title="runtraj.execution.task_share"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.execution.task_share()</span></code></a>) is taken of a list fixed before any
 task starts, the submitted releases or every release of the project, and
 the complete ones are dropped after, so tasks that start at different times
-never run the same release. <a class="reference internal" href="../reference/_api/runtraj.execution.worker.run_stages.html#runtraj.execution.worker.run_stages" title="runtraj.execution.worker.run_stages"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.execution.worker.run_stages()</span></code></a> says when a
+never run the same release. <a class="reference internal" href="../reference/api/runtraj.execution.worker.run_stages.html#runtraj.execution.worker.run_stages" title="runtraj.execution.worker.run_stages"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.execution.worker.run_stages()</span></code></a> says when a
 stage file is made again, and why one that fails leaves none.</p>
 <p><strong>Each run gets a new workdir.</strong> A model that needs a folder to run in, as
 HYSPLIT does, gets a new one in the compute root for every run
@@ -544,7 +544,7 @@ compute root, and a simulation that runs twice at once keeps its own files
 in each. The compute root is <code class="docutils literal notranslate"><span class="pre">--compute-root</span></code>, else the
 <code class="docutils literal notranslate"><span class="pre">RUNTRAJ_COMPUTE_ROOT</span></code> environment variable, else
 <code class="docutils literal notranslate"><span class="pre">$TMPDIR/runtraj/&lt;project&gt;</span></code>
-(<a class="reference internal" href="../reference/_api/runtraj.execution.runner.resolve_compute_root.html#runtraj.execution.runner.resolve_compute_root" title="runtraj.execution.runner.resolve_compute_root"><code class="xref py py-func docutils literal notranslate"><span class="pre">resolve_compute_root()</span></code></a>; a project does not
+(<a class="reference internal" href="../reference/api/runtraj.execution.runner.resolve_compute_root.html#runtraj.execution.runner.resolve_compute_root" title="runtraj.execution.runner.resolve_compute_root"><code class="xref py py-func docutils literal notranslate"><span class="pre">resolve_compute_root()</span></code></a>; a project does not
 read it). It changes where a model runs and never what it makes, so it is
 not in <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>. After a run the workdir is removed; a failed run’s,
 or every one with <code class="docutils literal notranslate"><span class="pre">keep_workdir:</span> <span class="pre">true</span></code>, is first copied to the output’s
@@ -561,7 +561,7 @@ the last rename winning. Results need no lock.</p>
 <h2>How runtraj tracks finished work<a class="headerlink" href="#how-runtraj-tracks-finished-work" title="Link to this heading">#</a></h2>
 <p><strong>Completion is by file.</strong> A simulation is complete when the model’s output
 file exists, and so does the file of every stage its variant uses.
-<a class="reference internal" href="../reference/_api/runtraj.output.completed.html#runtraj.output.completed" title="runtraj.output.completed"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.output.completed()</span></code></a> is the one rule, read from folder listings.
+<a class="reference internal" href="../reference/api/runtraj.output.completed.html#runtraj.output.completed" title="runtraj.output.completed"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.output.completed()</span></code></a> is the one rule, read from folder listings.
 A failure record (<code class="docutils literal notranslate"><span class="pre">&lt;release</span> <span class="pre">id&gt;.failure.yaml</span></code> in the logs) is a note,
 removed when the next run of that result starts and never read by completion.</p>
 <p><strong>Identity is content.</strong> A results folder is named from the settings that
@@ -583,7 +583,7 @@ each stored record back through the current config classes and hashing that
 added in a later version, with a default, still matches folders written
 before it; a default whose meaning changed does not, which is right,
 because the results would differ. A stage’s <code class="docutils literal notranslate"><span class="pre">config_class</span></code> must read back
-what its <code class="docutils literal notranslate"><span class="pre">settings</span></code> wrote (<a class="reference internal" href="../reference/_api/runtraj.stages.check_stage.html#runtraj.stages.check_stage" title="runtraj.stages.check_stage"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.stages.check_stage()</span></code></a>). A record
+what its <code class="docutils literal notranslate"><span class="pre">settings</span></code> wrote (<a class="reference internal" href="../reference/api/runtraj.stages.check_stage.html#runtraj.stages.check_stage" title="runtraj.stages.check_stage"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.stages.check_stage()</span></code></a>). A record
 of a model or a stage not installed here is kept as written, and so is a
 setting this version no longer has, so such a folder hashes apart from
 every current variant. <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">status</span></code> lists
@@ -592,7 +592,7 @@ because another project may share the directory.</p>
 </section>
 <section id="configuration">
 <h2>Configuration<a class="headerlink" href="#configuration" title="Link to this heading">#</a></h2>
-<p><a class="reference internal" href="../reference/_api/runtraj.ProjectConfig.html#runtraj.ProjectConfig" title="runtraj.ProjectConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProjectConfig</span></code></a> is <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>: the <code class="docutils literal notranslate"><span class="pre">mets</span></code>,
+<p><a class="reference internal" href="../reference/api/runtraj.ProjectConfig.html#runtraj.ProjectConfig" title="runtraj.ProjectConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProjectConfig</span></code></a> is <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>: the <code class="docutils literal notranslate"><span class="pre">mets</span></code>,
 <code class="docutils literal notranslate"><span class="pre">models</span></code>, <code class="docutils literal notranslate"><span class="pre">stages</span></code> and <code class="docutils literal notranslate"><span class="pre">variants</span></code> blocks, each mapping a name to a
 block, beside <code class="docutils literal notranslate"><span class="pre">execution</span></code> and <code class="docutils literal notranslate"><span class="pre">output</span></code>
 (<a class="reference internal" href="../reference/configuration.html"><span class="doc">Configuration</span></a>). How it becomes what a run uses:</p>
@@ -601,25 +601,25 @@ block, beside <code class="docutils literal notranslate"><span class="pre">execu
 is checked when the file loads; an unknown key is refused with the nearest
 known one, and a setting written at the top level is refused with the
 block it belongs in. A <code class="docutils literal notranslate"><span class="pre">models</span></code> block is checked by its model’s config
-class, found through <a class="reference internal" href="../reference/_api/runtraj.models.get_model.html#runtraj.models.get_model" title="runtraj.models.get_model"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.models.get_model()</span></code></a> (the block’s
+class, found through <a class="reference internal" href="../reference/api/runtraj.models.get_model.html#runtraj.models.get_model" title="runtraj.models.get_model"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.models.get_model()</span></code></a> (the block’s
 <code class="docutils literal notranslate"><span class="pre">class</span></code>, or the built-in model of the block’s name). Config classes do
 no I/O while they validate, so a <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> loads offline.</p></li>
 <li><p><strong>A variant’s own keys</strong> are <code class="docutils literal notranslate"><span class="pre">met</span></code>, <code class="docutils literal notranslate"><span class="pre">model</span></code>, <code class="docutils literal notranslate"><span class="pre">realizations</span></code> and
 <code class="docutils literal notranslate"><span class="pre">stages</span></code>; every other key is a setting of its model. A setting goes on
-the base <a class="reference internal" href="../reference/_api/runtraj.models.TransportConfig.html#runtraj.models.TransportConfig" title="runtraj.models.TransportConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">TransportConfig</span></code></a> (<code class="docutils literal notranslate"><span class="pre">n_hours</span></code>, <code class="docutils literal notranslate"><span class="pre">seed</span></code>)
+the base <a class="reference internal" href="../reference/api/runtraj.models.TransportConfig.html#runtraj.models.TransportConfig" title="runtraj.models.TransportConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">TransportConfig</span></code></a> (<code class="docutils literal notranslate"><span class="pre">n_hours</span></code>, <code class="docutils literal notranslate"><span class="pre">seed</span></code>)
 only when the core reads it; the rest are the model’s.</p></li>
-<li><p><strong>Resolving</strong> (<a class="reference internal" href="../reference/_api/runtraj.ProjectConfig.resolve.html#runtraj.ProjectConfig.resolve" title="runtraj.ProjectConfig.resolve"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ProjectConfig.resolve</span></code></a>, behind <code class="docutils literal notranslate"><span class="pre">project.variants</span></code>)
-makes one <a class="reference internal" href="../reference/_api/runtraj.variant.Variant.html#runtraj.variant.Variant" title="runtraj.variant.Variant"><code class="xref py py-class docutils literal notranslate"><span class="pre">Variant</span></code></a> per declared variant. It
+<li><p><strong>Resolving</strong> (<a class="reference internal" href="../reference/api/runtraj.ProjectConfig.resolve.html#runtraj.ProjectConfig.resolve" title="runtraj.ProjectConfig.resolve"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ProjectConfig.resolve</span></code></a>, behind <code class="docutils literal notranslate"><span class="pre">project.variants</span></code>)
+makes one <a class="reference internal" href="../reference/api/runtraj.variant.Variant.html#runtraj.variant.Variant" title="runtraj.variant.Variant"><code class="xref py py-class docutils literal notranslate"><span class="pre">Variant</span></code></a> per declared variant. It
 validates the variant’s model settings once, keeps <code class="docutils literal notranslate"><span class="pre">realizations:</span> <span class="pre">N</span></code> as
 one ensemble variant, and has each stage resolve its settings
-(<a class="reference internal" href="../reference/_api/runtraj.stages.Stage.resolve.html#runtraj.stages.Stage.resolve" title="runtraj.stages.Stage.resolve"><code class="xref py py-meth docutils literal notranslate"><span class="pre">runtraj.stages.Stage.resolve()</span></code></a>), which may read the files they
+(<a class="reference internal" href="../reference/api/runtraj.stages.Stage.resolve.html#runtraj.stages.Stage.resolve" title="runtraj.stages.Stage.resolve"><code class="xref py py-meth docutils literal notranslate"><span class="pre">runtraj.stages.Stage.resolve()</span></code></a>), which may read the files they
 name. Which weather a met holds
-(<a class="reference internal" href="../reference/_api/runtraj.variant.Variant.met_settings.html#runtraj.variant.Variant.met_settings" title="runtraj.variant.Variant.met_settings"><code class="xref py py-attr docutils literal notranslate"><span class="pre">met_settings</span></code></a>) and the model’s build
-(<a class="reference internal" href="../reference/_api/runtraj.variant.Variant.build.html#runtraj.variant.Variant.build" title="runtraj.variant.Variant.build"><code class="xref py py-attr docutils literal notranslate"><span class="pre">build</span></code></a>: for HYSPLIT, the SHA-256 of
+(<a class="reference internal" href="../reference/api/runtraj.variant.Variant.met_settings.html#runtraj.variant.Variant.met_settings" title="runtraj.variant.Variant.met_settings"><code class="xref py py-attr docutils literal notranslate"><span class="pre">met_settings</span></code></a>) and the model’s build
+(<a class="reference internal" href="../reference/api/runtraj.variant.Variant.build.html#runtraj.variant.Variant.build" title="runtraj.variant.Variant.build"><code class="xref py py-attr docutils literal notranslate"><span class="pre">build</span></code></a>: for HYSPLIT, the SHA-256 of
 <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code> and the version it prints) are read when a hash is first
 needed. So a project opens on a machine without the met files or the
 model, and its folders are compared on what can be read
-(<a class="reference internal" href="../reference/_api/runtraj.variant.Variant.readable_run_settings.html#runtraj.variant.Variant.readable_run_settings" title="runtraj.variant.Variant.readable_run_settings"><code class="xref py py-attr docutils literal notranslate"><span class="pre">readable_run_settings</span></code></a>).</p></li>
+(<a class="reference internal" href="../reference/api/runtraj.variant.Variant.readable_run_settings.html#runtraj.variant.Variant.readable_run_settings" title="runtraj.variant.Variant.readable_run_settings"><code class="xref py py-attr docutils literal notranslate"><span class="pre">readable_run_settings</span></code></a>).</p></li>
 <li><p><strong>What is recorded.</strong> A model config’s fields that change no result are
 in its <code class="docutils literal notranslate"><span class="pre">UNRECORDED</span></code> class variable and stay out of the settings records.
 A met’s record is built, not dumped: its config’s <code class="docutils literal notranslate"><span class="pre">settings()</span></code>, for
@@ -630,11 +630,11 @@ not recorded either, since a product’s header changes over its archive’s
 life; the met files a run read are in its particle file.</p></li>
 <li><p><strong>Each part owns its config</strong>, next to the code that uses it: a model’s
 config and met config in its package
-(<a class="reference internal" href="../reference/_api/runtraj.models.hysplit.HysplitConfig.html#runtraj.models.hysplit.HysplitConfig" title="runtraj.models.hysplit.HysplitConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">HysplitConfig</span></code></a>,
-<a class="reference internal" href="../reference/_api/runtraj.models.hysplit.HysplitMetConfig.html#runtraj.models.hysplit.HysplitMetConfig" title="runtraj.models.hysplit.HysplitMetConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">HysplitMetConfig</span></code></a>), a stage’s with the
-stage, <a class="reference internal" href="../reference/_api/runtraj.ExecutionConfig.html#runtraj.ExecutionConfig" title="runtraj.ExecutionConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">ExecutionConfig</span></code></a> in
+(<a class="reference internal" href="../reference/api/runtraj.models.hysplit.HysplitConfig.html#runtraj.models.hysplit.HysplitConfig" title="runtraj.models.hysplit.HysplitConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">HysplitConfig</span></code></a>,
+<a class="reference internal" href="../reference/api/runtraj.models.hysplit.HysplitMetConfig.html#runtraj.models.hysplit.HysplitMetConfig" title="runtraj.models.hysplit.HysplitMetConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">HysplitMetConfig</span></code></a>), a stage’s with the
+stage, <a class="reference internal" href="../reference/api/runtraj.ExecutionConfig.html#runtraj.ExecutionConfig" title="runtraj.ExecutionConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">ExecutionConfig</span></code></a> in
 <code class="docutils literal notranslate"><span class="pre">runtraj.execution</span></code>. <code class="docutils literal notranslate"><span class="pre">ProjectConfig.mets</span></code> holds each met as written,
-and <a class="reference internal" href="../reference/_api/runtraj.ProjectConfig.met_config.html#runtraj.ProjectConfig.met_config" title="runtraj.ProjectConfig.met_config"><code class="xref py py-meth docutils literal notranslate"><span class="pre">met_config()</span></code></a> checks it with the
+and <a class="reference internal" href="../reference/api/runtraj.ProjectConfig.met_config.html#runtraj.ProjectConfig.met_config" title="runtraj.ProjectConfig.met_config"><code class="xref py py-meth docutils literal notranslate"><span class="pre">met_config()</span></code></a> checks it with the
 met config of the model that reads it.</p></li>
 </ul>
 </section>
@@ -705,12 +705,12 @@ under it is recorded and has no effect there; <code class="docutils literal notr
 the initial turbulent velocity, so <code class="docutils literal notranslate"><span class="pre">seed</span></code> requires <code class="docutils literal notranslate"><span class="pre">krand:</span> <span class="pre">2</span></code> or <code class="docutils literal notranslate"><span class="pre">4</span></code>. <code class="docutils literal notranslate"><span class="pre">krand</span></code> is held to
 HYSPLIT’s documented modes because any other value silently breaks the turbulence
 draws. Realization <code class="docutils literal notranslate"><span class="pre">k</span></code> of an ensemble runs with <code class="docutils literal notranslate"><span class="pre">seed</span> <span class="pre">+</span> <span class="pre">k</span></code>
-(<a class="reference internal" href="../reference/_api/runtraj.variant.Variant.transport_for.html#runtraj.variant.Variant.transport_for" title="runtraj.variant.Variant.transport_for"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Variant.transport_for</span></code></a>), so
+(<a class="reference internal" href="../reference/api/runtraj.variant.Variant.transport_for.html#runtraj.variant.Variant.transport_for" title="runtraj.variant.Variant.transport_for"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Variant.transport_for</span></code></a>), so
 realization 0 shares the seed of the single run.</p>
 </section>
 <section id="pressure-weighting">
 <h3>Pressure weighting<a class="headerlink" href="#pressure-weighting" title="Link to this heading">#</a></h3>
-<p><a class="reference internal" href="../reference/_api/runtraj.transforms.particle_pwf.html#runtraj.transforms.particle_pwf" title="runtraj.transforms.particle_pwf"><code class="xref py py-func docutils literal notranslate"><span class="pre">particle_pwf()</span></code></a> fits <code class="docutils literal notranslate"><span class="pre">ln</span> <span class="pre">p</span> <span class="pre">=</span> <span class="pre">b</span> <span class="pre">+</span> <span class="pre">a·z</span></code> to the
+<p><a class="reference internal" href="../reference/api/runtraj.transforms.particle_pwf.html#runtraj.transforms.particle_pwf" title="runtraj.transforms.particle_pwf"><code class="xref py py-func docutils literal notranslate"><span class="pre">particle_pwf()</span></code></a> fits <code class="docutils literal notranslate"><span class="pre">ln</span> <span class="pre">p</span> <span class="pre">=</span> <span class="pre">b</span> <span class="pre">+</span> <span class="pre">a·z</span></code> to the
 particles’ first-step heights and pressures and gives each release height
 the pressure slab centered on it, split evenly among the particles released
 there. The fit is load-bearing. HYSPLIT’s first output step is already one

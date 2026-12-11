@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=b014e292"></script>
+    <script src="../../../../_static/documentation_options.js?v=256958c1"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev61+g17ed9ff0d" />
+  <meta name="docsearch:version" content="0.1.0a10.dev64+g8caf34ba3" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -491,7 +491,7 @@
 
 
 <div class="viewcode-block" id="HysplitMetConfig">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.HysplitMetConfig.html#runtraj.models.hysplit.HysplitMetConfig">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.HysplitMetConfig.html#runtraj.models.hysplit.HysplitMetConfig">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">HysplitMetConfig</span><span class="p">(</span><span class="n">MetConfig</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    HYSPLIT's config for one met, as written under ``mets:`` in ``config.yaml``.</span>
@@ -599,7 +599,7 @@
         <span class="k">return</span> <span class="bp">self</span>
 
 <div class="viewcode-block" id="HysplitMetConfig.settings">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.HysplitMetConfig.settings.html#runtraj.models.hysplit.HysplitMetConfig.settings">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.HysplitMetConfig.settings.html#runtraj.models.hysplit.HysplitMetConfig.settings">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">settings</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return what a run records of this met: its weather product, its crop and its download options.</span>
@@ -624,7 +624,7 @@
 
 
 <div class="viewcode-block" id="HysplitMetConfig.source">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.HysplitMetConfig.source.html#runtraj.models.hysplit.HysplitMetConfig.source">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.HysplitMetConfig.source.html#runtraj.models.hysplit.HysplitMetConfig.source">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">source</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the source id of this met's files, such as ``HRRR``, as their headers carry it.</span>
@@ -641,7 +641,7 @@
 
 
 <div class="viewcode-block" id="HysplitMetConfig.crop">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.HysplitMetConfig.crop.html#runtraj.models.hysplit.HysplitMetConfig.crop">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.HysplitMetConfig.crop.html#runtraj.models.hysplit.HysplitMetConfig.crop">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">crop</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the crop as ``{"bbox": [west, south, east, north], "levels": n}``, or ``None`` without one.</span>
@@ -661,7 +661,7 @@
         <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model_extra</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">model_extra</span> <span class="k">else</span> <span class="p">{}</span>
 
 <div class="viewcode-block" id="HysplitMetConfig.check">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.HysplitMetConfig.check.html#runtraj.models.hysplit.HysplitMetConfig.check">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.HysplitMetConfig.check.html#runtraj.models.hysplit.HysplitMetConfig.check">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">releases</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">n_hours</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return what would stop HYSPLIT from running *releases* on this met, found before any run.</span>
@@ -689,7 +689,7 @@
 
 
 <div class="viewcode-block" id="HysplitMetConfig.fetch">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.HysplitMetConfig.fetch.html#runtraj.models.hysplit.HysplitMetConfig.fetch">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.HysplitMetConfig.fetch.html#runtraj.models.hysplit.HysplitMetConfig.fetch">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">fetch</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">windows</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">,</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get the met files that cover *windows*, downloading the ones a download lacks.</span>
@@ -713,7 +713,7 @@
 
 
 <div class="viewcode-block" id="HysplitMetConfig.downloads">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.HysplitMetConfig.downloads.html#runtraj.models.hysplit.HysplitMetConfig.downloads">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.HysplitMetConfig.downloads.html#runtraj.models.hysplit.HysplitMetConfig.downloads">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">downloads</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Whether this met downloads its files from an ARL archive (``download`` is set).</span>
@@ -736,7 +736,7 @@
 
 
 <div class="viewcode-block" id="Met">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.Met.html#runtraj.models.hysplit.Met">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.Met.html#runtraj.models.hysplit.Met">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Met</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    The meteorology files of one met, found locally or downloaded.</span>
@@ -921,7 +921,7 @@
         <span class="p">)</span>
 
 <div class="viewcode-block" id="Met.files_for">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.Met.files_for.html#runtraj.models.hysplit.Met.files_for">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.Met.files_for.html#runtraj.models.hysplit.Met.files_for">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">files_for</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">window</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Path</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the met files that cover *window*, ``(start, end)`` in time order.</span>
@@ -977,7 +977,7 @@
 
 
 <div class="viewcode-block" id="Met.missing">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.Met.missing.html#runtraj.models.hysplit.Met.missing">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.Met.missing.html#runtraj.models.hysplit.Met.missing">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">missing</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">window</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">]]:</span>
@@ -1005,7 +1005,7 @@
 
 
 <div class="viewcode-block" id="Met.check_releases">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.Met.check_releases.html#runtraj.models.hysplit.Met.check_releases">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.Met.check_releases.html#runtraj.models.hysplit.Met.check_releases">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">check_releases</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">releases</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">n_hours</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return what would stop runs of *releases* before HYSPLIT starts, found without running.</span>
@@ -1189,7 +1189,7 @@
         <span class="p">]</span>
 
 <div class="viewcode-block" id="Met.check_files">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.Met.check_files.html#runtraj.models.hysplit.Met.check_files">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.Met.check_files.html#runtraj.models.hysplit.Met.check_files">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">check_files</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">files</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Path</span><span class="p">],</span> <span class="n">window</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Raise unless *files* are whole and hold every time step *window* needs.</span>
@@ -1259,7 +1259,7 @@
 
 
 <div class="viewcode-block" id="Met.readable">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.Met.readable.html#runtraj.models.hysplit.Met.readable">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.Met.readable.html#runtraj.models.hysplit.Met.readable">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">readable</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">files</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Path</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Path</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the files a transport model should read in place of *files*.</span>
@@ -1286,7 +1286,7 @@
 
 
 <div class="viewcode-block" id="Met.fetch">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.Met.fetch.html#runtraj.models.hysplit.Met.fetch">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.Met.fetch.html#runtraj.models.hysplit.Met.fetch">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">fetch</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">windows</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get the met files that cover every one of *windows*, downloading any a download lacks.</span>

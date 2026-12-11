@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=b014e292"></script>
+    <script src="../../../../_static/documentation_options.js?v=256958c1"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev61+g17ed9ff0d" />
+  <meta name="docsearch:version" content="0.1.0a10.dev64+g8caf34ba3" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -497,7 +497,7 @@
 
 
 <div class="viewcode-block" id="holds_grib">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.met.holds_grib.html#runtraj.models.flexpart.holds_grib">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.flexpart.met.holds_grib.html#runtraj.models.flexpart.holds_grib">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">holds_grib</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return whether *path* holds a GRIB message.</span>
@@ -517,7 +517,7 @@
 
 
 <div class="viewcode-block" id="grib_valid_time">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.met.grib_valid_time.html#runtraj.models.flexpart.grib_valid_time">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.flexpart.met.grib_valid_time.html#runtraj.models.flexpart.grib_valid_time">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">grib_valid_time</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Return the valid time of the first GRIB message in *path*."""</span>
     <span class="n">date</span><span class="p">,</span> <span class="n">time</span> <span class="o">=</span> <span class="n">_first_message_keys</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="p">(</span><span class="s2">"validityDate"</span><span class="p">,</span> <span class="s2">"validityTime"</span><span class="p">))</span>
@@ -560,7 +560,7 @@
 
 
 <div class="viewcode-block" id="grib_grid">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.met.grib_grid.html#runtraj.models.flexpart.grib_grid">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.flexpart.met.grib_grid.html#runtraj.models.flexpart.grib_grid">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">grib_grid</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Return the grid of the first GRIB message in *path*, such as ``0.5x0.5 deg, 720x361, from lat 90 lon 0``."""</span>
     <span class="n">di</span><span class="p">,</span> <span class="n">dj</span><span class="p">,</span> <span class="n">ni</span><span class="p">,</span> <span class="n">nj</span><span class="p">,</span> <span class="n">lat0</span><span class="p">,</span> <span class="n">lon0</span> <span class="o">=</span> <span class="n">_first_message_keys</span><span class="p">(</span>
@@ -579,7 +579,7 @@
 
 
 <div class="viewcode-block" id="grib_bounds">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.met.grib_bounds.html#runtraj.models.flexpart.grib_bounds">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.flexpart.met.grib_bounds.html#runtraj.models.flexpart.grib_bounds">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">grib_bounds</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Bounds</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return the box the grid of the first GRIB message in *path* covers.</span>
@@ -611,7 +611,7 @@
 
 
 <div class="viewcode-block" id="nxshift">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.met.nxshift.html#runtraj.models.flexpart.nxshift">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.flexpart.met.nxshift.html#runtraj.models.flexpart.nxshift">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">nxshift</span><span class="p">(</span><span class="n">source</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return FLEXPART's ``NXSHIFT`` for the files of *source*, from the first one at *path*.</span>
@@ -644,7 +644,7 @@
 
 
 <div class="viewcode-block" id="catalog">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.met.catalog.html#runtraj.models.flexpart.catalog">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.flexpart.met.catalog.html#runtraj.models.flexpart.catalog">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">catalog</span><span class="p">(</span><span class="n">directory</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span> <span class="n">pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"*"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">,</span> <span class="n">Path</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return the GRIB files in *directory* that match *pattern*, by valid time.</span>
@@ -665,7 +665,7 @@
 
 
 <div class="viewcode-block" id="files_for">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.met.files_for.html#runtraj.models.flexpart.files_for">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.flexpart.met.files_for.html#runtraj.models.flexpart.files_for">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">files_for</span><span class="p">(</span>
     <span class="n">available</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">,</span> <span class="n">Path</span><span class="p">],</span> <span class="n">r_time</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">n_hours</span><span class="p">:</span> <span class="nb">int</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">,</span> <span class="n">Path</span><span class="p">]:</span>
@@ -725,7 +725,7 @@
 
 
 <div class="viewcode-block" id="open_era5">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.met.open_era5.html#runtraj.models.flexpart.open_era5">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.flexpart.met.open_era5.html#runtraj.models.flexpart.open_era5">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">open_era5</span><span class="p">(</span><span class="n">files</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return flex_extract's ERA5 *files* as one Dataset in :func:`arlmet.open_dataset`'s layout.</span>
@@ -781,7 +781,7 @@
 
 
 <div class="viewcode-block" id="FlexpartMetConfig">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.FlexpartMetConfig.html#runtraj.models.flexpart.FlexpartMetConfig">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.flexpart.FlexpartMetConfig.html#runtraj.models.flexpart.FlexpartMetConfig">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">FlexpartMetConfig</span><span class="p">(</span><span class="n">MetConfig</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    The meteorology FLEXPART reads: a directory of GRIB files.</span>
@@ -851,7 +851,7 @@
         <span class="k">return</span> <span class="n">first</span>
 
 <div class="viewcode-block" id="FlexpartMetConfig.source">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.FlexpartMetConfig.source.html#runtraj.models.flexpart.FlexpartMetConfig.source">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.flexpart.FlexpartMetConfig.source.html#runtraj.models.flexpart.FlexpartMetConfig.source">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">source</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the weather model the files come from, ``era5``, read from the first file once, and kept.</span>
@@ -873,7 +873,7 @@
 
 
 <div class="viewcode-block" id="FlexpartMetConfig.settings">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.FlexpartMetConfig.settings.html#runtraj.models.flexpart.FlexpartMetConfig.settings">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.flexpart.FlexpartMetConfig.settings.html#runtraj.models.flexpart.FlexpartMetConfig.settings">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">settings</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return what a run records of this met: its source and its grid.</span>
@@ -895,7 +895,7 @@
 
 
 <div class="viewcode-block" id="FlexpartMetConfig.check">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.FlexpartMetConfig.check.html#runtraj.models.flexpart.FlexpartMetConfig.check">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.flexpart.FlexpartMetConfig.check.html#runtraj.models.flexpart.FlexpartMetConfig.check">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">releases</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">n_hours</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return what would stop FLEXPART from running on this met, found before any run.</span>
@@ -962,7 +962,7 @@
 
 
 <div class="viewcode-block" id="FlexpartMetConfig.open">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.FlexpartMetConfig.open.html#runtraj.models.flexpart.FlexpartMetConfig.open">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.flexpart.FlexpartMetConfig.open.html#runtraj.models.flexpart.FlexpartMetConfig.open">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">open</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">files</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span>

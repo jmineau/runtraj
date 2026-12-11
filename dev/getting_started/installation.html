@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=b014e292"></script>
+    <script src="../_static/documentation_options.js?v=256958c1"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev61+g17ed9ff0d" />
+  <meta name="docsearch:version" content="0.1.0a10.dev64+g8caf34ba3" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -545,7 +545,7 @@ first. runtraj supports HYSPLIT 5.0 and later. Unpack it, and point
 <p>runtraj runs <code class="docutils literal notranslate"><span class="pre">exec/hycs_std</span></code> under that folder and reads HYSPLIT’s data
 tables from its <code class="docutils literal notranslate"><span class="pre">bdyfiles/</span></code>. Without <code class="docutils literal notranslate"><span class="pre">directory</span></code> it runs the first
 <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code> on <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, which a cluster’s HYSPLIT module sets when you
-load it. In Python, <a class="reference internal" href="../reference/_api/runtraj.run_trajectories.html#runtraj.run_trajectories" title="runtraj.run_trajectories"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.run_trajectories()</span></code></a> takes the transport
+load it. In Python, <a class="reference internal" href="../reference/api/runtraj.run_trajectories.html#runtraj.run_trajectories" title="runtraj.run_trajectories"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.run_trajectories()</span></code></a> takes the transport
 model’s folder as <code class="docutils literal notranslate"><span class="pre">directory=</span></code>: HYSPLIT’s, as here, or a FLEXPART checkout.</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
@@ -577,7 +577,7 @@ checkout:</p>
 species files from the checkout’s <code class="docutils literal notranslate"><span class="pre">options/</span></code> folder. Install the
 <code class="docutils literal notranslate"><span class="pre">flexpart</span></code> extra too (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;runtraj[flexpart]&quot;</span></code>): it adds
 eccodes, which reads the valid time of each GRIB file, cfgrib, which
-opens them for <a class="reference internal" href="../reference/_api/runtraj.sampling.sample_met.html#runtraj.sampling.sample_met" title="runtraj.sampling.sample_met"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.sampling.sample_met()</span></code></a>, and netcdf4, which reads
+opens them for <a class="reference internal" href="../reference/api/runtraj.sampling.sample_met.html#runtraj.sampling.sample_met" title="runtraj.sampling.sample_met"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.sampling.sample_met()</span></code></a>, and netcdf4, which reads
 the particle files FLEXPART writes.</p>
 <p>The SHA-256 of the executable is part of each run’s settings, so a rebuilt
 FLEXPART gets a new settings folder. The checkout’s version is recorded

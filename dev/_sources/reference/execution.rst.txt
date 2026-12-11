@@ -56,7 +56,7 @@ Running
 -------
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    runtraj.execution.run
@@ -68,7 +68,7 @@ Workers
 -------
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    runtraj.execution.runner.resolve_compute_root
@@ -88,7 +88,7 @@ A backend of your own subclasses :class:`~runtraj.execution.Backend`
 (:ref:`plugin-backends`).
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    runtraj.execution.backends.apply_options
@@ -109,7 +109,7 @@ the task's command, the array's size, and the listing after it ends. A
 Kubernetes Job takes a submission folder too.
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    runtraj.execution.arrays.write_submission
@@ -128,7 +128,7 @@ with ``sacct`` (``squeue`` where it does not answer). The job array script reque
 near its time limit or preempts; the worker only stops, and exits with 3.
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    runtraj.execution.slurm.job_script
@@ -152,7 +152,7 @@ The PBS backend is :mod:`runtraj.execution.pbs`: it writes the job array
 script, submits it with ``qsub``, and follows it with ``qstat``.
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    runtraj.execution.pbs.job_script
@@ -169,7 +169,7 @@ Kubernetes indexed Jobs
 .. py:currentmodule:: None
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    runtraj.execution.kubernetes.job_manifest
@@ -203,7 +203,7 @@ Running every hour
 .. py:currentmodule:: None
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    runtraj.execution.kubernetes.schedule_job

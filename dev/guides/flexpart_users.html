@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=b014e292"></script>
+    <script src="../_static/documentation_options.js?v=256958c1"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev61+g17ed9ff0d" />
+  <meta name="docsearch:version" content="0.1.0a10.dev64+g8caf34ba3" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -529,13 +529,13 @@ FLEXPART’s files comes from.</p>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>One <code class="docutils literal notranslate"><span class="pre">&amp;RELEASE</span></code> group, a point at one time</p></td>
-<td><p>A <a class="reference internal" href="../reference/_api/runtraj.PointRelease.html#runtraj.PointRelease" title="runtraj.PointRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">PointRelease</span></code></a></p></td>
+<td><p>A <a class="reference internal" href="../reference/api/runtraj.PointRelease.html#runtraj.PointRelease" title="runtraj.PointRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">PointRelease</span></code></a></p></td>
 </tr>
 <tr class="row-odd"><td><p>A <code class="docutils literal notranslate"><span class="pre">&amp;RELEASE</span></code> group with <code class="docutils literal notranslate"><span class="pre">Z1</span></code> below <code class="docutils literal notranslate"><span class="pre">Z2</span></code></p></td>
-<td><p>A <a class="reference internal" href="../reference/_api/runtraj.ColumnRelease.html#runtraj.ColumnRelease" title="runtraj.ColumnRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">ColumnRelease</span></code></a></p></td>
+<td><p>A <a class="reference internal" href="../reference/api/runtraj.ColumnRelease.html#runtraj.ColumnRelease" title="runtraj.ColumnRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">ColumnRelease</span></code></a></p></td>
 </tr>
 <tr class="row-even"><td><p>Several <code class="docutils literal notranslate"><span class="pre">&amp;RELEASE</span></code> groups at one time</p></td>
-<td><p>A <a class="reference internal" href="../reference/_api/runtraj.MultiPointRelease.html#runtraj.MultiPointRelease" title="runtraj.MultiPointRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiPointRelease</span></code></a></p></td>
+<td><p>A <a class="reference internal" href="../reference/api/runtraj.MultiPointRelease.html#runtraj.MultiPointRelease" title="runtraj.MultiPointRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiPointRelease</span></code></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ZKIND</span></code>, heights above ground (1) or above sea level (2)</p></td>
 <td><p>The release’s <code class="docutils literal notranslate"><span class="pre">height_ref</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;agl&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;msl&quot;</span></code></p></td>
@@ -555,7 +555,7 @@ FLEXPART’s files comes from.</p>
 </section>
 <section id="one-run">
 <h2>One run<a class="headerlink" href="#one-run" title="Link to this heading">#</a></h2>
-<p><a class="reference internal" href="../reference/_api/runtraj.run_trajectories.html#runtraj.run_trajectories" title="runtraj.run_trajectories"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.run_trajectories()</span></code></a> runs FLEXPART once and returns the
+<p><a class="reference internal" href="../reference/api/runtraj.run_trajectories.html#runtraj.run_trajectories" title="runtraj.run_trajectories"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.run_trajectories()</span></code></a> runs FLEXPART once and returns the
 particles. Here 100 particles are followed 12 hours back from 10 m above
 ground:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">runtraj</span>

@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=b014e292"></script>
+    <script src="../../../../_static/documentation_options.js?v=256958c1"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev61+g17ed9ff0d" />
+  <meta name="docsearch:version" content="0.1.0a10.dev64+g8caf34ba3" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -465,7 +465,13 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span><span class="p">,</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">Self</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConfigDict</span><span class="p">,</span> <span class="n">Field</span><span class="p">,</span> <span class="n">field_validator</span><span class="p">,</span> <span class="n">model_validator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">ConfigDict</span><span class="p">,</span>
+    <span class="n">Field</span><span class="p">,</span>
+    <span class="n">ValidationInfo</span><span class="p">,</span>
+    <span class="n">field_validator</span><span class="p">,</span>
+    <span class="n">model_validator</span><span class="p">,</span>
+<span class="p">)</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">TransportConfig</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.particles</span><span class="w"> </span><span class="kn">import</span> <span class="n">PARTICLE_SCHEMA</span>
@@ -685,6 +691,27 @@
     <span class="s2">"nver"</span><span class="p">:</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"runtraj does not read the file of a run that splits trajectories"</span><span class="p">),</span>
 <span class="p">}</span>
 
+<span class="c1">#: Settings no program reads in some modes, with those modes and why. A</span>
+<span class="c1">#: ``config.yaml`` that sets one to anything but its default there is refused:</span>
+<span class="c1">#: it would write and record a value that changes nothing, so the same run</span>
+<span class="c1">#: would get a new settings folder. A stored run record that holds one still</span>
+<span class="c1">#: reads back. (``kagl``, ``nstr`` and ``nver`` are refused by</span>
+<span class="c1">#: :data:`~runtraj.models.hysplit.config.TRAJECTORY_FIXED` in the trajectory mode.)</span>
+<span class="n">UNREAD_SETTINGS</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"kagl"</span><span class="p">:</span> <span class="p">((</span><span class="s2">"particle"</span><span class="p">,</span> <span class="s2">"concentration"</span><span class="p">),</span> <span class="s2">"only HYSPLIT's trajectory model reads it"</span><span class="p">),</span>
+    <span class="s2">"nstr"</span><span class="p">:</span> <span class="p">((</span><span class="s2">"particle"</span><span class="p">,</span> <span class="s2">"concentration"</span><span class="p">),</span> <span class="s2">"only HYSPLIT's trajectory model reads it"</span><span class="p">),</span>
+    <span class="s2">"nver"</span><span class="p">:</span> <span class="p">((</span><span class="s2">"particle"</span><span class="p">,</span> <span class="s2">"concentration"</span><span class="p">),</span> <span class="s2">"only HYSPLIT's trajectory model reads it"</span><span class="p">),</span>
+    <span class="s2">"mhrs"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="p">(</span><span class="s2">"particle"</span><span class="p">,</span> <span class="s2">"concentration"</span><span class="p">,</span> <span class="s2">"trajectory"</span><span class="p">),</span>
+        <span class="s2">"only HYSPLIT's trajectory model reads it, and runtraj does not write it there"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"p10f"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="p">(</span><span class="s2">"particle"</span><span class="p">,</span> <span class="s2">"concentration"</span><span class="p">,</span> <span class="s2">"trajectory"</span><span class="p">),</span>
+        <span class="s2">"only HYSPLIT's dust emission module reads it, and runtraj does not run that"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"delt"</span><span class="p">:</span> <span class="p">((</span><span class="s2">"particle"</span><span class="p">,),</span> <span class="s2">"with ICHEM=8 HYSPLIT always steps 1 minute"</span><span class="p">),</span>
+<span class="p">}</span>
+
 <span class="c1">#: ``SETUP.CFG`` entries written in every run of the trajectory mode:</span>
 <span class="c1">#: heights above ground (``KAGL=1``), as ``zagl`` is in the particle table.</span>
 <span class="n">FIXED_TRAJECTORY_SETUP</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"kagl"</span><span class="p">:</span> <span class="n">TRAJECTORY_FIXED</span><span class="p">[</span><span class="s2">"kagl"</span><span class="p">][</span><span class="mi">0</span><span class="p">]}</span>
@@ -695,7 +722,7 @@
 
 
 <div class="viewcode-block" id="HysplitConfig">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.HysplitConfig.html#runtraj.models.hysplit.HysplitConfig">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.HysplitConfig.html#runtraj.models.hysplit.HysplitConfig">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">HysplitConfig</span><span class="p">(</span><span class="n">TransportConfig</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    HYSPLIT's config: every setting that shapes what it makes.</span>
@@ -719,7 +746,8 @@
 <span class="sd">    ``splitf`` and the ``fr`` group) when ``initd`` releases puffs, and</span>
 <span class="sd">    ``khinp`` and ``pinpf`` when ``ninit`` reads particles from a file. A few</span>
 <span class="sd">    are read only for HYSPLIT's concentration grid or deposition, which</span>
-<span class="sd">    runtraj does not read, and ``delt`` is overridden in this mode.</span>
+<span class="sd">    runtraj does not read. ``delt`` has no effect in this mode, and</span>
+<span class="sd">    ``config.yaml`` may not set it to anything but 0.</span>
 
 <span class="sd">    The defaults are HYSPLIT's own for a dispersion run in this mode</span>
 <span class="sd">    (``ICHEM=8``). HYSPLIT decides ``capemin``, ``cpack``, ``kblt``,</span>
@@ -888,7 +916,7 @@
         <span class="n">description</span><span class="o">=</span><span class="p">(</span>
             <span class="s2">"Integration time step, in minutes. 0 lets HYSPLIT choose; a "</span>
             <span class="s2">"negative value sets the minimum step. With ``ICHEM=8`` HYSPLIT "</span>
-            <span class="s2">"always steps 1 minute, so this setting has no effect."</span>
+            <span class="s2">"always steps 1 minute, so ``mode: particle`` refuses another value."</span>
         <span class="p">),</span>
     <span class="p">)</span>
     <span class="n">dxf</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
@@ -984,7 +1012,8 @@
         <span class="mi">0</span><span class="p">,</span>
         <span class="n">description</span><span class="o">=</span><span class="p">(</span>
             <span class="s2">"Trajectory heights above ground (1) or above sea level (0). "</span>
-            <span class="s2">"Read only by HYSPLIT's trajectory model, not by ``hycs_std``. "</span>
+            <span class="s2">"Read only by HYSPLIT's trajectory model, not by ``hycs_std``, so "</span>
+            <span class="s2">"the other modes refuse another value than 0. "</span>
             <span class="s2">"In ``mode: trajectory`` runtraj always writes 1, and refuses "</span>
             <span class="s2">"another value."</span>
         <span class="p">),</span>
@@ -1131,7 +1160,9 @@
         <span class="mi">0</span><span class="p">,</span>
         <span class="n">description</span><span class="o">=</span><span class="p">(</span>
             <span class="s2">"Trajectory restart duration limit, in hours. "</span>
-            <span class="s2">"Read only by HYSPLIT's trajectory model, not by ``hycs_std``."</span>
+            <span class="s2">"Read only by HYSPLIT's trajectory model, not by ``hycs_std``, "</span>
+            <span class="s2">"and runtraj does not write it there, so every mode refuses "</span>
+            <span class="s2">"another value than 0."</span>
         <span class="p">),</span>
     <span class="p">)</span>
     <span class="n">nbptyp</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
@@ -1161,7 +1192,8 @@
         <span class="mi">0</span><span class="p">,</span>
         <span class="n">description</span><span class="o">=</span><span class="p">(</span>
             <span class="s2">"Trajectory restart interval, in hours. "</span>
-            <span class="s2">"Read only by HYSPLIT's trajectory model, not by ``hycs_std``. "</span>
+            <span class="s2">"Read only by HYSPLIT's trajectory model, not by ``hycs_std``, so "</span>
+            <span class="s2">"the other modes refuse another value than 0. "</span>
             <span class="s2">"Refused in ``mode: trajectory``, where each release starts its "</span>
             <span class="s2">"own trajectories."</span>
         <span class="p">),</span>
@@ -1174,7 +1206,8 @@
         <span class="mi">0</span><span class="p">,</span>
         <span class="n">description</span><span class="o">=</span><span class="p">(</span>
             <span class="s2">"Trajectory vertical split number. "</span>
-            <span class="s2">"Read only by HYSPLIT's trajectory model, not by ``hycs_std``. "</span>
+            <span class="s2">"Read only by HYSPLIT's trajectory model, not by ``hycs_std``, so "</span>
+            <span class="s2">"the other modes refuse another value than 0. "</span>
             <span class="s2">"Refused in ``mode: trajectory``."</span>
         <span class="p">),</span>
     <span class="p">)</span>
@@ -1194,7 +1227,8 @@
         <span class="mf">1.0</span><span class="p">,</span>
         <span class="n">description</span><span class="o">=</span><span class="p">(</span>
             <span class="s2">"Dust threshold velocity sensitivity factor, read only by "</span>
-            <span class="s2">"HYSPLIT's dust emission module."</span>
+            <span class="s2">"HYSPLIT's dust emission module, which runtraj does not run, so "</span>
+            <span class="s2">"every mode refuses another value than 1."</span>
         <span class="p">),</span>
     <span class="p">)</span>
     <span class="n">pinbc</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
@@ -1503,6 +1537,24 @@
         <span class="k">return</span> <span class="n">data</span>
 
     <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"after"</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_refuse_unread_settings</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">info</span><span class="p">:</span> <span class="n">ValidationInfo</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Refuse, in ``config.yaml``, a setting no program reads in this mode (:data:`~runtraj.models.hysplit.config.UNREAD_SETTINGS`); a stored run record that holds one still reads."""</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">info</span><span class="o">.</span><span class="n">context</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"config_yaml"</span><span class="p">):</span>
+            <span class="k">return</span> <span class="bp">self</span>
+        <span class="n">unread</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">)</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">why</span><span class="si">}</span><span class="s2">)"</span>
+            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="p">(</span><span class="n">modes</span><span class="p">,</span> <span class="n">why</span><span class="p">)</span> <span class="ow">in</span> <span class="n">UNREAD_SETTINGS</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="ow">in</span> <span class="n">modes</span>
+            <span class="ow">and</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">model_fields</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">default</span>
+        <span class="p">]</span>
+        <span class="k">if</span> <span class="n">unread</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Not read in mode: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">mode</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="s1">'; '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">unread</span><span class="p">)</span><span class="si">}</span><span class="s2">. Delete "</span>
+                <span class="s2">"each such line from config.yaml: its value changes nothing."</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"after"</span><span class="p">)</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_validate_mode</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Refuse the settings of another mode, a concentration run without a pollutant or a grid, and a trajectory run HYSPLIT would change."""</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">!=</span> <span class="s2">"trajectory"</span><span class="p">:</span>
@@ -1688,7 +1740,7 @@
                 <span class="p">)</span>
 
 <div class="viewcode-block" id="HysplitConfig.settings">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.HysplitConfig.settings.html#runtraj.models.hysplit.HysplitConfig.settings">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.HysplitConfig.settings.html#runtraj.models.hysplit.HysplitConfig.settings">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">settings</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return what a run records of this config: the settings of its mode.</span>
@@ -1767,7 +1819,7 @@
         <span class="k">return</span> <span class="bp">self</span>
 
 <div class="viewcode-block" id="HysplitConfig.hourly_ziscale">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.HysplitConfig.hourly_ziscale.html#runtraj.models.hysplit.HysplitConfig.hourly_ziscale">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.HysplitConfig.hourly_ziscale.html#runtraj.models.hysplit.HysplitConfig.hourly_ziscale">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">hourly_ziscale</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Return ``ziscale`` as one factor per hour: a single value repeated over the run, or the list as given."""</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ziscale</span><span class="p">,</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">):</span>
@@ -1776,7 +1828,7 @@
 
 
 <div class="viewcode-block" id="HysplitConfig.realizations">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.HysplitConfig.realizations.html#runtraj.models.hysplit.HysplitConfig.realizations">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.HysplitConfig.realizations.html#runtraj.models.hysplit.HysplitConfig.realizations">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">realizations</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Self</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return *n* realizations of this config, realization ``k`` with ``seed + k``.</span>

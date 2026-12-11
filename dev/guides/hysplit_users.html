@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=b014e292"></script>
+    <script src="../_static/documentation_options.js?v=256958c1"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev61+g17ed9ff0d" />
+  <meta name="docsearch:version" content="0.1.0a10.dev64+g8caf34ba3" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -530,13 +530,13 @@ you it is the starting time and starting locations of <code class="docutils lite
 </thead>
 <tbody>
 <tr class="row-even"><td><p>A starting time and one starting location</p></td>
-<td><p>A <a class="reference internal" href="../reference/_api/runtraj.PointRelease.html#runtraj.PointRelease" title="runtraj.PointRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">PointRelease</span></code></a></p></td>
+<td><p>A <a class="reference internal" href="../reference/api/runtraj.PointRelease.html#runtraj.PointRelease" title="runtraj.PointRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">PointRelease</span></code></a></p></td>
 </tr>
 <tr class="row-odd"><td><p>Several starting locations at one time</p></td>
-<td><p>A <a class="reference internal" href="../reference/_api/runtraj.MultiPointRelease.html#runtraj.MultiPointRelease" title="runtraj.MultiPointRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiPointRelease</span></code></a></p></td>
+<td><p>A <a class="reference internal" href="../reference/api/runtraj.MultiPointRelease.html#runtraj.MultiPointRelease" title="runtraj.MultiPointRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiPointRelease</span></code></a></p></td>
 </tr>
 <tr class="row-even"><td><p>Two heights at one location, a line source</p></td>
-<td><p>A <a class="reference internal" href="../reference/_api/runtraj.ColumnRelease.html#runtraj.ColumnRelease" title="runtraj.ColumnRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">ColumnRelease</span></code></a></p></td>
+<td><p>A <a class="reference internal" href="../reference/api/runtraj.ColumnRelease.html#runtraj.ColumnRelease" title="runtraj.ColumnRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">ColumnRelease</span></code></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">KMSL</span></code>, heights above ground or above sea level</p></td>
 <td><p>The release’s <code class="docutils literal notranslate"><span class="pre">height_ref</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;agl&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;msl&quot;</span></code></p></td>
@@ -553,7 +553,7 @@ you it is the starting time and starting locations of <code class="docutils lite
 </section>
 <section id="one-run">
 <h2>One run<a class="headerlink" href="#one-run" title="Link to this heading">#</a></h2>
-<p><a class="reference internal" href="../reference/_api/runtraj.run_trajectories.html#runtraj.run_trajectories" title="runtraj.run_trajectories"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.run_trajectories()</span></code></a> runs HYSPLIT once and returns the particles.
+<p><a class="reference internal" href="../reference/api/runtraj.run_trajectories.html#runtraj.run_trajectories" title="runtraj.run_trajectories"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.run_trajectories()</span></code></a> runs HYSPLIT once and returns the particles.
 Here 200 particles leave Salt Lake City at 500 m above ground during one
 hour and are followed 6 hours forward:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [1]: </span><span class="kn">import</span><span class="w"> </span><span class="nn">runtraj</span>
@@ -646,8 +646,11 @@ file (<code class="docutils literal notranslate"><span class="pre">capemin</span
 <code class="docutils literal notranslate"><span class="pre">vscales</span></code>) is left out unless you give it, so HYSPLIT chooses. Some act
 only with another: the puff settings when <code class="docutils literal notranslate"><span class="pre">initd</span></code> releases puffs, and
 <code class="docutils literal notranslate"><span class="pre">pinpf</span></code> when <code class="docutils literal notranslate"><span class="pre">ninit</span></code> reads particles from a file. <code class="docutils literal notranslate"><span class="pre">delt</span></code> has no
-effect, since HYSPLIT steps 1 minute with <code class="docutils literal notranslate"><span class="pre">ICHEM=8</span></code>. runtraj writes the
-rest itself:</p>
+effect, since HYSPLIT steps 1 minute with <code class="docutils literal notranslate"><span class="pre">ICHEM=8</span></code>, and no program reads
+<code class="docutils literal notranslate"><span class="pre">kagl</span></code>, <code class="docutils literal notranslate"><span class="pre">nstr</span></code>, <code class="docutils literal notranslate"><span class="pre">nver</span></code>, <code class="docutils literal notranslate"><span class="pre">mhrs</span></code> or <code class="docutils literal notranslate"><span class="pre">p10f</span></code> in this mode, so
+<code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> may not set them to anything but their defaults: delete such a
+line (<code class="docutils literal notranslate"><span class="pre">delt</span></code>, <code class="docutils literal notranslate"><span class="pre">kagl</span></code> and <code class="docutils literal notranslate"><span class="pre">mhrs</span></code> are the common ones). A run record that
+already holds one still reads. runtraj writes the rest itself:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
 <col style="width: 40.0%" />
@@ -699,7 +702,7 @@ rest itself:</p>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SETUP.CFG</span></code> <code class="docutils literal notranslate"><span class="pre">ICHEM</span></code>, <code class="docutils literal notranslate"><span class="pre">IDSP</span></code></p></td>
 <td><p>8 and 2, the only values with which HYSPLIT writes particles
-(<a class="reference internal" href="../reference/_api/runtraj.models.hysplit.config.FIXED_SETUP.html#runtraj.models.hysplit.config.FIXED_SETUP" title="runtraj.models.hysplit.config.FIXED_SETUP"><code class="xref py py-data docutils literal notranslate"><span class="pre">FIXED_SETUP</span></code></a>; <code class="docutils literal notranslate"><span class="pre">ichem</span></code> may
+(<a class="reference internal" href="../reference/api/runtraj.models.hysplit.config.FIXED_SETUP.html#runtraj.models.hysplit.config.FIXED_SETUP" title="runtraj.models.hysplit.config.FIXED_SETUP"><code class="xref py py-data docutils literal notranslate"><span class="pre">FIXED_SETUP</span></code></a>; <code class="docutils literal notranslate"><span class="pre">ichem</span></code> may
 be 8 or left out); with <code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">concentration</span></code>, <code class="docutils literal notranslate"><span class="pre">ICHEM</span></code> from
 <code class="docutils literal notranslate"><span class="pre">ichem</span></code>, 0 unless set, and <code class="docutils literal notranslate"><span class="pre">IDSP</span></code> left to HYSPLIT
 (<a class="reference internal" href="concentration.html"><span class="doc">Concentration Grids</span></a>)</p></td>
@@ -715,7 +718,7 @@ ground), <code class="docutils literal notranslate"><span class="pre">tout</span
 </table>
 </div>
 <p>To read the files of one run, pass <code class="docutils literal notranslate"><span class="pre">workdir=&quot;run&quot;</span></code> to
-<a class="reference internal" href="../reference/_api/runtraj.run_trajectories.html#runtraj.run_trajectories" title="runtraj.run_trajectories"><code class="xref py py-func docutils literal notranslate"><span class="pre">run_trajectories()</span></code></a>: the folder keeps <code class="docutils literal notranslate"><span class="pre">CONTROL</span></code>,
+<a class="reference internal" href="../reference/api/runtraj.run_trajectories.html#runtraj.run_trajectories" title="runtraj.run_trajectories"><code class="xref py py-func docutils literal notranslate"><span class="pre">run_trajectories()</span></code></a>: the folder keeps <code class="docutils literal notranslate"><span class="pre">CONTROL</span></code>,
 <code class="docutils literal notranslate"><span class="pre">SETUP.CFG</span></code>, HYSPLIT’s <code class="docutils literal notranslate"><span class="pre">MESSAGE</span></code> and the particle file.</p>
 </section>
 <section id="what-runtraj-leaves-to-other-tools">

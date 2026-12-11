@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=b014e292"></script>
+    <script src="../_static/documentation_options.js?v=256958c1"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev61+g17ed9ff0d" />
+  <meta name="docsearch:version" content="0.1.0a10.dev64+g8caf34ba3" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -642,7 +642,7 @@ run long enough for the particles to leave the region of its sources
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">particles.runtraj.grid_exits(bounds)</span></code> gives where each particle first left
-a <a class="reference internal" href="../reference/_api/runtraj.Bounds.html#runtraj.Bounds" title="runtraj.Bounds"><code class="xref py py-class docutils literal notranslate"><span class="pre">Bounds</span></code></a> box, such as the edge of your study area. A
+a <a class="reference internal" href="../reference/api/runtraj.Bounds.html#runtraj.Bounds" title="runtraj.Bounds"><code class="xref py py-class docutils literal notranslate"><span class="pre">Bounds</span></code></a> box, such as the edge of your study area. A
 <code class="docutils literal notranslate"><span class="pre">(west,</span> <span class="pre">south,</span> <span class="pre">east,</span> <span class="pre">north)</span></code> tuple, a <code class="docutils literal notranslate"><span class="pre">bbox</span></code>, stands for the box.</p>
 </section>
 <section id="weighting-the-particles">
@@ -792,8 +792,8 @@ file and metadata key, for a reader in another language.</p>
 </section>
 <section id="one-file-without-a-project">
 <h3>One file without a project<a class="headerlink" href="#one-file-without-a-project" title="Link to this heading">#</a></h3>
-<p><a class="reference internal" href="../reference/_api/runtraj.read_particles.html#runtraj.read_particles" title="runtraj.read_particles"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.read_particles()</span></code></a> reads one particle file, and
-<a class="reference internal" href="../reference/_api/runtraj.particles.particles_metadata.html#runtraj.particles.particles_metadata" title="runtraj.particles.particles_metadata"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.particles.particles_metadata()</span></code></a> what it records:</p>
+<p><a class="reference internal" href="../reference/api/runtraj.read_particles.html#runtraj.read_particles" title="runtraj.read_particles"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.read_particles()</span></code></a> reads one particle file, and
+<a class="reference internal" href="../reference/api/runtraj.particles.particles_metadata.html#runtraj.particles.particles_metadata" title="runtraj.particles.particles_metadata"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.particles.particles_metadata()</span></code></a> what it records:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">path</span> <span class="o">=</span> <span class="p">(</span>
     <span class="s2">"output/particles/settings=hrrr-a3f9c2/date=2021-01-15/"</span>
     <span class="s2">"202101150800_-111.848_40.766_10.parquet"</span>
@@ -830,7 +830,7 @@ values. Write it with <a class="reference external" href="https://docs.xarray.de
 <p><code class="docutils literal notranslate"><span class="pre">decode_timedelta=False</span></code> keeps <code class="docutils literal notranslate"><span class="pre">age</span></code> in seconds rather than reading it
 as a duration. A table with several realizations is refused: select one
 first, <code class="docutils literal notranslate"><span class="pre">particles[particles.realization</span> <span class="pre">==</span> <span class="pre">k]</span></code>. The particles of
-<a class="reference internal" href="../reference/_api/runtraj.run_trajectories.html#runtraj.run_trajectories" title="runtraj.run_trajectories"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.run_trajectories()</span></code></a> convert the same way.</p>
+<a class="reference internal" href="../reference/api/runtraj.run_trajectories.html#runtraj.run_trajectories" title="runtraj.run_trajectories"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.run_trajectories()</span></code></a> convert the same way.</p>
 <p>When the particles look wrong, <a class="reference internal" href="checking.html"><span class="doc">Checking A Run</span></a> lists what to check, in
 order.</p>
 </section>

@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=b014e292"></script>
+    <script src="../../../../_static/documentation_options.js?v=256958c1"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev61+g17ed9ff0d" />
+  <meta name="docsearch:version" content="0.1.0a10.dev64+g8caf34ba3" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -519,7 +519,7 @@
 
 
 <div class="viewcode-block" id="find_program">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.find_program.html#runtraj.models.hysplit.build.find_program">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.find_program.html#runtraj.models.hysplit.build.find_program">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">find_program</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">directory</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return the HYSPLIT program called *name* that a run uses: ``exec/&lt;name&gt;`` under *directory*, else the first on ``PATH``.</span>
@@ -576,7 +576,7 @@
 
 
 <div class="viewcode-block" id="hysplit_version">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.build.hysplit_version.html#runtraj.models.hysplit.build.hysplit_version">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.build.hysplit_version.html#runtraj.models.hysplit.build.hysplit_version">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">hysplit_version</span><span class="p">(</span>
     <span class="n">directory</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">program</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"hycs_std"</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
@@ -666,7 +666,7 @@
 
 
 <div class="viewcode-block" id="data_tables">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.data_tables.html#runtraj.models.hysplit.build.data_tables">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.data_tables.html#runtraj.models.hysplit.build.data_tables">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">data_tables</span><span class="p">(</span>
     <span class="n">directory</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">program</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">HYCS_STD_FILE</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span> <span class="o">|</span> <span class="nb">bytes</span><span class="p">]:</span>

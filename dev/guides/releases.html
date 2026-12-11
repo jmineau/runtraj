@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=b014e292"></script>
+    <script src="../_static/documentation_options.js?v=256958c1"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev61+g17ed9ff0d" />
+  <meta name="docsearch:version" content="0.1.0a10.dev64+g8caf34ba3" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -533,17 +533,17 @@ source.</span><a class="headerlink" href="#id1" title="Link to this image">#</a>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="../reference/_api/runtraj.PointRelease.html#runtraj.PointRelease" title="runtraj.PointRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">PointRelease</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../reference/api/runtraj.PointRelease.html#runtraj.PointRelease" title="runtraj.PointRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">PointRelease</span></code></a></p></td>
 <td><p>An instrument sampling at one point, such as a tower inlet, a flask,
 or an aircraft or vehicle measurement</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">longitude</span></code>, <code class="docutils literal notranslate"><span class="pre">latitude</span></code>, <code class="docutils literal notranslate"><span class="pre">height</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../reference/_api/runtraj.ColumnRelease.html#runtraj.ColumnRelease" title="runtraj.ColumnRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">ColumnRelease</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../reference/api/runtraj.ColumnRelease.html#runtraj.ColumnRelease" title="runtraj.ColumnRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">ColumnRelease</span></code></a></p></td>
 <td><p>An instrument measuring the vertical column above one spot, such as a
 ground-based spectrometer (TCCON, EM27/SUN)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">longitude</span></code>, <code class="docutils literal notranslate"><span class="pre">latitude</span></code>, <code class="docutils literal notranslate"><span class="pre">bottom</span></code>, <code class="docutils literal notranslate"><span class="pre">top</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../reference/_api/runtraj.MultiPointRelease.html#runtraj.MultiPointRelease" title="runtraj.MultiPointRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiPointRelease</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../reference/api/runtraj.MultiPointRelease.html#runtraj.MultiPointRelease" title="runtraj.MultiPointRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiPointRelease</span></code></a></p></td>
 <td><p>A slanted line of sight, such as a solar-tracking spectrometer or an
 off-nadir satellite sounding, or any set of
 release points at one time</p></td>
@@ -634,8 +634,8 @@ two heights. Stacking several heights at one location would silently drop
 all but the top segment, so HYSPLIT refuses such a release: <code class="docutils literal notranslate"><span class="pre">runtraj</span>
 <span class="pre">check</span></code> lists it, and its run fails with the reason <code class="docutils literal notranslate"><span class="pre">RELEASE_REFUSED</span></code>.
 FLEXPART runs it, each point with its own particles.</p>
-<p>For a vertical column, use <a class="reference internal" href="../reference/_api/runtraj.ColumnRelease.html#runtraj.ColumnRelease" title="runtraj.ColumnRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">ColumnRelease</span></code></a>. For several separate
-heights at one location, run one <a class="reference internal" href="../reference/_api/runtraj.PointRelease.html#runtraj.PointRelease" title="runtraj.PointRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">PointRelease</span></code></a> per height (a
+<p>For a vertical column, use <a class="reference internal" href="../reference/api/runtraj.ColumnRelease.html#runtraj.ColumnRelease" title="runtraj.ColumnRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">ColumnRelease</span></code></a>. For several separate
+heights at one location, run one <a class="reference internal" href="../reference/api/runtraj.PointRelease.html#runtraj.PointRelease" title="runtraj.PointRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">PointRelease</span></code></a> per height (a
 distinct <code class="docutils literal notranslate"><span class="pre">group</span></code> in the CSV) and combine the results afterward.</p>
 </div>
 </section>
@@ -671,8 +671,8 @@ share the same <code class="docutils literal notranslate"><span class="pre">time
 2023-07-15 18:00:00,-111.848,40.766,3000,1
 </pre></div>
 </div>
-<p>Two rows at the same location make a <a class="reference internal" href="../reference/_api/runtraj.ColumnRelease.html#runtraj.ColumnRelease" title="runtraj.ColumnRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">ColumnRelease</span></code></a>. Rows at
-different locations make a <a class="reference internal" href="../reference/_api/runtraj.MultiPointRelease.html#runtraj.MultiPointRelease" title="runtraj.MultiPointRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiPointRelease</span></code></a>.</p>
+<p>Two rows at the same location make a <a class="reference internal" href="../reference/api/runtraj.ColumnRelease.html#runtraj.ColumnRelease" title="runtraj.ColumnRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">ColumnRelease</span></code></a>. Rows at
+different locations make a <a class="reference internal" href="../reference/api/runtraj.MultiPointRelease.html#runtraj.MultiPointRelease" title="runtraj.MultiPointRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiPointRelease</span></code></a>.</p>
 <p>Any other column is kept on the release in <code class="docutils literal notranslate"><span class="pre">attrs</span></code>. A <code class="docutils literal notranslate"><span class="pre">scene</span></code> or
 <code class="docutils literal notranslate"><span class="pre">site</span></code> label you add to the file is also a column of
 <code class="docutils literal notranslate"><span class="pre">project.releases</span></code> and <code class="docutils literal notranslate"><span class="pre">project.simulations</span></code>, so you can select
@@ -697,10 +697,10 @@ reads <code class="docutils literal notranslate"><span class="pre">releases.csv<
 for it, so opening a project of a hundred thousand releases takes a second
 or two. The file is still checked as it is read: a longitude out of range
 or a column of equal heights is an error at once.
-<a class="reference internal" href="../reference/_api/runtraj.releases.releases_to_frame.html#runtraj.releases.releases_to_frame" title="runtraj.releases.releases_to_frame"><code class="xref py py-func docutils literal notranslate"><span class="pre">releases_to_frame()</span></code></a> gives releases back as one
+<a class="reference internal" href="../reference/api/runtraj.releases.releases_to_frame.html#runtraj.releases.releases_to_frame" title="runtraj.releases.releases_to_frame"><code class="xref py py-func docutils literal notranslate"><span class="pre">releases_to_frame()</span></code></a> gives releases back as one
 table with a row per release point, in the same columns as the file.</p>
 <p>A project’s <code class="docutils literal notranslate"><span class="pre">releases.csv</span></code> is read automatically. To load another CSV,
-use <a class="reference internal" href="../reference/_api/runtraj.read_releases.html#runtraj.read_releases" title="runtraj.read_releases"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_releases()</span></code></a>, or pass the path to the project:</p>
+use <a class="reference internal" href="../reference/api/runtraj.read_releases.html#runtraj.read_releases" title="runtraj.read_releases"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_releases()</span></code></a>, or pass the path to the project:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">releases</span> <span class="o">=</span> <span class="n">runtraj</span><span class="o">.</span><span class="n">read_releases</span><span class="p">(</span><span class="s2">"my_releases.csv"</span><span class="p">)</span>
 <span class="n">project</span><span class="o">.</span><span class="n">add_releases</span><span class="p">(</span><span class="s2">"my_releases.csv"</span><span class="p">)</span>
 </pre></div>
@@ -714,9 +714,9 @@ column is added.</p>
 <h2>How particles are released<a class="headerlink" href="#how-particles-are-released" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">numpar</span></code> is the number of particles released in each simulation.</p>
 <ul class="simple">
-<li><p>A <a class="reference internal" href="../reference/_api/runtraj.PointRelease.html#runtraj.PointRelease" title="runtraj.PointRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">PointRelease</span></code></a> releases all of them from its one location.</p></li>
-<li><p>A <a class="reference internal" href="../reference/_api/runtraj.ColumnRelease.html#runtraj.ColumnRelease" title="runtraj.ColumnRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">ColumnRelease</span></code></a> spreads them evenly from <code class="docutils literal notranslate"><span class="pre">bottom</span></code> to <code class="docutils literal notranslate"><span class="pre">top</span></code>.</p></li>
-<li><p>A <a class="reference internal" href="../reference/_api/runtraj.MultiPointRelease.html#runtraj.MultiPointRelease" title="runtraj.MultiPointRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiPointRelease</span></code></a> divides them among its locations, and every
+<li><p>A <a class="reference internal" href="../reference/api/runtraj.PointRelease.html#runtraj.PointRelease" title="runtraj.PointRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">PointRelease</span></code></a> releases all of them from its one location.</p></li>
+<li><p>A <a class="reference internal" href="../reference/api/runtraj.ColumnRelease.html#runtraj.ColumnRelease" title="runtraj.ColumnRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">ColumnRelease</span></code></a> spreads them evenly from <code class="docutils literal notranslate"><span class="pre">bottom</span></code> to <code class="docutils literal notranslate"><span class="pre">top</span></code>.</p></li>
+<li><p>A <a class="reference internal" href="../reference/api/runtraj.MultiPointRelease.html#runtraj.MultiPointRelease" title="runtraj.MultiPointRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiPointRelease</span></code></a> divides them among its locations, and every
 location gets the same number: <code class="docutils literal notranslate"><span class="pre">numpar</span> <span class="pre">//</span> <span class="pre">n</span></code> for <code class="docutils literal notranslate"><span class="pre">n</span></code> locations, which
 HYSPLIT’s rounding often raises by one. So a run can hold up to <code class="docutils literal notranslate"><span class="pre">n</span></code>
 more particles than <code class="docutils literal notranslate"><span class="pre">numpar</span></code>. With 1000 particles over 40 locations,
@@ -743,14 +743,14 @@ that averages over one, set <code class="docutils literal notranslate"><span cla
 <p>The particles are then spread evenly over the hour. <a class="reference internal" href="choosing_settings.html"><span class="doc">Choosing Settings</span></a>
 lists the other settings HYSPLIT chooses for you.</p>
 <p>FLEXPART releases exactly <code class="docutils literal notranslate"><span class="pre">numpar</span></code> particles, all at the release’s time:
-it has no <code class="docutils literal notranslate"><span class="pre">maxpar</span></code> and no <code class="docutils literal notranslate"><span class="pre">emisshrs</span></code> here. A <a class="reference internal" href="../reference/_api/runtraj.ColumnRelease.html#runtraj.ColumnRelease" title="runtraj.ColumnRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">ColumnRelease</span></code></a> puts
+it has no <code class="docutils literal notranslate"><span class="pre">maxpar</span></code> and no <code class="docutils literal notranslate"><span class="pre">emisshrs</span></code> here. A <a class="reference internal" href="../reference/api/runtraj.ColumnRelease.html#runtraj.ColumnRelease" title="runtraj.ColumnRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">ColumnRelease</span></code></a> puts
 one particle in each of <code class="docutils literal notranslate"><span class="pre">numpar</span></code> slabs of equal depth from <code class="docutils literal notranslate"><span class="pre">bottom</span></code> to
-<code class="docutils literal notranslate"><span class="pre">top</span></code>. A <a class="reference internal" href="../reference/_api/runtraj.MultiPointRelease.html#runtraj.MultiPointRelease" title="runtraj.MultiPointRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiPointRelease</span></code></a> shares <code class="docutils literal notranslate"><span class="pre">numpar</span></code> between its
+<code class="docutils literal notranslate"><span class="pre">top</span></code>. A <a class="reference internal" href="../reference/api/runtraj.MultiPointRelease.html#runtraj.MultiPointRelease" title="runtraj.MultiPointRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiPointRelease</span></code></a> shares <code class="docutils literal notranslate"><span class="pre">numpar</span></code> between its
 locations as evenly as it goes, the first locations taking any extra: 1000
 particles over 40 locations is 25 each, and over 56 locations 18 for the
 first 48 and 17 for the rest. <code class="docutils literal notranslate"><span class="pre">numpar</span></code> must be at least the number of
 locations, or <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">check</span></code> lists the release.</p>
-<p>A <a class="reference internal" href="../reference/_api/runtraj.ColumnRelease.html#runtraj.ColumnRelease" title="runtraj.ColumnRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">ColumnRelease</span></code></a> released over more than a minute is a column of
+<p>A <a class="reference internal" href="../reference/api/runtraj.ColumnRelease.html#runtraj.ColumnRelease" title="runtraj.ColumnRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">ColumnRelease</span></code></a> released over more than a minute is a column of
 particles every minute. With <code class="docutils literal notranslate"><span class="pre">numpar:</span> <span class="pre">1000</span></code> and <code class="docutils literal notranslate"><span class="pre">emisshrs:</span> <span class="pre">0.5</span></code>, HYSPLIT
 releases 34 particles a minute, each in one of 34 slabs from <code class="docutils literal notranslate"><span class="pre">bottom</span></code> to
 <code class="docutils literal notranslate"><span class="pre">top</span></code>. HYSPLIT writes no rows at release time, so runtraj knows a
@@ -804,10 +804,10 @@ timezone attached.</p>
 <code class="docutils literal notranslate"><span class="pre">releases.csv</span></code>. They are not part of the release’s ID.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">release.coords()</span></code></dt><dd><p>The release’s points as a list of <code class="docutils literal notranslate"><span class="pre">(longitude,</span> <span class="pre">latitude,</span> <span class="pre">height)</span></code>,
-the order <a class="reference internal" href="../reference/_api/runtraj.Release.from_points.html#runtraj.Release.from_points" title="runtraj.Release.from_points"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Release.from_points()</span></code></a> takes, so
+the order <a class="reference internal" href="../reference/api/runtraj.Release.from_points.html#runtraj.Release.from_points" title="runtraj.Release.from_points"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Release.from_points()</span></code></a> takes, so
 <code class="docutils literal notranslate"><span class="pre">Release.from_points(release.time,</span> <span class="pre">release.coords())</span></code> gives the same release.
-A <a class="reference internal" href="../reference/_api/runtraj.PointRelease.html#runtraj.PointRelease" title="runtraj.PointRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">PointRelease</span></code></a> has one point, a <a class="reference internal" href="../reference/_api/runtraj.ColumnRelease.html#runtraj.ColumnRelease" title="runtraj.ColumnRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">ColumnRelease</span></code></a> two
-(bottom and top), and a <a class="reference internal" href="../reference/_api/runtraj.MultiPointRelease.html#runtraj.MultiPointRelease" title="runtraj.MultiPointRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiPointRelease</span></code></a> one per location.
+A <a class="reference internal" href="../reference/api/runtraj.PointRelease.html#runtraj.PointRelease" title="runtraj.PointRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">PointRelease</span></code></a> has one point, a <a class="reference internal" href="../reference/api/runtraj.ColumnRelease.html#runtraj.ColumnRelease" title="runtraj.ColumnRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">ColumnRelease</span></code></a> two
+(bottom and top), and a <a class="reference internal" href="../reference/api/runtraj.MultiPointRelease.html#runtraj.MultiPointRelease" title="runtraj.MultiPointRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiPointRelease</span></code></a> one per location.
 This lets code read coordinates without checking the type.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">release.geometry</span></code></dt><dd><p>A shapely geometry: a <code class="docutils literal notranslate"><span class="pre">Point</span></code>, <code class="docutils literal notranslate"><span class="pre">LineString</span></code>, or <code class="docutils literal notranslate"><span class="pre">MultiPoint</span></code>.
@@ -837,17 +837,17 @@ name, so a longitude cannot be passed as a latitude by mistake.</p>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Multi-point with </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">release</span><span class="o">.</span><span class="n">coords</span><span class="p">())</span><span class="si">}</span><span class="s2"> locations"</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>All three are subclasses of <a class="reference internal" href="../reference/_api/runtraj.Release.html#runtraj.Release" title="runtraj.Release"><code class="xref py py-class docutils literal notranslate"><span class="pre">Release</span></code></a>.</p>
+<p>All three are subclasses of <a class="reference internal" href="../reference/api/runtraj.Release.html#runtraj.Release" title="runtraj.Release"><code class="xref py py-class docutils literal notranslate"><span class="pre">Release</span></code></a>.</p>
 </section>
 <section id="building-a-release-from-a-list-of-points">
 <h3>Building a release from a list of points<a class="headerlink" href="#building-a-release-from-a-list-of-points" title="Link to this heading">#</a></h3>
-<p><a class="reference internal" href="../reference/_api/runtraj.Release.from_points.html#runtraj.Release.from_points" title="runtraj.Release.from_points"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Release.from_points()</span></code></a> takes a list of <code class="docutils literal notranslate"><span class="pre">(longitude,</span> <span class="pre">latitude,</span>
+<p><a class="reference internal" href="../reference/api/runtraj.Release.from_points.html#runtraj.Release.from_points" title="runtraj.Release.from_points"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Release.from_points()</span></code></a> takes a list of <code class="docutils literal notranslate"><span class="pre">(longitude,</span> <span class="pre">latitude,</span>
 <span class="pre">height)</span></code> tuples and returns the matching type:</p>
 <ul class="simple">
-<li><p>one tuple gives a <a class="reference internal" href="../reference/_api/runtraj.PointRelease.html#runtraj.PointRelease" title="runtraj.PointRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">PointRelease</span></code></a>;</p></li>
-<li><p>two tuples at the same location give a <a class="reference internal" href="../reference/_api/runtraj.ColumnRelease.html#runtraj.ColumnRelease" title="runtraj.ColumnRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">ColumnRelease</span></code></a>, with
+<li><p>one tuple gives a <a class="reference internal" href="../reference/api/runtraj.PointRelease.html#runtraj.PointRelease" title="runtraj.PointRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">PointRelease</span></code></a>;</p></li>
+<li><p>two tuples at the same location give a <a class="reference internal" href="../reference/api/runtraj.ColumnRelease.html#runtraj.ColumnRelease" title="runtraj.ColumnRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">ColumnRelease</span></code></a>, with
 <code class="docutils literal notranslate"><span class="pre">bottom</span></code> and <code class="docutils literal notranslate"><span class="pre">top</span></code> in the right order;</p></li>
-<li><p>anything else gives a <a class="reference internal" href="../reference/_api/runtraj.MultiPointRelease.html#runtraj.MultiPointRelease" title="runtraj.MultiPointRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiPointRelease</span></code></a>.</p></li>
+<li><p>anything else gives a <a class="reference internal" href="../reference/api/runtraj.MultiPointRelease.html#runtraj.MultiPointRelease" title="runtraj.MultiPointRelease"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiPointRelease</span></code></a>.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">r</span> <span class="o">=</span> <span class="n">runtraj</span><span class="o">.</span><span class="n">Release</span><span class="o">.</span><span class="n">from_points</span><span class="p">(</span>
     <span class="n">time</span><span class="o">=</span><span class="s2">"2023-07-15 18:00:00"</span><span class="p">,</span>

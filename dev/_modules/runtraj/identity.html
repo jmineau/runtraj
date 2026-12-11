@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=b014e292"></script>
+    <script src="../../_static/documentation_options.js?v=256958c1"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev61+g17ed9ff0d" />
+  <meta name="docsearch:version" content="0.1.0a10.dev64+g8caf34ba3" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -483,7 +483,7 @@
 
 
 <div class="viewcode-block" id="canonical">
-<a class="viewcode-back" href="../../reference/_api/runtraj.identity.canonical.html#runtraj.identity.canonical">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.identity.canonical.html#runtraj.identity.canonical">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">canonical</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Return *value* with the spellings that mean the same thing made equal."""</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">):</span>
@@ -501,7 +501,7 @@
 
 
 <div class="viewcode-block" id="settings_hash">
-<a class="viewcode-back" href="../../reference/_api/runtraj.identity.settings_hash.html#runtraj.identity.settings_hash">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.identity.settings_hash.html#runtraj.identity.settings_hash">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">settings_hash</span><span class="p">(</span><span class="n">settings</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return the SHA-256 hex digest of *settings*.</span>
@@ -519,7 +519,7 @@
 
 
 <div class="viewcode-block" id="run_settings">
-<a class="viewcode-back" href="../../reference/_api/runtraj.identity.run_settings.html#runtraj.identity.run_settings">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.identity.run_settings.html#runtraj.identity.run_settings">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">run_settings</span><span class="p">(</span>
     <span class="n">transport</span><span class="p">:</span> <span class="n">TransportConfig</span><span class="p">,</span>
     <span class="n">met</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
@@ -552,7 +552,7 @@
 
 
 <div class="viewcode-block" id="transport_from_settings">
-<a class="viewcode-back" href="../../reference/_api/runtraj.identity.transport_from_settings.html#runtraj.identity.transport_from_settings">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.identity.transport_from_settings.html#runtraj.identity.transport_from_settings">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">transport_from_settings</span><span class="p">(</span><span class="n">stored</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">TransportConfig</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return the transport model's config a run settings record holds.</span>
@@ -568,7 +568,7 @@
 
 
 <div class="viewcode-block" id="read_run_settings">
-<a class="viewcode-back" href="../../reference/_api/runtraj.identity.read_run_settings.html#runtraj.identity.read_run_settings">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.identity.read_run_settings.html#runtraj.identity.read_run_settings">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">read_run_settings</span><span class="p">(</span><span class="n">stored</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return the run settings a ``_settings.yaml`` records, read through the current classes.</span>
@@ -612,7 +612,7 @@
 
 
 <div class="viewcode-block" id="runtraj_version">
-<a class="viewcode-back" href="../../reference/_api/runtraj.identity.runtraj_version.html#runtraj.identity.runtraj_version">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.identity.runtraj_version.html#runtraj.identity.runtraj_version">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">runtraj_version</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Return the installed runtraj version, as ``runtraj.__version__`` does."""</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">importlib.metadata</span><span class="w"> </span><span class="kn">import</span> <span class="n">PackageNotFoundError</span><span class="p">,</span> <span class="n">version</span>
@@ -625,7 +625,7 @@
 
 
 <div class="viewcode-block" id="file_stamp">
-<a class="viewcode-back" href="../../reference/_api/runtraj.identity.file_stamp.html#runtraj.identity.file_stamp">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.identity.file_stamp.html#runtraj.identity.file_stamp">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">file_stamp</span><span class="p">(</span><span class="n">digest</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">realization</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">bytes</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return what a result file records besides its contents, as Parquet file metadata.</span>
@@ -650,7 +650,7 @@
 
 
 <div class="viewcode-block" id="stage_hash">
-<a class="viewcode-back" href="../../reference/_api/runtraj.identity.stage_hash.html#runtraj.identity.stage_hash">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.identity.stage_hash.html#runtraj.identity.stage_hash">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">stage_hash</span><span class="p">(</span>
     <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">settings</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
