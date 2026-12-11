@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=e22dcd31"></script>
+    <script src="../../../_static/documentation_options.js?v=c6805470"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev52+g6ffcbe8b9" />
+  <meta name="docsearch:version" content="0.1.0a10.dev53+gffe6ec778" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -730,10 +730,15 @@
 
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_status</span><span class="p">(</span><span class="n">project</span><span class="p">:</span> <span class="n">Project</span><span class="p">,</span> <span class="n">release_ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Return the status table of the simulations of *release_ids*."""</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_status</span><span class="p">(</span>
+    <span class="n">project</span><span class="p">:</span> <span class="n">Project</span><span class="p">,</span> <span class="n">release_ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">stopped</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return the status table of the simulations of *release_ids*, with ``attrs["stopped"]`` set when the run that made them was stopped."""</span>
     <span class="n">sims</span> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">simulations</span>
-    <span class="k">return</span> <span class="n">project</span><span class="o">.</span><span class="n">status</span><span class="p">(</span><span class="n">sims</span><span class="p">[</span><span class="n">sims</span><span class="p">[</span><span class="s2">"release"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">release_ids</span><span class="p">)])</span>
+    <span class="n">table</span> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">status</span><span class="p">(</span><span class="n">sims</span><span class="p">[</span><span class="n">sims</span><span class="p">[</span><span class="s2">"release"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">release_ids</span><span class="p">)])</span>
+    <span class="k">if</span> <span class="n">stopped</span><span class="p">:</span>
+        <span class="n">table</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"stopped"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">return</span> <span class="n">table</span>
 
 
 <div class="viewcode-block" id="run">
@@ -810,7 +815,9 @@
 <span class="sd">    A run stopped with SIGTERM or Ctrl-C does not raise: the workers stop,</span>
 <span class="sd">    what finished is kept, and this returns the status table, which marks</span>
 <span class="sd">    the rest ``pending`` or ``interrupted``, so ``runtraj run`` exits with</span>
-<span class="sd">    3. Whoever started the task decides whether it runs again: the Slurm job array</span>
+<span class="sd">    3. With ``skip_existing=False`` the results the run did not reach are</span>
+<span class="sd">    the old ones, which the status counts as complete, so the table has</span>
+<span class="sd">    ``attrs["stopped"]`` set, and ``runtraj run`` exits with 3 for it. Whoever started the task decides whether it runs again: the Slurm job array</span>
 <span class="sd">    script requeues it after the time-limit notice or a preemption</span>
 <span class="sd">    (:func:`runtraj.execution.slurm.job_script`), and a Kubernetes Job retries it</span>
 <span class="sd">    (:mod:`runtraj.execution.kubernetes`). It then skips what it finished.</span>
@@ -828,8 +835,8 @@
         <span class="c1"># One task of a job array, in this process, whatever the backend. A</span>
         <span class="c1"># task stopped with work left exits with 3, and its scheduler starts</span>
         <span class="c1"># it again (the Slurm job script, a Kubernetes pod failure policy).</span>
-        <span class="n">run_here</span><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="n">todo</span><span class="p">,</span> <span class="n">execution</span><span class="p">,</span> <span class="n">skip_existing</span><span class="p">,</span> <span class="n">compute_root</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">_status</span><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="n">todo</span><span class="p">)</span>
+        <span class="n">stopped</span> <span class="o">=</span> <span class="n">run_here</span><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="n">todo</span><span class="p">,</span> <span class="n">execution</span><span class="p">,</span> <span class="n">skip_existing</span><span class="p">,</span> <span class="n">compute_root</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">_status</span><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="n">todo</span><span class="p">,</span> <span class="n">stopped</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">backend</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
         <span class="n">project</span><span class="p">,</span>
         <span class="n">todo</span><span class="p">,</span>
@@ -853,12 +860,12 @@
     <span class="n">execution</span><span class="p">:</span> <span class="n">ExecutionConfig</span><span class="p">,</span>
     <span class="n">skip_existing</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
     <span class="n">compute_root</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Run *release_ids* in this process, ``cpus`` at a time, so Ctrl-C and SIGTERM stop the workers and progress prints as it happens."""</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Run *release_ids* in this process, ``cpus`` at a time, so Ctrl-C and SIGTERM stop the workers and progress prints as it happens, and return whether the run was stopped."""</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.pool</span><span class="w"> </span><span class="kn">import</span> <span class="n">run_releases</span>
 
     <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"run(</span><span class="si">%s</span><span class="s2">): </span><span class="si">%d</span><span class="s2"> releases"</span><span class="p">,</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">project</span><span class="o">.</span><span class="n">variants</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">release_ids</span><span class="p">))</span>
-    <span class="n">run_releases</span><span class="p">(</span>
+    <span class="k">return</span> <span class="n">run_releases</span><span class="p">(</span>
         <span class="n">project</span><span class="p">,</span>
         <span class="n">release_ids</span><span class="p">,</span>
         <span class="n">compute_root</span><span class="o">=</span><span class="n">resolve_compute_root</span><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="n">compute_root</span><span class="p">),</span>
@@ -932,8 +939,8 @@
         <span class="p">)</span>
         <span class="k">if</span> <span class="n">unrun</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">_fetch_here</span><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="n">unrun</span><span class="p">)</span>
-        <span class="n">run_here</span><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="n">releases</span><span class="p">,</span> <span class="n">execution</span><span class="p">,</span> <span class="n">skip_existing</span><span class="p">,</span> <span class="n">compute_root</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">_status</span><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="n">releases</span><span class="p">)</span></div>
+        <span class="n">stopped</span> <span class="o">=</span> <span class="n">run_here</span><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="n">releases</span><span class="p">,</span> <span class="n">execution</span><span class="p">,</span> <span class="n">skip_existing</span><span class="p">,</span> <span class="n">compute_root</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">_status</span><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="n">releases</span><span class="p">,</span> <span class="n">stopped</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="LocalBackend.describe">

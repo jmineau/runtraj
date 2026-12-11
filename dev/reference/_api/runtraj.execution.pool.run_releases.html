@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=e22dcd31"></script>
+    <script src="../../_static/documentation_options.js?v=c6805470"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev52+g6ffcbe8b9" />
+  <meta name="docsearch:version" content="0.1.0a10.dev53+gffe6ec778" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1109,11 +1109,11 @@
 <dl class="py function">
 <dt class="sig sig-object py" id="runtraj.execution.pool.run_releases">
 <span class="sig-prename descclassname"><span class="pre">runtraj.execution.pool.</span></span><span class="sig-name descname"><span class="pre">run_releases</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">project</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">release_ids</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">compute_root</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">execution</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">skip_existing</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/runtraj/execution/pool.html#run_releases"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#runtraj.execution.pool.run_releases" title="Link to this definition">#</a></dt>
-<dd><p>Run a list of releases, in this process or in a process pool.</p>
+<dd><p>Run a list of releases, in this process or in a process pool, and return whether the run was stopped.</p>
 <p>Pool workers open the project again from its
 directory, with the same output directory. Ctrl-C, or a SIGTERM such as Slurm preemption or a stopped
 pod, stops the batch: the transport model runs in progress are ended, the workers exit, and this logs
-how many releases had finished and returns. What finished is in the output directory, with a failure
+how many releases had finished and returns True. What finished is in the output directory, with a failure
 record for each simulation that failed; a run that was cut off leaves only its log line, so it is
 <code class="docutils literal notranslate"><span class="pre">interrupted</span></code> in <a class="reference internal" href="runtraj.Project.status.html#runtraj.Project.status" title="runtraj.Project.status"><code class="xref py py-meth docutils literal notranslate"><span class="pre">runtraj.Project.status()</span></code></a>.</p>
 <p>An error that escapes a release’s own handling (<a class="reference internal" href="runtraj.execution.worker.run_release.html#runtraj.execution.worker.run_release" title="runtraj.execution.worker.run_release"><code class="xref py py-func docutils literal notranslate"><span class="pre">run_release()</span></code></a> records a failure
@@ -1132,8 +1132,13 @@ to each run. Defaults to the project’s.</p></li>
 <li><p><strong>skip_existing</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></span>) – Keep particles and stage files that already exist.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span></p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Whether the run was stopped before every release was run. Without
+<code class="docutils literal notranslate"><span class="pre">skip_existing</span></code> the results the stopped run did not reach are
+still the old ones, which the status counts as complete.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></span></p>
 </dd>
 </dl>
 </dd></dl>

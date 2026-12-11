@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=e22dcd31"></script>
+    <script src="../../../_static/documentation_options.js?v=c6805470"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev52+g6ffcbe8b9" />
+  <meta name="docsearch:version" content="0.1.0a10.dev53+gffe6ec778" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -676,9 +676,9 @@
     <span class="n">compute_root</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
     <span class="n">execution</span><span class="p">:</span> <span class="n">ExecutionConfig</span><span class="p">,</span>
     <span class="n">skip_existing</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Run *release_ids* in ``execution.cpus`` worker processes, one release in each at a time.</span>
+<span class="sd">    Run *release_ids* in ``execution.cpus`` worker processes, one release in each at a time, and return whether the run was stopped.</span>
 
 <span class="sd">    Only as many releases are given to the pool as there are workers, so a</span>
 <span class="sd">    release given to it is a release in progress. If a worker dies without</span>
@@ -728,6 +728,7 @@
                     <span class="n">_log_progress</span><span class="p">(</span><span class="n">rid</span><span class="p">,</span> <span class="n">problems</span><span class="p">,</span> <span class="n">done</span><span class="p">,</span> <span class="n">total</span><span class="p">)</span>
             <span class="c1"># Normal completion: let the workers exit on their own.</span>
             <span class="n">executor</span><span class="o">.</span><span class="n">shutdown</span><span class="p">()</span>
+            <span class="k">return</span> <span class="kc">False</span>
         <span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
             <span class="c1"># Preempted or Ctrl-C: SIGTERM the workers, which end their runs</span>
             <span class="c1"># and exit; what finished is written.</span>
@@ -735,6 +736,7 @@
                 <span class="s2">"stopped after </span><span class="si">%d</span><span class="s2"> of </span><span class="si">%d</span><span class="s2"> releases; the rest did not run"</span><span class="p">,</span> <span class="n">done</span><span class="p">,</span> <span class="n">total</span>
             <span class="p">)</span>
             <span class="n">_stop_workers</span><span class="p">(</span><span class="n">executor</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">True</span>
         <span class="k">except</span> <span class="n">BrokenProcessPool</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
             <span class="c1"># A release that finished in the same moment is not lost.</span>
             <span class="n">lost</span> <span class="o">=</span> <span class="p">[</span>
@@ -768,14 +770,14 @@
     <span class="n">compute_root</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
     <span class="n">execution</span><span class="p">:</span> <span class="n">ExecutionConfig</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">skip_existing</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Run a list of releases, in this process or in a process pool.</span>
+<span class="sd">    Run a list of releases, in this process or in a process pool, and return whether the run was stopped.</span>
 
 <span class="sd">    Pool workers open the project again from its</span>
 <span class="sd">    directory, with the same output directory. Ctrl-C, or a SIGTERM such as Slurm preemption or a stopped</span>
 <span class="sd">    pod, stops the batch: the transport model runs in progress are ended, the workers exit, and this logs</span>
-<span class="sd">    how many releases had finished and returns. What finished is in the output directory, with a failure</span>
+<span class="sd">    how many releases had finished and returns True. What finished is in the output directory, with a failure</span>
 <span class="sd">    record for each simulation that failed; a run that was cut off leaves only its log line, so it is</span>
 <span class="sd">    ``interrupted`` in :meth:`runtraj.Project.status`.</span>
 
@@ -798,9 +800,16 @@
 <span class="sd">        to each run. Defaults to the project's.</span>
 <span class="sd">    skip_existing : bool, default True</span>
 <span class="sd">        Keep particles and stage files that already exist.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    bool</span>
+<span class="sd">        Whether the run was stopped before every release was run. Without</span>
+<span class="sd">        ``skip_existing`` the results the stopped run did not reach are</span>
+<span class="sd">        still the old ones, which the status counts as complete.</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">release_ids</span><span class="p">:</span>
-        <span class="k">return</span>
+        <span class="k">return</span> <span class="kc">False</span>
     <span class="n">execution</span> <span class="o">=</span> <span class="n">execution</span> <span class="k">if</span> <span class="n">execution</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">project</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">execution</span>
     <span class="n">total</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">release_ids</span><span class="p">)</span>
 
@@ -817,11 +826,11 @@
                     <span class="p">)</span>
                 <span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
                     <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"stopped at </span><span class="si">%s</span><span class="s2">; the rest did not run"</span><span class="p">,</span> <span class="n">release_id</span><span class="p">)</span>
-                    <span class="k">return</span>
+                    <span class="k">return</span> <span class="kc">True</span>
                 <span class="n">_log_progress</span><span class="p">(</span><span class="n">release_id</span><span class="p">,</span> <span class="n">problems</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">total</span><span class="p">)</span>
-        <span class="k">return</span>
+        <span class="k">return</span> <span class="kc">False</span>
 
-    <span class="n">_run_in_pool</span><span class="p">(</span>
+    <span class="k">return</span> <span class="n">_run_in_pool</span><span class="p">(</span>
         <span class="n">project</span><span class="p">,</span>
         <span class="n">release_ids</span><span class="p">,</span>
         <span class="n">compute_root</span><span class="o">=</span><span class="n">compute_root</span><span class="p">,</span>

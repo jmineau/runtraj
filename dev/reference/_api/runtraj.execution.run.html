@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=e22dcd31"></script>
+    <script src="../../_static/documentation_options.js?v=c6805470"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev52+g6ffcbe8b9" />
+  <meta name="docsearch:version" content="0.1.0a10.dev53+gffe6ec778" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1164,7 +1164,9 @@ failed and why, and which did not finish.</p>
 <p>A run stopped with SIGTERM or Ctrl-C does not raise: the workers stop,
 what finished is kept, and this returns the status table, which marks
 the rest <code class="docutils literal notranslate"><span class="pre">pending</span></code> or <code class="docutils literal notranslate"><span class="pre">interrupted</span></code>, so <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">run</span></code> exits with
-3. Whoever started the task decides whether it runs again: the Slurm job array
+3. With <code class="docutils literal notranslate"><span class="pre">skip_existing=False</span></code> the results the run did not reach are
+the old ones, which the status counts as complete, so the table has
+<code class="docutils literal notranslate"><span class="pre">attrs[&quot;stopped&quot;]</span></code> set, and <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">run</span></code> exits with 3 for it. Whoever started the task decides whether it runs again: the Slurm job array
 script requeues it after the time-limit notice or a preemption
 (<a class="reference internal" href="runtraj.execution.slurm.job_script.html#runtraj.execution.slurm.job_script" title="runtraj.execution.slurm.job_script"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.execution.slurm.job_script()</span></code></a>), and a Kubernetes Job retries it
 (<a class="reference internal" href="../execution.html#module-runtraj.execution.kubernetes" title="runtraj.execution.kubernetes"><code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.execution.kubernetes</span></code></a>). It then skips what it finished.</p>
