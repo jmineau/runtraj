@@ -38,7 +38,6 @@ files a run gets, whatever time the run ends at.
 from __future__ import annotations
 
 import bisect
-import datetime as dt
 import json
 import math
 import tempfile
@@ -120,7 +119,6 @@ class ReplayModel(TransportModel[ReplayConfig]):
         release: Release,
         config: ReplayConfig,
         met: ReplayMet,
-        window: tuple[dt.datetime, dt.datetime],
         workdir: Path | None = None,
         timeout: int | None = None,
     ) -> ModelRun:

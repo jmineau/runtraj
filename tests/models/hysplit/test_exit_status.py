@@ -9,7 +9,6 @@ import pytest
 from runtraj import Project
 from runtraj.config import ProjectConfig
 from runtraj.exceptions import FailureReason, SimulationError
-from runtraj.models import run_window
 from runtraj.models.hysplit import HysplitConfig, HysplitModel
 from runtraj.models.hysplit.particle import PARTICLE_FILE
 from runtraj.releases import PointRelease
@@ -60,7 +59,6 @@ def _model_run(tmp_path: Path, build: Path, outdt: int):
         RELEASE,
         config,
         make_met_config(tmp_path / "met"),
-        run_window(RELEASE.time, N_HOURS),
         workdir,
         timeout=30,
     )

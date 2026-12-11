@@ -112,7 +112,7 @@ def test_hysplit_model_reads_the_met_in_place_and_records_the_source(
     monkeypatch.setattr(Met, "readable", lambda self, files: cropped)
 
     result = HysplitModel().run(
-        point_release, params, met, window, tmp_path / "work", timeout=30
+        point_release, params, met, tmp_path / "work", timeout=30
     )
 
     assert isinstance(result, ModelRun)
@@ -130,7 +130,7 @@ def test_run_particles_goes_through_the_model_the_settings_name(
     class _Model(TransportModel):
         name = "hysplit"
 
-        def run(self, release, params, met, window, workdir=None, timeout=None):
+        def run(self, release, params, met, workdir=None, timeout=None):
             calls.append({"release": release, "timeout": timeout, "workdir": workdir})
             particles = pd.DataFrame(
                 {
@@ -169,7 +169,7 @@ class _Plain(TransportModel):
 
     name = "plain"
 
-    def run(self, release, config, met, window, workdir=None, timeout=None):
+    def run(self, release, config, met, workdir=None, timeout=None):
         raise NotImplementedError
 
 
@@ -190,14 +190,13 @@ class _EchoModel(TransportModel):
     def data_files(self, config):
         return None
 
-    def run(self, release, config, met, window, workdir=None, timeout=None):
+    def run(self, release, config, met, workdir=None, timeout=None):
         if workdir is not None:
             (workdir / "CONTROL").write_text("")
         type(self).seen = {
             "config": config,
             "met": met,
             "workdir": workdir,
-            "window": window,
             "timeout": timeout,
         }
         particles = pd.DataFrame(
@@ -246,8 +245,6 @@ def test_run_trajectories_returns_the_particles_and_removes_its_workdir(
     workdir = echo.seen["workdir"]
     assert workdir.name.startswith("runtraj-")
     assert not workdir.exists()
-    start, end = echo.seen["window"]
-    assert end == point_release.time and (end - start).total_seconds() == 24 * 3600
 
 
 def test_run_trajectories_keeps_a_workdir_it_was_given(tmp_path, point_release, echo):
@@ -278,12 +275,12 @@ class _Logged(_EchoModel):
     fails = False
     given = None
 
-    def run(self, release, config, met, window, workdir=None, timeout=None):
+    def run(self, release, config, met, workdir=None, timeout=None):
         type(self).given = workdir
         (workdir / self.log_file).write_text("model log\n")
         if self.fails:
             raise SimulationError("it failed")
-        return super().run(release, config, met, window, workdir, timeout)
+        return super().run(release, config, met, workdir, timeout)
 
 
 def test_a_model_given_no_workdir_runs_in_a_temporary_one_and_its_log_is_read(

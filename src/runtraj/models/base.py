@@ -410,7 +410,7 @@ class TransportModel(ABC, Generic[C]):
     ...     config_class = StillConfig
     ...     met_config_class = StillMet
     ...
-    ...     def run(self, release, config, met, window, workdir=None, timeout=None):
+    ...     def run(self, release, config, met, workdir=None, timeout=None):
     ...         return ModelRun(result=...)
     >>> StillModel().result(StillConfig(n_hours=-24))
     'particles'
@@ -440,7 +440,6 @@ class TransportModel(ABC, Generic[C]):
         release: Release,
         config: C,
         met: Any,
-        window: tuple[dt.datetime, dt.datetime],
         workdir: Path | None = None,
         timeout: int | None = None,
     ) -> ModelRun:
@@ -448,7 +447,11 @@ class TransportModel(ABC, Generic[C]):
         Run one release and return what it made.
 
         The result is the model's own: runtraj checks it afterwards, and
-        adds the release heights to particles (:func:`run_model`).
+        adds the release heights to particles (:func:`run_model`). The run
+        covers ``run_window(release.time, config.n_hours)``
+        (:func:`runtraj.models.run_window`), and its met files are found for
+        ``met_window(release.time, config.n_hours, met.needs_next_step)``
+        (:func:`runtraj.models.met_window`).
 
         Parameters
         ----------
@@ -459,11 +462,6 @@ class TransportModel(ABC, Generic[C]):
         met : BaseModel
             The meteorology, of the model's ``met_config_class``. In a
             project its directories are absolute.
-        window : tuple of datetime
-            The time the run covers, ``(start, end)`` in time order
-            (:func:`runtraj.models.run_window`). The met files are found for
-            ``met_window(release.time, config.n_hours, met.needs_next_step)``
-            (:func:`runtraj.models.met_window`).
         workdir : Path, optional
             An empty directory for the run's files, kept when the run fails,
             or a temporary one. ``None`` for a model that does not need one

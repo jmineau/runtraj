@@ -129,7 +129,7 @@ class SlowModel(TransportModel):
     def data_files(self, config):
         return None
 
-    def run(self, release, config, met, window, workdir=None, timeout=None):
+    def run(self, release, config, met, workdir=None, timeout=None):
         here = Path(os.environ["SLOW_DIR"])
         exe = workdir / "hycs_std"
         exe.write_text(

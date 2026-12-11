@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import contextlib
-import datetime as dt
 import hashlib
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -228,14 +227,13 @@ class HysplitModel(TransportModel[HysplitConfig]):
         release: Release,
         config: HysplitConfig,
         met: HysplitMetConfig,
-        window: tuple[dt.datetime, dt.datetime],
         workdir: Path | None = None,
         timeout: int | None = None,
     ) -> ModelRun:
         """
         Run HYSPLIT for one release in *workdir* and return its particles, its grids in the concentration mode, or its trajectories.
 
-        It finds the met files that cover *window*, up to the met step at
+        It finds the met files that cover the run (:func:`~runtraj.models.met_window`), up to the met step at
         or after its end, which HYSPLIT interpolates, cropped when the met
         is. Its output is ``hysplit.log`` in *workdir*, which runtraj reads in
         as the run's log (:attr:`log_file`). The release

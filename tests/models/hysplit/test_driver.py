@@ -678,14 +678,11 @@ def _ending_at(minute: int) -> list[list[float]]:
 
 
 def _run(tmp_path, release, config=None):
-    from runtraj.models import run_window
-
     config = config or _config()
     make_met_files(tmp_path / "met", release.time, config.n_hours)
     met = make_met_config(tmp_path / "met")
-    window = run_window(release.time, config.n_hours)
     (tmp_path / "run").mkdir(exist_ok=True)
-    return HysplitModel().run(release, config, met, window, tmp_path / "run", timeout=5)
+    return HysplitModel().run(release, config, met, tmp_path / "run", timeout=5)
 
 
 def test_a_run_whose_particles_left_the_domain_early_is_complete(

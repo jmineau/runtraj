@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import contextlib
-import datetime as dt
 import hashlib
 import os
 import subprocess
@@ -16,7 +15,7 @@ import pandas as pd
 
 from runtraj._process import read_log, run_program
 from runtraj.exceptions import FailureReason, ProgramNotFoundError, SimulationError
-from runtraj.models import ModelRun, TransportModel
+from runtraj.models import ModelRun, TransportModel, run_window
 from runtraj.models.base import CHECK_COLUMNS
 from runtraj.particles.table import column_release_rows
 from runtraj.releases import ColumnRelease, MultiPointRelease
@@ -209,7 +208,6 @@ class FlexpartModel(TransportModel[FlexpartConfig]):
         release: Release,
         config: FlexpartConfig,
         met: FlexpartMetConfig,
-        window: tuple[dt.datetime, dt.datetime],
         workdir: Path | None = None,
         timeout: int | None = None,
     ) -> ModelRun:
@@ -219,7 +217,7 @@ class FlexpartModel(TransportModel[FlexpartConfig]):
         Raises
         ------
         MeteorologyError
-            Before FLEXPART runs, when the met files do not cover *window*,
+            Before FLEXPART runs, when the met files do not cover the run,
             the run ends on the first or last of them, or one between is
             missing (:func:`~runtraj.models.flexpart.met.files_for`).
         SimulationError
@@ -232,6 +230,7 @@ class FlexpartModel(TransportModel[FlexpartConfig]):
         assert workdir is not None, "runtraj gives FLEXPART a workdir (needs_workdir)"
         available = catalog(met.directory, met.pattern)
         met_files = files_for(available, release.time, config.n_hours)
+        window = run_window(release.time, config.n_hours)
         write_inputs(workdir, release, config, met, window, met_files)
         run_flexpart(workdir, config, timeout)
         outputs = sorted((workdir / "output").glob("partoutput_*.nc"))
