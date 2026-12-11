@@ -140,6 +140,19 @@ def test_runtraj_submit_uses_the_backend_config_yaml_names(tmp_path):
     assert execution.block.cpus == 2
 
 
+def test_a_project_on_a_plug_in_backend_runs_its_own_task(tmp_path):
+    """--task replaces the backend with local, which no longer reads the plug-in's block (#461)."""
+    project = _on_queue(hourly_project(tmp_path, 2))
+
+    result = CliRunner().invoke(
+        app, ["run", str(project.directory), "--task", "0/2", "--cpus", "1"]
+    )
+
+    # The task starts, and fails for want of met files; the refused config was exit 2.
+    assert result.exit_code == 1, result.output
+    assert "'myqueue' is not a setting" not in result.output
+
+
 def test_runtraj_status_lists_the_backend_s_jobs(tmp_path):
     project = _on_queue(hourly_project(tmp_path, 1))
 

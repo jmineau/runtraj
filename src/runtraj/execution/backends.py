@@ -250,8 +250,10 @@ def apply_options(
     Put the command line's ``--backend``, ``--n-workers`` and ``--cpus`` into execution *settings*.
 
     Each option replaces its setting in the block of the backend it is for:
-    *backend* replaces ``backend``, and *n_workers* and *cpus* go in the
-    block of the backend *settings* then names (``local`` when none).
+    *backend* replaces ``backend`` (and drops the block of a backend in
+    another package it replaces, which no longer names it), and *n_workers*
+    and *cpus* go in the block of the backend *settings* then names
+    (``local`` when none).
 
     Raises
     ------
@@ -262,6 +264,9 @@ def apply_options(
         If the backend is an import path that cannot be imported here.
     """
     if backend is not None:
+        old = settings.get("backend", "local")
+        if old not in BACKENDS and old != backend:
+            settings.pop(get_backend(old).name, None)
         settings["backend"] = backend
     if n_workers is not None:
         found = get_backend(settings.get("backend", "local"))
