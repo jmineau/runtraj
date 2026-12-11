@@ -104,17 +104,19 @@ def grib_source(path: str | Path) -> str:
 
 
 def grib_grid(path: str | Path) -> str:
-    """Return the grid of the first GRIB message in *path*, such as ``0.5x0.5 deg, 720x361``."""
-    di, dj, ni, nj = _first_message_keys(
+    """Return the grid of the first GRIB message in *path*, such as ``0.5x0.5 deg, 720x361, from lat 90 lon 0``."""
+    di, dj, ni, nj, lat0, lon0 = _first_message_keys(
         path,
         (
             "iDirectionIncrementInDegrees",
             "jDirectionIncrementInDegrees",
             "Ni",
             "Nj",
+            "latitudeOfFirstGridPointInDegrees",
+            "longitudeOfFirstGridPointInDegrees",
         ),
     )
-    return f"{di:g}x{dj:g} deg, {ni}x{nj}"
+    return f"{di:g}x{dj:g} deg, {ni}x{nj}, from lat {lat0:g} lon {lon0:g}"
 
 
 def grib_bounds(path: str | Path) -> Bounds:
@@ -396,8 +398,9 @@ class FlexpartMetConfig(MetConfig):
         Return what a run records of this met: its source and its grid.
 
         Both are read from the first GRIB file: the source by :meth:`source`,
-        and the grid, such as ``0.5x0.5 deg, 720x361``, so ERA5 on two grids
-        runs in different settings folders. Where the files are kept is not
+        and the grid, such as ``0.5x0.5 deg, 720x361, from lat 90 lon 0``
+        (spacing, size and first grid point), so ERA5 on two grids, or two
+        crops of one grid, runs in different settings folders. Where the files are kept is not
         recorded.
 
         Raises

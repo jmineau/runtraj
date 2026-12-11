@@ -309,12 +309,29 @@ def test_version_without_file_or_git(tmp_path):
 def test_met_config_takes_a_bare_directory_and_records_the_grid(era5):
     met = FlexpartMetConfig.model_validate(str(era5))
     assert met.directory == era5
-    assert met.settings() == {"source": "era5", "grid": "1x1 deg, 3x3"}
+    assert met.settings() == {
+        "source": "era5",
+        "grid": "1x1 deg, 3x3, from lat 42 lon 248",
+    }
 
 
 def test_met_config_reads_the_grid_past_a_file_that_is_not_grib(era5):
     (era5 / "a_readme.txt").write_text("not GRIB\n")
-    assert FlexpartMetConfig(directory=era5).settings()["grid"] == "1x1 deg, 3x3"
+    assert (
+        FlexpartMetConfig(directory=era5).settings()["grid"].startswith("1x1 deg, 3x3")
+    )
+
+
+def test_met_config_records_where_its_grid_is(tmp_path):
+    for name, west in (("a", 248.0), ("b", 238.0)):
+        (tmp_path / name).mkdir()
+        write_gfs(
+            tmp_path / name / "era5.grb2", "2023-06-01 18:00", era5=True, west=west
+        )
+
+    a, b = (FlexpartMetConfig(directory=tmp_path / n).settings() for n in "ab")
+
+    assert a != b
 
 
 def test_met_config_names_a_directory_without_grib_files(tmp_path):
