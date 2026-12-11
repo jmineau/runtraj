@@ -461,6 +461,25 @@ def test_changing_the_crop_changes_crop_dir(tmp_path, change):
     assert files[0].read_text() == "new"
 
 
+def test_another_product_gets_its_own_crop_dir(tmp_path):
+    """Two products with one crop box never read each other's crops."""
+    a = _archive_met(tmp_path)
+    other = tmp_path / "other"
+    other.mkdir()
+    write_arl_file(
+        other / "20230101_12",
+        "NAM",
+        times=pd.date_range("2023-01-01 12:00", periods=6, freq="h"),
+    )
+    b = Met(
+        HysplitMetConfig(
+            directory=other, subgrid_bounds=BOUNDS, subgrid_dir=tmp_path / "crops"
+        )
+    )
+    assert a.crop_dir != b.crop_dir
+    assert a.crop_dir.parent == b.crop_dir.parent
+
+
 def test_the_same_crop_shares_crop_dir(tmp_path):
     """The same crop shares one folder, whatever the archive."""
     a = _archive_met(tmp_path)

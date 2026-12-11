@@ -324,13 +324,16 @@ class Met:
         Directory holding this met's cropped files.
 
         It is a folder inside ``subgrid_dir`` named by a short hash of the
-        crop box (``subgrid_bounds``) and ``subgrid_levels``. Changing
-        either gives a new folder, so old crops are never reused for a
-        different crop.
+        met's product (:meth:`~HysplitMetConfig.source`), the crop box
+        (``subgrid_bounds``) and ``subgrid_levels``. Changing any of them
+        gives a new folder, so old crops are never reused for a different
+        crop, and two products with one box do not share one.
         """
         if self.config.subgrid_dir is None:
             raise ValueError("subgrid_dir is required to crop local files.")
-        key = settings_hash(self.config.crop() or {})[:12]
+        key = settings_hash(
+            {"source": self.config.source(), **(self.config.crop() or {})}
+        )[:12]
         return absolute(self.config.subgrid_dir) / key
 
     def _level_indices(self) -> list[int] | None:
