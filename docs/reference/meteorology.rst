@@ -110,10 +110,11 @@ the met's grid fails the same way (:doc:`hysplit`, "Failure reasons").
 Crops
 ~~~~~
 
-Each crop gets a folder inside ``subgrid_dir``, named by a hash of
-``subgrid_bounds`` and ``subgrid_levels``
+Each crop gets a folder inside ``subgrid_dir``, named by a hash of the met's
+product, ``subgrid_bounds`` and ``subgrid_levels``
 (:attr:`Met.crop_dir <runtraj.models.hysplit.Met.crop_dir>`), so a new crop
-box starts a new folder and projects with the same box share one. Old
+box or another product starts a new folder and projects with the same
+product and box share one. Old
 folders are not deleted. The crops have a catalog of their own, so a crop
 serves a run by the hours its header holds, whatever it is named and
 whether or not the archive still has its source. A crop that holds fewer
