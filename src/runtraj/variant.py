@@ -9,6 +9,7 @@ machine without the met or the model's executable.
 
 from __future__ import annotations
 
+from collections.abc import Collection
 from dataclasses import dataclass, field
 from functools import cached_property
 from typing import Any
@@ -233,6 +234,24 @@ class Variant:
     def stage_order(self) -> list[str]:
         """The names of the variant's stages in the order they run, each after the stages it reads."""
         return ordered({name: self.stage(name) for name in self.stages})
+
+    def could_have_failed(self, present: Collection[str]) -> list[str]:
+        """
+        Return the kinds of result that may have a failure record, given the kinds *present* for a release.
+
+        Those missing where what they need exists: the model's result, or a
+        stage whose result and the stages it reads are there. In the order
+        they run.
+        """
+        return [
+            kind
+            for kind in (self.result, *self.stage_order)
+            if kind not in present
+            and (
+                kind == self.result
+                or {self.result, *self.stage(kind).reads}.issubset(present)
+            )
+        ]
 
     @cached_property
     def stage_settings(self) -> dict[str, dict[str, Any]]:

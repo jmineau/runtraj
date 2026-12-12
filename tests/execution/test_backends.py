@@ -133,7 +133,7 @@ def test_runtraj_submit_uses_the_backend_config_yaml_names(tmp_path):
     result = CliRunner().invoke(app, ["submit", str(project.directory), "--cpus", "2"])
 
     assert result.exit_code == 0, result.output
-    assert f"backend={QUEUE}  tasks=4  cpus=2" in result.output
+    assert f"backend={QUEUE}  cpus=2" in result.output
     assert "Submitting to myqueue and returning" in result.output
     assert "Submitted job: queue-7" in result.output
     [(_, _, execution)] = toy.CALLS

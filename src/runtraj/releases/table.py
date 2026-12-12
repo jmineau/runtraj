@@ -8,13 +8,15 @@ and the functions here convert between tables, CSV files, and releases.
 from __future__ import annotations
 
 import datetime as dt
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Container, Iterable
 from io import StringIO
 from pathlib import Path
 from typing import IO, Any
 
 import numpy as np
 import pandas as pd
+
+from runtraj._time import naive_utc
 
 from .models import (
     _TIME_FORMS,
@@ -347,7 +349,7 @@ def _times(column: pd.Series, fail: Callable[[np.ndarray, str], None]) -> pd.Ser
     else:
         time = pd.to_datetime(column, utc=True)
         fail(time.isna().to_numpy(), "time is empty.")
-    return time.dt.tz_localize(None).dt.floor("s")
+    return pd.Series(naive_utc(time), index=column.index).dt.floor("s")
 
 
 def _build(
@@ -466,6 +468,20 @@ def releases_from_frame(frame: pd.DataFrame) -> list[Release]:
         As ``release_rows`` raises.
     """
     return releases_from_rows(release_rows(frame))
+
+
+def check_known_ids(release_ids: Iterable[str], known: Container[str]) -> None:
+    """
+    Raise ``ValueError`` when a release id is not in *known*, counting each unknown id once.
+
+    The one refusal for an id the project does not have, whichever call is given it.
+    """
+    unknown = [r for r in dict.fromkeys(release_ids) if r not in known]
+    if unknown:
+        raise ValueError(
+            f"{len(unknown)} release ids are not in this project, such as "
+            f"{unknown[:3]}."
+        )
 
 
 def check_distinct_ids(releases: Iterable[Release], *, labels: bool = True) -> None:

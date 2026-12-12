@@ -24,14 +24,8 @@ from runtraj._transient import is_transient
 from runtraj.check import look_alike_mets
 from runtraj.execution.backends import Backend, get_backend, not_waited
 from runtraj.execution.config import ExecutionConfig, LocalConfig
-from runtraj.execution.inputs import (
-    FETCH_DONE,
-    hash_inputs,
-    lock,
-    read_text,
-    write_text,
-)
 from runtraj.fetch import downloads, fetch_project
+from runtraj.releases.table import check_known_ids
 
 if TYPE_CHECKING:
     import pandas as pd
@@ -138,13 +132,7 @@ def pending(
         chosen = every if task is None else sorted(every, key=_scattered)
     else:
         chosen = list(dict.fromkeys(str(r) for r in releases))
-        known = set(every)
-        unknown = [r for r in chosen if r not in known]
-        if unknown:
-            raise ValueError(
-                f"{len(unknown)} release ids are not in this project, such as "
-                f"{unknown[:3]}."
-            )
+        check_known_ids(chosen, set(every))
     if task is not None:
         chosen = task_share(chosen, *task)
     if skip_existing and chosen:
@@ -158,7 +146,7 @@ def _scattered(release_id: str) -> bytes:
     return hashlib.sha256(release_id.encode("utf-8")).digest()
 
 
-def _to_fetch(
+def to_fetch(
     project: Project,
     release_ids: list[str],
     execution: ExecutionConfig,
@@ -183,7 +171,7 @@ def _to_fetch(
     return None if unrun.empty else unrun
 
 
-def _fetch_here(
+def fetch_here(
     project: Project, unrun: pd.DataFrame, setting: str = "execution.local.fetch"
 ) -> bool:
     """
@@ -212,60 +200,6 @@ def _fetch_here(
             problems.iloc[0],
         )
     return True
-
-
-#: The lock a task holds where the inputs are while it gets the met files (``fetch_shared``).
-FETCH_LOCK = "fetch"
-
-
-def fetch_shared(project: Project, location: str) -> None:
-    """
-    Get the met files of every unfinished simulation, one task at a time, before this task's share runs.
-
-    For the tasks of one Job, such as pods that share a met directory on a
-    volume (``runtraj run --task I/N --fetch``, which ``runtraj submit``
-    gives each pod with ``execution.kubernetes.fetch``). Each holds the
-    lock ``FETCH_LOCK`` at *location* while it fetches
-    (:func:`runtraj.execution.inputs.lock`), so the first downloads the
-    files and the others, waiting their turn, find them and download
-    nothing. A task that got every file writes
-    ``FETCH_DONE`` there, holding the hash of
-    the inputs (``hash_inputs``), and a task
-    that finds it, before the lock or once it holds it, does not list the
-    project again. New inputs, such as more releases, hash to another value
-    and are fetched again, and ``runtraj submit`` removes the note when it
-    makes a Job, so it holds for one Job. Nothing is locked when no met
-    downloads. As for a local run's fetch, a window the archive lacks is only
-    logged and counts as done: asking again gets the same answer, and each
-    run fails on its own met check. A download a retry may get past is only
-    logged too, but the task then writes no note, so the next task tries
-    again under the lock, and each run tries again too.
-
-    Parameters
-    ----------
-    project : Project
-        The project, opened here.
-    location : str
-        Where every task reads the project's inputs: the URL they were
-        copied to, or the project folder on a shared volume.
-
-    Raises
-    ------
-    OSError
-        If the lock cannot be made, such as a bucket that cannot be reached.
-    """
-    sims = project.simulations
-    if not downloads(project, sims["variant"].unique()):
-        return
-    inputs = hash_inputs(project.directory)
-    if read_text(location, FETCH_DONE) == inputs:
-        return
-    with lock(location, FETCH_LOCK):
-        if read_text(location, FETCH_DONE) == inputs:
-            return  # the task before fetched them while this one waited
-        unrun = project._unrun(sims, skip_existing=True)
-        if unrun.empty or _fetch_here(project, unrun, "execution.kubernetes.fetch"):
-            write_text(location, FETCH_DONE, inputs)
 
 
 def _status(
@@ -461,12 +395,12 @@ class LocalBackend(Backend):
     ) -> pd.DataFrame:
         """Get the met files first when the workers would download them at once, run *releases* here, and return their status table."""
         unrun = (
-            _to_fetch(project, releases, execution, skip_existing)
+            to_fetch(project, releases, execution, skip_existing)
             if execution.cpus > 1
             else None
         )
         if unrun is not None:
-            _fetch_here(project, unrun)
+            fetch_here(project, unrun)
         stopped = run_here(project, releases, execution, skip_existing, compute_root)
         return _status(project, releases, stopped)
 

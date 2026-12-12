@@ -67,7 +67,6 @@ from __future__ import annotations
 
 import datetime as dt
 import functools
-import logging
 import os
 import shutil
 import time
@@ -102,8 +101,6 @@ if TYPE_CHECKING:
     from upath import UPath
 
     from runtraj.variant import Variant
-
-logger = logging.getLogger(__name__)
 
 #: Underscore-prefixed, so dataset readers skip it.
 SETTINGS_FILE = "_settings.yaml"

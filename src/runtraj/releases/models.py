@@ -33,6 +33,8 @@ from pydantic import (
     model_validator,
 )
 
+from runtraj._time import naive_utc
+
 if TYPE_CHECKING:
     from shapely import Geometry, LineString, MultiPoint, Point
 
@@ -138,8 +140,7 @@ def parse_time(time: TimeLike) -> dt.datetime:
         )
     if str(parsed) == "NaT":
         raise ValueError("Release time cannot be NaT.")
-    if parsed.tzinfo is not None:
-        parsed = parsed.tz_convert("UTC").tz_localize(None)
+    parsed = naive_utc(parsed)
     # releases.csv and the release id hold whole seconds, so the time does too.
     parsed = parsed.floor("s")
     return parsed.to_pydatetime().replace(tzinfo=None)

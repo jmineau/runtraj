@@ -659,6 +659,9 @@ def fetches(monkeypatch):
 
     monkeypatch.setattr(runner, "fetch_project", fetch_project)
     monkeypatch.setattr(runner, "downloads", lambda project, variants: state.downloads)
+    monkeypatch.setattr(
+        kubernetes, "downloads", lambda project, variants: state.downloads
+    )
     return state
 
 
@@ -672,7 +675,7 @@ def test_tasks_that_share_the_inputs_fetch_one_at_a_time(
     project = _project(tmp_path, 3)
     where = str(project.directory)
     tasks = [
-        threading.Thread(target=runner.fetch_shared, args=(Project(where), where))
+        threading.Thread(target=kubernetes.fetch_shared, args=(Project(where), where))
         for _ in range(4)
     ]
     for task in tasks:
@@ -695,8 +698,8 @@ def test_a_fetch_the_archive_cannot_finish_leaves_a_note_so_the_next_task_lists_
     project = _project(tmp_path, 2)
     where = str(project.directory)
 
-    runner.fetch_shared(Project(where), where)
-    runner.fetch_shared(Project(where), where)
+    kubernetes.fetch_shared(Project(where), where)
+    kubernetes.fetch_shared(Project(where), where)
 
     assert fetches.calls == [2]
     assert (project.directory / FETCH_DONE).exists()
@@ -713,8 +716,8 @@ def test_a_fetch_a_retry_may_finish_leaves_no_note_so_the_next_task_tries_again(
     project = _project(tmp_path, 2)
     where = str(project.directory)
 
-    runner.fetch_shared(Project(where), where)
-    runner.fetch_shared(Project(where), where)
+    kubernetes.fetch_shared(Project(where), where)
+    kubernetes.fetch_shared(Project(where), where)
 
     assert fetches.calls == [2, 2]
     assert not (project.directory / FETCH_DONE).exists()
@@ -726,10 +729,10 @@ def test_no_lock_and_no_fetch_when_no_met_downloads(tmp_path, fetches, monkeypat
     def no_lock(*args):
         raise AssertionError("locked")
 
-    monkeypatch.setattr(runner, "lock", no_lock)
+    monkeypatch.setattr(kubernetes, "lock", no_lock)
     project = _project(tmp_path, 1)
 
-    runner.fetch_shared(project, str(project.directory))
+    kubernetes.fetch_shared(project, str(project.directory))
 
     assert fetches.calls == []
 

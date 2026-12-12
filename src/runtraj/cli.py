@@ -54,10 +54,9 @@ from runtraj.execution.inputs import (
     copy_inputs,
     hash_inputs,
 )
-from runtraj.execution.kubernetes import schedule_job
+from runtraj.execution.kubernetes import fetch_shared, schedule_job
 from runtraj.execution.runner import (
     NOTHING_TO_SUBMIT,
-    fetch_shared,
     pending,
     resolve_compute_root,
     task_share,
@@ -122,8 +121,6 @@ app = typer.Typer(
     cls=ExitCodeGroup,
 )
 
-logger = logging.getLogger(__name__)
-
 
 # ---------------------------------------------------------------------------
 # Shared options / arguments
@@ -159,18 +156,12 @@ def _settings_problems(error: ValidationError) -> str:
     return "; ".join(problems)
 
 
-def _resolve_project(path: str | Path | None) -> str:
-    """Return the absolute project path, exiting if it has no config.yaml."""
-    raw = str(path or Path.cwd())
-    resolved = Path(raw).resolve()
-    if not (resolved / "config.yaml").exists():
-        typer.echo(
-            f"Error: '{resolved}' does not look like a project directory "
-            "(no config.yaml found).",
-            err=True,
-        )
-        raise typer.Exit(code=EXIT_USAGE)
-    return str(resolved)
+def _project(path: str | Path | None, *, output: str | None = None) -> Project:
+    """Return the project at *path* (the working directory by default), exiting with 2 when it has no config.yaml."""
+    try:
+        return Project(path or Path.cwd(), output=output)
+    except FileNotFoundError as error:
+        _fail(str(error))
 
 
 def _open(
@@ -189,7 +180,7 @@ def _open(
     that counts or runs simulations would stop with a traceback;
     ``runtraj check`` lists the same problem as a finding.
     """
-    opened = Project(_resolve_project(project), output=output)
+    opened = _project(project, output=output)
     if rows is not None:
         opened._take_rows(rows)
     _require_inputs(opened)
@@ -249,7 +240,7 @@ def check(project: str | None = _PROJECT_ARG) -> None:
     Exits with 0 when it finds nothing, 1 when it lists anything, and 2 when
     the command line is wrong or the project's files are invalid.
     """
-    opened = Project(_resolve_project(project))
+    opened = _project(project)
     try:
         problems = opened.check()
     except (MissingClassError, ValueError) as error:
@@ -605,14 +596,15 @@ def run(
             ran = (0, 1)
         given = project
         project = _local_inputs(project)
-        if inputs_hash is not None:
-            directory = _resolve_project(project)
-            if hash_inputs(directory) != inputs_hash:
-                _fail(
-                    "config.yaml or releases.csv changed after the Job was "
-                    "submitted, so this task's share of the releases may not "
-                    "match the other tasks'. Submit again."
-                )
+        if (
+            inputs_hash is not None
+            and hash_inputs(_project(project).directory) != inputs_hash
+        ):
+            _fail(
+                "config.yaml or releases.csv changed after the Job was "
+                "submitted, so this task's share of the releases may not "
+                "match the other tasks'. Submit again."
+            )
         opened, options = _start(
             project,
             backend=backend,
@@ -758,7 +750,7 @@ def schedule(
     while the bucket has none. Scheduling a project again replaces its
     CronJob.
     """
-    opened = Project(_resolve_project(project), output=output)
+    opened = _project(project, output=output)
     _require_inputs(opened)
     try:
         execution = ExecutionConfig.model_validate(
@@ -802,7 +794,7 @@ def tick(
             moment = schedules.check_now(now)
         except ValueError as error:
             _fail(str(error))
-        directory = _resolve_project(_local_inputs(project))
+        directory = str(_project(_local_inputs(project)).directory)
         copied = project is not None and is_url(project)
         if copied:
             # Before releases.csv is added to, so a refused run adds no hours.
@@ -865,7 +857,7 @@ def status(
     schedule), with how many of their tasks are done, running and failed.
     When kubectl cannot list them, it says why, and the counts still print.
     """
-    opened = Project(_resolve_project(project), output=output)
+    opened = _project(project, output=output)
     _require_inputs(opened)
     try:
         table = opened.status()
@@ -1132,7 +1124,7 @@ def _print_run_start(
         # the array had not been used.
         where = f"task {task[0]} of {task[1]}"
     else:
-        where = f"backend={execution.backend}  tasks={execution.block.tasks}"
+        where = f"backend={execution.backend}"
     typer.echo(
         f"Starting run: project={project.directory}  {where}  "
         f"cpus={execution.cpus}  skip={mode}"
