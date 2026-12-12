@@ -998,7 +998,7 @@ class Project:
             particles.
         """
         first = ["release", "variant", "realization"]
-        self._require_type("particles", "particle")
+        self._require_type("particles")
         with_time = columns is None or "time" in columns
         stored = None
         if columns is not None:
@@ -1110,7 +1110,7 @@ class Project:
         ... ]  # doctest: +SKIP
         >>> tree["local"]["TEST"].sum("time")  # doctest: +SKIP
         """
-        self._require_type("concentration", "concentration")
+        self._require_type("concentration")
         frame = self._of_type("concentration", sel)
         found: dict[tuple[str, str, int | None], xr.DataTree] = {}
         present = self._present(frame)
@@ -1122,14 +1122,14 @@ class Project:
                     found[(rid, name, k)] = read(path)
         return found
 
-    def _require_type(self, kind: str, mode: str) -> None:
-        """Raise unless a variant of the project makes results of the type *kind*, which HYSPLIT's *mode* does."""
+    def _require_type(self, kind: str) -> None:
+        """Raise unless a variant of the project makes results of the type *kind*."""
         made = sorted({v.result for v in self.variants.values()})
         if kind not in made:
             raise ValueError(
                 f"No variant of this project makes {kind}: its variants make "
                 f"{' and '.join(made)}. A variant makes {kind} when its "
-                f"transport model does, as HYSPLIT does with mode: {mode}."
+                "transport model does."
             )
 
     def trajectories(self, sel: Any = None) -> pd.DataFrame:
@@ -1165,7 +1165,7 @@ class Project:
         ... ].max()  # doctest: +SKIP
         """
         first = ["release", "variant", "realization"]
-        self._require_type("trajectories", "trajectory")
+        self._require_type("trajectories")
         frame = self._of_type("trajectories", sel)
         found = self._read_results("trajectories", frame, trajectories_from_table)
         if found.empty:
@@ -1191,17 +1191,13 @@ class Project:
           HYSPLIT build older than the one that added them ignores
           (``setting_refused``);
         - the met's ``directory`` exists and holds a met file (``met_directory``);
-        - a FLEXPART met's files are ERA5, the one product it runs on here
-          (``met_source``);
         - every met file each release's run needs is there, naming the
-          hours (``met_files``), and a run needs at most the 128 files
-          HYSPLIT reads (``met_count``);
-        - each met file they need holds at least two time periods, which
-          HYSPLIT needs (``met_periods``), and ends on a whole time step
-          (``met_cut``);
-        - each release is inside the grid of the met files its run starts
-          in, when the crop is off (``met_domain``), or inside the met's
-          crop box, ``subgrid_bounds``, when it is set (``met_crop``);
+          hours (``met_files``);
+        - what each transport model checks in its own met files, which
+          differs by model (``met_source``, ``met_count``, ``met_periods``,
+          ``met_cut``, ``met_domain``, ``met_crop``: :doc:`/guides/checking`
+          lists them, :doc:`/reference/hysplit` and
+          :doc:`/reference/flexpart` the model's);
         - no two mets of one transport model record the same settings,
           which a run refuses too: give each a ``label`` (``met_label``);
         - the transport model writes ``terrain_height``

@@ -151,7 +151,8 @@ def parse_release_id(release_id: str) -> tuple[dt.datetime, str]:
 
     An id is ``"<YYYYMMDDHHMM>_<location>"``, with the seconds after the
     minute (``YYYYMMDDHHMMSS``) when the release time has any, where the location is
-    ``"<lon>_<lat>_<alt>"`` for a point, ``"<lon>_<lat>_X<bottom>-<top>"``
+    ``"<longitude>_<latitude>_<height>"`` for a point,
+    ``"<longitude>_<latitude>_X<bottom>-<top>"``
     for a column, and ``"multi_<hash>"`` for a multipoint release. Heights
     above mean sea level end the location with ``msl``.
 
@@ -185,7 +186,7 @@ def _ref_suffix(height_ref: str) -> str:
 
 
 def _point_location(lon: float, lat: float, alt: float, height_ref: str) -> str:
-    """Location id of a point release, ``"<lon>_<lat>_<alt>"`` (``msl`` appended above sea level)."""
+    """Location id of a point release, ``"<longitude>_<latitude>_<height>"`` (``msl`` appended above sea level)."""
     return (
         f"{_format_coord(lon)}_{_format_coord(lat)}_{_format_coord(alt)}"
         f"{_ref_suffix(height_ref)}"
@@ -195,7 +196,7 @@ def _point_location(lon: float, lat: float, alt: float, height_ref: str) -> str:
 def _column_location(
     lon: float, lat: float, bottom: float, top: float, height_ref: str
 ) -> str:
-    """Location id of a column release, ``"<lon>_<lat>_X<bottom>-<top>"`` (``msl`` appended above sea level)."""
+    """Location id of a column release, ``"<longitude>_<latitude>_X<bottom>-<top>"`` (``msl`` appended above sea level)."""
     return (
         f"{_format_coord(lon)}_{_format_coord(lat)}"
         f"_X{_format_coord(bottom)}-{_format_coord(top)}{_ref_suffix(height_ref)}"
@@ -288,7 +289,7 @@ class Release(BaseModel):
 
     A release is a frozen value: its release time, its release points, and
     the vertical reference of their heights. ``coords()`` gives
-    ``(lon, lat, alt)`` for each release point. Two releases are equal when
+    ``(longitude, latitude, height)`` for each release point. Two releases are equal when
     their type, time, points, and ``height_ref`` match; ``attrs`` do not
     count.
     """
@@ -348,7 +349,7 @@ class Release(BaseModel):
         )
 
     def coords(self) -> list[tuple[float, float, float]]:
-        """Return ``(lon, lat, alt)`` of each release point, the order ``from_points`` takes."""
+        """Return ``(longitude, latitude, height)`` of each release point, the order ``from_points`` takes."""
         raise NotImplementedError
 
     def __eq__(self, other: object) -> bool:
@@ -381,7 +382,7 @@ class Release(BaseModel):
 
     @property
     def points(self) -> list[Point]:
-        """Release points as shapely ``Point(lon, lat, alt)`` objects."""
+        """Release points as shapely ``Point(longitude, latitude, height)`` objects."""
         shapely = _shapely()
         return [shapely.Point(lon, lat, alt) for lon, lat, alt in self.coords()]
 
@@ -521,19 +522,19 @@ class PointRelease(Release):
 
     @property
     def location_id(self) -> str:
-        """Location id, ``"<lon>_<lat>_<alt>"``, ending in ``msl`` above sea level."""
+        """Location id, ``"<longitude>_<latitude>_<height>"``, ending in ``msl`` above sea level."""
         return _point_location(
             self.longitude, self.latitude, self.height, self.height_ref
         )
 
     def coords(self) -> list[tuple[float, float, float]]:
-        """Return ``(lon, lat, alt)`` of the release point."""
+        """Return ``(longitude, latitude, height)`` of the release point."""
         return [(self.longitude, self.latitude, self.height)]
 
     def __repr__(self) -> str:
         return (
-            f"PointRelease(id={self.id!r}, lon={self.longitude:.5f}, "
-            f"lat={self.latitude:.5f}, alt={self.height:g} {self.height_ref})"
+            f"PointRelease(id={self.id!r}, longitude={self.longitude:.5f}, "
+            f"latitude={self.latitude:.5f}, height={self.height:g} {self.height_ref})"
         )
 
     def _build_geometry(self) -> Point:
@@ -572,13 +573,13 @@ class ColumnRelease(Release):
 
     @property
     def location_id(self) -> str:
-        """Location id, ``"<lon>_<lat>_X<bottom>-<top>"``, ending in ``msl`` above sea level."""
+        """Location id, ``"<longitude>_<latitude>_X<bottom>-<top>"``, ending in ``msl`` above sea level."""
         return _column_location(
             self.longitude, self.latitude, self.bottom, self.top, self.height_ref
         )
 
     def coords(self) -> list[tuple[float, float, float]]:
-        """Return ``(lon, lat, alt)`` of the bottom and the top of the column."""
+        """Return ``(longitude, latitude, height)`` of the bottom and the top of the column."""
         return [
             (self.longitude, self.latitude, self.bottom),
             (self.longitude, self.latitude, self.top),
@@ -586,8 +587,8 @@ class ColumnRelease(Release):
 
     def __repr__(self) -> str:
         return (
-            f"ColumnRelease(id={self.id!r}, lon={self.longitude:.5f}, "
-            f"lat={self.latitude:.5f}, bottom={self.bottom:g} {self.height_ref}, "
+            f"ColumnRelease(id={self.id!r}, longitude={self.longitude:.5f}, "
+            f"latitude={self.latitude:.5f}, bottom={self.bottom:g} {self.height_ref}, "
             f"top={self.top:g} {self.height_ref})"
         )
 
@@ -678,7 +679,7 @@ class MultiPointRelease(Release):
         )
 
     def coords(self) -> list[tuple[float, float, float]]:
-        """Return ``(lon, lat, alt)`` of each release point."""
+        """Return ``(longitude, latitude, height)`` of each release point."""
         return list(zip(self.longitudes, self.latitudes, self.heights, strict=True))
 
     def __repr__(self) -> str:
