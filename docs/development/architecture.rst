@@ -80,7 +80,7 @@ compute root, and a simulation that runs twice at once keeps its own files
 in each. The compute root is ``--compute-root``, else the
 ``RUNTRAJ_COMPUTE_ROOT`` environment variable, else
 ``$TMPDIR/runtraj/<project>``
-(:func:`~runtraj.execution.runner.resolve_compute_root`; a project does not
+(``resolve_compute_root``; a project does not
 read it). It changes where a model runs and never what it makes, so it is
 not in ``config.yaml``. After a run the workdir is removed; a failed run's,
 or every one with ``keep_workdir: true``, is first copied to the output's

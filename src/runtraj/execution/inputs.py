@@ -41,7 +41,7 @@ RELEASES = "releases.csv"
 INPUT_FILES = ("config.yaml", RELEASES)
 
 #: The note a task writes where the inputs are once it got every met file,
-#: holding the inputs' hash (:func:`runtraj.execution.runner.fetch_shared`).
+#: holding the inputs' hash (``fetch_shared``).
 #: ``runtraj submit`` removes it when it makes a Kubernetes Job.
 FETCH_DONE = ".fetch.done"
 
@@ -259,7 +259,7 @@ def check_output_outside_copy(project: Project) -> None:
     """
     Raise when a run of *project*, a copy of a URL's inputs, would write its results into that copy.
 
-    The copy (:func:`copy_inputs`) is removed when this process exits. A
+    The copy (``copy_inputs``) is removed when this process exits. A
     relative ``output`` starts from the project folder, which is that copy,
     so the results would go with it. A met's relative ``subgrid_dir`` is
     allowed: it holds crops and tables that are made again when missing.
@@ -357,7 +357,7 @@ def put(directory: str | Path, url: str, name: str) -> None:
 
 def get(url: str, directory: str | Path, name: str) -> bool:
     """
-    Copy one file from *url* into a project folder, the reverse of :func:`~runtraj.execution.inputs.put`.
+    Copy one file from *url* into a project folder, the reverse of ``put``.
 
     Returns whether *url* has the file. When it has none, the folder's own
     copy is removed, so an old copy cannot stand in for it.
@@ -377,16 +377,7 @@ def get(url: str, directory: str | Path, name: str) -> bool:
 
 
 __all__ = [
-    "INPUT_FILES",
-    "RELEASES",
-    "SITES",
-    "TABLES",
-    "check_output_outside_copy",
-    "copy_inputs",
-    "get",
-    "hash_inputs",
     "lock",
     "pull",
     "push",
-    "put",
 ]
