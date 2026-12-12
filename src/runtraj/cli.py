@@ -85,9 +85,10 @@ class ExitCodeGroup(TyperGroup):
     did not handle prints its traceback and ends with
     3 if a retry may get past it (``is_transient``)
     and 4 if not, and a ``KeyboardInterrupt`` that no
-    worker caught (Ctrl-C while waiting for a Slurm job, say) with 3, as one
-    a worker caught does. Typer's and Click's own exceptions (an exit,
-    a wrong command line) pass, matched by module so that it holds whether
+    worker caught (Ctrl-C while the project opens, say) with 3, as one
+    a worker caught does. Ctrl-C while a run waits for a Slurm or PBS job
+    array is not one: the backend says the job runs on, and the run exits
+    with 2. Typer's and Click's own exceptions (an exit, a wrong command line) pass, matched by module so that it holds whether
     Typer vendors Click or not. So does a ``BrokenPipeError``, which is
     stdout closed by ``head``: Click ends quietly, with 1, as it did before.
     """
@@ -580,7 +581,8 @@ def run(
     was killed, often for memory, or a connection
     or I/O error stopped them while they wrote), and 2 when
     the command line is wrong, the project's files are invalid, a met
-    cannot be read or the scheduler refuses the job (nothing ran). An
+    cannot be read or the scheduler refuses the job (nothing ran), or when
+    Ctrl-C stops it waiting for a Slurm or PBS job, which runs on. An
     error the run did not expect prints its traceback and exits with 3 when
     it is a connection or I/O error, such as an output bucket that cannot
     be reached, which a retry may get past, and with 4 when it is any

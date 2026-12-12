@@ -231,7 +231,10 @@ output again a minute later, since a network filesystem can show the
 submitting node new files late. On a cluster without Slurm's accounting
 database, ``sacct`` never answers, so it asks ``squeue`` instead and
 stops waiting when that lists no task; if neither answers for 30 minutes
-it stops waiting with an error, and the job runs on. ``project.submit()``
+it stops waiting with an error, and the job runs on. Ctrl-C while
+``runtraj run`` or ``project.run()`` waits stops the waiting, not the job:
+it raises a ``SchedulerError`` (``runtraj run`` exits with 2) whose message
+names the ``scancel`` command that stops the job. ``project.submit()``
 submits and returns the Slurm job id at once:
 
 .. code-block:: python

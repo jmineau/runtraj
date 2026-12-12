@@ -31,6 +31,7 @@ from runtraj.execution.arrays import (
     check_scheduler_answered,
     slug,
     status_after_job,
+    stopped_waiting,
     task_command,
     write_submission,
 )
@@ -276,7 +277,12 @@ class PbsBackend(Backend):
     ) -> pd.DataFrame:
         """Submit the job array, wait for it to finish, and return the status table of *releases*."""
         job_id = submit_array(project, releases, execution, skip_existing, compute_root)
-        wait(job_id)
+        try:
+            wait(job_id)
+        except KeyboardInterrupt:
+            raise SchedulerError(
+                stopped_waiting(job_id, shlex.join(["qdel", job_id]))
+            ) from None
         return status_after_job(project, releases)
 
     def describe(self, waits: bool) -> str:

@@ -35,9 +35,11 @@ installed in:
 
 ``runtraj submit`` prints the job ID, such as ``1234[].desched1``, and
 returns. ``runtraj run`` submits it too, then waits until it finishes,
-asking ``qstat`` every 30 seconds. ``qstat -t <job ID>`` shows the
-subjobs. Each subjob runs with the same Python that submitted it, and with
-the environment of the shell that submitted it (``qsub -V``).
+asking ``qstat`` every 30 seconds; Ctrl-C stops the waiting, not the
+job, and exits with 2, naming the ``qdel`` command that stops it.
+``qstat -t <job ID>`` shows the subjobs. Each subjob runs with the same
+Python that submitted it, and with the environment of the shell that
+submitted it (``qsub -V``).
 
 Options
 -------
