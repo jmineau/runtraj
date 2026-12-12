@@ -1151,6 +1151,26 @@ def test_calc_pbl_height_flexpart_ignores_z_top_so_high_particles_are_not_refuse
         )
 
 
+def test_calc_pbl_height_met_does_not_refuse_particles_above_z_top(tmp_path):
+    met = _met_file(tmp_path / "met.arl")
+    mlht = sampling.calc_pbl_height(
+        _particles_at([_T0], [26000.0]), [met], method="met"
+    )
+    np.testing.assert_allclose(mlht, [500.0], rtol=1e-5)
+
+
+def test_sample_field_gives_a_nan_height_the_fill_value_like_a_nan_longitude():
+    field = _field_3d()
+    got = sample_field(
+        field,
+        [-112.0, np.nan, -112.0],
+        [40.0, 40.0, 40.0],
+        z=[np.nan, 1000.0, 1000.0],
+        fill_value=-1.0,
+    )
+    np.testing.assert_array_equal(got, [-1.0, -1.0, 0.0])
+
+
 def test_sample_field_reads_a_time_with_a_zone_in_utc():
     utc = sample_field(_hourly(), [-111.0], [41.0], times=["2023-07-15 01:00"])
     local = pd.Timestamp("2023-07-14 19:00", tz="America/Denver")

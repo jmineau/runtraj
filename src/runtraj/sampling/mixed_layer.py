@@ -171,7 +171,9 @@ def calc_pbl_height(
     z_top : float, default 25000
         The top of the domain in meters, which sets HYSPLIT's internal
         levels (``z_top`` of :class:`runtraj.models.hysplit.HysplitConfig`).
-        ``"flexpart"`` reads the met's own levels and ignores it.
+        ``"flexpart"`` reads the met's own levels and ignores it. ``"met"``
+        reads ``PBLH`` and uses it only for the lowest level, so particles
+        above it are not refused.
 
     Returns
     -------
@@ -255,7 +257,10 @@ def calc_pbl_height(
         raise ValueError(
             "calc_pbl_height needs a 'time' column: the release time plus 'age' seconds."
         )
-    if method != "flexpart":  # it reads the met's own levels, not HYSPLIT's
+    if method not in (
+        "flexpart",
+        "met",
+    ):  # they read PBLH or the met's own levels, so particles above z_top are fine
         _check_z_top(particles, z_top)
     internal_grid = _recorded_internal_grid(particles, z_top)
     with _opened(met) as sources:

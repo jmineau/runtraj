@@ -82,8 +82,8 @@ is 1:
      - Specific humidity (``SPCHUMID``, which HYSPLIT writes in g/kg).
    * - ``water_vapor_mixing_ratio``
      - ``tm_mixr``
-     - g/kg
-     - Water vapor mixing ratio (``H2OMIXRA``).
+     - kg kg⁻¹
+     - Water vapor mixing ratio (``H2OMIXRA``, which HYSPLIT writes in g/kg).
    * - ``terrain_height``
      - ``tm_terr``
      - m
@@ -97,8 +97,8 @@ is 1:
 The values are HYSPLIT's, as its file holds them, to one decimal (three
 for ``lon`` and ``lat``). A column that shares its name with a particle
 column (:doc:`particles`) is in the particle table's unit: runtraj converts
-``rain_rate``, ``relative_humidity`` and ``specific_humidity`` from
-HYSPLIT's (:data:`runtraj.models.hysplit.tdump.TDUMP_SCALE`).
+``rain_rate``, ``relative_humidity``, ``specific_humidity`` and
+``water_vapor_mixing_ratio`` from HYSPLIT's (:data:`runtraj.models.hysplit.tdump.TDUMP_SCALE`).
 ``temperature`` here is the air temperature in every HYSPLIT version, where
 a particle table's is the virtual temperature from HYSPLIT 5.3.0.
 
