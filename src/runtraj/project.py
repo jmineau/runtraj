@@ -49,6 +49,7 @@ from runtraj.releases.table import (
     ROW_COLUMNS,
     append_releases_csv,
     check_distinct_ids,
+    check_known_ids,
     read_release_frame,
     release_rows,
     releases_from_rows,
@@ -405,7 +406,7 @@ class Project:
 
         Raises
         ------
-        KeyError
+        ValueError
             If the project has no release with that id.
         """
         return self._releases([release_id])[release_id]
@@ -421,7 +422,7 @@ class Project:
 
         Raises
         ------
-        KeyError
+        ValueError
             If the project has no release with one of the ids.
         """
         ids = list(dict.fromkeys(release_ids))
@@ -436,12 +437,10 @@ class Project:
 
         Raises
         ------
-        KeyError
+        ValueError
             If the project has no release with one of the ids.
         """
-        for rid in release_ids:
-            if rid not in self._positions:
-                raise KeyError(f"No release {rid!r} in {self.directory}.")
+        check_known_ids(release_ids, self._positions)
         return self._rows.iloc[
             np.concatenate([self._positions[r] for r in release_ids])
         ]
@@ -638,16 +637,12 @@ class Project:
 
         Raises
         ------
-        KeyError
-            If the project has no such release or variant.
         ValueError
-            If *realization* is not one the variant runs as: ``0`` to
-            ``N - 1`` for ``realizations: N``, ``None`` otherwise.
+            If the project has no such release or variant, or *realization*
+            is not one the variant runs as: ``0`` to ``N - 1`` for
+            ``realizations: N``, ``None`` otherwise.
         """
-        if variant not in self.variants:
-            raise KeyError(
-                f"No variant {variant!r}; the variants are {list(self.variants)}."
-            )
+        self._check_variants([variant])
         return Simulation(
             self.release(release_id),
             self.variants[variant],
@@ -655,6 +650,14 @@ class Project:
             self.directory,
             realization,
         )
+
+    def _check_variants(self, names: Iterable[str]) -> None:
+        """Raise ``ValueError`` naming the variants in *names* the project does not have."""
+        unknown = sorted(set(names) - set(self.variants))
+        if unknown:
+            raise ValueError(
+                f"No variant {unknown}; the variants are {list(self.variants)}."
+            )
 
     def folders(self) -> pd.DataFrame:
         """
@@ -711,9 +714,7 @@ class Project:
         ------
         ValueError
             If the table lacks the ``release`` or ``variant`` column, or
-            names a release the project does not have.
-        KeyError
-            If it names a variant the project does not have.
+            names a release or variant the project does not have.
         """
         if sel is None:
             return self.simulations
@@ -749,17 +750,8 @@ class Project:
                 f"'variant' columns, or a mask over project.simulations; this "
                 f"one has no {missing}."
             )
-        unknown = sorted(set(frame["variant"]) - set(self.variants))
-        if unknown:
-            raise KeyError(
-                f"No variant {unknown}; the variants are {list(self.variants)}."
-            )
-        unknown = frame.loc[~frame["release"].isin(self._positions), "release"]
-        if not unknown.empty:
-            raise ValueError(
-                f"{unknown.nunique()} release ids are not in this project, such "
-                f"as {unknown.drop_duplicates().tolist()[:3]}."
-            )
+        self._check_variants(frame["variant"])
+        check_known_ids(frame["release"], self._positions)
         if "realization" not in frame.columns:
             # Every realization of an ensemble, and the rest of each row.
             sims = self.simulations
@@ -903,18 +895,14 @@ class Project:
         for name, k, rows in _groups(frame):
             variant = self.variants[name]
             have = present[(name, k)]
-            releases = set(rows["release"])
-            for kind in have:
-                # Where a stage could have run: its inputs are there.
-                inputs = (
-                    ()
-                    if kind in RESULT_TYPES
-                    else (variant.result, *variant.stage(kind).reads)
-                )
-                ready = releases.intersection(*(have[i] for i in inputs))
-                missing = ready - have[kind]
-                if missing:
-                    failures = self.output.failures(kind, variant, missing, k)
+            by_kind: dict[str, set[str]] = {}
+            for rid in set(rows["release"]):
+                there = {kind for kind, ids in have.items() if rid in ids}
+                for kind in variant.could_have_failed(there):
+                    by_kind.setdefault(kind, set()).add(rid)
+            for kind in (variant.result, *variant.stage_order):
+                if kind in by_kind:
+                    failures = self.output.failures(kind, variant, by_kind[kind], k)
                     for rid, record in failures.items():
                         found.setdefault((rid, name, k), record)
         return found

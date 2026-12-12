@@ -36,7 +36,7 @@ from runtraj.execution.arrays import (
 )
 from runtraj.execution.backends import Backend
 from runtraj.execution.config import ExecutionConfig, FetchConfig, SlurmConfig
-from runtraj.execution.runner import _to_fetch
+from runtraj.execution.runner import to_fetch
 
 if TYPE_CHECKING:
     import pandas as pd
@@ -331,7 +331,7 @@ def submit_array(
     )
     after: list[str] = []
     fetch_id, fetch_cluster = None, None
-    if _to_fetch(project, pending, execution, skip_existing) is not None:
+    if to_fetch(project, pending, execution, skip_existing) is not None:
         fetch = folder / "fetch.sh"
         fetch.write_text(
             fetch_script(project, execution, folder, skip_existing=skip_existing),

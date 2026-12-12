@@ -7,7 +7,6 @@ The workers and the stages use it. A package that adds a stage can subclass
 
 from __future__ import annotations
 
-import logging
 from dataclasses import dataclass, fields
 from functools import cached_property
 from pathlib import Path
@@ -24,8 +23,6 @@ if TYPE_CHECKING:
     from upath import UPath
 
     from runtraj.variant import Variant
-
-logger = logging.getLogger(__name__)
 
 
 @dataclass(frozen=True)
@@ -221,20 +218,14 @@ class Simulation:
         {'stage': 'particles', 'reason': 'MET_COVERAGE',
          'message': 'HYSPLIT: start point not within (x,y,t) any data file', ...}
         """
-        variant, rid = self.variant, self.release.id
-        made = variant.result
-        if not self.has(made):
-            return self.output.failure(made, variant, rid, self.realization)
-        # A stage can have failed only where what it reads exists: the first
-        # such stage with a record, in the order the stages run.
-        there = {made}
-        for name in variant.stage_order:
-            if self.has(name):
-                there.add(name)
-            elif there.issuperset(variant.stage(name).reads):
-                record = self.output.failure(name, variant, rid, self.realization)
-                if record is not None:
-                    return record
+        variant = self.variant
+        present = {k for k in (variant.result, *variant.stage_order) if self.has(k)}
+        for kind in variant.could_have_failed(present):
+            record = self.output.failure(
+                kind, variant, self.release.id, self.realization
+            )
+            if record is not None:
+                return record
         return None
 
     # -- reading the results -----------------------------------------------

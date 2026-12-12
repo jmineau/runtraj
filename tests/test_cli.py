@@ -24,7 +24,7 @@ from typer.testing import CliRunner
 
 from runtraj import Project
 from runtraj._transient import is_transient
-from runtraj.cli import _resolve_project, app
+from runtraj.cli import app
 from runtraj.exceptions import WorkerDiedError
 from runtraj.execution.runner import _scattered
 from runtraj.models.hysplit.met import _CATALOGS
@@ -142,18 +142,6 @@ def calls(monkeypatch):
 
 
 # ---------------------------------------------------------------------------
-# _resolve_project helper
-# ---------------------------------------------------------------------------
-
-
-def test_resolve_project_returns_path_when_config_exists(tmp_path):
-    """Returns the resolved path when config.yaml is present."""
-    (tmp_path / "config.yaml").write_text("mets:\n  hrrr: /data/hrrr\n")
-    resolved = _resolve_project(tmp_path)
-    assert resolved == str(tmp_path.resolve())
-
-
-# ---------------------------------------------------------------------------
 # status command
 # ---------------------------------------------------------------------------
 
@@ -259,7 +247,7 @@ def test_status_of_a_directory_that_is_not_a_project_exits_2(tmp_path):
     result = _invoke("status", tmp_path)
 
     assert result.exit_code == 2
-    assert "does not look like a project directory" in result.output
+    assert f"No config.yaml in {tmp_path.resolve()}" in result.output
 
 
 def test_status_of_a_project_with_a_bad_release_row_exits_2(tmp_path):
@@ -447,7 +435,7 @@ def test_run_says_what_it_will_do_runs_here_and_exits_0(tmp_path, transport_runs
     assert transport_runs.ran == [_release(12).id, _release(13).id]
     lines = result.output.splitlines()
     assert lines[:6] == [
-        f"Starting run: project={project.directory}  backend=local  tasks=1  "
+        f"Starting run: project={project.directory}  backend=local  "
         "cpus=1  skip=existing",
         f"Output: {tmp_path / 'out'}",
         f"Compute root: {tmp_path / 'compute'}",
@@ -834,7 +822,7 @@ def test_run_on_slurm_submits_and_waits(tmp_path, calls):
     execution = options["execution"]
     assert execution.backend == "slurm"
     assert (execution.slurm.n_workers, execution.slurm.cpus) == (4, 2)
-    assert "backend=slurm  tasks=40  cpus=2" in result.output  # ten per worker
+    assert "backend=slurm  cpus=2" in result.output
     assert "Submitting to Slurm and waiting for the job to finish" in result.output
 
 
@@ -901,7 +889,7 @@ def test_submit_makes_a_kubernetes_job_when_config_yaml_says_so(tmp_path, calls)
     execution = options["execution"]
     assert (what, execution.backend) == ("submit", "kubernetes")
     assert execution.kubernetes.cpus == 2
-    assert "backend=kubernetes  tasks=5  cpus=2" in result.output
+    assert "backend=kubernetes  cpus=2" in result.output
     assert "Making a Kubernetes indexed Job and returning" in result.output
 
 
