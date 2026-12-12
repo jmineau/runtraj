@@ -246,8 +246,8 @@ class MetConfig(BaseModel):
     are the keys of the entry, and it implements :meth:`settings`. The
     other methods have defaults for a met that names no files, such as a
     model's built-in weather: nothing to check or fetch, nothing
-    downloaded, and ARL files when the met is read at the particles. A met
-    of files overrides the ones its files need.
+    downloaded. A met of files overrides the ones its files need, and
+    :meth:`open` when its files are read at the particles.
 
     A met of files gives each run the met steps around every time the run
     computes at, found for the window :func:`runtraj.models.met_window`
@@ -347,9 +347,10 @@ class MetConfig(BaseModel):
         bounds: Bounds | None = None,
     ) -> list[Path] | xr.Dataset:
         """
-        Return *files*, the met files a run read, as :mod:`runtraj.sampling` reads them: as ARL file paths here.
+        Return *files*, the met files a run read, as :mod:`runtraj.sampling` reads them; not implemented here.
 
-        A met whose files are not ARL files returns them as one
+        A met whose files are read at the particles overrides it. It returns
+        ARL file paths (HYSPLIT's met does), or one
         :class:`xarray.Dataset` in :func:`arlmet.open_dataset`'s layout,
         such as an arlmet converter's output, cropped to *bounds* (a
         :class:`runtraj.Bounds`, or ``None`` for the whole grid). Either can
@@ -369,15 +370,23 @@ class MetConfig(BaseModel):
         -------
         list of Path or xarray.Dataset
 
+        Raises
+        ------
+        NotImplementedError
+            If the met does not override it.
+
         Examples
         --------
         >>> meta = runtraj.particles.particles_metadata(
-        ...     sim.path("particles")
+        ...     sim.particles_path
         ... )  # doctest: +SKIP
         >>> met = variant.met_config.open(meta.met_files)  # doctest: +SKIP
         >>> runtraj.sampling.sample_met(sim.particles, met)  # doctest: +SKIP
         """
-        return [Path(f) for f in files]
+        raise NotImplementedError(
+            f"{type(self).__name__} does not say how to open its met files: "
+            "override MetConfig.open."
+        )
 
 
 class TransportModel(ABC, Generic[C]):

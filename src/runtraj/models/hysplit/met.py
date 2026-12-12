@@ -256,6 +256,19 @@ class HysplitMetConfig(MetConfig):
         """
         return self.download is not None
 
+    def open(
+        self,
+        files: Iterable[str | os.PathLike[str]],
+        bounds: Bounds | None = None,
+    ) -> list[Path]:
+        """
+        Return *files*, the ARL met files a run read, as paths; *bounds* is not used.
+
+        :func:`runtraj.sampling.sample_met` and
+        :func:`runtraj.sampling.calc_pbl_height` read them as they are.
+        """
+        return [Path(f) for f in files]
+
 
 #: The most met files HYSPLIT reads in time for one grid (``mtim`` in its
 #: ``DEFGRID.INC``, 128 from 5.1.0 on). runtraj gives a run's files as one

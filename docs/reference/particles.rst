@@ -350,7 +350,7 @@ place of the files, and sample it as they would sample the ARL file
 model that reads such files opens them for you: a variant's
 ``met_config.open(files, bounds)`` (:meth:`runtraj.models.MetConfig.open`)
 returns the Dataset, cropped to where the particles are, or the paths of
-ARL files as they are.
+ARL files as they are (HYSPLIT's).
 
 .. autosummary::
    :toctree: api
