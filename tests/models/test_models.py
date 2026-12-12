@@ -5,7 +5,6 @@ from __future__ import annotations
 import subprocess
 import sys
 import textwrap
-from pathlib import Path
 
 import pytest
 import xarray as xr
@@ -323,7 +322,8 @@ def test_a_met_keeps_the_defaults_it_does_not_override():
     assert checked.empty and list(checked.columns) == ["check", "release", "message"]
     assert met.fetch([]).empty and list(met.fetch([]).columns) == ["file", "message"]
     assert met.downloads() is False
-    assert met.open(["a.arl", "b.arl"]) == [Path("a.arl"), Path("b.arl")]
+    with pytest.raises(NotImplementedError, match="_NoFiles does not say how"):
+        met.open(["a.arl"])
 
 
 def test_a_met_that_opens_its_files_returns_a_dataset():
@@ -378,6 +378,17 @@ class _NoRun(TransportModel):
 def test_get_model_refuses_a_model_without_run():
     with pytest.raises(ValueError, match="is not a transport model: it has no run"):
         models.get_model("tests.models.test_models._NoRun")
+
+
+class _MetAsConfig(ToyModel):
+    config_class = ToyMet
+
+
+def test_get_model_refuses_a_config_class_that_is_not_a_transport_config():
+    with pytest.raises(
+        ValueError, match="config_class must subclass runtraj.models.TransportConfig"
+    ):
+        models.get_model("tests.models.test_models._MetAsConfig")
 
 
 class _PhysicsConfig(ToyConfig):
