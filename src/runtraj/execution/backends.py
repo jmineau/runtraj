@@ -282,4 +282,4 @@ def apply_options(
         settings[block] = {**(settings.get(block) or {}), "cpus": cpus}
 
 
-__all__ = ["BACKENDS", "Backend", "apply_options", "get_backend", "not_waited"]
+__all__ = ["BACKENDS", "Backend", "get_backend", "not_waited"]

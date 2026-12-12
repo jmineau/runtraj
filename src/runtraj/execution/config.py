@@ -1001,6 +1001,4 @@ __all__ = [
     "PbsConfig",
     "SlurmConfig",
     "Volume",
-    "check_url",
-    "slurm_minutes",
 ]

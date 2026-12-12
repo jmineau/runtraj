@@ -435,7 +435,7 @@ def run_release(
         Release to run.
     compute_root : Path
         Directory the workdirs are made in, a new one for each run, as
-        :func:`~runtraj.execution.runner.resolve_compute_root` returns it.
+        ``resolve_compute_root`` returns it.
     execution : ExecutionConfig, optional
         Execution settings, for ``timeout`` and ``keep_workdir``. Defaults
         to the project's.

@@ -94,7 +94,7 @@ def due_hours(
     Return the hours a tick at *now* covers, oldest first, in UTC.
 
     The newest is *now* less *delay* hours, down to the hour; the oldest is
-    normally :data:`WINDOW_HOURS` - 1 hours before it.
+    normally ``WINDOW_HOURS`` - 1 hours before it.
 
     *since*, when given, is the newest release time the project already has
     (in ``releases.csv``), rounded down to the hour. If the normal window would
@@ -262,7 +262,7 @@ def add_due_releases(
         The project folder on this machine: *location* itself, or the copy
         of its inputs.
     now : datetime
-        The time to act as if it were, in UTC (:func:`check_now`).
+        The time to act as if it were, in UTC (``check_now``).
     delay : int
         Hours before an hour is added (:data:`DELAY_HOURS`).
 
@@ -304,11 +304,7 @@ __all__ = [
     "DELAY_HOURS",
     "MAX_BACKFILL_HOURS",
     "MAX_DELAY_HOURS",
-    "SITE_COLUMNS",
-    "WINDOW_HOURS",
     "add_due_releases",
-    "check_now",
     "due_hours",
-    "hourly_releases",
     "read_sites",
 ]

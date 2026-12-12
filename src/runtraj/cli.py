@@ -342,7 +342,7 @@ _INPUTS_HASH = typer.Option(
 
 def _local_inputs(project: str | None) -> str | None:
     """
-    Return the project folder to open: *project*, or a copy of its inputs when it is a URL (:func:`~runtraj.execution.inputs.copy_inputs`).
+    Return the project folder to open: *project*, or a copy of its inputs when it is a URL (``copy_inputs``).
 
     Exits with 2 when there is no project there, and with 3 when the URL
     cannot be read, which a retry may get past.
@@ -401,7 +401,7 @@ def _exit_code(table: pd.DataFrame) -> int:
 
 
 def _require_outside_copy(project: Project) -> None:
-    """Exit with 2 when a run of a URL's project would write its results into the copy of its inputs (:func:`~runtraj.execution.inputs.check_output_outside_copy`)."""
+    """Exit with 2 when a run of a URL's project would write its results into the copy of its inputs (``check_output_outside_copy``)."""
     try:
         check_output_outside_copy(project)
     except ValueError as error:

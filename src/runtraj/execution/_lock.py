@@ -46,8 +46,8 @@ def lock(url: str, name: str) -> Iterator[None]:
     second program doing the same waits for the first instead of writing
     over its change. Each hour's pod of a schedule holds it on
     ``releases.csv`` while it copies the file
-    (:func:`~runtraj.execution.inputs.get`), adds its hours, and copies it
-    back (:func:`~runtraj.execution.inputs.put`).
+    (``get``), adds its hours, and copies it
+    back (``put``).
 
     The lock is a small file ``.<name>.lock`` next to *name*, made only if
     it is not there (``open(..., "x")``: ``If-None-Match`` on S3,

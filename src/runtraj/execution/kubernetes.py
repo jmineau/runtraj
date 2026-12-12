@@ -11,7 +11,7 @@ retries a task from its exit code (``podFailurePolicy``):
 - 1, some simulations failed, fails that task only: running it again
   repeats the failure until the cause is fixed;
 - 4, an unexpected error, fails that task only: a retry meets the same error;
-- 3, stopped or a connection error, is retried, up to :data:`RETRIES` times
+- 3, stopped or a connection error, is retried, up to ``RETRIES`` times
   per task;
 - a pod evicted or preempted (a spot node taken back) is retried without
   counting against that.
@@ -134,7 +134,7 @@ def pod_args(
     Kubernetes puts each pod's index in ``JOB_COMPLETION_INDEX`` and
     replaces ``$(JOB_COMPLETION_INDEX)`` in the arguments with it. With
     *fetch*, each pod first gets the met files, one pod at a time
-    (``--fetch``, :func:`runtraj.execution.runner.fetch_shared`).
+    (``--fetch``, ``fetch_shared``).
 
     Examples
     --------
@@ -189,8 +189,8 @@ def _job_spec(
     Return the ``spec`` of an indexed Job whose pods run *args*.
 
     Each pod gets the resources, volumes, secrets and service account of
-    *execution*'s ``kubernetes`` block, an ``emptyDir`` at :data:`~runtraj.execution.config.SCRATCH`
-    of at most :data:`SCRATCH_SIZE` as its ``TMPDIR`` and one thread per
+    *execution*'s ``kubernetes`` block, an ``emptyDir`` at ``SCRATCH``
+    of at most ``SCRATCH_SIZE`` as its ``TMPDIR`` and one thread per
     worker (``OMP_NUM_THREADS=1``), and the settings the "restricted" Pod
     Security Standard asks for. The exit code rules are in this module's
     docstring.
@@ -299,7 +299,7 @@ def job_manifest(
     Its name is ``runtraj-<name>-`` and a suffix Kubernetes picks, so a
     project can be submitted again. Each pod runs ``pod_args``, with
     the resources, volumes, secrets and service account of *execution*'s
-    ``kubernetes`` block, an ``emptyDir`` at :data:`~runtraj.execution.config.SCRATCH` as its
+    ``kubernetes`` block, an ``emptyDir`` at ``SCRATCH`` as its
     ``TMPDIR`` and one thread per worker (``OMP_NUM_THREADS=1``). The exit
     code rules are in this module's docstring.
 
@@ -317,7 +317,7 @@ def job_manifest(
     output : str
         The output directory the pods write to.
     input_hash : str
-        :func:`runtraj.execution.inputs.hash_inputs` of the inputs submitted.
+        ``hash_inputs`` of the inputs submitted.
     fetch : bool
         Each pod first gets the met files, one pod at a time (``pod_args``).
     """
@@ -818,17 +818,11 @@ def schedule_job(
 
 
 __all__ = [
-    "FS_GROUP",
     "KubernetesBackend",
-    "PROJECT_ANNOTATION",
-    "PROJECT_LABEL",
-    "RETRIES",
     "SCHEDULE",
     "SCRATCH",
-    "SCRATCH_SIZE",
     "TICK_DEADLINE",
     "cron_job_manifest",
-    "count_indexes",
     "cron_job_name",
     "job_manifest",
     "job_summary",

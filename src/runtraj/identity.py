@@ -218,7 +218,6 @@ __all__ = [
     "file_stamp",
     "runtraj_version",
     "read_run_settings",
-    "run_settings",
     "settings_hash",
     "stage_hash",
     "transport_from_settings",
