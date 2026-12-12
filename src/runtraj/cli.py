@@ -60,6 +60,7 @@ from runtraj.execution.runner import (
     fetch_shared,
     pending,
     resolve_compute_root,
+    task_share,
 )
 from runtraj.project import STATES, Project
 
@@ -594,6 +595,14 @@ def run(
             (None, None) if releases is None else _read_releases(releases)
         )
         share = None if task is None else _parse_task(task)
+        listed, ran = release_ids, share
+        if share is not None and release_ids is not None and not fetch:
+            # A Slurm or PBS task holds only its share of the submission's rows,
+            # and runs all of it; a fetch gets the met of every task's releases.
+            release_ids = task_share(release_ids, *share)
+            if rows is not None:
+                rows = rows[rows["release"].astype(str).isin(release_ids)]
+            ran = (0, 1)
         given = project
         project = _local_inputs(project)
         if inputs_hash is not None:
@@ -612,7 +621,7 @@ def run(
             no_skip=no_skip,
             compute_root=compute_root,
             waits=True,
-            release_ids=release_ids,
+            release_ids=listed,
             release_rows=rows,
             task=share,
             execution_file=execution,
@@ -624,7 +633,7 @@ def run(
             fetch_shared(
                 opened, given if given and is_url(given) else str(opened.directory)
             )
-        _run_and_exit(opened, options, release_ids, share)
+        _run_and_exit(opened, options, release_ids, ran)
 
 
 def _run_and_exit(

@@ -590,6 +590,21 @@ def test_a_task_given_its_releases_shares_them_in_their_order(tmp_path, transpor
     assert "Releases of this task: share 1 of 2\n" in result.output
 
 
+def test_a_task_of_a_submission_holds_only_its_share(tmp_path, transport_runs):
+    """A Slurm or PBS task reads every submitted row, then keeps and runs only its own."""
+    project = _project(tmp_path, [_release(h) for h in (12, 13, 14)])
+    rows = tmp_path / "releases.parquet"
+    project._rows_of([_release(h).id for h in (14, 12, 13)]).to_parquet(rows)
+
+    result = _run(project, "--releases", rows, "--task", "1/2", "--backend", "local")
+
+    assert result.exit_code == 0, result.output
+    assert transport_runs.ran == [_release(12).id]
+    assert "Releases listed: 3" in result.output
+    assert "Releases loaded: 1" in result.output  # the project holds the share alone
+    assert "Releases of this task: share 1 of 2\n" in result.output
+
+
 @pytest.mark.parametrize("command", ["run", "tick"])
 @not_on_windows("the test sends a POSIX signal to its own process")
 def test_a_sigterm_while_opening_the_project_exits_3(tmp_path, monkeypatch, command):
