@@ -7,6 +7,66 @@ All notable changes to runtraj are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0a10] - 2026-12-12
+
+### Added
+
+- Check lists a release outside the met's grid as met_domain. (#450)
+
+### Changed
+
+- **Breaking:** Hash the land-use and surface tables and the species file into the settings. (#393)
+- **Breaking:** Read a transport model's directory from the project folder, like a met's. (#399)
+- **Breaking:** The trajectory table's time is naive UTC, as the particle table's. (#405)
+- **Breaking:** Crop the met whenever subgrid_bounds is set; remove subgrid_enable. (#410)
+- Tidy the core and execution modules. (#412)
+- **Breaking:** Drop Met's unused name, rename Met.check to check_files, and tidy the model code. (#413)
+- **Breaking:** Take internal helpers out of __all__ and the API reference. (#415)
+- Put the HYSPLIT version rules in one module. (#417)
+- **Breaking:** Read the program's SHA-256 in build.py, and import hysplit_version from there. (#418)
+- **Breaking:** Remove find_hycs_std, which is find_program("hycs_std", directory). (#419)
+- Define FlexpartMetConfig in met.py, as HYSPLIT's met config is. (#420)
+- Move three helpers to the module that uses them. (#421)
+- **Breaking:** Name pressure weighting's columns release_pressure and pressure_weight. (#427)
+- **Breaking:** Remove Simulation.particles_path and has_particles. (#428)
+- **Breaking:** A release's vertical position is `height` and `height_ref`, where it was `altitude` and `altitude_ref` (`PointRelease.height`, `MultiPointRelease.heights`, the `releases.csv` and `sites.csv` columns, `Release.from_points`). A table with an `altitude` column is refused with the new name. (#441)
+- **Breaking:** Delete PressureWeighting.reads_zsfc. (#493)
+- **Breaking:** Backend kubernetes requires completions. (#494)
+- **Breaking:** A FLEXPART met records where its grid is, not only its spacing and size. (#502)
+- **Breaking:** TransportModel.run drops its window argument. (#495)
+- **Breaking:** Refuse HYSPLIT settings no program reads in the mode they are set for. (#496)
+
+### Fixed
+
+- Match a multipoint release's particles by position when the points are far apart. (#388)
+- Look for the transport model program of each distinct config. (#389)
+- A project without a checkout directory opens, and check lists it. (#390)
+- Read HYSPLIT no-data values in the particle file as NaN. (#392)
+- Refuse a plug-in config with a field the run settings use. (#394)
+- Remove a failure record when the next run starts. (#396)
+- Refuse a release label named like a stage when it is added. (#397)
+- Refuse a selection with a release id the project does not have. (#398)
+- Submit reports a broken config.yaml, not a missing scheduler. (#400)
+- FLEXPART's met makes its own checks: no GRIB file, or files that are not ERA5. (#403)
+- A met window the archive lacks counts as fetched, so the tasks of a Job do not fetch again. (#404)
+- `calc_pbl_height` checks z_top only for the methods that read it. (#407)
+- Accept a seed under krand 4, as the realizations of krand 4 carry one. (#430)
+- Read a time with a zone, or times with different UTC offsets, as UTC. (#431)
+- One rule for the met steps a run gets at its end, so a FLEXPART run's last output has met values. (#432)
+- Read another worker's settings file again when Windows refuses the open. (#437)
+- Realizations with one thread are refused, since they would repeat one run. (#448)
+- A met's crop folder is named by its product as well as its crop box. (#484)
+- A downloaded met's archive options are part of its settings. (#485)
+- The flexpart extra installs netcdf4, which opens FLEXPART's NetCDF-4 particle files. (#487)
+- A stopped run with --no-skip exits with 3. (#492)
+- Multipoint particles are matched to the nearest point in meters. (#491)
+- A column release's release_height is the slab center its model gave. (#500)
+- A project on a plug-in backend runs its own tasks. (#504)
+- A release label named like a releases.csv column is refused. (#488)
+- A boolean Series selection is read by its index, not its position. (#489)
+- Release labels survive a round trip through releases.csv. (#498)
+- A pyarrow or polars selection keeps its realization column, and repeated rows count once. (#499)
+
 ## [0.1.0a9] - 2026-12-08
 
 ### Added
