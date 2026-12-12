@@ -59,6 +59,21 @@ def check_scheduler_answered(
         )
 
 
+def stopped_waiting(job_id: str, stop: str) -> str:
+    """
+    Return the message for Ctrl-C while a run waits for job array *job_id*, which runs on; *stop* is the command that stops it.
+
+    A run stopped this way raises :class:`~runtraj.exceptions.SchedulerError`
+    with it, so ``runtraj run`` exits with 2, not 3: running it again would
+    submit the releases the job has not finished a second time.
+    """
+    return (
+        f"Stopped waiting for job {job_id}, which runs on: {stop} stops it, "
+        "and runtraj status shows what finished once it ends. Do not run "
+        "again before then, or its unfinished releases are submitted twice."
+    )
+
+
 #: Seconds :func:`~runtraj.execution.run` waits to list the results once more when some look
 #: unfinished after a job array ends. On a network filesystem the
 #: submitting node can see a compute node's new files up to a minute late.
