@@ -24,7 +24,11 @@ from runtraj.models.hysplit import (
     read_particle_dat,
     write_inputs,
 )
-from runtraj.models.hysplit.config import FIXED_SETUP, HYSPLIT_VARSIWANT
+from runtraj.models.hysplit.config import (
+    FIXED_SETUP,
+    HYSPLIT_VARSIWANT,
+    SETTING_MODES,
+)
 from runtraj.models.hysplit.control import ControlFile
 from runtraj.models.hysplit.driver import (
     setup_entries,
@@ -1850,20 +1854,21 @@ def test_every_realization_of_a_seed_gets_its_own_namelist_value():
     assert seeds == [-1, -2, -3, -4]
 
 
-def test_the_driver_names_only_real_settings_outside_setup_cfg():
+def test_the_setting_table_names_only_real_settings():
     """
-    Every setting the driver keeps out of SETUP.CFG exists.
+    Every row of SETTING_MODES is a setting that exists.
 
-    A setting left off that list goes to SETUP.CFG, where
-    test_hysplit_setup_types_cover_every_setup_entry catches one HYSPLIT
-    does not know.
+    A setting it gives no SETUP.CFG mode is not an entry.
+
+    A setting left out of the table goes to SETUP.CFG in the particle and
+    concentration modes, where test_hysplit_setup_types_cover_every_setup_entry
+    catches one HYSPLIT does not know.
     """
-    from runtraj.models.hysplit.driver import NOT_IN_SETUP
-
-    assert set(HysplitConfig.model_fields) >= NOT_IN_SETUP
+    assert set(HysplitConfig.model_fields) >= set(SETTING_MODES)
+    elsewhere = {n for n, (_, written) in SETTING_MODES.items() if not written}
     entries = setup_entries(HysplitConfig(n_hours=-24))
     assert "numpar" in entries
-    assert not NOT_IN_SETUP & set(entries)
+    assert not elsewhere & set(entries)
 
 
 # -- Windows -------------------------------------------------------------------

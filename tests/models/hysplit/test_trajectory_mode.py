@@ -23,7 +23,6 @@ from runtraj.models.hysplit import (
 from runtraj.models.hysplit.build import find_program
 from runtraj.models.hysplit.config import (
     TRAJECTORY_ONLY_SETTINGS,
-    TRAJECTORY_SETTINGS,
 )
 from runtraj.models.hysplit.driver import setup_entries
 from runtraj.models.hysplit.model import _read_trajectories
@@ -68,7 +67,12 @@ def test_a_trajectory_config_gets_the_defaults_of_hyts_std():
 
 def test_a_trajectory_record_holds_the_settings_hyts_std_reads_and_no_other():
     record = _trajectory(numpar=7, varsiwant=["time", "indx"], tm_rain=1).settings()
-    assert tuple(record) == TRAJECTORY_SETTINGS
+    assert tuple(record) == (
+        *("mode", "n_hours", "w_option", "z_top"),
+        *("delt", "tratio", "mgmin", "khmax", "k10m", "kmixd", "kmix0", "tout"),
+        *TRAJECTORY_ONLY_SETTINGS,
+        *("wbbh", "wbwf", "wbwr"),
+    )
     assert record["mode"] == "trajectory"
     assert record["tm_rain"] == 1
     assert HysplitConfig.model_validate(record).settings() == record
