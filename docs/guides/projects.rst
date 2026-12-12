@@ -332,9 +332,9 @@ variant runs, and you can read both side by side (:doc:`particles`).
 Some settings do not change a result, so changing them makes no new folder:
 
 - ``execution`` (including ``timeout`` and ``keep_workdir``) and ``output``
-- HYSPLIT's ``directory``. What it holds is recorded instead: the checksum
-  of ``hycs_std`` and of each data table, so another build or table is a
-  new folder.
+- A model's ``directory``. What it holds is recorded instead: the checksum
+  of the model's program (HYSPLIT's ``hycs_std``, FLEXPART's executable) and
+  of each data table, so another build or table is a new folder.
 - where the met files are (``directory`` and ``subgrid_dir``)
 
 Taking a variant out of ``config.yaml`` does not delete its results.
