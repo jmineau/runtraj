@@ -61,7 +61,7 @@ def test_times_have_no_time_zone_like_a_particle_table_s():
 def test_a_row_holds_the_values_of_its_line():
     # "2 1 21 7 15 4 30 1 2.5 41.019 -111.855 1090.2 682.5 319.4 286.4 0.0
     #  764.3 30.3 4.2 4.2 2305.2 0.0" in the file; relative humidity in
-    #  percent and specific humidity in g/kg there, as fractions and kg/kg here.
+    #  percent and both humidities in g/kg there, as fractions and kg/kg here.
     table = read_tdump(HERE / "forward")
     row = table[(table["trajectory"] == 2) & (table["age"] == 9000)].iloc[0]
     assert row["time"] == pd.Timestamp("2021-07-15 04:30")
@@ -77,7 +77,7 @@ def test_a_row_holds_the_values_of_its_line():
             "mixed_layer_height": 764.3,
             "relative_humidity": 0.303,
             "specific_humidity": 0.0042,
-            "water_vapor_mixing_ratio": 4.2,
+            "water_vapor_mixing_ratio": 0.0042,
             "terrain_height": 2305.2,
             "downward_shortwave": 0.0,
         }

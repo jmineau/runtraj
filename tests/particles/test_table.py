@@ -99,6 +99,7 @@ def test_read_particles_builds_time_when_only_time_is_asked_for(
         traj["age"].to_numpy(), unit="s"
     )
     np.testing.assert_array_equal(loaded["time"].to_numpy(), expected.to_numpy())
+    assert list(loaded.columns) == ["time"]
 
 
 def _file_table(release_id: str, ages: list[int]) -> pa.Table:

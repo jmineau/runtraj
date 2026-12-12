@@ -193,6 +193,7 @@ def sample_field(
         if zs.shape != xs.shape:
             raise ValueError("z must have the same length as x and y.")
         indexers[zdim] = xr.DataArray(_nearest_level(field[zdim], zs), dims="points")
+        inside = inside & np.isfinite(zs)
     if "time" in field.dims:
         if times is None:
             raise ValueError("field has a time dimension; pass times.")
