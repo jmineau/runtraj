@@ -1,0 +1,27 @@
+﻿runtraj.transforms.PressureWeighting
+====================================
+
+.. currentmodule:: runtraj.transforms
+
+
+
+
+
+
+.. class-signature:: runtraj.transforms.PressureWeighting
+
+.. class-parameters:: runtraj.transforms.PressureWeighting
+
+
+
+
+Methods
+-------
+
+.. autosummary::
+   :toctree:
+
+   ~PressureWeighting.apply
+
+
+

@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>runtraj.models.hysplit.met &#8212; runtraj 0.1.0a9</title>
+    <title>runtraj.models.hysplit.met &#8212; runtraj 0.1.0a10</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=6a26d4b7"></script>
+    <script src="../../../../_static/documentation_options.js?v=becdc604"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a10';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9" />
+  <meta name="docsearch:version" content="0.1.0a10" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -473,8 +473,8 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj._transient</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_transient</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">MeteorologyError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.identity</span><span class="w"> </span><span class="kn">import</span> <span class="n">settings_hash</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">MetConfig</span><span class="p">,</span> <span class="n">run_window</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">_time</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">MetConfig</span><span class="p">,</span> <span class="n">met_window</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">CHECK_COLUMNS</span><span class="p">,</span> <span class="n">_time</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models.hysplit.crop</span><span class="w"> </span><span class="kn">import</span> <span class="n">crop_files</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.spatial</span><span class="w"> </span><span class="kn">import</span> <span class="n">Bounds</span>
 
@@ -491,7 +491,7 @@
 
 
 <div class="viewcode-block" id="HysplitMetConfig">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.HysplitMetConfig.html#runtraj.models.hysplit.HysplitMetConfig">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.HysplitMetConfig.html#runtraj.models.hysplit.HysplitMetConfig">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">HysplitMetConfig</span><span class="p">(</span><span class="n">MetConfig</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    HYSPLIT's config for one met, as written under ``mets:`` in ``config.yaml``.</span>
@@ -540,15 +540,12 @@
         <span class="s2">"s3"</span><span class="p">,</span>
         <span class="n">description</span><span class="o">=</span><span class="s2">"Server to download from: ``s3``, ``ftp``, or ``http``."</span><span class="p">,</span>
     <span class="p">)</span>
-    <span class="n">subgrid_enable</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
-        <span class="kc">False</span><span class="p">,</span>
-        <span class="n">description</span><span class="o">=</span><span class="s2">"Crop the meteorology to ``subgrid_bounds`` before running."</span><span class="p">,</span>
-    <span class="p">)</span>
     <span class="n">subgrid_bounds</span><span class="p">:</span> <span class="n">Bounds</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
         <span class="kc">None</span><span class="p">,</span>
         <span class="n">description</span><span class="o">=</span><span class="p">(</span>
-            <span class="s2">"Longitude/latitude box to crop the meteorology to. Particles that "</span>
-            <span class="s2">"leave it stop, so make it wide enough for the whole run."</span>
+            <span class="s2">"Longitude/latitude box to crop the meteorology to before running; "</span>
+            <span class="s2">"unset, the meteorology is not cropped. Particles that leave it "</span>
+            <span class="s2">"stop, so make it wide enough for the whole run."</span>
         <span class="p">),</span>
     <span class="p">)</span>
     <span class="n">subgrid_levels</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
@@ -589,26 +586,30 @@
                 <span class="sa">f</span><span class="s2">"Unknown met settings </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">extra</span><span class="p">)</span><span class="si">}</span><span class="s2">. Only a met with "</span>
                 <span class="s2">"download takes extra options."</span>
             <span class="p">)</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">subgrid_enable</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">subgrid_bounds</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"subgrid_bounds is required when subgrid_enable=True."</span><span class="p">)</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">subgrid_enable</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">download</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">subgrid_dir</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">subgrid_bounds</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">download</span> <span class="ow">is</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">subgrid_dir</span> <span class="ow">is</span> <span class="kc">None</span>
+        <span class="p">):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">"subgrid_dir is required when subgrid_enable=True without "</span>
+                <span class="s2">"subgrid_dir is required with subgrid_bounds without "</span>
                 <span class="s2">"download. Set it to a directory for the cropped files, outside "</span>
                 <span class="s2">"the met archive."</span>
             <span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span>
 
 <div class="viewcode-block" id="HysplitMetConfig.settings">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.HysplitMetConfig.settings.html#runtraj.models.hysplit.HysplitMetConfig.settings">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.HysplitMetConfig.settings.html#runtraj.models.hysplit.HysplitMetConfig.settings">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">settings</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Return what a run records of this met: its weather product and its crop.</span>
+<span class="sd">        Return what a run records of this met: its weather product, its crop and its download options.</span>
 
 <span class="sd">        The product is the source id the files' headers carry, such as</span>
 <span class="sd">        ``HRRR`` or ``NAM``: the archive's for ``download``, otherwise read</span>
 <span class="sd">        from the first ARL file under ``directory``. The crop is</span>
-<span class="sd">        :meth:`crop`. Nothing about where the files are kept or how they</span>
+<span class="sd">        :meth:`crop`. ``download_options`` (``kind`` of ``wrf27km``, ``domain``</span>
+<span class="sd">        of ``nams``) pick other data from the same archive, so they are</span>
+<span class="sd">        recorded when set. Nothing about where the files are kept or how they</span>
 <span class="sd">        are named is recorded.</span>
 
 <span class="sd">        Raises</span>
@@ -616,11 +617,14 @@
 <span class="sd">        FileNotFoundError</span>
 <span class="sd">            If ``directory`` holds no ARL file to read the product from.</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="p">{</span><span class="s2">"source"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">source</span><span class="p">(),</span> <span class="s2">"crop"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">crop</span><span class="p">()}</span></div>
+        <span class="n">record</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"source"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">source</span><span class="p">(),</span> <span class="s2">"crop"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">crop</span><span class="p">()}</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">download_options</span><span class="p">:</span>
+            <span class="n">record</span><span class="p">[</span><span class="s2">"options"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">download_options</span>
+        <span class="k">return</span> <span class="n">record</span></div>
 
 
 <div class="viewcode-block" id="HysplitMetConfig.source">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.HysplitMetConfig.source.html#runtraj.models.hysplit.HysplitMetConfig.source">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.HysplitMetConfig.source.html#runtraj.models.hysplit.HysplitMetConfig.source">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">source</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the source id of this met's files, such as ``HRRR``, as their headers carry it.</span>
@@ -637,7 +641,7 @@
 
 
 <div class="viewcode-block" id="HysplitMetConfig.crop">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.HysplitMetConfig.crop.html#runtraj.models.hysplit.HysplitMetConfig.crop">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.HysplitMetConfig.crop.html#runtraj.models.hysplit.HysplitMetConfig.crop">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">crop</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the crop as ``{"bbox": [west, south, east, north], "levels": n}``, or ``None`` without one.</span>
@@ -646,7 +650,7 @@
 <span class="sd">        ``None`` to keep all.</span>
 <span class="sd">        """</span>
         <span class="n">b</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">subgrid_bounds</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">subgrid_enable</span> <span class="ow">or</span> <span class="n">b</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">b</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">None</span>
         <span class="k">return</span> <span class="p">{</span><span class="s2">"bbox"</span><span class="p">:</span> <span class="p">[</span><span class="n">b</span><span class="o">.</span><span class="n">xmin</span><span class="p">,</span> <span class="n">b</span><span class="o">.</span><span class="n">ymin</span><span class="p">,</span> <span class="n">b</span><span class="o">.</span><span class="n">xmax</span><span class="p">,</span> <span class="n">b</span><span class="o">.</span><span class="n">ymax</span><span class="p">],</span> <span class="s2">"levels"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">subgrid_levels</span><span class="p">}</span></div>
 
@@ -657,7 +661,7 @@
         <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model_extra</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">model_extra</span> <span class="k">else</span> <span class="p">{}</span>
 
 <div class="viewcode-block" id="HysplitMetConfig.check">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.HysplitMetConfig.check.html#runtraj.models.hysplit.HysplitMetConfig.check">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.HysplitMetConfig.check.html#runtraj.models.hysplit.HysplitMetConfig.check">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">releases</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">n_hours</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return what would stop HYSPLIT from running *releases* on this met, found before any run.</span>
@@ -681,11 +685,11 @@
 <span class="sd">            ``check``, ``release`` (``NA`` for a problem of the met</span>
 <span class="sd">            itself), and ``message`` columns, one row for each problem.</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="n">Met</span><span class="p">(</span><span class="s2">"met"</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">check_releases</span><span class="p">(</span><span class="n">releases</span><span class="p">,</span> <span class="n">n_hours</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">Met</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">check_releases</span><span class="p">(</span><span class="n">releases</span><span class="p">,</span> <span class="n">n_hours</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="HysplitMetConfig.fetch">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.HysplitMetConfig.fetch.html#runtraj.models.hysplit.HysplitMetConfig.fetch">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.HysplitMetConfig.fetch.html#runtraj.models.hysplit.HysplitMetConfig.fetch">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">fetch</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">windows</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">,</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get the met files that cover *windows*, downloading the ones a download lacks.</span>
@@ -697,7 +701,7 @@
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        windows : iterable of tuple of datetime</span>
-<span class="sd">            The time each run covers (:func:`runtraj.models.run_window`).</span>
+<span class="sd">            The time each run's met must cover (:func:`runtraj.models.met_window`).</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -705,11 +709,11 @@
 <span class="sd">            ``file`` and ``message`` columns: a row for each file, then a</span>
 <span class="sd">            row for each window whose files could not be had.</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="n">Met</span><span class="p">(</span><span class="s2">"met"</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="n">windows</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">Met</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="n">windows</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="HysplitMetConfig.downloads">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.HysplitMetConfig.downloads.html#runtraj.models.hysplit.HysplitMetConfig.downloads">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.HysplitMetConfig.downloads.html#runtraj.models.hysplit.HysplitMetConfig.downloads">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">downloads</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Whether this met downloads its files from an ARL archive (``download`` is set).</span>
@@ -732,7 +736,7 @@
 
 
 <div class="viewcode-block" id="Met">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.Met.html#runtraj.models.hysplit.Met">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.Met.html#runtraj.models.hysplit.Met">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Met</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    The meteorology files of one met, found locally or downloaded.</span>
@@ -748,14 +752,11 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    name : str</span>
-<span class="sd">        Name of the met in the config.</span>
 <span class="sd">    config : HysplitMetConfig</span>
 <span class="sd">        Its settings.</span>
 <span class="sd">    """</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">HysplitMetConfig</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">HysplitMetConfig</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">config</span> <span class="o">=</span> <span class="n">config</span>
         <span class="c1">#: ``config.directory``, made absolute. A relative path starts from</span>
         <span class="c1">#: the working directory, and ``~`` and ``$VARIABLES`` are expanded.</span>
@@ -765,7 +766,9 @@
         <span class="c1">#: serves a run by the times its header says it holds, whatever it is</span>
         <span class="c1">#: named and whether or not the archive still has its source.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">crops</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span>
-            <span class="n">config</span><span class="o">.</span><span class="n">subgrid_enable</span> <span class="ow">and</span> <span class="n">config</span><span class="o">.</span><span class="n">download</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">subgrid_dir</span>
+            <span class="n">config</span><span class="o">.</span><span class="n">subgrid_bounds</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">config</span><span class="o">.</span><span class="n">download</span> <span class="ow">is</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">subgrid_dir</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_refreshed</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_archive</span><span class="p">:</span> <span class="n">Archive</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
@@ -799,13 +802,16 @@
 <span class="sd">        Directory holding this met's cropped files.</span>
 
 <span class="sd">        It is a folder inside ``subgrid_dir`` named by a short hash of the</span>
-<span class="sd">        crop box (``subgrid_bounds``) and ``subgrid_levels``. Changing</span>
-<span class="sd">        either gives a new folder, so old crops are never reused for a</span>
-<span class="sd">        different crop.</span>
+<span class="sd">        met's product (:meth:`~HysplitMetConfig.source`), the crop box</span>
+<span class="sd">        (``subgrid_bounds``) and ``subgrid_levels``. Changing any of them</span>
+<span class="sd">        gives a new folder, so old crops are never reused for a different</span>
+<span class="sd">        crop, and two products with one box do not share one.</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">subgrid_dir</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"subgrid_dir is required to crop local files."</span><span class="p">)</span>
-        <span class="n">key</span> <span class="o">=</span> <span class="n">settings_hash</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">crop</span><span class="p">()</span> <span class="ow">or</span> <span class="p">{})[:</span><span class="mi">12</span><span class="p">]</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="n">settings_hash</span><span class="p">(</span>
+            <span class="p">{</span><span class="s2">"source"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">source</span><span class="p">(),</span> <span class="o">**</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">crop</span><span class="p">()</span> <span class="ow">or</span> <span class="p">{})}</span>
+        <span class="p">)[:</span><span class="mi">12</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">absolute</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">subgrid_dir</span><span class="p">)</span> <span class="o">/</span> <span class="n">key</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_level_indices</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
@@ -825,8 +831,9 @@
         <span class="c1"># at or after its end, the ones HYSPLIT interpolates between.</span>
         <span class="n">t_start</span><span class="p">,</span> <span class="n">t_end</span> <span class="o">=</span> <span class="p">(</span><span class="n">_time</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">window</span><span class="p">)</span>
 
-        <span class="n">bbox</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bbox</span><span class="p">()</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">subgrid_enable</span> <span class="k">else</span> <span class="kc">None</span>
-        <span class="n">levels</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_level_indices</span><span class="p">()</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">subgrid_enable</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">cropped</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">subgrid_bounds</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="n">bbox</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bbox</span><span class="p">()</span> <span class="k">if</span> <span class="n">cropped</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">levels</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_level_indices</span><span class="p">()</span> <span class="k">if</span> <span class="n">cropped</span> <span class="k">else</span> <span class="kc">None</span>
 
         <span class="k">try</span><span class="p">:</span>
             <span class="n">files</span> <span class="o">=</span> <span class="n">archive</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span>
@@ -914,16 +921,19 @@
         <span class="p">)</span>
 
 <div class="viewcode-block" id="Met.files_for">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.Met.files_for.html#runtraj.models.hysplit.Met.files_for">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.Met.files_for.html#runtraj.models.hysplit.Met.files_for">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">files_for</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">window</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Path</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the met files that cover *window*, ``(start, end)`` in time order.</span>
 
 <span class="sd">        HYSPLIT steps through a run with the two met steps around each of</span>
-<span class="sd">        its times, so in either direction it needs the met step at or after</span>
-<span class="sd">        the window's end: the release of a backward run, the end of a</span>
-<span class="sd">        forward one. The files are the ones whose headers say they hold the</span>
-<span class="sd">        steps from the one at or before the start to that one</span>
+<span class="sd">        its times, so it needs every step from the one at or before the</span>
+<span class="sd">        window's start to the one at or after its end</span>
+<span class="sd">        (:func:`runtraj.models.met_window`). A run that ends exactly on a</span>
+<span class="sd">        step needs nothing past it, in either direction (seen in runs of</span>
+<span class="sd">        HYSPLIT 5.0.2 to 5.4.2 on hourly and 3-hourly files), so</span>
+<span class="sd">        ``needs_next_step`` is False for this met. The files are the ones</span>
+<span class="sd">        whose headers say they hold those steps</span>
 <span class="sd">        (:meth:`arlmet.Catalog.covering`), whatever they are named. When local files</span>
 <span class="sd">        are cropped, a crop in :attr:`crop_dir` that holds part of the</span>
 <span class="sd">        window is one of them, and the archive gives the rest. Downloads the</span>
@@ -932,7 +942,7 @@
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        window : tuple of datetime-like</span>
-<span class="sd">            The time to cover (:func:`~runtraj.models.run_window`).</span>
+<span class="sd">            The time to cover (:func:`~runtraj.models.met_window`).</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -967,7 +977,7 @@
 
 
 <div class="viewcode-block" id="Met.missing">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.Met.missing.html#runtraj.models.hysplit.Met.missing">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.Met.missing.html#runtraj.models.hysplit.Met.missing">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">missing</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">window</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">]]:</span>
@@ -981,7 +991,7 @@
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        window : tuple of datetime-like</span>
-<span class="sd">            The time to cover (:func:`~runtraj.models.run_window`).</span>
+<span class="sd">            The time to cover (:func:`~runtraj.models.met_window`).</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -995,7 +1005,7 @@
 
 
 <div class="viewcode-block" id="Met.check_releases">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.Met.check_releases.html#runtraj.models.hysplit.Met.check_releases">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.Met.check_releases.html#runtraj.models.hysplit.Met.check_releases">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">check_releases</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">releases</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">n_hours</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return what would stop runs of *releases* before HYSPLIT starts, found without running.</span>
@@ -1013,7 +1023,7 @@
 <span class="sd">        This brings the tables of what the files and their crops hold up to</span>
 <span class="sd">        date first (:func:`arlmet.catalog`), so it is the place to build</span>
 <span class="sd">        them before a batch: a first read of a large archive takes minutes. It reads each</span>
-<span class="sd">        file's first two index records, not the rest. :meth:`check` reads</span>
+<span class="sd">        file's first two index records, not the rest. :meth:`check_files` reads</span>
 <span class="sd">        each file at a run, and a run that passes this one can still fail as</span>
 <span class="sd">        ``MET_COVERAGE`` when a file is damaged in the middle.</span>
 
@@ -1046,7 +1056,7 @@
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">found</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_file_problems</span><span class="p">(</span><span class="n">releases</span><span class="p">,</span> <span class="n">n_hours</span><span class="p">)</span>
         <span class="n">found</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_outside_crop</span><span class="p">(</span><span class="n">releases</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">found</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"check"</span><span class="p">,</span> <span class="s2">"release"</span><span class="p">,</span> <span class="s2">"message"</span><span class="p">])</span></div>
+        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">found</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">CHECK_COLUMNS</span><span class="p">))</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_directory_problem</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
@@ -1074,7 +1084,8 @@
             <span class="n">p</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">tables</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">t</span><span class="p">[</span><span class="s2">"path"</span><span class="p">][</span><span class="n">t</span><span class="p">[</span><span class="s2">"step"</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="s2">"error"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">""</span><span class="p">)]</span>
         <span class="p">}</span>
         <span class="k">for</span> <span class="n">time</span> <span class="ow">in</span> <span class="n">first</span><span class="p">[</span><span class="s2">"time"</span><span class="p">]</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">():</span>
-            <span class="n">earlier</span><span class="p">,</span> <span class="n">later</span> <span class="o">=</span> <span class="p">(</span><span class="n">_time</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">run_window</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">n_hours</span><span class="p">))</span>
+            <span class="n">needed</span> <span class="o">=</span> <span class="n">met_window</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">n_hours</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">needs_next_step</span><span class="p">)</span>
+            <span class="n">earlier</span><span class="p">,</span> <span class="n">later</span> <span class="o">=</span> <span class="p">(</span><span class="n">_time</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">needed</span><span class="p">)</span>
             <span class="n">cover</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cover</span><span class="p">(</span><span class="n">earlier</span><span class="p">,</span> <span class="n">later</span><span class="p">)</span>
             <span class="n">messages</span><span class="p">[</span><span class="n">time</span><span class="p">]</span> <span class="o">=</span> <span class="n">cover</span><span class="o">.</span><span class="n">clash</span> <span class="ow">or</span> <span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"no met file for </span><span class="si">{</span><span class="n">_spans</span><span class="p">(</span><span class="n">cover</span><span class="o">.</span><span class="n">gaps</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">cover</span><span class="o">.</span><span class="n">gaps</span> <span class="k">else</span> <span class="kc">None</span>
@@ -1082,7 +1093,7 @@
             <span class="k">if</span> <span class="n">messages</span><span class="p">[</span><span class="n">time</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">cover</span><span class="o">.</span><span class="n">files</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">MAX_MET_FILES</span><span class="p">:</span>
                 <span class="n">counts</span><span class="p">[</span><span class="n">time</span><span class="p">]</span> <span class="o">=</span> <span class="n">_too_many_files_message</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">cover</span><span class="o">.</span><span class="n">files</span><span class="p">))</span>
             <span class="n">single</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">cover</span><span class="o">.</span><span class="n">files</span> <span class="k">if</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">one_step</span><span class="p">))</span>
-            <span class="k">if</span> <span class="n">cover</span><span class="o">.</span><span class="n">files</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">subgrid_enable</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">cover</span><span class="o">.</span><span class="n">files</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">subgrid_bounds</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">starts</span><span class="p">[</span><span class="n">time</span><span class="p">]</span> <span class="o">=</span> <span class="n">cover</span><span class="o">.</span><span class="n">files</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
         <span class="n">found</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[</span>
             <span class="p">(</span><span class="s2">"met_files"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">rid</span><span class="p">),</span> <span class="n">message</span><span class="p">)</span>
@@ -1160,7 +1171,7 @@
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]:</span>
 <span class="w">        </span><span class="sd">"""List the releases with a release point outside the crop box, when the met is cropped."""</span>
         <span class="n">bounds</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">subgrid_bounds</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">subgrid_enable</span> <span class="ow">or</span> <span class="n">bounds</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">bounds</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span> <span class="p">[]</span>
         <span class="n">west</span><span class="p">,</span> <span class="n">south</span><span class="p">,</span> <span class="n">east</span><span class="p">,</span> <span class="n">north</span> <span class="o">=</span> <span class="n">bounds</span><span class="o">.</span><span class="n">xmin</span><span class="p">,</span> <span class="n">bounds</span><span class="o">.</span><span class="n">ymin</span><span class="p">,</span> <span class="n">bounds</span><span class="o">.</span><span class="n">xmax</span><span class="p">,</span> <span class="n">bounds</span><span class="o">.</span><span class="n">ymax</span>
         <span class="n">outside</span> <span class="o">=</span> <span class="n">releases</span><span class="p">[</span>
@@ -1177,9 +1188,9 @@
             <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">outside</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="s2">"release"</span><span class="p">)</span><span class="o">.</span><span class="n">itertuples</span><span class="p">()</span>
         <span class="p">]</span>
 
-<div class="viewcode-block" id="Met.check">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.Met.check.html#runtraj.models.hysplit.Met.check">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">files</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Path</span><span class="p">],</span> <span class="n">window</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<div class="viewcode-block" id="Met.check_files">
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.Met.check_files.html#runtraj.models.hysplit.Met.check_files">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">check_files</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">files</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Path</span><span class="p">],</span> <span class="n">window</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Raise unless *files* are whole and hold every time step *window* needs.</span>
 
@@ -1201,7 +1212,7 @@
 <span class="sd">        files : list of Path</span>
 <span class="sd">            The files the transport model will read (:meth:`readable`).</span>
 <span class="sd">        window : tuple of datetime-like</span>
-<span class="sd">            The time the run covers (:func:`~runtraj.models.run_window`).</span>
+<span class="sd">            The time the run's met must cover (:func:`~runtraj.models.met_window`).</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
@@ -1248,7 +1259,7 @@
 
 
 <div class="viewcode-block" id="Met.readable">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.Met.readable.html#runtraj.models.hysplit.Met.readable">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.Met.readable.html#runtraj.models.hysplit.Met.readable">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">readable</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">files</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Path</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Path</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the files a transport model should read in place of *files*.</span>
@@ -1275,7 +1286,7 @@
 
 
 <div class="viewcode-block" id="Met.fetch">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.Met.fetch.html#runtraj.models.hysplit.Met.fetch">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.Met.fetch.html#runtraj.models.hysplit.Met.fetch">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">fetch</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">windows</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get the met files that cover every one of *windows*, downloading any a download lacks.</span>
@@ -1294,7 +1305,7 @@
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        windows : iterable of tuple of datetime-like</span>
-<span class="sd">            The times to cover, each as :func:`~runtraj.models.run_window` returns it.</span>
+<span class="sd">            The times to cover, each as :func:`~runtraj.models.met_window` returns it.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>

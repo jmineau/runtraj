@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>runtraj.variant &#8212; runtraj 0.1.0a9</title>
+    <title>runtraj.variant &#8212; runtraj 0.1.0a10</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=6a26d4b7"></script>
+    <script src="../../_static/documentation_options.js?v=becdc604"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a10';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9" />
+  <meta name="docsearch:version" content="0.1.0a10" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -471,7 +471,7 @@
 
 
 <div class="viewcode-block" id="Variant">
-<a class="viewcode-back" href="../../reference/_api/runtraj.variant.Variant.html#runtraj.variant.Variant">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.variant.Variant.html#runtraj.variant.Variant">[docs]</a>
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Variant</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
@@ -531,7 +531,7 @@
         <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">realizations</span><span class="p">))</span>
 
 <div class="viewcode-block" id="Variant.check_realization">
-<a class="viewcode-back" href="../../reference/_api/runtraj.variant.Variant.check_realization.html#runtraj.variant.Variant.check_realization">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.variant.Variant.check_realization.html#runtraj.variant.Variant.check_realization">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">check_realization</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">realization</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Raise unless *realization* is one the variant runs as.</span>
@@ -549,7 +549,7 @@
 
 
 <div class="viewcode-block" id="Variant.transport_for">
-<a class="viewcode-back" href="../../reference/_api/runtraj.variant.Variant.transport_for.html#runtraj.variant.Variant.transport_for">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.variant.Variant.transport_for.html#runtraj.variant.Variant.transport_for">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">transport_for</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">realization</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TransportConfig</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the transport config realization *realization* runs with.</span>
@@ -569,7 +569,7 @@
 
 
 <div class="viewcode-block" id="Variant.met_settings">
-<a class="viewcode-back" href="../../reference/_api/runtraj.variant.Variant.met_settings.html#runtraj.variant.Variant.met_settings">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.variant.Variant.met_settings.html#runtraj.variant.Variant.met_settings">[docs]</a>
     <span class="nd">@cached_property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">met_settings</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -596,7 +596,7 @@
 
 
 <div class="viewcode-block" id="Variant.build">
-<a class="viewcode-back" href="../../reference/_api/runtraj.variant.Variant.build.html#runtraj.variant.Variant.build">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.variant.Variant.build.html#runtraj.variant.Variant.build">[docs]</a>
     <span class="nd">@cached_property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ModelInfo</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -622,7 +622,7 @@
 
 
 <div class="viewcode-block" id="Variant.run_settings">
-<a class="viewcode-back" href="../../reference/_api/runtraj.variant.Variant.run_settings.html#runtraj.variant.Variant.run_settings">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.variant.Variant.run_settings.html#runtraj.variant.Variant.run_settings">[docs]</a>
     <span class="nd">@cached_property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">run_settings</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""The settings that identify this variant's particles, as ``_settings.yaml`` records them."""</span>
@@ -635,7 +635,7 @@
 
 
 <div class="viewcode-block" id="Variant.readable_run_settings">
-<a class="viewcode-back" href="../../reference/_api/runtraj.variant.Variant.readable_run_settings.html#runtraj.variant.Variant.readable_run_settings">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.variant.Variant.readable_run_settings.html#runtraj.variant.Variant.readable_run_settings">[docs]</a>
     <span class="nd">@cached_property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">readable_run_settings</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -668,7 +668,7 @@
 
 
 <div class="viewcode-block" id="Variant.result_hash">
-<a class="viewcode-back" href="../../reference/_api/runtraj.variant.Variant.result_hash.html#runtraj.variant.Variant.result_hash">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.variant.Variant.result_hash.html#runtraj.variant.Variant.result_hash">[docs]</a>
     <span class="nd">@cached_property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">result_hash</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -681,7 +681,7 @@
 
 
 <div class="viewcode-block" id="Variant.result">
-<a class="viewcode-back" href="../../reference/_api/runtraj.variant.Variant.result.html#runtraj.variant.Variant.result">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.variant.Variant.result.html#runtraj.variant.Variant.result">[docs]</a>
     <span class="nd">@cached_property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">result</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -695,7 +695,7 @@
 
 
 <div class="viewcode-block" id="Variant.stage">
-<a class="viewcode-back" href="../../reference/_api/runtraj.variant.Variant.stage.html#runtraj.variant.Variant.stage">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.variant.Variant.stage.html#runtraj.variant.Variant.stage">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">stage</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Stage</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the stage called *name*, one of ``stages``.</span>
@@ -709,7 +709,7 @@
 
 
 <div class="viewcode-block" id="Variant.stage_order">
-<a class="viewcode-back" href="../../reference/_api/runtraj.variant.Variant.stage_order.html#runtraj.variant.Variant.stage_order">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.variant.Variant.stage_order.html#runtraj.variant.Variant.stage_order">[docs]</a>
     <span class="nd">@cached_property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">stage_order</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""The names of the variant's stages in the order they run, each after the stages it reads."""</span>
@@ -717,7 +717,7 @@
 
 
 <div class="viewcode-block" id="Variant.stage_settings">
-<a class="viewcode-back" href="../../reference/_api/runtraj.variant.Variant.stage_settings.html#runtraj.variant.Variant.stage_settings">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.variant.Variant.stage_settings.html#runtraj.variant.Variant.stage_settings">[docs]</a>
     <span class="nd">@cached_property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">stage_settings</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
 <span class="w">        </span><span class="sd">"""The settings that identify each stage's results, by the stage's name, as its ``_settings.yaml`` records them."""</span>
@@ -728,7 +728,7 @@
 
 
 <div class="viewcode-block" id="Variant.stage_hashes">
-<a class="viewcode-back" href="../../reference/_api/runtraj.variant.Variant.stage_hashes.html#runtraj.variant.Variant.stage_hashes">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.variant.Variant.stage_hashes.html#runtraj.variant.Variant.stage_hashes">[docs]</a>
     <span class="nd">@cached_property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">stage_hashes</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -743,7 +743,7 @@
 
 
 <div class="viewcode-block" id="Variant.stage_hashes_on">
-<a class="viewcode-back" href="../../reference/_api/runtraj.variant.Variant.stage_hashes_on.html#runtraj.variant.Variant.stage_hashes_on">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.variant.Variant.stage_hashes_on.html#runtraj.variant.Variant.stage_hashes_on">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">stage_hashes_on</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">result_hash</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the hash of each stage's settings folder for a result hashed *result_hash*.</span>

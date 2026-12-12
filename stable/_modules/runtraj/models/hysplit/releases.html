@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>runtraj.models.hysplit.releases &#8212; runtraj 0.1.0a9</title>
+    <title>runtraj.models.hysplit.releases &#8212; runtraj 0.1.0a10</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=6a26d4b7"></script>
+    <script src="../../../../_static/documentation_options.js?v=becdc604"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a10';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9" />
+  <meta name="docsearch:version" content="0.1.0a10" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -470,11 +470,14 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">CHECK_COLUMNS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.particles.table</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">_MIN_RELIABLE_SPACING_M</span><span class="p">,</span>
     <span class="n">_closest_points_m</span><span class="p">,</span>
+    <span class="n">_distances_m</span><span class="p">,</span>
     <span class="n">_height</span><span class="p">,</span>
     <span class="n">column_release_rows</span><span class="p">,</span>
+    <span class="n">needs_height_to_match</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.releases</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColumnRelease</span><span class="p">,</span> <span class="n">MultiPointRelease</span><span class="p">,</span> <span class="n">Release</span>
 
@@ -519,7 +522,7 @@
 
 
 <div class="viewcode-block" id="check_releases">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.releases.check_releases.html#runtraj.models.hysplit.releases.check_releases">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.releases.check_releases.html#runtraj.models.hysplit.releases.check_releases">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">check_releases</span><span class="p">(</span>
     <span class="n">releases</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">trajectory</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">sources</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
@@ -550,14 +553,14 @@
                 <span class="s2">"release"</span><span class="p">:</span> <span class="n">columns</span><span class="p">,</span>
                 <span class="s2">"message"</span><span class="p">:</span> <span class="n">COLUMN_TRAJECTORY</span><span class="p">,</span>
             <span class="p">},</span>
-            <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"check"</span><span class="p">,</span> <span class="s2">"release"</span><span class="p">,</span> <span class="s2">"message"</span><span class="p">],</span>
+            <span class="n">columns</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">CHECK_COLUMNS</span><span class="p">),</span>
         <span class="p">)</span>
     <span class="n">multi</span> <span class="o">=</span> <span class="n">releases</span><span class="p">[</span><span class="n">releases</span><span class="p">[</span><span class="s2">"kind"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"multipoint"</span><span class="p">]</span>
     <span class="n">repeated</span> <span class="o">=</span> <span class="n">_repeated</span><span class="p">(</span><span class="n">multi</span><span class="p">[</span><span class="s2">"release"</span><span class="p">],</span> <span class="n">multi</span><span class="p">[</span><span class="s2">"longitude"</span><span class="p">],</span> <span class="n">multi</span><span class="p">[</span><span class="s2">"latitude"</span><span class="p">])</span>
     <span class="n">bad</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">multi</span><span class="p">[</span><span class="s2">"release"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()[</span><span class="n">repeated</span><span class="p">])</span>
     <span class="n">refused</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
         <span class="p">{</span><span class="s2">"check"</span><span class="p">:</span> <span class="s2">"release_refused"</span><span class="p">,</span> <span class="s2">"release"</span><span class="p">:</span> <span class="n">bad</span><span class="p">,</span> <span class="s2">"message"</span><span class="p">:</span> <span class="n">REPEATED_LOCATION</span><span class="p">},</span>
-        <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"check"</span><span class="p">,</span> <span class="s2">"release"</span><span class="p">,</span> <span class="s2">"message"</span><span class="p">],</span>
+        <span class="n">columns</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">CHECK_COLUMNS</span><span class="p">),</span>
     <span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">sources</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">refused</span>
@@ -571,7 +574,7 @@
                     <span class="s2">"release"</span><span class="p">:</span> <span class="n">columns</span><span class="p">,</span>
                     <span class="s2">"message"</span><span class="p">:</span> <span class="n">COLUMN_SOURCES</span><span class="p">,</span>
                 <span class="p">},</span>
-                <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"check"</span><span class="p">,</span> <span class="s2">"release"</span><span class="p">,</span> <span class="s2">"message"</span><span class="p">],</span>
+                <span class="n">columns</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">CHECK_COLUMNS</span><span class="p">),</span>
             <span class="p">),</span>
         <span class="p">],</span>
         <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
@@ -593,7 +596,7 @@
             <span class="s2">"release"</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">off</span><span class="p">),</span>
             <span class="s2">"message"</span><span class="p">:</span> <span class="n">TRAJECTORY_OFF_HOUR</span><span class="p">,</span>
         <span class="p">},</span>
-        <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"check"</span><span class="p">,</span> <span class="s2">"release"</span><span class="p">,</span> <span class="s2">"message"</span><span class="p">],</span>
+        <span class="n">columns</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">CHECK_COLUMNS</span><span class="p">),</span>
     <span class="p">)</span>
 
 
@@ -610,7 +613,7 @@
 
 
 <div class="viewcode-block" id="release_rows">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.releases.release_rows.html#runtraj.models.hysplit.releases.release_rows">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.releases.release_rows.html#runtraj.models.hysplit.releases.release_rows">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">release_rows</span><span class="p">(</span>
     <span class="n">particles</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">release</span><span class="p">:</span> <span class="n">Release</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">HysplitConfig</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
@@ -628,10 +631,11 @@
 <span class="sd">    because that row's height is not exactly where the particle started</span>
 <span class="sd">    (HYSPLIT scales it by the terrain a minute downwind of the source).</span>
 <span class="sd">    A multipoint release's particles are matched to a point from their first</span>
-<span class="sd">    row: by height when every point has its own altitude, since height</span>
-<span class="sd">    drifts about 30 times less than horizontal position over the first</span>
-<span class="sd">    step, and otherwise by position, with a warning when the points are too</span>
-<span class="sd">    close for that.</span>
+<span class="sd">    row: by height when every point has its own height and two points are</span>
+<span class="sd">    too close for position to tell them apart (``needs_height_to_match``),</span>
+<span class="sd">    since height drifts about 30 times less than horizontal position over</span>
+<span class="sd">    the first step, and otherwise by position, with a warning when the</span>
+<span class="sd">    points are too close for that.</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">release</span><span class="p">,</span> <span class="n">ColumnRelease</span><span class="p">):</span>
         <span class="c1"># A column's particle numbers run to the highest in *particles*, even</span>
@@ -704,7 +708,7 @@
 
 
 <div class="viewcode-block" id="particles_per_step">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.releases.particles_per_step.html#runtraj.models.hysplit.releases.particles_per_step">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.releases.particles_per_step.html#runtraj.models.hysplit.releases.particles_per_step">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">particles_per_step</span><span class="p">(</span><span class="n">config</span><span class="p">:</span> <span class="n">HysplitConfig</span><span class="p">,</span> <span class="n">locations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return how many particles HYSPLIT releases from one location in one block of a time step of a particle run.</span>
@@ -754,24 +758,32 @@
     <span class="p">)</span>
     <span class="n">lons</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">release</span><span class="o">.</span><span class="n">longitudes</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
     <span class="n">lats</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">release</span><span class="o">.</span><span class="n">latitudes</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
-    <span class="n">alts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">release</span><span class="o">.</span><span class="n">altitudes</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">alts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">release</span><span class="o">.</span><span class="n">heights</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
     <span class="n">has_t0</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">((</span><span class="n">first</span><span class="p">[</span><span class="s2">"_age"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">())</span>
     <span class="n">height</span> <span class="o">=</span> <span class="n">_height</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">release</span><span class="p">)</span>
 
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">has_t0</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">height</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">()</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">alts</span><span class="p">))</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">alts</span><span class="p">):</span>
+    <span class="k">if</span> <span class="p">(</span>
+        <span class="ow">not</span> <span class="n">has_t0</span>
+        <span class="ow">and</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">height</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">()</span>
+        <span class="ow">and</span> <span class="n">needs_height_to_match</span><span class="p">(</span><span class="n">lons</span><span class="p">,</span> <span class="n">lats</span><span class="p">,</span> <span class="n">alts</span><span class="p">)</span>
+    <span class="p">):</span>
         <span class="n">nearest</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">height</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">-</span> <span class="n">alts</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:]),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">xy</span> <span class="o">=</span> <span class="n">first</span><span class="p">[[</span><span class="s2">"lon"</span><span class="p">,</span> <span class="s2">"lat"</span><span class="p">]]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
-        <span class="n">pts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">((</span><span class="n">lons</span><span class="p">,</span> <span class="n">lats</span><span class="p">))</span>
         <span class="n">nearest</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span>
-            <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">((</span><span class="n">xy</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">,</span> <span class="p">:]</span> <span class="o">-</span> <span class="n">pts</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:,</span> <span class="p">:])</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span>
+            <span class="n">_distances_m</span><span class="p">(</span>
+                <span class="n">first</span><span class="p">[</span><span class="s2">"lon"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+                <span class="n">first</span><span class="p">[</span><span class="s2">"lat"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+                <span class="n">lons</span><span class="p">,</span>
+                <span class="n">lats</span><span class="p">,</span>
+            <span class="p">),</span>
+            <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">has_t0</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">alts</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
             <span class="n">spacing</span> <span class="o">=</span> <span class="n">_closest_points_m</span><span class="p">(</span><span class="n">lons</span><span class="p">,</span> <span class="n">lats</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">spacing</span> <span class="o">&lt;</span> <span class="n">_MIN_RELIABLE_SPACING_M</span><span class="p">:</span>
                 <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
                     <span class="sa">f</span><span class="s2">"MultiPointRelease release points are as close as "</span>
-                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">spacing</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> m and cannot be separated by altitude, and this "</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">spacing</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> m and cannot be separated by height, and this "</span>
                     <span class="s2">"HYSPLIT build writes no t=0 row, so particles cannot be "</span>
                     <span class="s2">"reliably matched to their release points; 'release_height' may be wrong. "</span>
                     <span class="s2">"Use a HYSPLIT build that writes release-time rows "</span>

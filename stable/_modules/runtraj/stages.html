@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>runtraj.stages &#8212; runtraj 0.1.0a9</title>
+    <title>runtraj.stages &#8212; runtraj 0.1.0a10</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=6a26d4b7"></script>
+    <script src="../../_static/documentation_options.js?v=becdc604"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a10';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9" />
+  <meta name="docsearch:version" content="0.1.0a10" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -528,7 +528,7 @@
 
 
 <div class="viewcode-block" id="Stage">
-<a class="viewcode-back" href="../../reference/_api/runtraj.stages.Stage.html#runtraj.stages.Stage">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.stages.Stage.html#runtraj.stages.Stage">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Stage</span><span class="p">(</span><span class="n">ABC</span><span class="p">,</span> <span class="n">Generic</span><span class="p">[</span><span class="n">C</span><span class="p">]):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    What is made from each simulation's results, one file per release: the class a stage subclasses.</span>
@@ -581,7 +581,7 @@
     <span class="n">version</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 
 <div class="viewcode-block" id="Stage.resolve">
-<a class="viewcode-back" href="../../reference/_api/runtraj.stages.Stage.resolve.html#runtraj.stages.Stage.resolve">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.stages.Stage.resolve.html#runtraj.stages.Stage.resolve">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">resolve</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">config</span><span class="p">:</span> <span class="n">C</span><span class="p">,</span>
@@ -618,7 +618,7 @@
 
 
 <div class="viewcode-block" id="Stage.settings">
-<a class="viewcode-back" href="../../reference/_api/runtraj.stages.Stage.settings.html#runtraj.stages.Stage.settings">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.stages.Stage.settings.html#runtraj.stages.Stage.settings">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">settings</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">C</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return what identifies the stage's results, besides what it reads: the record of its settings folder.</span>
@@ -632,7 +632,7 @@
 
 
 <div class="viewcode-block" id="Stage.check">
-<a class="viewcode-back" href="../../reference/_api/runtraj.stages.Stage.check.html#runtraj.stages.Stage.check">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.stages.Stage.check.html#runtraj.stages.Stage.check">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">config</span><span class="p">:</span> <span class="n">C</span><span class="p">,</span>
@@ -655,7 +655,7 @@
 <span class="sd">            The stage's config, of its :attr:`config_class`.</span>
 <span class="sd">        releases : pandas.DataFrame</span>
 <span class="sd">            One row per release point: ``release``, ``time``, ``longitude``,</span>
-<span class="sd">            ``latitude``, ``altitude``, ``altitude_ref``, ``kind``.</span>
+<span class="sd">            ``latitude``, ``height``, ``height_ref``, ``kind``.</span>
 <span class="sd">        directory : Path or None</span>
 <span class="sd">            The project's directory, or ``None`` outside a project.</span>
 <span class="sd">        columns : tuple of str</span>
@@ -673,7 +673,7 @@
 
 
 <div class="viewcode-block" id="Stage.run">
-<a class="viewcode-back" href="../../reference/_api/runtraj.stages.Stage.run.html#runtraj.stages.Stage.run">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.stages.Stage.run.html#runtraj.stages.Stage.run">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">C</span><span class="p">,</span> <span class="n">sim</span><span class="p">:</span> <span class="n">Simulation</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="n">UPath</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -731,7 +731,7 @@
 
 
 <div class="viewcode-block" id="get_stage">
-<a class="viewcode-back" href="../../reference/_api/runtraj.stages.get_stage.html#runtraj.stages.get_stage">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.stages.get_stage.html#runtraj.stages.get_stage">[docs]</a>
 <span class="nd">@functools</span><span class="o">.</span><span class="n">cache</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_stage</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Stage</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
@@ -802,7 +802,7 @@
 
 
 <div class="viewcode-block" id="ordered">
-<a class="viewcode-back" href="../../reference/_api/runtraj.stages.ordered.html#runtraj.stages.ordered">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.stages.ordered.html#runtraj.stages.ordered">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">ordered</span><span class="p">(</span><span class="n">stages</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Stage</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return the names of *stages* in the order they run: each after the stages it reads.</span>
@@ -838,7 +838,7 @@
 
 
 <div class="viewcode-block" id="check_stage">
-<a class="viewcode-back" href="../../reference/_api/runtraj.stages.check_stage.html#runtraj.stages.check_stage">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.stages.check_stage.html#runtraj.stages.check_stage">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">check_stage</span><span class="p">(</span><span class="n">stage</span><span class="p">:</span> <span class="n">Stage</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Check that *stage* keeps the promises the worker and the output directory rely on, for one *config*.</span>

@@ -1,6 +1,0 @@
-﻿runtraj.execution.runner.run\_here
-==================================
-
-.. currentmodule:: runtraj.execution.runner
-
-.. autofunction:: run_here

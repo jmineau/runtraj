@@ -6,7 +6,8 @@ meteorology, how long the particles run (``n_hours``), how many there are
 (``numpar``), and how their random numbers are drawn. The right value of
 each depends on your site and your question. Here is how we choose each
 one, a quick check that tells you whether the choice was good enough, and
-what HYSPLIT chooses for you when you set nothing.
+what HYSPLIT chooses for you when you set nothing. The examples use
+HYSPLIT; each section says where FLEXPART differs.
 
 The examples on this page that run use a small sample project: four
 releases an hour apart on the morning of 15 January 2021 at one site in Salt
@@ -69,8 +70,8 @@ How many particles
 
 More particles sample the turbulence better. The far end of a run, where
 the particles have spread out and few are in any one place, converges last.
-100 particles show where the air went. For results we use 1000, below the
-default of 2500, because it is enough for a tower and a project of
+100 particles show where the air went. For results we use 1000, below
+HYSPLIT's default of 2500 (FLEXPART's default here is 1000), because it is enough for a tower and a project of
 thousands of releases runs in less than half the time. To check a value for
 your site, run a few releases with three times as many particles as a
 second variant:
@@ -117,10 +118,14 @@ differs and cannot be made again. ``krand`` in
 
 .. note::
 
-   HYSPLIT 5.0.x never seeds the random numbers of a column release or of
-   an ``ichem: 5`` run, so on it those runs differ every time whatever
-   ``seed`` is. Use HYSPLIT 5.1.0 or later to repeat them
-   (:ref:`hysplit-versions`).
+   On HYSPLIT 5.0.x a column release and an ``ichem: 5`` run cannot be
+   repeated, whatever ``seed`` is (:ref:`hysplit-versions`).
+
+FLEXPART has neither setting. ``threads`` decides instead: with ``threads:
+1``, the default, a run repeats exactly and two variants start from the
+same random numbers, and ``realizations`` above 1 is refused, since each
+would be the same run. With several threads no run can be made again
+(:doc:`flexpart`, "Repeating a run").
 
 What HYSPLIT chooses for you
 ----------------------------
@@ -128,7 +133,8 @@ What HYSPLIT chooses for you
 Every setting you leave out takes a default, and some of them shape the
 particles. These are the ones we would look at before trusting a
 sensitivity result. Unset, the mixing and turbulence choices are HYSPLIT's
-own for its particle output mode (``ICHEM=8``), which runtraj always uses.
+own for its particle output mode (``ICHEM=8``, which runtraj always uses in
+the particle mode).
 
 .. list-table::
    :header-rows: 1
@@ -169,6 +175,13 @@ lost on the way is counted by weighting the particles' rows afterward
 line in HYSPLIT's ``CONTROL`` and ``SETUP.CFG``, and
 :doc:`../reference/configuration` describes each one.
 
+FLEXPART's defaults are fewer, since runtraj takes fewer of its settings:
+convection and turbulence on (``lconvection``, ``lturbulence``), Gaussian
+turbulence in the convective boundary layer (``cblflag: 0``), particles
+synchronized every 900 s (``lsynctime``) and a row every hour
+(``loutstep``), all released at the release's time. :doc:`flexpart_users`
+lists them with the ``COMMAND`` lines runtraj fixes.
+
 Comparing two variants
 ----------------------
 
@@ -187,8 +200,9 @@ summarize each:
    )
    both[last].groupby("variant")[["zagl", "lon", "lat"]].describe()
 
-With ``krand: 2`` and a ``seed`` set, the two variants start from the same
-random numbers, so a difference between them comes from the setting.
+With ``krand: 2`` and a ``seed`` set, or FLEXPART's ``threads: 1``, the two
+variants start from the same random numbers, so a difference between them
+comes from the setting.
 
 .. ipython:: python
    :suppress:

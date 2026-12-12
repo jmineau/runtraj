@@ -1,6 +1,0 @@
-﻿runtraj.execution.kubernetes.kubectl\_create
-============================================
-
-.. currentmodule:: runtraj.execution.kubernetes
-
-.. autofunction:: kubectl_create

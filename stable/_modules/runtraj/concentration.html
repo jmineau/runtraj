@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>runtraj.concentration &#8212; runtraj 0.1.0a9</title>
+    <title>runtraj.concentration &#8212; runtraj 0.1.0a10</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=6a26d4b7"></script>
+    <script src="../../_static/documentation_options.js?v=becdc604"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a10';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9" />
+  <meta name="docsearch:version" content="0.1.0a10" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -518,7 +518,7 @@
 
 
 <div class="viewcode-block" id="describe_grid">
-<a class="viewcode-back" href="../../reference/_api/runtraj.concentration.describe_grid.html#runtraj.concentration.describe_grid">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.concentration.describe_grid.html#runtraj.concentration.describe_grid">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">describe_grid</span><span class="p">(</span><span class="n">ds</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">,</span> <span class="n">units</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">long_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Give a grid's coordinates and variables their units and meanings, in place, and return it.</span>
@@ -576,7 +576,7 @@
 
 
 <div class="viewcode-block" id="check_concentration">
-<a class="viewcode-back" href="../../reference/_api/runtraj.concentration.check_concentration.html#runtraj.concentration.check_concentration">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.concentration.check_concentration.html#runtraj.concentration.check_concentration">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">check_concentration</span><span class="p">(</span><span class="n">result</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Raise unless *result* is a concentration result: a DataTree of grids.</span>
@@ -620,7 +620,7 @@
 
 
 <div class="viewcode-block" id="write_concentration">
-<a class="viewcode-back" href="../../reference/_api/runtraj.concentration.write_concentration.html#runtraj.concentration.write_concentration">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.concentration.write_concentration.html#runtraj.concentration.write_concentration">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">write_concentration</span><span class="p">(</span>
     <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="n">UPath</span><span class="p">,</span>
     <span class="n">result</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataTree</span><span class="p">,</span>
@@ -689,7 +689,7 @@
 
 
 <div class="viewcode-block" id="read_concentration">
-<a class="viewcode-back" href="../../reference/_api/runtraj.concentration.read_concentration.html#runtraj.concentration.read_concentration">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.concentration.read_concentration.html#runtraj.concentration.read_concentration">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">read_concentration</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="n">UPath</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataTree</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Read a concentration file :func:`write_concentration` wrote.</span>
@@ -723,7 +723,7 @@
 
 
 <div class="viewcode-block" id="require_netcdf4">
-<a class="viewcode-back" href="../../reference/_api/runtraj.concentration.require_netcdf4.html#runtraj.concentration.require_netcdf4">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.concentration.require_netcdf4.html#runtraj.concentration.require_netcdf4">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">require_netcdf4</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Raise when ``netCDF4``, which writes and reads the files, is not installed.</span>

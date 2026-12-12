@@ -1,6 +1,0 @@
-﻿runtraj.check.CHECK\_COLUMNS
-============================
-
-.. currentmodule:: runtraj.check
-
-.. autodata:: CHECK_COLUMNS

@@ -1,0 +1,6 @@
+﻿runtraj.models.hysplit.build.hysplit\_version
+=============================================
+
+.. currentmodule:: runtraj.models.hysplit.build
+
+.. autofunction:: hysplit_version

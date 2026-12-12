@@ -1,0 +1,6 @@
+﻿runtraj.execution.kubernetes.count\_indexes
+===========================================
+
+.. currentmodule:: runtraj.execution.kubernetes
+
+.. autofunction:: count_indexes

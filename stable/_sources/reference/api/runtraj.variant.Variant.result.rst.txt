@@ -1,0 +1,6 @@
+runtraj.variant.Variant.result
+==============================
+
+.. currentmodule:: runtraj.variant
+
+.. autoproperty:: Variant.result

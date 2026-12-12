@@ -1,0 +1,6 @@
+﻿runtraj.spatial.cf\_axis\_attrs
+===============================
+
+.. currentmodule:: runtraj.spatial
+
+.. autofunction:: cf_axis_attrs

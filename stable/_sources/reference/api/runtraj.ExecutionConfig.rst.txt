@@ -1,0 +1,30 @@
+﻿runtraj.ExecutionConfig
+=======================
+
+.. currentmodule:: runtraj
+
+
+
+
+
+
+.. class-signature:: runtraj.ExecutionConfig
+
+.. class-parameters:: runtraj.ExecutionConfig
+
+
+Attributes
+----------
+
+.. autosummary::
+   :toctree:
+   :nosignatures:
+
+   ~ExecutionConfig.block
+   ~ExecutionConfig.cpus
+   ~ExecutionConfig.fetch
+
+
+
+
+

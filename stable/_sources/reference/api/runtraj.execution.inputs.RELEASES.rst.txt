@@ -1,0 +1,6 @@
+﻿runtraj.execution.inputs.RELEASES
+=================================
+
+.. currentmodule:: runtraj.execution.inputs
+
+.. autodata:: RELEASES

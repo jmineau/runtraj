@@ -1,0 +1,6 @@
+﻿runtraj.execution.kubernetes.SCHEDULE
+=====================================
+
+.. currentmodule:: runtraj.execution.kubernetes
+
+.. autodata:: SCHEDULE

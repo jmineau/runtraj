@@ -1,6 +1,0 @@
-﻿runtraj.execution.kubernetes.kubectl\_apply
-===========================================
-
-.. currentmodule:: runtraj.execution.kubernetes
-
-.. autofunction:: kubectl_apply

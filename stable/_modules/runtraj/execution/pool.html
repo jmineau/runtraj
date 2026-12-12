@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>runtraj.execution.pool &#8212; runtraj 0.1.0a9</title>
+    <title>runtraj.execution.pool &#8212; runtraj 0.1.0a10</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=6a26d4b7"></script>
+    <script src="../../../_static/documentation_options.js?v=becdc604"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a10';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9" />
+  <meta name="docsearch:version" content="0.1.0a10" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -472,13 +472,13 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj._process</span><span class="w"> </span><span class="kn">import</span> <span class="n">stop_once</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">WorkerDiedError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExecutionConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.worker</span><span class="w"> </span><span class="kn">import</span> <span class="n">run_release</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.project</span><span class="w"> </span><span class="kn">import</span> <span class="n">Project</span>
-
-<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.worker</span><span class="w"> </span><span class="kn">import</span> <span class="n">_stop_once</span><span class="p">,</span> <span class="n">run_release</span>
 
 <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
 
@@ -676,9 +676,9 @@
     <span class="n">compute_root</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
     <span class="n">execution</span><span class="p">:</span> <span class="n">ExecutionConfig</span><span class="p">,</span>
     <span class="n">skip_existing</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Run *release_ids* in ``execution.cpus`` worker processes, one release in each at a time.</span>
+<span class="sd">    Run *release_ids* in ``execution.cpus`` worker processes, one release in each at a time, and return whether the run was stopped.</span>
 
 <span class="sd">    Only as many releases are given to the pool as there are workers, so a</span>
 <span class="sd">    release given to it is a release in progress. If a worker dies without</span>
@@ -703,7 +703,7 @@
     <span class="n">waiting</span> <span class="o">=</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">release_ids</span><span class="p">)</span>
     <span class="n">running</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Future</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]],</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>  <span class="c1"># each one's index</span>
     <span class="n">done</span> <span class="o">=</span> <span class="mi">0</span>
-    <span class="k">with</span> <span class="n">_stop_once</span><span class="p">((</span><span class="n">signal</span><span class="o">.</span><span class="n">SIGTERM</span><span class="p">,)):</span>
+    <span class="k">with</span> <span class="n">stop_once</span><span class="p">((</span><span class="n">signal</span><span class="o">.</span><span class="n">SIGTERM</span><span class="p">,)):</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
                 <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">running</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">execution</span><span class="o">.</span><span class="n">cpus</span><span class="p">:</span>
@@ -728,6 +728,7 @@
                     <span class="n">_log_progress</span><span class="p">(</span><span class="n">rid</span><span class="p">,</span> <span class="n">problems</span><span class="p">,</span> <span class="n">done</span><span class="p">,</span> <span class="n">total</span><span class="p">)</span>
             <span class="c1"># Normal completion: let the workers exit on their own.</span>
             <span class="n">executor</span><span class="o">.</span><span class="n">shutdown</span><span class="p">()</span>
+            <span class="k">return</span> <span class="kc">False</span>
         <span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
             <span class="c1"># Preempted or Ctrl-C: SIGTERM the workers, which end their runs</span>
             <span class="c1"># and exit; what finished is written.</span>
@@ -735,6 +736,7 @@
                 <span class="s2">"stopped after </span><span class="si">%d</span><span class="s2"> of </span><span class="si">%d</span><span class="s2"> releases; the rest did not run"</span><span class="p">,</span> <span class="n">done</span><span class="p">,</span> <span class="n">total</span>
             <span class="p">)</span>
             <span class="n">_stop_workers</span><span class="p">(</span><span class="n">executor</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">True</span>
         <span class="k">except</span> <span class="n">BrokenProcessPool</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
             <span class="c1"># A release that finished in the same moment is not lost.</span>
             <span class="n">lost</span> <span class="o">=</span> <span class="p">[</span>
@@ -760,7 +762,7 @@
 
 
 <div class="viewcode-block" id="run_releases">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.pool.run_releases.html#runtraj.execution.pool.run_releases">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.pool.run_releases.html#runtraj.execution.pool.run_releases">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">run_releases</span><span class="p">(</span>
     <span class="n">project</span><span class="p">:</span> <span class="n">Project</span><span class="p">,</span>
     <span class="n">release_ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
@@ -768,14 +770,14 @@
     <span class="n">compute_root</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
     <span class="n">execution</span><span class="p">:</span> <span class="n">ExecutionConfig</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">skip_existing</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Run a list of releases, in this process or in a process pool.</span>
+<span class="sd">    Run a list of releases, in this process or in a process pool, and return whether the run was stopped.</span>
 
 <span class="sd">    Pool workers open the project again from its</span>
 <span class="sd">    directory, with the same output directory. Ctrl-C, or a SIGTERM such as Slurm preemption or a stopped</span>
 <span class="sd">    pod, stops the batch: the transport model runs in progress are ended, the workers exit, and this logs</span>
-<span class="sd">    how many releases had finished and returns. What finished is in the output directory, with a failure</span>
+<span class="sd">    how many releases had finished and returns True. What finished is in the output directory, with a failure</span>
 <span class="sd">    record for each simulation that failed; a run that was cut off leaves only its log line, so it is</span>
 <span class="sd">    ``interrupted`` in :meth:`runtraj.Project.status`.</span>
 
@@ -798,14 +800,21 @@
 <span class="sd">        to each run. Defaults to the project's.</span>
 <span class="sd">    skip_existing : bool, default True</span>
 <span class="sd">        Keep particles and stage files that already exist.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    bool</span>
+<span class="sd">        Whether the run was stopped before every release was run. Without</span>
+<span class="sd">        ``skip_existing`` the results the stopped run did not reach are</span>
+<span class="sd">        still the old ones, which the status counts as complete.</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">release_ids</span><span class="p">:</span>
-        <span class="k">return</span>
+        <span class="k">return</span> <span class="kc">False</span>
     <span class="n">execution</span> <span class="o">=</span> <span class="n">execution</span> <span class="k">if</span> <span class="n">execution</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">project</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">execution</span>
     <span class="n">total</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">release_ids</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">execution</span><span class="o">.</span><span class="n">cpus</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
-        <span class="k">with</span> <span class="n">_stop_once</span><span class="p">((</span><span class="n">signal</span><span class="o">.</span><span class="n">SIGTERM</span><span class="p">,)):</span>
+        <span class="k">with</span> <span class="n">stop_once</span><span class="p">((</span><span class="n">signal</span><span class="o">.</span><span class="n">SIGTERM</span><span class="p">,)):</span>
             <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">release_id</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">release_ids</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
                 <span class="k">try</span><span class="p">:</span>
                     <span class="n">problems</span> <span class="o">=</span> <span class="n">run_release</span><span class="p">(</span>
@@ -817,11 +826,11 @@
                     <span class="p">)</span>
                 <span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
                     <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"stopped at </span><span class="si">%s</span><span class="s2">; the rest did not run"</span><span class="p">,</span> <span class="n">release_id</span><span class="p">)</span>
-                    <span class="k">return</span>
+                    <span class="k">return</span> <span class="kc">True</span>
                 <span class="n">_log_progress</span><span class="p">(</span><span class="n">release_id</span><span class="p">,</span> <span class="n">problems</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">total</span><span class="p">)</span>
-        <span class="k">return</span>
+        <span class="k">return</span> <span class="kc">False</span>
 
-    <span class="n">_run_in_pool</span><span class="p">(</span>
+    <span class="k">return</span> <span class="n">_run_in_pool</span><span class="p">(</span>
         <span class="n">project</span><span class="p">,</span>
         <span class="n">release_ids</span><span class="p">,</span>
         <span class="n">compute_root</span><span class="o">=</span><span class="n">compute_root</span><span class="p">,</span>

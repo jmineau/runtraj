@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Writing a Plug-in &#8212; runtraj 0.1.0a10</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a2d71c7f" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=becdc604"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'development/plugins';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a10';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="prev" title="Architecture" href="architecture.html" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.0a10" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="runtraj">
+  <meta property="og:title" content="Writing a Plug-in">
+  <meta property="og:description" content="Run particle dispersion models at scale.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/jmineau/runtraj/main/docs/_static/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">runtraj is in alpha: names and options may change between releases.</div>
+</aside>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.svg" class="logo__image only-light" alt="runtraj"/>
+    <img src="../_static/logo_dark.svg" class="logo__image only-dark pst-js-only" alt="runtraj"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Getting Started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guides/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Development
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jmineau/runtraj" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Getting Started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guides/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Development
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jmineau/runtraj" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Writing a Plug-in</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Development</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Writing a Plug-in</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="writing-a-plug-in">
+<h1>Writing a Plug-in<a class="headerlink" href="#writing-a-plug-in" title="Link to this heading">#</a></h1>
+<p>A transport model, a stage, or a backend for another scheduler can live in a
+package of your own: <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> names its class by import path, and
+runtraj needs no change. This page says how to write each one. The classes
+and the test helpers are listed in <a class="reference internal" href="../reference/plugins.html"><span class="doc">Plug-in Protocol</span></a>.</p>
+<section id="adding-a-transport-model">
+<h2>Adding a transport model<a class="headerlink" href="#adding-a-transport-model" title="Link to this heading">#</a></h2>
+<p>A transport model is three classes: its config, its met config and the
+model. Each subclasses a runtraj base class that has a default for all but
+one or two members, so you write only what your model does differently.
+The base classes are in <code class="docutils literal notranslate"><span class="pre">src/runtraj/models/base.py</span></code>, and <code class="docutils literal notranslate"><span class="pre">runtraj.models</span></code>
+re-exports them. This one leaves every particle where it was released:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">MetConfig</span><span class="p">,</span> <span class="n">ModelRun</span><span class="p">,</span> <span class="n">TransportConfig</span><span class="p">,</span> <span class="n">TransportModel</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">StillConfig</span><span class="p">(</span><span class="n">TransportConfig</span><span class="p">):</span>  <span class="c1"># n_hours and seed come with the base</span>
+    <span class="n">n_particles</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">StillMet</span><span class="p">(</span><span class="n">MetConfig</span><span class="p">):</span>  <span class="c1"># one entry under mets:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">settings</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">{}</span>  <span class="c1"># no weather changes these particles</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">StillModel</span><span class="p">(</span><span class="n">TransportModel</span><span class="p">[</span><span class="n">StillConfig</span><span class="p">]):</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"still"</span>
+    <span class="n">config_class</span> <span class="o">=</span> <span class="n">StillConfig</span>
+    <span class="n">met_config_class</span> <span class="o">=</span> <span class="n">StillMet</span>
+    <span class="n">needs_workdir</span> <span class="o">=</span> <span class="kc">False</span>  <span class="c1"># it writes no files</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">release</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">met</span><span class="p">,</span> <span class="n">workdir</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="n">hours</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">n_hours</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">n_hours</span><span class="p">)</span>
+        <span class="n">particles</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"particle"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">tile</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">n_particles</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">hours</span><span class="p">)),</span>
+                <span class="s2">"age"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">hours</span> <span class="o">*</span> <span class="mi">3600</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">n_particles</span><span class="p">),</span>  <span class="c1"># seconds</span>
+                <span class="s2">"lon"</span><span class="p">:</span> <span class="n">release</span><span class="o">.</span><span class="n">longitude</span><span class="p">,</span>
+                <span class="s2">"lat"</span><span class="p">:</span> <span class="n">release</span><span class="o">.</span><span class="n">latitude</span><span class="p">,</span>
+                <span class="s2">"zagl"</span><span class="p">:</span> <span class="n">release</span><span class="o">.</span><span class="n">height</span><span class="p">,</span>
+            <span class="p">}</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">ModelRun</span><span class="p">(</span><span class="n">result</span><span class="o">=</span><span class="n">particles</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">models</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">still</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">class</span><span class="p">:</span><span class="w"> </span><span class="nv">mypkg.models.StillModel</span><span class="p p-Indicator">,</span><span class="nt"> n_hours</span><span class="p">:</span><span class="w"> </span><span class="nv">-24</span><span class="p p-Indicator">}</span>
+</pre></div>
+</div>
+<p>A model in a package of its own needs no registration: its block under
+<code class="docutils literal notranslate"><span class="pre">models:</span></code> names it by import path, and every process that opens the
+project imports it from there. The run settings record the <code class="docutils literal notranslate"><span class="pre">class:</span></code>
+string as written, so the same class named by two paths
+(<code class="docutils literal notranslate"><span class="pre">mypkg.models.StillModel</span></code> and a re-export, <code class="docutils literal notranslate"><span class="pre">mypkg.StillModel</span></code>) gets two
+settings folders. Pick one path and keep it. A model runtraj supports
+goes in <code class="docutils literal notranslate"><span class="pre">runtraj.models.MODELS</span></code> under a short name instead. Keep its
+package out of the core: the import contracts in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> say how.</p>
+<p><strong>The config</strong> subclasses <code class="docutils literal notranslate"><span class="pre">runtraj.models.TransportConfig</span></code>, with the
+model’s own parameters.</p>
+<ul class="simple">
+<li><p>The base gives the parameters runtraj’s own code reads whatever the
+model (<code class="docutils literal notranslate"><span class="pre">n_hours</span></code>, <code class="docutils literal notranslate"><span class="pre">seed</span></code>). A parameter goes there only when the core
+reads it, so another model is never handed a setting it would ignore.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">UNRECORDED</span></code> is the set of fields that change no particle, empty
+unless the subclass names some.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">settings()</span></code> is what a run records, and <code class="docutils literal notranslate"><span class="pre">realizations(n)</span></code> gives
+realization <code class="docutils literal notranslate"><span class="pre">k</span></code> with <code class="docutils literal notranslate"><span class="pre">seed</span> <span class="pre">+</span> <span class="pre">k</span></code>. Override them only where the model
+differs.</p></li>
+</ul>
+<p><strong>The met config</strong> subclasses <code class="docutils literal notranslate"><span class="pre">runtraj.models.MetConfig</span></code>, a pydantic model
+that checks one entry under <code class="docutils literal notranslate"><span class="pre">mets:</span></code> and owns what is done with its files.
+HYSPLIT’s is <code class="docutils literal notranslate"><span class="pre">runtraj.models.hysplit.HysplitMetConfig</span></code>. A met that names no
+files keeps every default but <code class="docutils literal notranslate"><span class="pre">settings()</span></code>.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">settings()</span></code> is what a run records of the met: which weather it is,
+and anything else that changes the particles, never where its files are
+kept. HYSPLIT’s are the source id in the ARL headers, the crop and a download’s options.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">needs_next_step</span></code> says whether a run that ends exactly on a met step
+also needs the next one. Every run needs the met steps around each time
+it computes at; a met of files finds them for the window
+<code class="docutils literal notranslate"><span class="pre">runtraj.models.met_window(release.time,</span> <span class="pre">config.n_hours,</span>
+<span class="pre">met.needs_next_step)</span></code> when it searches, checks and downloads, so the
+three agree (<a class="reference internal" href="../reference/meteorology.html"><span class="doc">Meteorology</span></a>, “The met steps a run
+needs”). It is False unless the subclass sets it, as FLEXPART’s does.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">check(releases,</span> <span class="pre">n_hours)</span></code> returns what <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">check</span></code> lists before
+any run.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fetch(windows)</span></code> gets what <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">fetch</span></code> gets, and
+<code class="docutils literal notranslate"><span class="pre">downloads()</span></code> says whether <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">submit</span></code> gets the files once
+before the runs.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">open(files,</span> <span class="pre">bounds)</span></code> returns the files as <code class="docutils literal notranslate"><span class="pre">runtraj.sampling</span></code> reads
+them: ARL file paths by default, or one Dataset in arlmet’s layout.</p></li>
+</ul>
+<p><strong>The model</strong> subclasses <code class="docutils literal notranslate"><span class="pre">runtraj.models.TransportModel</span></code>, typed by its
+config (<code class="docutils literal notranslate"><span class="pre">TransportModel[StillConfig]</span></code>). It sets <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">config_class</span></code> and
+<code class="docutils literal notranslate"><span class="pre">met_config_class</span></code> and implements <code class="docutils literal notranslate"><span class="pre">run</span></code>. Every other member has a default
+for a model that runs one release at a time, reads no files and makes
+particles. runtraj calls each member directly, so a misspelled one
+(<code class="docutils literal notranslate"><span class="pre">release_row</span></code> for <code class="docutils literal notranslate"><span class="pre">release_rows</span></code>) is never called; <code class="docutils literal notranslate"><span class="pre">check_model</span></code> reports
+it.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">run(release,</span> <span class="pre">config,</span> <span class="pre">met,</span> <span class="pre">workdir=None,</span> <span class="pre">timeout=None)</span></code>
+runs one release. <code class="docutils literal notranslate"><span class="pre">met</span></code> is the met config, with a field named
+<code class="docutils literal notranslate"><span class="pre">directory</span></code> or <code class="docutils literal notranslate"><span class="pre">subgrid_dir</span></code> made absolute from the project directory;
+the model finds its own met for the time the run covers
+(<code class="docutils literal notranslate"><span class="pre">runtraj.models.run_window</span></code>, <code class="docutils literal notranslate"><span class="pre">met_window</span></code>). It returns a <code class="docutils literal notranslate"><span class="pre">ModelRun</span></code>: the result, the log as text, and
+the met files it read. A failed run raises <code class="docutils literal notranslate"><span class="pre">SimulationError</span></code> with its
+log. runtraj adds the release heights itself
+(<code class="docutils literal notranslate"><span class="pre">runtraj.models.run_model</span></code>).</p></li>
+<li><p><strong>The particle table</strong> has the columns of
+<code class="docutils literal notranslate"><span class="pre">runtraj.particles.PARTICLE_SCHEMA</span></code>, the model’s own columns under
+readable names (<code class="docutils literal notranslate"><span class="pre">pressure</span></code>, not a code),
+what a stage reads, and a release row at <code class="docutils literal notranslate"><span class="pre">age</span> <span class="pre">=</span> <span class="pre">0</span></code> when the model can
+write one (<a class="reference internal" href="../reference/particles.html"><span class="doc">The Particle Table</span></a>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">release_rows(particles,</span> <span class="pre">release,</span> <span class="pre">config)</span></code> is for a model that writes no
+row at <code class="docutils literal notranslate"><span class="pre">age</span> <span class="pre">=</span> <span class="pre">0</span></code>: where each particle of a column or multipoint release
+started, from the particles and the run’s config. For a column release the
+height is the center of the slab the particle stands for, and becomes its
+<code class="docutils literal notranslate"><span class="pre">release_height</span></code> as it is. Without either, such a release fails.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">columns(config)</span></code> names the particle columns a run with <code class="docutils literal notranslate"><span class="pre">config</span></code>
+writes, by the particle table’s names: the required ones by default.
+HYSPLIT’s are its <code class="docutils literal notranslate"><span class="pre">varsiwant</span></code>, FLEXPART’s a fixed set. <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">check</span></code>
+reads them before any run (a multipoint release above sea level needs
+<code class="docutils literal notranslate"><span class="pre">terrain_height</span></code>) and hands them to each stage’s <code class="docutils literal notranslate"><span class="pre">check</span></code>. <code class="docutils literal notranslate"><span class="pre">check_model</span></code> holds
+a run to them.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">result(config)</span></code> is for a model that makes another type than
+particles: the type’s name in <code class="docutils literal notranslate"><span class="pre">runtraj.results.RESULT_TYPES</span></code>
+(<code class="docutils literal notranslate"><span class="pre">concentration</span></code>, a <code class="docutils literal notranslate"><span class="pre">DataTree</span></code> of grids,
+<a class="reference internal" href="../reference/concentration.html"><span class="doc">Result Types and Concentration</span></a>; <code class="docutils literal notranslate"><span class="pre">trajectories</span></code>, the trajectory
+table, <a class="reference internal" href="../reference/trajectories.html"><span class="doc">Trajectories</span></a>). <code class="docutils literal notranslate"><span class="pre">check_model</span></code> holds the
+result to that type.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">check_releases(releases,</span> <span class="pre">config)</span></code> lists the releases the model
+cannot run, as HYSPLIT does for a multipoint release whose points share
+a location. A row whose <code class="docutils literal notranslate"><span class="pre">release</span></code> is <code class="docutils literal notranslate"><span class="pre">NA</span></code> is about the settings and
+refuses every release (HYSPLIT’s <code class="docutils literal notranslate"><span class="pre">krand</span></code> 10 to 13 on a build before 5.1.0).
+<code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">check</span></code> shows them, and <code class="docutils literal notranslate"><span class="pre">run_model</span></code> fails them
+as <code class="docutils literal notranslate"><span class="pre">RELEASE_REFUSED</span></code> before <code class="docutils literal notranslate"><span class="pre">run</span></code> is called.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sha256(config)</span></code>, <code class="docutils literal notranslate"><span class="pre">version(config)</span></code> and
+<code class="docutils literal notranslate"><span class="pre">data_files(config)</span></code> describe the build: the checksum of the
+executable it runs (<code class="docutils literal notranslate"><span class="pre">None</span></code> by default; part of the run’s settings), what
+the build reports (recorded beside them), and the checksums of the data
+files a run reads. <code class="docutils literal notranslate"><span class="pre">sha256</span></code> raises <code class="docutils literal notranslate"><span class="pre">FileNotFoundError</span></code> when the
+executable cannot be found; the project still opens, and its status
+compares stored folders without the build.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">needs_workdir</span> <span class="pre">=</span> <span class="pre">False</span></code> is for a model that writes no files; it is
+handed <code class="docutils literal notranslate"><span class="pre">workdir=None</span></code>. Otherwise <code class="docutils literal notranslate"><span class="pre">run</span></code> always gets an empty directory:
+runtraj makes a temporary one when the caller gives none.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">log_file</span></code> names the file in the workdir the model writes its log
+to (HYSPLIT’s <code class="docutils literal notranslate"><span class="pre">hysplit.log</span></code>). runtraj reads it in as the run’s log, or
+the log of the <code class="docutils literal notranslate"><span class="pre">SimulationError</span></code> a failed run raised, so <code class="docutils literal notranslate"><span class="pre">run</span></code> need not.</p></li>
+</ul>
+<p>The toy transport model in <code class="docutils literal notranslate"><span class="pre">tests/fixtures/models.py</span></code> stands for a model in
+another package, and is made unlike HYSPLIT: it runs no program, needs no
+workdir, reads no met files, writes no log and no row at <code class="docutils literal notranslate"><span class="pre">age</span> <span class="pre">=</span> <span class="pre">0</span></code>, and
+numbers its particles 10, 20, 30, …. <code class="docutils literal notranslate"><span class="pre">tests/test_toy_model.py</span></code> runs the
+core on it (run, status, check, fetch, a stage, transforms), so a change
+that makes the core depend on something only HYSPLIT does fails there.
+Test a change to the core on the toy as well as on HYSPLIT.</p>
+<p><code class="docutils literal notranslate"><span class="pre">runtraj.testing.check_model(model,</span> <span class="pre">config,</span> <span class="pre">met,</span> <span class="pre">release)</span></code> checks the
+promises a model keeps: its config uses no key runtraj records beside it
+(<code class="docutils literal notranslate"><span class="pre">RESERVED_SETTINGS</span></code>; loading the model by import path refuses it too) and its record reads back, also for its realizations;
+its build makes a <code class="docutils literal notranslate"><span class="pre">ModelInfo</span></code>; and, given a release, the release is run
+through the same code a project’s run uses (<code class="docutils literal notranslate"><span class="pre">run</span></code> with a <code class="docutils literal notranslate"><span class="pre">timeout</span></code>), so its particles have the
+table’s columns and every one <code class="docutils literal notranslate"><span class="pre">columns</span></code> promises, ages that go the way <code class="docutils literal notranslate"><span class="pre">n_hours</span></code> does, release heights, and
+a particle file that stores them. A release its <code class="docutils literal notranslate"><span class="pre">check_releases</span></code> lists must
+be refused, not run. Call it in the tests of a model of your own, with a
+point, a column and a multipoint release.</p>
+<p><code class="docutils literal notranslate"><span class="pre">runtraj.testing.check_end_of_met(met,</span> <span class="pre">steps,</span> <span class="pre">files,</span> <span class="pre">run)</span></code> checks the
+files a run gets at its end. You give it the met steps a folder holds and
+the file of each, and a function that returns the files of a run; it asks
+for backward and forward runs that end between two steps, on a step, on the
+last step of a file and on the last step of the folder, and holds each to
+the steps it needs, with the next one where <code class="docutils literal notranslate"><span class="pre">needs_next_step</span></code> is set.
+Given a function that runs the model, it also checks that every particle
+reaches the end and that the last output has no NaN. Call it on files with
+steps an hour apart and with steps several hours apart;
+<code class="docutils literal notranslate"><span class="pre">tests/models/test_end_of_met.py</span></code> does for HYSPLIT and FLEXPART.</p>
+</section>
+<section id="adding-a-stage">
+<h2>Adding a stage<a class="headerlink" href="#adding-a-stage" title="Link to this heading">#</a></h2>
+<p>A stage is what is made from each simulation’s results after the transport
+model runs: one file per release, from the particles, from the files of
+other stages, or both. PYSTILT’s footprint is one
+(<code class="docutils literal notranslate"><span class="pre">stilt.footprint.FootprintStage</span></code>). Write a stage when you want a product
+made for every release of a project, kept in the output directory beside
+the particles, and counted by <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">status</span></code>. For a calculation you run now
+and then, read the particles (<code class="docutils literal notranslate"><span class="pre">project.particles</span></code>) instead.</p>
+<p>A stage subclasses <code class="docutils literal notranslate"><span class="pre">runtraj.stages.Stage</span></code>, typed by its config, and holds
+no state. It sets <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">config_class</span></code> and <code class="docutils literal notranslate"><span class="pre">suffix</span></code> and implements <code class="docutils literal notranslate"><span class="pre">run</span></code>;
+the other members have defaults in the base class. This one writes each
+release’s mean particle height:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.stages</span><span class="w"> </span><span class="kn">import</span> <span class="n">Stage</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">MeanHeightConfig</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="n">below</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">5000.0</span>  <span class="c1"># meters above ground</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">MeanHeight</span><span class="p">(</span><span class="n">Stage</span><span class="p">[</span><span class="n">MeanHeightConfig</span><span class="p">]):</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"mean_height"</span>  <span class="c1"># its tree in the output, and its status() column</span>
+    <span class="n">config_class</span> <span class="o">=</span> <span class="n">MeanHeightConfig</span>
+    <span class="n">suffix</span> <span class="o">=</span> <span class="s2">".txt"</span>  <span class="c1"># the extension of its files</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">sim</span><span class="p">,</span> <span class="n">path</span><span class="p">):</span>
+        <span class="n">zagl</span> <span class="o">=</span> <span class="n">sim</span><span class="o">.</span><span class="n">particles</span><span class="p">[</span><span class="s2">"zagl"</span><span class="p">]</span>
+        <span class="n">path</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">zagl</span><span class="p">[</span><span class="n">zagl</span> <span class="o">&lt;</span> <span class="n">config</span><span class="o">.</span><span class="n">below</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()))</span>
+</pre></div>
+</div>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">stages</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">mean_height</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">class</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mypkg.stages.MeanHeight</span>
+<span class="w">    </span><span class="nt">below</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3000</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">name</span></code> is the name of the stage’s block under <code class="docutils literal notranslate"><span class="pre">stages:</span></code>, its tree in
+the output directory
+(<code class="docutils literal notranslate"><span class="pre">mean_height/settings=&lt;variant&gt;-&lt;hash&gt;/date=&lt;day&gt;/&lt;release&gt;&lt;suffix&gt;</span></code>),
+its column in <code class="docutils literal notranslate"><span class="pre">project.status()</span></code>, and the <code class="docutils literal notranslate"><span class="pre">stage</span></code> of a failure record: one
+word for the stage everywhere, so a block under another name is refused.
+Lowercase letters, digits and underscores.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">suffix</span></code> is the extension of the stage’s files, with its dot.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">config_class</span></code> is a pydantic model that checks the block’s settings
+when <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> loads, without reading a file. A variant changes a
+setting under its own <code class="docutils literal notranslate"><span class="pre">stages:</span></code> key, and the variant’s keys replace the
+block’s; give the class an <code class="docutils literal notranslate"><span class="pre">override(block,</span> <span class="pre">own)</span></code> classmethod to merge
+them another way, as PYSTILT’s <code class="docutils literal notranslate"><span class="pre">FootprintConfig</span></code> changes a grid field by field.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">resolve</span></code> (by default, the config as it is) runs once for each
+variant when the project reads its variants. Read the files the settings name there, and raise <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>
+for a transport model whose particles the stage cannot use (<code class="docutils literal notranslate"><span class="pre">model</span></code> is
+its name and <code class="docutils literal notranslate"><span class="pre">model_settings</span></code> what a run of it records). Return the
+config the runs use.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">settings</span></code> (by default, every field: <code class="docutils literal notranslate"><span class="pre">config.model_dump(mode=&quot;json&quot;)</span></code>)
+returns the record that names the stage’s settings folder, as plain data. A changed value is a new folder, so leave out what changes
+no result, such as a path. <code class="docutils literal notranslate"><span class="pre">config_class</span></code> must read the record back to a
+config with the same record, because a stored folder is found that way.
+<code class="docutils literal notranslate"><span class="pre">runtraj.stages.check_stage(stage,</span> <span class="pre">config)</span></code> checks it: call it in your
+tests, once for each kind of setting.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">check(config,</span> <span class="pre">releases,</span> <span class="pre">directory,</span> <span class="pre">columns)</span></code> (by default, nothing)
+returns what would stop the stage for the project’s releases, for
+<code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">check</span></code>, as tuples of a short name, the release id or <code class="docutils literal notranslate"><span class="pre">None</span></code>,
+and a message. <code class="docutils literal notranslate"><span class="pre">columns</span></code> are the particle columns the variant’s
+transport model will write, so a stage that needs one, such as
+<code class="docutils literal notranslate"><span class="pre">terrain_height</span></code> for a release above sea level, says so here when it is missing. Run
+nothing in it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">run</span></code> makes one simulation’s file and writes it at <code class="docutils literal notranslate"><span class="pre">path</span></code>. It gets the
+simulation: <code class="docutils literal notranslate"><span class="pre">sim.particles</span></code>, <code class="docutils literal notranslate"><span class="pre">sim.release</span></code>, <code class="docutils literal notranslate"><span class="pre">sim.variant</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">sim.directory</span></code>, where a relative file name in the settings starts. Do
+not change <code class="docutils literal notranslate"><span class="pre">sim.particles</span></code> in place, since variants share it. Write one
+file whatever there is to say: a simulation is complete when the model’s
+output file exists, and so does the file of every stage its variant uses,
+so a stage that writes nothing leaves its simulations unfinished. Write a
+file that says “nothing here”, as an empty footprint does. An error
+fails the simulation at this stage, and the worker records it. On a
+filesystem <code class="docutils literal notranslate"><span class="pre">path</span></code> is a hidden temporary name ending in <code class="docutils literal notranslate"><span class="pre">suffix</span></code>, moved
+into place when <code class="docutils literal notranslate"><span class="pre">run</span></code> returns; the stage’s earlier file is removed before
+it runs, and so is what a <code class="docutils literal notranslate"><span class="pre">run</span></code> that raises has written. So no file made
+from other inputs, and no half-written one, counts as complete. A Parquet
+file may carry <code class="docutils literal notranslate"><span class="pre">runtraj.identity.file_stamp(...)</span></code> in its metadata, the
+folder’s hash and the runtraj version, as particle and footprint files do.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">reads</span></code> (optional) names the stages whose files this one reads, such
+as <code class="docutils literal notranslate"><span class="pre">reads</span> <span class="pre">=</span> <span class="pre">(&quot;footprint&quot;,)</span></code>. The stage runs after them and again whenever
+one was made again, and its settings folder is named from theirs too.
+Find a file with <code class="docutils literal notranslate"><span class="pre">sim.path(&quot;footprint&quot;)</span></code> and read it with the reader of
+the package that wrote it. A variant that sets a
+stage to null while another of its stages reads it is refused.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">result</span></code> (optional) is the type of the transport model’s result the
+stage reads (<code class="docutils literal notranslate"><span class="pre">runtraj.results</span></code>), <code class="docutils literal notranslate"><span class="pre">particles</span></code> when it does not say. A
+stage with <code class="docutils literal notranslate"><span class="pre">result</span> <span class="pre">=</span> <span class="pre">&quot;concentration&quot;</span></code> reads <code class="docutils literal notranslate"><span class="pre">sim.concentration</span></code>, and a
+variant whose model makes another type refuses it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">version</span></code> (optional, <code class="docutils literal notranslate"><span class="pre">None</span></code> by default) is the version of what the
+stage makes, such as <code class="docutils literal notranslate"><span class="pre">version</span> <span class="pre">=</span> <span class="pre">&quot;2&quot;</span></code>. When set it is part of the hash
+that names the stage’s settings folders, and recorded as <code class="docutils literal notranslate"><span class="pre">stage_version</span></code>
+in their <code class="docutils literal notranslate"><span class="pre">_settings.yaml</span></code>. Raise it only for a fix that changes the
+stage’s files: their old files then stop counting, and the stage makes
+new ones in a folder of its own. A stage that never sets it keeps the
+folders it has.</p></li>
+</ul>
+<p>runtraj calls each member directly, so a misspelled one (<code class="docutils literal notranslate"><span class="pre">read</span></code> for
+<code class="docutils literal notranslate"><span class="pre">reads</span></code>) is never called; <code class="docutils literal notranslate"><span class="pre">check_stage</span></code> reports it.</p>
+<p><code class="docutils literal notranslate"><span class="pre">path</span></code> is a <code class="docutils literal notranslate"><span class="pre">pathlib.Path</span></code>, or a <code class="docutils literal notranslate"><span class="pre">upath.UPath</span></code> when the output directory
+is on an object store. Write through <code class="docutils literal notranslate"><span class="pre">path.open()</span></code>, which both have, and
+the stage works with either. A table, for example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pyarrow.parquet</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pq</span>
+
+<span class="k">with</span> <span class="n">path</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"wb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">pq</span><span class="o">.</span><span class="n">write_table</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">compression</span><span class="o">=</span><span class="s2">"zstd"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Test the stage end to end, as a project runs it, with
+<code class="docutils literal notranslate"><span class="pre">runtraj.testing.run_stage</span></code>. It makes a project of one release in a
+folder, whose transport model (<code class="docutils literal notranslate"><span class="pre">runtraj.testing.ReplayModel</span></code>) runs
+nothing and hands back the particles you give it, runs it as <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">run</span></code>
+does, and checks that the simulation is complete, that the stage’s file is
+where completion looks for it, that a second run makes nothing again, and
+<code class="docutils literal notranslate"><span class="pre">check_stage</span></code> on the settings the variant resolved. It needs no transport
+model installed, so it belongs in the stage’s CI:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.testing</span><span class="w"> </span><span class="kn">import</span> <span class="n">run_stage</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_mean_height_runs_in_a_project</span><span class="p">(</span><span class="n">tmp_path</span><span class="p">):</span>
+    <span class="n">sim</span> <span class="o">=</span> <span class="n">run_stage</span><span class="p">(</span>
+        <span class="s2">"mypkg.stages.MeanHeight"</span><span class="p">,</span>
+        <span class="n">particles</span><span class="p">,</span>
+        <span class="n">release</span><span class="p">,</span>
+        <span class="n">tmp_path</span><span class="p">,</span>
+        <span class="n">settings</span><span class="o">=</span><span class="p">{</span><span class="s2">"below"</span><span class="p">:</span> <span class="mi">3000</span><span class="p">},</span>
+    <span class="p">)</span>
+    <span class="k">assert</span> <span class="nb">float</span><span class="p">(</span><span class="n">sim</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="s2">"mean_height"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span> <span class="o">&lt;</span> <span class="mi">3000</span>
+</pre></div>
+</div>
+<p>Pass the blocks of the stages yours reads as <code class="docutils literal notranslate"><span class="pre">others</span></code>, each with its
+<code class="docutils literal notranslate"><span class="pre">class</span></code>.</p>
+<p>A stage imports only runtraj’s public names, those in a module’s
+<code class="docutils literal notranslate"><span class="pre">__all__</span></code>, since only those keep their meaning from one version to the
+next. A helper of runtraj’s that a stage wants, it copies. The toy stages in
+<code class="docutils literal notranslate"><span class="pre">tests/fixtures/stages.py</span></code> stand for a stage in another package and are held
+to this by a test.</p>
+<p>The stage’s package must be installed wherever the project is opened, the
+login node that reports status included: a settings folder is named from
+the stage’s settings, defaults included, and only its config class knows
+them. A project whose config names a class that is not installed stops
+with a message naming the package.</p>
+</section>
+<section id="changing-how-work-is-run">
+<h2>Changing how work is run<a class="headerlink" href="#changing-how-work-is-run" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">runtraj.execution.run</span></code> (<code class="docutils literal notranslate"><span class="pre">execution/runner.py</span></code>) finds the releases with
+missing results and hands them to the backend <code class="docutils literal notranslate"><span class="pre">execution.backend</span></code> names
+(<code class="docutils literal notranslate"><span class="pre">get_backend</span></code>, <code class="docutils literal notranslate"><span class="pre">execution/backends.py</span></code>): <code class="docutils literal notranslate"><span class="pre">LocalBackend</span></code> calls
+<code class="docutils literal notranslate"><span class="pre">run_releases</span></code> in this process, <code class="docutils literal notranslate"><span class="pre">SlurmBackend</span></code> (<code class="docutils literal notranslate"><span class="pre">execution/slurm.py</span></code>),
+<code class="docutils literal notranslate"><span class="pre">PbsBackend</span></code> (<code class="docutils literal notranslate"><span class="pre">execution/pbs.py</span></code>) and <code class="docutils literal notranslate"><span class="pre">KubernetesBackend</span></code>
+(<code class="docutils literal notranslate"><span class="pre">execution/kubernetes.py</span></code>) start tasks. Anything that
+differs between backends is a method or attribute of their class, never a
+branch on <code class="docutils literal notranslate"><span class="pre">execution.backend</span></code> elsewhere. The Slurm backend writes <code class="docutils literal notranslate"><span class="pre">releases.txt</span></code>,
+<code class="docutils literal notranslate"><span class="pre">releases.parquet</span></code> (the submitted releases’ checked rows, which tasks
+read in place of <code class="docutils literal notranslate"><span class="pre">releases.csv</span></code>), <code class="docutils literal notranslate"><span class="pre">execution.yaml</span></code>, and <code class="docutils literal notranslate"><span class="pre">job.sh</span></code>
+(<code class="docutils literal notranslate"><span class="pre">job_script</span></code>) into <code class="docutils literal notranslate"><span class="pre">_slurm/&lt;stamp&gt;/</span></code> and calls <code class="docutils literal notranslate"><span class="pre">sbatch</span></code>. When a met
+downloads, <code class="docutils literal notranslate"><span class="pre">fetch.sh</span></code> (<code class="docutils literal notranslate"><span class="pre">fetch_script</span></code>) is submitted first and the array
+waits for it.</p>
+<p>The unit of work is a command line: <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">run</span> <span class="pre">&lt;project&gt;</span> <span class="pre">--releases</span> <span class="pre">FILE</span> <span class="pre">--task</span> <span class="pre">I/N</span></code>. Any scheduler that can start it with an index can run a
+project. The task knows no scheduler: stopped with SIGTERM, it exits with
+3, and whoever started it decides whether it runs again (the Slurm job
+script requeues it after the time-limit notice or a preemption; a
+Kubernetes Job’s pod failure policy retries it). Another
+scheduler means another <code class="docutils literal notranslate"><span class="pre">Backend</span></code> subclass, not another worker: its
+<code class="docutils literal notranslate"><span class="pre">submit</span></code> starts the tasks, and <code class="docutils literal notranslate"><span class="pre">run</span></code> (with <code class="docutils literal notranslate"><span class="pre">waits</span> <span class="pre">=</span> <span class="pre">True</span></code>) and <code class="docutils literal notranslate"><span class="pre">jobs</span></code> are
+optional. One in another package is named by its import path in
+<code class="docutils literal notranslate"><span class="pre">backend:</span></code>, and its block, its <code class="docutils literal notranslate"><span class="pre">config_class</span></code> (a <code class="docutils literal notranslate"><span class="pre">BackendConfig</span></code>), is
+under its <code class="docutils literal notranslate"><span class="pre">name</span></code>; <code class="docutils literal notranslate"><span class="pre">tests/fixtures/backends.py</span></code> is a toy one.</p>
+<p>A new <code class="docutils literal notranslate"><span class="pre">execution:</span></code> setting goes on its backend’s block (<code class="docutils literal notranslate"><span class="pre">LocalConfig</span></code>,
+<code class="docutils literal notranslate"><span class="pre">SlurmConfig</span></code>, <code class="docutils literal notranslate"><span class="pre">PbsConfig</span></code> or <code class="docutils literal notranslate"><span class="pre">KubernetesConfig</span></code> in <code class="docutils literal notranslate"><span class="pre">execution/config.py</span></code>) with a
+description; only a setting that applies wherever a run happens goes on
+<code class="docutils literal notranslate"><span class="pre">ExecutionConfig</span></code> itself. A setting a backend cannot run without is
+checked in its block’s <code class="docutils literal notranslate"><span class="pre">check</span></code>, which runs only when that backend is
+used. A new built-in backend gets a block of its own, a field of
+<code class="docutils literal notranslate"><span class="pre">ExecutionConfig</span></code> named as <code class="docutils literal notranslate"><span class="pre">backend:</span></code> names it, and a line in
+<code class="docutils literal notranslate"><span class="pre">BACKENDS</span></code>. Settings that
+only <code class="docutils literal notranslate"><span class="pre">sbatch</span></code> understands do not need a field: users write them in the
+<code class="docutils literal notranslate"><span class="pre">slurm:</span></code> block by <code class="docutils literal notranslate"><span class="pre">sbatch</span></code>’s own names.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="architecture.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Architecture</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adding-a-transport-model">Adding a transport model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adding-a-stage">Adding a stage</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#changing-how-work-is-run">Changing how work is run</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/development/plugins.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, James Mineau.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

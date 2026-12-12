@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Your First Run &#8212; runtraj 0.1.0a9</title>
+    <title>Your First Run &#8212; runtraj 0.1.0a10</title>
   
   
   
@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=6a26d4b7"></script>
+    <script src="../_static/documentation_options.js?v=becdc604"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -52,7 +52,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a10';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9" />
+  <meta name="docsearch:version" content="0.1.0a10" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -479,6 +479,10 @@
 <p>This page runs HYSPLIT for one release and looks at its particles, then
 runs the same release as a project, which is how many releases are run.
 Install runtraj and get HYSPLIT first (<a class="reference internal" href="installation.html"><span class="doc">Installation</span></a>).</p>
+<p>FLEXPART runs through the same steps, with <code class="docutils literal notranslate"><span class="pre">model=&quot;flexpart&quot;</span></code> and a
+<code class="docutils literal notranslate"><span class="pre">flexpart</span></code> block in place of the <code class="docutils literal notranslate"><span class="pre">hysplit</span></code> one:
+<a class="reference internal" href="../guides/flexpart_users.html"><span class="doc">runtraj For FLEXPART Users</span></a> has the same first run, and
+<a class="reference internal" href="../guides/flexpart.html"><span class="doc">FLEXPART</span></a> the project.</p>
 <section id="before-you-start">
 <h2>Before you start<a class="headerlink" href="#before-you-start" title="Link to this heading">#</a></h2>
 <p>A transport model moves particles with wind fields from a weather model,
@@ -497,7 +501,6 @@ into a folder you choose. This needs the <code class="docutils literal notransla
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">met</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">"download"</span><span class="p">:</span> <span class="s2">"hrrr"</span><span class="p">,</span>                   <span class="c1"># which NOAA ARL archive</span>
     <span class="s2">"directory"</span><span class="p">:</span> <span class="s2">"/path/to/download/folder"</span><span class="p">,</span>
-    <span class="s2">"subgrid_enable"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>               <span class="c1"># keep only your region</span>
     <span class="s2">"subgrid_bounds"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"xmin"</span><span class="p">:</span> <span class="o">-</span><span class="mi">114</span><span class="p">,</span> <span class="s2">"xmax"</span><span class="p">:</span> <span class="o">-</span><span class="mi">110</span><span class="p">,</span> <span class="s2">"ymin"</span><span class="p">:</span> <span class="mi">39</span><span class="p">,</span> <span class="s2">"ymax"</span><span class="p">:</span> <span class="mi">42</span><span class="p">},</span>
 <span class="p">}</span>
 </pre></div>
@@ -521,7 +524,7 @@ ground on the University of Utah campus, at noon local time (19:00 UTC) on
 <span class="gp">   ...: </span>    <span class="n">time</span><span class="o">=</span><span class="s2">"2021-01-14 19:00"</span><span class="p">,</span>   <span class="c1"># UTC</span>
 <span class="gp">   ...: </span>    <span class="n">longitude</span><span class="o">=-</span><span class="mf">111.848</span><span class="p">,</span>
 <span class="gp">   ...: </span>    <span class="n">latitude</span><span class="o">=</span><span class="mf">40.766</span><span class="p">,</span>
-<span class="gp">   ...: </span>    <span class="n">altitude</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>               <span class="c1"># meters above ground level</span>
+<span class="gp">   ...: </span>    <span class="n">height</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>               <span class="c1"># meters above ground level</span>
 <span class="gp">   ...: </span><span class="p">)</span>
 <span class="gp">   ...: </span>
 </pre></div>
@@ -529,7 +532,7 @@ ground on the University of Utah campus, at noon local time (19:00 UTC) on
 </section>
 <section id="step-2-follow-the-particles">
 <h2>Step 2: Follow the particles<a class="headerlink" href="#step-2-follow-the-particles" title="Link to this heading">#</a></h2>
-<p><a class="reference internal" href="../reference/_api/runtraj.run_trajectories.html#runtraj.run_trajectories" title="runtraj.run_trajectories"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.run_trajectories()</span></code></a> releases particles at the release and
+<p><a class="reference internal" href="../reference/api/runtraj.run_trajectories.html#runtraj.run_trajectories" title="runtraj.run_trajectories"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.run_trajectories()</span></code></a> releases particles at the release and
 follows them through the meteorology:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [3]: </span><span class="n">particles</span> <span class="o">=</span> <span class="n">runtraj</span><span class="o">.</span><span class="n">run_trajectories</span><span class="p">(</span>
 <span class="gp">   ...: </span>    <span class="n">release</span><span class="p">,</span>
@@ -555,6 +558,10 @@ better but take longer. 100 is enough to see where the air went.</p>
 <dt><code class="docutils literal notranslate"><span class="pre">krand</span></code> and <code class="docutils literal notranslate"><span class="pre">seed</span></code></dt><dd><p>HYSPLIT draws random numbers for the turbulence that moves each particle.
 <code class="docutils literal notranslate"><span class="pre">krand=2</span></code> with a <code class="docutils literal notranslate"><span class="pre">seed</span></code> makes the draws the same on every run, so your
 particles match the ones on this page.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">directory</span></code></dt><dd><p>The transport model’s folder: where you unpacked HYSPLIT
+(<a class="reference internal" href="installation.html#get-hysplit"><span class="std std-ref">Get HYSPLIT</span></a>), or for <code class="docutils literal notranslate"><span class="pre">model=&quot;flexpart&quot;</span></code> its checkout. Leave it
+out when <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code> is on <code class="docutils literal notranslate"><span class="pre">PATH</span></code>.</p>
 </dd>
 </dl>
 <p>Every other HYSPLIT setting takes HYSPLIT’s own default.
@@ -590,8 +597,8 @@ there. This is how many hours they went (<code class="docutils literal notransla
 <section id="step-3-run-it-as-a-project">
 <h2>Step 3: Run it as a project<a class="headerlink" href="#step-3-run-it-as-a-project" title="Link to this heading">#</a></h2>
 <p>One call is enough for one release. For many releases, make a
-<a class="reference internal" href="../reference/_api/runtraj.Project.html#runtraj.Project" title="runtraj.Project"><code class="xref py py-class docutils literal notranslate"><span class="pre">Project</span></code></a>: a folder that holds your releases and settings,
-runs every release, and keeps the results. <a class="reference internal" href="../reference/_api/runtraj.Project.init.html#runtraj.Project.init" title="runtraj.Project.init"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Project.init</span></code></a> creates the folder and writes both to it. The
+<a class="reference internal" href="../reference/api/runtraj.Project.html#runtraj.Project" title="runtraj.Project"><code class="xref py py-class docutils literal notranslate"><span class="pre">Project</span></code></a>: a folder that holds your releases and settings,
+runs every release, and keeps the results. <a class="reference internal" href="../reference/api/runtraj.Project.init.html#runtraj.Project.init" title="runtraj.Project.init"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Project.init</span></code></a> creates the folder and writes both to it. The
 settings are the ones above, in the block of the transport model they
 belong to:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [7]: </span><span class="n">project</span> <span class="o">=</span> <span class="n">runtraj</span><span class="o">.</span><span class="n">Project</span><span class="o">.</span><span class="n">init</span><span class="p">(</span>
@@ -690,7 +697,7 @@ has the same blocks as the Python example above:</p>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">my_first_project/releases.csv</span></code> has one release per line, below a header
 line:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>time,longitude,latitude,altitude
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>time,longitude,latitude,height
 2021-01-14 19:00:00,-111.848,40.766,10
 </pre></div>
 </div>
@@ -707,6 +714,7 @@ prints <code class="docutils literal notranslate"><span class="pre">No</span> <s
 <section id="next-steps">
 <h2>Next steps<a class="headerlink" href="#next-steps" title="Link to this heading">#</a></h2>
 <ul class="simple">
+<li><p>Run FLEXPART in place of HYSPLIT: <a class="reference internal" href="../guides/flexpart.html"><span class="doc">FLEXPART</span></a></p></li>
 <li><p>Set up a project of your own, with variants: <a class="reference internal" href="../guides/projects.html"><span class="doc">Projects And Variants</span></a></p></li>
 <li><p>Understand the different release types: <a class="reference internal" href="../guides/releases.html"><span class="doc">Releases</span></a></p></li>
 <li><p>Read and plot the particles of many simulations: <a class="reference internal" href="../guides/particles.html"><span class="doc">Reading And Plotting Particles</span></a></p></li>

@@ -1,0 +1,6 @@
+﻿runtraj.identity.runtraj\_version
+=================================
+
+.. currentmodule:: runtraj.identity
+
+.. autofunction:: runtraj_version

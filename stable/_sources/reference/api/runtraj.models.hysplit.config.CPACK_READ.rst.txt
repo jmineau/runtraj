@@ -1,0 +1,6 @@
+﻿runtraj.models.hysplit.config.CPACK\_READ
+=========================================
+
+.. currentmodule:: runtraj.models.hysplit.config
+
+.. autodata:: CPACK_READ

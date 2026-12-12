@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>runtraj.execution.worker &#8212; runtraj 0.1.0a9</title>
+    <title>runtraj.execution.worker &#8212; runtraj 0.1.0a10</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=6a26d4b7"></script>
+    <script src="../../../_static/documentation_options.js?v=becdc604"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a10';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9" />
+  <meta name="docsearch:version" content="0.1.0a10" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -473,9 +473,7 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">signal</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">socket</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">traceback</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">uuid</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterator</span>
@@ -496,50 +494,6 @@
     <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.project</span><span class="w"> </span><span class="kn">import</span> <span class="n">Project</span>
 
 <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
-
-
-<span class="nd">@contextlib</span><span class="o">.</span><span class="n">contextmanager</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">_stop_once</span><span class="p">(</span>
-    <span class="n">signals</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">signal</span><span class="o">.</span><span class="n">SIGINT</span><span class="p">,</span> <span class="n">signal</span><span class="o">.</span><span class="n">SIGTERM</span><span class="p">),</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="kc">None</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Turn the first of *signals* into ``KeyboardInterrupt`` inside the block, and ignore any after it.</span>
-
-<span class="sd">    Slurm, PBS and Kubernetes stop a task with SIGTERM, which ends Python at</span>
-<span class="sd">    once and skips the ``finally`` blocks that stop the transport model runs</span>
-<span class="sd">    and remove a download's partial file; this makes it raise instead. A</span>
-<span class="sd">    second signal while that cleanup runs would raise again and could skip</span>
-<span class="sd">    it, so after the first the rest stay ignored, through the exit.</span>
-
-<span class="sd">    A signal that already has a handler of the caller's (a Python function</span>
-<span class="sd">    other than Python's own Ctrl-C one) keeps it: the outermost block is in</span>
-<span class="sd">    charge. Handlers can be set only from the main thread; elsewhere this</span>
-<span class="sd">    does nothing.</span>
-<span class="sd">    """</span>
-    <span class="k">if</span> <span class="n">threading</span><span class="o">.</span><span class="n">current_thread</span><span class="p">()</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">threading</span><span class="o">.</span><span class="n">main_thread</span><span class="p">():</span>
-        <span class="k">yield</span>
-        <span class="k">return</span>
-
-    <span class="n">stopped</span> <span class="o">=</span> <span class="kc">False</span>
-    <span class="n">previous</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">stop</span><span class="p">(</span><span class="n">signum</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">frame</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">nonlocal</span> <span class="n">stopped</span>
-        <span class="n">stopped</span> <span class="o">=</span> <span class="kc">True</span>
-        <span class="k">for</span> <span class="n">sig</span> <span class="ow">in</span> <span class="n">previous</span><span class="p">:</span>
-            <span class="n">signal</span><span class="o">.</span><span class="n">signal</span><span class="p">(</span><span class="n">sig</span><span class="p">,</span> <span class="n">signal</span><span class="o">.</span><span class="n">SIG_IGN</span><span class="p">)</span>
-        <span class="k">raise</span> <span class="ne">KeyboardInterrupt</span>
-
-    <span class="k">for</span> <span class="n">sig</span> <span class="ow">in</span> <span class="n">signals</span><span class="p">:</span>
-        <span class="n">handler</span> <span class="o">=</span> <span class="n">signal</span><span class="o">.</span><span class="n">getsignal</span><span class="p">(</span><span class="n">sig</span><span class="p">)</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="nb">callable</span><span class="p">(</span><span class="n">handler</span><span class="p">)</span> <span class="ow">or</span> <span class="n">handler</span> <span class="ow">is</span> <span class="n">signal</span><span class="o">.</span><span class="n">default_int_handler</span><span class="p">:</span>
-            <span class="n">previous</span><span class="p">[</span><span class="n">sig</span><span class="p">]</span> <span class="o">=</span> <span class="n">signal</span><span class="o">.</span><span class="n">signal</span><span class="p">(</span><span class="n">sig</span><span class="p">,</span> <span class="n">stop</span><span class="p">)</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="k">yield</span>
-    <span class="k">finally</span><span class="p">:</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">stopped</span><span class="p">:</span>
-            <span class="k">for</span> <span class="n">sig</span><span class="p">,</span> <span class="n">handler</span> <span class="ow">in</span> <span class="n">previous</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-                <span class="n">signal</span><span class="o">.</span><span class="n">signal</span><span class="p">(</span><span class="n">sig</span><span class="p">,</span> <span class="n">handler</span><span class="p">)</span>
 
 
 <span class="c1"># -- failure records ---------------------------------------------------------</span>
@@ -623,12 +577,12 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_succeeded</span><span class="p">(</span><span class="n">sim</span><span class="p">:</span> <span class="n">Simulation</span><span class="p">,</span> <span class="n">stage</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Remove *sim*'s failure record for *stage*, whose result is now written."""</span>
+<span class="w">    </span><span class="sd">"""Remove *sim*'s failure record for *stage*, whose run is starting or whose result is now written."""</span>
     <span class="n">sim</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">clear_failure</span><span class="p">(</span><span class="n">stage</span><span class="p">,</span> <span class="n">sim</span><span class="o">.</span><span class="n">variant</span><span class="p">,</span> <span class="n">sim</span><span class="o">.</span><span class="n">release</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">sim</span><span class="o">.</span><span class="n">realization</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="run_result">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.worker.run_result.html#runtraj.execution.worker.run_result">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.worker.run_result.html#runtraj.execution.worker.run_result">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">run_result</span><span class="p">(</span>
     <span class="n">sim</span><span class="p">:</span> <span class="n">Simulation</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
@@ -735,8 +689,10 @@
 <span class="sd">    Write a log line saying the run of *sim*'s particles started, which the model's log replaces.</span>
 
 <span class="sd">    A run cut off before it ends keeps only this line, so it reads as</span>
-<span class="sd">    interrupted rather than as never run.</span>
+<span class="sd">    interrupted rather than as never run. The failure record of the run before</span>
+<span class="sd">    is removed, so it does not stand for this one.</span>
 <span class="sd">    """</span>
+    <span class="n">_succeeded</span><span class="p">(</span><span class="n">sim</span><span class="p">,</span> <span class="n">sim</span><span class="o">.</span><span class="n">variant</span><span class="o">.</span><span class="n">result</span><span class="p">)</span>
     <span class="n">started</span> <span class="o">=</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="n">dt</span><span class="o">.</span><span class="n">UTC</span><span class="p">)</span><span class="o">.</span><span class="n">isoformat</span><span class="p">(</span><span class="n">timespec</span><span class="o">=</span><span class="s2">"seconds"</span><span class="p">)</span>
     <span class="n">sim</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">write_log</span><span class="p">(</span>
         <span class="n">sim</span><span class="o">.</span><span class="n">variant</span><span class="p">,</span>
@@ -794,7 +750,7 @@
 
 
 <div class="viewcode-block" id="run_stage">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.worker.run_stage.html#runtraj.execution.worker.run_stage">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.worker.run_stage.html#runtraj.execution.worker.run_stage">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">run_stage</span><span class="p">(</span><span class="n">sim</span><span class="p">:</span> <span class="n">Simulation</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Run one stage of a simulation, which writes its file to the output directory.</span>
@@ -830,7 +786,7 @@
 
 
 <div class="viewcode-block" id="run_stages">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.worker.run_stages.html#runtraj.execution.worker.run_stages">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.worker.run_stages.html#runtraj.execution.worker.run_stages">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">run_stages</span><span class="p">(</span>
     <span class="n">sims</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Simulation</span><span class="p">],</span>
     <span class="n">particles</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -892,6 +848,7 @@
                 <span class="c1"># stage's sim.particles reads no file (a cached property).</span>
                 <span class="n">sim</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"particles"</span><span class="p">,</span> <span class="n">particles</span><span class="p">)</span>
             <span class="k">try</span><span class="p">:</span>
+                <span class="n">_succeeded</span><span class="p">(</span><span class="n">sim</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>  <span class="c1"># the record of the run before is not this run's</span>
                 <span class="n">run_stage</span><span class="p">(</span><span class="n">sim</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
             <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
                 <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_failed</span><span class="p">(</span><span class="n">sim</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">error</span><span class="p">))</span>
@@ -900,14 +857,13 @@
             <span class="k">finally</span><span class="p">:</span>
                 <span class="c1"># What this stage read from the file serves the next one.</span>
                 <span class="n">particles</span> <span class="o">=</span> <span class="n">sim</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"particles"</span><span class="p">,</span> <span class="n">particles</span><span class="p">)</span>
-            <span class="n">_succeeded</span><span class="p">(</span><span class="n">sim</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
             <span class="n">made</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">problems</span></div>
 
 
 
 <div class="viewcode-block" id="run_release">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.worker.run_release.html#runtraj.execution.worker.run_release">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.worker.run_release.html#runtraj.execution.worker.run_release">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">run_release</span><span class="p">(</span>
     <span class="n">project</span><span class="p">:</span> <span class="n">Project</span><span class="p">,</span>
     <span class="n">release_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
@@ -1018,7 +974,6 @@
             <span class="p">)</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
             <span class="k">return</span> <span class="p">[</span><span class="n">_failed</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">made</span><span class="p">,</span> <span class="n">error</span><span class="p">)]</span>
-        <span class="n">_succeeded</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">made</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">made</span> <span class="o">==</span> <span class="s2">"particles"</span><span class="p">:</span>
             <span class="n">particles</span> <span class="o">=</span> <span class="n">result</span>  <span class="c1"># the stages read them in memory</span>
     <span class="k">return</span> <span class="n">run_stages</span><span class="p">(</span><span class="n">sims</span><span class="p">,</span> <span class="n">particles</span><span class="p">,</span> <span class="n">remade</span><span class="o">=</span><span class="n">rerun</span><span class="p">,</span> <span class="n">skip_existing</span><span class="o">=</span><span class="n">skip_existing</span><span class="p">)</span>

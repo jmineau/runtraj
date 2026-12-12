@@ -1,6 +1,0 @@
-﻿runtraj.execution.kubernetes.label\_value
-=========================================
-
-.. currentmodule:: runtraj.execution.kubernetes
-
-.. autofunction:: label_value

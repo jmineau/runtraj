@@ -1,6 +1,0 @@
-﻿runtraj.execution.config.TASKS\_PER\_WORKER
-===========================================
-
-.. currentmodule:: runtraj.execution.config
-
-.. autodata:: TASKS_PER_WORKER

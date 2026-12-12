@@ -1,0 +1,6 @@
+﻿runtraj.models.hysplit.config.CONCENTRATION\_ICHEM
+==================================================
+
+.. currentmodule:: runtraj.models.hysplit.config
+
+.. autodata:: CONCENTRATION_ICHEM

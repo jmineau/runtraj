@@ -1,0 +1,6 @@
+﻿runtraj.execution.pool.run\_releases
+====================================
+
+.. currentmodule:: runtraj.execution.pool
+
+.. autofunction:: run_releases

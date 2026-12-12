@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>runtraj.models.run &#8212; runtraj 0.1.0a9</title>
+    <title>runtraj.models.run &#8212; runtraj 0.1.0a10</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=6a26d4b7"></script>
+    <script src="../../../_static/documentation_options.js?v=becdc604"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a10';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9" />
+  <meta name="docsearch:version" content="0.1.0a10" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -473,12 +473,12 @@
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.releases</span><span class="w"> </span><span class="kn">import</span> <span class="n">Release</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModelRun</span><span class="p">,</span> <span class="n">TransportConfig</span><span class="p">,</span> <span class="n">TransportModel</span><span class="p">,</span> <span class="n">run_window</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModelRun</span><span class="p">,</span> <span class="n">TransportConfig</span><span class="p">,</span> <span class="n">TransportModel</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_model</span>
 
 
 <div class="viewcode-block" id="run_model">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.models.run_model.html#runtraj.models.run_model">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.models.run_model.html#runtraj.models.run_model">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">run_model</span><span class="p">(</span>
     <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">release</span><span class="p">:</span> <span class="n">Release</span><span class="p">,</span>
@@ -548,12 +548,9 @@
     <span class="n">refused</span> <span class="o">=</span> <span class="n">_refused</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="p">[</span><span class="n">release</span><span class="p">],</span> <span class="n">config</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">release</span><span class="o">.</span><span class="n">id</span><span class="p">))</span>
     <span class="k">if</span> <span class="n">refused</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">raise</span> <span class="n">refused</span>
-    <span class="n">window</span> <span class="o">=</span> <span class="n">run_window</span><span class="p">(</span><span class="n">release</span><span class="o">.</span><span class="n">time</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">n_hours</span><span class="p">)</span>
     <span class="n">log</span> <span class="o">=</span> <span class="n">workdir</span> <span class="o">/</span> <span class="n">model</span><span class="o">.</span><span class="n">log_file</span> <span class="k">if</span> <span class="n">workdir</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">model</span><span class="o">.</span><span class="n">log_file</span> <span class="k">else</span> <span class="kc">None</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="n">run</span> <span class="o">=</span> <span class="n">_returned</span><span class="p">(</span>
-            <span class="n">model</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">release</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">met</span><span class="p">,</span> <span class="n">window</span><span class="p">,</span> <span class="n">workdir</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="n">timeout</span><span class="p">)</span>
-        <span class="p">)</span>
+        <span class="n">run</span> <span class="o">=</span> <span class="n">_returned</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">release</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">met</span><span class="p">,</span> <span class="n">workdir</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="n">timeout</span><span class="p">))</span>
     <span class="k">except</span> <span class="n">SimulationError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">log</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">error</span><span class="o">.</span><span class="n">log</span> <span class="o">=</span> <span class="n">read_log</span><span class="p">(</span><span class="n">log</span><span class="p">)</span>
@@ -577,7 +574,7 @@
 <span class="sd">    Return *releases* as a model's ``check_releases`` gets them: one row per release point.</span>
 
 <span class="sd">    The columns are ``release`` (the release id), ``kind``, ``time``,</span>
-<span class="sd">    ``longitude``, ``latitude``, ``altitude`` and ``altitude_ref``, the</span>
+<span class="sd">    ``longitude``, ``latitude``, ``height`` and ``height_ref``, the</span>
 <span class="sd">    columns of a project's release rows that a model reads.</span>
 <span class="sd">    """</span>
     <span class="n">releases</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">releases</span><span class="p">)</span>
@@ -592,8 +589,8 @@
             <span class="s2">"time"</span><span class="p">,</span>
             <span class="s2">"longitude"</span><span class="p">,</span>
             <span class="s2">"latitude"</span><span class="p">,</span>
-            <span class="s2">"altitude"</span><span class="p">,</span>
-            <span class="s2">"altitude_ref"</span><span class="p">,</span>
+            <span class="s2">"height"</span><span class="p">,</span>
+            <span class="s2">"height_ref"</span><span class="p">,</span>
         <span class="p">]</span>
     <span class="p">]</span>
 
@@ -665,7 +662,7 @@
 
 
 <div class="viewcode-block" id="run_trajectories">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.run_trajectories.html#runtraj.models.run_trajectories">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.run_trajectories.html#runtraj.models.run_trajectories">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">run_trajectories</span><span class="p">(</span>
     <span class="n">release</span><span class="p">:</span> <span class="n">Release</span><span class="p">,</span>
     <span class="n">met</span><span class="p">:</span> <span class="n">BaseModel</span> <span class="o">|</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
@@ -734,7 +731,7 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; release = runtraj.PointRelease(  # doctest: +SKIP</span>
-<span class="sd">    ...     time="2023-07-15 18:00", longitude=-111.848, latitude=40.766, altitude=10</span>
+<span class="sd">    ...     time="2023-07-15 18:00", longitude=-111.848, latitude=40.766, height=10</span>
 <span class="sd">    ... )</span>
 <span class="sd">    &gt;&gt;&gt; particles = runtraj.run_trajectories(</span>
 <span class="sd">    ...     release,</span>

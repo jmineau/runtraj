@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Choosing Settings &#8212; runtraj 0.1.0a9</title>
+    <title>Choosing Settings &#8212; runtraj 0.1.0a10</title>
   
   
   
@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=6a26d4b7"></script>
+    <script src="../_static/documentation_options.js?v=becdc604"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -52,7 +52,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a10';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9" />
+  <meta name="docsearch:version" content="0.1.0a10" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -441,6 +441,7 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">FLEXPART</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="flexpart.html">FLEXPART</a></li>
+<li class="toctree-l1"><a class="reference internal" href="flexpart_users.html">runtraj For FLEXPART Users</a></li>
 </ul>
 </div>
 </nav></div>
@@ -508,7 +509,8 @@ meteorology, how long the particles run (<code class="docutils literal notransla
 (<code class="docutils literal notranslate"><span class="pre">numpar</span></code>), and how their random numbers are drawn. The right value of
 each depends on your site and your question. Here is how we choose each
 one, a quick check that tells you whether the choice was good enough, and
-what HYSPLIT chooses for you when you set nothing.</p>
+what HYSPLIT chooses for you when you set nothing. The examples use
+HYSPLIT; each section says where FLEXPART differs.</p>
 <p>The examples on this page that run use a small sample project: four
 releases an hour apart on the morning of 15 January 2021 at one site in Salt
 Lake City, 24-hour backward runs with 100 particles, and one variant,
@@ -555,8 +557,8 @@ region, a longer run would follow them further, so raise <code class="docutils l
 <h2>How many particles<a class="headerlink" href="#how-many-particles" title="Link to this heading">#</a></h2>
 <p>More particles sample the turbulence better. The far end of a run, where
 the particles have spread out and few are in any one place, converges last.
-100 particles show where the air went. For results we use 1000, below the
-default of 2500, because it is enough for a tower and a project of
+100 particles show where the air went. For results we use 1000, below
+HYSPLIT’s default of 2500 (FLEXPART’s default here is 1000), because it is enough for a tower and a project of
 thousands of releases runs in less than half the time. To check a value for
 your site, run a few releases with three times as many particles as a
 second variant:</p>
@@ -597,18 +599,22 @@ differs and cannot be made again. <code class="docutils literal notranslate"><sp
 <a class="reference internal" href="../reference/configuration.html"><span class="doc">Configuration</span></a> lists every mode.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>HYSPLIT 5.0.x never seeds the random numbers of a column release or of
-an <code class="docutils literal notranslate"><span class="pre">ichem:</span> <span class="pre">5</span></code> run, so on it those runs differ every time whatever
-<code class="docutils literal notranslate"><span class="pre">seed</span></code> is. Use HYSPLIT 5.1.0 or later to repeat them
-(<a class="reference internal" href="../reference/hysplit.html#hysplit-versions"><span class="std std-ref">HYSPLIT versions</span></a>).</p>
+<p>On HYSPLIT 5.0.x a column release and an <code class="docutils literal notranslate"><span class="pre">ichem:</span> <span class="pre">5</span></code> run cannot be
+repeated, whatever <code class="docutils literal notranslate"><span class="pre">seed</span></code> is (<a class="reference internal" href="../reference/hysplit.html#hysplit-versions"><span class="std std-ref">HYSPLIT versions</span></a>).</p>
 </div>
+<p>FLEXPART has neither setting. <code class="docutils literal notranslate"><span class="pre">threads</span></code> decides instead: with <code class="docutils literal notranslate"><span class="pre">threads:</span>
+<span class="pre">1</span></code>, the default, a run repeats exactly and two variants start from the
+same random numbers, and <code class="docutils literal notranslate"><span class="pre">realizations</span></code> above 1 is refused, since each
+would be the same run. With several threads no run can be made again
+(<a class="reference internal" href="flexpart.html"><span class="doc">FLEXPART</span></a>, “Repeating a run”).</p>
 </section>
 <section id="what-hysplit-chooses-for-you">
 <h2>What HYSPLIT chooses for you<a class="headerlink" href="#what-hysplit-chooses-for-you" title="Link to this heading">#</a></h2>
 <p>Every setting you leave out takes a default, and some of them shape the
 particles. These are the ones we would look at before trusting a
 sensitivity result. Unset, the mixing and turbulence choices are HYSPLIT’s
-own for its particle output mode (<code class="docutils literal notranslate"><span class="pre">ICHEM=8</span></code>), which runtraj always uses.</p>
+own for its particle output mode (<code class="docutils literal notranslate"><span class="pre">ICHEM=8</span></code>, which runtraj always uses in
+the particle mode).</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
 <col style="width: 18.0%" />
@@ -662,6 +668,12 @@ lost on the way is counted by weighting the particles’ rows afterward
 (<a class="reference internal" href="particles.html"><span class="doc">Reading And Plotting Particles</span></a>, “Weighting the particles”). <a class="reference internal" href="hysplit_users.html"><span class="doc">runtraj For HYSPLIT Users</span></a> maps every setting to its
 line in HYSPLIT’s <code class="docutils literal notranslate"><span class="pre">CONTROL</span></code> and <code class="docutils literal notranslate"><span class="pre">SETUP.CFG</span></code>, and
 <a class="reference internal" href="../reference/configuration.html"><span class="doc">Configuration</span></a> describes each one.</p>
+<p>FLEXPART’s defaults are fewer, since runtraj takes fewer of its settings:
+convection and turbulence on (<code class="docutils literal notranslate"><span class="pre">lconvection</span></code>, <code class="docutils literal notranslate"><span class="pre">lturbulence</span></code>), Gaussian
+turbulence in the convective boundary layer (<code class="docutils literal notranslate"><span class="pre">cblflag:</span> <span class="pre">0</span></code>), particles
+synchronized every 900 s (<code class="docutils literal notranslate"><span class="pre">lsynctime</span></code>) and a row every hour
+(<code class="docutils literal notranslate"><span class="pre">loutstep</span></code>), all released at the release’s time. <a class="reference internal" href="flexpart_users.html"><span class="doc">runtraj For FLEXPART Users</span></a>
+lists them with the <code class="docutils literal notranslate"><span class="pre">COMMAND</span></code> lines runtraj fixes.</p>
 </section>
 <section id="comparing-two-variants">
 <h2>Comparing two variants<a class="headerlink" href="#comparing-two-variants" title="Link to this heading">#</a></h2>
@@ -678,8 +690,9 @@ summarize each:</p>
 <span class="n">both</span><span class="p">[</span><span class="n">last</span><span class="p">]</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"variant"</span><span class="p">)[[</span><span class="s2">"zagl"</span><span class="p">,</span> <span class="s2">"lon"</span><span class="p">,</span> <span class="s2">"lat"</span><span class="p">]]</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span>
 </pre></div>
 </div>
-<p>With <code class="docutils literal notranslate"><span class="pre">krand:</span> <span class="pre">2</span></code> and a <code class="docutils literal notranslate"><span class="pre">seed</span></code> set, the two variants start from the same
-random numbers, so a difference between them comes from the setting.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">krand:</span> <span class="pre">2</span></code> and a <code class="docutils literal notranslate"><span class="pre">seed</span></code> set, or FLEXPART’s <code class="docutils literal notranslate"><span class="pre">threads:</span> <span class="pre">1</span></code>, the two
+variants start from the same random numbers, so a difference between them
+comes from the setting.</p>
 <p>When a result looks wrong, <a class="reference internal" href="checking.html"><span class="doc">Checking A Run</span></a> lists what to check, in order.</p>
 </section>
 </section>

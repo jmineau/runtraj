@@ -1,0 +1,40 @@
+﻿runtraj.models.MetConfig
+========================
+
+.. currentmodule:: runtraj.models
+
+
+
+
+
+
+.. class-signature:: runtraj.models.MetConfig
+
+.. class-parameters:: runtraj.models.MetConfig
+
+
+Attributes
+----------
+
+.. autosummary::
+   :toctree:
+   :nosignatures:
+
+   ~MetConfig.needs_next_step
+
+
+
+Methods
+-------
+
+.. autosummary::
+   :toctree:
+
+   ~MetConfig.check
+   ~MetConfig.downloads
+   ~MetConfig.fetch
+   ~MetConfig.open
+   ~MetConfig.settings
+
+
+

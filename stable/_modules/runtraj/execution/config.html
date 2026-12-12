@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>runtraj.execution.config &#8212; runtraj 0.1.0a9</title>
+    <title>runtraj.execution.config &#8212; runtraj 0.1.0a10</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=6a26d4b7"></script>
+    <script src="../../../_static/documentation_options.js?v=becdc604"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a10';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9" />
+  <meta name="docsearch:version" content="0.1.0a10" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -499,7 +499,7 @@
 
 
 <div class="viewcode-block" id="FetchConfig">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.FetchConfig.html#runtraj.FetchConfig">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.FetchConfig.html#runtraj.FetchConfig">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">FetchConfig</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    The Slurm resources of the job that gets the met files before a job array.</span>
@@ -514,10 +514,14 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; config = SlurmConfig(</span>
 <span class="sd">    ...     time="02:00:00",</span>
-<span class="sd">    ...     fetch={"partition": "notchpeak-dtn", "account": "dtn", "time": "12:00:00"},</span>
+<span class="sd">    ...     fetch={</span>
+<span class="sd">    ...         "partition": "my-dtn-partition",</span>
+<span class="sd">    ...         "account": "my-dtn-account",</span>
+<span class="sd">    ...         "time": "12:00:00",</span>
+<span class="sd">    ...     },</span>
 <span class="sd">    ... )</span>
 <span class="sd">    &gt;&gt;&gt; config.fetch.partition</span>
-<span class="sd">    'notchpeak-dtn'</span>
+<span class="sd">    'my-dtn-partition'</span>
 <span class="sd">    """</span>
 
     <span class="n">model_config</span> <span class="o">=</span> <span class="n">ConfigDict</span><span class="p">(</span><span class="n">extra</span><span class="o">=</span><span class="s2">"forbid"</span><span class="p">,</span> <span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -549,7 +553,7 @@
 
 
 <div class="viewcode-block" id="BackendConfig">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.BackendConfig.html#runtraj.BackendConfig">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.BackendConfig.html#runtraj.BackendConfig">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">BackendConfig</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    A backend's block under ``execution``: the settings of one place a project runs.</span>
@@ -582,7 +586,7 @@
         <span class="k">return</span> <span class="mi">1</span>
 
 <div class="viewcode-block" id="BackendConfig.check">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.BackendConfig.check.html#runtraj.BackendConfig.check">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.BackendConfig.check.html#runtraj.BackendConfig.check">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Raise ``ValueError`` when the block lacks a setting its backend needs.</span>
@@ -595,7 +599,7 @@
 
 
 <div class="viewcode-block" id="LocalConfig">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.LocalConfig.html#runtraj.LocalConfig">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.LocalConfig.html#runtraj.LocalConfig">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">LocalConfig</span><span class="p">(</span><span class="n">BackendConfig</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    How a project's releases run on this machine: the ``local`` block of ``execution``.</span>
@@ -671,14 +675,14 @@
 
 
 <div class="viewcode-block" id="SlurmConfig">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.SlurmConfig.html#runtraj.SlurmConfig">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.SlurmConfig.html#runtraj.SlurmConfig">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">SlurmConfig</span><span class="p">(</span><span class="n">_ArrayConfig</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    The Slurm job array a project's releases run as: the ``slurm`` block of ``execution``.</span>
 
 <span class="sd">    The releases are split among ``n_tasks`` array tasks, at most</span>
 <span class="sd">    ``n_workers`` of them running at once, and each task runs ``cpus`` of</span>
-<span class="sd">    them at once. Unset, ``n_tasks`` is :data:`~runtraj.execution.config.TASKS_PER_WORKER` per worker,</span>
+<span class="sd">    them at once. Unset, ``n_tasks`` is ``TASKS_PER_WORKER`` per worker,</span>
 <span class="sd">    so that a worker whose tasks run fast takes on more of them and one slow</span>
 <span class="sd">    task does not hold up the run. Any key that is not a setting below is an</span>
 <span class="sd">    ``sbatch`` option by its name, such as ``exclude: node1`` or</span>
@@ -781,7 +785,7 @@
         <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model_extra</span> <span class="ow">or</span> <span class="p">{})</span>
 
 <div class="viewcode-block" id="SlurmConfig.check">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.SlurmConfig.check.html#runtraj.SlurmConfig.check">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.SlurmConfig.check.html#runtraj.SlurmConfig.check">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Raise when ``n_workers`` is unset, or when the array has no time limit."""</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">check</span><span class="p">()</span>
@@ -800,7 +804,7 @@
 
 
 <div class="viewcode-block" id="PbsConfig">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.PbsConfig.html#runtraj.PbsConfig">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.PbsConfig.html#runtraj.PbsConfig">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">PbsConfig</span><span class="p">(</span><span class="n">_ArrayConfig</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    The PBS job array a project's releases run as: the ``pbs`` block of ``execution``.</span>
@@ -902,7 +906,7 @@
         <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model_extra</span> <span class="ow">or</span> <span class="p">{})</span>
 
 <div class="viewcode-block" id="PbsConfig.check">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.PbsConfig.check.html#runtraj.PbsConfig.check">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.PbsConfig.check.html#runtraj.PbsConfig.check">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Raise when ``n_workers`` is unset, or when the subjobs have no walltime."""</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">check</span><span class="p">()</span>
@@ -956,7 +960,7 @@
 
 
 <div class="viewcode-block" id="Volume">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.Volume.html#runtraj.Volume">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.Volume.html#runtraj.Volume">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Volume</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    A PersistentVolumeClaim mounted in every pod: one entry of ``volumes`` in the ``kubernetes`` block.</span>
@@ -1009,7 +1013,7 @@
 
 
 <div class="viewcode-block" id="KubernetesConfig">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.KubernetesConfig.html#runtraj.KubernetesConfig">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.KubernetesConfig.html#runtraj.KubernetesConfig">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">KubernetesConfig</span><span class="p">(</span><span class="n">BackendConfig</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    The Kubernetes indexed Job a project's releases run as: the ``kubernetes`` block of ``execution``.</span>
@@ -1043,10 +1047,13 @@
             <span class="s2">"the project's stages. Required with ``backend: kubernetes``."</span>
         <span class="p">),</span>
     <span class="p">)</span>
-    <span class="n">completions</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
-        <span class="mi">1</span><span class="p">,</span>
+    <span class="n">completions</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="kc">None</span><span class="p">,</span>
         <span class="n">ge</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-        <span class="n">description</span><span class="o">=</span><span class="s2">"Number of tasks (pods to complete), which the releases are split evenly among."</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"Number of tasks (pods to complete), which the releases are split "</span>
+            <span class="s2">"evenly among, required."</span>
+        <span class="p">),</span>
     <span class="p">)</span>
     <span class="n">parallelism</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
         <span class="kc">None</span><span class="p">,</span>
@@ -1192,25 +1199,32 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">tasks</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The number of tasks, ``completions``."""</span>
+<span class="w">        </span><span class="sd">"""The number of tasks, ``completions``, which the backend that runs requires."""</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">completions</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"execution.kubernetes.completions is required with backend: "</span>
+                <span class="s2">"kubernetes: how many pods the releases are split among, such "</span>
+                <span class="s2">"as completions: 20. Without it the whole project runs in one pod."</span>
+            <span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">completions</span>
 
 <div class="viewcode-block" id="KubernetesConfig.check">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.KubernetesConfig.check.html#runtraj.KubernetesConfig.check">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.KubernetesConfig.check.html#runtraj.KubernetesConfig.check">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Raise when the pods have no image."""</span>
+<span class="w">        </span><span class="sd">"""Raise when the pods have no image, or when ``completions`` is unset."""</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">image</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
                 <span class="s2">"execution.kubernetes.image is required with backend: kubernetes: "</span>
                 <span class="s2">"an image with runtraj, the transport model and the project's "</span>
                 <span class="s2">"stages (runtraj publishes none)."</span>
-            <span class="p">)</span></div>
+            <span class="p">)</span>
+        <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tasks</span></div>
 </div>
 
 
 
 <div class="viewcode-block" id="check_url">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.config.check_url.html#runtraj.check_url">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.config.check_url.html#runtraj.check_url">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">check_url</span><span class="p">(</span><span class="n">location</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Refuse a URL typed without its two slashes, such as ``s3:/bucket``.</span>
@@ -1254,7 +1268,7 @@
 
 
 <div class="viewcode-block" id="ExecutionConfig">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.ExecutionConfig.html#runtraj.ExecutionConfig">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.ExecutionConfig.html#runtraj.ExecutionConfig">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ExecutionConfig</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Where a project's releases run, and with what resources.</span>
@@ -1425,7 +1439,7 @@
 
 
 <div class="viewcode-block" id="slurm_minutes">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.config.slurm_minutes.html#runtraj.slurm_minutes">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.config.slurm_minutes.html#runtraj.slurm_minutes">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">slurm_minutes</span><span class="p">(</span><span class="n">time</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return a Slurm time limit in whole minutes, rounded up.</span>
@@ -1478,7 +1492,6 @@
     <span class="s2">"LocalConfig"</span><span class="p">,</span>
     <span class="s2">"PbsConfig"</span><span class="p">,</span>
     <span class="s2">"SlurmConfig"</span><span class="p">,</span>
-    <span class="s2">"TASKS_PER_WORKER"</span><span class="p">,</span>
     <span class="s2">"Volume"</span><span class="p">,</span>
     <span class="s2">"check_url"</span><span class="p">,</span>
     <span class="s2">"slurm_minutes"</span><span class="p">,</span>

@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>runtraj.meteorology &#8212; runtraj 0.1.0a9</title>
+    <title>runtraj.meteorology &#8212; runtraj 0.1.0a10</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=6a26d4b7"></script>
+    <script src="../../_static/documentation_options.js?v=becdc604"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a10';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9" />
+  <meta name="docsearch:version" content="0.1.0a10" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -536,7 +536,7 @@
 
 
 <div class="viewcode-block" id="variogram">
-<a class="viewcode-back" href="../../reference/_api/runtraj.meteorology.variogram.html#runtraj.meteorology.variogram">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.meteorology.variogram.html#runtraj.meteorology.variogram">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">variogram</span><span class="p">(</span>
     <span class="n">errors</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span>
     <span class="n">lag</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span>
@@ -626,7 +626,7 @@
 
 
 <div class="viewcode-block" id="VariogramFit">
-<a class="viewcode-back" href="../../reference/_api/runtraj.meteorology.VariogramFit.html#runtraj.meteorology.VariogramFit">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.meteorology.VariogramFit.html#runtraj.meteorology.VariogramFit">[docs]</a>
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">VariogramFit</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
@@ -647,7 +647,7 @@
     <span class="n">length</span><span class="p">:</span> <span class="nb">float</span>
 
 <div class="viewcode-block" id="VariogramFit.__call__">
-<a class="viewcode-back" href="../../reference/_api/runtraj.meteorology.VariogramFit.__call__.html#runtraj.meteorology.VariogramFit.__call__">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.meteorology.VariogramFit.__call__.html#runtraj.meteorology.VariogramFit.__call__">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">lag</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Return the model at ``lag``."""</span>
         <span class="n">h</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">lag</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
@@ -657,7 +657,7 @@
 
 
 <div class="viewcode-block" id="fit_variogram">
-<a class="viewcode-back" href="../../reference/_api/runtraj.meteorology.fit_variogram.html#runtraj.meteorology.fit_variogram">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.meteorology.fit_variogram.html#runtraj.meteorology.fit_variogram">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">fit_variogram</span><span class="p">(</span>
     <span class="n">lag</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">gamma</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">sigma</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">VariogramFit</span><span class="p">:</span>

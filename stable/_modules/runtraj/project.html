@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>runtraj.project &#8212; runtraj 0.1.0a9</title>
+    <title>runtraj.project &#8212; runtraj 0.1.0a10</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=6a26d4b7"></script>
+    <script src="../../_static/documentation_options.js?v=becdc604"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a10';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9" />
+  <meta name="docsearch:version" content="0.1.0a10" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -469,8 +469,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">Iterator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">Iterator</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">cached_property</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Self</span>
@@ -479,7 +478,14 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pyarrow</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pa</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj._paths</span><span class="w"> </span><span class="kn">import</span> <span class="n">absolute</span><span class="p">,</span> <span class="n">atomic_path</span><span class="p">,</span> <span class="n">location</span><span class="p">,</span> <span class="n">write_parquet</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj._paths</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">TABLE_NAME</span><span class="p">,</span>
+    <span class="n">absolute</span><span class="p">,</span>
+    <span class="n">atomic_path</span><span class="p">,</span>
+    <span class="n">location</span><span class="p">,</span>
+    <span class="n">table_file</span><span class="p">,</span>
+    <span class="n">write_parquet</span><span class="p">,</span>
+<span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.check</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_project</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProjectConfig</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExecutionConfig</span>
@@ -488,6 +494,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.particles</span><span class="w"> </span><span class="kn">import</span> <span class="n">particles_from_table</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.releases</span><span class="w"> </span><span class="kn">import</span> <span class="n">Release</span><span class="p">,</span> <span class="n">read_releases</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.releases.table</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">_OLD_NAMES</span><span class="p">,</span>
     <span class="n">COLUMNS</span><span class="p">,</span>
     <span class="n">ROW_COLUMNS</span><span class="p">,</span>
     <span class="n">append_releases_csv</span><span class="p">,</span>
@@ -584,17 +591,17 @@
     <span class="k">return</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">sel</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">bool</span><span class="p">(</span><span class="n">sel</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">sel</span><span class="p">)</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_column</span><span class="p">(</span><span class="n">table</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""Return one column of a pandas, polars, or pyarrow table as a list of strings."""</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_column</span><span class="p">(</span><span class="n">table</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Return one column of a pandas, polars, or pyarrow table as a list."""</span>
     <span class="n">column</span> <span class="o">=</span> <span class="n">table</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
     <span class="k">for</span> <span class="n">convert</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"to_pylist"</span><span class="p">,</span> <span class="s2">"to_list"</span><span class="p">,</span> <span class="s2">"tolist"</span><span class="p">):</span>  <span class="c1"># pyarrow, polars, pandas</span>
         <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">column</span><span class="p">,</span> <span class="n">convert</span><span class="p">):</span>
-            <span class="k">return</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">column</span><span class="p">,</span> <span class="n">convert</span><span class="p">)()]</span>
-    <span class="k">return</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">column</span><span class="p">]</span>
+            <span class="k">return</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">column</span><span class="p">,</span> <span class="n">convert</span><span class="p">)()</span>
+    <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">column</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="Project">
-<a class="viewcode-back" href="../../reference/_api/runtraj.Project.html#runtraj.Project">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.Project.html#runtraj.Project">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Project</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    A project's particle runs: releases, settings, and the simulations they define.</span>
@@ -642,7 +649,7 @@
             <span class="p">)</span>
 
 <div class="viewcode-block" id="Project.init">
-<a class="viewcode-back" href="../../reference/_api/runtraj.Project.init.html#runtraj.Project.init">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.Project.init.html#runtraj.Project.init">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">init</span><span class="p">(</span>
         <span class="bp">cls</span><span class="p">,</span>
@@ -681,7 +688,9 @@
 <span class="sd">            If both *config* and keyword settings are given.</span>
 <span class="sd">        ValueError</span>
 <span class="sd">            If a variant's settings are invalid, or *releases* is given but</span>
-<span class="sd">            holds none (an empty list, or a CSV file with only its header).</span>
+<span class="sd">            holds none (an empty list, or a CSV file with only its header),</span>
+<span class="sd">            or a release has a label named like a column of</span>
+<span class="sd">            :attr:`simulations` or :meth:`status`, a stage's name included.</span>
 <span class="sd">            Nothing is written.</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="n">config</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">settings</span><span class="p">:</span>
@@ -700,6 +709,9 @@
         <span class="c1"># The config checks a variant's own transport settings only when it is</span>
         <span class="c1"># resolved; do it now, so a bad config is never written.</span>
         <span class="n">config</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">directory</span><span class="p">)</span>
+        <span class="bp">cls</span><span class="o">.</span><span class="n">_refuse_reserved_labels</span><span class="p">(</span>
+            <span class="p">(</span><span class="n">k</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">batch</span> <span class="ow">or</span> <span class="p">()</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">r</span><span class="o">.</span><span class="n">attrs</span><span class="p">),</span> <span class="n">config</span><span class="o">.</span><span class="n">stages</span>
+        <span class="p">)</span>
         <span class="k">if</span> <span class="n">config_path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
             <span class="k">raise</span> <span class="ne">FileExistsError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">directory</span><span class="si">}</span><span class="s2"> already has a config.yaml. Open it with "</span>
@@ -734,7 +746,7 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">directory</span> <span class="o">/</span> <span class="s2">"releases.csv"</span>
 
 <div class="viewcode-block" id="Project.config">
-<a class="viewcode-back" href="../../reference/_api/runtraj.Project.config.html#runtraj.Project.config">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.Project.config.html#runtraj.Project.config">[docs]</a>
     <span class="nd">@cached_property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">config</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ProjectConfig</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -749,7 +761,7 @@
 
 
 <div class="viewcode-block" id="Project.output">
-<a class="viewcode-back" href="../../reference/_api/runtraj.Project.output.html#runtraj.Project.output">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.Project.output.html#runtraj.Project.output">[docs]</a>
     <span class="nd">@cached_property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">output</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Output</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -764,7 +776,7 @@
 
 
 <div class="viewcode-block" id="Project.variants">
-<a class="viewcode-back" href="../../reference/_api/runtraj.Project.variants.html#runtraj.Project.variants">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.Project.variants.html#runtraj.Project.variants">[docs]</a>
     <span class="nd">@cached_property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">variants</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Variant</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -788,7 +800,7 @@
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_taken_rows</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_taken_rows</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">releases_path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
-            <span class="n">empty</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"time"</span><span class="p">,</span> <span class="s2">"longitude"</span><span class="p">,</span> <span class="s2">"latitude"</span><span class="p">,</span> <span class="s2">"altitude"</span><span class="p">])</span>
+            <span class="n">empty</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"time"</span><span class="p">,</span> <span class="s2">"longitude"</span><span class="p">,</span> <span class="s2">"latitude"</span><span class="p">,</span> <span class="s2">"height"</span><span class="p">])</span>
             <span class="k">return</span> <span class="n">release_rows</span><span class="p">(</span><span class="n">empty</span><span class="p">)</span>
         <span class="n">rows</span> <span class="o">=</span> <span class="n">release_rows</span><span class="p">(</span><span class="n">read_release_frame</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">releases_path</span><span class="p">))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_refuse_reserved_labels</span><span class="p">(</span><span class="n">_labels</span><span class="p">(</span><span class="n">rows</span><span class="p">))</span>
@@ -799,20 +811,29 @@
         <span class="n">labels</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">stages</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Raise if a release label is named like a column of :attr:`simulations` or :meth:`status`.</span>
+<span class="sd">        Raise if a release label is named like a column of ``releases.csv``, :attr:`simulations` or :meth:`status`.</span>
 
-<span class="sd">        Those columns are the core's (:data:`runtraj.stages.COLUMN_NAMES`) and</span>
-<span class="sd">        one per stage, so a label of that name would be replaced by them, or</span>
-<span class="sd">        break the table. The stages are named only where the config is</span>
+<span class="sd">        Those columns are the file's own (:data:`runtraj.releases.table.COLUMNS`,</span>
+<span class="sd">        in any case, or under an old name such as ``lat``),</span>
+<span class="sd">        the core's (:data:`runtraj.stages.COLUMN_NAMES`) and one per stage, so</span>
+<span class="sd">        a label of that name would be written over a column of the file, or</span>
+<span class="sd">        replaced by one of the tables'. The stages are named only where the config is</span>
 <span class="sd">        loaded, which reading the releases does not need.</span>
 <span class="sd">        """</span>
-        <span class="n">reserved</span> <span class="o">=</span> <span class="n">COLUMN_NAMES</span> <span class="o">|</span> <span class="nb">set</span><span class="p">(</span><span class="n">stages</span><span class="p">)</span>
-        <span class="n">clash</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">labels</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">reserved</span><span class="p">)</span>
+        <span class="n">reserved</span> <span class="o">=</span> <span class="n">COLUMN_NAMES</span> <span class="o">|</span> <span class="nb">set</span><span class="p">(</span><span class="n">COLUMNS</span><span class="p">)</span> <span class="o">|</span> <span class="nb">set</span><span class="p">(</span><span class="n">stages</span><span class="p">)</span>
+        <span class="n">file_names</span> <span class="o">=</span> <span class="p">{</span><span class="o">*</span><span class="n">COLUMNS</span><span class="p">,</span> <span class="o">*</span><span class="n">_OLD_NAMES</span><span class="p">}</span>  <span class="c1"># reading refuses these in any case</span>
+        <span class="n">clash</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="n">label</span>
+                <span class="k">for</span> <span class="n">label</span> <span class="ow">in</span> <span class="n">labels</span>
+                <span class="k">if</span> <span class="n">label</span> <span class="ow">in</span> <span class="n">reserved</span> <span class="ow">or</span> <span class="n">label</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="n">file_names</span>
+            <span class="p">}</span>
+        <span class="p">)</span>
         <span class="k">if</span> <span class="n">clash</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"A release label may not be named </span><span class="si">{</span><span class="n">clash</span><span class="si">}</span><span class="s2">: runtraj uses "</span>
-                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">reserved</span><span class="p">)</span><span class="si">}</span><span class="s2"> for columns of project.simulations and "</span>
-                <span class="s2">"project.status(). Rename the label."</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">reserved</span><span class="p">)</span><span class="si">}</span><span class="s2"> for columns of releases.csv, "</span>
+                <span class="s2">"project.simulations and project.status(). Rename the label."</span>
             <span class="p">)</span>
 
     <span class="nd">@cached_property</span>
@@ -822,7 +843,7 @@
         <span class="k">return</span> <span class="p">{</span><span class="nb">str</span><span class="p">(</span><span class="n">rid</span><span class="p">):</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">positions</span><span class="p">)</span> <span class="k">for</span> <span class="n">rid</span><span class="p">,</span> <span class="n">positions</span> <span class="ow">in</span> <span class="n">groups</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
 
 <div class="viewcode-block" id="Project.releases">
-<a class="viewcode-back" href="../../reference/_api/runtraj.Project.releases.html#runtraj.Project.releases">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.Project.releases.html#runtraj.Project.releases">[docs]</a>
     <span class="nd">@cached_property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">releases</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -846,7 +867,7 @@
 
 
 <div class="viewcode-block" id="Project.release">
-<a class="viewcode-back" href="../../reference/_api/runtraj.Project.release.html#runtraj.Project.release">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.Project.release.html#runtraj.Project.release">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">release</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">release_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Release</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return one release by id, built from its rows.</span>
@@ -905,11 +926,15 @@
 <span class="sd">        then knows only those releases.</span>
 <span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_taken_rows</span> <span class="o">=</span> <span class="n">rows</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_forget_rows</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_forget_rows</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Drop the views built from the rows, which changed."""</span>
         <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"_rows"</span><span class="p">,</span> <span class="s2">"_positions"</span><span class="p">,</span> <span class="s2">"releases"</span><span class="p">,</span> <span class="s2">"_simulations"</span><span class="p">):</span>
             <span class="nb">vars</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
 
 <div class="viewcode-block" id="Project.add_releases">
-<a class="viewcode-back" href="../../reference/_api/runtraj.Project.add_releases.html#runtraj.Project.add_releases">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.Project.add_releases.html#runtraj.Project.add_releases">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">add_releases</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">releases</span><span class="p">:</span> <span class="n">Release</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Release</span><span class="p">]</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
@@ -917,8 +942,8 @@
 <span class="sd">        Add releases to ``releases.csv`` and return the ids of the new ones.</span>
 
 <span class="sd">        The file is created if needed, and otherwise only appended to, in its</span>
-<span class="sd">        own columns (``append_releases_csv``). Releases</span>
-<span class="sd">        it already holds are skipped. The new file replaces the old one in one</span>
+<span class="sd">        own columns (``append_releases_csv``), with a new column for a label the</span>
+<span class="sd">        file lacks. Releases it already holds are skipped, whatever their labels. The new file replaces the old one in one</span>
 <span class="sd">        step, so a program reading it, or a stop part way, never sees half a</span>
 <span class="sd">        file. A ``releases.csv`` that is a link to another file is left a link,</span>
 <span class="sd">        and the file it names gets the new releases.</span>
@@ -932,12 +957,19 @@
 <span class="sd">        ------</span>
 <span class="sd">        ValueError</span>
 <span class="sd">            If a new release has the id of a different release, since an</span>
-<span class="sd">            id names a release's result files.</span>
+<span class="sd">            id names a release's result files, or has a label named like a</span>
+<span class="sd">            column of :attr:`simulations` or :meth:`status`, including a</span>
+<span class="sd">            stage's name.</span>
 <span class="sd">        """</span>
         <span class="n">batch</span> <span class="o">=</span> <span class="n">_as_releases</span><span class="p">(</span><span class="n">releases</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_refuse_reserved_labels</span><span class="p">(</span><span class="n">k</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">batch</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">r</span><span class="o">.</span><span class="n">attrs</span><span class="p">)</span>
-        <span class="n">known</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">release</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">id</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">batch</span> <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">id</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_positions</span><span class="p">]</span>
-        <span class="n">check_distinct_ids</span><span class="p">([</span><span class="o">*</span><span class="n">known</span><span class="p">,</span> <span class="o">*</span><span class="n">batch</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_refuse_reserved_labels</span><span class="p">(</span>
+            <span class="p">(</span><span class="n">k</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">batch</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">r</span><span class="o">.</span><span class="n">attrs</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">stages</span>
+        <span class="p">)</span>
+        <span class="n">known</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_releases</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">id</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">batch</span> <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">id</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_positions</span><span class="p">)</span>
+        <span class="n">check_distinct_ids</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span>
+        <span class="c1"># A release held already is the same release whatever its labels, which</span>
+        <span class="c1"># a file read back may have typed differently.</span>
+        <span class="n">check_distinct_ids</span><span class="p">([</span><span class="o">*</span><span class="n">known</span><span class="o">.</span><span class="n">values</span><span class="p">(),</span> <span class="o">*</span><span class="n">batch</span><span class="p">],</span> <span class="n">labels</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
         <span class="n">new</span> <span class="o">=</span> <span class="nb">list</span><span class="p">({</span><span class="n">r</span><span class="o">.</span><span class="n">id</span><span class="p">:</span> <span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">batch</span> <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">id</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_positions</span><span class="p">}</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
         <span class="k">if</span> <span class="n">new</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">directory</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -951,25 +983,23 @@
             <span class="c1"># several projects stays shared (the project is always local).</span>
             <span class="k">with</span> <span class="n">atomic_path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">releases_path</span><span class="o">.</span><span class="n">resolve</span><span class="p">())</span> <span class="k">as</span> <span class="n">tmp</span><span class="p">:</span>
                 <span class="n">tmp</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
-            <span class="c1"># These were read from the file that just changed.</span>
-            <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"_rows"</span><span class="p">,</span> <span class="s2">"_positions"</span><span class="p">,</span> <span class="s2">"releases"</span><span class="p">,</span> <span class="s2">"_simulations"</span><span class="p">):</span>
-                <span class="nb">vars</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_forget_rows</span><span class="p">()</span>
         <span class="k">return</span> <span class="p">[</span><span class="n">r</span><span class="o">.</span><span class="n">id</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">new</span><span class="p">]</span></div>
 
 
 <div class="viewcode-block" id="Project.table_path">
-<a class="viewcode-back" href="../../reference/_api/runtraj.Project.table_path.html#runtraj.Project.table_path">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.Project.table_path.html#runtraj.Project.table_path">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">table_path</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Return where the project's table *name* is kept: ``tables/&lt;name&gt;.parquet``."""</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[A-Za-z0-9_-]+"</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">TABLE_NAME</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"A table name is letters, digits, '_', and '-'; got </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">."</span>
             <span class="p">)</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">directory</span> <span class="o">/</span> <span class="s2">"tables"</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.parquet"</span></div>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">directory</span> <span class="o">/</span> <span class="n">table_file</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Project.add_table">
-<a class="viewcode-back" href="../../reference/_api/runtraj.Project.add_table.html#runtraj.Project.add_table">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.Project.add_table.html#runtraj.Project.add_table">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">add_table</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">table</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Add rows to one of the project's input tables, and return its path.</span>
@@ -1062,7 +1092,7 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_simulations</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Project.simulation">
-<a class="viewcode-back" href="../../reference/_api/runtraj.Project.simulation.html#runtraj.Project.simulation">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.Project.simulation.html#runtraj.Project.simulation">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">simulation</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">release_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">variant</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">realization</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Simulation</span><span class="p">:</span>
@@ -1109,7 +1139,7 @@
 
 
 <div class="viewcode-block" id="Project.folders">
-<a class="viewcode-back" href="../../reference/_api/runtraj.Project.folders.html#runtraj.Project.folders">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.Project.folders.html#runtraj.Project.folders">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">folders</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return every settings folder in the output directory, and which variants use it.</span>
@@ -1142,7 +1172,7 @@
 
 
 <div class="viewcode-block" id="Project.plot">
-<a class="viewcode-back" href="../../reference/_api/runtraj.Project.plot.html#runtraj.Project.plot">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.Project.plot.html#runtraj.Project.plot">[docs]</a>
     <span class="nd">@cached_property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">plot</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ProjectPlotAccessor</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Plotting methods, such as ``project.plot.availability()``."""</span>
@@ -1159,14 +1189,17 @@
 
 <span class="sd">        *sel* is ``None`` (every simulation), a pandas table with</span>
 <span class="sd">        ``release`` and ``variant`` columns (returned as it is, extra</span>
-<span class="sd">        columns and all), a boolean mask over :attr:`simulations` (a missing</span>
-<span class="sd">        value in it selects nothing), or a polars or pyarrow table with those two columns. A table without a</span>
-<span class="sd">        ``realization`` column selects every realization of an ensemble.</span>
+<span class="sd">        columns and all), a boolean mask over :attr:`simulations` (a Series is</span>
+<span class="sd">        matched to it by its index, as pandas does, and a missing value or</span>
+<span class="sd">        simulation it lacks selects nothing), or a polars or pyarrow table with those two columns, and ``realization``</span>
+<span class="sd">        if it has it. A table without a ``realization`` column selects every</span>
+<span class="sd">        realization of an ensemble, and a row listed twice counts once.</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
 <span class="sd">        ValueError</span>
-<span class="sd">            If the table lacks the ``release`` or ``variant`` column.</span>
+<span class="sd">            If the table lacks the ``release`` or ``variant`` column, or</span>
+<span class="sd">            names a release the project does not have.</span>
 <span class="sd">        KeyError</span>
 <span class="sd">            If it names a variant the project does not have.</span>
 <span class="sd">        """</span>
@@ -1176,13 +1209,25 @@
             <span class="n">frame</span> <span class="o">=</span> <span class="n">sel</span>
         <span class="k">elif</span> <span class="n">_is_mask</span><span class="p">(</span><span class="n">sel</span><span class="p">):</span>
             <span class="c1"># A missing value selects nothing: the nullable and pyarrow masks have them.</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">sel</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">):</span>
+                <span class="n">sel</span> <span class="o">=</span> <span class="n">sel</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">simulations</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">fill_value</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
             <span class="n">mask</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">sel</span><span class="p">)</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
             <span class="n">frame</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">simulations</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">mask</span><span class="p">]</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="n">frame</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
-                    <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">_column</span><span class="p">(</span><span class="n">sel</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"release"</span><span class="p">,</span> <span class="s2">"variant"</span><span class="p">)}</span>
+                    <span class="p">{</span>
+                        <span class="n">name</span><span class="p">:</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">_column</span><span class="p">(</span><span class="n">sel</span><span class="p">,</span> <span class="n">name</span><span class="p">)]</span>
+                        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"release"</span><span class="p">,</span> <span class="s2">"variant"</span><span class="p">)</span>
+                    <span class="p">}</span>
                 <span class="p">)</span>
+                <span class="n">names</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">sel</span><span class="p">,</span> <span class="s2">"column_names"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">getattr</span><span class="p">(</span>
+                    <span class="n">sel</span><span class="p">,</span> <span class="s2">"columns"</span><span class="p">,</span> <span class="n">sel</span>
+                <span class="p">)</span>
+                <span class="k">if</span> <span class="s2">"realization"</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span>
+                    <span class="n">frame</span><span class="p">[</span><span class="s2">"realization"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
+                        <span class="n">_column</span><span class="p">(</span><span class="n">sel</span><span class="p">,</span> <span class="s2">"realization"</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"Int64"</span>
+                    <span class="p">)</span>
             <span class="k">except</span> <span class="p">(</span><span class="ne">KeyError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">,</span> <span class="ne">IndexError</span><span class="p">):</span>
                 <span class="n">frame</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">()</span>
         <span class="n">missing</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"release"</span><span class="p">,</span> <span class="s2">"variant"</span><span class="p">)</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">frame</span><span class="o">.</span><span class="n">columns</span><span class="p">]</span>
@@ -1197,11 +1242,17 @@
             <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"No variant </span><span class="si">{</span><span class="n">unknown</span><span class="si">}</span><span class="s2">; the variants are </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">variants</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span>
             <span class="p">)</span>
+        <span class="n">unknown</span> <span class="o">=</span> <span class="n">frame</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="o">~</span><span class="n">frame</span><span class="p">[</span><span class="s2">"release"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_positions</span><span class="p">),</span> <span class="s2">"release"</span><span class="p">]</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">unknown</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">unknown</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span><span class="si">}</span><span class="s2"> release ids are not in this project, such "</span>
+                <span class="sa">f</span><span class="s2">"as </span><span class="si">{</span><span class="n">unknown</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">()</span><span class="o">.</span><span class="n">tolist</span><span class="p">()[:</span><span class="mi">3</span><span class="p">]</span><span class="si">}</span><span class="s2">."</span>
+            <span class="p">)</span>
         <span class="k">if</span> <span class="s2">"realization"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">frame</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
             <span class="c1"># Every realization of an ensemble, and the rest of each row.</span>
             <span class="n">sims</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">simulations</span>
             <span class="n">keep</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">sims</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">frame</span><span class="o">.</span><span class="n">columns</span><span class="p">]</span>
-            <span class="n">frame</span> <span class="o">=</span> <span class="n">frame</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
+            <span class="n">frame</span> <span class="o">=</span> <span class="n">frame</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">()</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
                 <span class="n">sims</span><span class="p">[[</span><span class="s2">"release"</span><span class="p">,</span> <span class="s2">"variant"</span><span class="p">,</span> <span class="o">*</span><span class="n">keep</span><span class="p">]],</span>
                 <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="s2">"release"</span><span class="p">,</span> <span class="s2">"variant"</span><span class="p">],</span>
                 <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span>
@@ -1236,7 +1287,7 @@
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">r</span> <span class="ow">in</span> <span class="n">done</span><span class="p">[(</span><span class="n">v</span><span class="p">,</span> <span class="n">k</span><span class="p">)]</span> <span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">_rows</span><span class="p">(</span><span class="n">frame</span><span class="p">)],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
 
 <div class="viewcode-block" id="Project.status">
-<a class="viewcode-back" href="../../reference/_api/runtraj.Project.status.html#runtraj.Project.status">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.Project.status.html#runtraj.Project.status">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">status</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sel</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the selected simulations with what each has, and where it stands.</span>
@@ -1251,7 +1302,8 @@
 <span class="sd">            The simulations: rows of :attr:`simulations`, any table with</span>
 <span class="sd">            ``release`` and ``variant`` columns (pandas, polars, pyarrow),</span>
 <span class="sd">            or a boolean mask over :attr:`simulations`. All of them by</span>
-<span class="sd">            default.</span>
+<span class="sd">            default. A release id or variant the project does not have is an</span>
+<span class="sd">            error, so a typo is not read as a simulation that has not run.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -1383,7 +1435,7 @@
         <span class="k">return</span> <span class="n">started</span>
 
 <div class="viewcode-block" id="Project.incomplete">
-<a class="viewcode-back" href="../../reference/_api/runtraj.Project.incomplete.html#runtraj.Project.incomplete">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.Project.incomplete.html#runtraj.Project.incomplete">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">incomplete</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sel</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the selected simulations that are missing an expected result.</span>
@@ -1397,7 +1449,7 @@
 
 
 <div class="viewcode-block" id="Project.particles">
-<a class="viewcode-back" href="../../reference/_api/runtraj.Project.particles.html#runtraj.Project.particles">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.Project.particles.html#runtraj.Project.particles">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">particles</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">sel</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">columns</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
@@ -1450,21 +1502,42 @@
             <span class="k">if</span> <span class="n">with_time</span> <span class="ow">and</span> <span class="s2">"age"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">stored</span><span class="p">:</span>
                 <span class="n">stored</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"age"</span><span class="p">)</span>
         <span class="n">frame</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_of_type</span><span class="p">(</span><span class="s2">"particles"</span><span class="p">,</span> <span class="n">sel</span><span class="p">)</span>
-        <span class="n">parts</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">rows</span> <span class="ow">in</span> <span class="n">_groups</span><span class="p">(</span><span class="n">frame</span><span class="p">):</span>
-            <span class="n">variant</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">variants</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
-            <span class="n">present</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">present</span><span class="p">(</span><span class="s2">"particles"</span><span class="p">,</span> <span class="n">variant</span><span class="p">,</span> <span class="n">rows</span><span class="p">[</span><span class="s2">"release"</span><span class="p">],</span> <span class="n">k</span><span class="p">)</span>
-            <span class="c1"># In selection order: a set would follow each process's string hashing.</span>
-            <span class="n">releases</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="s2">"release"</span><span class="p">])</span> <span class="k">if</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">present</span><span class="p">]</span>
-            <span class="n">table</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="s2">"particles"</span><span class="p">,</span> <span class="n">variant</span><span class="p">,</span> <span class="n">releases</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">stored</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">table</span><span class="o">.</span><span class="n">num_rows</span><span class="p">:</span>
-                <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_tagged</span><span class="p">(</span><span class="n">particles_from_table</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">with_time</span><span class="p">),</span> <span class="n">name</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">parts</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">(</span><span class="n">first</span><span class="p">))</span>
-        <span class="n">particles</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">particles</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_results</span><span class="p">(</span>
+            <span class="s2">"particles"</span><span class="p">,</span> <span class="n">frame</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">t</span><span class="p">:</span> <span class="n">particles_from_table</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">with_time</span><span class="p">),</span> <span class="n">stored</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">particles</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">particles</span>
         <span class="n">rest</span> <span class="o">=</span> <span class="n">particles</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">columns</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">columns</span>
         <span class="k">return</span> <span class="n">particles</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="n">first</span> <span class="o">+</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">rest</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">first</span><span class="p">]]</span></div>
 
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_read_results</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">frame</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+        <span class="n">read</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">pa</span><span class="o">.</span><span class="n">Table</span><span class="p">],</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">],</span>
+        <span class="n">columns</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the results of type *kind* of the simulations in *frame*, one table.</span>
+
+<span class="sd">        Each variant (and realization) that has files is read in one pass with</span>
+<span class="sd">        *read*, tagged with its name, and the tables are concatenated in the</span>
+<span class="sd">        order of *frame*. Empty, with the ``release``, ``variant`` and</span>
+<span class="sd">        ``realization`` columns, when no simulation has a file.</span>
+<span class="sd">        """</span>
+        <span class="n">parts</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">rows</span> <span class="ow">in</span> <span class="n">_groups</span><span class="p">(</span><span class="n">frame</span><span class="p">):</span>
+            <span class="n">variant</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">variants</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+            <span class="n">present</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">present</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="n">variant</span><span class="p">,</span> <span class="n">rows</span><span class="p">[</span><span class="s2">"release"</span><span class="p">],</span> <span class="n">k</span><span class="p">)</span>
+            <span class="c1"># In selection order: a set would follow each process's string hashing.</span>
+            <span class="n">releases</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="s2">"release"</span><span class="p">])</span> <span class="k">if</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">present</span><span class="p">]</span>
+            <span class="n">table</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="n">variant</span><span class="p">,</span> <span class="n">releases</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">columns</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">table</span><span class="o">.</span><span class="n">num_rows</span><span class="p">:</span>
+                <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_tagged</span><span class="p">(</span><span class="n">read</span><span class="p">(</span><span class="n">table</span><span class="p">),</span> <span class="n">name</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">parts</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">([</span><span class="s2">"release"</span><span class="p">,</span> <span class="s2">"variant"</span><span class="p">,</span> <span class="s2">"realization"</span><span class="p">]))</span>
+        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_of_type</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">sel</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -1498,7 +1571,7 @@
         <span class="k">return</span> <span class="n">frame</span>
 
 <div class="viewcode-block" id="Project.concentration">
-<a class="viewcode-back" href="../../reference/_api/runtraj.Project.concentration.html#runtraj.Project.concentration">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.Project.concentration.html#runtraj.Project.concentration">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">concentration</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">sel</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">],</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataTree</span><span class="p">]:</span>
@@ -1560,7 +1633,7 @@
             <span class="p">)</span>
 
 <div class="viewcode-block" id="Project.trajectories">
-<a class="viewcode-back" href="../../reference/_api/runtraj.Project.trajectories.html#runtraj.Project.trajectories">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.Project.trajectories.html#runtraj.Project.trajectories">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">trajectories</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sel</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Load the trajectories of every selected simulation that has them, as one table.</span>
@@ -1596,25 +1669,16 @@
         <span class="n">first</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"release"</span><span class="p">,</span> <span class="s2">"variant"</span><span class="p">,</span> <span class="s2">"realization"</span><span class="p">]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_require_type</span><span class="p">(</span><span class="s2">"trajectories"</span><span class="p">,</span> <span class="s2">"trajectory"</span><span class="p">)</span>
         <span class="n">frame</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_of_type</span><span class="p">(</span><span class="s2">"trajectories"</span><span class="p">,</span> <span class="n">sel</span><span class="p">)</span>
-        <span class="n">parts</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">rows</span> <span class="ow">in</span> <span class="n">_groups</span><span class="p">(</span><span class="n">frame</span><span class="p">):</span>
-            <span class="n">variant</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">variants</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
-            <span class="n">present</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">present</span><span class="p">(</span><span class="s2">"trajectories"</span><span class="p">,</span> <span class="n">variant</span><span class="p">,</span> <span class="n">rows</span><span class="p">[</span><span class="s2">"release"</span><span class="p">],</span> <span class="n">k</span><span class="p">)</span>
-            <span class="c1"># In selection order: a set would follow each process's string hashing.</span>
-            <span class="n">releases</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="s2">"release"</span><span class="p">])</span> <span class="k">if</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">present</span><span class="p">]</span>
-            <span class="n">table</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="s2">"trajectories"</span><span class="p">,</span> <span class="n">variant</span><span class="p">,</span> <span class="n">releases</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">table</span><span class="o">.</span><span class="n">num_rows</span><span class="p">:</span>
-                <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_tagged</span><span class="p">(</span><span class="n">trajectories_from_table</span><span class="p">(</span><span class="n">table</span><span class="p">),</span> <span class="n">name</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">parts</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">(</span><span class="n">first</span><span class="p">))</span>
-        <span class="n">found</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_results</span><span class="p">(</span><span class="s2">"trajectories"</span><span class="p">,</span> <span class="n">frame</span><span class="p">,</span> <span class="n">trajectories_from_table</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">found</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">found</span>
         <span class="k">return</span> <span class="n">found</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="n">first</span> <span class="o">+</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">found</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">first</span><span class="p">]]</span></div>
 
 
     <span class="c1"># -- running ---------------------------------------------------------------</span>
 
 <div class="viewcode-block" id="Project.check">
-<a class="viewcode-back" href="../../reference/_api/runtraj.Project.check.html#runtraj.Project.check">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.Project.check.html#runtraj.Project.check">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return what would stop the project's simulations, found before any run.</span>
@@ -1632,6 +1696,8 @@
 <span class="sd">          HYSPLIT build older than the one that added them ignores</span>
 <span class="sd">          (``setting_refused``);</span>
 <span class="sd">        - the met's ``directory`` exists and holds a met file (``met_directory``);</span>
+<span class="sd">        - a FLEXPART met's files are ERA5, the one product it runs on here</span>
+<span class="sd">          (``met_source``);</span>
 <span class="sd">        - every met file each release's run needs is there, naming the</span>
 <span class="sd">          hours (``met_files``), and a run needs at most the 128 files</span>
 <span class="sd">          HYSPLIT reads (``met_count``);</span>
@@ -1640,13 +1706,13 @@
 <span class="sd">          (``met_cut``);</span>
 <span class="sd">        - each release is inside the grid of the met files its run starts</span>
 <span class="sd">          in, when the crop is off (``met_domain``), or inside the met's</span>
-<span class="sd">          crop box, ``subgrid_bounds``, when it is on (``met_crop``);</span>
+<span class="sd">          crop box, ``subgrid_bounds``, when it is set (``met_crop``);</span>
 <span class="sd">        - no two mets of one transport model record the same settings,</span>
 <span class="sd">          which a run refuses too: give each a ``label`` (``met_label``);</span>
 <span class="sd">        - the transport model writes ``terrain_height``</span>
 <span class="sd">          (:meth:`runtraj.models.TransportModel.columns`) when a multipoint</span>
-<span class="sd">          release is above sea level (``altitude_ref="msl"``) and its points</span>
-<span class="sd">          are less than 1 km apart at different altitudes, since the run</span>
+<span class="sd">          release is above sea level (``height_ref="msl"``) and its points</span>
+<span class="sd">          are less than 1 km apart at different heights, since the run</span>
 <span class="sd">          reads it to match their release heights (``terrain_height``);</span>
 <span class="sd">        - what each stage of the project finds in its own settings, the</span>
 <span class="sd">          releases and the particle columns the transport model writes,</span>
@@ -1691,7 +1757,7 @@
 
 
 <div class="viewcode-block" id="Project.fetch">
-<a class="viewcode-back" href="../../reference/_api/runtraj.Project.fetch.html#runtraj.Project.fetch">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.Project.fetch.html#runtraj.Project.fetch">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">fetch</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sel</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">skip_existing</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get the met files the unfinished simulations need, and return them.</span>
@@ -1761,7 +1827,7 @@
         <span class="k">return</span> <span class="n">frame</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="o">~</span><span class="n">has</span><span class="p">]</span>
 
 <div class="viewcode-block" id="Project.run">
-<a class="viewcode-back" href="../../reference/_api/runtraj.Project.run.html#runtraj.Project.run">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.Project.run.html#runtraj.Project.run">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="o">*</span><span class="p">,</span>
@@ -1800,7 +1866,7 @@
 
 
 <div class="viewcode-block" id="Project.submit">
-<a class="viewcode-back" href="../../reference/_api/runtraj.Project.submit.html#runtraj.Project.submit">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.Project.submit.html#runtraj.Project.submit">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">submit</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="o">*</span><span class="p">,</span>

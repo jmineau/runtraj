@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>runtraj.models.flexpart.met &#8212; runtraj 0.1.0a10</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=a2d71c7f" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../../_static/documentation_options.js?v=becdc604"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/runtraj/models/flexpart/met';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a10';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.0a10" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="runtraj">
+  <meta property="og:title" content="runtraj.models.flexpart.met">
+  <meta property="og:description" content="Run particle dispersion models at scale.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/jmineau/runtraj/main/docs/_static/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">runtraj is in alpha: names and options may change between releases.</div>
+</aside>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/logo.svg" class="logo__image only-light" alt="runtraj"/>
+    <img src="../../../../_static/logo_dark.svg" class="logo__image only-dark pst-js-only" alt="runtraj"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../getting_started/index.html">
+    Getting Started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../guides/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../reference/index.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../development/index.html">
+    Development
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jmineau/runtraj" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../getting_started/index.html">
+    Getting Started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../guides/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../reference/index.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../development/index.html">
+    Development
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/jmineau/runtraj" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">runtraj.models.flexpart.met</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for runtraj.models.flexpart.met</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""</span>
+<span class="sd">FLEXPART's met: its config, and the GRIB files' valid times, the ones a run needs, and the fields in them.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">functools</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterable</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConfigDict</span><span class="p">,</span> <span class="n">Field</span><span class="p">,</span> <span class="n">PrivateAttr</span><span class="p">,</span> <span class="n">model_validator</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">MeteorologyError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">MetConfig</span><span class="p">,</span> <span class="n">met_window</span><span class="p">,</span> <span class="n">run_window</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.spatial</span><span class="w"> </span><span class="kn">import</span> <span class="n">Bounds</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_eccodes</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Return the eccodes module, or say which extra installs it."""</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">eccodes</span>
+    <span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span>
+            <span class="s1">'FLEXPART runs read GRIB met with eccodes: pip install "runtraj[flexpart]"'</span>
+        <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">err</span>
+    <span class="k">return</span> <span class="n">eccodes</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_first_message_keys</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span> <span class="n">keys</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return *keys* of the first GRIB message in *path*, read with eccodes."""</span>
+    <span class="n">eccodes</span> <span class="o">=</span> <span class="n">_eccodes</span><span class="p">()</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">handle</span> <span class="o">=</span> <span class="n">eccodes</span><span class="o">.</span><span class="n">codes_grib_new_from_file</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">handle</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2"> holds no GRIB message."</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">[</span><span class="n">eccodes</span><span class="o">.</span><span class="n">codes_get</span><span class="p">(</span><span class="n">handle</span><span class="p">,</span> <span class="n">key</span><span class="p">)</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">]</span>
+        <span class="k">finally</span><span class="p">:</span>
+            <span class="n">eccodes</span><span class="o">.</span><span class="n">codes_release</span><span class="p">(</span><span class="n">handle</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="holds_grib">
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.flexpart.met.holds_grib.html#runtraj.models.flexpart.holds_grib">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">holds_grib</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return whether *path* holds a GRIB message.</span>
+
+<span class="sd">    A met directory often holds other files: cfgrib writes an index</span>
+<span class="sd">    (``.idx``) beside each GRIB file it opens, and ``pattern`` is ``*``</span>
+<span class="sd">    unless set.</span>
+<span class="sd">    """</span>
+    <span class="n">eccodes</span> <span class="o">=</span> <span class="n">_eccodes</span><span class="p">()</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">_first_message_keys</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="p">())</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">eccodes</span><span class="o">.</span><span class="n">CodesInternalError</span><span class="p">):</span>
+        <span class="c1"># No message at all, or bytes eccodes cannot read as one.</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">return</span> <span class="kc">True</span></div>
+
+
+
+<div class="viewcode-block" id="grib_valid_time">
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.flexpart.met.grib_valid_time.html#runtraj.models.flexpart.grib_valid_time">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">grib_valid_time</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return the valid time of the first GRIB message in *path*."""</span>
+    <span class="n">date</span><span class="p">,</span> <span class="n">time</span> <span class="o">=</span> <span class="n">_first_message_keys</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="p">(</span><span class="s2">"validityDate"</span><span class="p">,</span> <span class="s2">"validityTime"</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">strptime</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">date</span><span class="si">:</span><span class="s2">08d</span><span class="si">}{</span><span class="n">time</span><span class="si">:</span><span class="s2">04d</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"%Y%m</span><span class="si">%d</span><span class="s2">%H%M"</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">grib_source</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return the weather model a GRIB file comes from, ``era5`` or ``gfs``, read from its first message.</span>
+
+<span class="sd">    ERA5 is ECMWF's (``centre`` ``ecmf``) with MARS class ``ea``, as</span>
+<span class="sd">    flex_extract writes it; GFS is NCEP's (``centre`` ``kwbc``).</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If the file is from another centre, or is ECMWF data other than</span>
+<span class="sd">        ERA5, such as the operational analysis (class ``od``).</span>
+<span class="sd">    """</span>
+    <span class="n">eccodes</span> <span class="o">=</span> <span class="n">_eccodes</span><span class="p">()</span>
+    <span class="p">(</span><span class="n">centre</span><span class="p">,)</span> <span class="o">=</span> <span class="n">_first_message_keys</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="p">(</span><span class="s2">"centre"</span><span class="p">,))</span>
+    <span class="k">if</span> <span class="n">centre</span> <span class="o">==</span> <span class="s2">"kwbc"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"gfs"</span>
+    <span class="k">if</span> <span class="n">centre</span> <span class="o">==</span> <span class="s2">"ecmf"</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="p">(</span><span class="n">mars_class</span><span class="p">,)</span> <span class="o">=</span> <span class="n">_first_message_keys</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="p">(</span><span class="s2">"marsClass"</span><span class="p">,))</span>
+        <span class="k">except</span> <span class="n">eccodes</span><span class="o">.</span><span class="n">KeyValueNotFoundError</span><span class="p">:</span>
+            <span class="n">mars_class</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">mars_class</span> <span class="o">==</span> <span class="s2">"ea"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"era5"</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> is ECMWF data of MARS class </span><span class="si">{</span><span class="n">mars_class</span><span class="si">!r}</span><span class="s2">; "</span>
+            <span class="s2">"FLEXPART runs here on ERA5 only (class 'ea'), as flex_extract writes it."</span>
+        <span class="p">)</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> is from GRIB centre </span><span class="si">{</span><span class="n">centre</span><span class="si">!r}</span><span class="s2">; FLEXPART runs here "</span>
+        <span class="s2">"on ERA5 only (centre 'ecmf', class 'ea'), as flex_extract writes it."</span>
+    <span class="p">)</span>
+
+
+<div class="viewcode-block" id="grib_grid">
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.flexpart.met.grib_grid.html#runtraj.models.flexpart.grib_grid">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">grib_grid</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return the grid of the first GRIB message in *path*, such as ``0.5x0.5 deg, 720x361, from lat 90 lon 0``."""</span>
+    <span class="n">di</span><span class="p">,</span> <span class="n">dj</span><span class="p">,</span> <span class="n">ni</span><span class="p">,</span> <span class="n">nj</span><span class="p">,</span> <span class="n">lat0</span><span class="p">,</span> <span class="n">lon0</span> <span class="o">=</span> <span class="n">_first_message_keys</span><span class="p">(</span>
+        <span class="n">path</span><span class="p">,</span>
+        <span class="p">(</span>
+            <span class="s2">"iDirectionIncrementInDegrees"</span><span class="p">,</span>
+            <span class="s2">"jDirectionIncrementInDegrees"</span><span class="p">,</span>
+            <span class="s2">"Ni"</span><span class="p">,</span>
+            <span class="s2">"Nj"</span><span class="p">,</span>
+            <span class="s2">"latitudeOfFirstGridPointInDegrees"</span><span class="p">,</span>
+            <span class="s2">"longitudeOfFirstGridPointInDegrees"</span><span class="p">,</span>
+        <span class="p">),</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">di</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">x</span><span class="si">{</span><span class="n">dj</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> deg, </span><span class="si">{</span><span class="n">ni</span><span class="si">}</span><span class="s2">x</span><span class="si">{</span><span class="n">nj</span><span class="si">}</span><span class="s2">, from lat </span><span class="si">{</span><span class="n">lat0</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> lon </span><span class="si">{</span><span class="n">lon0</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">"</span></div>
+
+
+
+<div class="viewcode-block" id="grib_bounds">
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.flexpart.met.grib_bounds.html#runtraj.models.flexpart.grib_bounds">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">grib_bounds</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Bounds</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return the box the grid of the first GRIB message in *path* covers.</span>
+
+<span class="sd">    A grid that goes round the earth holds every longitude: FLEXPART wraps</span>
+<span class="sd">    it, so the gap between its last and first columns is inside too.</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.spatial</span><span class="w"> </span><span class="kn">import</span> <span class="n">Bounds</span>
+
+    <span class="n">lat0</span><span class="p">,</span> <span class="n">lat1</span><span class="p">,</span> <span class="n">lon0</span><span class="p">,</span> <span class="n">lon1</span><span class="p">,</span> <span class="n">di</span><span class="p">,</span> <span class="n">ni</span> <span class="o">=</span> <span class="n">_first_message_keys</span><span class="p">(</span>
+        <span class="n">path</span><span class="p">,</span>
+        <span class="p">(</span>
+            <span class="s2">"latitudeOfFirstGridPointInDegrees"</span><span class="p">,</span>
+            <span class="s2">"latitudeOfLastGridPointInDegrees"</span><span class="p">,</span>
+            <span class="s2">"longitudeOfFirstGridPointInDegrees"</span><span class="p">,</span>
+            <span class="s2">"longitudeOfLastGridPointInDegrees"</span><span class="p">,</span>
+            <span class="s2">"iDirectionIncrementInDegrees"</span><span class="p">,</span>
+            <span class="s2">"Ni"</span><span class="p">,</span>
+        <span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">width</span> <span class="o">=</span> <span class="mf">360.0</span> <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">di</span> <span class="o">*</span> <span class="n">ni</span> <span class="o">-</span> <span class="mf">360.0</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-6</span> <span class="k">else</span> <span class="p">(</span><span class="n">lon1</span> <span class="o">-</span> <span class="n">lon0</span><span class="p">)</span> <span class="o">%</span> <span class="mf">360.0</span>
+    <span class="k">return</span> <span class="n">Bounds</span><span class="p">(</span>
+        <span class="n">xmin</span><span class="o">=</span><span class="n">lon0</span><span class="p">,</span>
+        <span class="n">xmax</span><span class="o">=</span><span class="n">lon0</span> <span class="o">+</span> <span class="n">width</span><span class="p">,</span>
+        <span class="n">ymin</span><span class="o">=</span><span class="nb">min</span><span class="p">(</span><span class="n">lat0</span><span class="p">,</span> <span class="n">lat1</span><span class="p">),</span>
+        <span class="n">ymax</span><span class="o">=</span><span class="nb">max</span><span class="p">(</span><span class="n">lat0</span><span class="p">,</span> <span class="n">lat1</span><span class="p">),</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="nxshift">
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.flexpart.met.nxshift.html#runtraj.models.flexpart.nxshift">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">nxshift</span><span class="p">(</span><span class="n">source</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return FLEXPART's ``NXSHIFT`` for the files of *source*, from the first one at *path*.</span>
+
+<span class="sd">    FLEXPART stops unless it is 0 on a grid that does not go round the</span>
+<span class="sd">    earth. On a global grid it is 359 for ECMWF data, FLEXPART's own</span>
+<span class="sd">    default, and 0 for GFS, which starts at 0° E.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">source</span> <span class="o">!=</span> <span class="s2">"era5"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">0</span>
+    <span class="n">di</span><span class="p">,</span> <span class="n">ni</span> <span class="o">=</span> <span class="n">_first_message_keys</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="p">(</span><span class="s2">"iDirectionIncrementInDegrees"</span><span class="p">,</span> <span class="s2">"Ni"</span><span class="p">))</span>
+    <span class="k">return</span> <span class="mi">359</span> <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">di</span> <span class="o">*</span> <span class="n">ni</span> <span class="o">-</span> <span class="mf">360.0</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-6</span> <span class="k">else</span> <span class="mi">0</span></div>
+
+
+
+<span class="nd">@functools</span><span class="o">.</span><span class="n">lru_cache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="mi">16</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_catalog</span><span class="p">(</span><span class="n">files</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">,</span> <span class="n">Path</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Return the files by valid time; *files* are (path, size, mtime) so a changed file is read again."""</span>
+    <span class="n">by_time</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">,</span> <span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">files</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">holds_grib</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+            <span class="k">continue</span>
+        <span class="n">valid</span> <span class="o">=</span> <span class="n">grib_valid_time</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">valid</span> <span class="ow">in</span> <span class="n">by_time</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">MeteorologyError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">by_time</span><span class="p">[</span><span class="n">valid</span><span class="p">]</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> and </span><span class="si">{</span><span class="n">Path</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> are both for </span><span class="si">{</span><span class="n">valid</span><span class="si">}</span><span class="s2">."</span>
+            <span class="p">)</span>
+        <span class="n">by_time</span><span class="p">[</span><span class="n">valid</span><span class="p">]</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">by_time</span><span class="o">.</span><span class="n">items</span><span class="p">()))</span>
+
+
+<div class="viewcode-block" id="catalog">
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.flexpart.met.catalog.html#runtraj.models.flexpart.catalog">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">catalog</span><span class="p">(</span><span class="n">directory</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span> <span class="n">pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"*"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">,</span> <span class="n">Path</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return the GRIB files in *directory* that match *pattern*, by valid time.</span>
+
+<span class="sd">    A file that holds no GRIB message, such as an index cfgrib wrote, is</span>
+<span class="sd">    left out. Each file is read once per process, and again only if it</span>
+<span class="sd">    changes.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    MeteorologyError</span>
+<span class="sd">        If two files have the same valid time.</span>
+<span class="sd">    """</span>
+    <span class="n">paths</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">Path</span><span class="p">(</span><span class="n">directory</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="n">pattern</span><span class="p">)</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">is_file</span><span class="p">())</span>
+    <span class="n">key</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">((</span><span class="nb">str</span><span class="p">(</span><span class="n">p</span><span class="p">),</span> <span class="n">p</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_size</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_mtime_ns</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">paths</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_catalog</span><span class="p">(</span><span class="n">key</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="files_for">
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.flexpart.met.files_for.html#runtraj.models.flexpart.files_for">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">files_for</span><span class="p">(</span>
+    <span class="n">available</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">,</span> <span class="n">Path</span><span class="p">],</span> <span class="n">r_time</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">n_hours</span><span class="p">:</span> <span class="nb">int</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">,</span> <span class="n">Path</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return the files a run of *n_hours* from *r_time* reads, by valid time.</span>
+
+<span class="sd">    FLEXPART interpolates in time between two files, the second of them</span>
+<span class="sd">    beyond the time it is at (``getfields_mod.f90``), so a run needs every</span>
+<span class="sd">    file from the last at or before its start to the first at or after its</span>
+<span class="sd">    end, and one more when it ends exactly on a file: the one before it for</span>
+<span class="sd">    a backward run, the one after it for a forward run. Without that file</span>
+<span class="sd">    FLEXPART interpolates between two fields of the same time and writes</span>
+<span class="sd">    NaN for every met value of the last output. The window is</span>
+<span class="sd">    :func:`runtraj.models.met_window`'s, with the</span>
+<span class="sd">    :attr:`~runtraj.models.MetConfig.needs_next_step` that FLEXPART's met sets.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    MeteorologyError</span>
+<span class="sd">        If no file is at or before the start or at or after the end, the run</span>
+<span class="sd">        ends on the first or last file, so the one it needs beyond it is not</span>
+<span class="sd">        there, or two files in between are further apart than the closest</span>
+<span class="sd">        two files in the directory (a missing file).</span>
+<span class="sd">    """</span>
+    <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="n">run_window</span><span class="p">(</span><span class="n">r_time</span><span class="p">,</span> <span class="n">n_hours</span><span class="p">)</span>
+    <span class="n">first</span><span class="p">,</span> <span class="n">last</span> <span class="o">=</span> <span class="n">met_window</span><span class="p">(</span><span class="n">r_time</span><span class="p">,</span> <span class="n">n_hours</span><span class="p">,</span> <span class="n">FlexpartMetConfig</span><span class="o">.</span><span class="n">needs_next_step</span><span class="p">)</span>
+    <span class="n">times</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">available</span><span class="p">)</span>
+    <span class="n">before</span> <span class="o">=</span> <span class="p">[</span><span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">times</span> <span class="k">if</span> <span class="n">t</span> <span class="o">&lt;=</span> <span class="n">first</span><span class="p">]</span>
+    <span class="n">after</span> <span class="o">=</span> <span class="p">[</span><span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">times</span> <span class="k">if</span> <span class="n">t</span> <span class="o">&gt;=</span> <span class="n">last</span><span class="p">]</span>
+    <span class="n">step</span> <span class="o">=</span> <span class="nb">min</span><span class="p">((</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">times</span><span class="p">,</span> <span class="n">times</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">)),</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">times</span> <span class="ow">and</span> <span class="n">times</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">start</span> <span class="ow">and</span> <span class="n">end</span> <span class="o">&lt;=</span> <span class="n">times</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="ow">and</span> <span class="ow">not</span> <span class="p">(</span><span class="n">before</span> <span class="ow">and</span> <span class="n">after</span><span class="p">):</span>
+        <span class="c1"># Only the step past the run's end is missing.</span>
+        <span class="n">ends</span><span class="p">,</span> <span class="n">way</span> <span class="o">=</span> <span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="s2">"before"</span><span class="p">)</span> <span class="k">if</span> <span class="n">n_hours</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="p">(</span><span class="n">end</span><span class="p">,</span> <span class="s2">"after"</span><span class="p">)</span>
+        <span class="n">spacing</span> <span class="o">=</span> <span class="s2">""</span> <span class="k">if</span> <span class="n">step</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">" (the files are </span><span class="si">{</span><span class="n">step</span><span class="si">}</span><span class="s2"> apart)"</span>
+        <span class="k">raise</span> <span class="n">MeteorologyError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"The run from </span><span class="si">{</span><span class="n">start</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">end</span><span class="si">}</span><span class="s2"> ends at </span><span class="si">{</span><span class="n">ends</span><span class="si">}</span><span class="s2">, the time of the "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'first'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">n_hours</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'last'</span><span class="si">}</span><span class="s2"> GRIB file. FLEXPART "</span>
+            <span class="s2">"interpolates to the time a run ends at between the file at that "</span>
+            <span class="sa">f</span><span class="s2">"time and the one </span><span class="si">{</span><span class="n">way</span><span class="si">}</span><span class="s2"> it, and there is no file </span><span class="si">{</span><span class="n">way</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">ends</span><span class="si">}</span><span class="s2">"</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">spacing</span><span class="si">}</span><span class="s2">: the met values of the last output would be NaN. Add "</span>
+            <span class="s2">"that file, or end the run inside the files."</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">before</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">after</span><span class="p">:</span>
+        <span class="n">span</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">times</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">times</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">times</span> <span class="k">else</span> <span class="s2">"no files"</span>
+        <span class="k">raise</span> <span class="n">MeteorologyError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"The GRIB files (</span><span class="si">{</span><span class="n">span</span><span class="si">}</span><span class="s2">) do not cover the run from </span><span class="si">{</span><span class="n">start</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">end</span><span class="si">}</span><span class="s2">."</span>
+        <span class="p">)</span>
+    <span class="n">chosen</span> <span class="o">=</span> <span class="p">[</span><span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">times</span> <span class="k">if</span> <span class="n">before</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">t</span> <span class="o">&lt;=</span> <span class="n">after</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+    <span class="n">gaps</span> <span class="o">=</span> <span class="p">[</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">chosen</span><span class="p">,</span> <span class="n">chosen</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">)]</span>
+    <span class="k">if</span> <span class="n">step</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">gaps</span> <span class="ow">and</span> <span class="nb">max</span><span class="p">(</span><span class="n">gaps</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">step</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">MeteorologyError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"The GRIB files for the run from </span><span class="si">{</span><span class="n">start</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">end</span><span class="si">}</span><span class="s2"> have a gap of "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">max</span><span class="p">(</span><span class="n">gaps</span><span class="p">)</span><span class="si">}</span><span class="s2">, where the closest are </span><span class="si">{</span><span class="n">step</span><span class="si">}</span><span class="s2"> apart: a file is missing."</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">t</span><span class="p">:</span> <span class="n">available</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">chosen</span><span class="p">}</span></div>
+
+
+
+<div class="viewcode-block" id="open_era5">
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.flexpart.met.open_era5.html#runtraj.models.flexpart.open_era5">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">open_era5</span><span class="p">(</span><span class="n">files</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return flex_extract's ERA5 *files* as one Dataset in :func:`arlmet.open_dataset`'s layout.</span>
+
+<span class="sd">    Each file is opened with cfgrib and the lot converted by</span>
+<span class="sd">    :func:`arlmet.converters.from_flex_extract`, which puts the fields that</span>
+<span class="sd">    flex_extract writes on two longitude conventions on one, reads its</span>
+<span class="sd">    fluxes as the rates they are, and finds the friction velocity from the</span>
+<span class="sd">    surface stress as FLEXPART does. The files hold no boundary layer</span>
+<span class="sd">    height, so the Dataset has no ``PBLH``.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    The whole grid is kept: flex_extract's files are already cropped to the</span>
+<span class="sd">    domain they were retrieved for, and the converter reads every field into</span>
+<span class="sd">    memory.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ImportError</span>
+<span class="sd">        If cfgrib is not installed (the ``flexpart`` extra).</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If there are no files, or the converter refuses them (no model</span>
+<span class="sd">        levels, no surface pressure, grids that differ).</span>
+<span class="sd">    """</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">cfgrib</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">arlmet.converters</span><span class="w"> </span><span class="kn">import</span> <span class="n">from_flex_extract</span>
+    <span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span>
+            <span class="s2">"Opening GRIB met for the particles needs cfgrib: "</span>
+            <span class="s1">'pip install "runtraj[flexpart]"'</span>
+        <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">err</span>
+    <span class="n">datasets</span> <span class="o">=</span> <span class="p">[</span><span class="n">ds</span> <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">files</span> <span class="k">for</span> <span class="n">ds</span> <span class="ow">in</span> <span class="n">cfgrib</span><span class="o">.</span><span class="n">open_datasets</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">))]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">datasets</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"No GRIB files to open."</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">from_flex_extract</span><span class="p">(</span><span class="n">datasets</span><span class="p">)</span></div>
+
+
+
+<span class="c1">#: Why a ``flexpart`` block refuses GFS. FLEXPART 11 works out GFS's surface</span>
+<span class="c1">#: heat flux and stress from the 2 m and 10 m values against its lowest</span>
+<span class="c1">#: level, which GFS diagnoses from that same layer, so they come out near</span>
+<span class="c1">#: zero: at a mountain site at midday, 0 W m-2 and 0.0001 N m-2 against</span>
+<span class="c1">#: ERA5's -228 W m-2 and 0.40 N m-2. With no turbulence the particles</span>
+<span class="c1">#: stayed at a median 8 m in a 1000 m mixed layer.</span>
+<span class="n">GFS_REFUSED</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"On current GFS pgrb2 files FLEXPART 11 derives the surface heat flux and "</span>
+    <span class="s2">"stress near zero (the files hold no surface fluxes, so it derives them from "</span>
+    <span class="s2">"the 2 m and 10 m values), so particles released near the ground stay near "</span>
+    <span class="s2">"it. Use ERA5, as flex_extract writes it."</span>
+<span class="p">)</span>
+
+
+<div class="viewcode-block" id="FlexpartMetConfig">
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.flexpart.FlexpartMetConfig.html#runtraj.models.flexpart.FlexpartMetConfig">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">FlexpartMetConfig</span><span class="p">(</span><span class="n">MetConfig</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    The meteorology FLEXPART reads: a directory of GRIB files.</span>
+
+<span class="sd">    FLEXPART reads each file as ``AVAILABLE`` lists it, by valid time; runtraj</span>
+<span class="sd">    reads the valid time from each file's first message, so the names do</span>
+<span class="sd">    not matter. Which weather model the files come from is read from the</span>
+<span class="sd">    first file too (:meth:`source`): ERA5 as flex_extract writes it (``EA*``</span>
+<span class="sd">    files on model levels) runs, and GFS is refused, because on current GFS</span>
+<span class="sd">    ``pgrb2`` files FLEXPART 11 derives the surface heat flux and stress near</span>
+<span class="sd">    zero, so particles released near the ground stay near it</span>
+<span class="sd">    (:doc:`/guides/flexpart`).</span>
+
+<span class="sd">    A string in ``config.yaml`` is the ``directory``: ``era5: /path/to/era5``.</span>
+<span class="sd">    """</span>
+
+    <span class="n">model_config</span> <span class="o">=</span> <span class="n">ConfigDict</span><span class="p">(</span><span class="n">extra</span><span class="o">=</span><span class="s2">"forbid"</span><span class="p">,</span> <span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="c1">#: A run that ends exactly on a file also needs the next one. FLEXPART</span>
+    <span class="c1">#: interpolates each met value between the two fields around the time it</span>
+    <span class="c1">#: is at, the second of them beyond that time; with no file beyond the</span>
+    <span class="c1">#: time a run ends at, both are that time's and the value is NaN.</span>
+    <span class="n">needs_next_step</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+
+    <span class="n">directory</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="o">...</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"Directory of the GRIB files. A relative path starts from the "</span>
+            <span class="s2">"project directory."</span>
+        <span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="s2">"*"</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"Glob that picks the GRIB files in ``directory``. A file that "</span>
+            <span class="s2">"holds no GRIB message, such as an index cfgrib wrote, is left out."</span>
+        <span class="p">),</span>
+    <span class="p">)</span>
+
+    <span class="n">_source</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">PrivateAttr</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+
+    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"before"</span><span class="p">)</span>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_folder</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Take a bare string or path as the directory."""</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">):</span>
+            <span class="k">return</span> <span class="p">{</span><span class="s2">"directory"</span><span class="p">:</span> <span class="n">data</span><span class="p">}</span>
+        <span class="k">return</span> <span class="n">data</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_first_file</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the first GRIB file that matches ``pattern`` in ``directory``.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        FileNotFoundError</span>
+<span class="sd">            If ``directory`` holds no GRIB file that matches ``pattern``.</span>
+<span class="sd">        """</span>
+        <span class="n">files</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
+            <span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">directory</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pattern</span><span class="p">)</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span>
+        <span class="p">)</span>
+        <span class="n">first</span> <span class="o">=</span> <span class="nb">next</span><span class="p">((</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">files</span> <span class="k">if</span> <span class="n">holds_grib</span><span class="p">(</span><span class="n">p</span><span class="p">)),</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">first</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"No GRIB files match </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">pattern</span><span class="si">!r}</span><span class="s2"> in </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">directory</span><span class="si">}</span><span class="s2">."</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="n">first</span>
+
+<div class="viewcode-block" id="FlexpartMetConfig.source">
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.flexpart.FlexpartMetConfig.source.html#runtraj.models.flexpart.FlexpartMetConfig.source">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">source</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the weather model the files come from, ``era5``, read from the first file once, and kept.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        FileNotFoundError</span>
+<span class="sd">            If ``directory`` holds no GRIB file that matches ``pattern``.</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If the files are GFS (FLEXPART 11 derives its surface fluxes</span>
+<span class="sd">            near zero), or are not ERA5.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_source</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">source</span> <span class="o">=</span> <span class="n">grib_source</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_first_file</span><span class="p">())</span>
+            <span class="k">if</span> <span class="n">source</span> <span class="o">==</span> <span class="s2">"gfs"</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">directory</span><span class="si">}</span><span class="s2"> holds GFS. </span><span class="si">{</span><span class="n">GFS_REFUSED</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_source</span> <span class="o">=</span> <span class="n">source</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_source</span></div>
+
+
+<div class="viewcode-block" id="FlexpartMetConfig.settings">
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.flexpart.FlexpartMetConfig.settings.html#runtraj.models.flexpart.FlexpartMetConfig.settings">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">settings</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return what a run records of this met: its source and its grid.</span>
+
+<span class="sd">        Both are read from the first GRIB file: the source by :meth:`source`,</span>
+<span class="sd">        and the grid, such as ``0.5x0.5 deg, 720x361, from lat 90 lon 0``</span>
+<span class="sd">        (spacing, size and first grid point), so ERA5 on two grids, or two</span>
+<span class="sd">        crops of one grid, runs in different settings folders. Where the files are kept is not</span>
+<span class="sd">        recorded.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        FileNotFoundError</span>
+<span class="sd">            If ``directory`` holds no GRIB file that matches ``pattern``.</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If the files are not ERA5 (:meth:`source`).</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"source"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">source</span><span class="p">(),</span> <span class="s2">"grid"</span><span class="p">:</span> <span class="n">grib_grid</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_first_file</span><span class="p">())}</span></div>
+
+
+<div class="viewcode-block" id="FlexpartMetConfig.check">
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.flexpart.FlexpartMetConfig.check.html#runtraj.models.flexpart.FlexpartMetConfig.check">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">releases</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">n_hours</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return what would stop FLEXPART from running on this met, found before any run.</span>
+
+<span class="sd">        The reads a run makes before it starts, and nothing is run:</span>
+<span class="sd">        ``directory`` holds a GRIB file that matches ``pattern``, the files</span>
+<span class="sd">        are ERA5 (:meth:`settings`), and they hold every time each release's</span>
+<span class="sd">        run needs (:func:`~runtraj.models.flexpart.met.files_for`), which</span>
+<span class="sd">        reads the valid time of each file's first message, and each release</span>
+<span class="sd">        point lies on the grid of the first file</span>
+<span class="sd">        (:func:`~runtraj.models.flexpart.met.grib_bounds`).</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        releases : pandas.DataFrame</span>
+<span class="sd">            One row per release point, with ``release`` (the id) and</span>
+<span class="sd">            ``time``, ``longitude`` and ``latitude`` columns.</span>
+<span class="sd">        n_hours : int</span>
+<span class="sd">            The length of the runs, negative for backward.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        pandas.DataFrame</span>
+<span class="sd">            ``check`` (``met_directory`` for a folder with no GRIB file,</span>
+<span class="sd">            ``met_source`` for files FLEXPART does not run on here, such as</span>
+<span class="sd">            GFS, ``met_files`` for a release whose run the files do not</span>
+<span class="sd">            cover, ``met_domain`` for a release with a point outside the</span>
+<span class="sd">            grid of the first file), ``release`` (``NA`` when the finding is about the met),</span>
+<span class="sd">            and ``message`` columns. Empty when nothing would stop a run.</span>
+<span class="sd">        """</span>
+        <span class="n">found</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">settings</span><span class="p">()</span>
+            <span class="n">available</span> <span class="o">=</span> <span class="n">catalog</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">directory</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pattern</span><span class="p">)</span>
+        <span class="k">except</span> <span class="n">MeteorologyError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>  <span class="c1"># two files for one time</span>
+            <span class="n">found</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s2">"met_files"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">)))</span>
+        <span class="k">except</span> <span class="ne">FileNotFoundError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="n">found</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s2">"met_directory"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">)))</span>
+        <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="n">found</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s2">"met_source"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">)))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">first</span> <span class="o">=</span> <span class="n">releases</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="s2">"release"</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">rid</span><span class="p">,</span> <span class="n">time</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">first</span><span class="p">[</span><span class="s2">"release"</span><span class="p">],</span> <span class="n">first</span><span class="p">[</span><span class="s2">"time"</span><span class="p">],</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="n">files_for</span><span class="p">(</span><span class="n">available</span><span class="p">,</span> <span class="n">time</span><span class="p">,</span> <span class="n">n_hours</span><span class="p">)</span>
+                <span class="k">except</span> <span class="n">MeteorologyError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+                    <span class="n">found</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s2">"met_files"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">rid</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">)))</span>
+            <span class="n">box</span> <span class="o">=</span> <span class="n">grib_bounds</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_first_file</span><span class="p">())</span>
+            <span class="n">outside</span> <span class="o">=</span> <span class="n">releases</span><span class="p">[</span>
+                <span class="o">~</span><span class="n">box</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="n">releases</span><span class="p">[</span><span class="s2">"longitude"</span><span class="p">],</span> <span class="n">releases</span><span class="p">[</span><span class="s2">"latitude"</span><span class="p">])</span>
+            <span class="p">]</span>
+            <span class="n">found</span> <span class="o">+=</span> <span class="p">[</span>
+                <span class="p">(</span>
+                    <span class="s2">"met_domain"</span><span class="p">,</span>
+                    <span class="nb">str</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">release</span><span class="p">),</span>
+                    <span class="sa">f</span><span class="s2">"longitude </span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">longitude</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> and latitude </span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">latitude</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> are "</span>
+                    <span class="sa">f</span><span class="s2">"outside the met's domain, longitude </span><span class="si">{</span><span class="n">box</span><span class="o">.</span><span class="n">xmin</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> to "</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">box</span><span class="o">.</span><span class="n">xmax</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> and latitude </span><span class="si">{</span><span class="n">box</span><span class="o">.</span><span class="n">ymin</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">box</span><span class="o">.</span><span class="n">ymax</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">: "</span>
+                    <span class="s2">"FLEXPART cannot start particles there."</span><span class="p">,</span>
+                <span class="p">)</span>
+                <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">outside</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="s2">"release"</span><span class="p">)</span><span class="o">.</span><span class="n">itertuples</span><span class="p">()</span>
+            <span class="p">]</span>
+        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">found</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"check"</span><span class="p">,</span> <span class="s2">"release"</span><span class="p">,</span> <span class="s2">"message"</span><span class="p">])</span></div>
+
+
+<div class="viewcode-block" id="FlexpartMetConfig.open">
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.flexpart.FlexpartMetConfig.open.html#runtraj.models.flexpart.FlexpartMetConfig.open">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">open</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">files</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span>
+        <span class="n">bounds</span><span class="p">:</span> <span class="n">Bounds</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the GRIB *files* a run read as one Dataset in :func:`arlmet.open_dataset`'s layout.</span>
+
+<span class="sd">        The met is read at the particles this way (:mod:`runtraj.sampling`).</span>
+<span class="sd">        The files are ERA5, since this config refuses any other. ERA5 files,</span>
+<span class="sd">        as flex_extract writes them, are converted with</span>
+<span class="sd">        :func:`arlmet.converters.from_flex_extract`</span>
+<span class="sd">        (:func:`~runtraj.models.flexpart.met.open_era5`); they are already</span>
+<span class="sd">        cropped to their domain, so *bounds* is not used, and they hold no</span>
+<span class="sd">        boundary layer height.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">open_era5</span><span class="p">(</span><span class="n">files</span><span class="p">)</span></div>
+</div>
+
+
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"FlexpartMetConfig"</span><span class="p">,</span>
+    <span class="s2">"catalog"</span><span class="p">,</span>
+    <span class="s2">"files_for"</span><span class="p">,</span>
+    <span class="s2">"grib_bounds"</span><span class="p">,</span>
+    <span class="s2">"grib_grid"</span><span class="p">,</span>
+    <span class="s2">"grib_valid_time"</span><span class="p">,</span>
+    <span class="s2">"holds_grib"</span><span class="p">,</span>
+    <span class="s2">"nxshift"</span><span class="p">,</span>
+    <span class="s2">"open_era5"</span><span class="p">,</span>
+<span class="p">]</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, James Mineau.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

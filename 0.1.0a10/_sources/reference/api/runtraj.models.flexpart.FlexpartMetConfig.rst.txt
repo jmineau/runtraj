@@ -1,0 +1,48 @@
+﻿runtraj.models.flexpart.FlexpartMetConfig
+=========================================
+
+.. currentmodule:: runtraj.models.flexpart
+
+
+
+
+
+
+.. class-signature:: runtraj.models.flexpart.FlexpartMetConfig
+
+.. class-parameters:: runtraj.models.flexpart.FlexpartMetConfig
+
+
+Attributes
+----------
+
+.. autosummary::
+   :toctree:
+   :nosignatures:
+
+   ~FlexpartMetConfig.needs_next_step
+
+
+
+Methods
+-------
+
+.. autosummary::
+   :toctree:
+
+   ~FlexpartMetConfig.check
+   ~FlexpartMetConfig.model_post_init
+   ~FlexpartMetConfig.open
+   ~FlexpartMetConfig.settings
+   ~FlexpartMetConfig.source
+
+
+
+
+Inherited
+---------
+
+
+From :class:`~.MetConfig`: :py:obj:`~.MetConfig.downloads`, :py:obj:`~.MetConfig.fetch`
+
+

@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>runtraj.models.base &#8212; runtraj 0.1.0a9</title>
+    <title>runtraj.models.base &#8212; runtraj 0.1.0a10</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=6a26d4b7"></script>
+    <script src="../../../_static/documentation_options.js?v=becdc604"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a10';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9" />
+  <meta name="docsearch:version" content="0.1.0a10" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -473,6 +473,7 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span><span class="p">,</span> <span class="n">ConfigDict</span><span class="p">,</span> <span class="n">Field</span><span class="p">,</span> <span class="n">field_validator</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj._time</span><span class="w"> </span><span class="kn">import</span> <span class="n">naive_utc</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.particles</span><span class="w"> </span><span class="kn">import</span> <span class="n">PARTICLE_SCHEMA</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
@@ -481,15 +482,15 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_time</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Return *value* as a Timestamp, raising for a missing time."""</span>
+<span class="w">    </span><span class="sd">"""Return *value* as a naive UTC Timestamp, raising for a missing time."""</span>
     <span class="n">time</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">):</span>  <span class="c1"># NaT</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Not a time: </span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">time</span>
+    <span class="k">return</span> <span class="n">naive_utc</span><span class="p">(</span><span class="n">time</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="run_window">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.models.run_window.html#runtraj.models.run_window">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.models.run_window.html#runtraj.models.run_window">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">run_window</span><span class="p">(</span><span class="n">r_time</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">n_hours</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return the time a run covers, ``(start, end)`` in time order.</span>
@@ -503,8 +504,54 @@
 
 
 
+<div class="viewcode-block" id="met_window">
+<a class="viewcode-back" href="../../../reference/api/runtraj.models.met_window.html#runtraj.models.met_window">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">met_window</span><span class="p">(</span>
+    <span class="n">r_time</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">n_hours</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">next_step</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return the time a run's meteorology must cover, ``(start, end)`` in time order.</span>
+
+<span class="sd">    A transport model interpolates its meteorology in time, so a run needs</span>
+<span class="sd">    the met steps around every time it computes at: every step from the one</span>
+<span class="sd">    at or before the start of this window to the one at or after its end. A</span>
+<span class="sd">    met finds its files, checks them and downloads them for this window,</span>
+<span class="sd">    whatever the length of its steps or of its files.</span>
+
+<span class="sd">    The window is the time the run covers (:func:`run_window`), with one</span>
+<span class="sd">    difference between transport models, which each met states as</span>
+<span class="sd">    :attr:`MetConfig.needs_next_step`: whether a run that ends exactly on a</span>
+<span class="sd">    met step also needs the next one. For a met that does (*next_step*), the</span>
+<span class="sd">    window reaches a microsecond past the time the run ends at, which is its</span>
+<span class="sd">    start for a backward run, so the step at or beyond it is the next one.</span>
+<span class="sd">    A run that ends between two steps needs the same steps either way.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    r_time : datetime-like</span>
+<span class="sd">        The release time.</span>
+<span class="sd">    n_hours : int</span>
+<span class="sd">        The length of the run in hours, negative for a backward run.</span>
+<span class="sd">    next_step : bool, default False</span>
+<span class="sd">        The met's :attr:`MetConfig.needs_next_step`.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    A backward run that ends at 12:00, on a met that needs the next step:</span>
+
+<span class="sd">    &gt;&gt;&gt; met_window("2023-06-01 18:00", -6, next_step=True)</span>
+<span class="sd">    (Timestamp('2023-06-01 11:59:59.999999'), Timestamp('2023-06-01 18:00:00'))</span>
+<span class="sd">    """</span>
+    <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="n">run_window</span><span class="p">(</span><span class="n">r_time</span><span class="p">,</span> <span class="n">n_hours</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">next_step</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span>
+    <span class="n">past</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">microseconds</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">start</span> <span class="o">-</span> <span class="n">past</span><span class="p">,</span> <span class="n">end</span><span class="p">)</span> <span class="k">if</span> <span class="n">n_hours</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">+</span> <span class="n">past</span><span class="p">)</span></div>
+
+
+
 <div class="viewcode-block" id="ModelRun">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.models.ModelRun.html#runtraj.models.ModelRun">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.models.ModelRun.html#runtraj.models.ModelRun">[docs]</a>
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">ModelRun</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
@@ -533,7 +580,7 @@
 
 
 <div class="viewcode-block" id="ModelInfo">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.models.ModelInfo.html#runtraj.models.ModelInfo">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.models.ModelInfo.html#runtraj.models.ModelInfo">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ModelInfo</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    The transport model build a run was made with.</span>
@@ -581,7 +628,7 @@
 
 
 <div class="viewcode-block" id="TransportConfig">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.models.TransportConfig.html#runtraj.models.TransportConfig">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.models.TransportConfig.html#runtraj.models.TransportConfig">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">TransportConfig</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    The base of every transport model's config.</span>
@@ -629,14 +676,14 @@
     <span class="p">)</span>
 
 <div class="viewcode-block" id="TransportConfig.settings">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.models.TransportConfig.settings.html#runtraj.models.TransportConfig.settings">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.models.TransportConfig.settings.html#runtraj.models.TransportConfig.settings">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">settings</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Return what a run records of this config: every field but the :attr:`~runtraj.models.TransportConfig.UNRECORDED` ones."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">model_dump</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"json"</span><span class="p">,</span> <span class="n">exclude</span><span class="o">=</span><span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">UNRECORDED</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="TransportConfig.realizations">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.models.TransportConfig.realizations.html#runtraj.models.TransportConfig.realizations">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.models.TransportConfig.realizations.html#runtraj.models.TransportConfig.realizations">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">realizations</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Self</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return *n* realizations of this config, realization ``k`` with ``seed + k``.</span>
@@ -662,7 +709,7 @@
 
 
 <div class="viewcode-block" id="MetConfig">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.models.MetConfig.html#runtraj.models.MetConfig">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.models.MetConfig.html#runtraj.models.MetConfig">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">MetConfig</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    The base of every transport model's met config: one entry under ``mets:`` and what is done with its files.</span>
@@ -675,9 +722,24 @@
 <span class="sd">    downloaded, and ARL files when the met is read at the particles. A met</span>
 <span class="sd">    of files overrides the ones its files need.</span>
 
+<span class="sd">    A met of files gives each run the met steps around every time the run</span>
+<span class="sd">    computes at, found for the window :func:`runtraj.models.met_window`</span>
+<span class="sd">    returns, and sets :attr:`needs_next_step` when its transport model needs</span>
+<span class="sd">    the step after one a run ends on. :func:`runtraj.testing.check_end_of_met`</span>
+<span class="sd">    holds a met's file search to that.</span>
+
 <span class="sd">    Every met has ``label``, which a run records beside :meth:`settings`</span>
 <span class="sd">    when it is set (:attr:`runtraj.variant.Variant.met_settings`).</span>
 <span class="sd">    """</span>
+
+    <span class="c1">#: Whether a run that ends exactly on a met step also needs the next one.</span>
+    <span class="c1">#:</span>
+    <span class="c1">#: Every transport model needs the met steps around each time it computes</span>
+    <span class="c1">#: at. A model that needs nothing past a step the run ends on, as HYSPLIT</span>
+    <span class="c1">#: does, leaves this False. A model that interpolates to its last time</span>
+    <span class="c1">#: between that step and the one after it, as FLEXPART does, sets it, and</span>
+    <span class="c1">#: its runs get that step too (:func:`runtraj.models.met_window`).</span>
+    <span class="n">needs_next_step</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
 
     <span class="n">label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
         <span class="kc">None</span><span class="p">,</span>
@@ -695,7 +757,7 @@
     <span class="p">)</span>
 
 <div class="viewcode-block" id="MetConfig.settings">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.models.MetConfig.settings.html#runtraj.models.MetConfig.settings">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.models.MetConfig.settings.html#runtraj.models.MetConfig.settings">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">settings</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -710,7 +772,7 @@
 
 
 <div class="viewcode-block" id="MetConfig.check">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.models.MetConfig.check.html#runtraj.models.MetConfig.check">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.models.MetConfig.check.html#runtraj.models.MetConfig.check">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">releases</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">n_hours</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return what would stop the runs of *releases* on this met, found before any starts; nothing here.</span>
@@ -736,13 +798,13 @@
 
 
 <div class="viewcode-block" id="MetConfig.fetch">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.models.MetConfig.fetch.html#runtraj.models.MetConfig.fetch">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.models.MetConfig.fetch.html#runtraj.models.MetConfig.fetch">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">fetch</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">windows</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">,</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get the files runs of *windows* need before any starts, and return what was got; nothing here.</span>
 
-<span class="sd">        ``runtraj fetch`` calls it, with the time each run covers</span>
-<span class="sd">        (:func:`runtraj.models.run_window`). It gets the files a run of</span>
+<span class="sd">        ``runtraj fetch`` calls it, with the time each run's met must cover</span>
+<span class="sd">        (:func:`runtraj.models.met_window`). It gets the files a run of</span>
 <span class="sd">        those windows would ask for, downloading what the met downloads, and</span>
 <span class="sd">        returns a DataFrame with ``file`` and ``message`` columns: a row for</span>
 <span class="sd">        each file, then a row for each window whose files could not be had.</span>
@@ -751,7 +813,7 @@
 
 
 <div class="viewcode-block" id="MetConfig.downloads">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.models.MetConfig.downloads.html#runtraj.models.MetConfig.downloads">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.models.MetConfig.downloads.html#runtraj.models.MetConfig.downloads">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">downloads</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return whether this met downloads its files, False here.</span>
@@ -765,7 +827,7 @@
 
 
 <div class="viewcode-block" id="MetConfig.open">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.models.MetConfig.open.html#runtraj.models.MetConfig.open">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.models.MetConfig.open.html#runtraj.models.MetConfig.open">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">open</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">files</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span>
@@ -797,7 +859,7 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; meta = runtraj.particles.particles_metadata(</span>
-<span class="sd">        ...     sim.particles_path</span>
+<span class="sd">        ...     sim.path("particles")</span>
 <span class="sd">        ... )  # doctest: +SKIP</span>
 <span class="sd">        &gt;&gt;&gt; met = variant.met_config.open(meta.met_files)  # doctest: +SKIP</span>
 <span class="sd">        &gt;&gt;&gt; runtraj.sampling.sample_met(sim.particles, met)  # doctest: +SKIP</span>
@@ -808,7 +870,7 @@
 
 
 <div class="viewcode-block" id="TransportModel">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.models.TransportModel.html#runtraj.models.TransportModel">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.models.TransportModel.html#runtraj.models.TransportModel">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">TransportModel</span><span class="p">(</span><span class="n">ABC</span><span class="p">,</span> <span class="n">Generic</span><span class="p">[</span><span class="n">C</span><span class="p">]):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    A transport model that follows particles from a release: the class a model subclasses.</span>
@@ -839,7 +901,7 @@
 <span class="sd">    ...     config_class = StillConfig</span>
 <span class="sd">    ...     met_config_class = StillMet</span>
 <span class="sd">    ...</span>
-<span class="sd">    ...     def run(self, release, config, met, window, workdir=None, timeout=None):</span>
+<span class="sd">    ...     def run(self, release, config, met, workdir=None, timeout=None):</span>
 <span class="sd">    ...         return ModelRun(result=...)</span>
 <span class="sd">    &gt;&gt;&gt; StillModel().result(StillConfig(n_hours=-24))</span>
 <span class="sd">    'particles'</span>
@@ -864,14 +926,13 @@
     <span class="n">log_file</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 
 <div class="viewcode-block" id="TransportModel.run">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.models.TransportModel.run.html#runtraj.models.TransportModel.run">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.models.TransportModel.run.html#runtraj.models.TransportModel.run">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">release</span><span class="p">:</span> <span class="n">Release</span><span class="p">,</span>
         <span class="n">config</span><span class="p">:</span> <span class="n">C</span><span class="p">,</span>
         <span class="n">met</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
-        <span class="n">window</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">,</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">],</span>
         <span class="n">workdir</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">timeout</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ModelRun</span><span class="p">:</span>
@@ -879,7 +940,11 @@
 <span class="sd">        Run one release and return what it made.</span>
 
 <span class="sd">        The result is the model's own: runtraj checks it afterwards, and</span>
-<span class="sd">        adds the release heights to particles (:func:`run_model`).</span>
+<span class="sd">        adds the release heights to particles (:func:`run_model`). The run</span>
+<span class="sd">        covers ``run_window(release.time, config.n_hours)``</span>
+<span class="sd">        (:func:`runtraj.models.run_window`), and its met files are found for</span>
+<span class="sd">        ``met_window(release.time, config.n_hours, met.needs_next_step)``</span>
+<span class="sd">        (:func:`runtraj.models.met_window`).</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -890,9 +955,6 @@
 <span class="sd">        met : BaseModel</span>
 <span class="sd">            The meteorology, of the model's ``met_config_class``. In a</span>
 <span class="sd">            project its directories are absolute.</span>
-<span class="sd">        window : tuple of datetime</span>
-<span class="sd">            The time the run covers, ``(start, end)`` in time order</span>
-<span class="sd">            (:func:`runtraj.models.run_window`).</span>
 <span class="sd">        workdir : Path, optional</span>
 <span class="sd">            An empty directory for the run's files, kept when the run fails,</span>
 <span class="sd">            or a temporary one. ``None`` for a model that does not need one</span>
@@ -910,20 +972,20 @@
 
 
 <div class="viewcode-block" id="TransportModel.result">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.models.TransportModel.result.html#runtraj.models.TransportModel.result">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.models.TransportModel.result.html#runtraj.models.TransportModel.result">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">result</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">C</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the type of result the model makes with *config*: ``particles`` here.</span>
 
 <span class="sd">        A name in :data:`runtraj.results.RESULT_TYPES`, such as</span>
-<span class="sd">        ``"concentration"``. A variant's stages read particles, so a variant</span>
-<span class="sd">        whose model makes another type has none.</span>
+<span class="sd">        ``"concentration"``. A stage reads one type (``Stage.result``); a</span>
+<span class="sd">        variant of another type refuses it.</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="s2">"particles"</span></div>
 
 
 <div class="viewcode-block" id="TransportModel.columns">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.models.TransportModel.columns.html#runtraj.models.TransportModel.columns">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.models.TransportModel.columns.html#runtraj.models.TransportModel.columns">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">columns</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">C</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the particle columns a run with *config* writes, by the particle table's names; the required ones here.</span>
@@ -939,7 +1001,7 @@
 
 
 <div class="viewcode-block" id="TransportModel.result_files">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.models.TransportModel.result_files.html#runtraj.models.TransportModel.result_files">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.models.TransportModel.result_files.html#runtraj.models.TransportModel.result_files">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">result_files</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">C</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the names of the files in a workdir that hold a run's result, none here.</span>
@@ -953,7 +1015,7 @@
 
 
 <div class="viewcode-block" id="TransportModel.sha256">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.models.TransportModel.sha256.html#runtraj.models.TransportModel.sha256">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.models.TransportModel.sha256.html#runtraj.models.TransportModel.sha256">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">sha256</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">C</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the SHA-256 of the executable *config* would run, ``None`` here, for a model that runs none.</span>
@@ -967,14 +1029,14 @@
 
 
 <div class="viewcode-block" id="TransportModel.version">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.models.TransportModel.version.html#runtraj.models.TransportModel.version">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.models.TransportModel.version.html#runtraj.models.TransportModel.version">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">version</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">C</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Return the version the build *config* would run reports, recorded with the run but not part of its identity; ``None`` here."""</span>
         <span class="k">return</span> <span class="kc">None</span></div>
 
 
 <div class="viewcode-block" id="TransportModel.data_files">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.models.TransportModel.data_files.html#runtraj.models.TransportModel.data_files">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.models.TransportModel.data_files.html#runtraj.models.TransportModel.data_files">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">data_files</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">C</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the checksum of each data file a run with *config* reads, by file name; ``None`` here.</span>
@@ -986,26 +1048,23 @@
 
 
 <div class="viewcode-block" id="TransportModel.check_releases">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.models.TransportModel.check_releases.html#runtraj.models.TransportModel.check_releases">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.models.TransportModel.check_releases.html#runtraj.models.TransportModel.check_releases">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">check_releases</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">releases</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">C</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the releases the model cannot run with *config*, one row each; none here.</span>
 
 <span class="sd">        ``runtraj check`` lists them, and</span>
 <span class="sd">        :func:`run_model` fails them with the reason ``RELEASE_REFUSED``</span>
-<span class="sd">        before the model runs, so :meth:`run` never gets such a release. HYSPLIT refuses a</span>
-<span class="sd">        multipoint release whose points share a horizontal location, which</span>
-<span class="sd">        it would join into a line source, in its trajectory mode with</span>
-<span class="sd">        a ``hyts_std`` before 5.4.0 a release not on the hour, and a setting</span>
-<span class="sd">        its ``hycs_std`` would ignore (HYSPLIT's ``krand`` 10 to 13 before</span>
-<span class="sd">        5.1.0, HYSPLIT's ``dswf`` in ``varsiwant`` before 5.2.0, the wind</span>
-<span class="sd">        error in the concentration mode from 5.3.0).</span>
+<span class="sd">        before the model runs, so :meth:`run` never gets such a release. A</span>
+<span class="sd">        model also lists here a setting its program would ignore or change</span>
+<span class="sd">        without a word, as one row with no release. HYSPLIT's rules are in</span>
+<span class="sd">        :ref:`hysplit-versions`.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        releases : pandas.DataFrame</span>
 <span class="sd">            One row per release point: ``release``, ``kind``, ``time``,</span>
-<span class="sd">            ``longitude``, ``latitude``, ``altitude``, ``altitude_ref``.</span>
+<span class="sd">            ``longitude``, ``latitude``, ``height``, ``height_ref``.</span>
 <span class="sd">        config : TransportConfig</span>
 <span class="sd">            The model's config, of its ``config_class``.</span>
 
@@ -1020,7 +1079,7 @@
 
 
 <div class="viewcode-block" id="TransportModel.release_rows">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.models.TransportModel.release_rows.html#runtraj.models.TransportModel.release_rows">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.models.TransportModel.release_rows.html#runtraj.models.TransportModel.release_rows">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">release_rows</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">particles</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">release</span><span class="p">:</span> <span class="n">Release</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">C</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
@@ -1045,7 +1104,9 @@
 <span class="sd">        pandas.DataFrame or None</span>
 <span class="sd">            One row per particle with ``particle``, ``lon``, ``lat``, and</span>
 <span class="sd">            ``height`` in the release's vertical reference</span>
-<span class="sd">            (:func:`runtraj.particles.add_release_heights`).</span>
+<span class="sd">            (:func:`runtraj.particles.add_release_heights`). For a column</span>
+<span class="sd">            release the ``height`` is the center of the slab the particle</span>
+<span class="sd">            stands for, and is the particle's ``release_height`` as it is.</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="kc">None</span></div>
 </div>

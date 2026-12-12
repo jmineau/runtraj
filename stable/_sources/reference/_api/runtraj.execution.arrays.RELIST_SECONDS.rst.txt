@@ -1,6 +1,0 @@
-﻿runtraj.execution.arrays.RELIST\_SECONDS
-========================================
-
-.. currentmodule:: runtraj.execution.arrays
-
-.. autodata:: RELIST_SECONDS

@@ -1,0 +1,6 @@
+﻿runtraj.models.hysplit.config.PARTICLE\_REQUIRED
+================================================
+
+.. currentmodule:: runtraj.models.hysplit.config
+
+.. autodata:: PARTICLE_REQUIRED

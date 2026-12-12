@@ -1,0 +1,5 @@
+runtraj.variant.Variant.transport\_for
+======================================
+
+.. currentmodule:: runtraj.variant
+.. automethod:: Variant.transport_for

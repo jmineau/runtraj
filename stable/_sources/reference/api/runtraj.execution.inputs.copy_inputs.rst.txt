@@ -1,0 +1,6 @@
+﻿runtraj.execution.inputs.copy\_inputs
+=====================================
+
+.. currentmodule:: runtraj.execution.inputs
+
+.. autofunction:: copy_inputs

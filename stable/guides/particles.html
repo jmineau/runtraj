@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Reading And Plotting Particles &#8212; runtraj 0.1.0a9</title>
+    <title>Reading And Plotting Particles &#8212; runtraj 0.1.0a10</title>
   
   
   
@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=6a26d4b7"></script>
+    <script src="../_static/documentation_options.js?v=becdc604"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -52,7 +52,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a10';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9" />
+  <meta name="docsearch:version" content="0.1.0a10" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -441,6 +441,7 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">FLEXPART</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="flexpart.html">FLEXPART</a></li>
+<li class="toctree-l1"><a class="reference internal" href="flexpart_users.html">runtraj For FLEXPART Users</a></li>
 </ul>
 </div>
 </nav></div>
@@ -523,7 +524,7 @@ its particles:</p>
 
 <span class="gp">In [3]: </span><span class="n">sim</span> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">simulation</span><span class="p">(</span><span class="s2">"202101150800_-111.848_40.766_10"</span><span class="p">,</span> <span class="s2">"hrrr"</span><span class="p">)</span>
 
-<span class="gp">In [4]: </span><span class="n">sim</span><span class="o">.</span><span class="n">has_particles</span>           <span class="c1"># True once the particle file exists</span>
+<span class="gp">In [4]: </span><span class="n">sim</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="s2">"particles"</span><span class="p">)</span>        <span class="c1"># True once the particle file exists</span>
 <span class="gh">Out[4]: </span><span class="go">True</span>
 
 <span class="gp">In [5]: </span><span class="n">particles</span> <span class="o">=</span> <span class="n">sim</span><span class="o">.</span><span class="n">particles</span>   <span class="c1"># raises FileNotFoundError before that</span>
@@ -578,6 +579,12 @@ listed in its <code class="docutils literal notranslate"><span class="pre">varsi
 </table>
 </div>
 <p><a class="reference internal" href="../reference/particles.html"><span class="doc">The Particle Table</span></a> lists every column with its units.</p>
+<p>A FLEXPART table has the same columns under the same names, with the six
+met variables it writes at each particle (<a class="reference internal" href="../reference/flexpart.html"><span class="doc">FLEXPART Integration</span></a>,
+“The particles”). Neither model writes a row at <code class="docutils literal notranslate"><span class="pre">age</span> <span class="pre">=</span> <span class="pre">0</span></code>, the release
+itself. HYSPLIT’s first row is one time step after it, a minute. FLEXPART’s
+is one output step after it, <code class="docutils literal notranslate"><span class="pre">loutstep</span></code> seconds, an hour unless set, and
+its rows are that far apart.</p>
 </section>
 <section id="plots">
 <h2>Plots<a class="headerlink" href="#plots" title="Link to this heading">#</a></h2>
@@ -635,7 +642,7 @@ run long enough for the particles to leave the region of its sources
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">particles.runtraj.grid_exits(bounds)</span></code> gives where each particle first left
-a <a class="reference internal" href="../reference/_api/runtraj.Bounds.html#runtraj.Bounds" title="runtraj.Bounds"><code class="xref py py-class docutils literal notranslate"><span class="pre">Bounds</span></code></a> box, such as the edge of your study area. A
+a <a class="reference internal" href="../reference/api/runtraj.Bounds.html#runtraj.Bounds" title="runtraj.Bounds"><code class="xref py py-class docutils literal notranslate"><span class="pre">Bounds</span></code></a> box, such as the edge of your study area. A
 <code class="docutils literal notranslate"><span class="pre">(west,</span> <span class="pre">south,</span> <span class="pre">east,</span> <span class="pre">north)</span></code> tuple, a <code class="docutils literal notranslate"><span class="pre">bbox</span></code>, stands for the box.</p>
 </section>
 <section id="weighting-the-particles">
@@ -744,7 +751,7 @@ a <code class="docutils literal notranslate"><span class="pre">site</span></code
 <p>A run of 1000 particles over 24 hours is about 1.4 million rows, some 250 MB
 in memory, so <code class="docutils literal notranslate"><span class="pre">project.particles</span></code> suits a selection of tens of
 simulations. For thousands, read the <code class="docutils literal notranslate"><span class="pre">particles/</span></code> tree with DuckDB or
-pyarrow (below). <code class="docutils literal notranslate"><span class="pre">sim.particles_path</span></code> is where one file is.</p>
+pyarrow (below). <code class="docutils literal notranslate"><span class="pre">sim.path(&quot;particles&quot;)</span></code> is where one file is.</p>
 </section>
 <section id="in-other-tools">
 <h2>In other tools<a class="headerlink" href="#in-other-tools" title="Link to this heading">#</a></h2>
@@ -785,8 +792,8 @@ file and metadata key, for a reader in another language.</p>
 </section>
 <section id="one-file-without-a-project">
 <h3>One file without a project<a class="headerlink" href="#one-file-without-a-project" title="Link to this heading">#</a></h3>
-<p><a class="reference internal" href="../reference/_api/runtraj.read_particles.html#runtraj.read_particles" title="runtraj.read_particles"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.read_particles()</span></code></a> reads one particle file, and
-<a class="reference internal" href="../reference/_api/runtraj.particles.particles_metadata.html#runtraj.particles.particles_metadata" title="runtraj.particles.particles_metadata"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.particles.particles_metadata()</span></code></a> what it records:</p>
+<p><a class="reference internal" href="../reference/api/runtraj.read_particles.html#runtraj.read_particles" title="runtraj.read_particles"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.read_particles()</span></code></a> reads one particle file, and
+<a class="reference internal" href="../reference/api/runtraj.particles.particles_metadata.html#runtraj.particles.particles_metadata" title="runtraj.particles.particles_metadata"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.particles.particles_metadata()</span></code></a> what it records:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">path</span> <span class="o">=</span> <span class="p">(</span>
     <span class="s2">"output/particles/settings=hrrr-a3f9c2/date=2021-01-15/"</span>
     <span class="s2">"202101150800_-111.848_40.766_10.parquet"</span>
@@ -823,7 +830,7 @@ values. Write it with <a class="reference external" href="https://docs.xarray.de
 <p><code class="docutils literal notranslate"><span class="pre">decode_timedelta=False</span></code> keeps <code class="docutils literal notranslate"><span class="pre">age</span></code> in seconds rather than reading it
 as a duration. A table with several realizations is refused: select one
 first, <code class="docutils literal notranslate"><span class="pre">particles[particles.realization</span> <span class="pre">==</span> <span class="pre">k]</span></code>. The particles of
-<a class="reference internal" href="../reference/_api/runtraj.run_trajectories.html#runtraj.run_trajectories" title="runtraj.run_trajectories"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.run_trajectories()</span></code></a> convert the same way.</p>
+<a class="reference internal" href="../reference/api/runtraj.run_trajectories.html#runtraj.run_trajectories" title="runtraj.run_trajectories"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.run_trajectories()</span></code></a> convert the same way.</p>
 <p>When the particles look wrong, <a class="reference internal" href="checking.html"><span class="doc">Checking A Run</span></a> lists what to check, in
 order.</p>
 </section>

@@ -1,0 +1,5 @@
+runtraj.models.flexpart.FlexpartConfig.realizations
+===================================================
+
+.. currentmodule:: runtraj.models.flexpart
+.. automethod:: FlexpartConfig.realizations

@@ -1,0 +1,6 @@
+runtraj.execution.SlurmConfig.workers
+=====================================
+
+.. currentmodule:: runtraj.execution
+
+.. autoproperty:: SlurmConfig.workers

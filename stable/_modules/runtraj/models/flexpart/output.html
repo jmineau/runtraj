@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>runtraj.models.flexpart.output &#8212; runtraj 0.1.0a9</title>
+    <title>runtraj.models.flexpart.output &#8212; runtraj 0.1.0a10</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=6a26d4b7"></script>
+    <script src="../../../../_static/documentation_options.js?v=becdc604"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a10';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9" />
+  <meta name="docsearch:version" content="0.1.0a10" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -471,13 +471,15 @@
 <span class="sd">  released, released in that same step, or gone for more than one output</span>
 <span class="sd">  step has -1 in every field at that time.</span>
 <span class="sd">- ``z`` is height above ground in meters, ``prs`` pressure in Pa.</span>
-<span class="sd">- In a run without gridded output (``IOUT`` 0), as runtraj runs it,</span>
-<span class="sd">  FLEXPART writes the positions at the last output time but the fill value</span>
-<span class="sd">  in every field it interpolates from the met (``hmix``, ``rho``, ``prs``,</span>
-<span class="sd">  ``T``, ``sh``), so those are NaN there. With gridded output on they are</span>
-<span class="sd">  written (seen with FLEXPART 11 at git bb09a19 on GFS). The eta build</span>
-<span class="sd">  writes NaN for ``z`` there as well (seen on ERA5), so those rows have a</span>
-<span class="sd">  position and no height.</span>
+<span class="sd">- FLEXPART interpolates the met fields (``hmix``, ``rho``, ``prs``, ``T``,</span>
+<span class="sd">  ``sh``) to an output time between the two met files around it, the second</span>
+<span class="sd">  of them beyond that time. When the last output time is the time of the</span>
+<span class="sd">  last file in ``AVAILABLE``, both fields are that file's, and those values</span>
+<span class="sd">  are NaN there; the eta build writes NaN for ``z`` as well, so those rows</span>
+<span class="sd">  have a position and no height (seen with FLEXPART 11 at git bb09a19 on</span>
+<span class="sd">  ERA5, with gridded output on or off). runtraj gives a run the file beyond</span>
+<span class="sd">  its end (:func:`~runtraj.models.flexpart.met.files_for`), so its files</span>
+<span class="sd">  have values at every output time.</span>
 <span class="sd">- On GFS, FLEXPART gives its lowest level, the ground, the pressure,</span>
 <span class="sd">  density, temperature, and wind of the lowest GFS pressure level above</span>
 <span class="sd">  the terrain (``verttransform_mod.f90``), so ``prs`` and ``rho`` near the</span>
@@ -520,7 +522,7 @@
 
 
 <div class="viewcode-block" id="read_partoutput">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.read_partoutput.html#runtraj.models.flexpart.read_partoutput">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.flexpart.read_partoutput.html#runtraj.models.flexpart.read_partoutput">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">read_partoutput</span><span class="p">(</span>
     <span class="n">paths</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span>
     <span class="n">release_time</span><span class="p">:</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">,</span>

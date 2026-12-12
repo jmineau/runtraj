@@ -1,0 +1,5 @@
+runtraj.variant.Variant.stage
+=============================
+
+.. currentmodule:: runtraj.variant
+.. automethod:: Variant.stage

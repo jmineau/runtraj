@@ -1,0 +1,6 @@
+runtraj.models.hysplit.HysplitModel.log\_file
+=============================================
+
+.. currentmodule:: runtraj.models.hysplit
+
+.. autoattribute:: HysplitModel.log_file

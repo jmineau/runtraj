@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>runtraj.spatial &#8212; runtraj 0.1.0a9</title>
+    <title>runtraj.spatial &#8212; runtraj 0.1.0a10</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=6a26d4b7"></script>
+    <script src="../../_static/documentation_options.js?v=becdc604"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a10';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9" />
+  <meta name="docsearch:version" content="0.1.0a10" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -475,7 +475,7 @@
 
 
 <div class="viewcode-block" id="cf_axis_attrs">
-<a class="viewcode-back" href="../../reference/_api/runtraj.spatial.cf_axis_attrs.html#runtraj.cf_axis_attrs">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.spatial.cf_axis_attrs.html#runtraj.cf_axis_attrs">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">cf_axis_attrs</span><span class="p">(</span><span class="n">dim</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return the CF attributes for one coordinate axis: ``lon``, ``lat``, ``x`` or ``y``.</span>
@@ -516,7 +516,7 @@
 
 
 <div class="viewcode-block" id="horizontal_dims">
-<a class="viewcode-back" href="../../reference/_api/runtraj.spatial.horizontal_dims.html#runtraj.horizontal_dims">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.spatial.horizontal_dims.html#runtraj.horizontal_dims">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">horizontal_dims</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return the names of the horizontal dimensions, ``(y_dim, x_dim)``.</span>
@@ -541,7 +541,7 @@
 
 
 <div class="viewcode-block" id="Bounds">
-<a class="viewcode-back" href="../../reference/_api/runtraj.Bounds.html#runtraj.Bounds">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.Bounds.html#runtraj.Bounds">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Bounds</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Longitude/latitude bounding box, in degrees.</span>
@@ -587,7 +587,7 @@
         <span class="k">return</span> <span class="p">{</span><span class="s2">"xmin"</span><span class="p">:</span> <span class="n">west</span><span class="p">,</span> <span class="s2">"xmax"</span><span class="p">:</span> <span class="n">east</span><span class="p">,</span> <span class="s2">"ymin"</span><span class="p">:</span> <span class="n">south</span><span class="p">,</span> <span class="s2">"ymax"</span><span class="p">:</span> <span class="n">north</span><span class="p">}</span>
 
 <div class="viewcode-block" id="Bounds.from_bbox">
-<a class="viewcode-back" href="../../reference/_api/runtraj.Bounds.from_bbox.html#runtraj.Bounds.from_bbox">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.Bounds.from_bbox.html#runtraj.Bounds.from_bbox">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">from_bbox</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">bbox</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -641,7 +641,7 @@
         <span class="k">return</span> <span class="bp">self</span>
 
 <div class="viewcode-block" id="Bounds.contains">
-<a class="viewcode-back" href="../../reference/_api/runtraj.Bounds.contains.html#runtraj.Bounds.contains">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.Bounds.contains.html#runtraj.Bounds.contains">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">contains</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">longitude</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">latitude</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return whether each point is in the box, counting longitudes modulo 360.</span>
@@ -698,7 +698,7 @@
 
 
 <div class="viewcode-block" id="haversine_km">
-<a class="viewcode-back" href="../../reference/_api/runtraj.spatial.haversine_km.html#runtraj.haversine_km">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.spatial.haversine_km.html#runtraj.haversine_km">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">haversine_km</span><span class="p">(</span>
     <span class="n">lon1</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="nb">float</span><span class="p">,</span>
     <span class="n">lat1</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="nb">float</span><span class="p">,</span>

@@ -1,6 +1,0 @@
-﻿runtraj.execution.runner.NOTHING\_TO\_SUBMIT
-============================================
-
-.. currentmodule:: runtraj.execution.runner
-
-.. autodata:: NOTHING_TO_SUBMIT

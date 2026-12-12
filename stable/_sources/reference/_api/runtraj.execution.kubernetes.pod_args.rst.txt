@@ -1,6 +1,0 @@
-﻿runtraj.execution.kubernetes.pod\_args
-======================================
-
-.. currentmodule:: runtraj.execution.kubernetes
-
-.. autofunction:: pod_args

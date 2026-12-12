@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>runtraj.execution.schedule &#8212; runtraj 0.1.0a9</title>
+    <title>runtraj.execution.schedule &#8212; runtraj 0.1.0a10</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=6a26d4b7"></script>
+    <script src="../../../_static/documentation_options.js?v=becdc604"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a10';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9" />
+  <meta name="docsearch:version" content="0.1.0a10" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -493,6 +493,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.inputs</span><span class="w"> </span><span class="kn">import</span> <span class="n">RELEASES</span><span class="p">,</span> <span class="n">SITES</span><span class="p">,</span> <span class="n">get</span><span class="p">,</span> <span class="n">lock</span><span class="p">,</span> <span class="n">put</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.project</span><span class="w"> </span><span class="kn">import</span> <span class="n">Project</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.releases</span><span class="w"> </span><span class="kn">import</span> <span class="n">PointRelease</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.releases.table</span><span class="w"> </span><span class="kn">import</span> <span class="n">_check_column_names</span>
 
 <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
 
@@ -508,12 +509,12 @@
 <span class="c1">#: The most ``--delay`` may be: a week. A longer delay is a typo (``100000`` is</span>
 <span class="c1">#: 11 years), and every hour it covers would be run against met that is not there yet.</span>
 <span class="n">MAX_DELAY_HOURS</span> <span class="o">=</span> <span class="mi">24</span> <span class="o">*</span> <span class="mi">7</span>
-<span class="c1">#: The columns ``sites.csv`` needs; ``altitude_ref`` (``agl`` or ``msl``) is optional.</span>
-<span class="n">SITE_COLUMNS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"longitude"</span><span class="p">,</span> <span class="s2">"latitude"</span><span class="p">,</span> <span class="s2">"altitude"</span><span class="p">)</span>
+<span class="c1">#: The columns ``sites.csv`` needs; ``height_ref`` (``agl`` or ``msl``) is optional.</span>
+<span class="n">SITE_COLUMNS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"longitude"</span><span class="p">,</span> <span class="s2">"latitude"</span><span class="p">,</span> <span class="s2">"height"</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="check_now">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.schedule.check_now.html#runtraj.execution.schedule.check_now">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.schedule.check_now.html#runtraj.execution.schedule.check_now">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">check_now</span><span class="p">(</span><span class="n">now</span><span class="p">:</span> <span class="n">datetime</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">datetime</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return *now* in UTC without a time zone, or the clock's time when it is ``None``.</span>
@@ -540,7 +541,7 @@
 
 
 <div class="viewcode-block" id="due_hours">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.schedule.due_hours.html#runtraj.execution.schedule.due_hours">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.schedule.due_hours.html#runtraj.execution.schedule.due_hours">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">due_hours</span><span class="p">(</span>
     <span class="n">now</span><span class="p">:</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">delay</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">DELAY_HOURS</span><span class="p">,</span> <span class="n">since</span><span class="p">:</span> <span class="n">datetime</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">datetime</span><span class="p">]:</span>
@@ -580,13 +581,13 @@
 
 
 <div class="viewcode-block" id="read_sites">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.schedule.read_sites.html#runtraj.execution.schedule.read_sites">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.schedule.read_sites.html#runtraj.execution.schedule.read_sites">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">read_sites</span><span class="p">(</span><span class="n">directory</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return the sites in a project's ``sites.csv``.</span>
 
-<span class="sd">    Each row needs ``longitude``, ``latitude`` and ``altitude``; an</span>
-<span class="sd">    ``altitude_ref`` column (``agl``, the default, or ``msl``) is kept.</span>
+<span class="sd">    Each row needs ``longitude``, ``latitude`` and ``height``; an</span>
+<span class="sd">    ``height_ref`` column (``agl``, the default, or ``msl``) is kept.</span>
 <span class="sd">    Other columns, such as a site's name, are ignored.</span>
 
 <span class="sd">    Raises</span>
@@ -595,7 +596,8 @@
 <span class="sd">        If the project has no ``sites.csv``.</span>
 <span class="sd">    ValueError</span>
 <span class="sd">        If a column is missing (the message names the columns the file</span>
-<span class="sd">        has), a value is empty or not a number, a site would not make a</span>
+<span class="sd">        has) or is named ``altitude`` or ``altitude_ref``, as it was before</span>
+<span class="sd">        ``height`` and ``height_ref``, a value is empty or not a number, a site would not make a</span>
 <span class="sd">        valid release (a latitude beyond 90, say), or there are no rows.</span>
 <span class="sd">        The message names the line.</span>
 
@@ -608,12 +610,15 @@
     <span class="k">if</span> <span class="ow">not</span> <span class="n">path</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
         <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span>
             <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">Path</span><span class="p">(</span><span class="n">directory</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> has no </span><span class="si">{</span><span class="n">SITES</span><span class="si">}</span><span class="s2">: a schedule needs the places "</span>
-            <span class="s2">"to add a release at each hour (longitude, latitude, altitude)."</span>
+            <span class="s2">"to add a release at each hour (longitude, latitude, height)."</span>
         <span class="p">)</span>
     <span class="k">with</span> <span class="n">path</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8-sig"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
         <span class="n">reader</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">file</span><span class="p">)</span>
         <span class="n">rows</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">reader</span><span class="p">)</span>
     <span class="n">header</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">fieldnames</span> <span class="ow">or</span> <span class="p">[]</span>
+    <span class="n">_check_column_names</span><span class="p">(</span>
+        <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">header</span> <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"altitude"</span><span class="p">,</span> <span class="s2">"altitude_ref"</span><span class="p">)]</span>
+    <span class="p">)</span>
     <span class="n">missing</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">SITE_COLUMNS</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">header</span><span class="p">]</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">rows</span> <span class="ow">or</span> <span class="n">missing</span><span class="p">:</span>
         <span class="n">found</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">repr</span><span class="p">,</span> <span class="n">header</span><span class="p">))</span> <span class="k">if</span> <span class="n">header</span> <span class="k">else</span> <span class="s2">"none"</span>
@@ -635,8 +640,8 @@
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">SITES</span><span class="si">}</span><span class="s2"> line </span><span class="si">{</span><span class="n">line</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">numbers</span><span class="si">}</span><span class="s2"> is not all numbers."</span>
             <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
-        <span class="k">if</span> <span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"altitude_ref"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
-            <span class="n">site</span><span class="p">[</span><span class="s2">"altitude_ref"</span><span class="p">]</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"altitude_ref"</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"height_ref"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+            <span class="n">site</span><span class="p">[</span><span class="s2">"height_ref"</span><span class="p">]</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"height_ref"</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">site</span><span class="p">[</span><span class="n">c</span><span class="p">])</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">SITE_COLUMNS</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">SITES</span><span class="si">}</span><span class="s2"> line </span><span class="si">{</span><span class="n">line</span><span class="si">}</span><span class="s2">: not all numbers."</span><span class="p">)</span>
         <span class="k">try</span><span class="p">:</span>
@@ -646,7 +651,7 @@
                 <span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">[</span><span class="s2">"msg"</span><span class="p">])</span><span class="o">.</span><span class="n">removeprefix</span><span class="p">(</span><span class="s2">"Value error, "</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">error</span><span class="o">.</span><span class="n">errors</span><span class="p">()</span>
             <span class="p">)</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">SITES</span><span class="si">}</span><span class="s2"> line </span><span class="si">{</span><span class="n">line</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">reasons</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
-        <span class="n">key</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">site</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">(</span><span class="o">*</span><span class="n">SITE_COLUMNS</span><span class="p">,</span> <span class="s2">"altitude_ref"</span><span class="p">))</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">site</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">(</span><span class="o">*</span><span class="n">SITE_COLUMNS</span><span class="p">,</span> <span class="s2">"height_ref"</span><span class="p">))</span>
         <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">lines</span><span class="p">:</span>
             <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
                 <span class="s2">"</span><span class="si">%s</span><span class="s2"> line </span><span class="si">%d</span><span class="s2"> repeats line </span><span class="si">%d</span><span class="s2">: the site is used once."</span><span class="p">,</span>
@@ -662,7 +667,7 @@
 
 
 <div class="viewcode-block" id="hourly_releases">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.schedule.hourly_releases.html#runtraj.execution.schedule.hourly_releases">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.schedule.hourly_releases.html#runtraj.execution.schedule.hourly_releases">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">hourly_releases</span><span class="p">(</span>
     <span class="n">sites</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]],</span> <span class="n">hours</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">datetime</span><span class="p">]</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">PointRelease</span><span class="p">]:</span>
@@ -671,7 +676,7 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; site = {"longitude": -111.85, "latitude": 40.77, "altitude": 5.0}</span>
+<span class="sd">    &gt;&gt;&gt; site = {"longitude": -111.85, "latitude": 40.77, "height": 5.0}</span>
 <span class="sd">    &gt;&gt;&gt; [r.id for r in hourly_releases([site], [datetime(2026, 10, 29, 10)])]</span>
 <span class="sd">    ['202610291000_-111.85_40.77_5']</span>
 <span class="sd">    """</span>
@@ -695,7 +700,7 @@
 
 
 <div class="viewcode-block" id="add_due_releases">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.schedule.add_due_releases.html#runtraj.execution.schedule.add_due_releases">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.schedule.add_due_releases.html#runtraj.execution.schedule.add_due_releases">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">add_due_releases</span><span class="p">(</span>
     <span class="n">location</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">directory</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span>

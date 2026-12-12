@@ -1,0 +1,5 @@
+runtraj.models.flexpart.FlexpartModel.data\_files
+=================================================
+
+.. currentmodule:: runtraj.models.flexpart
+.. automethod:: FlexpartModel.data_files

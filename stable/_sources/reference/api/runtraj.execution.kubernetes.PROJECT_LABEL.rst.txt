@@ -1,0 +1,6 @@
+﻿runtraj.execution.kubernetes.PROJECT\_LABEL
+===========================================
+
+.. currentmodule:: runtraj.execution.kubernetes
+
+.. autodata:: PROJECT_LABEL

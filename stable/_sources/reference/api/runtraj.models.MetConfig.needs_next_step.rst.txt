@@ -1,0 +1,6 @@
+runtraj.models.MetConfig.needs\_next\_step
+==========================================
+
+.. currentmodule:: runtraj.models
+
+.. autoattribute:: MetConfig.needs_next_step

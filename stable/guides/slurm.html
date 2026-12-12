@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>On An HPC Cluster (Slurm) &#8212; runtraj 0.1.0a9</title>
+    <title>On An HPC Cluster (Slurm) &#8212; runtraj 0.1.0a10</title>
   
   
   
@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=6a26d4b7"></script>
+    <script src="../_static/documentation_options.js?v=becdc604"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -52,7 +52,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a10';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9" />
+  <meta name="docsearch:version" content="0.1.0a10" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -441,6 +441,7 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">FLEXPART</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="flexpart.html">FLEXPART</a></li>
+<li class="toctree-l1"><a class="reference internal" href="flexpart_users.html">runtraj For FLEXPART Users</a></li>
 </ul>
 </div>
 </nav></div>
@@ -600,9 +601,9 @@ exports <code class="docutils literal notranslate"><span class="pre">OMP_NUM_THR
 <span class="w">    </span><span class="nt">exclusive</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">      </span><span class="c1"># a bare flag, --exclusive</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">clusters:</span> <span class="pre">kingspeak</span></code> sends the job to another cluster of a site that
+<p><code class="docutils literal notranslate"><span class="pre">clusters:</span> <span class="pre">my-other-cluster</span></code> sends the job to another cluster of a site that
 has several. runtraj follows the job there. Give <code class="docutils literal notranslate"><span class="pre">squeue</span></code> and
-<code class="docutils literal notranslate"><span class="pre">scancel</span></code> the cluster too: <code class="docutils literal notranslate"><span class="pre">squeue</span> <span class="pre">-M</span> <span class="pre">kingspeak</span> <span class="pre">-j</span> <span class="pre">&lt;job_id&gt;</span></code>.</p>
+<code class="docutils literal notranslate"><span class="pre">scancel</span></code> the cluster too: <code class="docutils literal notranslate"><span class="pre">squeue</span> <span class="pre">-M</span> <span class="pre">my-other-cluster</span> <span class="pre">-j</span> <span class="pre">&lt;job_id&gt;</span></code>.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">fetch</span></code></dt><dd><p>The Slurm resources of the job that gets the met files before the
 array, or <code class="docutils literal notranslate"><span class="pre">false</span></code> for no such job (below).</p>
@@ -671,6 +672,10 @@ the task stops its runs and exits with 3 (<a class="reference internal" href="..
 <span class="pre">requeue</span></code>. The cluster may hold a requeued task in the queue for some
 minutes before it starts again. A task is requeued at most 10 times, so
 give <code class="docutils literal notranslate"><span class="pre">time</span></code> some room. <code class="docutils literal notranslate"><span class="pre">scancel</span></code> stops a task without requeuing it.</p>
+<p>A task of a run with <code class="docutils literal notranslate"><span class="pre">--no-skip</span></code> runs everything again only on its first
+start: once requeued it skips what exists, so the releases it had not
+reached keep their old results, and the status counts them as complete.
+After a requeue in such a run, submit it again with <code class="docutils literal notranslate"><span class="pre">--no-skip</span></code>.</p>
 </section>
 <section id="watch-progress-and-rerun">
 <h2>Watch progress and rerun<a class="headerlink" href="#watch-progress-and-rerun" title="Link to this heading">#</a></h2>

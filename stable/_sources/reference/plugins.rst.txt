@@ -26,7 +26,7 @@ of the run are a complete run. Use :func:`~runtraj.testing.check_model` in
 the tests of a model of your own.
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    runtraj.models.TransportModel
@@ -38,6 +38,7 @@ the tests of a model of your own.
    runtraj.models.MODELS
    runtraj.models.RESERVED_SETTINGS
    runtraj.testing.check_model
+   runtraj.testing.check_end_of_met
 
 Stages
 ------
@@ -52,7 +53,7 @@ in a project of one release, on particles you give it and with no transport
 model installed (:class:`~runtraj.testing.ReplayModel`).
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    runtraj.stages.Stage
@@ -83,7 +84,7 @@ own, named by the import path of its class:
 
    execution:
      backend: mypkg.backends.QueueBackend
-     myqueue:            # the class's name
+     myqueue:            # the backend's name attribute
        queue: short
        cpus: 4
 
@@ -99,7 +100,7 @@ what is complete, and exits with a code that says whether to try it again
 (:ref:`exit-codes`).
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    runtraj.execution.Backend

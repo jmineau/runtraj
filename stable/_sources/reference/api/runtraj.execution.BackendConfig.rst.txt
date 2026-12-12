@@ -1,0 +1,36 @@
+﻿runtraj.execution.BackendConfig
+===============================
+
+.. currentmodule:: runtraj.execution
+
+
+
+
+
+
+.. class-signature:: runtraj.execution.BackendConfig
+
+.. class-parameters:: runtraj.execution.BackendConfig
+
+
+Attributes
+----------
+
+.. autosummary::
+   :toctree:
+   :nosignatures:
+
+   ~BackendConfig.tasks
+
+
+
+Methods
+-------
+
+.. autosummary::
+   :toctree:
+
+   ~BackendConfig.check
+
+
+

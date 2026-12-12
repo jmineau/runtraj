@@ -1,0 +1,36 @@
+﻿runtraj.execution.KubernetesConfig
+==================================
+
+.. currentmodule:: runtraj.execution
+
+
+
+
+
+
+.. class-signature:: runtraj.execution.KubernetesConfig
+
+.. class-parameters:: runtraj.execution.KubernetesConfig
+
+
+Attributes
+----------
+
+.. autosummary::
+   :toctree:
+   :nosignatures:
+
+   ~KubernetesConfig.tasks
+
+
+
+Methods
+-------
+
+.. autosummary::
+   :toctree:
+
+   ~KubernetesConfig.check
+
+
+

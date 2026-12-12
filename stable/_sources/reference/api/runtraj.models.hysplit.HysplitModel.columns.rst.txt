@@ -1,0 +1,5 @@
+runtraj.models.hysplit.HysplitModel.columns
+===========================================
+
+.. currentmodule:: runtraj.models.hysplit
+.. automethod:: HysplitModel.columns

@@ -1,0 +1,6 @@
+﻿runtraj.models.hysplit.config.WIND\_ERROR\_SETTINGS
+===================================================
+
+.. currentmodule:: runtraj.models.hysplit.config
+
+.. autodata:: WIND_ERROR_SETTINGS

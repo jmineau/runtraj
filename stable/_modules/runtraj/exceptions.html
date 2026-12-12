@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>runtraj.exceptions &#8212; runtraj 0.1.0a9</title>
+    <title>runtraj.exceptions &#8212; runtraj 0.1.0a10</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=6a26d4b7"></script>
+    <script src="../../_static/documentation_options.js?v=becdc604"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a10';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9" />
+  <meta name="docsearch:version" content="0.1.0a10" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -463,14 +463,14 @@
 
 
 <div class="viewcode-block" id="RuntrajError">
-<a class="viewcode-back" href="../../reference/_api/runtraj.RuntrajError.html#runtraj.RuntrajError">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.RuntrajError.html#runtraj.RuntrajError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">RuntrajError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Base class for every exception runtraj raises."""</span></div>
 
 
 
 <div class="viewcode-block" id="FailureReason">
-<a class="viewcode-back" href="../../reference/_api/runtraj.exceptions.FailureReason.html#runtraj.FailureReason">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.exceptions.FailureReason.html#runtraj.FailureReason">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">FailureReason</span><span class="p">(</span><span class="n">StrEnum</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Why a simulation failed, for every transport model.</span>
@@ -496,7 +496,7 @@
 
 
 <div class="viewcode-block" id="SimulationError">
-<a class="viewcode-back" href="../../reference/_api/runtraj.exceptions.SimulationError.html#runtraj.SimulationError">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.exceptions.SimulationError.html#runtraj.SimulationError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">SimulationError</span><span class="p">(</span><span class="n">RuntrajError</span><span class="p">,</span> <span class="ne">RuntimeError</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    A simulation failed while it ran.</span>
@@ -538,7 +538,7 @@
 
 
 <div class="viewcode-block" id="MeteorologyError">
-<a class="viewcode-back" href="../../reference/_api/runtraj.exceptions.MeteorologyError.html#runtraj.MeteorologyError">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.exceptions.MeteorologyError.html#runtraj.MeteorologyError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">MeteorologyError</span><span class="p">(</span><span class="n">SimulationError</span><span class="p">,</span> <span class="ne">FileNotFoundError</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    The meteorology files a simulation needs could not be found or staged.</span>
@@ -553,7 +553,7 @@
 
 
 <div class="viewcode-block" id="ProgramNotFoundError">
-<a class="viewcode-back" href="../../reference/_api/runtraj.exceptions.ProgramNotFoundError.html#runtraj.ProgramNotFoundError">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.exceptions.ProgramNotFoundError.html#runtraj.ProgramNotFoundError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ProgramNotFoundError</span><span class="p">(</span><span class="n">RuntrajError</span><span class="p">,</span> <span class="ne">FileNotFoundError</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    A transport model's program is missing, or cannot run.</span>
@@ -561,17 +561,20 @@
 <span class="sd">    HYSPLIT: raised when ``directory`` has no ``exec/hycs_std`` (or</span>
 <span class="sd">    ``hyts_std``) or it is not executable, and, without ``directory``, when</span>
 <span class="sd">    the program is not on ``PATH``. runtraj does not include HYSPLIT: get it</span>
-<span class="sd">    and set ``directory`` (under ``models: hysplit:`` in ``config.yaml``) to</span>
+<span class="sd">    and set ``directory`` (under ``models: hysplit:`` in ``config.yaml``, or</span>
+<span class="sd">    the ``directory=`` keyword of :func:`runtraj.run_trajectories`) to</span>
 <span class="sd">    the HYSPLIT folder, or put the folder that holds ``hycs_std`` on ``PATH``.</span>
 
-<span class="sd">    FLEXPART: raised when the checkout has not been built, so ``src/FLEXPART``</span>
-<span class="sd">    (``src/FLEXPART_ETA`` with ``eta``) is not there.</span>
+<span class="sd">    FLEXPART: raised when ``directory`` (under ``models: flexpart:`` in</span>
+<span class="sd">    ``config.yaml``, or ``directory=`` in Python) is not set, and when the</span>
+<span class="sd">    checkout has not been built, so ``src/FLEXPART`` (``src/FLEXPART_ETA``</span>
+<span class="sd">    with ``eta``) is not there.</span>
 <span class="sd">    """</span></div>
 
 
 
 <div class="viewcode-block" id="MissingClassError">
-<a class="viewcode-back" href="../../reference/_api/runtraj.exceptions.MissingClassError.html#runtraj.MissingClassError">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.exceptions.MissingClassError.html#runtraj.MissingClassError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">MissingClassError</span><span class="p">(</span><span class="n">RuntrajError</span><span class="p">,</span> <span class="ne">ImportError</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    A class that ``config.yaml`` names cannot be imported here.</span>
@@ -586,7 +589,7 @@
 
 
 <div class="viewcode-block" id="WorkerDiedError">
-<a class="viewcode-back" href="../../reference/_api/runtraj.exceptions.WorkerDiedError.html#runtraj.WorkerDiedError">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.exceptions.WorkerDiedError.html#runtraj.WorkerDiedError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">WorkerDiedError</span><span class="p">(</span><span class="n">RuntrajError</span><span class="p">,</span> <span class="ne">RuntimeError</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    A worker process died without Python's say, and the run stopped.</span>
@@ -602,7 +605,7 @@
 
 
 <div class="viewcode-block" id="SchedulerError">
-<a class="viewcode-back" href="../../reference/_api/runtraj.exceptions.SchedulerError.html#runtraj.SchedulerError">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/runtraj.exceptions.SchedulerError.html#runtraj.SchedulerError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">SchedulerError</span><span class="p">(</span><span class="n">RuntrajError</span><span class="p">,</span> <span class="ne">RuntimeError</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    A scheduler refused a job, could not be reached, or stopped answering.</span>

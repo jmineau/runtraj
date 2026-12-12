@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>runtraj.models.flexpart.inputs &#8212; runtraj 0.1.0a9</title>
+    <title>runtraj.models.flexpart.inputs &#8212; runtraj 0.1.0a10</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=6a26d4b7"></script>
+    <script src="../../../../_static/documentation_options.js?v=becdc604"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a10';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9" />
+  <meta name="docsearch:version" content="0.1.0a10" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -475,12 +475,12 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.releases</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColumnRelease</span><span class="p">,</span> <span class="n">MultiPointRelease</span><span class="p">,</span> <span class="n">PointRelease</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">.met</span><span class="w"> </span><span class="kn">import</span> <span class="n">nxshift</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.met</span><span class="w"> </span><span class="kn">import</span> <span class="n">FlexpartMetConfig</span><span class="p">,</span> <span class="n">nxshift</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.releases</span><span class="w"> </span><span class="kn">import</span> <span class="n">Release</span>
 
-    <span class="kn">from</span><span class="w"> </span><span class="nn">.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">FlexpartConfig</span><span class="p">,</span> <span class="n">FlexpartMetConfig</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">FlexpartConfig</span>
 
 <span class="c1">#: The data files FLEXPART reads from ``options/`` on every run, linked from the checkout.</span>
 <span class="n">DATA_FILES</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"IGBP_int1.dat"</span><span class="p">,</span> <span class="s2">"sfcdata.t"</span><span class="p">,</span> <span class="s2">"sfcdepo.t"</span><span class="p">)</span>
@@ -570,7 +570,7 @@
 
 
 <div class="viewcode-block" id="command">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.inputs.command.html#runtraj.models.flexpart.inputs.command">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.flexpart.inputs.command.html#runtraj.models.flexpart.inputs.command">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">command</span><span class="p">(</span>
     <span class="n">config</span><span class="p">:</span> <span class="n">FlexpartConfig</span><span class="p">,</span>
     <span class="n">window</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">,</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">],</span>
@@ -644,7 +644,7 @@
 
 
 <div class="viewcode-block" id="releases">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.inputs.releases.html#runtraj.models.flexpart.inputs.releases">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.flexpart.inputs.releases.html#runtraj.models.flexpart.inputs.releases">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">releases</span><span class="p">(</span><span class="n">release</span><span class="p">:</span> <span class="n">Release</span><span class="p">,</span> <span class="n">numpar</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return the ``RELEASES`` file for *release*: where and when its particles start.</span>
@@ -657,22 +657,22 @@
 <span class="sd">    (``split``). FLEXPART writes no release row, so</span>
 <span class="sd">    :meth:`~runtraj.models.flexpart.FlexpartModel.release_rows` reads where</span>
 <span class="sd">    each particle started from its number. Heights are above ground (``ZKIND`` 1) or above sea level</span>
-<span class="sd">    (``ZKIND`` 2), as the release's ``altitude_ref`` says.</span>
+<span class="sd">    (``ZKIND`` 2), as the release's ``height_ref`` says.</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
 <span class="sd">    TypeError</span>
 <span class="sd">        If *release* is not a point, column, or multipoint release.</span>
 <span class="sd">    """</span>
-    <span class="n">zkind</span> <span class="o">=</span> <span class="mi">2</span> <span class="k">if</span> <span class="n">release</span><span class="o">.</span><span class="n">altitude_ref</span> <span class="o">==</span> <span class="s2">"msl"</span> <span class="k">else</span> <span class="mi">1</span>
+    <span class="n">zkind</span> <span class="o">=</span> <span class="mi">2</span> <span class="k">if</span> <span class="n">release</span><span class="o">.</span><span class="n">height_ref</span> <span class="o">==</span> <span class="s2">"msl"</span> <span class="k">else</span> <span class="mi">1</span>
     <span class="n">boxes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">release</span><span class="p">,</span> <span class="n">PointRelease</span><span class="p">):</span>
         <span class="n">boxes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
             <span class="p">(</span>
                 <span class="n">release</span><span class="o">.</span><span class="n">longitude</span><span class="p">,</span>
                 <span class="n">release</span><span class="o">.</span><span class="n">latitude</span><span class="p">,</span>
-                <span class="n">release</span><span class="o">.</span><span class="n">altitude</span><span class="p">,</span>
-                <span class="n">release</span><span class="o">.</span><span class="n">altitude</span><span class="p">,</span>
+                <span class="n">release</span><span class="o">.</span><span class="n">height</span><span class="p">,</span>
+                <span class="n">release</span><span class="o">.</span><span class="n">height</span><span class="p">,</span>
                 <span class="n">numpar</span><span class="p">,</span>
             <span class="p">)</span>
         <span class="p">)</span>
@@ -687,7 +687,7 @@
         <span class="k">for</span> <span class="n">lon</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">alt</span><span class="p">,</span> <span class="n">parts</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span>
             <span class="n">release</span><span class="o">.</span><span class="n">longitudes</span><span class="p">,</span>
             <span class="n">release</span><span class="o">.</span><span class="n">latitudes</span><span class="p">,</span>
-            <span class="n">release</span><span class="o">.</span><span class="n">altitudes</span><span class="p">,</span>
+            <span class="n">release</span><span class="o">.</span><span class="n">heights</span><span class="p">,</span>
             <span class="n">split</span><span class="p">(</span><span class="n">numpar</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">release</span><span class="o">.</span><span class="n">longitudes</span><span class="p">)),</span>
             <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="p">):</span>
@@ -721,7 +721,7 @@
 
 
 <div class="viewcode-block" id="partoptions">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.inputs.partoptions.html#runtraj.models.flexpart.inputs.partoptions">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.flexpart.inputs.partoptions.html#runtraj.models.flexpart.inputs.partoptions">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">partoptions</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Return the ``PARTOPTIONS`` file: the fields of ``PARTOPTIONS_ON`` on, every other off."""</span>
     <span class="k">return</span> <span class="n">namelist</span><span class="p">(</span>
@@ -731,7 +731,7 @@
 
 
 <div class="viewcode-block" id="outgrid">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.inputs.outgrid.html#runtraj.models.flexpart.inputs.outgrid">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.flexpart.inputs.outgrid.html#runtraj.models.flexpart.inputs.outgrid">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">outgrid</span><span class="p">(</span><span class="n">release</span><span class="p">:</span> <span class="n">Release</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return an ``OUTGRID`` file of one cell at the release.</span>
@@ -756,7 +756,7 @@
 
 
 <div class="viewcode-block" id="available">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.inputs.available.html#runtraj.models.flexpart.inputs.available">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.flexpart.inputs.available.html#runtraj.models.flexpart.inputs.available">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">available</span><span class="p">(</span><span class="n">met_files</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">,</span> <span class="n">Path</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return the ``AVAILABLE`` file: three header lines, then each met file's valid time and name.</span>
@@ -787,7 +787,7 @@
 
 
 <div class="viewcode-block" id="write_inputs">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.flexpart.inputs.write_inputs.html#runtraj.models.flexpart.inputs.write_inputs">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.flexpart.inputs.write_inputs.html#runtraj.models.flexpart.inputs.write_inputs">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">write_inputs</span><span class="p">(</span>
     <span class="n">workdir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
     <span class="n">release</span><span class="p">:</span> <span class="n">Release</span><span class="p">,</span>

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Writing a Plug-in &#8212; runtraj 0.1.0a9</title>
+    <title>Writing a Plug-in &#8212; runtraj 0.1.0a10</title>
   
   
   
@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=6a26d4b7"></script>
+    <script src="../_static/documentation_options.js?v=becdc604"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -52,7 +52,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a10';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -65,7 +65,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9" />
+  <meta name="docsearch:version" content="0.1.0a10" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -506,7 +506,7 @@ re-exports them. This one leaves every particle where it was released:</p>
     <span class="n">met_config_class</span> <span class="o">=</span> <span class="n">StillMet</span>
     <span class="n">needs_workdir</span> <span class="o">=</span> <span class="kc">False</span>  <span class="c1"># it writes no files</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">release</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">met</span><span class="p">,</span> <span class="n">window</span><span class="p">,</span> <span class="n">workdir</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">release</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">met</span><span class="p">,</span> <span class="n">workdir</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="n">hours</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">n_hours</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">n_hours</span><span class="p">)</span>
         <span class="n">particles</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
             <span class="p">{</span>
@@ -514,7 +514,7 @@ re-exports them. This one leaves every particle where it was released:</p>
                 <span class="s2">"age"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">hours</span> <span class="o">*</span> <span class="mi">3600</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">n_particles</span><span class="p">),</span>  <span class="c1"># seconds</span>
                 <span class="s2">"lon"</span><span class="p">:</span> <span class="n">release</span><span class="o">.</span><span class="n">longitude</span><span class="p">,</span>
                 <span class="s2">"lat"</span><span class="p">:</span> <span class="n">release</span><span class="o">.</span><span class="n">latitude</span><span class="p">,</span>
-                <span class="s2">"zagl"</span><span class="p">:</span> <span class="n">release</span><span class="o">.</span><span class="n">altitude</span><span class="p">,</span>
+                <span class="s2">"zagl"</span><span class="p">:</span> <span class="n">release</span><span class="o">.</span><span class="n">height</span><span class="p">,</span>
             <span class="p">}</span>
         <span class="p">)</span>
         <span class="k">return</span> <span class="n">ModelRun</span><span class="p">(</span><span class="n">result</span><span class="o">=</span><span class="n">particles</span><span class="p">)</span>
@@ -551,7 +551,14 @@ files keeps every default but <code class="docutils literal notranslate"><span c
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">settings()</span></code> is what a run records of the met: which weather it is,
 and anything else that changes the particles, never where its files are
-kept. HYSPLIT’s are the source id in the ARL headers and the crop.</p></li>
+kept. HYSPLIT’s are the source id in the ARL headers, the crop and a download’s options.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">needs_next_step</span></code> says whether a run that ends exactly on a met step
+also needs the next one. Every run needs the met steps around each time
+it computes at; a met of files finds them for the window
+<code class="docutils literal notranslate"><span class="pre">runtraj.models.met_window(release.time,</span> <span class="pre">config.n_hours,</span>
+<span class="pre">met.needs_next_step)</span></code> when it searches, checks and downloads, so the
+three agree (<a class="reference internal" href="../reference/meteorology.html"><span class="doc">Meteorology</span></a>, “The met steps a run
+needs”). It is False unless the subclass sets it, as FLEXPART’s does.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">check(releases,</span> <span class="pre">n_hours)</span></code> returns what <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">check</span></code> lists before
 any run.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">fetch(windows)</span></code> gets what <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">fetch</span></code> gets, and
@@ -568,11 +575,11 @@ particles. runtraj calls each member directly, so a misspelled one
 (<code class="docutils literal notranslate"><span class="pre">release_row</span></code> for <code class="docutils literal notranslate"><span class="pre">release_rows</span></code>) is never called; <code class="docutils literal notranslate"><span class="pre">check_model</span></code> reports
 it.</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">run(release,</span> <span class="pre">config,</span> <span class="pre">met,</span> <span class="pre">window,</span> <span class="pre">workdir=None,</span> <span class="pre">timeout=None)</span></code>
+<li><p><code class="docutils literal notranslate"><span class="pre">run(release,</span> <span class="pre">config,</span> <span class="pre">met,</span> <span class="pre">workdir=None,</span> <span class="pre">timeout=None)</span></code>
 runs one release. <code class="docutils literal notranslate"><span class="pre">met</span></code> is the met config, with a field named
-<code class="docutils literal notranslate"><span class="pre">directory</span></code> or <code class="docutils literal notranslate"><span class="pre">subgrid_dir</span></code> made absolute from the project directory,
-and <code class="docutils literal notranslate"><span class="pre">window</span></code> the <code class="docutils literal notranslate"><span class="pre">(start,</span> <span class="pre">end)</span></code> the run covers; the model finds its own
-met from them. It returns a <code class="docutils literal notranslate"><span class="pre">ModelRun</span></code>: the result, the log as text, and
+<code class="docutils literal notranslate"><span class="pre">directory</span></code> or <code class="docutils literal notranslate"><span class="pre">subgrid_dir</span></code> made absolute from the project directory;
+the model finds its own met for the time the run covers
+(<code class="docutils literal notranslate"><span class="pre">runtraj.models.run_window</span></code>, <code class="docutils literal notranslate"><span class="pre">met_window</span></code>). It returns a <code class="docutils literal notranslate"><span class="pre">ModelRun</span></code>: the result, the log as text, and
 the met files it read. A failed run raises <code class="docutils literal notranslate"><span class="pre">SimulationError</span></code> with its
 log. runtraj adds the release heights itself
 (<code class="docutils literal notranslate"><span class="pre">runtraj.models.run_model</span></code>).</p></li>
@@ -583,8 +590,9 @@ what a stage reads, and a release row at <code class="docutils literal notransla
 write one (<a class="reference internal" href="../reference/particles.html"><span class="doc">The Particle Table</span></a>).</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">release_rows(particles,</span> <span class="pre">release,</span> <span class="pre">config)</span></code> is for a model that writes no
 row at <code class="docutils literal notranslate"><span class="pre">age</span> <span class="pre">=</span> <span class="pre">0</span></code>: where each particle of a column or multipoint release
-started, from the particles and the run’s config. Without either, such a
-release fails.</p></li>
+started, from the particles and the run’s config. For a column release the
+height is the center of the slab the particle stands for, and becomes its
+<code class="docutils literal notranslate"><span class="pre">release_height</span></code> as it is. Without either, such a release fails.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">columns(config)</span></code> names the particle columns a run with <code class="docutils literal notranslate"><span class="pre">config</span></code>
 writes, by the particle table’s names: the required ones by default.
 HYSPLIT’s are its <code class="docutils literal notranslate"><span class="pre">varsiwant</span></code>, FLEXPART’s a fixed set. <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">check</span></code>
@@ -626,13 +634,23 @@ that makes the core depend on something only HYSPLIT does fails there.
 Test a change to the core on the toy as well as on HYSPLIT.</p>
 <p><code class="docutils literal notranslate"><span class="pre">runtraj.testing.check_model(model,</span> <span class="pre">config,</span> <span class="pre">met,</span> <span class="pre">release)</span></code> checks the
 promises a model keeps: its config uses no key runtraj records beside it
-(<code class="docutils literal notranslate"><span class="pre">RESERVED_SETTINGS</span></code>) and its record reads back, also for its realizations;
+(<code class="docutils literal notranslate"><span class="pre">RESERVED_SETTINGS</span></code>; loading the model by import path refuses it too) and its record reads back, also for its realizations;
 its build makes a <code class="docutils literal notranslate"><span class="pre">ModelInfo</span></code>; and, given a release, the release is run
 through the same code a project’s run uses (<code class="docutils literal notranslate"><span class="pre">run</span></code> with a <code class="docutils literal notranslate"><span class="pre">timeout</span></code>), so its particles have the
 table’s columns and every one <code class="docutils literal notranslate"><span class="pre">columns</span></code> promises, ages that go the way <code class="docutils literal notranslate"><span class="pre">n_hours</span></code> does, release heights, and
 a particle file that stores them. A release its <code class="docutils literal notranslate"><span class="pre">check_releases</span></code> lists must
 be refused, not run. Call it in the tests of a model of your own, with a
 point, a column and a multipoint release.</p>
+<p><code class="docutils literal notranslate"><span class="pre">runtraj.testing.check_end_of_met(met,</span> <span class="pre">steps,</span> <span class="pre">files,</span> <span class="pre">run)</span></code> checks the
+files a run gets at its end. You give it the met steps a folder holds and
+the file of each, and a function that returns the files of a run; it asks
+for backward and forward runs that end between two steps, on a step, on the
+last step of a file and on the last step of the folder, and holds each to
+the steps it needs, with the next one where <code class="docutils literal notranslate"><span class="pre">needs_next_step</span></code> is set.
+Given a function that runs the model, it also checks that every particle
+reaches the end and that the last output has no NaN. Call it on files with
+steps an hour apart and with steps several hours apart;
+<code class="docutils literal notranslate"><span class="pre">tests/models/test_end_of_met.py</span></code> does for HYSPLIT and FLEXPART.</p>
 </section>
 <section id="adding-a-stage">
 <h2>Adding a stage<a class="headerlink" href="#adding-a-stage" title="Link to this heading">#</a></h2>

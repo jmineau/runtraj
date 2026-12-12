@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Concentration Grids &#8212; runtraj 0.1.0a9</title>
+    <title>Concentration Grids &#8212; runtraj 0.1.0a10</title>
   
   
   
@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=6a26d4b7"></script>
+    <script src="../_static/documentation_options.js?v=becdc604"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -52,7 +52,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a10';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9" />
+  <meta name="docsearch:version" content="0.1.0a10" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -441,6 +441,7 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">FLEXPART</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="flexpart.html">FLEXPART</a></li>
+<li class="toctree-l1"><a class="reference internal" href="flexpart_users.html">runtraj For FLEXPART Users</a></li>
 </ul>
 </div>
 </nav></div>
@@ -520,16 +521,15 @@ for 3 hours on a grid of 0.02° cells around the release, in a layer 100 m
 deep, as hourly averages:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [1]: </span><span class="kn">import</span><span class="w"> </span><span class="nn">runtraj</span>
 
-<span class="gp">In [2]: </span><span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">run_model</span>
-
-<span class="gp">In [3]: </span><span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models.hysplit</span><span class="w"> </span><span class="kn">import</span> <span class="n">HysplitConfig</span><span class="p">,</span> <span class="n">HysplitMetConfig</span>
-
-<span class="gp">In [4]: </span><span class="n">start</span> <span class="o">=</span> <span class="n">runtraj</span><span class="o">.</span><span class="n">PointRelease</span><span class="p">(</span>
-<span class="gp">   ...: </span>    <span class="n">time</span><span class="o">=</span><span class="s2">"2021-07-15 01:00"</span><span class="p">,</span> <span class="n">longitude</span><span class="o">=-</span><span class="mf">111.85</span><span class="p">,</span> <span class="n">latitude</span><span class="o">=</span><span class="mf">40.77</span><span class="p">,</span> <span class="n">altitude</span><span class="o">=</span><span class="mi">10</span>
+<span class="gp">In [2]: </span><span class="n">start</span> <span class="o">=</span> <span class="n">runtraj</span><span class="o">.</span><span class="n">PointRelease</span><span class="p">(</span>
+<span class="gp">   ...: </span>    <span class="n">time</span><span class="o">=</span><span class="s2">"2021-07-15 01:00"</span><span class="p">,</span> <span class="n">longitude</span><span class="o">=-</span><span class="mf">111.85</span><span class="p">,</span> <span class="n">latitude</span><span class="o">=</span><span class="mf">40.77</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">10</span>
 <span class="gp">   ...: </span><span class="p">)</span>
 <span class="gp">   ...: </span>
 
-<span class="gp">In [5]: </span><span class="n">config</span> <span class="o">=</span> <span class="n">HysplitConfig</span><span class="p">(</span>
+<span class="gp">In [3]: </span><span class="n">tree</span> <span class="o">=</span> <span class="n">runtraj</span><span class="o">.</span><span class="n">run_trajectories</span><span class="p">(</span>
+<span class="gp">   ...: </span>    <span class="n">start</span><span class="p">,</span>
+<span class="gp">   ...: </span>    <span class="n">met_dir</span><span class="p">,</span>
+<span class="gp">   ...: </span>    <span class="n">model</span><span class="o">=</span><span class="s2">"hysplit"</span><span class="p">,</span>
 <span class="gp">   ...: </span>    <span class="n">n_hours</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
 <span class="gp">   ...: </span>    <span class="n">numpar</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
 <span class="gp">   ...: </span>    <span class="n">mode</span><span class="o">=</span><span class="s2">"concentration"</span><span class="p">,</span>
@@ -540,12 +540,10 @@ deep, as hourly averages:</p>
 <span class="gp">   ...: </span><span class="p">)</span>
 <span class="gp">   ...: </span>
 
-<span class="gp">In [6]: </span><span class="n">tree</span> <span class="o">=</span> <span class="n">run_model</span><span class="p">(</span><span class="s2">"hysplit"</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">HysplitMetConfig</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span><span class="n">met_dir</span><span class="p">))</span><span class="o">.</span><span class="n">result</span>
+<span class="gp">In [4]: </span><span class="n">slc</span> <span class="o">=</span> <span class="n">tree</span><span class="p">[</span><span class="s2">"slc"</span><span class="p">]</span><span class="o">.</span><span class="n">to_dataset</span><span class="p">()</span>
 
-<span class="gp">In [7]: </span><span class="n">slc</span> <span class="o">=</span> <span class="n">tree</span><span class="p">[</span><span class="s2">"slc"</span><span class="p">]</span><span class="o">.</span><span class="n">to_dataset</span><span class="p">()</span>
-
-<span class="gp">In [8]: </span><span class="n">slc</span>
-<span class="gh">Out[8]: </span>
+<span class="gp">In [5]: </span><span class="n">slc</span>
+<span class="gh">Out[5]: </span>
 <span class="go">&lt;xarray.Dataset&gt; Size: 32kB</span>
 <span class="go">Dimensions:   (time: 3, z: 1, lat: 51, lon: 51)</span>
 <span class="go">Coordinates:</span>
@@ -572,10 +570,10 @@ With <code class="docutils literal notranslate"><span class="pre">cmass:</span> 
 no deposition is counted at <code class="docutils literal notranslate"><span class="pre">z</span> <span class="pre">=</span> <span class="pre">0</span></code>; the variable’s <code class="docutils literal notranslate"><span class="pre">units</span></code> and
 <code class="docutils literal notranslate"><span class="pre">long_name</span></code> attributes say which you have. The cells HYSPLIT did not write are zero. Where did the most pass in the
 first hour?</p>
-<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [9]: </span><span class="n">first</span> <span class="o">=</span> <span class="n">slc</span><span class="p">[</span><span class="s2">"TEST"</span><span class="p">]</span><span class="o">.</span><span class="n">isel</span><span class="p">(</span><span class="n">time</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [6]: </span><span class="n">first</span> <span class="o">=</span> <span class="n">slc</span><span class="p">[</span><span class="s2">"TEST"</span><span class="p">]</span><span class="o">.</span><span class="n">isel</span><span class="p">(</span><span class="n">time</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 
-<span class="gp">In [10]: </span><span class="n">first</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">first</span> <span class="o">==</span> <span class="n">first</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="gh">Out[10]: </span>
+<span class="gp">In [7]: </span><span class="n">first</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">first</span> <span class="o">==</span> <span class="n">first</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gh">Out[7]: </span>
 <span class="go">&lt;xarray.DataArray 'TEST' (lat: 1, lon: 1)&gt; Size: 4B</span>
 <span class="go">array([[1.3544904e-10]], dtype=float32)</span>
 <span class="go">Coordinates:</span>
@@ -598,10 +596,10 @@ go to, are in <a class="reference internal" href="../reference/hysplit.html#hysp
 released at every release location and counted on every grid. A pollutant
 is HYSPLIT’s four-letter identifier and its emission, and, for a pollutant
 that is removed, its deposition, wet removal and decay in HYSPLIT’s units
-(<a class="reference internal" href="../reference/_api/runtraj.models.hysplit.Pollutant.html#runtraj.models.hysplit.Pollutant" title="runtraj.models.hysplit.Pollutant"><code class="xref py py-class docutils literal notranslate"><span class="pre">Pollutant</span></code></a>). All zero, the default, is a
+(<a class="reference internal" href="../reference/api/runtraj.models.hysplit.Pollutant.html#runtraj.models.hysplit.Pollutant" title="runtraj.models.hysplit.Pollutant"><code class="xref py py-class docutils literal notranslate"><span class="pre">Pollutant</span></code></a>). All zero, the default, is a
 gas that is not removed.</p>
 <p>A grid is a regular latitude-longitude grid
-(<a class="reference internal" href="../reference/_api/runtraj.models.hysplit.ConcentrationGrid.html#runtraj.models.hysplit.ConcentrationGrid" title="runtraj.models.hysplit.ConcentrationGrid"><code class="xref py py-class docutils literal notranslate"><span class="pre">ConcentrationGrid</span></code></a>): its center (unset,
+(<a class="reference internal" href="../reference/api/runtraj.models.hysplit.ConcentrationGrid.html#runtraj.models.hysplit.ConcentrationGrid" title="runtraj.models.hysplit.ConcentrationGrid"><code class="xref py py-class docutils literal notranslate"><span class="pre">ConcentrationGrid</span></code></a>): its center (unset,
 the release; we recommend this for releases at many places), its spacing
 and span in degrees, its levels, and its samples. <code class="docutils literal notranslate"><span class="pre">sampling</span></code> is
 <code class="docutils literal notranslate"><span class="pre">average</span></code> (the mean over each interval, the default), <code class="docutils literal notranslate"><span class="pre">snapshot</span></code> (the
@@ -640,7 +638,7 @@ particles unless its class says another type (its <code class="docutils literal 
 particles is refused on a concentration variant; give the variant
 <code class="docutils literal notranslate"><span class="pre">&lt;stage&gt;:</span> <span class="pre">null</span></code> under <code class="docutils literal notranslate"><span class="pre">stages</span></code>. The particle
 transforms and the plots of particles are for particles too.
-<a class="reference internal" href="../reference/_api/runtraj.run_trajectories.html#runtraj.run_trajectories" title="runtraj.run_trajectories"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.run_trajectories()</span></code></a> runs one release in any mode, and returns
+<a class="reference internal" href="../reference/api/runtraj.run_trajectories.html#runtraj.run_trajectories" title="runtraj.run_trajectories"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.run_trajectories()</span></code></a> runs one release in any mode, and returns
 the tree of grids in this one.</p>
 <p>runtraj does not yet expose time-varying emissions (<code class="docutils literal notranslate"><span class="pre">EMITIMES</span></code>) or
 sampling that starts or stops inside the run; open an issue if you need

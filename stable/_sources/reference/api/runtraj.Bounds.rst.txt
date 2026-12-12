@@ -1,0 +1,28 @@
+﻿runtraj.Bounds
+==============
+
+.. currentmodule:: runtraj
+
+
+
+
+
+
+.. class-signature:: runtraj.Bounds
+
+.. class-parameters:: runtraj.Bounds
+
+
+
+
+Methods
+-------
+
+.. autosummary::
+   :toctree:
+
+   ~Bounds.contains
+   ~Bounds.from_bbox
+
+
+

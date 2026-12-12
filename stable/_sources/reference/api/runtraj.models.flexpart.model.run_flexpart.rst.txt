@@ -1,0 +1,6 @@
+﻿runtraj.models.flexpart.model.run\_flexpart
+===========================================
+
+.. currentmodule:: runtraj.models.flexpart.model
+
+.. autofunction:: run_flexpart

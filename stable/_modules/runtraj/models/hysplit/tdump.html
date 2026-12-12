@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>runtraj.models.hysplit.tdump &#8212; runtraj 0.1.0a9</title>
+    <title>runtraj.models.hysplit.tdump &#8212; runtraj 0.1.0a10</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=6a26d4b7"></script>
+    <script src="../../../../_static/documentation_options.js?v=becdc604"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a10';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9" />
+  <meta name="docsearch:version" content="0.1.0a10" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -495,7 +495,7 @@
 
 
 <div class="viewcode-block" id="read_tdump">
-<a class="viewcode-back" href="../../../../reference/_api/runtraj.models.hysplit.read_tdump.html#runtraj.models.hysplit.read_tdump">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.read_tdump.html#runtraj.models.hysplit.read_tdump">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">read_tdump</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Read a trajectory file ``hyts_std`` wrote.</span>
@@ -569,8 +569,7 @@
             <span class="s2">"day"</span><span class="p">:</span> <span class="n">raw</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span>
             <span class="s2">"hour"</span><span class="p">:</span> <span class="n">raw</span><span class="p">[</span><span class="mi">5</span><span class="p">],</span>
             <span class="s2">"minute"</span><span class="p">:</span> <span class="n">raw</span><span class="p">[</span><span class="mi">6</span><span class="p">],</span>
-        <span class="p">},</span>
-        <span class="n">utc</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="p">}</span>
     <span class="p">)</span>
     <span class="n">table</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"trajectory"</span><span class="p">:</span> <span class="n">raw</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">"int32"</span><span class="p">),</span> <span class="s2">"time"</span><span class="p">:</span> <span class="n">time</span><span class="p">})</span>
     <span class="n">start</span> <span class="o">=</span> <span class="n">table</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"trajectory"</span><span class="p">)[</span><span class="s2">"time"</span><span class="p">]</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="s2">"first"</span><span class="p">)</span>

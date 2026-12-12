@@ -1,0 +1,6 @@
+﻿runtraj.models.hysplit.config.UNREAD\_SETTINGS
+==============================================
+
+.. currentmodule:: runtraj.models.hysplit.config
+
+.. autodata:: UNREAD_SETTINGS

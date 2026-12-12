@@ -1,0 +1,6 @@
+﻿runtraj.execution.slurm.max\_array\_size
+========================================
+
+.. currentmodule:: runtraj.execution.slurm
+
+.. autofunction:: max_array_size

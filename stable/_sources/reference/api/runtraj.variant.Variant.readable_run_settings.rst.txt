@@ -1,0 +1,6 @@
+runtraj.variant.Variant.readable\_run\_settings
+===============================================
+
+.. currentmodule:: runtraj.variant
+
+.. autoproperty:: Variant.readable_run_settings

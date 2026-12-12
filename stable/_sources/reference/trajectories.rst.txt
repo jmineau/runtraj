@@ -24,7 +24,7 @@ simulation's and :meth:`runtraj.Project.trajectories` many.
        order of the points. Stored as int32.
    * - ``time``
      - UTC
-     - When the row is.
+     - When the row is, without a time zone, as in the particle table.
    * - ``age``
      - s
      - Time since the release, negative in a backward run. Each
@@ -113,7 +113,7 @@ column that holds the release id. Its metadata is a particle file's:
 ``runtraj:hash`` and ``runtraj:version``.
 
 .. autosummary::
-   :toctree: _api
+   :toctree: api
    :nosignatures:
 
    TRAJECTORY_SCHEMA

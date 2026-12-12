@@ -5,6 +5,11 @@ This page runs HYSPLIT for one release and looks at its particles, then
 runs the same release as a project, which is how many releases are run.
 Install runtraj and get HYSPLIT first (:doc:`installation`).
 
+FLEXPART runs through the same steps, with ``model="flexpart"`` and a
+``flexpart`` block in place of the ``hysplit`` one:
+:doc:`../guides/flexpart_users` has the same first run, and
+:doc:`../guides/flexpart` the project.
+
 Before you start
 ----------------
 
@@ -30,7 +35,6 @@ into a folder you choose. This needs the ``download`` extra.
    met = {
        "download": "hrrr",                   # which NOAA ARL archive
        "directory": "/path/to/download/folder",
-       "subgrid_enable": True,               # keep only your region
        "subgrid_bounds": {"xmin": -114, "xmax": -110, "ymin": 39, "ymax": 42},
    }
 
@@ -56,7 +60,7 @@ ground on the University of Utah campus, at noon local time (19:00 UTC) on
        time="2021-01-14 19:00",   # UTC
        longitude=-111.848,
        latitude=40.766,
-       altitude=10,               # meters above ground level
+       height=10,               # meters above ground level
    )
 
 .. This page runs when the docs are built. It uses the met files the tests
@@ -90,6 +94,7 @@ follows them through the meteorology:
        numpar=100,      # number of particles to release
        krand=2,         # the random numbers a seed can fix
        seed=42,         # same seed, same particles
+       # directory="/path/to/hysplit",  # the model's folder, unless hycs_std is on PATH
    )
 
 ``n_hours``
@@ -106,6 +111,11 @@ follows them through the meteorology:
    HYSPLIT draws random numbers for the turbulence that moves each particle.
    ``krand=2`` with a ``seed`` makes the draws the same on every run, so your
    particles match the ones on this page.
+
+``directory``
+   The transport model's folder: where you unpacked HYSPLIT
+   (:ref:`get-hysplit`), or for ``model="flexpart"`` its checkout. Leave it
+   out when ``hycs_std`` is on ``PATH``.
 
 Every other HYSPLIT setting takes HYSPLIT's own default.
 :doc:`../guides/hysplit_users` lists the settings and where each goes in
@@ -241,7 +251,7 @@ line:
 
 .. code-block:: text
 
-   time,longitude,latitude,altitude
+   time,longitude,latitude,height
    2021-01-14 19:00:00,-111.848,40.766,10
 
 Then check the project, run it, and look at the result:
@@ -264,6 +274,7 @@ prints ``No problems found.`` and exits with 0.
 Next steps
 ----------
 
+- Run FLEXPART in place of HYSPLIT: :doc:`../guides/flexpart`
 - Set up a project of your own, with variants: :doc:`../guides/projects`
 - Understand the different release types: :doc:`../guides/releases`
 - Read and plot the particles of many simulations: :doc:`../guides/particles`

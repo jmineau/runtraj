@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>runtraj.transforms.pressure_weighting &#8212; runtraj 0.1.0a9</title>
+    <title>runtraj.transforms.pressure_weighting &#8212; runtraj 0.1.0a10</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=6a26d4b7"></script>
+    <script src="../../../_static/documentation_options.js?v=becdc604"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a10';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9" />
+  <meta name="docsearch:version" content="0.1.0a10" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -461,7 +461,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">ClassVar</span><span class="p">,</span> <span class="n">Literal</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Literal</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
@@ -474,11 +474,11 @@
 
 
 <div class="viewcode-block" id="particle_pwf">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.transforms.particle_pwf.html#runtraj.transforms.particle_pwf">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.transforms.particle_pwf.html#runtraj.transforms.particle_pwf">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">particle_pwf</span><span class="p">(</span>
     <span class="n">particles</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
     <span class="n">surface_pressure</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">altitude_ref</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"agl"</span><span class="p">,</span> <span class="s2">"msl"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"agl"</span><span class="p">,</span>
+    <span class="n">height_ref</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"agl"</span><span class="p">,</span> <span class="s2">"msl"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"agl"</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return each particle's release pressure and pressure weight.</span>
@@ -516,18 +516,18 @@
 <span class="sd">        gives the bottom slab more weight and the others less. Defaults to</span>
 <span class="sd">        the fitted curve at the ground. It must not be below the pressure at</span>
 <span class="sd">        the lowest release height.</span>
-<span class="sd">    altitude_ref : {"agl", "msl"}, default "agl"</span>
-<span class="sd">        Vertical reference of the release heights, ``release.altitude_ref``.</span>
+<span class="sd">    height_ref : {"agl", "msl"}, default "agl"</span>
+<span class="sd">        Vertical reference of the release heights, ``release.height_ref``.</span>
 <span class="sd">        With ``"msl"`` the fit is made against ``zagl + terrain_height`` so that it can</span>
 <span class="sd">        be evaluated at the release heights, and the ground closing the</span>
 <span class="sd">        bottom slab is the terrain under the lowest release height.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
-<span class="sd">    xpres : pandas.Series</span>
+<span class="sd">    release_pressure : pandas.Series</span>
 <span class="sd">        Release pressure of each particle in hPa, from the fitted curve,</span>
 <span class="sd">        indexed by ``particle``.</span>
-<span class="sd">    pwf : pandas.Series</span>
+<span class="sd">    pressure_weight : pandas.Series</span>
 <span class="sd">        Pressure weight of each particle, indexed by ``particle``. The weights</span>
 <span class="sd">        sum to the fraction of the atmosphere's mass inside the column,</span>
 <span class="sd">        ``(p_sfc - p_top) / p_sfc``. The rest lies above the column top,</span>
@@ -550,10 +550,10 @@
 
     <span class="c1"># Particle heights in the release's own vertical reference, so the fit</span>
     <span class="c1"># can be evaluated at the release heights.</span>
-    <span class="k">if</span> <span class="n">altitude_ref</span> <span class="o">==</span> <span class="s2">"msl"</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">height_ref</span> <span class="o">==</span> <span class="s2">"msl"</span><span class="p">:</span>
         <span class="k">if</span> <span class="s2">"terrain_height"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">particles</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">"Pressure weighting for a release with altitude_ref='msl' "</span>
+                <span class="s2">"Pressure weighting for a release with height_ref='msl' "</span>
                 <span class="s2">"requires the 'terrain_height' particle variable; run the transport model "</span>
                 <span class="s2">"with it (HYSPLIT: add zsfc to varsiwant)."</span>
             <span class="p">)</span>
@@ -587,7 +587,9 @@
     <span class="k">if</span> <span class="n">zsfc</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">at_bottom</span> <span class="o">=</span> <span class="n">z_release</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="o">==</span> <span class="n">heights</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
         <span class="n">z_ground</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">zsfc</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()[</span><span class="n">at_bottom</span><span class="p">]))</span>
-    <span class="n">xpres</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">b</span> <span class="o">+</span> <span class="n">a</span> <span class="o">*</span> <span class="n">z_release</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()),</span> <span class="n">index</span><span class="o">=</span><span class="n">z_release</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+    <span class="n">release_pressure</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">b</span> <span class="o">+</span> <span class="n">a</span> <span class="o">*</span> <span class="n">z_release</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()),</span> <span class="n">index</span><span class="o">=</span><span class="n">z_release</span><span class="o">.</span><span class="n">index</span>
+    <span class="p">)</span>
 
     <span class="c1"># One slab per distinct release height, surface upward, shared evenly by</span>
     <span class="c1"># the particles released at that height.</span>
@@ -612,13 +614,13 @@
     <span class="n">slab</span> <span class="o">=</span> <span class="p">(</span><span class="n">lower_edges</span> <span class="o">-</span> <span class="n">upper_edges</span><span class="p">)</span> <span class="o">/</span> <span class="n">p_sfc</span>
     <span class="n">level</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">heights</span><span class="p">,</span> <span class="n">z_release</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">())</span>
     <span class="n">count</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">level</span><span class="p">,</span> <span class="n">minlength</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">heights</span><span class="p">))</span>
-    <span class="n">pwf</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">slab</span><span class="p">[</span><span class="n">level</span><span class="p">]</span> <span class="o">/</span> <span class="n">count</span><span class="p">[</span><span class="n">level</span><span class="p">],</span> <span class="n">index</span><span class="o">=</span><span class="n">z_release</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">xpres</span><span class="p">,</span> <span class="n">pwf</span></div>
+    <span class="n">pressure_weight</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">slab</span><span class="p">[</span><span class="n">level</span><span class="p">]</span> <span class="o">/</span> <span class="n">count</span><span class="p">[</span><span class="n">level</span><span class="p">],</span> <span class="n">index</span><span class="o">=</span><span class="n">z_release</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">release_pressure</span><span class="p">,</span> <span class="n">pressure_weight</span></div>
 
 
 
 <div class="viewcode-block" id="PressureWeighting">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.transforms.PressureWeighting.html#runtraj.transforms.PressureWeighting">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.transforms.PressureWeighting.html#runtraj.transforms.PressureWeighting">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">PressureWeighting</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Transform that weights each particle by its share of the column's air mass.</span>
@@ -627,17 +629,13 @@
 <span class="sd">    pressures (see :func:`particle_pwf`). They are multiplied by the</span>
 <span class="sd">    number of particles, so a mean over the particles, as a stage takes,</span>
 <span class="sd">    does not change with the number of particles. The particles of a multipoint release share their point's</span>
-<span class="sd">    weight evenly. Adds ``xpres`` (release pressure, hPa) and ``pwf``</span>
+<span class="sd">    weight evenly. Adds ``release_pressure`` (release pressure, hPa) and ``pressure_weight``</span>
 <span class="sd">    columns. Requires ``pressure`` and ``zagl`` among the particle variables (both</span>
 <span class="sd">    in HYSPLIT's default ``varsiwant``), and ``terrain_height`` for a release with</span>
-<span class="sd">    ``altitude_ref="msl"``.</span>
+<span class="sd">    ``height_ref="msl"``.</span>
 <span class="sd">    """</span>
 
     <span class="n">model_config</span> <span class="o">=</span> <span class="n">ConfigDict</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-
-    <span class="c1">#: It reads ``terrain_height`` for a release above sea level, so a stage's check</span>
-    <span class="c1">#: can say when the transport model does not write it.</span>
-    <span class="n">reads_zsfc</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
 
     <span class="n">kind</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"pressure_weighting"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"pressure_weighting"</span>
     <span class="n">surface_pressure</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
@@ -652,7 +650,7 @@
     <span class="p">)</span>
 
 <div class="viewcode-block" id="PressureWeighting.apply">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.transforms.PressureWeighting.apply.html#runtraj.transforms.PressureWeighting.apply">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.transforms.PressureWeighting.apply.html#runtraj.transforms.PressureWeighting.apply">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">apply</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">particles</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
@@ -662,19 +660,21 @@
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the particles with ``weight`` multiplied by the pressure weight.</span>
 
-<span class="sd">        The release heights are in the release's ``altitude_ref``, and</span>
+<span class="sd">        The release heights are in the release's ``height_ref``, and</span>
 <span class="sd">        taken to be above ground without a release. A table of several</span>
 <span class="sd">        simulations is weighted one simulation at a time.</span>
 <span class="sd">        """</span>
-        <span class="n">altitude_ref</span> <span class="o">=</span> <span class="n">release</span><span class="o">.</span><span class="n">altitude_ref</span> <span class="k">if</span> <span class="n">release</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">"agl"</span>
+        <span class="n">height_ref</span> <span class="o">=</span> <span class="n">release</span><span class="o">.</span><span class="n">height_ref</span> <span class="k">if</span> <span class="n">release</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">"agl"</span>
 
         <span class="k">def</span><span class="w"> </span><span class="nf">one</span><span class="p">(</span><span class="n">rows</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-            <span class="n">xpres</span><span class="p">,</span> <span class="n">pwf</span> <span class="o">=</span> <span class="n">particle_pwf</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">surface_pressure</span><span class="p">,</span> <span class="n">altitude_ref</span><span class="p">)</span>
+            <span class="n">release_pressure</span><span class="p">,</span> <span class="n">pressure_weight</span> <span class="o">=</span> <span class="n">particle_pwf</span><span class="p">(</span>
+                <span class="n">rows</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">surface_pressure</span><span class="p">,</span> <span class="n">height_ref</span>
+            <span class="p">)</span>
             <span class="n">out</span> <span class="o">=</span> <span class="n">rows</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
             <span class="n">ids</span> <span class="o">=</span> <span class="n">out</span><span class="p">[</span><span class="s2">"particle"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
-            <span class="n">out</span><span class="p">[</span><span class="s2">"xpres"</span><span class="p">]</span> <span class="o">=</span> <span class="n">xpres</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
-            <span class="n">out</span><span class="p">[</span><span class="s2">"pwf"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pwf</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
-            <span class="k">return</span> <span class="n">weigh</span><span class="p">(</span><span class="n">out</span><span class="p">,</span> <span class="n">out</span><span class="p">[</span><span class="s2">"pwf"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">pwf</span><span class="p">))</span>
+            <span class="n">out</span><span class="p">[</span><span class="s2">"release_pressure"</span><span class="p">]</span> <span class="o">=</span> <span class="n">release_pressure</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+            <span class="n">out</span><span class="p">[</span><span class="s2">"pressure_weight"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pressure_weight</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+            <span class="k">return</span> <span class="n">weigh</span><span class="p">(</span><span class="n">out</span><span class="p">,</span> <span class="n">out</span><span class="p">[</span><span class="s2">"pressure_weight"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">pressure_weight</span><span class="p">))</span>
 
         <span class="k">return</span> <span class="n">per_simulation</span><span class="p">(</span><span class="n">particles</span><span class="p">,</span> <span class="n">one</span><span class="p">)</span></div>
 </div>

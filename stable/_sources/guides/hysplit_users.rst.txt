@@ -38,7 +38,7 @@ you it is the starting time and starting locations of ``CONTROL``:
    * - Two heights at one location, a line source
      - A :class:`~runtraj.ColumnRelease`
    * - ``KMSL``, heights above ground or above sea level
-     - The release's ``altitude_ref``, ``"agl"`` or ``"msl"``
+     - The release's ``height_ref``, ``"agl"`` or ``"msl"``
    * - The settings of one ``CONTROL`` and ``SETUP.CFG``
      - A variant, a named set of settings
    * - The particle positions you read after a run
@@ -56,7 +56,7 @@ hour and are followed 6 hours forward:
    import runtraj
 
    start = runtraj.PointRelease(
-       time="2021-07-15 01:00", longitude=-111.85, latitude=40.77, altitude=500
+       time="2021-07-15 01:00", longitude=-111.85, latitude=40.77, height=500
    )
    cloud = runtraj.run_trajectories(
        start, met_dir, model="hysplit", n_hours=6, numpar=200, emisshrs=1.0,
@@ -114,13 +114,13 @@ The starting points go in ``releases.csv``, one row each:
 
 .. code-block:: text
 
-   time,longitude,latitude,altitude
+   time,longitude,latitude,height
    2021-07-15 01:00:00,-111.85,40.77,500
    2021-07-15 13:00:00,-111.85,40.77,500
 
 ``runtraj run ./my_project`` runs them here, and ``runtraj submit
-./my_project --backend slurm`` as a Slurm job array (:doc:`slurm`; PBS and
-Kubernetes have their own guides). Then read the particles
+./my_project``, with an ``execution: slurm`` block in ``config.yaml``, as a
+Slurm job array (:doc:`slurm`; PBS and Kubernetes have their own guides). Then read the particles
 of any selection of runs as one table:
 
 .. code-block:: python
@@ -143,8 +143,11 @@ file (``capemin``, ``cpack``, ``kblt``, ``kmixd``, ``krand``,
 ``vscales``) is left out unless you give it, so HYSPLIT chooses. Some act
 only with another: the puff settings when ``initd`` releases puffs, and
 ``pinpf`` when ``ninit`` reads particles from a file. ``delt`` has no
-effect, since HYSPLIT steps 1 minute with ``ICHEM=8``. runtraj writes the
-rest itself:
+effect, since HYSPLIT steps 1 minute with ``ICHEM=8``, and no program reads
+``kagl``, ``nstr``, ``nver``, ``mhrs`` or ``p10f`` in this mode, so
+``config.yaml`` may not set them to anything but their defaults: delete such a
+line (``delt``, ``kagl`` and ``mhrs`` are the common ones). A run record that
+already holds one still reads. runtraj writes the rest itself:
 
 .. list-table::
    :header-rows: 1
@@ -168,7 +171,7 @@ rest itself:
        (:doc:`concentration`); with ``mode: trajectory``, the two lines
        ``hyts_std`` reads in their place (:doc:`trajectories`)
    * - ``SETUP.CFG`` ``KMSL``
-     - The release's ``altitude_ref``
+     - The release's ``height_ref``
    * - ``SETUP.CFG`` ``MAXPAR``
      - ``maxpar``, or when unset enough for ``numpar`` shared over the locations
    * - ``SETUP.CFG`` ``IVMAX``
@@ -177,8 +180,8 @@ rest itself:
      - ``seed``, written as ``-(seed + 1)``
    * - ``SETUP.CFG`` ``WINDERRTF``, ``ZICONTROLTF``
      - The wind and mixed-layer error settings, and ``ziscale``; with
-       ``ziscale`` on HYSPLIT 5.3.0 and later, ``WINDERRTF`` is 2 less,
-       because ``hycs_std`` adds 2 itself once it has read ``ZICONTROL``
+       ``ziscale`` on HYSPLIT 5.3.0 and later, ``WINDERRTF`` is 2 less
+       (:ref:`hysplit-versions`)
    * - ``SETUP.CFG`` ``ICHEM``, ``IDSP``
      - 8 and 2, the only values with which HYSPLIT writes particles
        (:data:`~runtraj.models.hysplit.config.FIXED_SETUP`; ``ichem`` may

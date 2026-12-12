@@ -16,8 +16,8 @@ again.
 You choose the transport model and install it yourself. runtraj supports
 two:
 
-- `HYSPLIT <https://www.ready.noaa.gov/HYSPLIT.php>`_ (:doc:`reference/hysplit`)
-- `FLEXPART 11 <https://www.flexpart.eu>`_ (:doc:`reference/flexpart`)
+- `HYSPLIT <https://www.ready.noaa.gov/HYSPLIT.php>`_ (:doc:`guides/hysplit_users`)
+- `FLEXPART 11 <https://www.flexpart.eu>`_ (:doc:`guides/flexpart`)
 
 Another model, and what is made from the particles after a run (a stage),
 plug in by the import path of a class. PYSTILT's footprint

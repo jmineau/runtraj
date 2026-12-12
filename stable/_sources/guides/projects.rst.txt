@@ -85,11 +85,11 @@ and install the model yourself. runtraj supports two:
      - `HYSPLIT <https://www.ready.noaa.gov/HYSPLIT.php>`_, NOAA's
        Lagrangian model, on ARL met files. Its ``mode`` also makes
        concentration grids or single trajectories.
-     - :doc:`../reference/hysplit`
+     - :ref:`config-hysplit`
    * - ``flexpart``
      - `FLEXPART 11 <https://www.flexpart.eu>`_, the University of
        Vienna's open-source Lagrangian model, on ERA5 GRIB files.
-     - :doc:`../reference/flexpart`
+     - :ref:`config-flexpart`
 
 A model from another package gets a block of any name with ``class:`` and
 the import path of its class, such as ``class: mypkg.models.MyModel``
@@ -112,7 +112,7 @@ blocks you pass it to ``config.yaml`` and your releases to
            time=f"2021-01-15 {hour:02d}:00",   # UTC
            longitude=-111.848,
            latitude=40.766,
-           altitude=10,                       # meters above ground
+           height=10,                       # meters above ground
        )
        for hour in (6, 7, 8, 9)
    ]
@@ -189,7 +189,9 @@ three variants make 300 simulations. A variant may set:
    Run the variant ``N`` times, as realizations ``0`` to ``N - 1`` of one
    ensemble, each with its own random numbers. With ``krand: 2`` and a
    ``seed``, realization ``k`` runs with ``seed + k``, so the ensemble can
-   be made again. Raising ``N`` later only adds realizations.
+   be made again. Raising ``N`` later only adds realizations. FLEXPART has
+   no seed: its realizations differ only with several threads
+   (:doc:`flexpart`).
 
 ``model``
    Which block under ``models`` it runs. You need it only when ``models``

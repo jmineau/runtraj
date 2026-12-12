@@ -83,7 +83,7 @@ hours back:
    from runtraj.models import run_window
    from runtraj.models.hysplit import Met, HysplitMetConfig
 
-   hrrr = Met("hrrr", HysplitMetConfig(directory=met_dir))
+   hrrr = Met(HysplitMetConfig(directory=met_dir))
    window = run_window("2021-01-14 19:00", n_hours=-12)
    window
 
@@ -211,6 +211,10 @@ Some archives take an option of their own, written beside the others.
        domain: ak
        directory: /data/met/nams-ak
 
+An option is part of what a run records of its met, so a met with another
+option makes new results. Give each option its own ``directory``: the
+files of ``wrf27km``'s two kinds have the same names.
+
 Files come from NOAA's archive on Amazon S3. If that is slow or blocked
 where you are, set ``download_from`` to ``ftp`` or ``http``.
 
@@ -226,7 +230,6 @@ memory, which matters most for global products and on cluster nodes.
    mets:
      hrrr:
        directory: /data/met/hrrr
-       subgrid_enable: true
        subgrid_bounds: {xmin: -114, xmax: -110, ymin: 39, ymax: 42}
        subgrid_dir: /scratch/met_crops
 

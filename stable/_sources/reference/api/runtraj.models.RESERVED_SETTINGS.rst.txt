@@ -1,0 +1,6 @@
+﻿runtraj.models.RESERVED\_SETTINGS
+=================================
+
+.. currentmodule:: runtraj.models
+
+.. autodata:: RESERVED_SETTINGS

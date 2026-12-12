@@ -1,0 +1,6 @@
+﻿runtraj.models.hysplit.config.CONCENTRATION\_ONLY\_SETTINGS
+===========================================================
+
+.. currentmodule:: runtraj.models.hysplit.config
+
+.. autodata:: CONCENTRATION_ONLY_SETTINGS

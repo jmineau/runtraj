@@ -1,6 +1,0 @@
-﻿runtraj.fetch.fetch\_project
-============================
-
-.. currentmodule:: runtraj.fetch
-
-.. autofunction:: fetch_project

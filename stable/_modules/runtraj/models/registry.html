@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>runtraj.models.registry &#8212; runtraj 0.1.0a9</title>
+    <title>runtraj.models.registry &#8212; runtraj 0.1.0a10</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=6a26d4b7"></script>
+    <script src="../../../_static/documentation_options.js?v=becdc604"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a10';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9" />
+  <meta name="docsearch:version" content="0.1.0a10" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -455,7 +455,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj._plugins</span><span class="w"> </span><span class="kn">import</span> <span class="n">import_class</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">MetConfig</span><span class="p">,</span> <span class="n">TransportModel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">RESERVED_SETTINGS</span><span class="p">,</span> <span class="n">MetConfig</span><span class="p">,</span> <span class="n">TransportModel</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_hysplit</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">TransportModel</span><span class="p">:</span>
@@ -483,7 +483,7 @@
 
 
 <div class="viewcode-block" id="get_model">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.models.get_model.html#runtraj.models.get_model">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.models.get_model.html#runtraj.models.get_model">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_model</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TransportModel</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return the transport model *name* names.</span>
@@ -499,7 +499,8 @@
 <span class="sd">    ValueError</span>
 <span class="sd">        If *name* is not a model runtraj supports and not an import path, or the</span>
 <span class="sd">        class at the import path does not subclass :class:`TransportModel`</span>
-<span class="sd">        or lacks one of its required members.</span>
+<span class="sd">        or lacks one of its required members, or its config has a field</span>
+<span class="sd">        named in :data:`~runtraj.models.RESERVED_SETTINGS`.</span>
 <span class="sd">    MissingClassError</span>
 <span class="sd">        If *name* is an import path that cannot be imported on this machine</span>
 <span class="sd">        (an :class:`ImportError`).</span>
@@ -525,7 +526,14 @@
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">'s met_config_class must subclass runtraj.models.MetConfig."</span>
             <span class="p">)</span>
-        <span class="k">return</span> <span class="bp">cls</span><span class="p">()</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="bp">cls</span><span class="p">()</span>
+        <span class="n">reserved</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">RESERVED_SETTINGS</span> <span class="o">&amp;</span> <span class="nb">set</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">config_class</span><span class="o">.</span><span class="n">model_fields</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">reserved</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">'s config_class may not have a field named </span><span class="si">{</span><span class="n">reserved</span><span class="si">}</span><span class="s2">: "</span>
+                <span class="s2">"runtraj records or reads those keys beside the model's settings."</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="n">model</span>
     <span class="n">factory</span> <span class="o">=</span> <span class="n">MODELS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">factory</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>

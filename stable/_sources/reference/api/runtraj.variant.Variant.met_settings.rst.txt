@@ -1,0 +1,6 @@
+runtraj.variant.Variant.met\_settings
+=====================================
+
+.. currentmodule:: runtraj.variant
+
+.. autoproperty:: Variant.met_settings

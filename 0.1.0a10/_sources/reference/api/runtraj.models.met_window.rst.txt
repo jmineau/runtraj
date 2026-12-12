@@ -1,0 +1,6 @@
+﻿runtraj.models.met\_window
+==========================
+
+.. currentmodule:: runtraj.models
+
+.. autofunction:: met_window

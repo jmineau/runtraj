@@ -1,0 +1,6 @@
+﻿runtraj.execution.arrays.write\_submission
+==========================================
+
+.. currentmodule:: runtraj.execution.arrays
+
+.. autofunction:: write_submission

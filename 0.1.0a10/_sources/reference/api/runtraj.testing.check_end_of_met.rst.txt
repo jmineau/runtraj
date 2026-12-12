@@ -1,0 +1,6 @@
+﻿runtraj.testing.check\_end\_of\_met
+===================================
+
+.. currentmodule:: runtraj.testing
+
+.. autofunction:: check_end_of_met

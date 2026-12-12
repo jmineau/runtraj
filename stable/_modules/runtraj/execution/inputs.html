@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>runtraj.execution.inputs &#8212; runtraj 0.1.0a9</title>
+    <title>runtraj.execution.inputs &#8212; runtraj 0.1.0a10</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=6a26d4b7"></script>
+    <script src="../../../_static/documentation_options.js?v=becdc604"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a9';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1.0a10';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a9" />
+  <meta name="docsearch:version" content="0.1.0a10" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -502,7 +502,7 @@
 
 
 <div class="viewcode-block" id="hash_inputs">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.inputs.hash_inputs.html#runtraj.execution.inputs.hash_inputs">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.inputs.hash_inputs.html#runtraj.execution.inputs.hash_inputs">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">hash_inputs</span><span class="p">(</span><span class="n">directory</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return a content hash of a project folder's ``config.yaml`` and ``releases.csv``.</span>
@@ -531,7 +531,7 @@
 
 
 <div class="viewcode-block" id="push">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.inputs.push.html#runtraj.execution.inputs.push">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.inputs.push.html#runtraj.execution.inputs.push">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">push</span><span class="p">(</span><span class="n">directory</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span> <span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">releases</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Copy a project's inputs to *url*.</span>
@@ -629,7 +629,7 @@
 
 
 <div class="viewcode-block" id="pull">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.inputs.pull.html#runtraj.execution.inputs.pull">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.inputs.pull.html#runtraj.execution.inputs.pull">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">pull</span><span class="p">(</span><span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">directory</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Copy a project's inputs from *url* into *directory*, the reverse of :func:`~runtraj.execution.inputs.push`.</span>
@@ -687,7 +687,7 @@
 
 
 <div class="viewcode-block" id="copy_inputs">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.inputs.copy_inputs.html#runtraj.execution.inputs.copy_inputs">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.inputs.copy_inputs.html#runtraj.execution.inputs.copy_inputs">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">copy_inputs</span><span class="p">(</span><span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return a copy of the inputs of the project at *url*, in a folder of this process's own.</span>
@@ -718,7 +718,7 @@
 
 
 <div class="viewcode-block" id="check_output_outside_copy">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.inputs.check_output_outside_copy.html#runtraj.execution.inputs.check_output_outside_copy">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.inputs.check_output_outside_copy.html#runtraj.execution.inputs.check_output_outside_copy">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">check_output_outside_copy</span><span class="p">(</span><span class="n">project</span><span class="p">:</span> <span class="n">Project</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Raise when a run of *project*, a copy of a URL's inputs, would write its results into that copy.</span>
@@ -744,8 +744,6 @@
 
 
 
-<div class="viewcode-block" id="has_file">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.inputs.has_file.html#runtraj.execution.inputs.has_file">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">has_file</span><span class="p">(</span><span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Whether the project at *url* has the file *name*, such as ``releases.csv``.</span>
@@ -756,8 +754,7 @@
 <span class="sd">        If *url* cannot be read; a missing file is ``False``, not an error.</span>
 <span class="sd">    """</span>
     <span class="n">fs</span><span class="p">,</span> <span class="n">root</span> <span class="o">=</span> <span class="n">fsspec</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">url_to_fs</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">_exists</span><span class="p">(</span><span class="n">fs</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">root</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s1">'/'</span><span class="p">)</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
-
+    <span class="k">return</span> <span class="n">_exists</span><span class="p">(</span><span class="n">fs</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">root</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s1">'/'</span><span class="p">)</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">read_text</span><span class="p">(</span><span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
@@ -807,7 +804,7 @@
 
 
 <div class="viewcode-block" id="put">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.inputs.put.html#runtraj.execution.inputs.put">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.inputs.put.html#runtraj.execution.inputs.put">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">put</span><span class="p">(</span><span class="n">directory</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span> <span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Copy one file of a project folder to *url*, such as a ``releases.csv`` that grew.</span>
@@ -827,7 +824,7 @@
 
 
 <div class="viewcode-block" id="get">
-<a class="viewcode-back" href="../../../reference/_api/runtraj.execution.inputs.get.html#runtraj.execution.inputs.get">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/runtraj.execution.inputs.get.html#runtraj.execution.inputs.get">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">directory</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Copy one file from *url* into a project folder, the reverse of :func:`~runtraj.execution.inputs.put`.</span>
@@ -858,7 +855,6 @@
     <span class="s2">"check_output_outside_copy"</span><span class="p">,</span>
     <span class="s2">"copy_inputs"</span><span class="p">,</span>
     <span class="s2">"get"</span><span class="p">,</span>
-    <span class="s2">"has_file"</span><span class="p">,</span>
     <span class="s2">"hash_inputs"</span><span class="p">,</span>
     <span class="s2">"lock"</span><span class="p">,</span>
     <span class="s2">"pull"</span><span class="p">,</span>
