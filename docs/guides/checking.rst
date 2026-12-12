@@ -70,11 +70,14 @@ looks at share its rows. The command exits with 0 when it finds nothing and
        (:doc:`../getting_started/installation`).
    * - ``release_refused``
      - The transport model cannot run a release, and such a run fails as
-       ``RELEASE_REFUSED``. HYSPLIT's refusals are listed in its failure
-       table (:doc:`../reference/hysplit`); the usual one is a multipoint
-       release whose points share a horizontal location.
+       ``RELEASE_REFUSED``. For HYSPLIT, the usual one is a multipoint
+       release whose points share a horizontal location; for FLEXPART, a
+       multipoint release with more points than ``numpar``. Each model's
+       refusals are listed under ``RELEASE_REFUSED`` in
+       :ref:`failure-reasons`.
      - For HYSPLIT, use a ``ColumnRelease`` for a vertical column, or one
-       ``PointRelease`` per height (:doc:`releases`).
+       ``PointRelease`` per height (:doc:`releases`). For FLEXPART, raise
+       ``numpar`` to at least the number of points.
    * - ``setting_refused``
      - A setting the HYSPLIT build here would ignore or change without a
        word, which refuses every release (``release`` is empty). Which
@@ -120,8 +123,8 @@ looks at share its rows. The command exits with 0 when it finds nothing and
    * - ``met_source``
      - A FLEXPART met's files are not ERA5 as flex_extract writes it, such
        as a folder that holds GFS. A FLEXPART met makes this check,
-       ``met_directory``, ``met_files`` and ``met_domain``; the other
-       ``met_`` checks are HYSPLIT's.
+       ``met_directory``, ``met_files``, ``met_domain`` and ``met_label``;
+       the other ``met_`` checks are HYSPLIT's.
      - Use ERA5 files (:doc:`flexpart`).
    * - ``met_label``
      - Two mets of one transport model record the same settings, such as
@@ -238,21 +241,23 @@ reasons cover most failures:
 ``MET_COVERAGE``
    The meteorology does not cover the run: a file is missing or damaged, or
    the met ran out partway. The message names the file or the hours.
-   Download or crop the file again, or add the missing hours. A release
-   outside the met's grid fails this way too.
+   Download or crop the file again, or add the missing hours.
 
 ``EXIT_STATUS``
-   HYSPLIT was killed or exited with an error. A ``SIGKILL`` that runtraj
-   did not send is often the out-of-memory killer, so ask for more memory
+   The transport model was killed or ended with an error. A ``SIGKILL``
+   that runtraj did not send is often the out-of-memory killer, so ask for more memory
    per task or run fewer releases at once.
 
 ``TIMEOUT``
    The run took longer than ``timeout`` under ``execution:``. Raise it, or
    look for a slow node or a met file read over a slow filesystem.
 
-The other reasons are rarer. Every reason, with what to do, is in :doc:`../reference/hysplit` ("Failure
-reasons"). An error that is not a known reason is recorded by its class,
-such as ``ValueError``, with its traceback. That is usually a bug, and worth
+The other reasons are rarer. Every reason, what it means for HYSPLIT and
+for FLEXPART, and what to do, is in :doc:`../reference/exceptions` ("Failure
+reasons"). A release outside the met's grid is a ``met_domain`` finding of
+``runtraj check``; the reason such a run fails with depends on the model,
+and is listed there too. An error that is not a known reason is recorded
+by its class, such as ``ValueError``, with its traceback. That is usually a bug, and worth
 reporting.
 
 ``sim.log`` is the transport model's log. A failed run's :term:`workdir`,

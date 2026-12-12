@@ -105,7 +105,7 @@ partway, or records lost to null bytes), found by
 :meth:`arlmet.File.check`. Each file is checked once in a process, which
 reads every record's header: a few seconds for a 1 GB HRRR file. After the
 run, a run that stopped early with a particle more than 5 grid cells inside
-the met's grid fails the same way (:doc:`hysplit`, "Failure reasons").
+the met's grid fails the same way (:doc:`hysplit`, "Failure messages").
 
 Crops
 ~~~~~

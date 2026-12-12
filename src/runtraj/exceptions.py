@@ -23,7 +23,9 @@ class FailureReason(StrEnum):
     A transport model or runtraj raises a :class:`SimulationError` with one
     as its ``reason``, and the worker records it, by its string value, with
     the simulation. HYSPLIT's driver reads most from its log and ``WARNING``
-    file, or knows them (a timeout, no output, its exit status).
+    file, or knows them (a timeout, no output, its exit status). What each
+    reason means for each model is in the failure reasons table of the
+    exceptions reference.
     """
 
     MET_COVERAGE = "MET_COVERAGE"
