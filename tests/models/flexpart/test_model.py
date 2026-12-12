@@ -312,6 +312,7 @@ def test_met_config_takes_a_bare_directory_and_records_the_grid(era5):
     assert met.settings() == {
         "source": "era5",
         "grid": "1x1 deg, 3x3, from lat 42 lon 248",
+        "levels": {"isobaricInhPa": [800, 900, 1000], "surface": [0]},
     }
 
 
@@ -331,6 +332,19 @@ def test_met_config_records_where_its_grid_is(tmp_path):
 
     a, b = (FlexpartMetConfig(directory=tmp_path / n).settings() for n in "ab")
 
+    assert a != b
+
+
+def test_met_config_records_its_levels(tmp_path):
+    for name, levels in (("a", {900: 1000.0, 800: 2000.0}), ("b", {1000: 100.0})):
+        (tmp_path / name).mkdir()
+        write_gfs(
+            tmp_path / name / "era5.grb2", "2023-06-01 18:00", era5=True, levels=levels
+        )
+
+    a, b = (FlexpartMetConfig(directory=tmp_path / n).settings() for n in "ab")
+
+    assert a["grid"] == b["grid"]
     assert a != b
 
 
