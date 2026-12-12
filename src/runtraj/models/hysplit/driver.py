@@ -34,15 +34,12 @@ from runtraj.models.hysplit.build import (
     program_name,
 )
 from runtraj.models.hysplit.config import (
-    CONCENTRATION_ONLY_SETTINGS,
     FIXED_SETUP,
     FIXED_TRAJECTORY_SETUP,
-    PARTICLE_SETTINGS,
-    TRAJECTORY_ONLY_SETTINGS,
-    TRAJECTORY_SETUP_SETTINGS,
     WIND_ERROR_SETTINGS,
     ZI_ERROR_SETTINGS,
     HysplitConfig,
+    settings_in,
 )
 from runtraj.models.hysplit.control import ControlFile
 from runtraj.models.hysplit.failures import failure_in
@@ -68,25 +65,6 @@ LOG_FILE = "hysplit.log"
 #: How many lines of ``MESSAGE`` a run that ended badly adds to its log.
 MESSAGE_TAIL_LINES = 20
 
-#: The settings ``CONTROL`` takes; :class:`ControlFile` writes them.
-CONTROL_SETTINGS = ("n_hours", "emisshrs", "w_option", "z_top")
-
-#: Settings runtraj uses itself, in no HYSPLIT input file.
-RUNTRAJ_SETTINGS = ("directory", "mode")
-
-#: Every setting that is not a ``SETUP.CFG`` entry. All other settings are.
-NOT_IN_SETUP = frozenset(
-    {
-        *CONTROL_SETTINGS,
-        "ziscale",  # ZICONTROL
-        *WIND_ERROR_SETTINGS,
-        *ZI_ERROR_SETTINGS,
-        *RUNTRAJ_SETTINGS,
-        *CONCENTRATION_ONLY_SETTINGS,  # CONTROL and CHEMRATE.TXT
-        *TRAJECTORY_ONLY_SETTINGS,  # hyts_std's
-    }
-)
-
 
 # -- what each input file holds -----------------------------------------------
 
@@ -95,37 +73,35 @@ def setup_entries(params: HysplitConfig) -> dict[str, Any]:
     """
     Return the ``SETUP.CFG`` namelist entries of *params*, leaving out unset ones.
 
-    In the particle mode the entries of :data:`FIXED_SETUP` come first.
-    Then every setting not in :data:`NOT_IN_SETUP`, in declaration order,
-    under their own names (``DSWF`` in ``VARSIWANT`` in upper case, which
-    ``hycs_std`` 5.2 and later needs to fill it); the concentration mode leaves out the particle
-    file's settings (:data:`PARTICLE_SETTINGS`), and its ``ICHEM`` is the
-    config's ``ichem``, 0 unless set. The driver adds
+    Which settings are entries is :data:`~runtraj.models.hysplit.config.SETTING_MODES`:
+    the rest go to ``CONTROL``, ``ZICONTROL``, ``WINDERR``, ``ZIERR`` or
+    ``CHEMRATE.TXT``, or are runtraj's own. In the particle mode the entries of :data:`FIXED_SETUP` come first.
+    Then come the settings that mode writes, in declaration order, under
+    their own names (``DSWF`` in ``VARSIWANT`` in upper case, which
+    ``hycs_std`` 5.2 and later needs to fill it). The concentration mode's
+    ``ICHEM`` is the config's ``ichem``, 0 unless set. The driver adds
     ``KMSL``, ``IVMAX`` (in the particle mode), and ``WINDERRTF``, and ``MAXPAR`` when ``maxpar``
     is unset, which depend on the release locations or follow from other
     settings.
 
     A trajectory run gets :data:`FIXED_TRAJECTORY_SETUP` and the settings
-    of :data:`TRAJECTORY_SETUP_SETTINGS` only: ``hyts_std`` reads the
+    the table gives it only: ``hyts_std`` reads the
     dispersion model's entries too (``ICHEM`` and ``IDSP`` change its
     trajectories), so none of them is written. The driver adds ``KMSL``.
     """
-    if params.mode == "trajectory":
-        entries = dict(FIXED_TRAJECTORY_SETUP)
-        entries.update(
-            (name, getattr(params, name))
-            for name in TRAJECTORY_SETUP_SETTINGS
-            if getattr(params, name) is not None
-        )
-        return entries
-    particles = params.mode == "particle"
-    entries = dict(FIXED_SETUP) if particles else {}
-    skip = NOT_IN_SETUP if particles else NOT_IN_SETUP | set(PARTICLE_SETTINGS)
+    mode = params.mode
+    entries = {
+        "trajectory": FIXED_TRAJECTORY_SETUP,
+        "particle": FIXED_SETUP,
+        "concentration": {},
+    }[mode].copy()
     entries.update(
         (name, getattr(params, name))
-        for name in HysplitConfig.model_fields
-        if name not in skip and getattr(params, name) is not None
+        for name in settings_in(mode, written=True)
+        if getattr(params, name) is not None
     )
+    if mode == "trajectory":
+        return entries
     entries["zicontroltf"] = zicontroltf(params)
     if "varsiwant" in entries:
         # From 5.2.0 hycs_std turns the shortwave flux on by a case-sensitive
