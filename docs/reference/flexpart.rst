@@ -38,7 +38,8 @@ of points (``runtraj check`` lists a release that has more).
 
 FLEXPART ends some failed runs with exit status 0, so a run counts as
 complete only when its output ends with FLEXPART's closing line. Its
-output is the simulation's log.
+output is the simulation's log. A run that fails records a reason
+(:ref:`failure-reasons`).
 
 The particles
 -------------

@@ -220,7 +220,7 @@ five that reaches a met file cut short drops every particle there with no
 warning and reports ``Complete Hysplit``. So HYSPLIT's met fails a run
 before it starts when no file holds an hour it needs, or a file is damaged
 (:doc:`../reference/meteorology`), and its log is read for the warnings it
-does write (:doc:`../reference/hysplit`, "Failure reasons").
+does write (:doc:`../reference/hysplit`, "Failure messages").
 
 After the run,
 ``check_met_stop`` (``runtraj.models.hysplit.particle``) catches a silent
