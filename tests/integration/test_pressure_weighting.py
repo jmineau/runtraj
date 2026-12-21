@@ -106,8 +106,12 @@ def test_pwf_fit_absorbs_first_step_particle_scatter(met_dir, tmp_path):
     release height.  Weighting on those raw pressures directly
     would hand neighbouring particles wildly different weights; the fit is
     what keeps the profile physical.
+
+    HYSPLIT 5.5 and later also write a row at the release, which the weighting
+    reads instead; the test drops it, to fit the first output step on every version.
     """
     _, particles = _column_trajectory(met_dir, tmp_path, "pwf_scatter", numpar=1000)
+    particles = particles[particles["age"] != 0]
 
     release_height = release_coordinate(particles, "release_height").to_numpy()
     raw_pres = release_coordinate(particles, "pressure").to_numpy()

@@ -44,7 +44,7 @@ def reference_met(met_dir: Path) -> HysplitMetConfig:
 
 
 #: The HYSPLIT version ``just test-real`` runs, as ``hysplit-builds.toml``
-#: names it: ``5.4.2``, or ``dev`` for the development branch, which prints 5.4.2.
+#: names it: ``5.4.2``, or ``dev`` for NOAA's development branch.
 BUILD_VARIABLE = "RUNTRAJ_HYSPLIT_VERSION"
 
 
@@ -65,7 +65,7 @@ def hysplit_build(request) -> str:
 
 
 def since(build: str, minimum: tuple[int, int, int]) -> bool:
-    """Return whether HYSPLIT *build* is *minimum* or later; ``dev``, the coming 5.5, is later than every release."""
+    """Return whether HYSPLIT *build* is *minimum* or later; ``dev`` is later than every release."""
     return build == "dev" or version_at_least(build, minimum)
 
 

@@ -58,8 +58,7 @@ def test_a_positive_seed_gives_the_run_of_its_negative(
     tmp_path, met_dir, hysplit_build, request
 ):
     # HYSPLIT 5.4.2 and earlier ignore a positive SEED under KRAND=2 and give
-    # the unseeded run, which is why runtraj writes -(seed + 1); the
-    # development branch reads it.
+    # the unseeded run, which is why runtraj writes -(seed + 1); 5.5 reads it.
     request.applymarker(
         pytest.mark.xfail(
             not since(hysplit_build, (5, 5, 0)),
@@ -87,12 +86,12 @@ def test_krand_4_particles_differ_each_run(tmp_path, met_dir):
 def test_krand_4_concentration_differs_each_run(
     tmp_path, met_dir, hysplit_build, request
 ):
-    # The development branch reseeds KRAND=4 from SEED when IDSP is not 2
+    # From 5.5 HYSPLIT reseeds KRAND=4 from SEED when IDSP is not 2
     # (the concentration mode's default), after the clock seed was drawn.
     request.applymarker(
         pytest.mark.xfail(
-            hysplit_build == "dev",
-            reason="the development branch makes KRAND=4 repeat when IDSP is not 2",
+            since(hysplit_build, (5, 5, 0)),
+            reason="HYSPLIT 5.5 makes KRAND=4 repeat when IDSP is not 2",
             strict=True,
         )
     )

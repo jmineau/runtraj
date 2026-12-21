@@ -249,7 +249,7 @@ HYSPLIT sets its generator state to ``-1 + SEED``, and under ``krand: 2``
 its generator (``ran1``) re-initializes only from a negative state and
 gives every state of -1 or more one stream, so a positive ``SEED`` would do
 nothing. ``krand: 4`` is a clock draw with about 5000 values that HYSPLIT
-5.4.2 and earlier do not seed (the development branch does), so a seed
+5.4.2 and earlier do not seed (5.5 does), so a seed
 under it is recorded and has no effect there; ``krand: 1`` uses it only for
 the initial turbulent velocity, so ``seed`` requires ``krand: 2`` or ``4``. ``krand`` is held to
 HYSPLIT's documented modes because any other value silently breaks the turbulence
@@ -261,7 +261,8 @@ Pressure weighting
 ^^^^^^^^^^^^^^^^^^
 
 :func:`~runtraj.transforms.particle_pwf` fits ``ln p = b + a·z`` to the
-particles' first-step heights and pressures and gives each release height
+heights and pressures of each particle's first row (its release row from
+HYSPLIT 5.5, else its first output step) and gives each release height
 the pressure slab centered on it, split evenly among the particles released
 there. The fit is load-bearing. HYSPLIT's first output step is already one
 time step of turbulence past release: on a real 1000-particle column, 394

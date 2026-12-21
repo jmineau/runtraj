@@ -29,10 +29,11 @@ def particle_pwf(
     Return each particle's release pressure and pressure weight.
 
     Following Wu et al. (2018, *Geosci. Model Dev.* 11, 4843), a hypsometric curve
-    ``ln p = b + a·z`` is fit to the particles' first-step heights and
-    pressures. The fit smooths out the one time step of turbulence between
-    release and the first output, and gives a surface pressure when none is
-    supplied. It is evaluated at each release height, and the spacing
+    ``ln p = b + a·z`` is fit to the heights and pressures of each particle's
+    first row: its release row where the model writes one (HYSPLIT 5.5 and
+    later), else its first output step. The fit smooths out the one time step
+    of turbulence between release and the first output, and gives a surface
+    pressure when none is supplied. It is evaluated at each release height, and the spacing
     between neighboring release pressures gives the air mass each release
     height represents.
 

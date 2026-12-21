@@ -655,9 +655,9 @@ class HysplitConfig(TransportConfig):
             "Random seed for a reproducible run. Different seeds give "
             "different runs. Requires ``krand: 2`` or ``krand: 4``. HYSPLIT 5.4.2 "
             "and earlier ignore the seed under ``krand: 4``, which seeds each "
-            "run from the clock (the development branch, the coming 5.5, "
-            "reseeds from it, outside ``ichem: 8``); they ignore it under "
-            "``krand`` 10 to 13 too, and under 1 use it only for the initial "
+            "run from the clock (5.5 reseeds from it, outside ``ichem: 8``); "
+            "they ignore it under ``krand`` 10 to 13 too, and under 1 use it "
+            "only for the initial "
             "turbulent velocity. HYSPLIT 5.0.x never seeds "
             "the random numbers of a column release or an ``ichem: 5`` run, so "
             "the seed does not reach them there. Must be 0 or more: "
@@ -1381,9 +1381,9 @@ class HysplitConfig(TransportConfig):
 
         Realization 0 uses the configured seed. Under ``krand=4`` with no
         seed, realization ``k`` runs with seed ``k``: HYSPLIT 5.4.2 and
-        earlier ignore it and seed each run from the clock, and the
-        development branch (the coming 5.5), outside ``ichem=8``, reseeds
-        from ``SEED`` and would repeat a run with the same one.
+        earlier ignore it and seed each run from the clock, and 5.5,
+        outside ``ichem=8``, reseeds from ``SEED`` and would repeat a run
+        with the same one.
 
         Raises
         ------
