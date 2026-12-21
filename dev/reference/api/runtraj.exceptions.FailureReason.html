@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=29e21ee6"></script>
+    <script src="../../_static/documentation_options.js?v=23a895d1"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a11.dev1+g86021b695" />
+  <meta name="docsearch:version" content="0.1.0a11.dev2+g1fa32824b" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1114,7 +1114,9 @@
 <p>A transport model or runtraj raises a <a class="reference internal" href="runtraj.exceptions.SimulationError.html#runtraj.exceptions.SimulationError" title="runtraj.exceptions.SimulationError"><code class="xref py py-class docutils literal notranslate"><span class="pre">SimulationError</span></code></a> with one
 as its <code class="docutils literal notranslate"><span class="pre">reason</span></code>, and the worker records it, by its string value, with
 the simulation. HYSPLIT’s driver reads most from its log and <code class="docutils literal notranslate"><span class="pre">WARNING</span></code>
-file, or knows them (a timeout, no output, its exit status).</p>
+file, or knows them (a timeout, no output, its exit status). What each
+reason means for each model is in the failure reasons table of the
+exceptions reference.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="runtraj.exceptions.FailureReason.MET_COVERAGE">
 <span class="sig-name descname"><span class="pre">MET_COVERAGE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'MET_COVERAGE'</span></span><a class="headerlink" href="#runtraj.exceptions.FailureReason.MET_COVERAGE" title="Link to this definition">#</a></dt>

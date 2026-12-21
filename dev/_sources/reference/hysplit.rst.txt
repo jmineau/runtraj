@@ -437,119 +437,72 @@ release's particles matched to a point from their first row (:doc:`particles`).
    runtraj.models.hysplit.releases.release_rows
    runtraj.models.hysplit.releases.particles_per_step
 
-Failure reasons
----------------
+Failure messages
+----------------
 
 When a run ends, runtraj reads HYSPLIT's log for the messages it knows.
 When the particles stopped before ``n_hours``, it also checks where: a
 particle more than 5 grid cells inside the met's domain means the met ran
 out (``MET_COVERAGE``), since particles that leave the domain end at its
-edge. A known failure, a timeout, or a run
-without particle output raises a
+edge. A known failure, a timeout, or a run without particle output raises a
 :class:`~runtraj.exceptions.SimulationError` whose ``reason`` is a
-:class:`~runtraj.exceptions.FailureReason`. The worker records it, and
-:attr:`runtraj.Simulation.failure` and ``runtraj status`` report it.
+:class:`~runtraj.exceptions.FailureReason`. Each reason, what it means for
+each transport model, and what to do are in the table in :ref:`failure-reasons`.
+Below are the HYSPLIT messages behind the two reasons that have a list.
 
-Each reason, what happened, and what to do:
+.. _hysplit-met-coverage:
 
-.. list-table::
-   :header-rows: 1
-   :widths: 25 75
+``MET_COVERAGE``
+~~~~~~~~~~~~~~~~
 
-   * - Reason
-     - What happened, and what to do
-   * - ``MET_COVERAGE``
-     - The meteorology does not cover the run. The message says which:
+The meteorology does not cover the run. The message says which:
 
-       - ``No met file ... for <hours>``: a file the run needs is missing.
-         Check the met's ``directory`` against the files on disk. A backward run needs files from ``n_hours`` before
-         the release time to just after it, a forward run from the
-         release time to just after ``n_hours`` later (:doc:`/guides/meteorology`).
-         ``runtraj check`` finds these before a run.
-       - ``The met file ... is damaged`` or ``The met files hold no time
-         step between ...``: a file is there but cut short, written
-         partway, or has records lost to null bytes, so it lacks hours the
-         run needs. Download or crop it again. runtraj checks each file
-         before HYSPLIT runs (:meth:`arlmet.File.check`).
-       - ``The met file ... holds one time period``: HYSPLIT cannot read a
-         file with one time period. Use files that each hold at least two
-         (``runtraj check`` finds this before a run).
-       - ``no more meteorology``: the particles reached a time that no met
-         file holds. HYSPLIT says so in the ``WARNING`` file of the kept
-         workdir.
-       - ``The particles stopped ... h into the ... h run, up to ... grid
-         cells inside the met's domain``: the particles stopped before
-         ``n_hours`` and at least one was more than 5 grid cells from
-         every side of the met grid.
-         Particles that leave the domain end within 2 cells of its edge,
-         so the met ran out, though HYSPLIT may have written no warning
-         and ``Complete Hysplit``. Look for a met file with fewer hours
-         than its name says, and download or crop it again. runtraj
-         checks this only when ``outdt`` is 0, the default: with fewer
-         rows, a particle's last row can be far from where it left.
-       - A HYSPLIT message, such as ``start point not within (x,y,t) any
-         data file``: the release is outside the files, in time or in
-         space. ``source point off grid`` says the release is outside the
-         met's grid (check the sign of its longitude; ``runtraj check``
-         lists such a release as ``met_domain``), and ``Start height
-         above mdl domain`` that it is above the met's top; the line gives the
-         height and the top.
-   * - ``VARYING_MET_INTERVAL``
-     - The met files do not all have the same time step, such as hourly
-       and 3-hourly files mixed in one directory. Keep one product per
-       met.
-   * - ``NO_PARTICLE_DATA``
-     - The transport model ran but wrote no particles. Read the log
-       (``sim.log``): it usually says why.
-   * - ``NO_CONCENTRATION_DATA``
-     - A concentration run wrote no file for a grid, one with no sample,
-       or one with fewer samples than the run holds. A
-       ``sampling_interval`` longer than the run gives no sample; for
-       anything else, read the log.
-   * - ``NO_TRAJECTORIES_DATA``
-     - A trajectory run wrote no ``tdump`` file, or one with no row. Read
-       the log.
-   * - ``NO_RELEASE_ROWS``
-     - Where the particles of a column or multipoint release started is
-       not known. HYSPLIT writes no row at ``age = 0``, so runtraj works it
-       out (:func:`~runtraj.models.hysplit.releases.release_rows`), and a
-       particle it cannot place fails the run; the message says why.
-       Another transport model fails this way when it writes no row at
-       ``age = 0`` and gives no ``release_rows`` (:doc:`particles`).
-   * - ``FORTRAN_RUNTIME_ERROR``
-     - HYSPLIT stopped with a Fortran error, which the message names. Read
-       the log and the kept workdir's ``MESSAGE`` file.
-   * - ``PARTICLE_LIMIT``
-     - HYSPLIT reached ``maxpar`` before every location of a multipoint
-       release got its particles, so the last ones would have fewer or
-       none. Leave ``maxpar`` unset, or raise it (:doc:`/guides/releases`).
-   * - ``EXIT_STATUS``
-     - ``hycs_std`` was killed by a signal, or exited with a non-zero
-       status, and its log holds no other known message. The message names
-       the signal or the status, and the log ends with the last lines of
-       HYSPLIT's ``MESSAGE`` file. A ``SIGKILL`` that nothing in runtraj
-       sent is often the kernel's out-of-memory killer: ask for more
-       memory per task, or run fewer releases at once. The particles
-       HYSPLIT had written are not kept, and running again runs the
-       simulation again.
-   * - ``RELEASE_REFUSED``
-     - HYSPLIT would run the release or a setting wrong, or not at all, so
-       runtraj refuses it before ``hycs_std`` starts (``runtraj check``
-       lists it too). It is one of:
+- ``No met file ... for <hours>``: a file the run needs is missing.
+  Check the met's ``directory`` against the files on disk. A backward run
+  needs files from ``n_hours`` before the release time to just after it, a
+  forward run from the release time to just after ``n_hours`` later
+  (:doc:`/guides/meteorology`). ``runtraj check`` finds these before a run.
+- ``The met file ... is damaged`` or ``The met files hold no time step
+  between ...``: a file is there but cut short, written partway, or has
+  records lost to null bytes, so it lacks hours the run needs. Download or
+  crop it again. runtraj checks each file before HYSPLIT runs
+  (:meth:`arlmet.File.check`).
+- ``The met file ... holds one time period``: HYSPLIT cannot read a file
+  with one time period. Use files that each hold at least two (``runtraj
+  check`` finds this before a run).
+- ``no more meteorology``: the particles reached a time that no met file
+  holds. HYSPLIT says so in the ``WARNING`` file of the kept workdir.
+- ``The particles stopped ... h into the ... h run, up to ... grid cells
+  inside the met's domain``: the particles stopped before ``n_hours`` and
+  at least one was more than 5 grid cells from every side of the met grid.
+  Particles that leave the domain end within 2 cells of its edge, so the
+  met ran out, though HYSPLIT may have written no warning and ``Complete
+  Hysplit``. Look for a met file with fewer hours than its name says, and
+  download or crop it again. runtraj checks this only when ``outdt`` is 0,
+  the default: with fewer rows, a particle's last row can be far from where
+  it left.
+- A HYSPLIT message, such as ``start point not within (x,y,t) any data
+  file``: the release is outside the files, in time or in space.
+  ``source point off grid`` says the release is outside the met's grid
+  (check the sign of its longitude; ``runtraj check`` lists such a release
+  as ``met_domain``), and ``Start height above mdl domain`` that it is
+  above the met's top; the line gives the height and the top.
 
-       - a multipoint release whose points share a horizontal location,
-         which HYSPLIT would join into a line source (use a
-         :class:`~runtraj.ColumnRelease` for a column, or one
-         :class:`~runtraj.PointRelease` per height; not in the trajectory
-         mode, which starts a trajectory at every location);
-       - a column release in the trajectory mode, which has no line source,
-         or with ``ichem: 1``, where it is one source at two locations;
-       - a release or a setting the HYSPLIT version here gets wrong
-         (:ref:`hysplit-versions`).
-   * - ``TIMEOUT``
-     - The run took longer than ``timeout`` under ``execution:``. Raise it,
-       or look for a slow node or a met file read over a slow filesystem.
-   * - an error's name
-     - Any other error is recorded by its class, such as ``ValueError``,
-       with its traceback. That is usually a bug or a setup problem worth
-       reporting.
+.. _hysplit-refusals:
+
+``RELEASE_REFUSED``
+~~~~~~~~~~~~~~~~~~~
+
+HYSPLIT would run the release or a setting wrong, or not at all, so runtraj
+refuses it before ``hycs_std`` starts (``runtraj check`` lists it too). It
+is one of:
+
+- a multipoint release whose points share a horizontal location, which
+  HYSPLIT would join into a line source (use a
+  :class:`~runtraj.ColumnRelease` for a column, or one
+  :class:`~runtraj.PointRelease` per height; not in the trajectory mode,
+  which starts a trajectory at every location);
+- a column release in the trajectory mode, which has no line source, or
+  with ``ichem: 1``, where it is one source at two locations;
+- a release or a setting the HYSPLIT version here gets wrong
+  (:ref:`hysplit-versions`).

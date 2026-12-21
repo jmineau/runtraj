@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=29e21ee6"></script>
+    <script src="../../_static/documentation_options.js?v=23a895d1"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a11.dev1+g86021b695" />
+  <meta name="docsearch:version" content="0.1.0a11.dev2+g1fa32824b" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -478,7 +478,9 @@
 <span class="sd">    A transport model or runtraj raises a :class:`SimulationError` with one</span>
 <span class="sd">    as its ``reason``, and the worker records it, by its string value, with</span>
 <span class="sd">    the simulation. HYSPLIT's driver reads most from its log and ``WARNING``</span>
-<span class="sd">    file, or knows them (a timeout, no output, its exit status).</span>
+<span class="sd">    file, or knows them (a timeout, no output, its exit status). What each</span>
+<span class="sd">    reason means for each model is in the failure reasons table of the</span>
+<span class="sd">    exceptions reference.</span>
 <span class="sd">    """</span>
 
     <span class="n">MET_COVERAGE</span> <span class="o">=</span> <span class="s2">"MET_COVERAGE"</span>

@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=29e21ee6"></script>
+    <script src="../_static/documentation_options.js?v=23a895d1"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a11.dev1+g86021b695" />
+  <meta name="docsearch:version" content="0.1.0a11.dev2+g1fa32824b" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -1139,8 +1139,7 @@ a negative particle count, raise <code class="docutils literal notranslate"><spa
 simulation (<a class="reference internal" href="api/runtraj.Simulation.failure.html#runtraj.Simulation.failure" title="runtraj.Simulation.failure"><code class="xref py py-attr docutils literal notranslate"><span class="pre">runtraj.Simulation.failure</span></code></a>). Its <code class="docutils literal notranslate"><span class="pre">reason</span></code> is a short
 name for the cause, one of <a class="reference internal" href="api/runtraj.exceptions.FailureReason.html#runtraj.exceptions.FailureReason" title="runtraj.exceptions.FailureReason"><code class="xref py py-class docutils literal notranslate"><span class="pre">FailureReason</span></code></a> for
 every transport model, such as <code class="docutils literal notranslate"><span class="pre">MET_COVERAGE</span></code>, <code class="docutils literal notranslate"><span class="pre">NO_PARTICLE_DATA</span></code>, or
-<code class="docutils literal notranslate"><span class="pre">TIMEOUT</span></code>. Every reason, with what to do about it, is in the failure
-table of <a class="reference internal" href="hysplit.html"><span class="doc">HYSPLIT Integration</span></a>. Two of them come from runtraj itself and can end a
+<code class="docutils literal notranslate"><span class="pre">TIMEOUT</span></code>. Two of them come from runtraj itself and can end a
 run of any transport model: <code class="docutils literal notranslate"><span class="pre">RELEASE_REFUSED</span></code>, a release the model’s
 <code class="docutils literal notranslate"><span class="pre">check_releases</span></code> refused before the run, and <code class="docutils literal notranslate"><span class="pre">NO_RELEASE_ROWS</span></code>.</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
@@ -1153,6 +1152,123 @@ run of any transport model: <code class="docutils literal notranslate"><span cla
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="api/runtraj.exceptions.FailureReason.html#runtraj.exceptions.FailureReason" title="runtraj.exceptions.FailureReason"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runtraj.exceptions.FailureReason</span></code></a></p></td>
 <td><p>Why a simulation failed, for every transport model.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="failure-reasons">
+<span id="id1"></span><h2>Failure reasons<a class="headerlink" href="#failure-reasons" title="Link to this heading">#</a></h2>
+<p>Each reason, what it means, and what to do. Where a model differs, the
+row says so. HYSPLIT’s messages behind <code class="docutils literal notranslate"><span class="pre">MET_COVERAGE</span></code> and
+<code class="docutils literal notranslate"><span class="pre">RELEASE_REFUSED</span></code> are in <a class="reference internal" href="hysplit.html"><span class="doc">HYSPLIT Integration</span></a> (“Failure messages”).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Reason</p></th>
+<th class="head"><p>What happened, and what to do</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MET_COVERAGE</span></code></p></td>
+<td><p>The meteorology does not cover the run, and the message names the
+file or the hours. Download or crop the file again, or add the
+missing hours (<a class="reference internal" href="../guides/meteorology.html"><span class="doc">Meteorology</span></a>). <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">check</span></code> finds
+a missing file before a run.</p>
+<ul class="simple">
+<li><p>HYSPLIT: also a file that is damaged, a warning in its log, and
+particles that stopped inside the met’s domain
+(<a class="reference internal" href="hysplit.html#hysplit-met-coverage"><span class="std std-ref">MET_COVERAGE</span></a>). A release outside the met’s grid
+fails this way too.</p></li>
+<li><p>FLEXPART: raised before FLEXPART starts, when a file the run needs
+is missing, or the run ends on the first or last file of the
+folder. FLEXPART’s met is not checked after the run, and a release
+outside the met’s grid fails as <code class="docutils literal notranslate"><span class="pre">EXIT_STATUS</span></code>.</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">VARYING_MET_INTERVAL</span></code></p></td>
+<td><p>HYSPLIT only. The met files do not all have the same time step, such
+as hourly and 3-hourly files mixed in one directory. Keep one
+product per met.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NO_PARTICLE_DATA</span></code></p></td>
+<td><p>The transport model ran but wrote no particles. Read the log
+(<code class="docutils literal notranslate"><span class="pre">sim.log</span></code>): it usually says why. For FLEXPART it wrote no
+<code class="docutils literal notranslate"><span class="pre">partoutput</span></code> file, or one that
+<a class="reference internal" href="api/runtraj.models.flexpart.read_partoutput.html#runtraj.models.flexpart.read_partoutput" title="runtraj.models.flexpart.read_partoutput"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_partoutput()</span></code></a> refuses.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">NO_CONCENTRATION_DATA</span></code></p></td>
+<td><p>HYSPLIT’s concentration mode wrote no file for a grid, one with no
+sample, or one with fewer samples than the run holds. A
+<code class="docutils literal notranslate"><span class="pre">sampling_interval</span></code> longer than the run gives no sample; for
+anything else, read the log.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NO_TRAJECTORIES_DATA</span></code></p></td>
+<td><p>HYSPLIT’s trajectory mode wrote no <code class="docutils literal notranslate"><span class="pre">tdump</span></code> file, or one with no
+row. Read the log.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">NO_RELEASE_ROWS</span></code></p></td>
+<td><p>Where the particles of a column or multipoint release started is
+not known. HYSPLIT and FLEXPART write no row at <code class="docutils literal notranslate"><span class="pre">age</span> <span class="pre">=</span> <span class="pre">0</span></code>, so
+runtraj works it out
+(<a class="reference internal" href="api/runtraj.models.hysplit.releases.release_rows.html#runtraj.models.hysplit.releases.release_rows" title="runtraj.models.hysplit.releases.release_rows"><code class="xref py py-func docutils literal notranslate"><span class="pre">release_rows()</span></code></a>,
+<a class="reference internal" href="api/runtraj.models.flexpart.FlexpartModel.release_rows.html#runtraj.models.flexpart.FlexpartModel.release_rows" title="runtraj.models.flexpart.FlexpartModel.release_rows"><code class="xref py py-meth docutils literal notranslate"><span class="pre">release_rows()</span></code></a>), and a
+particle it cannot place fails the run; the message says why.
+Another transport model fails this way when it writes no row at
+<code class="docutils literal notranslate"><span class="pre">age</span> <span class="pre">=</span> <span class="pre">0</span></code> and gives no <code class="docutils literal notranslate"><span class="pre">release_rows</span></code> (<a class="reference internal" href="particles.html"><span class="doc">The Particle Table</span></a>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FORTRAN_RUNTIME_ERROR</span></code></p></td>
+<td><p>HYSPLIT stopped with a Fortran error, which the message names. Read
+the log and the kept workdir’s <code class="docutils literal notranslate"><span class="pre">MESSAGE</span></code> file.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PARTICLE_LIMIT</span></code></p></td>
+<td><p>HYSPLIT reached <code class="docutils literal notranslate"><span class="pre">maxpar</span></code> before every location of a multipoint
+release got its particles, so the last ones would have fewer or
+none. Leave <code class="docutils literal notranslate"><span class="pre">maxpar</span></code> unset, or raise it (<a class="reference internal" href="../guides/releases.html"><span class="doc">Releases</span></a>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">EXIT_STATUS</span></code></p></td>
+<td><p>The transport model was killed by a signal, or ended with an error.
+The message names the signal or the status, and the log ends with
+its last lines. A <code class="docutils literal notranslate"><span class="pre">SIGKILL</span></code> that nothing in runtraj sent is often
+the kernel’s out-of-memory killer: ask for more memory per task, or
+run fewer releases at once. The particles it had written are not
+kept, and running again runs the simulation again.</p>
+<ul class="simple">
+<li><p>HYSPLIT: <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code> exited with a non-zero status, and its log
+holds no other known message.</p></li>
+<li><p>FLEXPART: it exited with a non-zero status, or with 0 without its
+closing line (it ends some failed runs with 0). A release outside
+the met’s grid ends this way: FLEXPART drops the release and stops
+with <code class="docutils literal notranslate"><span class="pre">NO</span> <span class="pre">PARTICLE</span> <span class="pre">RELEASES</span> <span class="pre">ARE</span> <span class="pre">DEFINED</span></code>. <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">check</span></code> lists
+it as <code class="docutils literal notranslate"><span class="pre">met_domain</span></code>.</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">RELEASE_REFUSED</span></code></p></td>
+<td><p>The transport model would run the release or a setting wrong, or
+not at all, so runtraj refuses it before the model starts
+(<code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">check</span></code> lists it too).</p>
+<ul class="simple">
+<li><p>HYSPLIT: a multipoint release whose points share a location, a
+column release in the trajectory mode, or a setting this HYSPLIT
+version gets wrong (<a class="reference internal" href="hysplit.html#hysplit-refusals"><span class="std std-ref">RELEASE_REFUSED</span></a>).</p></li>
+<li><p>FLEXPART: a multipoint release with more points than <code class="docutils literal notranslate"><span class="pre">numpar</span></code>:
+raise <code class="docutils literal notranslate"><span class="pre">numpar</span></code> to at least the number of points.</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TIMEOUT</span></code></p></td>
+<td><p>The run took longer than <code class="docutils literal notranslate"><span class="pre">timeout</span></code> under <code class="docutils literal notranslate"><span class="pre">execution:</span></code>. Raise it,
+or look for a slow node or a met file read over a slow filesystem.</p></td>
+</tr>
+<tr class="row-odd"><td><p>an error’s name</p></td>
+<td><p>Any other error is recorded by its class, such as <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>,
+with its traceback. That is usually a bug or a setup problem worth
+reporting.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1245,6 +1361,7 @@ install, and the <code class="docutils literal notranslate"><span class="pre">ru
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#base-class">Base class</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#failed-runs">Failed runs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#failure-reasons">Failure reasons</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stopped-runs">Stopped runs</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setup">Setup</a></li>
 </ul>

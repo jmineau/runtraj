@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=29e21ee6"></script>
+    <script src="../_static/documentation_options.js?v=23a895d1"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a11.dev1+g86021b695" />
+  <meta name="docsearch:version" content="0.1.0a11.dev2+g1fa32824b" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -1128,7 +1128,8 @@ the particles shared between them, so <code class="docutils literal notranslate"
 of points (<code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">check</span></code> lists a release that has more).</p>
 <p>FLEXPART ends some failed runs with exit status 0, so a run counts as
 complete only when its output ends with FLEXPART’s closing line. Its
-output is the simulation’s log.</p>
+output is the simulation’s log. A run that fails records a reason
+(<a class="reference internal" href="exceptions.html#failure-reasons"><span class="std std-ref">Failure reasons</span></a>).</p>
 </section>
 <section id="the-particles">
 <h2>The particles<a class="headerlink" href="#the-particles" title="Link to this heading">#</a></h2>
