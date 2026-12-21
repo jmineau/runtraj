@@ -1091,8 +1091,9 @@ def _first_file(directory: Path) -> dict[str, Any]:
 
 def _grid_text(grid: Grid) -> str:
     """Return *grid* as its spacing, size and corner grid point, such as ``1x1 deg, 20x20, from lat 30 lon -125``."""
-    # A one-point grid of the same projection is the corner, without the cost of every point.
-    corner = dataclasses.replace(grid, nx=1, ny=1).calculate_coords()
+    # A 2x2 grid of the same projection starts at the corner, without the cost of every
+    # point; not 1x1: pyproj 3.7 reads a one-element array as a scalar, which NumPy 1.25+ warns on.
+    corner = dataclasses.replace(grid, nx=2, ny=2).calculate_coords()
     lon = float(np.ravel(corner["lon"][1])[0])
     lat = float(np.ravel(corner["lat"][1])[0])
     proj = grid.projection
