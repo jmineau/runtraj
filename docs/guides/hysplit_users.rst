@@ -135,19 +135,20 @@ For an ensemble of the same run with different turbulence, give a variant
 Where each ``CONTROL`` and ``SETUP.CFG`` line comes from
 --------------------------------------------------------
 
-Every ``SETUP.CFG`` entry but ``IDSP`` is a setting of the same name in
-lowercase, such as ``numpar``, ``kmixd`` or ``tlfrac``
+Most ``SETUP.CFG`` entries are a setting of the same name in lowercase,
+such as ``numpar``, ``kmixd`` or ``tlfrac``
 (:doc:`../reference/configuration` lists them). Each defaults to HYSPLIT's
 own value with ``ICHEM=8``. A setting HYSPLIT decides only after reading the
-file (``capemin``, ``cpack``, ``kblt``, ``kmixd``, ``krand``,
-``vscales``) is left out unless you give it, so HYSPLIT chooses. Some act
+file is left out unless you give it, so HYSPLIT chooses
+(:ref:`config-hysplit` names them). Some act
 only with another: the puff settings when ``initd`` releases puffs, and
 ``pinpf`` when ``ninit`` reads particles from a file. ``delt`` has no
 effect, since HYSPLIT steps 1 minute with ``ICHEM=8``, and no program reads
 ``kagl``, ``nstr``, ``nver``, ``mhrs`` or ``p10f`` in this mode, so
 ``config.yaml`` may not set them to anything but their defaults: delete such a
 line (``delt``, ``kagl`` and ``mhrs`` are the common ones). A run record that
-already holds one still reads. runtraj writes the rest itself:
+already holds one still reads. runtraj writes these entries itself, from
+other settings or fixed:
 
 .. list-table::
    :header-rows: 1
@@ -156,7 +157,7 @@ already holds one still reads. runtraj writes the rest itself:
    * - Line
      - Comes from
    * - ``CONTROL`` starting time and locations
-     - The release (receptor), latitude, longitude and height
+     - The release's ``longitude``, ``latitude`` and ``height``
    * - ``CONTROL`` total run time
      - ``n_hours``
    * - ``CONTROL`` vertical motion option, top of model domain

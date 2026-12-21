@@ -359,26 +359,17 @@ Make a cluster whose node sees that folder at ``/met``:
    EOF
    kind create cluster --name runtraj --config kind.yaml
 
-Build the image the demo names (``runtraj:ci``) from the short Dockerfile in
-`The image`_ above: save it in a build context next to a copy of the HYSPLIT
-folder, using ``s3fs`` for the demo's S3 bucket, then give it to the cluster:
+Build the image the demo names (``runtraj:ci``) from the Dockerfile in
+`The image`_ above, with ``s3fs`` in place of ``gcsfs`` for the demo's S3
+bucket. Save that Dockerfile as ``image/Dockerfile`` next to a copy of the
+HYSPLIT folder, then give the image to the cluster:
 
 .. code-block:: bash
 
    mkdir -p image
    cp -r /opt/hysplit image/hysplit
-   cat > image/Dockerfile <<'EOF'
-   FROM python:3.13-slim
-   RUN apt-get update \
-       && apt-get install -y --no-install-recommends tini \
-       && rm -rf /var/lib/apt/lists/*
-   RUN pip install --no-cache-dir "runtraj[download]" s3fs
-   COPY hysplit/ /opt/hysplit/
-   ENV PATH=/opt/hysplit/exec:$PATH
-   RUN useradd --create-home --uid 10001 runtraj
-   USER 10001
-   ENTRYPOINT ["/usr/bin/tini", "--"]
-   EOF
+   # ... save the Dockerfile above as image/Dockerfile ...
+   sed -i 's/gcsfs/s3fs/' image/Dockerfile
    docker build -t runtraj:ci image
    kind load docker-image runtraj:ci --name runtraj
 

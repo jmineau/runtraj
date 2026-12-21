@@ -178,7 +178,7 @@ message the line a user would read: a pull request leaves `CHANGELOG.md` alone.
   folder is found that way; `check_stage`), and its file is written at a
   temporary path (`docs/development/plugins.rst`, "Adding a stage").
 - **Met that ran out is a failure; a domain exit is not.** HYSPLIT's warnings
-  are unreliable, so `Met.check` stops a run on missing or damaged met first,
+  are unreliable, so `Met.check_files` stops a run on missing or damaged met first,
   and `check_met_stop` fails one that stopped early well inside the domain.
 - **One rule for the met steps at a run's end.** A run gets the met steps
   around every time it computes at, found for `runtraj.models.met_window`
