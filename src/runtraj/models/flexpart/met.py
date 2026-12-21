@@ -119,6 +119,22 @@ def grib_grid(path: str | Path) -> str:
     return f"{di:g}x{dj:g} deg, {ni}x{nj}, from lat {lat0:g} lon {lon0:g}"
 
 
+def _grib_levels(path: str | Path) -> dict[str, list[int]]:
+    """Return the levels of every message in *path*, by type of level, such as ``{"hybrid": [1, 2, 3]}``."""
+    eccodes = _eccodes()
+    levels: dict[str, set[int]] = {}
+    with open(path, "rb") as f:
+        while (handle := eccodes.codes_grib_new_from_file(f)) is not None:
+            try:
+                kind = eccodes.codes_get_string(handle, "typeOfLevel")
+                levels.setdefault(kind, set()).add(
+                    eccodes.codes_get_long(handle, "level")
+                )
+            finally:
+                eccodes.codes_release(handle)
+    return {kind: sorted(values) for kind, values in sorted(levels.items())}
+
+
 def grib_bounds(path: str | Path) -> Bounds:
     """
     Return the box the grid of the first GRIB message in *path* covers.
@@ -395,13 +411,15 @@ class FlexpartMetConfig(MetConfig):
 
     def settings(self) -> dict[str, Any]:
         """
-        Return what a run records of this met: its source and its grid.
+        Return what a run records of this met: its source, its grid and its levels.
 
-        Both are read from the first GRIB file: the source by :meth:`source`,
-        and the grid, such as ``0.5x0.5 deg, 720x361, from lat 90 lon 0``
-        (spacing, size and first grid point), so ERA5 on two grids, or two
-        crops of one grid, runs in different settings folders. Where the files are kept is not
-        recorded.
+        All three are read from the first GRIB file: the source by
+        :meth:`source`, the grid, such as ``0.5x0.5 deg, 720x361, from lat 90
+        lon 0`` (spacing, size and first grid point), and the levels of its
+        messages by type of level, such as ``{"hybrid": [1, 2, 3]}``. So ERA5
+        on two grids, on two crops of one grid, or extracted with different
+        levels, runs in different settings folders. Where the files are kept
+        is not recorded.
 
         Raises
         ------
@@ -410,7 +428,12 @@ class FlexpartMetConfig(MetConfig):
         ValueError
             If the files are not ERA5 (:meth:`source`).
         """
-        return {"source": self.source(), "grid": grib_grid(self._first_file())}
+        first = self._first_file()
+        return {
+            "source": self.source(),
+            "grid": grib_grid(first),
+            "levels": _grib_levels(first),
+        }
 
     def check(self, releases: pd.DataFrame, n_hours: int) -> pd.DataFrame:
         """
