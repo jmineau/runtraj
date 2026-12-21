@@ -30,6 +30,7 @@ TDUMP_COLUMNS = {
 TDUMP_SCALE = {
     "relative_humidity": 0.01,
     "specific_humidity": 0.001,
+    "water_vapor_mixing_ratio": 0.001,
     "rain_rate": 1.0 / 60000.0,
 }
 

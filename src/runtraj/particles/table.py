@@ -281,6 +281,8 @@ def read_particles(
         data["time"] = pd.Timestamp(release.time) + pd.to_timedelta(
             data["age"].to_numpy(), unit="s"
         )
+        if "age" not in wanted:
+            data = data.drop(columns="age")  # read only to build time
     return data
 
 

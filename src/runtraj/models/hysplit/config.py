@@ -891,7 +891,8 @@ class HysplitConfig(TransportConfig):
         0,
         description=(
             "Write the water vapor mixing ratio along each trajectory (1), "
-            "as ``water_vapor_mixing_ratio``, in g/kg. In ``mode: trajectory`` only."
+            "as ``water_vapor_mixing_ratio``, in kg/kg, the particle table's unit "
+            "(HYSPLIT writes g/kg). In ``mode: trajectory`` only."
         ),
     )
     tm_terr: Literal[0, 1] = Field(

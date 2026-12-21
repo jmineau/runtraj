@@ -93,7 +93,7 @@ setting its ``tm_`` setting to 1:
      - Specific humidity, kg/kg
    * - ``tm_mixr``
      - ``water_vapor_mixing_ratio``
-     - Water vapor mixing ratio, g/kg
+     - Water vapor mixing ratio, kg/kg
    * - ``tm_terr``
      - ``terrain_height``
      - Terrain height, m above sea level
@@ -106,7 +106,8 @@ Heights are always above ground. For heights above sea level, set
 
 Rain and humidity come in the particle table's units, so a trajectory and a
 particle can be compared: HYSPLIT writes rain in mm per hour, relative
-humidity in percent and specific humidity in g/kg.
+humidity in percent, and specific humidity and the water vapor mixing
+ratio in g/kg.
 
 Several trajectories from one release
 -------------------------------------
