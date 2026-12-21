@@ -58,9 +58,10 @@ project stays on the bucket, where the pods still read it, so ``submit`` and
 does not. Delete them there (``aws s3 rm``, for one).
 
 ``image`` is required. runtraj publishes no image: an image needs runtraj,
-HYSPLIT's ``hycs_std`` (downloaded from NOAA ARL; :doc:`../getting_started/installation`)
-and the packages of the stages the project names. Every pod must have the
-same ``hycs_std``, since its checksum is part of each run's settings.
+the transport model's program (HYSPLIT's ``hycs_std``, downloaded from NOAA
+ARL, or a FLEXPART build; :doc:`../getting_started/installation`) and the
+packages of the stages the project names. Every pod must have the same
+program, since its checksum is part of each run's settings.
 
 The block is checked when the project opens, so a setting Kubernetes would
 refuse stops ``runtraj submit`` before anything reaches the cluster:
@@ -239,11 +240,11 @@ what changes elsewhere.
 The image
 ~~~~~~~~~
 
-runtraj publishes no image, since an image has to hold HYSPLIT's
-``hycs_std``, which you download from NOAA ARL
+runtraj publishes no image, since an image has to hold the transport
+model's program: for HYSPLIT, ``hycs_std``, which you download from NOAA ARL
 (:doc:`../getting_started/installation`). Build one from a Linux HYSPLIT
 folder (``exec/hycs_std`` and ``bdyfiles/``), copied next to this
-``Dockerfile`` as ``hysplit/``:
+``Dockerfile`` as ``hysplit/``. (For FLEXPART, see the end of this section.)
 
 .. code-block:: docker
 
@@ -261,7 +262,7 @@ folder (``exec/hycs_std`` and ``bdyfiles/``), copied next to this
 ``gcsfs`` reads and writes a Google Cloud Storage bucket; use ``s3fs`` for
 an S3 one. ``tini`` runs as process 1, passes Kubernetes' stop signal on to
 ``runtraj`` (which exits with 3 and is retried) and reaps the finished
-HYSPLIT processes. The image runs as user 10001 rather than root, the group
+model processes. The image runs as user 10001 rather than root, the group
 runtraj gives the pods' volumes (``fsGroup``), so a new volume is writable
 without further setup. The pods meet the "restricted" Pod Security Standard
 that some clusters enforce (``runAsNonRoot``, no privilege escalation, no
@@ -292,6 +293,14 @@ submit`` and ``status`` look for the results by the checksum of the
 ``hycs_std`` where they run: submit and check from a machine with the same
 build. Give each build a new tag rather than reusing one, so that the pods
 of a Job all pull the same image.
+
+An image for FLEXPART installs runtraj with the ``flexpart`` extra
+(``pip install "runtraj[flexpart]"``) and holds a FLEXPART 11 checkout built in it (``src/FLEXPART``, or ``src/FLEXPART_ETA``
+for ``eta: true``) with its ``options/`` folder and the libraries FLEXPART
+needs to run. The model's ``directory`` in ``config.yaml`` is the checkout's
+path inside the container, such as ``/opt/flexpart``, since that is where the
+pods look for it. The same rules hold: one build in every pod, a new tag for
+each image.
 
 Try it on your computer
 ~~~~~~~~~~~~~~~~~~~~~~~

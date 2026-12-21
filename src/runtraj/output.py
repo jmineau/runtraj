@@ -686,7 +686,7 @@ class Output:
         - The met's files cannot be read: ``None`` when no folder has the
           variant's other settings, since then no folder has its results.
         - Only the build cannot be read, as on a machine without
-          ``hycs_std`` that reports status: the folder this variant made
+          the model's program that reports status: the folder this variant made
           (its ``name``) with its other settings, or ``None`` when there is
           none.
 

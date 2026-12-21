@@ -847,10 +847,11 @@ def status(
     exist. Otherwise it needs the met, and exits with 2, as it does when the
     command line is wrong or the project's files are invalid.
 
-    The settings folder's name also includes the checksum of hycs_std. On a machine without
-    hycs_std, a variant's folder is the one it made (by its name) with its
+    The settings folder's name also includes the checksum of the transport
+    model's program (HYSPLIT's hycs_std, FLEXPART's executable). On a machine
+    without it, a variant's folder is the one it made (by its name) with its
     other settings; status exits with 2 when the variant made two, with two
-    builds of hycs_std.
+    builds of the program.
 
     With backend: kubernetes in config.yaml, it also lists the project's
     Jobs on the cluster kubectl points at (from runtraj submit and runtraj
