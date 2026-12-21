@@ -595,7 +595,7 @@ class TransportModel(ABC, Generic[C]):
 
 
 #: Keys a run's settings record holds beside the transport model's own
-#: settings (:func:`runtraj.identity.run_settings`), or a variant reads as its
+#: settings (``run_settings``), or a variant reads as its
 #: own (:class:`runtraj.variant.Variant`): a model's config may not use them.
 RESERVED_SETTINGS = frozenset(
     {"met", "model", "ensemble", "realization", "realizations", "stages"}

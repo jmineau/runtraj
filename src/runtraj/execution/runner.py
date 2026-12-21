@@ -214,7 +214,7 @@ def _fetch_here(
     return True
 
 
-#: The lock a task holds where the inputs are while it gets the met files (:func:`~runtraj.execution.runner.fetch_shared`).
+#: The lock a task holds where the inputs are while it gets the met files (``fetch_shared``).
 FETCH_LOCK = "fetch"
 
 
@@ -230,7 +230,7 @@ def fetch_shared(project: Project, location: str) -> None:
     files and the others, waiting their turn, find them and download
     nothing. A task that got every file writes
     ``FETCH_DONE`` there, holding the hash of
-    the inputs (:func:`runtraj.execution.inputs.hash_inputs`), and a task
+    the inputs (``hash_inputs``), and a task
     that finds it, before the lock or once it holds it, does not list the
     project again. New inputs, such as more releases, hash to another value
     and are fetched again, and ``runtraj submit`` removes the note when it
@@ -328,7 +328,7 @@ def run(
         simulation again.
     compute_root : str or Path, optional
         Directory the workdirs are made in, a new one for each run
-        (:func:`~runtraj.execution.runner.resolve_compute_root`). On Slurm it is resolved on the
+        (``resolve_compute_root``). On Slurm it is resolved on the
         compute node unless given here.
 
     Returns
@@ -570,8 +570,6 @@ def submit(
 
 __all__ = [
     "LocalBackend",
-    "fetch_shared",
-    "resolve_compute_root",
     "run",
     "submit",
     "task_share",
