@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=0dd1d1a2"></script>
+    <script src="../../../_static/documentation_options.js?v=29e21ee6"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev67+gc29887a93" />
+  <meta name="docsearch:version" content="0.1.0a11.dev1+g86021b695" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -526,6 +526,19 @@
     <span class="k">return</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">in_unit</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_time_index</span><span class="p">(</span><span class="n">field</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return the field's times, refusing a calendar that is not the standard one."""</span>
+    <span class="n">index</span> <span class="o">=</span> <span class="n">field</span><span class="o">.</span><span class="n">indexes</span><span class="p">[</span><span class="s2">"time"</span><span class="p">]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"The oxidant field's times are </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">index</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> values (a "</span>
+            <span class="s2">"calendar such as noleap or 360_day), which cannot be compared with "</span>
+            <span class="s2">"the particles' times. Convert the field first: "</span>
+            <span class="s1">'field.convert_calendar("standard", align_on="date").'</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">index</span>
+
+
 <span class="k">def</span><span class="w"> </span><span class="nf">_check_times</span><span class="p">(</span><span class="n">field</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">,</span> <span class="n">times</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Refuse particle times more than a step outside the field's times.</span>
@@ -534,8 +547,8 @@
 <span class="sd">    would take the first or last step: December for every row of a monthly</span>
 <span class="sd">    climatology labeled with another year.</span>
 <span class="sd">    """</span>
-    <span class="n">index</span> <span class="o">=</span> <span class="n">field</span><span class="o">.</span><span class="n">indexes</span><span class="p">[</span><span class="s2">"time"</span><span class="p">]</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">index</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+    <span class="n">index</span> <span class="o">=</span> <span class="n">_time_index</span><span class="p">(</span><span class="n">field</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">index</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
         <span class="k">return</span>
     <span class="n">stamps</span> <span class="o">=</span> <span class="n">naive_utc</span><span class="p">(</span><span class="n">times</span><span class="p">)</span>
     <span class="n">ordered</span> <span class="o">=</span> <span class="n">index</span><span class="o">.</span><span class="n">sort_values</span><span class="p">()</span>
@@ -678,7 +691,8 @@
         <span class="n">description</span><span class="o">=</span><span class="p">(</span>
             <span class="s2">"The oxidant's number density, in molecules cm⁻³: a constant, or "</span>
             <span class="s2">"a netCDF file of a field on a regular ``lat``/``lon`` grid with "</span>
-            <span class="s2">"an optional vertical dimension and ``time``. A relative path is "</span>
+            <span class="s2">"an optional vertical dimension and ``time`` (on the standard "</span>
+            <span class="s2">"calendar, not ``noleap`` or ``360_day``). A relative path is "</span>
             <span class="s2">"relative to the project root."</span>
         <span class="p">),</span>
     <span class="p">)</span>
@@ -763,8 +777,9 @@
 <span class="sd">        ------</span>
 <span class="sd">        ValueError</span>
 <span class="sd">            If the field's levels are in units that cannot be matched to</span>
-<span class="sd">            ``coordinate``, or a row's time is more than a step outside the</span>
-<span class="sd">            field's times.</span>
+<span class="sd">            ``coordinate``, the field's times are not on the standard calendar</span>
+<span class="sd">            (``noleap``, ``360_day``), or a row's time is more than a step</span>
+<span class="sd">            outside the field's times.</span>
 <span class="sd">        """</span>
         <span class="n">temperature</span> <span class="o">=</span> <span class="n">_temperature</span><span class="p">(</span><span class="n">particles</span><span class="p">)</span>
         <span class="n">k</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">a</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">e_over_r</span> <span class="o">/</span> <span class="n">temperature</span><span class="p">)</span>
@@ -810,8 +825,9 @@
 <span class="sd">        Return what is wrong with the oxidant file, for a stage's check to report.</span>
 
 <span class="sd">        Each finding is ``(check, None, message)``: the file does not exist,</span>
-<span class="sd">        cannot be read, has no such variable, or has levels in units that</span>
-<span class="sd">        cannot be matched to ``coordinate`` (``oxidant_file``). A</span>
+<span class="sd">        cannot be read, has no such variable, has times that are not on the</span>
+<span class="sd">        standard calendar, or has levels in units that cannot be matched to</span>
+<span class="sd">        ``coordinate`` (``oxidant_file``). A</span>
 <span class="sd">        constant oxidant has nothing to check. A relative ``oxidant`` path</span>
 <span class="sd">        starts from *directory*.</span>
 <span class="sd">        """</span>
@@ -821,6 +837,8 @@
             <span class="n">field</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">field</span><span class="p">(</span><span class="n">directory</span><span class="p">)</span>
             <span class="k">if</span> <span class="p">(</span><span class="n">zdim</span> <span class="o">:=</span> <span class="n">vertical_dim</span><span class="p">(</span><span class="n">field</span><span class="p">))</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">_level_scale</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">zdim</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">coordinate</span><span class="p">)</span>
+            <span class="k">if</span> <span class="s2">"time"</span> <span class="ow">in</span> <span class="n">field</span><span class="o">.</span><span class="n">dims</span><span class="p">:</span>
+                <span class="n">_time_index</span><span class="p">(</span><span class="n">field</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">FileNotFoundError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
             <span class="k">return</span> <span class="p">[</span>
                 <span class="p">(</span>

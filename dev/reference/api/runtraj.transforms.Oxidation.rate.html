@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=0dd1d1a2"></script>
+    <script src="../../_static/documentation_options.js?v=29e21ee6"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a10.dev67+gc29887a93" />
+  <meta name="docsearch:version" content="0.1.0a11.dev1+g86021b695" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1118,8 +1118,9 @@ A relative <code class="docutils literal notranslate"><span class="pre">oxidant<
 <dl class="field-list simple">
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If the field’s levels are in units that cannot be matched to
-    <code class="docutils literal notranslate"><span class="pre">coordinate</span></code>, or a row’s time is more than a step outside the
-    field’s times.</p>
+    <code class="docutils literal notranslate"><span class="pre">coordinate</span></code>, the field’s times are not on the standard calendar
+    (<code class="docutils literal notranslate"><span class="pre">noleap</span></code>, <code class="docutils literal notranslate"><span class="pre">360_day</span></code>), or a row’s time is more than a step
+    outside the field’s times.</p>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
