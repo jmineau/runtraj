@@ -274,7 +274,7 @@ earlier one's logs:
 
 with the Python that submitted it. A task reads its releases from
 ``releases.parquet``, so it does not read and check all of
-``releases.csv`` again. To rerun one task by hand, run that line on a
+``releases.csv`` again, and keeps only the rows of its own share. To rerun one task by hand, run that line on a
 compute node with the task's number in place of ``$SLURM_ARRAY_TASK_ID``.
 
 If a task fails, look in its ``<task>.log`` for problems with the task
