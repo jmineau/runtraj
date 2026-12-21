@@ -194,6 +194,17 @@ def _catalog(files: tuple[tuple[str, int, int], ...]) -> dict[dt.datetime, Path]
     return dict(sorted(by_time.items()))
 
 
+def _gap(times: list[dt.datetime]) -> dt.timedelta | None:
+    """Return the smallest gap between the sorted *times*, or ``None`` for fewer than two."""
+    return min((b - a for a, b in zip(times, times[1:], strict=False)), default=None)
+
+
+def _step(available: dict[dt.datetime, Path]) -> str | None:
+    """Return the smallest gap between the valid times of *available*, such as ``60 min``, or ``None`` for one file."""
+    step = _gap(list(available))
+    return None if step is None else f"{step // dt.timedelta(minutes=1)} min"
+
+
 def catalog(directory: str | Path, pattern: str = "*") -> dict[dt.datetime, Path]:
     """
     Return the GRIB files in *directory* that match *pattern*, by valid time.
@@ -241,7 +252,7 @@ def files_for(
     times = list(available)
     before = [t for t in times if t <= first]
     after = [t for t in times if t >= last]
-    step = min((b - a for a, b in zip(times, times[1:], strict=False)), default=None)
+    step = _gap(times)
     if times and times[0] <= start and end <= times[-1] and not (before and after):
         # Only the step past the run's end is missing.
         ends, way = (start, "before") if n_hours < 0 else (end, "after")
@@ -411,15 +422,18 @@ class FlexpartMetConfig(MetConfig):
 
     def settings(self) -> dict[str, Any]:
         """
-        Return what a run records of this met: its source, its grid and its levels.
+        Return what a run records of this met: its source, its grid, its levels and its time step.
 
-        All three are read from the first GRIB file: the source by
+        The first three are read from the first GRIB file: the source by
         :meth:`source`, the grid, such as ``0.5x0.5 deg, 720x361, from lat 90
         lon 0`` (spacing, size and first grid point), and the levels of its
-        messages by type of level, such as ``{"hybrid": [1, 2, 3]}``. So ERA5
-        on two grids, on two crops of one grid, or extracted with different
-        levels, runs in different settings folders. Where the files are kept
-        is not recorded.
+        messages by type of level, such as ``{"hybrid": [1, 2, 3]}``. The
+        step, such as ``60 min``, is the smallest gap between the valid times
+        of the files (:func:`~runtraj.models.flexpart.met.catalog`), ``None``
+        for one file: FLEXPART interpolates in time between fields. So ERA5
+        on two grids, on two crops of one grid, extracted with different
+        levels, or at another time step, runs in different settings folders.
+        Where the files are kept is not recorded.
 
         Raises
         ------
@@ -427,12 +441,16 @@ class FlexpartMetConfig(MetConfig):
             If ``directory`` holds no GRIB file that matches ``pattern``.
         ValueError
             If the files are not ERA5 (:meth:`source`).
+        MeteorologyError
+            If two files have the same valid time
+            (:func:`~runtraj.models.flexpart.met.catalog`).
         """
         first = self._first_file()
         return {
             "source": self.source(),
             "grid": grib_grid(first),
             "levels": _grib_levels(first),
+            "step": _step(catalog(self.directory, self.pattern)),
         }
 
     def check(self, releases: pd.DataFrame, n_hours: int) -> pd.DataFrame:

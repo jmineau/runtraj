@@ -313,6 +313,7 @@ def test_met_config_takes_a_bare_directory_and_records_the_grid(era5):
         "source": "era5",
         "grid": "1x1 deg, 3x3, from lat 42 lon 248",
         "levels": {"isobaricInhPa": [800, 900, 1000], "surface": [0]},
+        "step": "720 min",
     }
 
 
@@ -346,6 +347,32 @@ def test_met_config_records_its_levels(tmp_path):
 
     assert a["grid"] == b["grid"]
     assert a != b
+
+
+def test_met_config_records_its_time_step(tmp_path):
+    """FLEXPART interpolates in time between fields, so hourly and 3-hourly files are other met."""
+    for name, hours in (("1h", (0, 1, 2, 3)), ("3h", (0, 3))):
+        (tmp_path / name).mkdir()
+        for hour in hours:
+            write_gfs(
+                tmp_path / name / f"era5_{hour:02d}.grb2",
+                f"2023-06-01 {hour:02d}:00",
+                era5=True,
+            )
+
+    hourly, three_hourly = (
+        FlexpartMetConfig(directory=tmp_path / n).settings() for n in ("1h", "3h")
+    )
+
+    assert hourly["step"] == "60 min"
+    assert three_hourly["step"] == "180 min"
+    assert {**hourly, "step": None} == {**three_hourly, "step": None}
+
+
+def test_met_config_of_one_file_records_no_step(tmp_path):
+    write_gfs(tmp_path / "era5.grb2", "2023-06-01 18:00", era5=True)
+
+    assert FlexpartMetConfig(directory=tmp_path).settings()["step"] is None
 
 
 def test_met_config_names_a_directory_without_grib_files(tmp_path):
