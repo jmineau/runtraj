@@ -52,7 +52,6 @@ from runtraj._plugins import near_miss
 from runtraj._time import naive_utc
 from runtraj.exceptions import MeteorologyError, SimulationError
 from runtraj.models import (
-    RESERVED_SETTINGS,
     MetConfig,
     ModelInfo,
     ModelRun,
@@ -61,6 +60,7 @@ from runtraj.models import (
     run_window,
 )
 from runtraj.models.base import CHECK_COLUMNS
+from runtraj.models.registry import class_problem
 from runtraj.models.run import _refused, _release_points, _run_one
 from runtraj.particles import read_particles, write_particles
 from runtraj.project import Project
@@ -291,23 +291,11 @@ def check_model(
     >>> check_model(HysplitModel(), HysplitConfig(n_hours=-24))
     """
     name = type(model).__name__
-    assert isinstance(model, TransportModel), (
-        f"{name} must subclass runtraj.models.TransportModel"
-    )
+    problem = class_problem(type(model))
+    assert problem is None, f"{name} is not a transport model: {problem}"
     assert isinstance(model.name, str) and model.name, f"{name}.name must be a string"
     miss = near_miss(type(model), _model_hooks())
     assert miss is None, miss
-    assert isinstance(model.config_class, type) and issubclass(
-        model.config_class, TransportConfig
-    ), f"{name}.config_class must subclass runtraj.models.TransportConfig"
-    reserved = sorted(RESERVED_SETTINGS & set(model.config_class.model_fields))
-    assert not reserved, (
-        f"{name}.config_class may not have a field named {reserved}: runtraj "
-        "records or reads those keys beside the model's settings"
-    )
-    assert isinstance(model.met_config_class, type) and issubclass(
-        model.met_config_class, MetConfig
-    ), f"{name}.met_config_class must subclass runtraj.models.MetConfig"
     assert isinstance(config, model.config_class), (
         f"config must be a {model.config_class.__name__}"
     )

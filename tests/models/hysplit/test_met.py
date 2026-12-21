@@ -19,6 +19,12 @@ from runtraj.spatial import Bounds
 from ...fixtures.factories import make_archive_met, write_arl_file
 from ...fixtures.platform import WINDOWS
 
+
+def test_open_returns_the_arl_files_as_paths():
+    met = HysplitMetConfig(directory="/data/hrrr")
+    assert met.open(["a.arl", Path("b.arl")]) == [Path("a.arl"), Path("b.arl")]
+
+
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
