@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=334e4096"></script>
+    <script src="../../_static/documentation_options.js?v=5fb7fc4f"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a11.dev7+g8257a5871" />
+  <meta name="docsearch:version" content="0.1.0a11.dev8+gd30b76d26" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1087,7 +1087,7 @@
 <dd><p>Base class of the release types.</p>
 <p>A release is a frozen value: its release time, its release points, and
 the vertical reference of their heights. <code class="docutils literal notranslate"><span class="pre">coords()</span></code> gives
-<code class="docutils literal notranslate"><span class="pre">(lon,</span> <span class="pre">lat,</span> <span class="pre">alt)</span></code> for each release point. Two releases are equal when
+<code class="docutils literal notranslate"><span class="pre">(longitude,</span> <span class="pre">latitude,</span> <span class="pre">height)</span></code> for each release point. Two releases are equal when
 their type, time, points, and <code class="docutils literal notranslate"><span class="pre">height_ref</span></code> match; <code class="docutils literal notranslate"><span class="pre">attrs</span></code> do not
 count.</p>
 </dd></dl>
@@ -1144,7 +1144,7 @@ count.</p>
 <td><p>Plotting methods, such as <code class="docutils literal notranslate"><span class="pre">release.plot.map()</span></code>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="runtraj.Release.points.html#runtraj.Release.points" title="runtraj.Release.points"><code class="xref py py-obj docutils literal notranslate"><span class="pre">points</span></code></a></p></td>
-<td><p>Release points as shapely <code class="docutils literal notranslate"><span class="pre">Point(lon,</span> <span class="pre">lat,</span> <span class="pre">alt)</span></code> objects.</p></td>
+<td><p>Release points as shapely <code class="docutils literal notranslate"><span class="pre">Point(longitude,</span> <span class="pre">latitude,</span> <span class="pre">height)</span></code> objects.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1155,7 +1155,7 @@ count.</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="runtraj.Release.coords.html#runtraj.Release.coords" title="runtraj.Release.coords"><code class="xref py py-obj docutils literal notranslate"><span class="pre">coords</span></code></a>()</p></td>
-<td><p>Return <code class="docutils literal notranslate"><span class="pre">(lon,</span> <span class="pre">lat,</span> <span class="pre">alt)</span></code> of each release point, the order <code class="docutils literal notranslate"><span class="pre">from_points</span></code> takes.</p></td>
+<td><p>Return <code class="docutils literal notranslate"><span class="pre">(longitude,</span> <span class="pre">latitude,</span> <span class="pre">height)</span></code> of each release point, the order <code class="docutils literal notranslate"><span class="pre">from_points</span></code> takes.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="runtraj.Release.from_dict.html#runtraj.Release.from_dict" title="runtraj.Release.from_dict"><code class="xref py py-obj docutils literal notranslate"><span class="pre">from_dict</span></code></a>(d)</p></td>
 <td><p>Build a release of the right type from a dict made by <a class="reference internal" href="runtraj.Release.to_dict.html#runtraj.Release.to_dict" title="runtraj.Release.to_dict"><code class="xref py py-meth docutils literal notranslate"><span class="pre">to_dict()</span></code></a>.</p></td>

@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=334e4096"></script>
+    <script src="../../../_static/documentation_options.js?v=5fb7fc4f"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a11.dev7+g8257a5871" />
+  <meta name="docsearch:version" content="0.1.0a11.dev8+gd30b76d26" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -604,7 +604,8 @@
 
 <span class="sd">    An id is ``"&lt;YYYYMMDDHHMM&gt;_&lt;location&gt;"``, with the seconds after the</span>
 <span class="sd">    minute (``YYYYMMDDHHMMSS``) when the release time has any, where the location is</span>
-<span class="sd">    ``"&lt;lon&gt;_&lt;lat&gt;_&lt;alt&gt;"`` for a point, ``"&lt;lon&gt;_&lt;lat&gt;_X&lt;bottom&gt;-&lt;top&gt;"``</span>
+<span class="sd">    ``"&lt;longitude&gt;_&lt;latitude&gt;_&lt;height&gt;"`` for a point,</span>
+<span class="sd">    ``"&lt;longitude&gt;_&lt;latitude&gt;_X&lt;bottom&gt;-&lt;top&gt;"``</span>
 <span class="sd">    for a column, and ``"multi_&lt;hash&gt;"`` for a multipoint release. Heights</span>
 <span class="sd">    above mean sea level end the location with ``msl``.</span>
 
@@ -639,7 +640,7 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_point_location</span><span class="p">(</span><span class="n">lon</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">lat</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">alt</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">height_ref</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Location id of a point release, ``"&lt;lon&gt;_&lt;lat&gt;_&lt;alt&gt;"`` (``msl`` appended above sea level)."""</span>
+<span class="w">    </span><span class="sd">"""Location id of a point release, ``"&lt;longitude&gt;_&lt;latitude&gt;_&lt;height&gt;"`` (``msl`` appended above sea level)."""</span>
     <span class="k">return</span> <span class="p">(</span>
         <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_format_coord</span><span class="p">(</span><span class="n">lon</span><span class="p">)</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">_format_coord</span><span class="p">(</span><span class="n">lat</span><span class="p">)</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">_format_coord</span><span class="p">(</span><span class="n">alt</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
         <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_ref_suffix</span><span class="p">(</span><span class="n">height_ref</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
@@ -649,7 +650,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">_column_location</span><span class="p">(</span>
     <span class="n">lon</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">lat</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">bottom</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">top</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">height_ref</span><span class="p">:</span> <span class="nb">str</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Location id of a column release, ``"&lt;lon&gt;_&lt;lat&gt;_X&lt;bottom&gt;-&lt;top&gt;"`` (``msl`` appended above sea level)."""</span>
+<span class="w">    </span><span class="sd">"""Location id of a column release, ``"&lt;longitude&gt;_&lt;latitude&gt;_X&lt;bottom&gt;-&lt;top&gt;"`` (``msl`` appended above sea level)."""</span>
     <span class="k">return</span> <span class="p">(</span>
         <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_format_coord</span><span class="p">(</span><span class="n">lon</span><span class="p">)</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">_format_coord</span><span class="p">(</span><span class="n">lat</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
         <span class="sa">f</span><span class="s2">"_X</span><span class="si">{</span><span class="n">_format_coord</span><span class="p">(</span><span class="n">bottom</span><span class="p">)</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">_format_coord</span><span class="p">(</span><span class="n">top</span><span class="p">)</span><span class="si">}{</span><span class="n">_ref_suffix</span><span class="p">(</span><span class="n">height_ref</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
@@ -744,7 +745,7 @@
 
 <span class="sd">    A release is a frozen value: its release time, its release points, and</span>
 <span class="sd">    the vertical reference of their heights. ``coords()`` gives</span>
-<span class="sd">    ``(lon, lat, alt)`` for each release point. Two releases are equal when</span>
+<span class="sd">    ``(longitude, latitude, height)`` for each release point. Two releases are equal when</span>
 <span class="sd">    their type, time, points, and ``height_ref`` match; ``attrs`` do not</span>
 <span class="sd">    count.</span>
 <span class="sd">    """</span>
@@ -806,7 +807,7 @@
 <div class="viewcode-block" id="Release.coords">
 <a class="viewcode-back" href="../../../reference/api/runtraj.Release.coords.html#runtraj.Release.coords">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">coords</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">"""Return ``(lon, lat, alt)`` of each release point, the order ``from_points`` takes."""</span>
+<span class="w">        </span><span class="sd">"""Return ``(longitude, latitude, height)`` of each release point, the order ``from_points`` takes."""</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span></div>
 
 
@@ -843,7 +844,7 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">points</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Point</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Release points as shapely ``Point(lon, lat, alt)`` objects."""</span>
+<span class="w">        </span><span class="sd">"""Release points as shapely ``Point(longitude, latitude, height)`` objects."""</span>
         <span class="n">shapely</span> <span class="o">=</span> <span class="n">_shapely</span><span class="p">()</span>
         <span class="k">return</span> <span class="p">[</span><span class="n">shapely</span><span class="o">.</span><span class="n">Point</span><span class="p">(</span><span class="n">lon</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">alt</span><span class="p">)</span> <span class="k">for</span> <span class="n">lon</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">alt</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">()]</span>
 
@@ -1004,7 +1005,7 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">location_id</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Location id, ``"&lt;lon&gt;_&lt;lat&gt;_&lt;alt&gt;"``, ending in ``msl`` above sea level."""</span>
+<span class="w">        </span><span class="sd">"""Location id, ``"&lt;longitude&gt;_&lt;latitude&gt;_&lt;height&gt;"``, ending in ``msl`` above sea level."""</span>
         <span class="k">return</span> <span class="n">_point_location</span><span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">longitude</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">latitude</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">height</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">height_ref</span>
         <span class="p">)</span>
@@ -1012,14 +1013,14 @@
 <div class="viewcode-block" id="PointRelease.coords">
 <a class="viewcode-back" href="../../../reference/api/runtraj.PointRelease.coords.html#runtraj.PointRelease.coords">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">coords</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">"""Return ``(lon, lat, alt)`` of the release point."""</span>
+<span class="w">        </span><span class="sd">"""Return ``(longitude, latitude, height)`` of the release point."""</span>
         <span class="k">return</span> <span class="p">[(</span><span class="bp">self</span><span class="o">.</span><span class="n">longitude</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">latitude</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">height</span><span class="p">)]</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
         <span class="k">return</span> <span class="p">(</span>
-            <span class="sa">f</span><span class="s2">"PointRelease(id=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">id</span><span class="si">!r}</span><span class="s2">, lon=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">longitude</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">, "</span>
-            <span class="sa">f</span><span class="s2">"lat=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">latitude</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">, alt=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">height</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">height_ref</span><span class="si">}</span><span class="s2">)"</span>
+            <span class="sa">f</span><span class="s2">"PointRelease(id=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">id</span><span class="si">!r}</span><span class="s2">, longitude=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">longitude</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">, "</span>
+            <span class="sa">f</span><span class="s2">"latitude=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">latitude</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">, height=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">height</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">height_ref</span><span class="si">}</span><span class="s2">)"</span>
         <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_build_geometry</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Point</span><span class="p">:</span>
@@ -1061,7 +1062,7 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">location_id</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Location id, ``"&lt;lon&gt;_&lt;lat&gt;_X&lt;bottom&gt;-&lt;top&gt;"``, ending in ``msl`` above sea level."""</span>
+<span class="w">        </span><span class="sd">"""Location id, ``"&lt;longitude&gt;_&lt;latitude&gt;_X&lt;bottom&gt;-&lt;top&gt;"``, ending in ``msl`` above sea level."""</span>
         <span class="k">return</span> <span class="n">_column_location</span><span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">longitude</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">latitude</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">bottom</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">top</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">height_ref</span>
         <span class="p">)</span>
@@ -1069,7 +1070,7 @@
 <div class="viewcode-block" id="ColumnRelease.coords">
 <a class="viewcode-back" href="../../../reference/api/runtraj.ColumnRelease.coords.html#runtraj.ColumnRelease.coords">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">coords</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">"""Return ``(lon, lat, alt)`` of the bottom and the top of the column."""</span>
+<span class="w">        </span><span class="sd">"""Return ``(longitude, latitude, height)`` of the bottom and the top of the column."""</span>
         <span class="k">return</span> <span class="p">[</span>
             <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">longitude</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">latitude</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">bottom</span><span class="p">),</span>
             <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">longitude</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">latitude</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">top</span><span class="p">),</span>
@@ -1078,8 +1079,8 @@
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
         <span class="k">return</span> <span class="p">(</span>
-            <span class="sa">f</span><span class="s2">"ColumnRelease(id=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">id</span><span class="si">!r}</span><span class="s2">, lon=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">longitude</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">, "</span>
-            <span class="sa">f</span><span class="s2">"lat=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">latitude</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">, bottom=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">bottom</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">height_ref</span><span class="si">}</span><span class="s2">, "</span>
+            <span class="sa">f</span><span class="s2">"ColumnRelease(id=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">id</span><span class="si">!r}</span><span class="s2">, longitude=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">longitude</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">, "</span>
+            <span class="sa">f</span><span class="s2">"latitude=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">latitude</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">, bottom=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">bottom</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">height_ref</span><span class="si">}</span><span class="s2">, "</span>
             <span class="sa">f</span><span class="s2">"top=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">top</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">height_ref</span><span class="si">}</span><span class="s2">)"</span>
         <span class="p">)</span>
 
@@ -1175,7 +1176,7 @@
 <div class="viewcode-block" id="MultiPointRelease.coords">
 <a class="viewcode-back" href="../../../reference/api/runtraj.MultiPointRelease.coords.html#runtraj.MultiPointRelease.coords">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">coords</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">"""Return ``(lon, lat, alt)`` of each release point."""</span>
+<span class="w">        </span><span class="sd">"""Return ``(longitude, latitude, height)`` of each release point."""</span>
         <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">longitudes</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">latitudes</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">heights</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span></div>
 
 

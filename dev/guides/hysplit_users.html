@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=334e4096"></script>
+    <script src="../_static/documentation_options.js?v=5fb7fc4f"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a11.dev7+g8257a5871" />
+  <meta name="docsearch:version" content="0.1.0a11.dev8+gd30b76d26" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -638,19 +638,20 @@ of any selection of runs as one table:</p>
 </section>
 <section id="where-each-control-and-setup-cfg-line-comes-from">
 <h2>Where each <code class="docutils literal notranslate"><span class="pre">CONTROL</span></code> and <code class="docutils literal notranslate"><span class="pre">SETUP.CFG</span></code> line comes from<a class="headerlink" href="#where-each-control-and-setup-cfg-line-comes-from" title="Link to this heading">#</a></h2>
-<p>Every <code class="docutils literal notranslate"><span class="pre">SETUP.CFG</span></code> entry but <code class="docutils literal notranslate"><span class="pre">IDSP</span></code> is a setting of the same name in
-lowercase, such as <code class="docutils literal notranslate"><span class="pre">numpar</span></code>, <code class="docutils literal notranslate"><span class="pre">kmixd</span></code> or <code class="docutils literal notranslate"><span class="pre">tlfrac</span></code>
+<p>Most <code class="docutils literal notranslate"><span class="pre">SETUP.CFG</span></code> entries are a setting of the same name in lowercase,
+such as <code class="docutils literal notranslate"><span class="pre">numpar</span></code>, <code class="docutils literal notranslate"><span class="pre">kmixd</span></code> or <code class="docutils literal notranslate"><span class="pre">tlfrac</span></code>
 (<a class="reference internal" href="../reference/configuration.html"><span class="doc">Configuration</span></a> lists them). Each defaults to HYSPLIT’s
 own value with <code class="docutils literal notranslate"><span class="pre">ICHEM=8</span></code>. A setting HYSPLIT decides only after reading the
-file (<code class="docutils literal notranslate"><span class="pre">capemin</span></code>, <code class="docutils literal notranslate"><span class="pre">cpack</span></code>, <code class="docutils literal notranslate"><span class="pre">kblt</span></code>, <code class="docutils literal notranslate"><span class="pre">kmixd</span></code>, <code class="docutils literal notranslate"><span class="pre">krand</span></code>,
-<code class="docutils literal notranslate"><span class="pre">vscales</span></code>) is left out unless you give it, so HYSPLIT chooses. Some act
+file is left out unless you give it, so HYSPLIT chooses
+(<a class="reference internal" href="../reference/configuration.html#config-hysplit"><span class="std std-ref">HYSPLIT</span></a> names them). Some act
 only with another: the puff settings when <code class="docutils literal notranslate"><span class="pre">initd</span></code> releases puffs, and
 <code class="docutils literal notranslate"><span class="pre">pinpf</span></code> when <code class="docutils literal notranslate"><span class="pre">ninit</span></code> reads particles from a file. <code class="docutils literal notranslate"><span class="pre">delt</span></code> has no
 effect, since HYSPLIT steps 1 minute with <code class="docutils literal notranslate"><span class="pre">ICHEM=8</span></code>, and no program reads
 <code class="docutils literal notranslate"><span class="pre">kagl</span></code>, <code class="docutils literal notranslate"><span class="pre">nstr</span></code>, <code class="docutils literal notranslate"><span class="pre">nver</span></code>, <code class="docutils literal notranslate"><span class="pre">mhrs</span></code> or <code class="docutils literal notranslate"><span class="pre">p10f</span></code> in this mode, so
 <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> may not set them to anything but their defaults: delete such a
 line (<code class="docutils literal notranslate"><span class="pre">delt</span></code>, <code class="docutils literal notranslate"><span class="pre">kagl</span></code> and <code class="docutils literal notranslate"><span class="pre">mhrs</span></code> are the common ones). A run record that
-already holds one still reads. runtraj writes the rest itself:</p>
+already holds one still reads. runtraj writes these entries itself, from
+other settings or fixed:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
 <col style="width: 40.0%" />
@@ -663,7 +664,7 @@ already holds one still reads. runtraj writes the rest itself:</p>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CONTROL</span></code> starting time and locations</p></td>
-<td><p>The release (receptor), latitude, longitude and height</p></td>
+<td><p>The release’s <code class="docutils literal notranslate"><span class="pre">longitude</span></code>, <code class="docutils literal notranslate"><span class="pre">latitude</span></code> and <code class="docutils literal notranslate"><span class="pre">height</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">CONTROL</span></code> total run time</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">n_hours</span></code></p></td>

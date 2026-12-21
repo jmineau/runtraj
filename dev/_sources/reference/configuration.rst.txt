@@ -79,8 +79,8 @@ settings (:doc:`hysplit`). They are the defaults of every variant that runs
 HYSPLIT, and a variant may override any of them by writing the key itself.
 Every key but ``n_hours`` has the default below, so a block may be as
 short as ``hysplit: {n_hours: -24}``; ``n_hours`` has no default, and a
-config without it is refused. ``capemin``, ``kblt``, ``kmixd``,
-``krand`` and ``vscales`` are unset unless given: HYSPLIT chooses them when
+config without it is refused. ``capemin``, ``cpack``, ``kblt``,
+``kmixd``, ``krand`` and ``vscales`` are unset unless given: HYSPLIT chooses them when
 it runs.
 
 .. config-model:: runtraj.models.hysplit.HysplitConfig

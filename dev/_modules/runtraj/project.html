@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=334e4096"></script>
+    <script src="../../_static/documentation_options.js?v=5fb7fc4f"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a11.dev7+g8257a5871" />
+  <meta name="docsearch:version" content="0.1.0a11.dev8+gd30b76d26" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1482,7 +1482,7 @@
 <span class="sd">            particles.</span>
 <span class="sd">        """</span>
         <span class="n">first</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"release"</span><span class="p">,</span> <span class="s2">"variant"</span><span class="p">,</span> <span class="s2">"realization"</span><span class="p">]</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_require_type</span><span class="p">(</span><span class="s2">"particles"</span><span class="p">,</span> <span class="s2">"particle"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_require_type</span><span class="p">(</span><span class="s2">"particles"</span><span class="p">)</span>
         <span class="n">with_time</span> <span class="o">=</span> <span class="n">columns</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="s2">"time"</span> <span class="ow">in</span> <span class="n">columns</span>
         <span class="n">stored</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">if</span> <span class="n">columns</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -1597,7 +1597,7 @@
 <span class="sd">        ... ]  # doctest: +SKIP</span>
 <span class="sd">        &gt;&gt;&gt; tree["local"]["TEST"].sum("time")  # doctest: +SKIP</span>
 <span class="sd">        """</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_require_type</span><span class="p">(</span><span class="s2">"concentration"</span><span class="p">,</span> <span class="s2">"concentration"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_require_type</span><span class="p">(</span><span class="s2">"concentration"</span><span class="p">)</span>
         <span class="n">frame</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_of_type</span><span class="p">(</span><span class="s2">"concentration"</span><span class="p">,</span> <span class="n">sel</span><span class="p">)</span>
         <span class="n">found</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">],</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataTree</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="n">present</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_present</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span>
@@ -1610,14 +1610,14 @@
         <span class="k">return</span> <span class="n">found</span></div>
 
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">_require_type</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">mode</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Raise unless a variant of the project makes results of the type *kind*, which HYSPLIT's *mode* does."""</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_require_type</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Raise unless a variant of the project makes results of the type *kind*."""</span>
         <span class="n">made</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">({</span><span class="n">v</span><span class="o">.</span><span class="n">result</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">variants</span><span class="o">.</span><span class="n">values</span><span class="p">()})</span>
         <span class="k">if</span> <span class="n">kind</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">made</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"No variant of this project makes </span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s2">: its variants make "</span>
                 <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">' and '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">made</span><span class="p">)</span><span class="si">}</span><span class="s2">. A variant makes </span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s2"> when its "</span>
-                <span class="sa">f</span><span class="s2">"transport model does, as HYSPLIT does with mode: </span><span class="si">{</span><span class="n">mode</span><span class="si">}</span><span class="s2">."</span>
+                <span class="s2">"transport model does."</span>
             <span class="p">)</span>
 
 <div class="viewcode-block" id="Project.trajectories">
@@ -1655,7 +1655,7 @@
 <span class="sd">        ... ].max()  # doctest: +SKIP</span>
 <span class="sd">        """</span>
         <span class="n">first</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"release"</span><span class="p">,</span> <span class="s2">"variant"</span><span class="p">,</span> <span class="s2">"realization"</span><span class="p">]</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_require_type</span><span class="p">(</span><span class="s2">"trajectories"</span><span class="p">,</span> <span class="s2">"trajectory"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_require_type</span><span class="p">(</span><span class="s2">"trajectories"</span><span class="p">)</span>
         <span class="n">frame</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_of_type</span><span class="p">(</span><span class="s2">"trajectories"</span><span class="p">,</span> <span class="n">sel</span><span class="p">)</span>
         <span class="n">found</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_results</span><span class="p">(</span><span class="s2">"trajectories"</span><span class="p">,</span> <span class="n">frame</span><span class="p">,</span> <span class="n">trajectories_from_table</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">found</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
@@ -1684,17 +1684,13 @@
 <span class="sd">          HYSPLIT build older than the one that added them ignores</span>
 <span class="sd">          (``setting_refused``);</span>
 <span class="sd">        - the met's ``directory`` exists and holds a met file (``met_directory``);</span>
-<span class="sd">        - a FLEXPART met's files are ERA5, the one product it runs on here</span>
-<span class="sd">          (``met_source``);</span>
 <span class="sd">        - every met file each release's run needs is there, naming the</span>
-<span class="sd">          hours (``met_files``), and a run needs at most the 128 files</span>
-<span class="sd">          HYSPLIT reads (``met_count``);</span>
-<span class="sd">        - each met file they need holds at least two time periods, which</span>
-<span class="sd">          HYSPLIT needs (``met_periods``), and ends on a whole time step</span>
-<span class="sd">          (``met_cut``);</span>
-<span class="sd">        - each release is inside the grid of the met files its run starts</span>
-<span class="sd">          in, when the crop is off (``met_domain``), or inside the met's</span>
-<span class="sd">          crop box, ``subgrid_bounds``, when it is set (``met_crop``);</span>
+<span class="sd">          hours (``met_files``);</span>
+<span class="sd">        - what each transport model checks in its own met files, which</span>
+<span class="sd">          differs by model (``met_source``, ``met_count``, ``met_periods``,</span>
+<span class="sd">          ``met_cut``, ``met_domain``, ``met_crop``: :doc:`/guides/checking`</span>
+<span class="sd">          lists them, :doc:`/reference/hysplit` and</span>
+<span class="sd">          :doc:`/reference/flexpart` the model's);</span>
 <span class="sd">        - no two mets of one transport model record the same settings,</span>
 <span class="sd">          which a run refuses too: give each a ``label`` (``met_label``);</span>
 <span class="sd">        - the transport model writes ``terrain_height``</span>
