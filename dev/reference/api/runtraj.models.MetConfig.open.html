@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=f552923f"></script>
+    <script src="../../_static/documentation_options.js?v=3551c03f"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a11.dev10+g6bad80150" />
+  <meta name="docsearch:version" content="0.1.0a11.dev11+g1d37cd2b5" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -697,6 +697,7 @@
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.HysplitMetConfig.downloads.html">runtraj.models.hysplit.HysplitMetConfig.downloads</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.HysplitMetConfig.fetch.html">runtraj.models.hysplit.HysplitMetConfig.fetch</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.HysplitMetConfig.model_post_init.html">runtraj.models.hysplit.HysplitMetConfig.model_post_init</a></li>
+<li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.HysplitMetConfig.open.html">runtraj.models.hysplit.HysplitMetConfig.open</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.HysplitMetConfig.settings.html">runtraj.models.hysplit.HysplitMetConfig.settings</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.HysplitMetConfig.source.html">runtraj.models.hysplit.HysplitMetConfig.source</a></li>
 </ul>
@@ -1087,8 +1088,9 @@
 <dl class="py method">
 <dt class="sig sig-object py" id="runtraj.models.MetConfig.open">
 <span class="sig-prename descclassname"><span class="pre">MetConfig.</span></span><span class="sig-name descname"><span class="pre">open</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">files</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/runtraj/models/base.html#MetConfig.open"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#runtraj.models.MetConfig.open" title="Link to this definition">#</a></dt>
-<dd><p>Return <em>files</em>, the met files a run read, as <a class="reference internal" href="../particles.html#module-runtraj.sampling" title="runtraj.sampling"><code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.sampling</span></code></a> reads them: as ARL file paths here.</p>
-<p>A met whose files are not ARL files returns them as one
+<dd><p>Return <em>files</em>, the met files a run read, as <a class="reference internal" href="../particles.html#module-runtraj.sampling" title="runtraj.sampling"><code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.sampling</span></code></a> reads them; not implemented here.</p>
+<p>A met whose files are read at the particles overrides it. It returns
+ARL file paths (HYSPLIT’s met does), or one
 <a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.Dataset.html#xarray.Dataset" title="(in xarray v2026.12.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">xarray.Dataset</span></code></a> in <a class="reference external" href="https://jmineau.github.io/arl-met/stable/_autosummary/arlmet.open_dataset.html#arlmet.open_dataset" title="(in arl-met v0.1.0b16)"><code class="xref py py-func docutils literal notranslate"><span class="pre">arlmet.open_dataset()</span></code></a>’s layout,
 such as an arlmet converter’s output, cropped to <em>bounds</em> (a
 <a class="reference internal" href="runtraj.Bounds.html#runtraj.Bounds" title="runtraj.Bounds"><code class="xref py py-class docutils literal notranslate"><span class="pre">runtraj.Bounds</span></code></a>, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for the whole grid). Either can
@@ -1106,10 +1108,13 @@ for the whole grid.</p></li>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></a>] | <a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.Dataset.html#xarray.Dataset" title="(in xarray v2026.12.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dataset</span></code></a></span></p>
 </dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#NotImplementedError" title="(in Python v3.15)"><strong>NotImplementedError</strong></a> – If the met does not override it.</p>
+</dd>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">meta</span> <span class="o">=</span> <span class="n">runtraj</span><span class="o">.</span><span class="n">particles</span><span class="o">.</span><span class="n">particles_metadata</span><span class="p">(</span>
-<span class="gp">... </span>    <span class="n">sim</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="s2">"particles"</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">sim</span><span class="o">.</span><span class="n">particles_path</span>
 <span class="gp">... </span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">met</span> <span class="o">=</span> <span class="n">variant</span><span class="o">.</span><span class="n">met_config</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">meta</span><span class="o">.</span><span class="n">met_files</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">runtraj</span><span class="o">.</span><span class="n">sampling</span><span class="o">.</span><span class="n">sample_met</span><span class="p">(</span><span class="n">sim</span><span class="o">.</span><span class="n">particles</span><span class="p">,</span> <span class="n">met</span><span class="p">)</span>

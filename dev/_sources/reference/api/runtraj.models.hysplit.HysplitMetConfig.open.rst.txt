@@ -1,0 +1,5 @@
+runtraj.models.hysplit.HysplitMetConfig.open
+============================================
+
+.. currentmodule:: runtraj.models.hysplit
+.. automethod:: HysplitMetConfig.open

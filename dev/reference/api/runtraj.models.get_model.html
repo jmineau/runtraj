@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=f552923f"></script>
+    <script src="../../_static/documentation_options.js?v=3551c03f"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a11.dev10+g6bad80150" />
+  <meta name="docsearch:version" content="0.1.0a11.dev11+g1d37cd2b5" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -697,6 +697,7 @@
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.HysplitMetConfig.downloads.html">runtraj.models.hysplit.HysplitMetConfig.downloads</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.HysplitMetConfig.fetch.html">runtraj.models.hysplit.HysplitMetConfig.fetch</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.HysplitMetConfig.model_post_init.html">runtraj.models.hysplit.HysplitMetConfig.model_post_init</a></li>
+<li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.HysplitMetConfig.open.html">runtraj.models.hysplit.HysplitMetConfig.open</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.HysplitMetConfig.settings.html">runtraj.models.hysplit.HysplitMetConfig.settings</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.HysplitMetConfig.source.html">runtraj.models.hysplit.HysplitMetConfig.source</a></li>
 </ul>
@@ -1095,7 +1096,8 @@ finds it.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <em>name</em> is not a model runtraj supports and not an import path, or the
     class at the import path does not subclass <a class="reference internal" href="runtraj.models.TransportModel.html#runtraj.models.TransportModel" title="runtraj.models.TransportModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">TransportModel</span></code></a>
-    or lacks one of its required members, or its config has a field
+    or lacks one of its required members, or its <code class="docutils literal notranslate"><span class="pre">config_class</span></code> or
+    <code class="docutils literal notranslate"><span class="pre">met_config_class</span></code> has the wrong base, or its config has a field
     named in <a class="reference internal" href="runtraj.models.RESERVED_SETTINGS.html#runtraj.models.RESERVED_SETTINGS" title="runtraj.models.RESERVED_SETTINGS"><code class="xref py py-data docutils literal notranslate"><span class="pre">RESERVED_SETTINGS</span></code></a>.</p></li>
 <li><p><a class="reference internal" href="runtraj.exceptions.MissingClassError.html#runtraj.exceptions.MissingClassError" title="runtraj.exceptions.MissingClassError"><strong>MissingClassError</strong></a> – If <em>name</em> is an import path that cannot be imported on this machine
     (an <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ImportError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ImportError</span></code></a>).</p></li>

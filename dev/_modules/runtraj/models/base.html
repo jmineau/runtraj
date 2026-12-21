@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=f552923f"></script>
+    <script src="../../../_static/documentation_options.js?v=3551c03f"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a11.dev10+g6bad80150" />
+  <meta name="docsearch:version" content="0.1.0a11.dev11+g1d37cd2b5" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -719,8 +719,8 @@
 <span class="sd">    are the keys of the entry, and it implements :meth:`settings`. The</span>
 <span class="sd">    other methods have defaults for a met that names no files, such as a</span>
 <span class="sd">    model's built-in weather: nothing to check or fetch, nothing</span>
-<span class="sd">    downloaded, and ARL files when the met is read at the particles. A met</span>
-<span class="sd">    of files overrides the ones its files need.</span>
+<span class="sd">    downloaded. A met of files overrides the ones its files need, and</span>
+<span class="sd">    :meth:`open` when its files are read at the particles.</span>
 
 <span class="sd">    A met of files gives each run the met steps around every time the run</span>
 <span class="sd">    computes at, found for the window :func:`runtraj.models.met_window`</span>
@@ -834,9 +834,10 @@
         <span class="n">bounds</span><span class="p">:</span> <span class="n">Bounds</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span> <span class="o">|</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Return *files*, the met files a run read, as :mod:`runtraj.sampling` reads them: as ARL file paths here.</span>
+<span class="sd">        Return *files*, the met files a run read, as :mod:`runtraj.sampling` reads them; not implemented here.</span>
 
-<span class="sd">        A met whose files are not ARL files returns them as one</span>
+<span class="sd">        A met whose files are read at the particles overrides it. It returns</span>
+<span class="sd">        ARL file paths (HYSPLIT's met does), or one</span>
 <span class="sd">        :class:`xarray.Dataset` in :func:`arlmet.open_dataset`'s layout,</span>
 <span class="sd">        such as an arlmet converter's output, cropped to *bounds* (a</span>
 <span class="sd">        :class:`runtraj.Bounds`, or ``None`` for the whole grid). Either can</span>
@@ -856,15 +857,23 @@
 <span class="sd">        -------</span>
 <span class="sd">        list of Path or xarray.Dataset</span>
 
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        NotImplementedError</span>
+<span class="sd">            If the met does not override it.</span>
+
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; meta = runtraj.particles.particles_metadata(</span>
-<span class="sd">        ...     sim.path("particles")</span>
+<span class="sd">        ...     sim.particles_path</span>
 <span class="sd">        ... )  # doctest: +SKIP</span>
 <span class="sd">        &gt;&gt;&gt; met = variant.met_config.open(meta.met_files)  # doctest: +SKIP</span>
 <span class="sd">        &gt;&gt;&gt; runtraj.sampling.sample_met(sim.particles, met)  # doctest: +SKIP</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="p">[</span><span class="n">Path</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span><span class="p">]</span></div>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> does not say how to open its met files: "</span>
+            <span class="s2">"override MetConfig.open."</span>
+        <span class="p">)</span></div>
 </div>
 
 

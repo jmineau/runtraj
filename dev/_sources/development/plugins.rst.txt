@@ -98,7 +98,9 @@ files keeps every default but ``settings()``.
    ``downloads()`` says whether ``runtraj submit`` gets the files once
    before the runs.
 -  ``open(files, bounds)`` returns the files as ``runtraj.sampling`` reads
-   them: ARL file paths by default, or one Dataset in arlmet's layout.
+   them, ARL file paths or one Dataset in arlmet's layout. A met whose
+   files are read at the particles overrides it: the base raises
+   ``NotImplementedError``.
 
 **The model** subclasses ``runtraj.models.TransportModel``, typed by its
 config (``TransportModel[StillConfig]``). It sets ``name``, ``config_class`` and

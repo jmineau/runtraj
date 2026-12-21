@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=f552923f"></script>
+    <script src="../../_static/documentation_options.js?v=3551c03f"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a11.dev10+g6bad80150" />
+  <meta name="docsearch:version" content="0.1.0a11.dev11+g1d37cd2b5" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -502,7 +502,6 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj._time</span><span class="w"> </span><span class="kn">import</span> <span class="n">naive_utc</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">MeteorologyError</span><span class="p">,</span> <span class="n">SimulationError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">RESERVED_SETTINGS</span><span class="p">,</span>
     <span class="n">MetConfig</span><span class="p">,</span>
     <span class="n">ModelInfo</span><span class="p">,</span>
     <span class="n">ModelRun</span><span class="p">,</span>
@@ -511,6 +510,7 @@
     <span class="n">run_window</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">CHECK_COLUMNS</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">class_problem</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models.run</span><span class="w"> </span><span class="kn">import</span> <span class="n">_refused</span><span class="p">,</span> <span class="n">_release_points</span><span class="p">,</span> <span class="n">_run_one</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.particles</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_particles</span><span class="p">,</span> <span class="n">write_particles</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.project</span><span class="w"> </span><span class="kn">import</span> <span class="n">Project</span>
@@ -752,23 +752,11 @@
 <span class="sd">    &gt;&gt;&gt; check_model(HysplitModel(), HysplitConfig(n_hours=-24))</span>
 <span class="sd">    """</span>
     <span class="n">name</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">model</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span>
-    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">TransportModel</span><span class="p">),</span> <span class="p">(</span>
-        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> must subclass runtraj.models.TransportModel"</span>
-    <span class="p">)</span>
+    <span class="n">problem</span> <span class="o">=</span> <span class="n">class_problem</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">model</span><span class="p">))</span>
+    <span class="k">assert</span> <span class="n">problem</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> is not a transport model: </span><span class="si">{</span><span class="n">problem</span><span class="si">}</span><span class="s2">"</span>
     <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">model</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.name must be a string"</span>
     <span class="n">miss</span> <span class="o">=</span> <span class="n">near_miss</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">model</span><span class="p">),</span> <span class="n">_model_hooks</span><span class="p">())</span>
     <span class="k">assert</span> <span class="n">miss</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">,</span> <span class="n">miss</span>
-    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">config_class</span><span class="p">,</span> <span class="nb">type</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">issubclass</span><span class="p">(</span>
-        <span class="n">model</span><span class="o">.</span><span class="n">config_class</span><span class="p">,</span> <span class="n">TransportConfig</span>
-    <span class="p">),</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.config_class must subclass runtraj.models.TransportConfig"</span>
-    <span class="n">reserved</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">RESERVED_SETTINGS</span> <span class="o">&amp;</span> <span class="nb">set</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">config_class</span><span class="o">.</span><span class="n">model_fields</span><span class="p">))</span>
-    <span class="k">assert</span> <span class="ow">not</span> <span class="n">reserved</span><span class="p">,</span> <span class="p">(</span>
-        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.config_class may not have a field named </span><span class="si">{</span><span class="n">reserved</span><span class="si">}</span><span class="s2">: runtraj "</span>
-        <span class="s2">"records or reads those keys beside the model's settings"</span>
-    <span class="p">)</span>
-    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">met_config_class</span><span class="p">,</span> <span class="nb">type</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">issubclass</span><span class="p">(</span>
-        <span class="n">model</span><span class="o">.</span><span class="n">met_config_class</span><span class="p">,</span> <span class="n">MetConfig</span>
-    <span class="p">),</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.met_config_class must subclass runtraj.models.MetConfig"</span>
     <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">model</span><span class="o">.</span><span class="n">config_class</span><span class="p">),</span> <span class="p">(</span>
         <span class="sa">f</span><span class="s2">"config must be a </span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">config_class</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span>
     <span class="p">)</span>

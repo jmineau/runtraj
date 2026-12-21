@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=f552923f"></script>
+    <script src="../../_static/documentation_options.js?v=3551c03f"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a11.dev10+g6bad80150" />
+  <meta name="docsearch:version" content="0.1.0a11.dev11+g1d37cd2b5" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -697,6 +697,7 @@
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.HysplitMetConfig.downloads.html">runtraj.models.hysplit.HysplitMetConfig.downloads</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.HysplitMetConfig.fetch.html">runtraj.models.hysplit.HysplitMetConfig.fetch</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.HysplitMetConfig.model_post_init.html">runtraj.models.hysplit.HysplitMetConfig.model_post_init</a></li>
+<li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.HysplitMetConfig.open.html">runtraj.models.hysplit.HysplitMetConfig.open</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.HysplitMetConfig.settings.html">runtraj.models.hysplit.HysplitMetConfig.settings</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.HysplitMetConfig.source.html">runtraj.models.hysplit.HysplitMetConfig.source</a></li>
 </ul>
@@ -1172,10 +1173,13 @@ Moving the files, or renaming them, changes no result.</p>
 <tr class="row-odd"><td><p><a class="reference internal" href="runtraj.models.hysplit.HysplitMetConfig.model_post_init.html#runtraj.models.hysplit.HysplitMetConfig.model_post_init" title="runtraj.models.hysplit.HysplitMetConfig.model_post_init"><code class="xref py py-obj docutils literal notranslate"><span class="pre">model_post_init</span></code></a>(context, /)</p></td>
 <td><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="runtraj.models.hysplit.HysplitMetConfig.settings.html#runtraj.models.hysplit.HysplitMetConfig.settings" title="runtraj.models.hysplit.HysplitMetConfig.settings"><code class="xref py py-obj docutils literal notranslate"><span class="pre">settings</span></code></a>()</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="runtraj.models.hysplit.HysplitMetConfig.open.html#runtraj.models.hysplit.HysplitMetConfig.open" title="runtraj.models.hysplit.HysplitMetConfig.open"><code class="xref py py-obj docutils literal notranslate"><span class="pre">open</span></code></a>(files[, bounds])</p></td>
+<td><p>Return <em>files</em>, the ARL met files a run read, as paths; <em>bounds</em> is not used.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="runtraj.models.hysplit.HysplitMetConfig.settings.html#runtraj.models.hysplit.HysplitMetConfig.settings" title="runtraj.models.hysplit.HysplitMetConfig.settings"><code class="xref py py-obj docutils literal notranslate"><span class="pre">settings</span></code></a>()</p></td>
 <td><p>Return what a run records of this met: its weather product, its crop and its download options.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="runtraj.models.hysplit.HysplitMetConfig.source.html#runtraj.models.hysplit.HysplitMetConfig.source" title="runtraj.models.hysplit.HysplitMetConfig.source"><code class="xref py py-obj docutils literal notranslate"><span class="pre">source</span></code></a>()</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="runtraj.models.hysplit.HysplitMetConfig.source.html#runtraj.models.hysplit.HysplitMetConfig.source" title="runtraj.models.hysplit.HysplitMetConfig.source"><code class="xref py py-obj docutils literal notranslate"><span class="pre">source</span></code></a>()</p></td>
 <td><p>Return the source id of this met's files, such as <code class="docutils literal notranslate"><span class="pre">HRRR</span></code>, as their headers carry it.</p></td>
 </tr>
 </tbody>
@@ -1184,7 +1188,7 @@ Moving the files, or renaming them, changes no result.</p>
 </section>
 <section id="inherited">
 <h2>Inherited<a class="headerlink" href="#inherited" title="Link to this heading">#</a></h2>
-<p>From <a class="reference internal" href="runtraj.models.MetConfig.html#runtraj.models.MetConfig" title="runtraj.models.MetConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">MetConfig</span></code></a>: <a class="reference internal" href="runtraj.models.MetConfig.needs_next_step.html#runtraj.models.MetConfig.needs_next_step" title="runtraj.models.MetConfig.needs_next_step"><code class="xref py py-obj docutils literal notranslate"><span class="pre">needs_next_step</span></code></a>, <a class="reference internal" href="runtraj.models.MetConfig.open.html#runtraj.models.MetConfig.open" title="runtraj.models.MetConfig.open"><code class="xref py py-obj docutils literal notranslate"><span class="pre">open</span></code></a></p>
+<p>From <a class="reference internal" href="runtraj.models.MetConfig.html#runtraj.models.MetConfig" title="runtraj.models.MetConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">MetConfig</span></code></a>: <a class="reference internal" href="runtraj.models.MetConfig.needs_next_step.html#runtraj.models.MetConfig.needs_next_step" title="runtraj.models.MetConfig.needs_next_step"><code class="xref py py-obj docutils literal notranslate"><span class="pre">needs_next_step</span></code></a></p>
 </section>
 </section>
 

@@ -35,6 +35,7 @@ Methods
    ~HysplitMetConfig.downloads
    ~HysplitMetConfig.fetch
    ~HysplitMetConfig.model_post_init
+   ~HysplitMetConfig.open
    ~HysplitMetConfig.settings
    ~HysplitMetConfig.source
 
@@ -45,6 +46,6 @@ Inherited
 ---------
 
 
-From :class:`~.MetConfig`: :py:obj:`~.MetConfig.needs_next_step`, :py:obj:`~.MetConfig.open`
+From :class:`~.MetConfig`: :py:obj:`~.MetConfig.needs_next_step`
 
 

@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=f552923f"></script>
+    <script src="../../_static/documentation_options.js?v=3551c03f"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a11.dev10+g6bad80150" />
+  <meta name="docsearch:version" content="0.1.0a11.dev11+g1d37cd2b5" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -697,6 +697,7 @@
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.HysplitMetConfig.downloads.html">runtraj.models.hysplit.HysplitMetConfig.downloads</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.HysplitMetConfig.fetch.html">runtraj.models.hysplit.HysplitMetConfig.fetch</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.HysplitMetConfig.model_post_init.html">runtraj.models.hysplit.HysplitMetConfig.model_post_init</a></li>
+<li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.HysplitMetConfig.open.html">runtraj.models.hysplit.HysplitMetConfig.open</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.HysplitMetConfig.settings.html">runtraj.models.hysplit.HysplitMetConfig.settings</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.models.hysplit.HysplitMetConfig.source.html">runtraj.models.hysplit.HysplitMetConfig.source</a></li>
 </ul>
@@ -1090,8 +1091,8 @@
 are the keys of the entry, and it implements <a class="reference internal" href="runtraj.models.MetConfig.settings.html#runtraj.models.MetConfig.settings" title="runtraj.models.MetConfig.settings"><code class="xref py py-meth docutils literal notranslate"><span class="pre">settings()</span></code></a>. The
 other methods have defaults for a met that names no files, such as a
 model’s built-in weather: nothing to check or fetch, nothing
-downloaded, and ARL files when the met is read at the particles. A met
-of files overrides the ones its files need.</p>
+downloaded. A met of files overrides the ones its files need, and
+<a class="reference internal" href="runtraj.models.MetConfig.open.html#runtraj.models.MetConfig.open" title="runtraj.models.MetConfig.open"><code class="xref py py-meth docutils literal notranslate"><span class="pre">open()</span></code></a> when its files are read at the particles.</p>
 <p>A met of files gives each run the met steps around every time the run
 computes at, found for the window <a class="reference internal" href="runtraj.models.met_window.html#runtraj.models.met_window" title="runtraj.models.met_window"><code class="xref py py-func docutils literal notranslate"><span class="pre">runtraj.models.met_window()</span></code></a>
 returns, and sets <a class="reference internal" href="runtraj.models.MetConfig.needs_next_step.html#runtraj.models.MetConfig.needs_next_step" title="runtraj.models.MetConfig.needs_next_step"><code class="xref py py-attr docutils literal notranslate"><span class="pre">needs_next_step</span></code></a> when its transport model needs
@@ -1149,7 +1150,7 @@ when it is set (<a class="reference internal" href="runtraj.variant.Variant.met_
 <td><p>Get the files runs of <em>windows</em> need before any starts, and return what was got; nothing here.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="runtraj.models.MetConfig.open.html#runtraj.models.MetConfig.open" title="runtraj.models.MetConfig.open"><code class="xref py py-obj docutils literal notranslate"><span class="pre">open</span></code></a>(files[, bounds])</p></td>
-<td><p>Return <em>files</em>, the met files a run read, as <a class="reference internal" href="../particles.html#module-runtraj.sampling" title="runtraj.sampling"><code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.sampling</span></code></a> reads them: as ARL file paths here.</p></td>
+<td><p>Return <em>files</em>, the met files a run read, as <a class="reference internal" href="../particles.html#module-runtraj.sampling" title="runtraj.sampling"><code class="xref py py-mod docutils literal notranslate"><span class="pre">runtraj.sampling</span></code></a> reads them; not implemented here.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="runtraj.models.MetConfig.settings.html#runtraj.models.MetConfig.settings" title="runtraj.models.MetConfig.settings"><code class="xref py py-obj docutils literal notranslate"><span class="pre">settings</span></code></a>()</p></td>
 <td><p>Return what a run records of this met: which weather it is, and anything else that changes the result.</p></td>
