@@ -178,4 +178,5 @@ air tracer come from FLEXPART run on its own, and flex_extract retrieves
 the met.
 
 When a run fails, ``project.status()`` gives its reason and ``sim.log``
-FLEXPART's output from it.
+FLEXPART's output from it. What each reason means for FLEXPART is in
+:ref:`failure-reasons`.
