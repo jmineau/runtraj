@@ -116,9 +116,9 @@ class Variant:
         """
         What a run records of the met, its config's ``settings()`` and its ``label`` when it has one.
 
-        For HYSPLIT, the weather product and the crop. Read on first use,
-        once for all the variants of a met: the product comes from the
-        headers of the met's files. A met without a label records no
+        For HYSPLIT, the weather product, the grid and time step of its
+        files, and the crop. Read on first use, once for all the variants of
+        a met: they come from the headers of the met's files. A met without a label records no
         ``label`` key, so its settings folders are the ones it had before
         labels existed.
 

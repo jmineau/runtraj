@@ -1313,10 +1313,78 @@ def _local(directory: Path, **fields) -> HysplitMetConfig:
     return HysplitMetConfig(directory=directory, **fields)
 
 
-def test_settings_are_the_source_in_the_file_header_and_the_crop(tmp_path):
-    write_arl_file(tmp_path / "20240718_00", source="NAM")
+def test_settings_are_the_source_grid_and_step_of_the_files_and_the_crop(tmp_path):
+    write_arl_file(
+        tmp_path / "20240718_00", source="NAM", times=("2024-07-18 00", "2024-07-18 03")
+    )
 
-    assert _local(tmp_path).settings() == {"source": "NAM", "crop": None}
+    assert _local(tmp_path).settings() == {
+        "source": "NAM",
+        "grid": "1x1 deg, 20x20, from lat 30 lon -125",
+        "step": "180 min",
+        "crop": None,
+    }
+
+
+def test_files_cropped_before_runtraj_sees_them_record_their_own_grid(tmp_path):
+    """A box cut out of an archive by another tool is other met: particles stop at its edge."""
+    import arlmet
+
+    full = write_arl_file(tmp_path / "full" / "20240718_00")
+    (tmp_path / "box").mkdir()
+    arlmet.extract_subset(
+        full, tmp_path / "box" / "20240718_00", bbox=(-120, 35, -109, 46)
+    )
+
+    box = _local(tmp_path / "box").settings()
+    assert box["grid"] == "1x1 deg, 12x12, from lat 35 lon -120"
+    assert box != _local(tmp_path / "full").settings()
+
+
+def test_hourly_and_3_hourly_files_of_one_product_are_other_met(tmp_path):
+    """HYSPLIT interpolates between met times, so the step changes the particles."""
+    write_arl_file(tmp_path / "1h" / "a", times=("2024-07-18 00", "2024-07-18 01"))
+    write_arl_file(tmp_path / "3h" / "a", times=("2024-07-18 00", "2024-07-18 03"))
+
+    assert _local(tmp_path / "1h").settings()["step"] == "60 min"
+    assert _local(tmp_path / "1h").settings() != _local(tmp_path / "3h").settings()
+
+
+def test_a_met_runtraj_crops_records_the_archives_grid_and_the_crop(tmp_path):
+    write_arl_file(tmp_path / "20240718_00")
+    met = _local(tmp_path, subgrid_bounds=BOUNDS, subgrid_dir=tmp_path / "crops")
+
+    record = met.settings()
+    assert record["grid"] == "1x1 deg, 20x20, from lat 30 lon -125"
+    assert record["crop"] == met.crop()
+
+
+def test_a_projected_grid_is_its_spacing_size_and_corner():
+    from arlmet import Grid, Projection
+
+    from runtraj.models.hysplit.met import _grid_text
+
+    grid = Grid(
+        projection=Projection(
+            pole_lat=90.0,
+            pole_lon=0.0,
+            tangent_lat=38.5,
+            tangent_lon=-97.5,
+            grid_size=3.0,
+            orientation=0.0,
+            cone_angle=38.5,
+            sync_x=1.0,
+            sync_y=1.0,
+            sync_lat=21.138,
+            sync_lon=-122.72,
+        ),
+        nx=1799,
+        ny=1059,
+    )
+
+    assert _grid_text(grid) == "3 km lcc, 1799x1059, from lat 21.138 lon -122.72"
+    box = grid.subset(grid.window_from_bbox((-114, 39, -110, 42)))
+    assert _grid_text(box).startswith("3 km lcc, 130x129, from lat 38.5")
 
 
 def test_a_downloaded_met_records_its_archive_source_without_reading_a_file(tmp_path):

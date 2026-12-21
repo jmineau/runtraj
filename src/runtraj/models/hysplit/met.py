@@ -4,6 +4,7 @@ HYSPLIT's meteorology: the met config (:class:`HysplitMetConfig`), and finding, 
 
 from __future__ import annotations
 
+import dataclasses
 import datetime as dt
 import functools
 import inspect
@@ -29,7 +30,7 @@ from runtraj.models.hysplit.crop import crop_files
 from runtraj.spatial import Bounds
 
 if TYPE_CHECKING:
-    from arlmet import Catalog
+    from arlmet import Catalog, Grid
     from arlmet.archives import Archive
 
 logger = logging.getLogger(__name__)
@@ -50,9 +51,10 @@ class HysplitMetConfig(MetConfig):
     arlmet downloads them, and other keys are options for that archive (such
     as ``domain`` for ``nams``). Any other unknown key is an error.
 
-    A run records which weather product its met is and how it was cropped
-    (:meth:`settings`), not where the files are kept or how they are named.
-    Moving the files, or renaming them, changes no result.
+    A run records which weather product its met is, the grid and time step
+    of its files, and how it was cropped (:meth:`settings`), not where the
+    files are kept or how they are named. Moving the files, or renaming
+    them, changes no result.
     """
 
     model_config = ConfigDict(extra="allow")
@@ -101,8 +103,8 @@ class HysplitMetConfig(MetConfig):
         description="Number of vertical levels to keep, counted from the surface. Unset keeps all.",
     )
 
-    # The source read from the met's file headers, kept after the first read.
-    _source: str | None = PrivateAttr(None)
+    # The source, grid and step read from the met's first file, kept after the first read.
+    _first: dict[str, Any] | None = PrivateAttr(None)
 
     @model_validator(mode="before")
     @classmethod
@@ -148,22 +150,32 @@ class HysplitMetConfig(MetConfig):
 
     def settings(self) -> dict[str, Any]:
         """
-        Return what a run records of this met: its weather product, its crop and its download options.
+        Return what a run records of this met: its weather product, grid, time step, crop and download options.
 
         The product is the source id the files' headers carry, such as
         ``HRRR`` or ``NAM``: the archive's for ``download``, otherwise read
-        from the first ARL file under ``directory``. The crop is
-        :meth:`crop`. ``download_options`` (``kind`` of ``wrf27km``, ``domain``
-        of ``nams``) pick other data from the same archive, so they are
-        recorded when set. Nothing about where the files are kept or how they
-        are named is recorded.
+        from the first ARL file under ``directory``. A met of files you have
+        also records that file's grid, such as ``1x1 deg, 20x20, from lat 30
+        lon -125`` or ``3 km lcc, 1799x1059, from lat 21.138 lon -122.72``
+        (spacing, size and the corner grid point), and its time step, such as
+        ``60 min``, so files cropped or thinned before runtraj sees them run
+        in their own settings folder. A met runtraj crops records the grid
+        of the files it crops, and the crop. A downloaded met records
+        neither: its archive fixes them, and its files may not be there yet.
+        The crop is :meth:`crop`. ``download_options`` (``kind`` of
+        ``wrf27km``, ``domain`` of ``nams``) pick other data from the same
+        archive, so they are recorded when set. Nothing about where the files
+        are kept or how they are named is recorded.
 
         Raises
         ------
         FileNotFoundError
             If ``directory`` holds no ARL file to read the product from.
         """
-        record: dict[str, Any] = {"source": self.source(), "crop": self.crop()}
+        record: dict[str, Any] = {"source": self.source()}
+        if self.download is None:
+            record |= self._files()
+        record["crop"] = self.crop()
         if self.download_options:
             record["options"] = self.download_options
         return record
@@ -178,9 +190,13 @@ class HysplitMetConfig(MetConfig):
             from arlmet.archives import ARCHIVES
 
             return ARCHIVES[self.download].source
-        if self._source is None:
-            self._source = _first_source(absolute(self.directory))
-        return self._source
+        return self._files()["source"]
+
+    def _files(self) -> dict[str, Any]:
+        """Return the source, grid and time step of a local met's first ARL file, read once and kept."""
+        if self._first is None:
+            self._first = _first_file(absolute(self.directory))
+        return self._first
 
     def crop(self) -> dict[str, Any] | None:
         """
@@ -1028,38 +1044,61 @@ def _read_catalog(folder: Path) -> Catalog | None:
     return _CATALOGS[folder]
 
 
-def _usable_sources(directory: Path) -> pd.Series | None:
-    """Return the source id of each readable file in the catalog of *directory*, or ``None`` when it does not exist."""
+def _usable_files(directory: Path) -> pd.DataFrame | None:
+    """Return the catalog rows of the readable files under *directory*, or ``None`` when it does not exist."""
     found = _read_catalog(directory)
     if found is None:
         return None
-    return found.table.loc[found.table["error"] == "", "source"]
+    return found.table[found.table["error"] == ""]
 
 
-def _first_source(directory: Path) -> str:
+def _first_file(directory: Path) -> dict[str, Any]:
     """
-    Return the source id of the ARL files under *directory*, from arlmet's catalog of it.
+    Return the source id, grid and time step of the first ARL file under *directory*, from arlmet's catalog of it.
 
-    Files that are not ARL files, such as a README, are skipped.
+    Files that are not ARL files, such as a README, are skipped. The step
+    is ``None`` for a file of one time period.
 
     Raises
     ------
     FileNotFoundError
         If *directory* does not exist, or no file under it is an ARL file.
     """
-    sources = _usable_sources(directory)
-    if sources is not None and sources.empty:
+    from arlmet import probe
+
+    files = _usable_files(directory)
+    if files is not None and files.empty:
         # Files may have landed since this process read the folder.
         _CATALOGS.pop(directory, None)
-        sources = _usable_sources(directory)
-    if sources is None:
+        files = _usable_files(directory)
+    if files is None:
         raise FileNotFoundError(f"{directory} does not exist.")
-    if sources.empty:
+    if files.empty:
         raise FileNotFoundError(
             f"No ARL file under {directory}. A met's weather product, which a "
             "run records, is read from the headers of its files."
         )
-    return str(sources.iloc[0])
+    first = files.iloc[0]
+    step = first["step"]
+    return {
+        "source": str(first["source"]),
+        "grid": _grid_text(probe(first["path"]).grid),
+        "step": None if pd.isna(step) else f"{step // pd.Timedelta(minutes=1)} min",
+    }
+
+
+def _grid_text(grid: Grid) -> str:
+    """Return *grid* as its spacing, size and corner grid point, such as ``1x1 deg, 20x20, from lat 30 lon -125``."""
+    # A one-point grid of the same projection is the corner, without the cost of every point.
+    corner = dataclasses.replace(grid, nx=1, ny=1).calculate_coords()
+    lon = float(np.ravel(corner["lon"][1])[0])
+    lat = float(np.ravel(corner["lat"][1])[0])
+    proj = grid.projection
+    if grid.is_latlon:
+        spacing = f"{proj.tangent_lon:g}x{proj.tangent_lat:g} deg"
+    else:
+        spacing = f"{proj.grid_size:g} km {proj.params['proj']}"
+    return f"{spacing}, {grid.nx}x{grid.ny}, from lat {lat:g} lon {lon:g}"
 
 
 __all__ = ["Met", "HysplitMetConfig"]

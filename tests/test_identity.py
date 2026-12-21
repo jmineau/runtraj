@@ -115,12 +115,12 @@ def test_moving_the_hysplit_folder_keeps_the_hash(tmp_path):
 # ---------------------------------------------------------------------------
 
 
-def test_a_runs_met_is_its_product_and_crop(tmp_path):
+def test_a_runs_met_is_its_product_grid_step_and_crop(tmp_path):
     met = _met(tmp_path, subgrid_dir=tmp_path / "sub")
     recorded = run_settings(
         HysplitConfig(n_hours=-24), met.settings(), ModelInfo(name="hysplit")
     )
-    assert recorded["met"] == {"source": "HRRR", "crop": None}
+    assert recorded["met"] == _LOCAL_MET
 
 
 def test_moving_or_renaming_the_met_files_keeps_the_hash(tmp_path):
@@ -396,26 +396,32 @@ def test_naming_hysplit_keeps_the_folder_it_ran_in_as_the_default(tmp_path):
     )
 
 
+#: What the tests' local met records: its product, the grid and step of its files, no crop.
+_LOCAL_MET = {
+    "source": "HRRR",
+    "grid": "1x1 deg, 20x20, from lat 30 lon -125",
+    "step": None,
+    "crop": None,
+}
+_LOCAL_HASH = "f3a76ec125446b6b58778cce115110cbf1acc786e8e276944f7c76c028d70842"
+
+
 def test_a_met_without_a_label_keeps_its_folder(tmp_path):
-    """A met records no label unless it has one, so its folders are the ones it had before labels."""
+    """A met records no label unless it has one, so a label never moves the folders of a met without one."""
     variant = _variant(tmp_path)
 
-    assert variant.met_settings == _STORED_MET
+    assert variant.met_settings == _LOCAL_MET
     record = run_settings(variant.transport, variant.met_settings, _STORED_BUILD)
-    assert settings_hash(record) == (
-        "07bd458bf04f35ec65ee75f559631d8d5bb3ae2ba05c19af11816ee5f55099af"
-    )
+    assert settings_hash(record) == _LOCAL_HASH
 
 
 def test_a_met_label_is_recorded_and_names_its_own_folder(tmp_path):
     variant = _variant(tmp_path, met=_met(tmp_path, label="mynn"))
 
-    assert variant.met_settings == {**_STORED_MET, "label": "mynn"}
+    assert variant.met_settings == {**_LOCAL_MET, "label": "mynn"}
     record = run_settings(variant.transport, variant.met_settings, _STORED_BUILD)
     assert record["met"]["label"] == "mynn"
-    assert settings_hash(record) != (
-        "07bd458bf04f35ec65ee75f559631d8d5bb3ae2ba05c19af11816ee5f55099af"
-    )
+    assert settings_hash(record) != _LOCAL_HASH
     assert read_run_settings(record) == record
 
 
