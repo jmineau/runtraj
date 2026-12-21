@@ -128,8 +128,9 @@ archive's, or the crops that held its hours.
 What a run records
 ~~~~~~~~~~~~~~~~~~
 
-The weather product is read from the header of the
-first file in ``directory`` (a download's comes from its archive) when the
+The weather product, the grid (its spacing, size and corner grid point) and
+the time step are read from the header of the first file in ``directory``
+(a download records only its archive's product) when the
 project's settings folders are first needed, to run or to read results. So
 ``directory`` must hold the files on the machine that opens the project
 (:meth:`HysplitMetConfig.settings <runtraj.models.hysplit.HysplitMetConfig.settings>`).

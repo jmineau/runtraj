@@ -290,8 +290,8 @@ class MetConfig(BaseModel):
 
         Never where its files are kept or how they are named, so that moving
         them changes no settings folder. Plain values (mappings, lists,
-        strings, numbers). HYSPLIT's are the source id in the ARL headers
-        and the crop. The run adds ``label`` when it is set, so a
+        strings, numbers). HYSPLIT's are the source id in the ARL headers,
+        the grid and time step of its files, and the crop. The run adds ``label`` when it is set, so a
         subclass leaves it out.
         """
 

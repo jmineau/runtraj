@@ -103,7 +103,9 @@ Every settings folder holds a ``_settings.yaml``. A particles folder's:
      # ... every transport parameter, in name order
      met:
        crop: null
+       grid: 3 km lcc, 1799x1059, from lat 21.138 lon -122.72
        source: HRRR
+       step: 60 min
      model:
        data_files:
          ASCDATA.CFG: fd489592654bf600fd96b08d2ccde76f90f0672b7e872fb9fa33dd363fbaa643
@@ -162,7 +164,7 @@ were made from:
    the hash: ``model.sha256`` is.
 ``settings``
    What the results were made with. In a particles folder, the transport
-   model's parameters, ``met`` (the weather product and its crop), and
+   model's parameters, ``met`` (the weather product, its grid, time step and crop), and
    ``model`` (the transport model and its build: the SHA-256 of
    ``hycs_std``, and of each of HYSPLIT's data tables; for FLEXPART, of its
    executable, its land-use and surface tables and its species file). An ensemble adds

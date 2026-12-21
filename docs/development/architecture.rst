@@ -166,11 +166,13 @@ block, beside ``execution`` and ``output``
 - **What is recorded.** A model config's fields that change no result are
   in its ``UNRECORDED`` class variable and stay out of the settings records.
   A met's record is built, not dumped: its config's ``settings()``, for
-  HYSPLIT the source id in the ARL headers, the crop and a download's options. Where the files
-  are, and their names, are never recorded, so moving them keeps every
-  result, and two products named alike hash apart. The grid and levels are
-  not recorded either, since a product's header changes over its archive's
-  life; the met files a run read are in its particle file.
+  HYSPLIT the source id in the ARL headers, the grid and time step of the
+  first file, the crop and a download's options; for FLEXPART the source,
+  the grid and the levels of the first GRIB file. Where the files are, and
+  their names, are never recorded, so moving them keeps every result, and
+  two products named alike hash apart. A downloaded HYSPLIT met records no
+  grid or step, which its archive fixes; the met files a run read are in its
+  particle file.
 - **Each part owns its config**, next to the code that uses it: a model's
   config and met config in its package
   (:class:`~runtraj.models.hysplit.HysplitConfig`,

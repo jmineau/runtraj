@@ -286,7 +286,7 @@ What a run records
 ------------------
 
 Each run records which weather product it used, read from the files'
-headers, and the crop:
+headers, the grid and time step of the files, and the crop:
 
 .. ipython:: python
 
@@ -295,7 +295,12 @@ headers, and the crop:
 It does not record where the files are or what they are named. You can
 move your archive, or switch to a copy with different names, and every run
 already made still counts. Two products in folders named alike, such as
-HRRR and NAM, still give different results folders.
+HRRR and NAM, still give different results folders, and so do files of one
+product cut to a smaller box, or thinned to fewer times, before runtraj
+sees them: particles stop at the edge of the grid, and HYSPLIT
+interpolates between the met times. A met runtraj crops records the grid
+of the files it crops, and the crop. A downloaded met records no grid or
+step: its archive fixes them.
 
 Because the folder is not recorded, two mets whose files carry the same
 source id look like one met to a run. Two WRF runs that differ only in
