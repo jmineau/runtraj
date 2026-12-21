@@ -408,14 +408,16 @@ Each HYSPLIT setting is a field of `HysplitConfig`
 (`src/runtraj/models/hysplit/config.py`): a plain pydantic
 `Field(default, description=...)`. Which input file it goes to is the
 HYSPLIT driver's business (`src/runtraj/models/hysplit/driver.py`). A
-setting is a `SETUP.CFG` entry unless the driver lists it in
-`NOT_IN_SETUP`: the `CONTROL` settings (which `ControlFile` writes),
-`ziscale` (`ZICONTROL`), the wind- and mixed-layer-error groups (`WINDERR`
-and `ZIERR`, in the order of `WIND_ERROR_SETTINGS` and
-`ZI_ERROR_SETTINGS`), and the settings runtraj uses itself. So a new
-`SETUP.CFG` entry needs only the field, and its HYSPLIT type in the table in
-`tests/test_config.py`. Any other new setting also needs a line in the
-driver; a test fails if it would land in `SETUP.CFG` unknown to HYSPLIT.
+setting is a `SETUP.CFG` entry in the particle and concentration modes
+unless `SETTING_MODES` (in `config.py`, which also says what each mode
+records) gives it no mode to write: the `CONTROL` settings (which
+`ControlFile` writes), `ziscale` (`ZICONTROL`), the wind- and
+mixed-layer-error groups (`WINDERR` and `ZIERR`, in the order of
+`WIND_ERROR_SETTINGS` and `ZI_ERROR_SETTINGS`), and the settings runtraj
+uses itself. So a new `SETUP.CFG` entry needs only the field, and its
+HYSPLIT type in the table in `tests/test_config.py`. Any other new setting
+also needs a row in `SETTING_MODES` and a line in the driver; a test fails
+if it would land in `SETUP.CFG` unknown to HYSPLIT.
 
 A check in the Code Quality workflow (`.github/workflows/quality.yml`) keeps
 HYSPLIT's setting names (`numpar`, `outdt`, `kmixd`, `varsiwant`, ...; the

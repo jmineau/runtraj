@@ -153,21 +153,6 @@ PARTICLE_REQUIRED = [
 ]
 
 
-#: Settings only the particle mode reads, the particle file's variables
-#: and interval, the height of ``flux_sensitivity`` (``veght``), and the release's length (in the
-#: concentration mode each pollutant has its own ``hours``). A concentration
-#: run leaves them out: neither written nor recorded, so a ``hysplit`` block
-#: that sets them for its particle variants serves a concentration variant too.
-PARTICLE_SETTINGS = ("varsiwant", "outdt", "veght", "emisshrs")
-
-#: Settings only the concentration mode reads, and needs at least one of.
-CONCENTRATION_SETTINGS = ("pollutants", "grids")
-
-#: Settings only the concentration mode reads, :data:`~runtraj.models.hysplit.config.CONCENTRATION_SETTINGS`
-#: and the conversions of ``ichem: 2``. Another mode refuses one that is
-#: set, and records none.
-CONCENTRATION_ONLY_SETTINGS = (*CONCENTRATION_SETTINGS, "conversions")
-
 #: The values ``hyts_std`` can write along a trajectory beside its pressure,
 #: each asked for with its ``tm_`` setting: the setting, HYSPLIT's label for
 #: it in the trajectory file, and the column of the trajectory table.
@@ -183,41 +168,70 @@ TRAJECTORY_DIAGNOSTICS = (
     ("tm_dswf", "SUN_FLUX", "downward_shortwave"),
 )
 
+_P, _C, _T = "particle", "concentration", "trajectory"
+
+#: What a mode records and writes of a setting not named in :data:`SETTING_MODES`.
+DISPERSION_MODES = ((_P, _C), (_P, _C))
+
+#: For each setting that is not simply the dispersion model's, the modes that
+#: record it (``HysplitConfig.settings``) and the modes that write it to
+#: ``SETUP.CFG`` (the driver's ``setup_entries``): one
+#: table, so what is hashed and what is written cannot drift apart. A
+#: setting not named here is recorded and written in the particle and
+#: concentration modes and left out of a trajectory run, so a new field of
+#: :class:`HysplitConfig` needs a row only when it is something else. A setting
+#: with no mode to write goes to another input file (``CONTROL``,
+#: ``ZICONTROL``, ``WINDERR``, ``ZIERR`` or ``CHEMRATE.TXT``) or is runtraj's
+#: own. A trajectory run takes its settings in the order of the rows.
+SETTING_MODES: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
+    "mode": ((_C, _T), ()),
+    "n_hours": ((_P, _C, _T), ()),
+    "w_option": ((_P, _C, _T), ()),
+    "z_top": ((_P, _C, _T), ()),
+    **{
+        name: ((_P, _C, _T), (_P, _C, _T))
+        for name in (
+            "delt",
+            "tratio",
+            "mgmin",
+            "khmax",
+            "k10m",
+            "kmixd",
+            "kmix0",
+            "tout",
+        )
+    },
+    **{name: ((_T,), (_T,)) for name, _, _ in TRAJECTORY_DIAGNOSTICS},
+    **{name: ((_P, _C, _T), (_P, _C, _T)) for name in ("wbbh", "wbwf", "wbwr")},
+    "ichem": ((_C,), (_P, _C)),
+    "directory": ((), ()),
+    **{name: ((_P,), (_P,)) for name in ("varsiwant", "outdt", "veght")},
+    "emisshrs": ((_P,), ()),
+    **{name: ((_C,), ()) for name in ("pollutants", "grids", "conversions")},
+    **{
+        name: ((_P, _C), ())
+        for name in ("ziscale", *WIND_ERROR_SETTINGS, *ZI_ERROR_SETTINGS)
+    },
+}
+
+#: The settings only the particle mode records, the particle file's variables
+#: and interval, the height of ``flux_sensitivity`` (``veght``), and the release's length (in the
+#: concentration mode each pollutant has its own ``hours``). A concentration
+#: run leaves them out: neither written nor recorded, so a ``hysplit`` block
+#: that sets them for its particle variants serves a concentration variant too.
+PARTICLE_SETTINGS = tuple(n for n, (r, _) in SETTING_MODES.items() if r == (_P,))
+
+#: Settings only the concentration mode records and needs at least one of.
+CONCENTRATION_SETTINGS = ("pollutants", "grids")
+
+#: Settings only the concentration mode reads, :data:`~runtraj.models.hysplit.config.CONCENTRATION_SETTINGS`
+#: and the conversions of ``ichem: 2``. Another mode refuses one that is
+#: set, and records none.
+CONCENTRATION_ONLY_SETTINGS = (*CONCENTRATION_SETTINGS, "conversions")
+
 #: Settings only the trajectory mode reads, which values are written along a
 #: trajectory. Another mode refuses one that is set, and records none.
 TRAJECTORY_ONLY_SETTINGS = tuple(name for name, _, _ in TRAJECTORY_DIAGNOSTICS)
-
-#: The ``SETUP.CFG`` entries of a trajectory run, the settings ``hyts_std``
-#: reads that runtraj lets a config set. The rest of ``SETUP.CFG`` is the
-#: dispersion model's, and is not written.
-TRAJECTORY_SETUP_SETTINGS = (
-    "delt",
-    "tratio",
-    "mgmin",
-    "khmax",
-    "k10m",
-    "kmixd",
-    "kmix0",
-    "tout",
-    *TRAJECTORY_ONLY_SETTINGS,
-    "wbbh",
-    "wbwf",
-    "wbwr",
-)
-
-#: Every setting a trajectory run records, its mode, what goes to
-#: ``CONTROL``, and :data:`~runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS`. A setting of the
-#: other modes, such as ``numpar``, is neither written nor recorded, so a
-#: ``hysplit`` block that sets it for its particle variants serves a
-#: trajectory variant too.
-TRAJECTORY_SETTINGS = (
-    "mode",
-    "n_hours",
-    "w_option",
-    "z_top",
-    *TRAJECTORY_SETUP_SETTINGS,
-)
-
 
 #: The defaults of ``hyts_std`` that differ from the dispersion model's,
 #: which a trajectory config gets where it sets none: an output row every
@@ -323,7 +337,7 @@ class HysplitConfig(TransportConfig):
     follows one air parcel from each release location with the mean wind
     and no turbulence, and gives the trajectory table
     (:mod:`runtraj.trajectories`). It reads few settings
-    (:data:`~runtraj.models.hysplit.config.TRAJECTORY_SETTINGS`): the run's length, vertical motion and
+    (:data:`~runtraj.models.hysplit.config.SETTING_MODES`): the run's length, vertical motion and
     top, ``tout``, the ``tm_`` settings that add a column each, and a
     handful ``hyts_std`` shares with ``hycs_std``. Every other setting,
     such as ``numpar``, is left out of a trajectory run, neither written
@@ -1296,19 +1310,10 @@ class HysplitConfig(TransportConfig):
         ``grids``, ``conversions`` or ``tm_`` setting, so it is the record (and the settings folder) a
         run had before the modes existed. A concentration-mode record has
         no :data:`~runtraj.models.hysplit.config.PARTICLE_SETTINGS`, and a trajectory-mode record only
-        :data:`~runtraj.models.hysplit.config.TRAJECTORY_SETTINGS`.
+        the settings ``hyts_std`` reads (:data:`~runtraj.models.hysplit.config.SETTING_MODES`).
         """
         record = super().settings()
-        if self.mode == "trajectory":
-            return {name: record[name] for name in TRAJECTORY_SETTINGS}
-        drop = (
-            ("mode", "ichem", *CONCENTRATION_ONLY_SETTINGS)
-            if self.mode == "particle"
-            else PARTICLE_SETTINGS
-        )
-        for name in (*drop, *TRAJECTORY_ONLY_SETTINGS):
-            record.pop(name, None)
-        return record
+        return {name: record[name] for name in settings_in(self.mode, written=False)}
 
     @model_validator(mode="after")
     def _validate_error_params(self) -> Self:
@@ -1409,6 +1414,21 @@ class HysplitConfig(TransportConfig):
         return configs
 
 
+def settings_in(mode: str, written: bool) -> list[str]:
+    """
+    Return the settings *mode* writes to ``SETUP.CFG`` (*written*), or else records, by name.
+
+    The order is that of the :class:`HysplitConfig` fields, and for a
+    trajectory run that of the rows of :data:`SETTING_MODES`.
+    """
+    names = SETTING_MODES if mode == _T else HysplitConfig.model_fields
+    return [
+        name
+        for name in names
+        if mode in SETTING_MODES.get(name, DISPERSION_MODES)[written]
+    ]
+
+
 __all__ = [
     "CONCENTRATION_ICHEM",
     "CONCENTRATION_ONLY_SETTINGS",
@@ -1417,12 +1437,11 @@ __all__ = [
     "ICHEM_REFUSED",
     "FIXED_SETUP",
     "FIXED_TRAJECTORY_SETUP",
+    "SETTING_MODES",
     "TRAJECTORY_DEFAULTS",
     "TRAJECTORY_DIAGNOSTICS",
     "TRAJECTORY_FIXED",
     "TRAJECTORY_ONLY_SETTINGS",
-    "TRAJECTORY_SETTINGS",
-    "TRAJECTORY_SETUP_SETTINGS",
     "PARTICLE_SETTINGS",
     "PARTICLE_COLUMNS",
     "PARTICLE_REQUIRED",
@@ -1431,4 +1450,5 @@ __all__ = [
     "WIND_ERROR_SETTINGS",
     "ZI_ERROR_SETTINGS",
     "HysplitConfig",
+    "settings_in",
 ]
