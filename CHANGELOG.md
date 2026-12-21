@@ -7,6 +7,10 @@ All notable changes to runtraj are listed here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- A mask made from a table that `status` returned for a pyarrow, polars or pandas selection without `realization` selects the same simulations, not the first ones of the project. (#523)
+
 ## [0.1.0a10] - 2026-12-12
 
 ### Added

@@ -1211,6 +1211,64 @@ def test_a_table_selects_the_realizations_it_names_once(tmp_path):
     assert len(project.status(sims[["release", "variant"]])) == 3
 
 
+def _as_table(kind, frame):
+    import pyarrow as pa
+
+    return (
+        frame if kind == "pandas" else pa.Table.from_pandas(frame, preserve_index=False)
+    )
+
+
+@pytest.mark.parametrize("kind", ["pandas", "pyarrow"])
+def test_a_mask_made_from_a_returned_table_selects_the_same_simulations(
+    selecting, kind
+):
+    sims = selecting.simulations
+    last = _release(13).id
+    status = selecting.status(
+        _as_table(kind, sims[sims["release"] == last][["release", "variant"]])
+    )
+
+    again = selecting.status(status["variant"] == "long")
+
+    assert list(status.index) == list(sims.index[sims["release"] == last])
+    assert list(zip(again["release"], again["variant"], strict=True)) == [
+        (last, "long")
+    ]
+
+
+def test_a_table_of_simulations_without_an_ensemble_keeps_their_index(selecting):
+    import pyarrow as pa
+
+    sims = selecting.simulations
+    status = selecting.status(pa.Table.from_pandas(sims.iloc[1:], preserve_index=False))
+
+    assert list(status.index) == list(sims.index[1:])
+
+
+@pytest.mark.parametrize("kind", ["pandas", "pyarrow"])
+def test_a_mask_made_from_a_returned_ensemble_table_selects_the_same_simulations(
+    tmp_path, kind
+):
+    project = _project(
+        tmp_path,
+        [_release(12), _release(13)],
+        variants={"ens": {"realizations": 2, "krand": 4}},
+    )
+    sims = project.simulations
+    one = sims[sims["release"] == _release(13).id][
+        ["release", "variant", "realization"]
+    ]
+    status = project.status(_as_table(kind, one))
+
+    again = project.status(status["realization"] == 1)
+
+    assert list(status.index) == list(sims.index[sims["release"] == _release(13).id])
+    assert list(zip(again["release"], again["realization"], strict=True)) == [
+        (_release(13).id, 1)
+    ]
+
+
 @pytest.mark.parametrize(
     ("sel", "error", "match"),
     [

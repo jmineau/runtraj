@@ -704,11 +704,15 @@ class Project:
 
         *sel* is ``None`` (every simulation), a pandas table with
         ``release`` and ``variant`` columns (returned as it is, extra
-        columns and all), a boolean mask over :attr:`simulations` (a Series is
-        matched to it by its index, as pandas does, and a missing value or
-        simulation it lacks selects nothing), or a polars or pyarrow table with those two columns, and ``realization``
-        if it has it. A table without a ``realization`` column selects every
-        realization of an ensemble, and a row listed twice counts once.
+        columns and all, when it has a ``realization`` column), a boolean mask
+        over :attr:`simulations` (a Series is matched to it by its index, as
+        pandas does, and a missing value or simulation it lacks selects
+        nothing), or a polars or pyarrow table with those two columns, and
+        ``realization`` if it has it. A table without a ``realization`` column
+        selects every realization of an ensemble, and a row listed twice counts
+        once. Except for a pandas table with a ``realization`` column, the rows
+        keep the index they have in :attr:`simulations`, so a mask made from
+        the result is a mask over :attr:`simulations`.
 
         Raises
         ------
@@ -718,9 +722,12 @@ class Project:
         """
         if sel is None:
             return self.simulations
+        merge = True  # whether to take the rows from self.simulations, with its index
         if isinstance(sel, pd.DataFrame):
             frame = sel
+            merge = "realization" not in frame.columns
         elif _is_mask(sel):
+            merge = False
             # A missing value selects nothing: the nullable and pyarrow masks have them.
             if isinstance(sel, pd.Series):
                 sel = sel.reindex(self.simulations.index, fill_value=False)
@@ -752,15 +759,20 @@ class Project:
             )
         self._check_variants(frame["variant"])
         check_known_ids(frame["release"], self._positions)
-        if "realization" not in frame.columns:
-            # Every realization of an ensemble, and the rest of each row.
+        if merge:
+            # The rest of each row, with the index of simulations, so a mask made
+            # from the result is a mask over simulations. Without a realization
+            # column, every realization of an ensemble.
             sims = self.simulations
+            keys = [c for c in ("release", "variant", "realization") if c in frame]
             keep = [c for c in sims.columns if c not in frame.columns]
-            frame = frame.drop_duplicates().merge(
-                sims[["release", "variant", *keep]],
-                on=["release", "variant"],
-                how="left",
+            right = sims.rename_axis("_row").reset_index()[["_row", *keys, *keep]]
+            frame = (
+                frame.drop_duplicates()
+                .merge(right, on=keys, how="left")
+                .set_index("_row")
             )
+            frame.index.name = sims.index.name
         return frame
 
     def _present(self, frame: pd.DataFrame) -> dict[_Key, _Present]:
