@@ -481,10 +481,10 @@ def wait(
     """
     Wait until every task of a Slurm job array has ended, and return how each ended.
 
-    Polls ``sacct`` every *poll* seconds. A task that ended other than
-    complete, or with failed simulations (exit 1) or interrupted ones
-    (exit 3), is logged with its state; its simulations stay pending in the
-    status table. With ``skip_existing=False`` a task that exited 3 is
+    Polls ``sacct`` every *poll* seconds. A task is logged with its state
+    unless it completed, or exited with 1 (failed simulations) or 3
+    (interrupted ones): those the status table reports, as pending
+    simulations. With ``skip_existing=False`` a task that exited 3 is
     logged too: its old results stand, so the status table does not show
     it. When ``sacct`` gives no answer, as on a cluster without
     Slurm's accounting database, it asks ``squeue``: while that lists a

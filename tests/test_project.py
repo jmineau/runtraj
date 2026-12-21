@@ -1085,7 +1085,7 @@ def test_run_on_slurm_submits_and_waits(tmp_path, monkeypatch):
         )
         return "777", "kingspeak"
 
-    def wait(job_id, *, cluster=None):
+    def wait(job_id, *, cluster=None, **_):
         waited.append((job_id, cluster))
 
     monkeypatch.setattr("runtraj.execution.slurm.submit_array", submit)

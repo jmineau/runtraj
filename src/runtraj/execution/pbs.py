@@ -284,7 +284,8 @@ class PbsBackend(Backend):
                 stopped_waiting(job_id, shlex.join(["qdel", job_id]))
             ) from None
         if not skip_existing:
-            # shortcut: qstat's subjob exit status is not read (``qstat -x -f -t``), so a stopped subjob goes unseen.
+            # shortcut: the subjobs' exit status (``qstat -x -f -t``) is not read,
+            # so a stopped subjob goes unseen; read it when someone runs PBS.
             logger.warning(
                 "PBS gives no exit status for the subjobs here, so runtraj cannot tell "
                 "whether one stopped; the old results of a subjob that did not run stand. "
