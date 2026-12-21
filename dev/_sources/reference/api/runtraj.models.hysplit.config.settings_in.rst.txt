@@ -1,0 +1,6 @@
+﻿runtraj.models.hysplit.config.settings\_in
+==========================================
+
+.. currentmodule:: runtraj.models.hysplit.config
+
+.. autofunction:: settings_in

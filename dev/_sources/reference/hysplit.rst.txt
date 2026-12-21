@@ -30,6 +30,8 @@ of the ``hysplit`` block under ``models:``.
    runtraj.models.hysplit.HysplitConfig
    runtraj.models.hysplit.HysplitModel
    runtraj.models.hysplit.config.FIXED_SETUP
+   runtraj.models.hysplit.config.SETTING_MODES
+   runtraj.models.hysplit.config.settings_in
    runtraj.models.hysplit.config.PARTICLE_SETTINGS
    runtraj.models.hysplit.config.PARTICLE_COLUMNS
    runtraj.models.hysplit.config.PARTICLE_REQUIRED
@@ -353,7 +355,7 @@ trajectories. So a trajectory run's ``SETUP.CFG`` holds only:
 
 Every other setting is the dispersion model's and is left out of a
 trajectory run, neither written nor recorded
-(:data:`~runtraj.models.hysplit.config.TRAJECTORY_SETTINGS`). ``nstr`` and
+(:data:`~runtraj.models.hysplit.config.SETTING_MODES`). ``nstr`` and
 ``nver`` (restarts and splits) are refused: a release starts its own
 trajectories, and runtraj does not read a split run's file.
 
@@ -389,9 +391,7 @@ warning after.
    runtraj.models.hysplit.read_tdump
    runtraj.models.hysplit.tdump.TDUMP_COLUMNS
    runtraj.models.hysplit.tdump.TDUMP_SCALE
-   runtraj.models.hysplit.config.TRAJECTORY_SETTINGS
    runtraj.models.hysplit.config.TRAJECTORY_ONLY_SETTINGS
-   runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS
    runtraj.models.hysplit.config.TRAJECTORY_DEFAULTS
    runtraj.models.hysplit.config.TRAJECTORY_FIXED
    runtraj.models.hysplit.config.FIXED_TRAJECTORY_SETUP

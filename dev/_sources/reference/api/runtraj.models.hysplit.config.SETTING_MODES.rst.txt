@@ -1,0 +1,6 @@
+﻿runtraj.models.hysplit.config.SETTING\_MODES
+============================================
+
+.. currentmodule:: runtraj.models.hysplit.config
+
+.. autodata:: SETTING_MODES

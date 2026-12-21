@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=3551c03f"></script>
+    <script src="../../../../_static/documentation_options.js?v=950b0181"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a11.dev11+g1d37cd2b5" />
+  <meta name="docsearch:version" content="0.1.0a11.dev12+g1492e9d63" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -484,15 +484,12 @@
     <span class="n">program_name</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models.hysplit.config</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">CONCENTRATION_ONLY_SETTINGS</span><span class="p">,</span>
     <span class="n">FIXED_SETUP</span><span class="p">,</span>
     <span class="n">FIXED_TRAJECTORY_SETUP</span><span class="p">,</span>
-    <span class="n">PARTICLE_SETTINGS</span><span class="p">,</span>
-    <span class="n">TRAJECTORY_ONLY_SETTINGS</span><span class="p">,</span>
-    <span class="n">TRAJECTORY_SETUP_SETTINGS</span><span class="p">,</span>
     <span class="n">WIND_ERROR_SETTINGS</span><span class="p">,</span>
     <span class="n">ZI_ERROR_SETTINGS</span><span class="p">,</span>
     <span class="n">HysplitConfig</span><span class="p">,</span>
+    <span class="n">settings_in</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models.hysplit.control</span><span class="w"> </span><span class="kn">import</span> <span class="n">ControlFile</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.models.hysplit.failures</span><span class="w"> </span><span class="kn">import</span> <span class="n">failure_in</span>
@@ -518,25 +515,6 @@
 <span class="c1">#: How many lines of ``MESSAGE`` a run that ended badly adds to its log.</span>
 <span class="n">MESSAGE_TAIL_LINES</span> <span class="o">=</span> <span class="mi">20</span>
 
-<span class="c1">#: The settings ``CONTROL`` takes; :class:`ControlFile` writes them.</span>
-<span class="n">CONTROL_SETTINGS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"n_hours"</span><span class="p">,</span> <span class="s2">"emisshrs"</span><span class="p">,</span> <span class="s2">"w_option"</span><span class="p">,</span> <span class="s2">"z_top"</span><span class="p">)</span>
-
-<span class="c1">#: Settings runtraj uses itself, in no HYSPLIT input file.</span>
-<span class="n">RUNTRAJ_SETTINGS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"directory"</span><span class="p">,</span> <span class="s2">"mode"</span><span class="p">)</span>
-
-<span class="c1">#: Every setting that is not a ``SETUP.CFG`` entry. All other settings are.</span>
-<span class="n">NOT_IN_SETUP</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span>
-    <span class="p">{</span>
-        <span class="o">*</span><span class="n">CONTROL_SETTINGS</span><span class="p">,</span>
-        <span class="s2">"ziscale"</span><span class="p">,</span>  <span class="c1"># ZICONTROL</span>
-        <span class="o">*</span><span class="n">WIND_ERROR_SETTINGS</span><span class="p">,</span>
-        <span class="o">*</span><span class="n">ZI_ERROR_SETTINGS</span><span class="p">,</span>
-        <span class="o">*</span><span class="n">RUNTRAJ_SETTINGS</span><span class="p">,</span>
-        <span class="o">*</span><span class="n">CONCENTRATION_ONLY_SETTINGS</span><span class="p">,</span>  <span class="c1"># CONTROL and CHEMRATE.TXT</span>
-        <span class="o">*</span><span class="n">TRAJECTORY_ONLY_SETTINGS</span><span class="p">,</span>  <span class="c1"># hyts_std's</span>
-    <span class="p">}</span>
-<span class="p">)</span>
-
 
 <span class="c1"># -- what each input file holds -----------------------------------------------</span>
 
@@ -545,37 +523,35 @@
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return the ``SETUP.CFG`` namelist entries of *params*, leaving out unset ones.</span>
 
-<span class="sd">    In the particle mode the entries of :data:`FIXED_SETUP` come first.</span>
-<span class="sd">    Then every setting not in :data:`NOT_IN_SETUP`, in declaration order,</span>
-<span class="sd">    under their own names (``DSWF`` in ``VARSIWANT`` in upper case, which</span>
-<span class="sd">    ``hycs_std`` 5.2 and later needs to fill it); the concentration mode leaves out the particle</span>
-<span class="sd">    file's settings (:data:`PARTICLE_SETTINGS`), and its ``ICHEM`` is the</span>
-<span class="sd">    config's ``ichem``, 0 unless set. The driver adds</span>
+<span class="sd">    Which settings are entries is :data:`~runtraj.models.hysplit.config.SETTING_MODES`:</span>
+<span class="sd">    the rest go to ``CONTROL``, ``ZICONTROL``, ``WINDERR``, ``ZIERR`` or</span>
+<span class="sd">    ``CHEMRATE.TXT``, or are runtraj's own. In the particle mode the entries of :data:`FIXED_SETUP` come first.</span>
+<span class="sd">    Then come the settings that mode writes, in declaration order, under</span>
+<span class="sd">    their own names (``DSWF`` in ``VARSIWANT`` in upper case, which</span>
+<span class="sd">    ``hycs_std`` 5.2 and later needs to fill it). The concentration mode's</span>
+<span class="sd">    ``ICHEM`` is the config's ``ichem``, 0 unless set. The driver adds</span>
 <span class="sd">    ``KMSL``, ``IVMAX`` (in the particle mode), and ``WINDERRTF``, and ``MAXPAR`` when ``maxpar``</span>
 <span class="sd">    is unset, which depend on the release locations or follow from other</span>
 <span class="sd">    settings.</span>
 
 <span class="sd">    A trajectory run gets :data:`FIXED_TRAJECTORY_SETUP` and the settings</span>
-<span class="sd">    of :data:`TRAJECTORY_SETUP_SETTINGS` only: ``hyts_std`` reads the</span>
+<span class="sd">    the table gives it only: ``hyts_std`` reads the</span>
 <span class="sd">    dispersion model's entries too (``ICHEM`` and ``IDSP`` change its</span>
 <span class="sd">    trajectories), so none of them is written. The driver adds ``KMSL``.</span>
 <span class="sd">    """</span>
-    <span class="k">if</span> <span class="n">params</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="s2">"trajectory"</span><span class="p">:</span>
-        <span class="n">entries</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">FIXED_TRAJECTORY_SETUP</span><span class="p">)</span>
-        <span class="n">entries</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
-            <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">name</span><span class="p">))</span>
-            <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">TRAJECTORY_SETUP_SETTINGS</span>
-            <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
-        <span class="p">)</span>
-        <span class="k">return</span> <span class="n">entries</span>
-    <span class="n">particles</span> <span class="o">=</span> <span class="n">params</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="s2">"particle"</span>
-    <span class="n">entries</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">FIXED_SETUP</span><span class="p">)</span> <span class="k">if</span> <span class="n">particles</span> <span class="k">else</span> <span class="p">{}</span>
-    <span class="n">skip</span> <span class="o">=</span> <span class="n">NOT_IN_SETUP</span> <span class="k">if</span> <span class="n">particles</span> <span class="k">else</span> <span class="n">NOT_IN_SETUP</span> <span class="o">|</span> <span class="nb">set</span><span class="p">(</span><span class="n">PARTICLE_SETTINGS</span><span class="p">)</span>
+    <span class="n">mode</span> <span class="o">=</span> <span class="n">params</span><span class="o">.</span><span class="n">mode</span>
+    <span class="n">entries</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"trajectory"</span><span class="p">:</span> <span class="n">FIXED_TRAJECTORY_SETUP</span><span class="p">,</span>
+        <span class="s2">"particle"</span><span class="p">:</span> <span class="n">FIXED_SETUP</span><span class="p">,</span>
+        <span class="s2">"concentration"</span><span class="p">:</span> <span class="p">{},</span>
+    <span class="p">}[</span><span class="n">mode</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
     <span class="n">entries</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
         <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">name</span><span class="p">))</span>
-        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">HysplitConfig</span><span class="o">.</span><span class="n">model_fields</span>
-        <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">skip</span> <span class="ow">and</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">settings_in</span><span class="p">(</span><span class="n">mode</span><span class="p">,</span> <span class="n">written</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
     <span class="p">)</span>
+    <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">"trajectory"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">entries</span>
     <span class="n">entries</span><span class="p">[</span><span class="s2">"zicontroltf"</span><span class="p">]</span> <span class="o">=</span> <span class="n">zicontroltf</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
     <span class="k">if</span> <span class="s2">"varsiwant"</span> <span class="ow">in</span> <span class="n">entries</span><span class="p">:</span>
         <span class="c1"># From 5.2.0 hycs_std turns the shortwave flux on by a case-sensitive</span>

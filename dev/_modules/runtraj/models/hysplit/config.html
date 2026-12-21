@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=3551c03f"></script>
+    <script src="../../../../_static/documentation_options.js?v=950b0181"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a11.dev11+g1d37cd2b5" />
+  <meta name="docsearch:version" content="0.1.0a11.dev12+g1492e9d63" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -603,21 +603,6 @@
 <span class="p">]</span>
 
 
-<span class="c1">#: Settings only the particle mode reads, the particle file's variables</span>
-<span class="c1">#: and interval, the height of ``flux_sensitivity`` (``veght``), and the release's length (in the</span>
-<span class="c1">#: concentration mode each pollutant has its own ``hours``). A concentration</span>
-<span class="c1">#: run leaves them out: neither written nor recorded, so a ``hysplit`` block</span>
-<span class="c1">#: that sets them for its particle variants serves a concentration variant too.</span>
-<span class="n">PARTICLE_SETTINGS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"varsiwant"</span><span class="p">,</span> <span class="s2">"outdt"</span><span class="p">,</span> <span class="s2">"veght"</span><span class="p">,</span> <span class="s2">"emisshrs"</span><span class="p">)</span>
-
-<span class="c1">#: Settings only the concentration mode reads, and needs at least one of.</span>
-<span class="n">CONCENTRATION_SETTINGS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"pollutants"</span><span class="p">,</span> <span class="s2">"grids"</span><span class="p">)</span>
-
-<span class="c1">#: Settings only the concentration mode reads, :data:`~runtraj.models.hysplit.config.CONCENTRATION_SETTINGS`</span>
-<span class="c1">#: and the conversions of ``ichem: 2``. Another mode refuses one that is</span>
-<span class="c1">#: set, and records none.</span>
-<span class="n">CONCENTRATION_ONLY_SETTINGS</span> <span class="o">=</span> <span class="p">(</span><span class="o">*</span><span class="n">CONCENTRATION_SETTINGS</span><span class="p">,</span> <span class="s2">"conversions"</span><span class="p">)</span>
-
 <span class="c1">#: The values ``hyts_std`` can write along a trajectory beside its pressure,</span>
 <span class="c1">#: each asked for with its ``tm_`` setting: the setting, HYSPLIT's label for</span>
 <span class="c1">#: it in the trajectory file, and the column of the trajectory table.</span>
@@ -633,41 +618,70 @@
     <span class="p">(</span><span class="s2">"tm_dswf"</span><span class="p">,</span> <span class="s2">"SUN_FLUX"</span><span class="p">,</span> <span class="s2">"downward_shortwave"</span><span class="p">),</span>
 <span class="p">)</span>
 
+<span class="n">_P</span><span class="p">,</span> <span class="n">_C</span><span class="p">,</span> <span class="n">_T</span> <span class="o">=</span> <span class="s2">"particle"</span><span class="p">,</span> <span class="s2">"concentration"</span><span class="p">,</span> <span class="s2">"trajectory"</span>
+
+<span class="c1">#: What a mode records and writes of a setting not named in :data:`SETTING_MODES`.</span>
+<span class="n">DISPERSION_MODES</span> <span class="o">=</span> <span class="p">((</span><span class="n">_P</span><span class="p">,</span> <span class="n">_C</span><span class="p">),</span> <span class="p">(</span><span class="n">_P</span><span class="p">,</span> <span class="n">_C</span><span class="p">))</span>
+
+<span class="c1">#: For each setting that is not simply the dispersion model's, the modes that</span>
+<span class="c1">#: record it (``HysplitConfig.settings``) and the modes that write it to</span>
+<span class="c1">#: ``SETUP.CFG`` (the driver's ``setup_entries``): one</span>
+<span class="c1">#: table, so what is hashed and what is written cannot drift apart. A</span>
+<span class="c1">#: setting not named here is recorded and written in the particle and</span>
+<span class="c1">#: concentration modes and left out of a trajectory run, so a new field of</span>
+<span class="c1">#: :class:`HysplitConfig` needs a row only when it is something else. A setting</span>
+<span class="c1">#: with no mode to write goes to another input file (``CONTROL``,</span>
+<span class="c1">#: ``ZICONTROL``, ``WINDERR``, ``ZIERR`` or ``CHEMRATE.TXT``) or is runtraj's</span>
+<span class="c1">#: own. A trajectory run takes its settings in the order of the rows.</span>
+<span class="n">SETTING_MODES</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"mode"</span><span class="p">:</span> <span class="p">((</span><span class="n">_C</span><span class="p">,</span> <span class="n">_T</span><span class="p">),</span> <span class="p">()),</span>
+    <span class="s2">"n_hours"</span><span class="p">:</span> <span class="p">((</span><span class="n">_P</span><span class="p">,</span> <span class="n">_C</span><span class="p">,</span> <span class="n">_T</span><span class="p">),</span> <span class="p">()),</span>
+    <span class="s2">"w_option"</span><span class="p">:</span> <span class="p">((</span><span class="n">_P</span><span class="p">,</span> <span class="n">_C</span><span class="p">,</span> <span class="n">_T</span><span class="p">),</span> <span class="p">()),</span>
+    <span class="s2">"z_top"</span><span class="p">:</span> <span class="p">((</span><span class="n">_P</span><span class="p">,</span> <span class="n">_C</span><span class="p">,</span> <span class="n">_T</span><span class="p">),</span> <span class="p">()),</span>
+    <span class="o">**</span><span class="p">{</span>
+        <span class="n">name</span><span class="p">:</span> <span class="p">((</span><span class="n">_P</span><span class="p">,</span> <span class="n">_C</span><span class="p">,</span> <span class="n">_T</span><span class="p">),</span> <span class="p">(</span><span class="n">_P</span><span class="p">,</span> <span class="n">_C</span><span class="p">,</span> <span class="n">_T</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span>
+            <span class="s2">"delt"</span><span class="p">,</span>
+            <span class="s2">"tratio"</span><span class="p">,</span>
+            <span class="s2">"mgmin"</span><span class="p">,</span>
+            <span class="s2">"khmax"</span><span class="p">,</span>
+            <span class="s2">"k10m"</span><span class="p">,</span>
+            <span class="s2">"kmixd"</span><span class="p">,</span>
+            <span class="s2">"kmix0"</span><span class="p">,</span>
+            <span class="s2">"tout"</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="p">},</span>
+    <span class="o">**</span><span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="p">((</span><span class="n">_T</span><span class="p">,),</span> <span class="p">(</span><span class="n">_T</span><span class="p">,))</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">TRAJECTORY_DIAGNOSTICS</span><span class="p">},</span>
+    <span class="o">**</span><span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="p">((</span><span class="n">_P</span><span class="p">,</span> <span class="n">_C</span><span class="p">,</span> <span class="n">_T</span><span class="p">),</span> <span class="p">(</span><span class="n">_P</span><span class="p">,</span> <span class="n">_C</span><span class="p">,</span> <span class="n">_T</span><span class="p">))</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"wbbh"</span><span class="p">,</span> <span class="s2">"wbwf"</span><span class="p">,</span> <span class="s2">"wbwr"</span><span class="p">)},</span>
+    <span class="s2">"ichem"</span><span class="p">:</span> <span class="p">((</span><span class="n">_C</span><span class="p">,),</span> <span class="p">(</span><span class="n">_P</span><span class="p">,</span> <span class="n">_C</span><span class="p">)),</span>
+    <span class="s2">"directory"</span><span class="p">:</span> <span class="p">((),</span> <span class="p">()),</span>
+    <span class="o">**</span><span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="p">((</span><span class="n">_P</span><span class="p">,),</span> <span class="p">(</span><span class="n">_P</span><span class="p">,))</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"varsiwant"</span><span class="p">,</span> <span class="s2">"outdt"</span><span class="p">,</span> <span class="s2">"veght"</span><span class="p">)},</span>
+    <span class="s2">"emisshrs"</span><span class="p">:</span> <span class="p">((</span><span class="n">_P</span><span class="p">,),</span> <span class="p">()),</span>
+    <span class="o">**</span><span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="p">((</span><span class="n">_C</span><span class="p">,),</span> <span class="p">())</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"pollutants"</span><span class="p">,</span> <span class="s2">"grids"</span><span class="p">,</span> <span class="s2">"conversions"</span><span class="p">)},</span>
+    <span class="o">**</span><span class="p">{</span>
+        <span class="n">name</span><span class="p">:</span> <span class="p">((</span><span class="n">_P</span><span class="p">,</span> <span class="n">_C</span><span class="p">),</span> <span class="p">())</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"ziscale"</span><span class="p">,</span> <span class="o">*</span><span class="n">WIND_ERROR_SETTINGS</span><span class="p">,</span> <span class="o">*</span><span class="n">ZI_ERROR_SETTINGS</span><span class="p">)</span>
+    <span class="p">},</span>
+<span class="p">}</span>
+
+<span class="c1">#: The settings only the particle mode records, the particle file's variables</span>
+<span class="c1">#: and interval, the height of ``flux_sensitivity`` (``veght``), and the release's length (in the</span>
+<span class="c1">#: concentration mode each pollutant has its own ``hours``). A concentration</span>
+<span class="c1">#: run leaves them out: neither written nor recorded, so a ``hysplit`` block</span>
+<span class="c1">#: that sets them for its particle variants serves a concentration variant too.</span>
+<span class="n">PARTICLE_SETTINGS</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">_</span><span class="p">)</span> <span class="ow">in</span> <span class="n">SETTING_MODES</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">r</span> <span class="o">==</span> <span class="p">(</span><span class="n">_P</span><span class="p">,))</span>
+
+<span class="c1">#: Settings only the concentration mode records and needs at least one of.</span>
+<span class="n">CONCENTRATION_SETTINGS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"pollutants"</span><span class="p">,</span> <span class="s2">"grids"</span><span class="p">)</span>
+
+<span class="c1">#: Settings only the concentration mode reads, :data:`~runtraj.models.hysplit.config.CONCENTRATION_SETTINGS`</span>
+<span class="c1">#: and the conversions of ``ichem: 2``. Another mode refuses one that is</span>
+<span class="c1">#: set, and records none.</span>
+<span class="n">CONCENTRATION_ONLY_SETTINGS</span> <span class="o">=</span> <span class="p">(</span><span class="o">*</span><span class="n">CONCENTRATION_SETTINGS</span><span class="p">,</span> <span class="s2">"conversions"</span><span class="p">)</span>
+
 <span class="c1">#: Settings only the trajectory mode reads, which values are written along a</span>
 <span class="c1">#: trajectory. Another mode refuses one that is set, and records none.</span>
 <span class="n">TRAJECTORY_ONLY_SETTINGS</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">TRAJECTORY_DIAGNOSTICS</span><span class="p">)</span>
-
-<span class="c1">#: The ``SETUP.CFG`` entries of a trajectory run, the settings ``hyts_std``</span>
-<span class="c1">#: reads that runtraj lets a config set. The rest of ``SETUP.CFG`` is the</span>
-<span class="c1">#: dispersion model's, and is not written.</span>
-<span class="n">TRAJECTORY_SETUP_SETTINGS</span> <span class="o">=</span> <span class="p">(</span>
-    <span class="s2">"delt"</span><span class="p">,</span>
-    <span class="s2">"tratio"</span><span class="p">,</span>
-    <span class="s2">"mgmin"</span><span class="p">,</span>
-    <span class="s2">"khmax"</span><span class="p">,</span>
-    <span class="s2">"k10m"</span><span class="p">,</span>
-    <span class="s2">"kmixd"</span><span class="p">,</span>
-    <span class="s2">"kmix0"</span><span class="p">,</span>
-    <span class="s2">"tout"</span><span class="p">,</span>
-    <span class="o">*</span><span class="n">TRAJECTORY_ONLY_SETTINGS</span><span class="p">,</span>
-    <span class="s2">"wbbh"</span><span class="p">,</span>
-    <span class="s2">"wbwf"</span><span class="p">,</span>
-    <span class="s2">"wbwr"</span><span class="p">,</span>
-<span class="p">)</span>
-
-<span class="c1">#: Every setting a trajectory run records, its mode, what goes to</span>
-<span class="c1">#: ``CONTROL``, and :data:`~runtraj.models.hysplit.config.TRAJECTORY_SETUP_SETTINGS`. A setting of the</span>
-<span class="c1">#: other modes, such as ``numpar``, is neither written nor recorded, so a</span>
-<span class="c1">#: ``hysplit`` block that sets it for its particle variants serves a</span>
-<span class="c1">#: trajectory variant too.</span>
-<span class="n">TRAJECTORY_SETTINGS</span> <span class="o">=</span> <span class="p">(</span>
-    <span class="s2">"mode"</span><span class="p">,</span>
-    <span class="s2">"n_hours"</span><span class="p">,</span>
-    <span class="s2">"w_option"</span><span class="p">,</span>
-    <span class="s2">"z_top"</span><span class="p">,</span>
-    <span class="o">*</span><span class="n">TRAJECTORY_SETUP_SETTINGS</span><span class="p">,</span>
-<span class="p">)</span>
-
 
 <span class="c1">#: The defaults of ``hyts_std`` that differ from the dispersion model's,</span>
 <span class="c1">#: which a trajectory config gets where it sets none: an output row every</span>
@@ -775,7 +789,7 @@
 <span class="sd">    follows one air parcel from each release location with the mean wind</span>
 <span class="sd">    and no turbulence, and gives the trajectory table</span>
 <span class="sd">    (:mod:`runtraj.trajectories`). It reads few settings</span>
-<span class="sd">    (:data:`~runtraj.models.hysplit.config.TRAJECTORY_SETTINGS`): the run's length, vertical motion and</span>
+<span class="sd">    (:data:`~runtraj.models.hysplit.config.SETTING_MODES`): the run's length, vertical motion and</span>
 <span class="sd">    top, ``tout``, the ``tm_`` settings that add a column each, and a</span>
 <span class="sd">    handful ``hyts_std`` shares with ``hycs_std``. Every other setting,</span>
 <span class="sd">    such as ``numpar``, is left out of a trajectory run, neither written</span>
@@ -1750,19 +1764,10 @@
 <span class="sd">        ``grids``, ``conversions`` or ``tm_`` setting, so it is the record (and the settings folder) a</span>
 <span class="sd">        run had before the modes existed. A concentration-mode record has</span>
 <span class="sd">        no :data:`~runtraj.models.hysplit.config.PARTICLE_SETTINGS`, and a trajectory-mode record only</span>
-<span class="sd">        :data:`~runtraj.models.hysplit.config.TRAJECTORY_SETTINGS`.</span>
+<span class="sd">        the settings ``hyts_std`` reads (:data:`~runtraj.models.hysplit.config.SETTING_MODES`).</span>
 <span class="sd">        """</span>
         <span class="n">record</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">settings</span><span class="p">()</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="s2">"trajectory"</span><span class="p">:</span>
-            <span class="k">return</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">record</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">TRAJECTORY_SETTINGS</span><span class="p">}</span>
-        <span class="n">drop</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="p">(</span><span class="s2">"mode"</span><span class="p">,</span> <span class="s2">"ichem"</span><span class="p">,</span> <span class="o">*</span><span class="n">CONCENTRATION_ONLY_SETTINGS</span><span class="p">)</span>
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="s2">"particle"</span>
-            <span class="k">else</span> <span class="n">PARTICLE_SETTINGS</span>
-        <span class="p">)</span>
-        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="o">*</span><span class="n">drop</span><span class="p">,</span> <span class="o">*</span><span class="n">TRAJECTORY_ONLY_SETTINGS</span><span class="p">):</span>
-            <span class="n">record</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">record</span></div>
+        <span class="k">return</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">record</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">settings_in</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mode</span><span class="p">,</span> <span class="n">written</span><span class="o">=</span><span class="kc">False</span><span class="p">)}</span></div>
 
 
     <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"after"</span><span class="p">)</span>
@@ -1871,6 +1876,24 @@
 
 
 
+<div class="viewcode-block" id="settings_in">
+<a class="viewcode-back" href="../../../../reference/api/runtraj.models.hysplit.config.settings_in.html#runtraj.models.hysplit.settings_in">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">settings_in</span><span class="p">(</span><span class="n">mode</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">written</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return the settings *mode* writes to ``SETUP.CFG`` (*written*), or else records, by name.</span>
+
+<span class="sd">    The order is that of the :class:`HysplitConfig` fields, and for a</span>
+<span class="sd">    trajectory run that of the rows of :data:`SETTING_MODES`.</span>
+<span class="sd">    """</span>
+    <span class="n">names</span> <span class="o">=</span> <span class="n">SETTING_MODES</span> <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="n">_T</span> <span class="k">else</span> <span class="n">HysplitConfig</span><span class="o">.</span><span class="n">model_fields</span>
+    <span class="k">return</span> <span class="p">[</span>
+        <span class="n">name</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span>
+        <span class="k">if</span> <span class="n">mode</span> <span class="ow">in</span> <span class="n">SETTING_MODES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">DISPERSION_MODES</span><span class="p">)[</span><span class="n">written</span><span class="p">]</span>
+    <span class="p">]</span></div>
+
+
+
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
     <span class="s2">"CONCENTRATION_ICHEM"</span><span class="p">,</span>
     <span class="s2">"CONCENTRATION_ONLY_SETTINGS"</span><span class="p">,</span>
@@ -1879,12 +1902,11 @@
     <span class="s2">"ICHEM_REFUSED"</span><span class="p">,</span>
     <span class="s2">"FIXED_SETUP"</span><span class="p">,</span>
     <span class="s2">"FIXED_TRAJECTORY_SETUP"</span><span class="p">,</span>
+    <span class="s2">"SETTING_MODES"</span><span class="p">,</span>
     <span class="s2">"TRAJECTORY_DEFAULTS"</span><span class="p">,</span>
     <span class="s2">"TRAJECTORY_DIAGNOSTICS"</span><span class="p">,</span>
     <span class="s2">"TRAJECTORY_FIXED"</span><span class="p">,</span>
     <span class="s2">"TRAJECTORY_ONLY_SETTINGS"</span><span class="p">,</span>
-    <span class="s2">"TRAJECTORY_SETTINGS"</span><span class="p">,</span>
-    <span class="s2">"TRAJECTORY_SETUP_SETTINGS"</span><span class="p">,</span>
     <span class="s2">"PARTICLE_SETTINGS"</span><span class="p">,</span>
     <span class="s2">"PARTICLE_COLUMNS"</span><span class="p">,</span>
     <span class="s2">"PARTICLE_REQUIRED"</span><span class="p">,</span>
@@ -1893,6 +1915,7 @@
     <span class="s2">"WIND_ERROR_SETTINGS"</span><span class="p">,</span>
     <span class="s2">"ZI_ERROR_SETTINGS"</span><span class="p">,</span>
     <span class="s2">"HysplitConfig"</span><span class="p">,</span>
+    <span class="s2">"settings_in"</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>
 
