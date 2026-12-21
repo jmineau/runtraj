@@ -168,7 +168,8 @@ block, beside ``execution`` and ``output``
   A met's record is built, not dumped: its config's ``settings()``, for
   HYSPLIT the source id in the ARL headers, the grid and time step of the
   first file, the crop and a download's options; for FLEXPART the source,
-  the grid and the levels of the first GRIB file. Where the files are, and
+  the grid and the levels of the first GRIB file, and the time step of the
+  files. Where the files are, and
   their names, are never recorded, so moving them keeps every result, and
   two products named alike hash apart. A downloaded HYSPLIT met records no
   grid or step, which its archive fixes; the met files a run read are in its

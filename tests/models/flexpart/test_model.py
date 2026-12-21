@@ -369,6 +369,12 @@ def test_met_config_records_its_time_step(tmp_path):
     assert {**hourly, "step": None} == {**three_hourly, "step": None}
 
 
+def test_met_config_of_one_file_records_no_step(tmp_path):
+    write_gfs(tmp_path / "era5.grb2", "2023-06-01 18:00", era5=True)
+
+    assert FlexpartMetConfig(directory=tmp_path).settings()["step"] is None
+
+
 def test_met_config_names_a_directory_without_grib_files(tmp_path):
     (tmp_path / "notes.txt").write_text("not GRIB\n")
     with pytest.raises(FileNotFoundError, match="No GRIB files match"):

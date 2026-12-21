@@ -194,10 +194,14 @@ def _catalog(files: tuple[tuple[str, int, int], ...]) -> dict[dt.datetime, Path]
     return dict(sorted(by_time.items()))
 
 
+def _gap(times: list[dt.datetime]) -> dt.timedelta | None:
+    """Return the smallest gap between the sorted *times*, or ``None`` for fewer than two."""
+    return min((b - a for a, b in zip(times, times[1:], strict=False)), default=None)
+
+
 def _step(available: dict[dt.datetime, Path]) -> str | None:
     """Return the smallest gap between the valid times of *available*, such as ``60 min``, or ``None`` for one file."""
-    times = list(available)
-    step = min((b - a for a, b in zip(times, times[1:], strict=False)), default=None)
+    step = _gap(list(available))
     return None if step is None else f"{step // dt.timedelta(minutes=1)} min"
 
 
@@ -248,7 +252,7 @@ def files_for(
     times = list(available)
     before = [t for t in times if t <= first]
     after = [t for t in times if t >= last]
-    step = min((b - a for a, b in zip(times, times[1:], strict=False)), default=None)
+    step = _gap(times)
     if times and times[0] <= start and end <= times[-1] and not (before and after):
         # Only the step past the run's end is missing.
         ends, way = (start, "before") if n_hours < 0 else (end, "after")
@@ -437,6 +441,9 @@ class FlexpartMetConfig(MetConfig):
             If ``directory`` holds no GRIB file that matches ``pattern``.
         ValueError
             If the files are not ERA5 (:meth:`source`).
+        MeteorologyError
+            If two files have the same valid time
+            (:func:`~runtraj.models.flexpart.met.catalog`).
         """
         first = self._first_file()
         return {
