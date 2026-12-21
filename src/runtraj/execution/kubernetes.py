@@ -47,9 +47,13 @@ from runtraj.execution.inputs import (
     RELEASES,
     has_file,
     hash_inputs,
+    lock,
     push,
+    read_text,
     remove_file,
+    write_text,
 )
+from runtraj.execution.runner import fetch_here
 from runtraj.execution.schedule import DELAY_HOURS, read_sites
 from runtraj.fetch import downloads
 
@@ -725,6 +729,60 @@ def submit_job(project: Project, pending: list[str], execution: ExecutionConfig)
         n_tasks,
     )
     return name
+
+
+#: The lock a task holds where the inputs are while it gets the met files (``fetch_shared``).
+FETCH_LOCK = "fetch"
+
+
+def fetch_shared(project: Project, location: str) -> None:
+    """
+    Get the met files of every unfinished simulation, one task at a time, before this task's share runs.
+
+    For the tasks of one Job, such as pods that share a met directory on a
+    volume (``runtraj run --task I/N --fetch``, which ``runtraj submit``
+    gives each pod with ``execution.kubernetes.fetch``). Each holds the
+    lock ``FETCH_LOCK`` at *location* while it fetches
+    (:func:`runtraj.execution.inputs.lock`), so the first downloads the
+    files and the others, waiting their turn, find them and download
+    nothing. A task that got every file writes
+    ``FETCH_DONE`` there, holding the hash of
+    the inputs (``hash_inputs``), and a task
+    that finds it, before the lock or once it holds it, does not list the
+    project again. New inputs, such as more releases, hash to another value
+    and are fetched again, and ``runtraj submit`` removes the note when it
+    makes a Job, so it holds for one Job. Nothing is locked when no met
+    downloads. As for a local run's fetch, a window the archive lacks is only
+    logged and counts as done: asking again gets the same answer, and each
+    run fails on its own met check. A download a retry may get past is only
+    logged too, but the task then writes no note, so the next task tries
+    again under the lock, and each run tries again too.
+
+    Parameters
+    ----------
+    project : Project
+        The project, opened here.
+    location : str
+        Where every task reads the project's inputs: the URL they were
+        copied to, or the project folder on a shared volume.
+
+    Raises
+    ------
+    OSError
+        If the lock cannot be made, such as a bucket that cannot be reached.
+    """
+    sims = project.simulations
+    if not downloads(project, sims["variant"].unique()):
+        return
+    inputs = hash_inputs(project.directory)
+    if read_text(location, FETCH_DONE) == inputs:
+        return
+    with lock(location, FETCH_LOCK):
+        if read_text(location, FETCH_DONE) == inputs:
+            return  # the task before fetched them while this one waited
+        unrun = project._unrun(sims, skip_existing=True)
+        if unrun.empty or fetch_here(project, unrun, "execution.kubernetes.fetch"):
+            write_text(location, FETCH_DONE, inputs)
 
 
 class KubernetesBackend(Backend):

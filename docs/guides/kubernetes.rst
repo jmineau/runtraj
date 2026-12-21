@@ -85,9 +85,12 @@ differently among the tasks. Submit again after changing them.
 
 A Job runs every unfinished release of the project and skips the complete
 ones, so ``runtraj submit`` on Kubernetes takes no ``--releases`` and no
-``--no-skip``. With a met that downloads, set ``fetch: true`` in the
-block when the pods share the met volume, so the files are downloaded once
-(:ref:`kubernetes-fetch`).
+``--no-skip``. Each pod takes its share of all the project's releases (by a
+hash of the id), not of the unfinished ones, so a Job submitted again when 20
+of 1000 releases are left spreads them as the hash falls: some pods have
+nothing to do and others run several in series. With a met that downloads,
+set ``fetch: true`` in the block when the pods share the met volume, so the
+files are downloaded once (:ref:`kubernetes-fetch`).
 Afterwards ``runtraj status`` counts the project's simulations, as for any
 run, and lists the project's Jobs on the cluster ``kubectl`` points at:
 

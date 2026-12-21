@@ -21,13 +21,13 @@ from typing import TYPE_CHECKING
 from uuid import uuid4
 
 from runtraj.exceptions import SchedulerError
-from runtraj.execution.config import ExecutionConfig, PbsConfig
+from runtraj.execution.config import ExecutionConfig
 from runtraj.execution.runner import _status, resolve_compute_root
 
 if TYPE_CHECKING:
     import pandas as pd
 
-    from runtraj.execution.config import SlurmConfig
+    from runtraj.execution.config import PbsConfig, SlurmConfig
     from runtraj.project import Project
 
 logger = logging.getLogger(__name__)
@@ -209,9 +209,8 @@ def array_size(block: SlurmConfig | PbsConfig, n_releases: int, limit: int) -> i
         If ``n_tasks`` is more than *limit*.
     """
     if block.n_tasks is not None and block.n_tasks > limit:
-        name = "pbs" if isinstance(block, PbsConfig) else "slurm"
         raise ValueError(
-            f"execution.{name}.n_tasks is {block.n_tasks}, and this cluster's job "
+            f"execution.{block._block}.n_tasks is {block.n_tasks}, and this cluster's job "
             f"arrays have at most {limit} tasks. Set n_tasks to {limit} or "
             "fewer, or leave it unset."
         )

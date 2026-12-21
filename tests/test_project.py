@@ -436,12 +436,22 @@ def test_add_releases_writes_through_a_linked_releases_csv(tmp_path):
     assert shared.read_text(encoding="utf-8").count("\n") == 3
 
 
-def test_a_release_the_project_does_not_have_is_a_key_error(tmp_path):
+def test_an_unknown_release_or_variant_is_a_value_error_whichever_call_names_it(
+    tmp_path,
+):
     project = _project(tmp_path)
+    known = _release(12).id
 
-    assert project.release(_release(12).id) == _release(12)
-    with pytest.raises(KeyError, match="No release 'nope'"):
+    assert project.release(known) == _release(12)
+    with pytest.raises(ValueError, match=r"1 release ids are not in this project"):
         project.release("nope")
+    with pytest.raises(ValueError, match=r"1 release ids are not in this project"):
+        project.simulation("nope", "hrrr")
+    with pytest.raises(ValueError, match=r"No variant \['nope'\]"):
+        project.simulation(known, "nope")
+    twice = pd.DataFrame({"release": ["nope", "nope"], "variant": ["hrrr", "hrrr"]})
+    with pytest.raises(ValueError, match=r"1 release ids are not in this project"):
+        project.status(twice)
 
 
 # ---------------------------------------------------------------------------
@@ -481,12 +491,12 @@ def test_an_ensemble_has_a_row_for_each_realization(tmp_path):
     assert str(sims["realization"].dtype) == "Int64"
 
 
-def test_a_simulation_of_a_variant_the_project_does_not_have_is_a_key_error(tmp_path):
+def test_a_simulation_of_a_variant_the_project_does_not_have_names_the_variants(
+    tmp_path,
+):
     project = _project(tmp_path)
 
-    with pytest.raises(
-        KeyError, match=r"No variant 'nope'; the variants are \['hrrr'\]"
-    ):
+    with pytest.raises(ValueError, match=r"the variants are \['hrrr'\]"):
         project.simulation(_release(12).id, "nope")
 
 
@@ -1208,7 +1218,7 @@ def test_a_table_selects_the_realizations_it_names_once(tmp_path):
         ("hrrr", ValueError, "a mask over project.simulations"),
         (
             pd.DataFrame({"release": ["r"], "variant": ["nope"]}),
-            KeyError,
+            ValueError,
             r"No variant \['nope'\]",
         ),
     ],
