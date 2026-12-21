@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=27c8b0a5"></script>
+    <script src="../../../_static/documentation_options.js?v=f552923f"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a11.dev9+g0e982c951" />
+  <meta name="docsearch:version" content="0.1.0a11.dev10+g6bad80150" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -623,7 +623,9 @@
 <span class="sd">    z_top : float, default 25000</span>
 <span class="sd">        The top of the domain in meters, which sets HYSPLIT's internal</span>
 <span class="sd">        levels (``z_top`` of :class:`runtraj.models.hysplit.HysplitConfig`).</span>
-<span class="sd">        ``"flexpart"`` reads the met's own levels and ignores it.</span>
+<span class="sd">        ``"flexpart"`` reads the met's own levels and ignores it. ``"met"``</span>
+<span class="sd">        reads ``PBLH`` and uses it only for the lowest level, so particles</span>
+<span class="sd">        above it are not refused.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -707,7 +709,10 @@
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
             <span class="s2">"calc_pbl_height needs a 'time' column: the release time plus 'age' seconds."</span>
         <span class="p">)</span>
-    <span class="k">if</span> <span class="n">method</span> <span class="o">!=</span> <span class="s2">"flexpart"</span><span class="p">:</span>  <span class="c1"># it reads the met's own levels, not HYSPLIT's</span>
+    <span class="k">if</span> <span class="n">method</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span>
+        <span class="s2">"flexpart"</span><span class="p">,</span>
+        <span class="s2">"met"</span><span class="p">,</span>
+    <span class="p">):</span>  <span class="c1"># they read PBLH or the met's own levels, so particles above z_top are fine</span>
         <span class="n">_check_z_top</span><span class="p">(</span><span class="n">particles</span><span class="p">,</span> <span class="n">z_top</span><span class="p">)</span>
     <span class="n">internal_grid</span> <span class="o">=</span> <span class="n">_recorded_internal_grid</span><span class="p">(</span><span class="n">particles</span><span class="p">,</span> <span class="n">z_top</span><span class="p">)</span>
     <span class="k">with</span> <span class="n">_opened</span><span class="p">(</span><span class="n">met</span><span class="p">)</span> <span class="k">as</span> <span class="n">sources</span><span class="p">:</span>
