@@ -203,6 +203,12 @@ start: once requeued it skips what exists, so the releases it had not
 reached keep their old results, and the status counts them as complete.
 After a requeue in such a run, submit it again with ``--no-skip``.
 
+A ``--no-skip`` run that waits for the array exits with 3 when a task ended
+other than complete or with failed simulations (exit 1), such as one
+stopped with ``scancel`` or past its requeue limit, and logs the task: the
+old results of its releases stand, and the status counts them as complete.
+Without ``sacct``, the run cannot tell, and warns.
+
 Watch progress and rerun
 ------------------------
 

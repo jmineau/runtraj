@@ -87,6 +87,10 @@ What PBS does not do here
   subjob that runs out of time stays stopped. Run the project again: it
   skips what finished. A subjob that PBS preempts is put back by PBS
   itself, since the job is rerunnable (``-r y``).
+- **No exit status for a stopped subjob.** A ``--no-skip`` run that waits for
+  the array cannot tell whether a subjob stopped, so it exits 0 although
+  that subjob's releases kept their old results. It warns; ``qstat -x -t``
+  shows how each subjob ended.
 - **No fetch job.** Each subjob downloads the met files its releases lack.
   When many subjobs share files, get them first with ``runtraj fetch
   ./my_project``.

@@ -218,7 +218,7 @@ def test_a_run_lists_once_more_when_the_files_look_late(
     monkeypatch.setattr(
         arrays, "_status", lambda project, ids: pd.DataFrame({"state": next(listings)})
     )
-    monkeypatch.setattr(slurm, "wait", lambda job_id, cluster=None: {})
+    monkeypatch.setattr(slurm, "wait", lambda job_id, cluster=None, **_: {})
     slept: list[float] = []
     monkeypatch.setattr(arrays.time, "sleep", slept.append)
     commands.answers["sbatch"] = [_out("5\n")]
@@ -232,6 +232,102 @@ def test_a_run_lists_once_more_when_the_files_look_late(
 
     assert slept == [arrays.RELIST_SECONDS]
     assert table["state"].tolist() == ["complete"]
+
+
+def _run_array(pending, commands, tmp_path, monkeypatch, sacct, **run_kwargs):
+    """``runner.run`` on a Slurm array of two tasks whose ``sacct`` answers *sacct*, and whose results all look complete."""
+    import pandas as pd
+
+    project = _hourly_project(tmp_path, 2)
+    pending.extend(project.releases["release"])
+    monkeypatch.setattr(
+        arrays,
+        "_status",
+        lambda project, ids: pd.DataFrame({"state": ["complete"] * 2}),
+    )
+    monkeypatch.setattr(arrays.time, "sleep", lambda seconds: None)
+    commands.answers["sbatch"] = [_out("123\n")]
+    commands.answers["sacct"] = [_out(sacct)]
+    execution = ExecutionConfig(
+        backend="slurm", slurm={"n_workers": 2, "time": "01:00:00"}
+    )
+    return runner.run(project, execution=execution, **run_kwargs)
+
+
+@pytest.mark.parametrize(
+    "second",
+    [
+        pytest.param("FAILED|3:0", id="exit-3-not-requeued"),
+        pytest.param("CANCELLED by 123|0:15", id="cancelled"),
+        pytest.param("TIMEOUT|0:0", id="timeout"),
+    ],
+)
+def test_a_no_skip_run_exits_3_when_an_array_task_stopped(
+    pending, commands, tmp_path, monkeypatch, caplog, second
+):
+    """The old results of the task's releases stand, and look complete."""
+    from runtraj.cli import EXIT_INTERRUPTED, _exit_code
+
+    sacct = f"123_0|COMPLETED|0:0\n123_1|{second}\n"
+    with caplog.at_level("WARNING"):
+        table = _run_array(
+            pending, commands, tmp_path, monkeypatch, sacct, skip_existing=False
+        )
+
+    assert table.attrs["stopped"]
+    assert set(table["state"]) == {"complete"}
+    assert _exit_code(table) == EXIT_INTERRUPTED
+    assert "Slurm task 123_1 ended" in caplog.text
+
+
+def test_a_no_skip_run_whose_tasks_finished_or_failed_is_not_stopped(
+    pending, commands, tmp_path, monkeypatch, caplog
+):
+    sacct = "123_0|COMPLETED|0:0\n123_1|FAILED|1:0\n"
+    with caplog.at_level("WARNING"):
+        table = _run_array(
+            pending, commands, tmp_path, monkeypatch, sacct, skip_existing=False
+        )
+
+    assert not table.attrs.get("stopped")
+    assert "Slurm task" not in caplog.text
+
+
+def test_a_run_that_skips_leaves_a_stopped_task_to_the_status_table(
+    pending, commands, tmp_path, monkeypatch, caplog
+):
+    """Its releases are pending in the table, which exits 3 on its own."""
+    sacct = "123_0|COMPLETED|0:0\n123_1|FAILED|3:0\n"
+    with caplog.at_level("WARNING"):
+        table = _run_array(pending, commands, tmp_path, monkeypatch, sacct)
+
+    assert not table.attrs.get("stopped")
+    assert "Slurm task" not in caplog.text
+
+
+def test_a_no_skip_run_without_sacct_says_it_cannot_tell(
+    pending, commands, tmp_path, monkeypatch, caplog
+):
+    import pandas as pd
+
+    project = _hourly_project(tmp_path, 2)
+    pending.extend(project.releases["release"])
+    monkeypatch.setattr(
+        arrays,
+        "_status",
+        lambda project, ids: pd.DataFrame({"state": ["complete"] * 2}),
+    )
+    commands.answers["sbatch"] = [_out("123\n")]
+    commands.answers["sacct"] = [_out(returncode=1)]
+    commands.answers["squeue"] = [_out()]  # no task listed: the job has ended
+    execution = ExecutionConfig(
+        backend="slurm", slurm={"n_workers": 2, "time": "01:00:00"}
+    )
+    with caplog.at_level("WARNING"):
+        table = runner.run(project, execution=execution, skip_existing=False)
+
+    assert not table.attrs.get("stopped")
+    assert "cannot tell whether one stopped" in caplog.text
 
 
 def test_a_job_on_the_default_cluster_names_none(commands):

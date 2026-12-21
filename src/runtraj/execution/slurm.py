@@ -458,8 +458,25 @@ def _queued(job_id: str, cluster: str | None = None) -> bool | None:
     return bool(result.stdout.split())
 
 
+def _ended_as_planned(state: str, code: str, skip_existing: bool) -> bool:
+    """
+    Say whether a task ended complete, or with failed simulations (exit 1) the status table lists.
+
+    With *skip_existing*, a task that exited 3 counts too: its simulations
+    stay pending in the table. Without it they show the old results, so a
+    task that exited 3 is a stopped one.
+    """
+    if state == "COMPLETED":
+        return True
+    return state == "FAILED" and code in (("1:0", "3:0") if skip_existing else ("1:0",))
+
+
 def wait(
-    job_id: str, poll: float = 30.0, *, cluster: str | None = None
+    job_id: str,
+    poll: float = 30.0,
+    *,
+    cluster: str | None = None,
+    skip_existing: bool = True,
 ) -> dict[str, tuple[str, str]]:
     """
     Wait until every task of a Slurm job array has ended, and return how each ended.
@@ -467,7 +484,9 @@ def wait(
     Polls ``sacct`` every *poll* seconds. A task that ended other than
     complete, or with failed simulations (exit 1) or interrupted ones
     (exit 3), is logged with its state; its simulations stay pending in the
-    status table. When ``sacct`` gives no answer, as on a cluster without
+    status table. With ``skip_existing=False`` a task that exited 3 is
+    logged too: its old results stand, so the status table does not show
+    it. When ``sacct`` gives no answer, as on a cluster without
     Slurm's accounting database, it asks ``squeue``: while that lists a
     task it goes on waiting, and when it lists none the job has ended and
     this returns ``{}``, the status table saying what finished. When
@@ -484,6 +503,8 @@ def wait(
     cluster : str, optional
         The Slurm cluster the job is on, when it is not the default one
         (``clusters`` in the Slurm options).
+    skip_existing : bool, default True
+        ``False`` also logs a task that exited 3.
 
     Returns
     -------
@@ -518,7 +539,7 @@ def wait(
         time.sleep(poll)
         states = _task_states(job_id, cluster)
     for task, (state, code) in sorted(states.items()):
-        if state == "COMPLETED" or (state == "FAILED" and code in ("1:0", "3:0")):
+        if _ended_as_planned(state, code, skip_existing):
             continue
         logger.warning(
             "Slurm task %s ended %s (exit %s); see its log", task, state, code
@@ -569,11 +590,22 @@ class SlurmBackend(Backend):
             project, releases, execution, skip_existing, compute_root
         )
         try:
-            wait(job_id, cluster=cluster)
+            states = wait(job_id, cluster=cluster, skip_existing=skip_existing)
         except KeyboardInterrupt:
             stop = shlex.join(["scancel", *_on_cluster(cluster), job_id])
             raise SchedulerError(stopped_waiting(job_id, stop)) from None
-        return status_after_job(project, releases)
+        table = status_after_job(project, releases)
+        if skip_existing:
+            return table
+        # The old results of a task that stopped look complete: say it stopped.
+        if not states:
+            logger.warning(
+                "Slurm gave no state for the tasks, so runtraj cannot tell whether one "
+                "stopped; the old results of a task that did not run stand."
+            )
+        elif any(not _ended_as_planned(s, c, False) for s, c in states.values()):
+            table.attrs["stopped"] = True
+        return table
 
     def describe(self, waits: bool) -> str:
         """Return the line ``runtraj run`` or ``runtraj submit`` prints before it submits."""
