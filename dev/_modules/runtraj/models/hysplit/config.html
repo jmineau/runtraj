@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=950b0181"></script>
+    <script src="../../../../_static/documentation_options.js?v=1955b25a"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a11.dev12+g1492e9d63" />
+  <meta name="docsearch:version" content="0.1.0a11.dev13+gee4c465c1" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -1107,9 +1107,9 @@
             <span class="s2">"Random seed for a reproducible run. Different seeds give "</span>
             <span class="s2">"different runs. Requires ``krand: 2`` or ``krand: 4``. HYSPLIT 5.4.2 "</span>
             <span class="s2">"and earlier ignore the seed under ``krand: 4``, which seeds each "</span>
-            <span class="s2">"run from the clock (the development branch, the coming 5.5, "</span>
-            <span class="s2">"reseeds from it, outside ``ichem: 8``); they ignore it under "</span>
-            <span class="s2">"``krand`` 10 to 13 too, and under 1 use it only for the initial "</span>
+            <span class="s2">"run from the clock (5.5 reseeds from it, outside ``ichem: 8``); "</span>
+            <span class="s2">"they ignore it under ``krand`` 10 to 13 too, and under 1 use it "</span>
+            <span class="s2">"only for the initial "</span>
             <span class="s2">"turbulent velocity. HYSPLIT 5.0.x never seeds "</span>
             <span class="s2">"the random numbers of a column release or an ``ichem: 5`` run, so "</span>
             <span class="s2">"the seed does not reach them there. Must be 0 or more: "</span>
@@ -1841,9 +1841,9 @@
 
 <span class="sd">        Realization 0 uses the configured seed. Under ``krand=4`` with no</span>
 <span class="sd">        seed, realization ``k`` runs with seed ``k``: HYSPLIT 5.4.2 and</span>
-<span class="sd">        earlier ignore it and seed each run from the clock, and the</span>
-<span class="sd">        development branch (the coming 5.5), outside ``ichem=8``, reseeds</span>
-<span class="sd">        from ``SEED`` and would repeat a run with the same one.</span>
+<span class="sd">        earlier ignore it and seed each run from the clock, and 5.5,</span>
+<span class="sd">        outside ``ichem=8``, reseeds from ``SEED`` and would repeat a run</span>
+<span class="sd">        with the same one.</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>

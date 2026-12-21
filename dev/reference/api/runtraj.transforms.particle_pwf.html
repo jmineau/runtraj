@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=950b0181"></script>
+    <script src="../../_static/documentation_options.js?v=1955b25a"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a11.dev12+g1492e9d63" />
+  <meta name="docsearch:version" content="0.1.0a11.dev13+gee4c465c1" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1087,10 +1087,11 @@
 <span class="sig-prename descclassname"><span class="pre">runtraj.transforms.</span></span><span class="sig-name descname"><span class="pre">particle_pwf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">particles</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">surface_pressure</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height_ref</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'agl'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/runtraj/transforms/pressure_weighting.html#particle_pwf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#runtraj.transforms.particle_pwf" title="Link to this definition">#</a></dt>
 <dd><p>Return each particle’s release pressure and pressure weight.</p>
 <p>Following Wu et al. (2018, <em>Geosci. Model Dev.</em> 11, 4843), a hypsometric curve
-<code class="docutils literal notranslate"><span class="pre">ln</span> <span class="pre">p</span> <span class="pre">=</span> <span class="pre">b</span> <span class="pre">+</span> <span class="pre">a·z</span></code> is fit to the particles’ first-step heights and
-pressures. The fit smooths out the one time step of turbulence between
-release and the first output, and gives a surface pressure when none is
-supplied. It is evaluated at each release height, and the spacing
+<code class="docutils literal notranslate"><span class="pre">ln</span> <span class="pre">p</span> <span class="pre">=</span> <span class="pre">b</span> <span class="pre">+</span> <span class="pre">a·z</span></code> is fit to the heights and pressures of each particle’s
+first row: its release row where the model writes one (HYSPLIT 5.5 and
+later), else its first output step. The fit smooths out the one time step
+of turbulence between release and the first output, and gives a surface
+pressure when none is supplied. It is evaluated at each release height, and the spacing
 between neighboring release pressures gives the air mass each release
 height represents.</p>
 <p>HYSPLIT spreads column particles evenly over height, each placed at

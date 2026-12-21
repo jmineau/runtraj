@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=950b0181"></script>
+    <script src="../_static/documentation_options.js?v=1955b25a"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a11.dev12+g1492e9d63" />
+  <meta name="docsearch:version" content="0.1.0a11.dev13+gee4c465c1" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -700,7 +700,7 @@ HYSPLIT sets its generator state to <code class="docutils literal notranslate"><
 its generator (<code class="docutils literal notranslate"><span class="pre">ran1</span></code>) re-initializes only from a negative state and
 gives every state of -1 or more one stream, so a positive <code class="docutils literal notranslate"><span class="pre">SEED</span></code> would do
 nothing. <code class="docutils literal notranslate"><span class="pre">krand:</span> <span class="pre">4</span></code> is a clock draw with about 5000 values that HYSPLIT
-5.4.2 and earlier do not seed (the development branch does), so a seed
+5.4.2 and earlier do not seed (5.5 does), so a seed
 under it is recorded and has no effect there; <code class="docutils literal notranslate"><span class="pre">krand:</span> <span class="pre">1</span></code> uses it only for
 the initial turbulent velocity, so <code class="docutils literal notranslate"><span class="pre">seed</span></code> requires <code class="docutils literal notranslate"><span class="pre">krand:</span> <span class="pre">2</span></code> or <code class="docutils literal notranslate"><span class="pre">4</span></code>. <code class="docutils literal notranslate"><span class="pre">krand</span></code> is held to
 HYSPLIT’s documented modes because any other value silently breaks the turbulence
@@ -711,7 +711,8 @@ realization 0 shares the seed of the single run.</p>
 <section id="pressure-weighting">
 <h3>Pressure weighting<a class="headerlink" href="#pressure-weighting" title="Link to this heading">#</a></h3>
 <p><a class="reference internal" href="../reference/api/runtraj.transforms.particle_pwf.html#runtraj.transforms.particle_pwf" title="runtraj.transforms.particle_pwf"><code class="xref py py-func docutils literal notranslate"><span class="pre">particle_pwf()</span></code></a> fits <code class="docutils literal notranslate"><span class="pre">ln</span> <span class="pre">p</span> <span class="pre">=</span> <span class="pre">b</span> <span class="pre">+</span> <span class="pre">a·z</span></code> to the
-particles’ first-step heights and pressures and gives each release height
+heights and pressures of each particle’s first row (its release row from
+HYSPLIT 5.5, else its first output step) and gives each release height
 the pressure slab centered on it, split evenly among the particles released
 there. The fit is load-bearing. HYSPLIT’s first output step is already one
 time step of turbulence past release: on a real 1000-particle column, 394

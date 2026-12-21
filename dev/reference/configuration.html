@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=950b0181"></script>
+    <script src="../_static/documentation_options.js?v=1955b25a"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a11.dev12+g1492e9d63" />
+  <meta name="docsearch:version" content="0.1.0a11.dev13+gee4c465c1" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -1201,7 +1201,7 @@ it runs.</p>
 <td><p>Required</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">seed</span></code></p></td>
-<td><p>Random seed for a reproducible run. Different seeds give different runs. Requires <code class="docutils literal notranslate"><span class="pre">krand:</span> <span class="pre">2</span></code> or <code class="docutils literal notranslate"><span class="pre">krand:</span> <span class="pre">4</span></code>. HYSPLIT 5.4.2 and earlier ignore the seed under <code class="docutils literal notranslate"><span class="pre">krand:</span> <span class="pre">4</span></code>, which seeds each run from the clock (the development branch, the coming 5.5, reseeds from it, outside <code class="docutils literal notranslate"><span class="pre">ichem:</span> <span class="pre">8</span></code>); they ignore it under <code class="docutils literal notranslate"><span class="pre">krand</span></code> 10 to 13 too, and under 1 use it only for the initial turbulent velocity. HYSPLIT 5.0.x never seeds the random numbers of a column release or an <code class="docutils literal notranslate"><span class="pre">ichem:</span> <span class="pre">5</span></code> run, so the seed does not reach them there. Must be 0 or more: runtraj writes it to <code class="docutils literal notranslate"><span class="pre">SETUP.CFG</span></code> as <code class="docutils literal notranslate"><span class="pre">-(seed</span> <span class="pre">+</span> <span class="pre">1)</span></code>, because HYSPLIT reseeds its generator only from a negative value and gives every <code class="docutils literal notranslate"><span class="pre">SEED</span></code> of 0 or more the same stream, so a seed and its negative would give the same run. Realization <code class="docutils literal notranslate"><span class="pre">k</span></code> of a variant runs with <code class="docutils literal notranslate"><span class="pre">seed</span> <span class="pre">+</span> <span class="pre">k</span></code>, so realization 0 shares the unperturbed run’s seed.</p></td>
+<td><p>Random seed for a reproducible run. Different seeds give different runs. Requires <code class="docutils literal notranslate"><span class="pre">krand:</span> <span class="pre">2</span></code> or <code class="docutils literal notranslate"><span class="pre">krand:</span> <span class="pre">4</span></code>. HYSPLIT 5.4.2 and earlier ignore the seed under <code class="docutils literal notranslate"><span class="pre">krand:</span> <span class="pre">4</span></code>, which seeds each run from the clock (5.5 reseeds from it, outside <code class="docutils literal notranslate"><span class="pre">ichem:</span> <span class="pre">8</span></code>); they ignore it under <code class="docutils literal notranslate"><span class="pre">krand</span></code> 10 to 13 too, and under 1 use it only for the initial turbulent velocity. HYSPLIT 5.0.x never seeds the random numbers of a column release or an <code class="docutils literal notranslate"><span class="pre">ichem:</span> <span class="pre">5</span></code> run, so the seed does not reach them there. Must be 0 or more: runtraj writes it to <code class="docutils literal notranslate"><span class="pre">SETUP.CFG</span></code> as <code class="docutils literal notranslate"><span class="pre">-(seed</span> <span class="pre">+</span> <span class="pre">1)</span></code>, because HYSPLIT reseeds its generator only from a negative value and gives every <code class="docutils literal notranslate"><span class="pre">SEED</span></code> of 0 or more the same stream, so a seed and its negative would give the same run. Realization <code class="docutils literal notranslate"><span class="pre">k</span></code> of a variant runs with <code class="docutils literal notranslate"><span class="pre">seed</span> <span class="pre">+</span> <span class="pre">k</span></code>, so realization 0 shares the unperturbed run’s seed.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code></p></td>
