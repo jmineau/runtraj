@@ -1693,6 +1693,43 @@ def test_a_job_the_scheduler_refuses_ends_in_its_message_and_exit_2(
     assert "runtraj exits with 4" not in result.output
 
 
+@not_on_windows("the scheduler is a shell script")
+@pytest.mark.parametrize(
+    ("backend", "submits", "job", "stop", "time"),
+    [
+        ("slurm", "sbatch", "4242", "scancel 4242", "time"),
+        ("pbs", "qsub", "13[].pbs", "qdel '13[].pbs'", "walltime"),
+    ],
+)
+def test_ctrl_c_while_run_waits_for_an_array_exits_2_and_says_the_job_runs_on(
+    tmp_path, monkeypatch, backend, submits, job, stop, time
+):
+    """Exit 3 would say "run again", and a driver that does would submit the unfinished releases twice."""
+    fake = tmp_path / "bin"
+    fake.mkdir()
+    (fake / submits).write_text(f"#!/bin/sh\necho '{job}'\n")
+    (fake / submits).chmod(0o755)
+    monkeypatch.setenv("PATH", f"{fake}{os.pathsep}{os.environ['PATH']}")
+    module = f"runtraj.execution.{backend}"
+    monkeypatch.setattr(f"{module}.max_array_size", lambda *args: 1000)
+
+    def interrupted(*args, **kwargs):
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(f"{module}.wait", interrupted)
+    project = _project(tmp_path)
+    execution = tmp_path / "execution.yaml"
+    execution.write_text(f"{backend}:\n  n_workers: 1\n  {time}: '01:00:00'\n")
+
+    result = _run(project, "--backend", backend, "--execution", execution)
+
+    assert result.exit_code == 2, result.output
+    assert f"Stopped waiting for job {job}, which runs on: {stop} stops it" in (
+        result.output
+    )
+    assert "Interrupted." not in result.output
+
+
 # ---------------------------------------------------------------------------
 # What run, submit and status say, in one line, when there is no hycs_std or the met is not there
 # ---------------------------------------------------------------------------

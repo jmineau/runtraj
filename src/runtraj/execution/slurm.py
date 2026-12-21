@@ -30,6 +30,7 @@ from runtraj.execution.arrays import (
     check_scheduler_answered,
     slug,
     status_after_job,
+    stopped_waiting,
     task_command,
     write_submission,
 )
@@ -567,7 +568,11 @@ class SlurmBackend(Backend):
         job_id, cluster = submit_array(
             project, releases, execution, skip_existing, compute_root
         )
-        wait(job_id, cluster=cluster)
+        try:
+            wait(job_id, cluster=cluster)
+        except KeyboardInterrupt:
+            stop = shlex.join(["scancel", *_on_cluster(cluster), job_id])
+            raise SchedulerError(stopped_waiting(job_id, stop)) from None
         return status_after_job(project, releases)
 
     def describe(self, waits: bool) -> str:
