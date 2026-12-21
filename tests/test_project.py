@@ -1237,7 +1237,9 @@ def test_a_mask_made_from_a_returned_table_selects_the_same_simulations(
     ]
 
 
-def test_a_table_of_simulations_without_an_ensemble_keeps_their_index(selecting):
+def test_a_table_with_an_empty_realization_column_keeps_the_simulations_index(
+    selecting,
+):
     import pyarrow as pa
 
     sims = selecting.simulations
