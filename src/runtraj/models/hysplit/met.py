@@ -167,6 +167,9 @@ class HysplitMetConfig(MetConfig):
         archive, so they are recorded when set. Nothing about where the files
         are kept or how they are named is recorded.
 
+        The grid and step are those of the first file in arlmet's catalog of
+        ``directory``, so a folder that mixes grids records its earliest.
+
         Raises
         ------
         FileNotFoundError
@@ -358,16 +361,15 @@ class Met:
         Directory holding this met's cropped files.
 
         It is a folder inside ``subgrid_dir`` named by a short hash of the
-        met's product (:meth:`~HysplitMetConfig.source`), the crop box
+        met's product, the grid and time step of its files
+        (:meth:`~HysplitMetConfig.settings`), the crop box
         (``subgrid_bounds``) and ``subgrid_levels``. Changing any of them
         gives a new folder, so old crops are never reused for a different
-        crop, and two products with one box do not share one.
+        crop, and two archives with one box do not share one.
         """
         if self.config.subgrid_dir is None:
             raise ValueError("subgrid_dir is required to crop local files.")
-        key = settings_hash(
-            {"source": self.config.source(), **(self.config.crop() or {})}
-        )[:12]
+        key = settings_hash({**self.config._files(), **(self.config.crop() or {})})[:12]
         return absolute(self.config.subgrid_dir) / key
 
     def _level_indices(self) -> list[int] | None:

@@ -1384,7 +1384,32 @@ def test_a_projected_grid_is_its_spacing_size_and_corner():
 
     assert _grid_text(grid) == "3 km lcc, 1799x1059, from lat 21.138 lon -122.72"
     box = grid.subset(grid.window_from_bbox((-114, 39, -110, 42)))
-    assert _grid_text(box).startswith("3 km lcc, 130x129, from lat 38.5")
+    assert _grid_text(box) == "3 km lcc, 130x129, from lat 38.5168 lon -113.903"
+
+
+def test_a_file_of_one_time_period_records_no_step(tmp_path):
+    write_arl_file(tmp_path / "20240718_00")
+
+    assert _local(tmp_path).settings()["step"] is None
+
+
+def test_archives_of_other_steps_crop_into_other_folders(tmp_path):
+    """Crops are served by the times they hold, so crops of a 1-hour archive must not serve a 3-hour one."""
+    write_arl_file(tmp_path / "1h" / "a", times=("2024-07-18 00", "2024-07-18 01"))
+    write_arl_file(tmp_path / "3h" / "a", times=("2024-07-18 00", "2024-07-18 03"))
+
+    one, three = (
+        Met(
+            _local(
+                tmp_path / name,
+                subgrid_bounds=BOUNDS,
+                subgrid_dir=tmp_path / "crops",
+            )
+        )
+        for name in ("1h", "3h")
+    )
+
+    assert one.crop_dir != three.crop_dir
 
 
 def test_a_downloaded_met_records_its_archive_source_without_reading_a_file(tmp_path):
