@@ -1,7 +1,7 @@
 """
 HYSPLIT's release rows, pinned for each HYSPLIT version.
 
-The development branch (the coming 5.5) writes each particle a row at
+HYSPLIT 5.5 and later write each particle a row at
 ``age = 0``, at the release, and runtraj takes release heights from it
 (:func:`runtraj.particles.add_release_heights`). A test marked ``xfail`` on a
 version pins a known HYSPLIT bug there: when HYSPLIT fixes it, the test
@@ -21,7 +21,7 @@ from runtraj.models.hysplit import HysplitConfig
 from runtraj.releases import MultiPointRelease, PointRelease
 
 from ..conftest import integration
-from .conftest import REFERENCE_TIME, reference_met, run_raw
+from .conftest import REFERENCE_TIME, reference_met, run_raw, since
 
 pytestmark = [integration, pytest.mark.usefixtures("hysplit_build")]
 
@@ -30,7 +30,7 @@ COLUMNS = ["time", "indx", "long", "lati", "zagl"]
 
 def writes_release_rows(build: str) -> bool:
     """Return whether HYSPLIT *build* writes each particle a row at ``age = 0``."""
-    return build == "dev"
+    return since(build, (5, 5, 0))
 
 
 def _rows_only(build):

@@ -17,6 +17,7 @@ import pytest
 
 from runtraj.models.hysplit import HysplitConfig
 from runtraj.models.hysplit.build import hysplit_version
+from runtraj.models.hysplit.versions import version_at_least
 from runtraj.releases import MultiPointRelease, PointRelease
 
 from ..conftest import integration
@@ -36,16 +37,10 @@ def test_hycs_std_prints_its_own_version(hysplit_build, request):
     # runtraj records the printed version with each run and gates settings on it.
     if BUILD_VARIABLE not in os.environ:
         pytest.skip(f"{BUILD_VARIABLE} does not name the build")
-    request.applymarker(
-        pytest.mark.xfail(
-            hysplit_build == "dev",
-            reason="the development branch prints hysplit.v5.4.2",
-            strict=True,
-        )
-    )
     printed = hysplit_version()
     if hysplit_build == "dev":
-        assert printed != "hysplit.v5.4.2"
+        # The development branch prints the release it will become.
+        assert version_at_least(printed, (5, 5, 0))
     else:
         assert printed == f"hysplit.v{hysplit_build}"
 
@@ -75,7 +70,7 @@ def test_a_lower_case_dswf_gives_the_column_of_upper_case(
     # comparison with 'DSWF', so runtraj writes it in upper case.
     request.applymarker(
         pytest.mark.xfail(
-            since(hysplit_build, (5, 2, 0)) and hysplit_build != "dev",
+            since(hysplit_build, (5, 2, 0)) and not since(hysplit_build, (5, 5, 0)),
             reason="HYSPLIT 5.2.0 to 5.4.2 fill dswf only for 'DSWF'",
             strict=True,
         )
@@ -132,7 +127,7 @@ def test_the_wind_falls_to_zero_below_the_first_level(
     # gets the full level-1 wind.
     request.applymarker(
         pytest.mark.xfail(
-            since(hysplit_build, (5, 3, 0)) and hysplit_build != "dev",
+            since(hysplit_build, (5, 3, 0)) and not since(hysplit_build, (5, 5, 0)),
             reason="HYSPLIT 5.3.0 to 5.4.2 give the full level-1 wind below it",
             strict=True,
         )

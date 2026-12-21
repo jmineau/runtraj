@@ -163,9 +163,9 @@ works around. Each asserts what HYSPLIT should do and is marked
 `xfail(strict=True)` on the versions with a known bug, so a version that fixes
 it fails the run (`XPASS`) as much as one that gains it. They take the version
 from `RUNTRAJ_HYSPLIT_VERSION`, which `just test-real` sets from
-`hysplit-builds.toml` (the development branch prints 5.4.2, so it is told apart
-only as `dev`), else from what `hycs_std` prints, and skip on replayed and
-recorded runs.
+`hysplit-builds.toml` (`dev` names NOAA's development branch, which counts as
+later than every release), else from what `hycs_std` prints, and skip on
+replayed and recorded runs.
 
 ## Testing against real FLEXPART
 

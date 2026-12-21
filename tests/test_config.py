@@ -514,7 +514,7 @@ def test_several_realizations_accept_krand_4_or_seeded_krand_2(tmp_path):
 
 
 def test_krand_4_realizations_each_get_their_own_seed(tmp_path):
-    # HYSPLIT's development branch reseeds from SEED outside ichem=8, so
+    # HYSPLIT 5.5 reseeds from SEED outside ichem=8, so
     # realizations that share a SEED would repeat one another.
     config = _variant_config(tmp_path, krand=4, variants={"e": {"realizations": 3}})
     e = config.resolve()["e"]
