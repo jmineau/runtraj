@@ -307,6 +307,22 @@ def test_run_on_pbs_submits_waits_and_lists_the_results(
     assert slept == [arrays.RELIST_SECONDS]  # unfinished, so listed again
 
 
+@pytest.mark.parametrize("skip_existing", [True, False])
+def test_a_no_skip_run_on_pbs_says_it_cannot_tell_whether_a_subjob_stopped(
+    commands, tmp_path, monkeypatch, caplog, skip_existing
+):
+    project = _hourly_project(tmp_path, 2)
+    commands.answers["qsub"] = [_out("13[].pbs-server\n")]
+    commands.answers["qstat"] = [_qstat("F")]
+    monkeypatch.setattr(arrays.time, "sleep", lambda seconds: None)
+
+    with caplog.at_level("WARNING"):
+        table = runner.run(project, execution=_execution(), skip_existing=skip_existing)
+
+    assert not table.attrs.get("stopped")
+    assert ("cannot tell whether one stopped" in caplog.text) is (not skip_existing)
+
+
 def test_the_array_limit_is_the_server_s_max_array_size(commands):
     commands.answers["qstat"] = [
         _out("Server: pbs\n    server_state = Active\n    max_array_size = 2500\n")
