@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=5fb7fc4f"></script>
+    <script src="../_static/documentation_options.js?v=27c8b0a5"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a11.dev8+gd30b76d26" />
+  <meta name="docsearch:version" content="0.1.0a11.dev9+g0e982c951" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -551,9 +551,10 @@ project stays on the bucket, where the pods still read it, so <code class="docut
 <code class="docutils literal notranslate"><span class="pre">schedule</span></code> log a warning naming the files the bucket has that the project
 does not. Delete them there (<code class="docutils literal notranslate"><span class="pre">aws</span> <span class="pre">s3</span> <span class="pre">rm</span></code>, for one).</p>
 <p><code class="docutils literal notranslate"><span class="pre">image</span></code> is required. runtraj publishes no image: an image needs runtraj,
-HYSPLIT’s <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code> (downloaded from NOAA ARL; <a class="reference internal" href="../getting_started/installation.html"><span class="doc">Installation</span></a>)
-and the packages of the stages the project names. Every pod must have the
-same <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code>, since its checksum is part of each run’s settings.</p>
+the transport model’s program (HYSPLIT’s <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code>, downloaded from NOAA
+ARL, or a FLEXPART build; <a class="reference internal" href="../getting_started/installation.html"><span class="doc">Installation</span></a>) and the
+packages of the stages the project names. Every pod must have the same
+program, since its checksum is part of each run’s settings.</p>
 <p>The block is checked when the project opens, so a setting Kubernetes would
 refuse stops <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">submit</span></code> before anything reaches the cluster:
 <code class="docutils literal notranslate"><span class="pre">image</span></code> is not empty and has no space; <code class="docutils literal notranslate"><span class="pre">namespace</span></code> (one label),
@@ -706,11 +707,11 @@ project on a cluster on your own machine first, with no cloud account.
 what changes elsewhere.</p>
 <section id="the-image">
 <span id="kubernetes-image"></span><h3>The image<a class="headerlink" href="#the-image" title="Link to this heading">#</a></h3>
-<p>runtraj publishes no image, since an image has to hold HYSPLIT’s
-<code class="docutils literal notranslate"><span class="pre">hycs_std</span></code>, which you download from NOAA ARL
+<p>runtraj publishes no image, since an image has to hold the transport
+model’s program: for HYSPLIT, <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code>, which you download from NOAA ARL
 (<a class="reference internal" href="../getting_started/installation.html"><span class="doc">Installation</span></a>). Build one from a Linux HYSPLIT
 folder (<code class="docutils literal notranslate"><span class="pre">exec/hycs_std</span></code> and <code class="docutils literal notranslate"><span class="pre">bdyfiles/</span></code>), copied next to this
-<code class="docutils literal notranslate"><span class="pre">Dockerfile</span></code> as <code class="docutils literal notranslate"><span class="pre">hysplit/</span></code>:</p>
+<code class="docutils literal notranslate"><span class="pre">Dockerfile</span></code> as <code class="docutils literal notranslate"><span class="pre">hysplit/</span></code>. (For FLEXPART, see the end of this section.)</p>
 <div class="highlight-docker notranslate"><div class="highlight"><pre><span></span><span class="k">FROM</span><span class="w"> </span><span class="s">python:3.13-slim</span>
 <span class="k">RUN</span><span class="w"> </span>apt-get<span class="w"> </span>update<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span><span class="o">&amp;&amp;</span><span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>--no-install-recommends<span class="w"> </span>tini<span class="w"> </span><span class="se">\</span>
@@ -726,7 +727,7 @@ folder (<code class="docutils literal notranslate"><span class="pre">exec/hycs_s
 <p><code class="docutils literal notranslate"><span class="pre">gcsfs</span></code> reads and writes a Google Cloud Storage bucket; use <code class="docutils literal notranslate"><span class="pre">s3fs</span></code> for
 an S3 one. <code class="docutils literal notranslate"><span class="pre">tini</span></code> runs as process 1, passes Kubernetes’ stop signal on to
 <code class="docutils literal notranslate"><span class="pre">runtraj</span></code> (which exits with 3 and is retried) and reaps the finished
-HYSPLIT processes. The image runs as user 10001 rather than root, the group
+model processes. The image runs as user 10001 rather than root, the group
 runtraj gives the pods’ volumes (<code class="docutils literal notranslate"><span class="pre">fsGroup</span></code>), so a new volume is writable
 without further setup. The pods meet the “restricted” Pod Security Standard
 that some clusters enforce (<code class="docutils literal notranslate"><span class="pre">runAsNonRoot</span></code>, no privilege escalation, no
@@ -753,6 +754,13 @@ part of each run’s settings (<a class="reference internal" href="#kubernetes-s
 <code class="docutils literal notranslate"><span class="pre">hycs_std</span></code> where they run: submit and check from a machine with the same
 build. Give each build a new tag rather than reusing one, so that the pods
 of a Job all pull the same image.</p>
+<p>An image for FLEXPART installs runtraj with the <code class="docutils literal notranslate"><span class="pre">flexpart</span></code> extra
+(<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;runtraj[flexpart]&quot;</span></code>) and holds a FLEXPART 11 checkout built in it (<code class="docutils literal notranslate"><span class="pre">src/FLEXPART</span></code>, or <code class="docutils literal notranslate"><span class="pre">src/FLEXPART_ETA</span></code>
+for <code class="docutils literal notranslate"><span class="pre">eta:</span> <span class="pre">true</span></code>) with its <code class="docutils literal notranslate"><span class="pre">options/</span></code> folder and the libraries FLEXPART
+needs to run. The model’s <code class="docutils literal notranslate"><span class="pre">directory</span></code> in <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> is the checkout’s
+path inside the container, such as <code class="docutils literal notranslate"><span class="pre">/opt/flexpart</span></code>, since that is where the
+pods look for it. The same rules hold: one build in every pod, a new tag for
+each image.</p>
 </section>
 <section id="try-it-on-your-computer">
 <h3>Try it on your computer<a class="headerlink" href="#try-it-on-your-computer" title="Link to this heading">#</a></h3>

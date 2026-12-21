@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=5fb7fc4f"></script>
+    <script src="../_static/documentation_options.js?v=27c8b0a5"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a11.dev8+gd30b76d26" />
+  <meta name="docsearch:version" content="0.1.0a11.dev9+g0e982c951" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -1201,7 +1201,7 @@ use each; <code class="docutils literal notranslate"><span class="pre">runtraj</
 <p>Count finished and unfinished simulations, and list the output’s settings folders.</p>
 <p>The counts are per variant when there are several. Each settings folder holds the results of one set of settings; the list says how many result files it holds, which variants use it, and, for a folder this project does not use, how its settings differ from the variant of its name.</p>
 <p>A settings folder’s name comes from its settings, which include the met’s weather product, read from the met’s files. When a met cannot be read, status still counts every simulation as pending if no folder in the output has the variant’s other settings, since then no result can exist. Otherwise it needs the met, and exits with 2, as it does when the command line is wrong or the project’s files are invalid.</p>
-<p>The settings folder’s name also includes the checksum of hycs_std. On a machine without hycs_std, a variant’s folder is the one it made (by its name) with its other settings; status exits with 2 when the variant made two, with two builds of hycs_std.</p>
+<p>The settings folder’s name also includes the checksum of the transport model’s program (HYSPLIT’s hycs_std, FLEXPART’s executable). On a machine without it, a variant’s folder is the one it made (by its name) with its other settings; status exits with 2 when the variant made two, with two builds of the program.</p>
 <p>With backend: kubernetes in config.yaml, it also lists the project’s Jobs on the cluster kubectl points at (from runtraj submit and runtraj schedule), with how many of their tasks are done, running and failed. When kubectl cannot list them, it says why, and the counts still print.</p>
 <dl class="simple">
 <dt><code class="docutils literal notranslate"><span class="pre">PROJECT</span></code></dt><dd><p>Path of the project. Defaults to the current directory.</p>

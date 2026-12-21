@@ -56,8 +56,9 @@ What a task relies on
   ``runtraj submit`` gives its tasks such a file for this reason.
 - **Every task sees the same files**: the project folder, the met files
   and the output directory, on a filesystem every machine mounts (or the
-  output on an object store), and the same ``hycs_std``, whose checksum is
-  part of each run's settings folder.
+  output on an object store), and the same transport model program (HYSPLIT's
+  ``hycs_std``, FLEXPART's executable), whose checksum is part of each run's
+  settings folder.
 
 A met that downloads its files gets them in each task, so tasks whose
 releases share a day download the same file at once. Run ``runtraj fetch
@@ -152,7 +153,8 @@ write yourself looks like this. An indexed Job gives each pod its index in
            - name: scratch
              emptyDir: {}
 
-Every pod needs runtraj and the same ``hycs_std`` in its image
+Every pod needs runtraj and the same transport model program (HYSPLIT's
+``hycs_std``, FLEXPART's executable) in its image
 (:doc:`../getting_started/installation`); the project folder, the met and
 the output directory on volumes all the pods mount, or the output on an
 object store (``runtraj run --output s3://bucket/...``, with the pods given
