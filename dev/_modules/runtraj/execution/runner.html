@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=23a895d1"></script>
+    <script src="../../../_static/documentation_options.js?v=334e4096"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a11.dev2+g1fa32824b" />
+  <meta name="docsearch:version" content="0.1.0a11.dev7+g8257a5871" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -474,14 +474,8 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.check</span><span class="w"> </span><span class="kn">import</span> <span class="n">look_alike_mets</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.backends</span><span class="w"> </span><span class="kn">import</span> <span class="n">Backend</span><span class="p">,</span> <span class="n">get_backend</span><span class="p">,</span> <span class="n">not_waited</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExecutionConfig</span><span class="p">,</span> <span class="n">LocalConfig</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.inputs</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">FETCH_DONE</span><span class="p">,</span>
-    <span class="n">hash_inputs</span><span class="p">,</span>
-    <span class="n">lock</span><span class="p">,</span>
-    <span class="n">read_text</span><span class="p">,</span>
-    <span class="n">write_text</span><span class="p">,</span>
-<span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.fetch</span><span class="w"> </span><span class="kn">import</span> <span class="n">downloads</span><span class="p">,</span> <span class="n">fetch_project</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.releases.table</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_known_ids</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
@@ -528,8 +522,6 @@
 <span class="c1"># ---------------------------------------------------------------------------</span>
 
 
-<div class="viewcode-block" id="resolve_compute_root">
-<a class="viewcode-back" href="../../../reference/api/runtraj.execution.runner.resolve_compute_root.html#runtraj.execution.resolve_compute_root">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">resolve_compute_root</span><span class="p">(</span>
     <span class="n">project</span><span class="p">:</span> <span class="n">Project</span><span class="p">,</span> <span class="n">compute_root</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
@@ -547,8 +539,7 @@
     <span class="k">if</span> <span class="n">compute_root</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">absolute</span><span class="p">(</span><span class="n">compute_root</span><span class="p">)</span>
     <span class="n">tmp_root</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"TMPDIR"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">gettempdir</span><span class="p">()</span>
-    <span class="k">return</span> <span class="n">absolute</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">tmp_root</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"runtraj"</span> <span class="o">/</span> <span class="n">project</span><span class="o">.</span><span class="n">name</span><span class="p">)</span></div>
-
+    <span class="k">return</span> <span class="n">absolute</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">tmp_root</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"runtraj"</span> <span class="o">/</span> <span class="n">project</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="pending">
@@ -596,13 +587,7 @@
         <span class="n">chosen</span> <span class="o">=</span> <span class="n">every</span> <span class="k">if</span> <span class="n">task</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">every</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">_scattered</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">chosen</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">releases</span><span class="p">))</span>
-        <span class="n">known</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">every</span><span class="p">)</span>
-        <span class="n">unknown</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">chosen</span> <span class="k">if</span> <span class="n">r</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">known</span><span class="p">]</span>
-        <span class="k">if</span> <span class="n">unknown</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">unknown</span><span class="p">)</span><span class="si">}</span><span class="s2"> release ids are not in this project, such as "</span>
-                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">unknown</span><span class="p">[:</span><span class="mi">3</span><span class="p">]</span><span class="si">}</span><span class="s2">."</span>
-            <span class="p">)</span>
+        <span class="n">check_known_ids</span><span class="p">(</span><span class="n">chosen</span><span class="p">,</span> <span class="nb">set</span><span class="p">(</span><span class="n">every</span><span class="p">))</span>
     <span class="k">if</span> <span class="n">task</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">chosen</span> <span class="o">=</span> <span class="n">task_share</span><span class="p">(</span><span class="n">chosen</span><span class="p">,</span> <span class="o">*</span><span class="n">task</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">skip_existing</span> <span class="ow">and</span> <span class="n">chosen</span><span class="p">:</span>
@@ -617,7 +602,7 @@
     <span class="k">return</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">release_id</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">))</span><span class="o">.</span><span class="n">digest</span><span class="p">()</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_to_fetch</span><span class="p">(</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">to_fetch</span><span class="p">(</span>
     <span class="n">project</span><span class="p">:</span> <span class="n">Project</span><span class="p">,</span>
     <span class="n">release_ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
     <span class="n">execution</span><span class="p">:</span> <span class="n">ExecutionConfig</span><span class="p">,</span>
@@ -642,7 +627,7 @@
     <span class="k">return</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">unrun</span><span class="o">.</span><span class="n">empty</span> <span class="k">else</span> <span class="n">unrun</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_fetch_here</span><span class="p">(</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">fetch_here</span><span class="p">(</span>
     <span class="n">project</span><span class="p">:</span> <span class="n">Project</span><span class="p">,</span> <span class="n">unrun</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">setting</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"execution.local.fetch"</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
@@ -671,63 +656,6 @@
             <span class="n">problems</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
         <span class="p">)</span>
     <span class="k">return</span> <span class="kc">True</span>
-
-
-<span class="c1">#: The lock a task holds where the inputs are while it gets the met files (:func:`~runtraj.execution.runner.fetch_shared`).</span>
-<span class="n">FETCH_LOCK</span> <span class="o">=</span> <span class="s2">"fetch"</span>
-
-
-<div class="viewcode-block" id="fetch_shared">
-<a class="viewcode-back" href="../../../reference/api/runtraj.execution.runner.fetch_shared.html#runtraj.execution.fetch_shared">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">fetch_shared</span><span class="p">(</span><span class="n">project</span><span class="p">:</span> <span class="n">Project</span><span class="p">,</span> <span class="n">location</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Get the met files of every unfinished simulation, one task at a time, before this task's share runs.</span>
-
-<span class="sd">    For the tasks of one Job, such as pods that share a met directory on a</span>
-<span class="sd">    volume (``runtraj run --task I/N --fetch``, which ``runtraj submit``</span>
-<span class="sd">    gives each pod with ``execution.kubernetes.fetch``). Each holds the</span>
-<span class="sd">    lock ``FETCH_LOCK`` at *location* while it fetches</span>
-<span class="sd">    (:func:`runtraj.execution.inputs.lock`), so the first downloads the</span>
-<span class="sd">    files and the others, waiting their turn, find them and download</span>
-<span class="sd">    nothing. A task that got every file writes</span>
-<span class="sd">    ``FETCH_DONE`` there, holding the hash of</span>
-<span class="sd">    the inputs (:func:`runtraj.execution.inputs.hash_inputs`), and a task</span>
-<span class="sd">    that finds it, before the lock or once it holds it, does not list the</span>
-<span class="sd">    project again. New inputs, such as more releases, hash to another value</span>
-<span class="sd">    and are fetched again, and ``runtraj submit`` removes the note when it</span>
-<span class="sd">    makes a Job, so it holds for one Job. Nothing is locked when no met</span>
-<span class="sd">    downloads. As for a local run's fetch, a window the archive lacks is only</span>
-<span class="sd">    logged and counts as done: asking again gets the same answer, and each</span>
-<span class="sd">    run fails on its own met check. A download a retry may get past is only</span>
-<span class="sd">    logged too, but the task then writes no note, so the next task tries</span>
-<span class="sd">    again under the lock, and each run tries again too.</span>
-
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    project : Project</span>
-<span class="sd">        The project, opened here.</span>
-<span class="sd">    location : str</span>
-<span class="sd">        Where every task reads the project's inputs: the URL they were</span>
-<span class="sd">        copied to, or the project folder on a shared volume.</span>
-
-<span class="sd">    Raises</span>
-<span class="sd">    ------</span>
-<span class="sd">    OSError</span>
-<span class="sd">        If the lock cannot be made, such as a bucket that cannot be reached.</span>
-<span class="sd">    """</span>
-    <span class="n">sims</span> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">simulations</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">downloads</span><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="n">sims</span><span class="p">[</span><span class="s2">"variant"</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()):</span>
-        <span class="k">return</span>
-    <span class="n">inputs</span> <span class="o">=</span> <span class="n">hash_inputs</span><span class="p">(</span><span class="n">project</span><span class="o">.</span><span class="n">directory</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">read_text</span><span class="p">(</span><span class="n">location</span><span class="p">,</span> <span class="n">FETCH_DONE</span><span class="p">)</span> <span class="o">==</span> <span class="n">inputs</span><span class="p">:</span>
-        <span class="k">return</span>
-    <span class="k">with</span> <span class="n">lock</span><span class="p">(</span><span class="n">location</span><span class="p">,</span> <span class="n">FETCH_LOCK</span><span class="p">):</span>
-        <span class="k">if</span> <span class="n">read_text</span><span class="p">(</span><span class="n">location</span><span class="p">,</span> <span class="n">FETCH_DONE</span><span class="p">)</span> <span class="o">==</span> <span class="n">inputs</span><span class="p">:</span>
-            <span class="k">return</span>  <span class="c1"># the task before fetched them while this one waited</span>
-        <span class="n">unrun</span> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">_unrun</span><span class="p">(</span><span class="n">sims</span><span class="p">,</span> <span class="n">skip_existing</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">unrun</span><span class="o">.</span><span class="n">empty</span> <span class="ow">or</span> <span class="n">_fetch_here</span><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="n">unrun</span><span class="p">,</span> <span class="s2">"execution.kubernetes.fetch"</span><span class="p">):</span>
-            <span class="n">write_text</span><span class="p">(</span><span class="n">location</span><span class="p">,</span> <span class="n">FETCH_DONE</span><span class="p">,</span> <span class="n">inputs</span><span class="p">)</span></div>
-
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_status</span><span class="p">(</span>
@@ -792,7 +720,7 @@
 <span class="sd">        simulation again.</span>
 <span class="sd">    compute_root : str or Path, optional</span>
 <span class="sd">        Directory the workdirs are made in, a new one for each run</span>
-<span class="sd">        (:func:`~runtraj.execution.runner.resolve_compute_root`). On Slurm it is resolved on the</span>
+<span class="sd">        (``resolve_compute_root``). On Slurm it is resolved on the</span>
 <span class="sd">        compute node unless given here.</span>
 
 <span class="sd">    Returns</span>
@@ -933,12 +861,12 @@
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Get the met files first when the workers would download them at once, run *releases* here, and return their status table."""</span>
         <span class="n">unrun</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="n">_to_fetch</span><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="n">releases</span><span class="p">,</span> <span class="n">execution</span><span class="p">,</span> <span class="n">skip_existing</span><span class="p">)</span>
+            <span class="n">to_fetch</span><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="n">releases</span><span class="p">,</span> <span class="n">execution</span><span class="p">,</span> <span class="n">skip_existing</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">execution</span><span class="o">.</span><span class="n">cpus</span> <span class="o">&gt;</span> <span class="mi">1</span>
             <span class="k">else</span> <span class="kc">None</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="n">unrun</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">_fetch_here</span><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="n">unrun</span><span class="p">)</span>
+            <span class="n">fetch_here</span><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="n">unrun</span><span class="p">)</span>
         <span class="n">stopped</span> <span class="o">=</span> <span class="n">run_here</span><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="n">releases</span><span class="p">,</span> <span class="n">execution</span><span class="p">,</span> <span class="n">skip_existing</span><span class="p">,</span> <span class="n">compute_root</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">_status</span><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="n">releases</span><span class="p">,</span> <span class="n">stopped</span><span class="p">)</span></div>
 
@@ -1050,8 +978,6 @@
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
     <span class="s2">"LocalBackend"</span><span class="p">,</span>
-    <span class="s2">"fetch_shared"</span><span class="p">,</span>
-    <span class="s2">"resolve_compute_root"</span><span class="p">,</span>
     <span class="s2">"run"</span><span class="p">,</span>
     <span class="s2">"submit"</span><span class="p">,</span>
     <span class="s2">"task_share"</span><span class="p">,</span>

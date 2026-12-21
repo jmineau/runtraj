@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=23a895d1"></script>
+    <script src="../../../../_static/documentation_options.js?v=334e4096"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a11.dev2+g1fa32824b" />
+  <meta name="docsearch:version" content="0.1.0a11.dev7+g8257a5871" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -578,6 +578,22 @@
 
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_grib_levels</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Return the levels of every message in *path*, by type of level, such as ``{"hybrid": [1, 2, 3]}``."""</span>
+    <span class="n">eccodes</span> <span class="o">=</span> <span class="n">_eccodes</span><span class="p">()</span>
+    <span class="n">levels</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">while</span> <span class="p">(</span><span class="n">handle</span> <span class="o">:=</span> <span class="n">eccodes</span><span class="o">.</span><span class="n">codes_grib_new_from_file</span><span class="p">(</span><span class="n">f</span><span class="p">))</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">kind</span> <span class="o">=</span> <span class="n">eccodes</span><span class="o">.</span><span class="n">codes_get_string</span><span class="p">(</span><span class="n">handle</span><span class="p">,</span> <span class="s2">"typeOfLevel"</span><span class="p">)</span>
+                <span class="n">levels</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+                    <span class="n">eccodes</span><span class="o">.</span><span class="n">codes_get_long</span><span class="p">(</span><span class="n">handle</span><span class="p">,</span> <span class="s2">"level"</span><span class="p">)</span>
+                <span class="p">)</span>
+            <span class="k">finally</span><span class="p">:</span>
+                <span class="n">eccodes</span><span class="o">.</span><span class="n">codes_release</span><span class="p">(</span><span class="n">handle</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">kind</span><span class="p">:</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">values</span><span class="p">)</span> <span class="k">for</span> <span class="n">kind</span><span class="p">,</span> <span class="n">values</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">levels</span><span class="o">.</span><span class="n">items</span><span class="p">())}</span>
+
+
 <div class="viewcode-block" id="grib_bounds">
 <a class="viewcode-back" href="../../../../reference/api/runtraj.models.flexpart.met.grib_bounds.html#runtraj.models.flexpart.grib_bounds">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">grib_bounds</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Bounds</span><span class="p">:</span>
@@ -876,13 +892,15 @@
 <a class="viewcode-back" href="../../../../reference/api/runtraj.models.flexpart.FlexpartMetConfig.settings.html#runtraj.models.flexpart.FlexpartMetConfig.settings">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">settings</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Return what a run records of this met: its source and its grid.</span>
+<span class="sd">        Return what a run records of this met: its source, its grid and its levels.</span>
 
-<span class="sd">        Both are read from the first GRIB file: the source by :meth:`source`,</span>
-<span class="sd">        and the grid, such as ``0.5x0.5 deg, 720x361, from lat 90 lon 0``</span>
-<span class="sd">        (spacing, size and first grid point), so ERA5 on two grids, or two</span>
-<span class="sd">        crops of one grid, runs in different settings folders. Where the files are kept is not</span>
-<span class="sd">        recorded.</span>
+<span class="sd">        All three are read from the first GRIB file: the source by</span>
+<span class="sd">        :meth:`source`, the grid, such as ``0.5x0.5 deg, 720x361, from lat 90</span>
+<span class="sd">        lon 0`` (spacing, size and first grid point), and the levels of its</span>
+<span class="sd">        messages by type of level, such as ``{"hybrid": [1, 2, 3]}``. So ERA5</span>
+<span class="sd">        on two grids, on two crops of one grid, or extracted with different</span>
+<span class="sd">        levels, runs in different settings folders. Where the files are kept</span>
+<span class="sd">        is not recorded.</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
@@ -891,7 +909,12 @@
 <span class="sd">        ValueError</span>
 <span class="sd">            If the files are not ERA5 (:meth:`source`).</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="p">{</span><span class="s2">"source"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">source</span><span class="p">(),</span> <span class="s2">"grid"</span><span class="p">:</span> <span class="n">grib_grid</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_first_file</span><span class="p">())}</span></div>
+        <span class="n">first</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_first_file</span><span class="p">()</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">"source"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">source</span><span class="p">(),</span>
+            <span class="s2">"grid"</span><span class="p">:</span> <span class="n">grib_grid</span><span class="p">(</span><span class="n">first</span><span class="p">),</span>
+            <span class="s2">"levels"</span><span class="p">:</span> <span class="n">_grib_levels</span><span class="p">(</span><span class="n">first</span><span class="p">),</span>
+        <span class="p">}</span></div>
 
 
 <div class="viewcode-block" id="FlexpartMetConfig.check">

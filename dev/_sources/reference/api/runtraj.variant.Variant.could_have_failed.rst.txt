@@ -1,0 +1,5 @@
+runtraj.variant.Variant.could\_have\_failed
+===========================================
+
+.. currentmodule:: runtraj.variant
+.. automethod:: Variant.could_have_failed

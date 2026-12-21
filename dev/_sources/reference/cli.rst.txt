@@ -36,7 +36,9 @@ Exit codes
        row of ``releases.csv`` is bad. Or a met directory does not exist
        or holds no met file (``runtraj check`` lists it; ``runtraj status`` exits
        with 2 for it only when the output may hold results). Nothing ran. Do
-       not retry.
+       not retry. Also: Ctrl-C while ``runtraj run`` waits for a Slurm or PBS
+       job array. The job runs on, and the message names the command that
+       stops it; run again only once it has ended.
    * - 3
      - Retry it. Some simulations did not finish, because the run was
        stopped (Ctrl-C, or a stop signal from the scheduler), a worker

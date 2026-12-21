@@ -1,6 +1,0 @@
-﻿runtraj.execution.inputs.INPUT\_FILES
-=====================================
-
-.. currentmodule:: runtraj.execution.inputs
-
-.. autodata:: INPUT_FILES

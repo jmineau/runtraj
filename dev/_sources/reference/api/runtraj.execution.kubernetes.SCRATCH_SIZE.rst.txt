@@ -1,6 +1,0 @@
-﻿runtraj.execution.kubernetes.SCRATCH\_SIZE
-==========================================
-
-.. currentmodule:: runtraj.execution.kubernetes
-
-.. autodata:: SCRATCH_SIZE

@@ -40,6 +40,7 @@ Methods
    :toctree:
 
    ~Variant.check_realization
+   ~Variant.could_have_failed
    ~Variant.stage
    ~Variant.stage_hashes_on
    ~Variant.transport_for

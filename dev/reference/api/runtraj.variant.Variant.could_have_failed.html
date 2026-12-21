@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>runtraj.execution.inputs.get &#8212; runtraj dev</title>
+    <title>runtraj.variant.Variant.could_have_failed &#8212; runtraj dev</title>
   
   
   
@@ -42,13 +42,13 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=23a895d1"></script>
+    <script src="../../_static/documentation_options.js?v=334e4096"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/api/runtraj.execution.inputs.get';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/api/runtraj.variant.Variant.could_have_failed';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/runtraj/switcher.json';
@@ -60,13 +60,13 @@
     <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="runtraj.execution.inputs.put" href="runtraj.execution.inputs.put.html" />
-    <link rel="prev" title="runtraj.execution.inputs.lock" href="runtraj.execution.inputs.lock.html" />
+    <link rel="next" title="runtraj.variant.Variant.stage" href="runtraj.variant.Variant.stage.html" />
+    <link rel="prev" title="runtraj.variant.Variant.check_realization" href="runtraj.variant.Variant.check_realization.html" />
   
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a11.dev2+g1fa32824b" />
+  <meta name="docsearch:version" content="0.1.0a11.dev7+g8257a5871" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -75,7 +75,7 @@
   
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="runtraj">
-  <meta property="og:title" content="runtraj.execution.inputs.get">
+  <meta property="og:title" content="runtraj.variant.Variant.could_have_failed">
   <meta property="og:description" content="Run particle dispersion models at scale.">
   <meta property="og:image" content="https://raw.githubusercontent.com/jmineau/runtraj/main/docs/_static/social-preview.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -411,7 +411,7 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../core.html">Core Objects</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../core.html">Core Objects</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="runtraj.run_trajectories.html">runtraj.run_trajectories</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="runtraj.Project.html">runtraj.Project</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.Project.config.html">runtraj.Project.config</a></li>
@@ -517,7 +517,7 @@
 <li class="toctree-l3"><a class="reference internal" href="runtraj.Simulation.path.html">runtraj.Simulation.path</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="runtraj.variant.Variant.html">runtraj.variant.Variant</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="runtraj.variant.Variant.html">runtraj.variant.Variant</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="runtraj.variant.Variant.build.html">runtraj.variant.Variant.build</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.variant.Variant.met_settings.html">runtraj.variant.Variant.met_settings</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.variant.Variant.readable_run_settings.html">runtraj.variant.Variant.readable_run_settings</a></li>
@@ -529,12 +529,12 @@
 <li class="toctree-l3"><a class="reference internal" href="runtraj.variant.Variant.stage_order.html">runtraj.variant.Variant.stage_order</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.variant.Variant.stage_settings.html">runtraj.variant.Variant.stage_settings</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.variant.Variant.check_realization.html">runtraj.variant.Variant.check_realization</a></li>
+<li class="toctree-l3 current active"><a aria-current="page" class="current reference internal" href="#">runtraj.variant.Variant.could_have_failed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.variant.Variant.stage.html">runtraj.variant.Variant.stage</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.variant.Variant.stage_hashes_on.html">runtraj.variant.Variant.stage_hashes_on</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.variant.Variant.transport_for.html">runtraj.variant.Variant.transport_for</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.identity.run_settings.html">runtraj.identity.run_settings</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.identity.read_run_settings.html">runtraj.identity.read_run_settings</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.identity.transport_from_settings.html">runtraj.identity.transport_from_settings</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.identity.stage_hash.html">runtraj.identity.stage_hash</a></li>
@@ -722,18 +722,16 @@
 </details></li>
 </ul>
 </details></li>
-<li class="toctree-l1 current active has-children"><a class="reference internal" href="../execution.html">Execution</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../execution.html">Execution</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.run.html">runtraj.execution.run</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.submit.html">runtraj.execution.submit</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.pending.html">runtraj.execution.pending</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.task_share.html">runtraj.execution.task_share</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.runner.resolve_compute_root.html">runtraj.execution.runner.resolve_compute_root</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.worker.run_result.html">runtraj.execution.worker.run_result</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.worker.run_stage.html">runtraj.execution.worker.run_stage</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.worker.run_stages.html">runtraj.execution.worker.run_stages</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.worker.run_release.html">runtraj.execution.worker.run_release</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.pool.run_releases.html">runtraj.execution.pool.run_releases</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.backends.apply_options.html">runtraj.execution.backends.apply_options</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="runtraj.execution.runner.LocalBackend.html">runtraj.execution.runner.LocalBackend</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.execution.runner.LocalBackend.here.html">runtraj.execution.runner.LocalBackend.here</a></li>
 <li class="toctree-l3"><a class="reference internal" href="runtraj.execution.runner.LocalBackend.name.html">runtraj.execution.runner.LocalBackend.name</a></li>
@@ -777,7 +775,6 @@
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.slurm.SLURM_MAX_ARRAY_SIZE.html">runtraj.execution.slurm.SLURM_MAX_ARRAY_SIZE</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.slurm.MAX_REQUEUES.html">runtraj.execution.slurm.MAX_REQUEUES</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.slurm.NOTICE_SECONDS.html">runtraj.execution.slurm.NOTICE_SECONDS</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.config.slurm_minutes.html">runtraj.execution.config.slurm_minutes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.pbs.job_script.html">runtraj.execution.pbs.job_script</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.pbs.submit_array.html">runtraj.execution.pbs.submit_array</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.pbs.wait.html">runtraj.execution.pbs.wait</a></li>
@@ -787,24 +784,8 @@
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.kubernetes.submit_job.html">runtraj.execution.kubernetes.submit_job</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.kubernetes.project_jobs.html">runtraj.execution.kubernetes.project_jobs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.kubernetes.job_summary.html">runtraj.execution.kubernetes.job_summary</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.runner.fetch_shared.html">runtraj.execution.runner.fetch_shared</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.inputs.push.html">runtraj.execution.inputs.push</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.inputs.pull.html">runtraj.execution.inputs.pull</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.inputs.copy_inputs.html">runtraj.execution.inputs.copy_inputs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.inputs.check_output_outside_copy.html">runtraj.execution.inputs.check_output_outside_copy</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.inputs.hash_inputs.html">runtraj.execution.inputs.hash_inputs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.kubernetes.count_indexes.html">runtraj.execution.kubernetes.count_indexes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.kubernetes.PROJECT_LABEL.html">runtraj.execution.kubernetes.PROJECT_LABEL</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.kubernetes.PROJECT_ANNOTATION.html">runtraj.execution.kubernetes.PROJECT_ANNOTATION</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.kubernetes.RETRIES.html">runtraj.execution.kubernetes.RETRIES</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.kubernetes.FS_GROUP.html">runtraj.execution.kubernetes.FS_GROUP</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.config.SCRATCH.html">runtraj.execution.config.SCRATCH</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.kubernetes.SCRATCH_SIZE.html">runtraj.execution.kubernetes.SCRATCH_SIZE</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.config.check_url.html">runtraj.execution.config.check_url</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.inputs.INPUT_FILES.html">runtraj.execution.inputs.INPUT_FILES</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.inputs.RELEASES.html">runtraj.execution.inputs.RELEASES</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.inputs.SITES.html">runtraj.execution.inputs.SITES</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.inputs.TABLES.html">runtraj.execution.inputs.TABLES</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.kubernetes.schedule_job.html">runtraj.execution.kubernetes.schedule_job</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.kubernetes.cron_job_manifest.html">runtraj.execution.kubernetes.cron_job_manifest</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.kubernetes.cron_job_name.html">runtraj.execution.kubernetes.cron_job_name</a></li>
@@ -813,16 +794,10 @@
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.schedule.add_due_releases.html">runtraj.execution.schedule.add_due_releases</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.schedule.due_hours.html">runtraj.execution.schedule.due_hours</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.schedule.read_sites.html">runtraj.execution.schedule.read_sites</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.schedule.hourly_releases.html">runtraj.execution.schedule.hourly_releases</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.schedule.check_now.html">runtraj.execution.schedule.check_now</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.schedule.SITE_COLUMNS.html">runtraj.execution.schedule.SITE_COLUMNS</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.schedule.WINDOW_HOURS.html">runtraj.execution.schedule.WINDOW_HOURS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.schedule.DELAY_HOURS.html">runtraj.execution.schedule.DELAY_HOURS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.schedule.MAX_DELAY_HOURS.html">runtraj.execution.schedule.MAX_DELAY_HOURS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.schedule.MAX_BACKFILL_HOURS.html">runtraj.execution.schedule.MAX_BACKFILL_HOURS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="runtraj.execution.inputs.lock.html">runtraj.execution.inputs.lock</a></li>
-<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">runtraj.execution.inputs.get</a></li>
-<li class="toctree-l2"><a class="reference internal" href="runtraj.execution.inputs.put.html">runtraj.execution.inputs.put</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../plugins.html">Plug-in Protocol</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -1085,9 +1060,12 @@
     <li class="breadcrumb-item"><a href="../index.html" class="nav-link">API Reference</a></li>
     
     
-    <li class="breadcrumb-item"><a href="../execution.html" class="nav-link">Execution</a></li>
+    <li class="breadcrumb-item"><a href="../core.html" class="nav-link">Core Objects</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">runtraj.execution.inputs.get</span></li>
+    
+    <li class="breadcrumb-item"><a href="runtraj.variant.Variant.html" class="nav-link">runtraj.variant.Variant</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">runtraj.variant.Variant.could_have_failed</span></li>
   </ul>
 </nav>
 </div>
@@ -1104,27 +1082,21 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="runtraj-execution-inputs-get">
-<h1>runtraj.execution.inputs.get<a class="headerlink" href="#runtraj-execution-inputs-get" title="Link to this heading">#</a></h1>
-<dl class="py function">
-<dt class="sig sig-object py" id="runtraj.execution.inputs.get">
-<span class="sig-prename descclassname"><span class="pre">runtraj.execution.inputs.</span></span><span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">url</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">directory</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/runtraj/execution/inputs.html#get"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#runtraj.execution.inputs.get" title="Link to this definition">#</a></dt>
-<dd><p>Copy one file from <em>url</em> into a project folder, the reverse of <a class="reference internal" href="runtraj.execution.inputs.put.html#runtraj.execution.inputs.put" title="runtraj.execution.inputs.put"><code class="xref py py-func docutils literal notranslate"><span class="pre">put()</span></code></a>.</p>
-<p>Returns whether <em>url</em> has the file. When it has none, the folder’s own
-copy is removed, so an old copy cannot stand in for it.</p>
+  <section id="runtraj-variant-variant-could-have-failed">
+<h1>runtraj.variant.Variant.could_have_failed<a class="headerlink" href="#runtraj-variant-variant-could-have-failed" title="Link to this heading">#</a></h1>
+<dl class="py method">
+<dt class="sig sig-object py" id="runtraj.variant.Variant.could_have_failed">
+<span class="sig-prename descclassname"><span class="pre">Variant.</span></span><span class="sig-name descname"><span class="pre">could_have_failed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">present</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/runtraj/variant.html#Variant.could_have_failed"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#runtraj.variant.Variant.could_have_failed" title="Link to this definition">#</a></dt>
+<dd><p>Return the kinds of result that may have a failure record, given the kinds <em>present</em> for a release.</p>
+<p>Those missing where what they need exists: the model’s result, or a
+stage whose result and the stages it reads are there. In the order
+they run.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#OSError" title="(in Python v3.15)"><strong>OSError</strong></a> – If <em>url</em> cannot be read.</p>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>present</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Collection" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Collection</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]</span>)</p>
 </dd>
-<dt class="field-even">Parameters<span class="colon">:</span></dt>
-<dd class="field-even"><ul class="simple">
-<li><p><strong>url</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>)</p></li>
-<li><p><strong>directory</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></a></span>)</p></li>
-<li><p><strong>name</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>)</p></li>
-</ul>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></span></p>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]</span></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1142,20 +1114,20 @@ copy is removed, so an old copy cannot stand in for it.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="runtraj.execution.inputs.lock.html"
+       href="runtraj.variant.Variant.check_realization.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">runtraj.execution.inputs.lock</p>
+        <p class="prev-next-title">runtraj.variant.Variant.check_realization</p>
       </div>
     </a>
     <a class="right-next"
-       href="runtraj.execution.inputs.put.html"
+       href="runtraj.variant.Variant.stage.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">runtraj.execution.inputs.put</p>
+        <p class="prev-next-title">runtraj.variant.Variant.stage</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1178,14 +1150,14 @@ copy is removed, so an old copy cannot stand in for it.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#runtraj.execution.inputs.get"><code class="docutils literal notranslate"><span class="pre">get()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#runtraj.variant.Variant.could_have_failed"><code class="docutils literal notranslate"><span class="pre">Variant.could_have_failed()</span></code></a></li>
 </ul>
   </nav></div>
 
   <div class="sidebar-secondary-item">
 
   <div class="tocsection sourcelink">
-    <a href="../../_sources/reference/api/runtraj.execution.inputs.get.rst.txt">
+    <a href="../../_sources/reference/api/runtraj.variant.Variant.could_have_failed.rst.txt">
       <i class="fa-solid fa-file-lines"></i> Show Source
     </a>
   </div>

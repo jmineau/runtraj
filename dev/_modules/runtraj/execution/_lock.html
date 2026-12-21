@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=23a895d1"></script>
+    <script src="../../../_static/documentation_options.js?v=334e4096"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a11.dev2+g1fa32824b" />
+  <meta name="docsearch:version" content="0.1.0a11.dev7+g8257a5871" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -498,8 +498,8 @@
 <span class="sd">    second program doing the same waits for the first instead of writing</span>
 <span class="sd">    over its change. Each hour's pod of a schedule holds it on</span>
 <span class="sd">    ``releases.csv`` while it copies the file</span>
-<span class="sd">    (:func:`~runtraj.execution.inputs.get`), adds its hours, and copies it</span>
-<span class="sd">    back (:func:`~runtraj.execution.inputs.put`).</span>
+<span class="sd">    (``get``), adds its hours, and copies it</span>
+<span class="sd">    back (``put``).</span>
 
 <span class="sd">    The lock is a small file ``.&lt;name&gt;.lock`` next to *name*, made only if</span>
 <span class="sd">    it is not there (``open(..., "x")``: ``If-None-Match`` on S3,</span>

@@ -1,6 +1,0 @@
-﻿runtraj.execution.inputs.SITES
-==============================
-
-.. currentmodule:: runtraj.execution.inputs
-
-.. autodata:: SITES

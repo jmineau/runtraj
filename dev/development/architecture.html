@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=23a895d1"></script>
+    <script src="../_static/documentation_options.js?v=334e4096"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a11.dev2+g1fa32824b" />
+  <meta name="docsearch:version" content="0.1.0a11.dev7+g8257a5871" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -544,7 +544,7 @@ compute root, and a simulation that runs twice at once keeps its own files
 in each. The compute root is <code class="docutils literal notranslate"><span class="pre">--compute-root</span></code>, else the
 <code class="docutils literal notranslate"><span class="pre">RUNTRAJ_COMPUTE_ROOT</span></code> environment variable, else
 <code class="docutils literal notranslate"><span class="pre">$TMPDIR/runtraj/&lt;project&gt;</span></code>
-(<a class="reference internal" href="../reference/api/runtraj.execution.runner.resolve_compute_root.html#runtraj.execution.runner.resolve_compute_root" title="runtraj.execution.runner.resolve_compute_root"><code class="xref py py-func docutils literal notranslate"><span class="pre">resolve_compute_root()</span></code></a>; a project does not
+(<code class="docutils literal notranslate"><span class="pre">resolve_compute_root</span></code>; a project does not
 read it). It changes where a model runs and never what it makes, so it is
 not in <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>. After a run the workdir is removed; a failed run’s,
 or every one with <code class="docutils literal notranslate"><span class="pre">keep_workdir:</span> <span class="pre">true</span></code>, is first copied to the output’s

@@ -1,6 +1,0 @@
-﻿runtraj.execution.kubernetes.PROJECT\_ANNOTATION
-================================================
-
-.. currentmodule:: runtraj.execution.kubernetes
-
-.. autodata:: PROJECT_ANNOTATION

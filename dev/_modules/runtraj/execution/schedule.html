@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=23a895d1"></script>
+    <script src="../../../_static/documentation_options.js?v=334e4096"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a11.dev2+g1fa32824b" />
+  <meta name="docsearch:version" content="0.1.0a11.dev7+g8257a5871" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -513,8 +513,6 @@
 <span class="n">SITE_COLUMNS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"longitude"</span><span class="p">,</span> <span class="s2">"latitude"</span><span class="p">,</span> <span class="s2">"height"</span><span class="p">)</span>
 
 
-<div class="viewcode-block" id="check_now">
-<a class="viewcode-back" href="../../../reference/api/runtraj.execution.schedule.check_now.html#runtraj.execution.schedule.check_now">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">check_now</span><span class="p">(</span><span class="n">now</span><span class="p">:</span> <span class="n">datetime</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">datetime</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return *now* in UTC without a time zone, or the clock's time when it is ``None``.</span>
@@ -536,8 +534,7 @@
             <span class="sa">f</span><span class="s2">"--now </span><span class="si">{</span><span class="n">now</span><span class="si">:</span><span class="s2">%Y-%m-%dT%H:%M</span><span class="si">}</span><span class="s2"> is later than the clock "</span>
             <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">clock</span><span class="si">:</span><span class="s2">%Y-%m-%dT%H:%M</span><span class="si">}</span><span class="s2"> UTC): a tick can only add hours that are past."</span>
         <span class="p">)</span>
-    <span class="k">return</span> <span class="n">now</span></div>
-
+    <span class="k">return</span> <span class="n">now</span>
 
 
 <div class="viewcode-block" id="due_hours">
@@ -549,7 +546,7 @@
 <span class="sd">    Return the hours a tick at *now* covers, oldest first, in UTC.</span>
 
 <span class="sd">    The newest is *now* less *delay* hours, down to the hour; the oldest is</span>
-<span class="sd">    normally :data:`WINDOW_HOURS` - 1 hours before it.</span>
+<span class="sd">    normally ``WINDOW_HOURS`` - 1 hours before it.</span>
 
 <span class="sd">    *since*, when given, is the newest release time the project already has</span>
 <span class="sd">    (in ``releases.csv``), rounded down to the hour. If the normal window would</span>
@@ -666,8 +663,6 @@
 
 
 
-<div class="viewcode-block" id="hourly_releases">
-<a class="viewcode-back" href="../../../reference/api/runtraj.execution.schedule.hourly_releases.html#runtraj.execution.schedule.hourly_releases">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">hourly_releases</span><span class="p">(</span>
     <span class="n">sites</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]],</span> <span class="n">hours</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">datetime</span><span class="p">]</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">PointRelease</span><span class="p">]:</span>
@@ -681,8 +676,7 @@
 <span class="sd">    ['202610291000_-111.85_40.77_5']</span>
 <span class="sd">    """</span>
     <span class="n">sites</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">sites</span><span class="p">)</span>
-    <span class="k">return</span> <span class="p">[</span><span class="n">PointRelease</span><span class="p">(</span><span class="n">time</span><span class="o">=</span><span class="n">hour</span><span class="p">,</span> <span class="o">**</span><span class="n">site</span><span class="p">)</span> <span class="k">for</span> <span class="n">hour</span> <span class="ow">in</span> <span class="n">hours</span> <span class="k">for</span> <span class="n">site</span> <span class="ow">in</span> <span class="n">sites</span><span class="p">]</span></div>
-
+    <span class="k">return</span> <span class="p">[</span><span class="n">PointRelease</span><span class="p">(</span><span class="n">time</span><span class="o">=</span><span class="n">hour</span><span class="p">,</span> <span class="o">**</span><span class="n">site</span><span class="p">)</span> <span class="k">for</span> <span class="n">hour</span> <span class="ow">in</span> <span class="n">hours</span> <span class="k">for</span> <span class="n">site</span> <span class="ow">in</span> <span class="n">sites</span><span class="p">]</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_last_added</span><span class="p">(</span><span class="n">project</span><span class="p">:</span> <span class="n">Project</span><span class="p">,</span> <span class="n">now</span><span class="p">:</span> <span class="n">datetime</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">datetime</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
@@ -726,7 +720,7 @@
 <span class="sd">        The project folder on this machine: *location* itself, or the copy</span>
 <span class="sd">        of its inputs.</span>
 <span class="sd">    now : datetime</span>
-<span class="sd">        The time to act as if it were, in UTC (:func:`check_now`).</span>
+<span class="sd">        The time to act as if it were, in UTC (``check_now``).</span>
 <span class="sd">    delay : int</span>
 <span class="sd">        Hours before an hour is added (:data:`DELAY_HOURS`).</span>
 
@@ -769,12 +763,8 @@
     <span class="s2">"DELAY_HOURS"</span><span class="p">,</span>
     <span class="s2">"MAX_BACKFILL_HOURS"</span><span class="p">,</span>
     <span class="s2">"MAX_DELAY_HOURS"</span><span class="p">,</span>
-    <span class="s2">"SITE_COLUMNS"</span><span class="p">,</span>
-    <span class="s2">"WINDOW_HOURS"</span><span class="p">,</span>
     <span class="s2">"add_due_releases"</span><span class="p">,</span>
-    <span class="s2">"check_now"</span><span class="p">,</span>
     <span class="s2">"due_hours"</span><span class="p">,</span>
-    <span class="s2">"hourly_releases"</span><span class="p">,</span>
     <span class="s2">"read_sites"</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>

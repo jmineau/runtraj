@@ -102,7 +102,6 @@ a default, still matches.
    :toctree: api
    :nosignatures:
 
-   identity.run_settings
    identity.read_run_settings
    identity.transport_from_settings
    identity.stage_hash

@@ -71,7 +71,6 @@ Workers
    :toctree: api
    :nosignatures:
 
-   runtraj.execution.runner.resolve_compute_root
    runtraj.execution.worker.run_result
    runtraj.execution.worker.run_stage
    runtraj.execution.worker.run_stages
@@ -91,7 +90,6 @@ A backend of your own subclasses :class:`~runtraj.execution.Backend`
    :toctree: api
    :nosignatures:
 
-   runtraj.execution.backends.apply_options
    runtraj.execution.runner.LocalBackend
    runtraj.execution.slurm.SlurmBackend
    runtraj.execution.pbs.PbsBackend
@@ -139,7 +137,6 @@ near its time limit or preempts; the worker only stops, and exits with 3.
    runtraj.execution.slurm.SLURM_MAX_ARRAY_SIZE
    runtraj.execution.slurm.MAX_REQUEUES
    runtraj.execution.slurm.NOTICE_SECONDS
-   runtraj.execution.config.slurm_minutes
 
 PBS job arrays
 --------------
@@ -176,24 +173,8 @@ Kubernetes indexed Jobs
    runtraj.execution.kubernetes.submit_job
    runtraj.execution.kubernetes.project_jobs
    runtraj.execution.kubernetes.job_summary
-   runtraj.execution.runner.fetch_shared
    runtraj.execution.inputs.push
    runtraj.execution.inputs.pull
-   runtraj.execution.inputs.copy_inputs
-   runtraj.execution.inputs.check_output_outside_copy
-   runtraj.execution.inputs.hash_inputs
-   runtraj.execution.kubernetes.count_indexes
-   runtraj.execution.kubernetes.PROJECT_LABEL
-   runtraj.execution.kubernetes.PROJECT_ANNOTATION
-   runtraj.execution.kubernetes.RETRIES
-   runtraj.execution.kubernetes.FS_GROUP
-   runtraj.execution.config.SCRATCH
-   runtraj.execution.kubernetes.SCRATCH_SIZE
-   runtraj.execution.config.check_url
-   runtraj.execution.inputs.INPUT_FILES
-   runtraj.execution.inputs.RELEASES
-   runtraj.execution.inputs.SITES
-   runtraj.execution.inputs.TABLES
 
 Running every hour
 ------------------
@@ -214,13 +195,7 @@ Running every hour
    runtraj.execution.schedule.add_due_releases
    runtraj.execution.schedule.due_hours
    runtraj.execution.schedule.read_sites
-   runtraj.execution.schedule.hourly_releases
-   runtraj.execution.schedule.check_now
-   runtraj.execution.schedule.SITE_COLUMNS
-   runtraj.execution.schedule.WINDOW_HOURS
    runtraj.execution.schedule.DELAY_HOURS
    runtraj.execution.schedule.MAX_DELAY_HOURS
    runtraj.execution.schedule.MAX_BACKFILL_HOURS
    runtraj.execution.inputs.lock
-   runtraj.execution.inputs.get
-   runtraj.execution.inputs.put

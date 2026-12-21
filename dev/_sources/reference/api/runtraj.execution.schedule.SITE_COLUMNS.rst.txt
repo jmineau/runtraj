@@ -1,6 +1,0 @@
-﻿runtraj.execution.schedule.SITE\_COLUMNS
-========================================
-
-.. currentmodule:: runtraj.execution.schedule
-
-.. autodata:: SITE_COLUMNS

@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=23a895d1"></script>
+    <script src="../../_static/documentation_options.js?v=334e4096"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a11.dev2+g1fa32824b" />
+  <meta name="docsearch:version" content="0.1.0a11.dev7+g8257a5871" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -613,9 +613,10 @@
 <span class="sd">    A scheduler refused a job, could not be reached, or stopped answering.</span>
 
 <span class="sd">    Raised when ``sbatch``, ``qsub`` or ``kubectl`` is missing or refuses the</span>
-<span class="sd">    job (an invalid account, a limit, a quota), and when ``sacct`` or</span>
-<span class="sd">    ``qstat`` stops answering while a run waits. The message is the</span>
-<span class="sd">    scheduler's own. ``runtraj submit`` and ``runtraj run`` end with exit</span>
+<span class="sd">    job (an invalid account, a limit, a quota), when ``sacct`` or</span>
+<span class="sd">    ``qstat`` stops answering while a run waits, and on Ctrl-C while a run</span>
+<span class="sd">    waits, since the job runs on. The message is the scheduler's own where</span>
+<span class="sd">    it gave one. ``runtraj submit`` and ``runtraj run`` end with exit</span>
 <span class="sd">    code 2 and that message alone, as they do for a setting they refuse.</span>
 <span class="sd">    """</span></div>
 

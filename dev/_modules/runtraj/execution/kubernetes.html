@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=23a895d1"></script>
+    <script src="../../../_static/documentation_options.js?v=334e4096"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a11.dev2+g1fa32824b" />
+  <meta name="docsearch:version" content="0.1.0a11.dev7+g8257a5871" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -461,7 +461,7 @@
 <span class="sd">- 1, some simulations failed, fails that task only: running it again</span>
 <span class="sd">  repeats the failure until the cause is fixed;</span>
 <span class="sd">- 4, an unexpected error, fails that task only: a retry meets the same error;</span>
-<span class="sd">- 3, stopped or a connection error, is retried, up to :data:`RETRIES` times</span>
+<span class="sd">- 3, stopped or a connection error, is retried, up to ``RETRIES`` times</span>
 <span class="sd">  per task;</span>
 <span class="sd">- a pod evicted or preempted (a spot node taken back) is retried without</span>
 <span class="sd">  counting against that.</span>
@@ -497,9 +497,13 @@
     <span class="n">RELEASES</span><span class="p">,</span>
     <span class="n">has_file</span><span class="p">,</span>
     <span class="n">hash_inputs</span><span class="p">,</span>
+    <span class="n">lock</span><span class="p">,</span>
     <span class="n">push</span><span class="p">,</span>
+    <span class="n">read_text</span><span class="p">,</span>
     <span class="n">remove_file</span><span class="p">,</span>
+    <span class="n">write_text</span><span class="p">,</span>
 <span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.runner</span><span class="w"> </span><span class="kn">import</span> <span class="n">fetch_here</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.execution.schedule</span><span class="w"> </span><span class="kn">import</span> <span class="n">DELAY_HOURS</span><span class="p">,</span> <span class="n">read_sites</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">runtraj.fetch</span><span class="w"> </span><span class="kn">import</span> <span class="n">downloads</span>
 
@@ -584,7 +588,7 @@
 <span class="sd">    Kubernetes puts each pod's index in ``JOB_COMPLETION_INDEX`` and</span>
 <span class="sd">    replaces ``$(JOB_COMPLETION_INDEX)`` in the arguments with it. With</span>
 <span class="sd">    *fetch*, each pod first gets the met files, one pod at a time</span>
-<span class="sd">    (``--fetch``, :func:`runtraj.execution.runner.fetch_shared`).</span>
+<span class="sd">    (``--fetch``, ``fetch_shared``).</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -639,8 +643,8 @@
 <span class="sd">    Return the ``spec`` of an indexed Job whose pods run *args*.</span>
 
 <span class="sd">    Each pod gets the resources, volumes, secrets and service account of</span>
-<span class="sd">    *execution*'s ``kubernetes`` block, an ``emptyDir`` at :data:`~runtraj.execution.config.SCRATCH`</span>
-<span class="sd">    of at most :data:`SCRATCH_SIZE` as its ``TMPDIR`` and one thread per</span>
+<span class="sd">    *execution*'s ``kubernetes`` block, an ``emptyDir`` at ``SCRATCH``</span>
+<span class="sd">    of at most ``SCRATCH_SIZE`` as its ``TMPDIR`` and one thread per</span>
 <span class="sd">    worker (``OMP_NUM_THREADS=1``), and the settings the "restricted" Pod</span>
 <span class="sd">    Security Standard asks for. The exit code rules are in this module's</span>
 <span class="sd">    docstring.</span>
@@ -751,7 +755,7 @@
 <span class="sd">    Its name is ``runtraj-&lt;name&gt;-`` and a suffix Kubernetes picks, so a</span>
 <span class="sd">    project can be submitted again. Each pod runs ``pod_args``, with</span>
 <span class="sd">    the resources, volumes, secrets and service account of *execution*'s</span>
-<span class="sd">    ``kubernetes`` block, an ``emptyDir`` at :data:`~runtraj.execution.config.SCRATCH` as its</span>
+<span class="sd">    ``kubernetes`` block, an ``emptyDir`` at ``SCRATCH`` as its</span>
 <span class="sd">    ``TMPDIR`` and one thread per worker (``OMP_NUM_THREADS=1``). The exit</span>
 <span class="sd">    code rules are in this module's docstring.</span>
 
@@ -769,7 +773,7 @@
 <span class="sd">    output : str</span>
 <span class="sd">        The output directory the pods write to.</span>
 <span class="sd">    input_hash : str</span>
-<span class="sd">        :func:`runtraj.execution.inputs.hash_inputs` of the inputs submitted.</span>
+<span class="sd">        ``hash_inputs`` of the inputs submitted.</span>
 <span class="sd">    fetch : bool</span>
 <span class="sd">        Each pod first gets the met files, one pod at a time (``pod_args``).</span>
 <span class="sd">    """</span>
@@ -1009,8 +1013,6 @@
     <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">project</span><span class="o">.</span><span class="n">directory</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">())</span>
 
 
-<div class="viewcode-block" id="count_indexes">
-<a class="viewcode-back" href="../../../reference/api/runtraj.execution.kubernetes.count_indexes.html#runtraj.execution.kubernetes.count_indexes">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">count_indexes</span><span class="p">(</span><span class="n">indexes</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return how many task indexes a Job's list of them holds, such as ``0-3,7``.</span>
@@ -1027,8 +1029,7 @@
         <span class="k">if</span> <span class="n">part</span><span class="p">:</span>
             <span class="n">first</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">last</span> <span class="o">=</span> <span class="n">part</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">"-"</span><span class="p">)</span>
             <span class="n">total</span> <span class="o">+=</span> <span class="nb">int</span><span class="p">(</span><span class="n">last</span> <span class="ow">or</span> <span class="n">first</span><span class="p">)</span> <span class="o">-</span> <span class="nb">int</span><span class="p">(</span><span class="n">first</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
-    <span class="k">return</span> <span class="n">total</span></div>
-
+    <span class="k">return</span> <span class="n">total</span>
 
 
 <div class="viewcode-block" id="job_summary">
@@ -1198,6 +1199,60 @@
 
 
 
+<span class="c1">#: The lock a task holds where the inputs are while it gets the met files (``fetch_shared``).</span>
+<span class="n">FETCH_LOCK</span> <span class="o">=</span> <span class="s2">"fetch"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">fetch_shared</span><span class="p">(</span><span class="n">project</span><span class="p">:</span> <span class="n">Project</span><span class="p">,</span> <span class="n">location</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Get the met files of every unfinished simulation, one task at a time, before this task's share runs.</span>
+
+<span class="sd">    For the tasks of one Job, such as pods that share a met directory on a</span>
+<span class="sd">    volume (``runtraj run --task I/N --fetch``, which ``runtraj submit``</span>
+<span class="sd">    gives each pod with ``execution.kubernetes.fetch``). Each holds the</span>
+<span class="sd">    lock ``FETCH_LOCK`` at *location* while it fetches</span>
+<span class="sd">    (:func:`runtraj.execution.inputs.lock`), so the first downloads the</span>
+<span class="sd">    files and the others, waiting their turn, find them and download</span>
+<span class="sd">    nothing. A task that got every file writes</span>
+<span class="sd">    ``FETCH_DONE`` there, holding the hash of</span>
+<span class="sd">    the inputs (``hash_inputs``), and a task</span>
+<span class="sd">    that finds it, before the lock or once it holds it, does not list the</span>
+<span class="sd">    project again. New inputs, such as more releases, hash to another value</span>
+<span class="sd">    and are fetched again, and ``runtraj submit`` removes the note when it</span>
+<span class="sd">    makes a Job, so it holds for one Job. Nothing is locked when no met</span>
+<span class="sd">    downloads. As for a local run's fetch, a window the archive lacks is only</span>
+<span class="sd">    logged and counts as done: asking again gets the same answer, and each</span>
+<span class="sd">    run fails on its own met check. A download a retry may get past is only</span>
+<span class="sd">    logged too, but the task then writes no note, so the next task tries</span>
+<span class="sd">    again under the lock, and each run tries again too.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    project : Project</span>
+<span class="sd">        The project, opened here.</span>
+<span class="sd">    location : str</span>
+<span class="sd">        Where every task reads the project's inputs: the URL they were</span>
+<span class="sd">        copied to, or the project folder on a shared volume.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    OSError</span>
+<span class="sd">        If the lock cannot be made, such as a bucket that cannot be reached.</span>
+<span class="sd">    """</span>
+    <span class="n">sims</span> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">simulations</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">downloads</span><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="n">sims</span><span class="p">[</span><span class="s2">"variant"</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()):</span>
+        <span class="k">return</span>
+    <span class="n">inputs</span> <span class="o">=</span> <span class="n">hash_inputs</span><span class="p">(</span><span class="n">project</span><span class="o">.</span><span class="n">directory</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">read_text</span><span class="p">(</span><span class="n">location</span><span class="p">,</span> <span class="n">FETCH_DONE</span><span class="p">)</span> <span class="o">==</span> <span class="n">inputs</span><span class="p">:</span>
+        <span class="k">return</span>
+    <span class="k">with</span> <span class="n">lock</span><span class="p">(</span><span class="n">location</span><span class="p">,</span> <span class="n">FETCH_LOCK</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">read_text</span><span class="p">(</span><span class="n">location</span><span class="p">,</span> <span class="n">FETCH_DONE</span><span class="p">)</span> <span class="o">==</span> <span class="n">inputs</span><span class="p">:</span>
+            <span class="k">return</span>  <span class="c1"># the task before fetched them while this one waited</span>
+        <span class="n">unrun</span> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">_unrun</span><span class="p">(</span><span class="n">sims</span><span class="p">,</span> <span class="n">skip_existing</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">unrun</span><span class="o">.</span><span class="n">empty</span> <span class="ow">or</span> <span class="n">fetch_here</span><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="n">unrun</span><span class="p">,</span> <span class="s2">"execution.kubernetes.fetch"</span><span class="p">):</span>
+            <span class="n">write_text</span><span class="p">(</span><span class="n">location</span><span class="p">,</span> <span class="n">FETCH_DONE</span><span class="p">,</span> <span class="n">inputs</span><span class="p">)</span>
+
+
 <div class="viewcode-block" id="KubernetesBackend">
 <a class="viewcode-back" href="../../../reference/api/runtraj.execution.kubernetes.KubernetesBackend.html#runtraj.execution.kubernetes.KubernetesBackend">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">KubernetesBackend</span><span class="p">(</span><span class="n">Backend</span><span class="p">):</span>
@@ -1304,17 +1359,11 @@
 
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">"FS_GROUP"</span><span class="p">,</span>
     <span class="s2">"KubernetesBackend"</span><span class="p">,</span>
-    <span class="s2">"PROJECT_ANNOTATION"</span><span class="p">,</span>
-    <span class="s2">"PROJECT_LABEL"</span><span class="p">,</span>
-    <span class="s2">"RETRIES"</span><span class="p">,</span>
     <span class="s2">"SCHEDULE"</span><span class="p">,</span>
     <span class="s2">"SCRATCH"</span><span class="p">,</span>
-    <span class="s2">"SCRATCH_SIZE"</span><span class="p">,</span>
     <span class="s2">"TICK_DEADLINE"</span><span class="p">,</span>
     <span class="s2">"cron_job_manifest"</span><span class="p">,</span>
-    <span class="s2">"count_indexes"</span><span class="p">,</span>
     <span class="s2">"cron_job_name"</span><span class="p">,</span>
     <span class="s2">"job_manifest"</span><span class="p">,</span>
     <span class="s2">"job_summary"</span><span class="p">,</span>

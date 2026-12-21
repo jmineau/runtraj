@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=23a895d1"></script>
+    <script src="../_static/documentation_options.js?v=334e4096"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a11.dev2+g1fa32824b" />
+  <meta name="docsearch:version" content="0.1.0a11.dev7+g8257a5871" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -575,9 +575,12 @@ a <code class="docutils literal notranslate"><span class="pre">releases.csv</spa
 differently among the tasks. Submit again after changing them.</p>
 <p>A Job runs every unfinished release of the project and skips the complete
 ones, so <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">submit</span></code> on Kubernetes takes no <code class="docutils literal notranslate"><span class="pre">--releases</span></code> and no
-<code class="docutils literal notranslate"><span class="pre">--no-skip</span></code>. With a met that downloads, set <code class="docutils literal notranslate"><span class="pre">fetch:</span> <span class="pre">true</span></code> in the
-block when the pods share the met volume, so the files are downloaded once
-(<a class="reference internal" href="#kubernetes-fetch"><span class="std std-ref">Fetching the meteorology once</span></a>).
+<code class="docutils literal notranslate"><span class="pre">--no-skip</span></code>. Each pod takes its share of all the project’s releases (by a
+hash of the id), not of the unfinished ones, so a Job submitted again when 20
+of 1000 releases are left spreads them as the hash falls: some pods have
+nothing to do and others run several in series. With a met that downloads,
+set <code class="docutils literal notranslate"><span class="pre">fetch:</span> <span class="pre">true</span></code> in the block when the pods share the met volume, so the
+files are downloaded once (<a class="reference internal" href="#kubernetes-fetch"><span class="std std-ref">Fetching the meteorology once</span></a>).
 Afterwards <code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">status</span></code> counts the project’s simulations, as for any
 run, and lists the project’s Jobs on the cluster <code class="docutils literal notranslate"><span class="pre">kubectl</span></code> points at:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Project: /project  total=480  complete=455  failed=5  interrupted=0  pending=20

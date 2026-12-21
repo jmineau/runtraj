@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=23a895d1"></script>
+    <script src="../_static/documentation_options.js?v=334e4096"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0a11.dev2+g1fa32824b" />
+  <meta name="docsearch:version" content="0.1.0a11.dev7+g8257a5871" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -700,7 +700,10 @@ output again a minute later, since a network filesystem can show the
 submitting node new files late. On a cluster without Slurm’s accounting
 database, <code class="docutils literal notranslate"><span class="pre">sacct</span></code> never answers, so it asks <code class="docutils literal notranslate"><span class="pre">squeue</span></code> instead and
 stops waiting when that lists no task; if neither answers for 30 minutes
-it stops waiting with an error, and the job runs on. <code class="docutils literal notranslate"><span class="pre">project.submit()</span></code>
+it stops waiting with an error, and the job runs on. Ctrl-C while
+<code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">run</span></code> or <code class="docutils literal notranslate"><span class="pre">project.run()</span></code> waits stops the waiting, not the job:
+it raises a <code class="docutils literal notranslate"><span class="pre">SchedulerError</span></code> (<code class="docutils literal notranslate"><span class="pre">runtraj</span> <span class="pre">run</span></code> exits with 2) whose message
+names the <code class="docutils literal notranslate"><span class="pre">scancel</span></code> command that stops the job. <code class="docutils literal notranslate"><span class="pre">project.submit()</span></code>
 submits and returns the Slurm job id at once:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">job_id</span> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">submit</span><span class="p">()</span>    <span class="c1"># None when nothing needs to run</span>
 </pre></div>
@@ -733,7 +736,7 @@ earlier one’s logs:</p>
 </div>
 <p>with the Python that submitted it. A task reads its releases from
 <code class="docutils literal notranslate"><span class="pre">releases.parquet</span></code>, so it does not read and check all of
-<code class="docutils literal notranslate"><span class="pre">releases.csv</span></code> again. To rerun one task by hand, run that line on a
+<code class="docutils literal notranslate"><span class="pre">releases.csv</span></code> again, and keeps only the rows of its own share. To rerun one task by hand, run that line on a
 compute node with the task’s number in place of <code class="docutils literal notranslate"><span class="pre">$SLURM_ARRAY_TASK_ID</span></code>.</p>
 <p>If a task fails, look in its <code class="docutils literal notranslate"><span class="pre">&lt;task&gt;.log</span></code> for problems with the task
 itself. Its first line says when and on which node it started, and the
