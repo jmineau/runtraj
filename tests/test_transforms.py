@@ -896,6 +896,29 @@ def test_oxidation_matches_the_field_time(tmp_path):
     assert rate == pytest.approx(1e-12 * np.array([3e6, 2e6]))
 
 
+def _noleap_field(path) -> None:
+    """Write a monthly OH field on the noleap calendar, as CESM does."""
+    times = xr.date_range(
+        "2023-01-01", periods=12, freq="MS", calendar="noleap", use_cftime=True
+    )
+    xr.DataArray(
+        np.full((12, 2, 3), 1e6),
+        dims=["time", "lat", "lon"],
+        coords={"time": times, "lat": [40.0, 41.0], "lon": [-112.0, -111.0, -110.0]},
+        name="OH",
+    ).to_netcdf(path)
+
+
+def test_oxidation_refuses_a_noleap_field_in_check_and_apply(tmp_path):
+    _noleap_field(tmp_path / "oh.nc")
+    t = Oxidation(a=1e-12, oxidant="oh.nc")
+    [(name, _, message)] = t.check(["r1"], tmp_path)
+    assert name == "oxidant_file"
+    assert "convert_calendar" in message
+    with pytest.raises(ValueError, match="convert_calendar"):
+        t.apply(_oxidized_particles(), directory=tmp_path)
+
+
 def _levels_in(units: str | None, values: list[float]) -> xr.DataArray:
     """OH on levels in *units*: 1e6 at the first level, then 1e5, 1e4, ..., everywhere."""
     attrs = {} if units is None else {"units": units}

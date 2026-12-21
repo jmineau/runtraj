@@ -73,6 +73,19 @@ def _level_scale(field: xr.DataArray, dim: str, coordinate: str) -> float:
     return 1.0 / in_unit
 
 
+def _time_index(field: xr.DataArray) -> pd.DatetimeIndex:
+    """Return the field's times, refusing a calendar that is not the standard one."""
+    index = field.indexes["time"]
+    if not isinstance(index, pd.DatetimeIndex):
+        raise ValueError(
+            f"The oxidant field's times are {type(index).__name__} values (a "
+            "calendar such as noleap or 360_day), which cannot be compared with "
+            "the particles' times. Convert the field first: "
+            'field.convert_calendar("standard", align_on="date").'
+        )
+    return index
+
+
 def _check_times(field: xr.DataArray, times: np.ndarray) -> None:
     """
     Refuse particle times more than a step outside the field's times.
@@ -81,8 +94,8 @@ def _check_times(field: xr.DataArray, times: np.ndarray) -> None:
     would take the first or last step: December for every row of a monthly
     climatology labeled with another year.
     """
-    index = field.indexes["time"]
-    if not isinstance(index, pd.DatetimeIndex) or len(index) < 2:
+    index = _time_index(field)
+    if len(index) < 2:
         return
     stamps = naive_utc(times)
     ordered = index.sort_values()
@@ -223,7 +236,8 @@ class Oxidation(BaseModel):
         description=(
             "The oxidant's number density, in molecules cm⁻³: a constant, or "
             "a netCDF file of a field on a regular ``lat``/``lon`` grid with "
-            "an optional vertical dimension and ``time``. A relative path is "
+            "an optional vertical dimension and ``time`` (on the standard "
+            "calendar, not ``noleap`` or ``360_day``). A relative path is "
             "relative to the project root."
         ),
     )
@@ -303,8 +317,9 @@ class Oxidation(BaseModel):
         ------
         ValueError
             If the field's levels are in units that cannot be matched to
-            ``coordinate``, or a row's time is more than a step outside the
-            field's times.
+            ``coordinate``, the field's times are not on the standard calendar
+            (``noleap``, ``360_day``), or a row's time is more than a step
+            outside the field's times.
         """
         temperature = _temperature(particles)
         k = self.a * np.exp(-self.e_over_r / temperature)
@@ -347,8 +362,9 @@ class Oxidation(BaseModel):
         Return what is wrong with the oxidant file, for a stage's check to report.
 
         Each finding is ``(check, None, message)``: the file does not exist,
-        cannot be read, has no such variable, or has levels in units that
-        cannot be matched to ``coordinate`` (``oxidant_file``). A
+        cannot be read, has no such variable, has times that are not on the
+        standard calendar, or has levels in units that cannot be matched to
+        ``coordinate`` (``oxidant_file``). A
         constant oxidant has nothing to check. A relative ``oxidant`` path
         starts from *directory*.
         """
@@ -358,6 +374,8 @@ class Oxidation(BaseModel):
             field = self.field(directory)
             if (zdim := vertical_dim(field)) is not None:
                 _level_scale(field, zdim, self.coordinate)
+            if "time" in field.dims:
+                _time_index(field)
         except FileNotFoundError as error:
             return [
                 (
