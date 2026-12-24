@@ -20,7 +20,7 @@ from runtraj.releases import (
     write_releases,
 )
 from runtraj.releases.models import _format_coord
-from runtraj.releases.table import releases_to_csv
+from runtraj.releases.table import append_releases_csv, releases_to_csv
 
 # ---------------------------------------------------------------------------
 # _format_coord
@@ -973,8 +973,99 @@ def test_a_label_column_of_plain_numbers_is_read_as_numbers():
     assert isinstance(attrs["n"], int)
 
 
+def test_a_label_column_of_floats_as_python_writes_them_is_read_as_numbers():
+    csv = (
+        "time,longitude,latitude,height,weight,mixed\n"
+        "2023-07-01 12:00,-111.9,40.7,10,0.3333333333333333,5\n"
+        "2023-07-02 12:00,-111.9,40.7,10,1e-05,1e-05\n"
+    )
+    first, second = (r.attrs for r in read_releases(io.StringIO(csv)))
+    assert (first["weight"], second["weight"]) == (1 / 3, 1e-05)
+    assert (first["mixed"], second["mixed"]) == (5, 1e-05)
+
+
+def test_floats_and_booleans_survive_a_csv_round_trip():
+    attrs = [
+        {"weight": 1 / 3, "tower": True, "small": 1e-05},
+        {"weight": 0.5, "tower": False, "small": 2.5},
+    ]
+    releases = [
+        PointRelease(
+            time=dt.datetime(2023, 7, 1, h),
+            longitude=-111.9,
+            latitude=40.7,
+            height=10.0,
+            attrs=a,
+        )
+        for h, a in enumerate(attrs)
+    ]
+    read = read_releases(io.StringIO(releases_to_csv(releases)))
+    assert [r.attrs for r in read] == attrs
+    assert all(type(r.attrs["tower"]) is bool for r in read)
+
+
+def test_a_float_label_column_with_an_empty_value_keeps_it_empty():
+    csv = (
+        "time,longitude,latitude,height,weight\n"
+        "2023-07-01 12:00,-111.9,40.7,10,0.3333333333333333\n"
+        "2023-07-02 12:00,-111.9,40.7,10,\n"
+    )
+    assert [r.attrs for r in read_releases(io.StringIO(csv))] == [
+        {"weight": 1 / 3},
+        {"weight": None},
+    ]
+
+
+def test_appended_float_and_boolean_labels_read_back_with_their_type():
+    first = PointRelease(
+        time=dt.datetime(2023, 7, 1, 12),
+        longitude=-111.9,
+        latitude=40.7,
+        height=10.0,
+        attrs={"weight": 0.5, "tower": False},
+    )
+    second = first.model_copy(
+        update={
+            "time": dt.datetime(2023, 7, 2, 12),
+            "attrs": {"weight": 1 / 3, "tower": True},
+        }
+    )
+    text = append_releases_csv(releases_to_csv([first]), [second])
+    assert [r.attrs for r in read_releases(io.StringIO(text))] == [
+        first.attrs,
+        second.attrs,
+    ]
+
+
+def test_a_boolean_label_column_with_an_empty_value_keeps_it_empty():
+    csv = (
+        "time,longitude,latitude,height,tower\n"
+        "2023-07-01 12:00,-111.9,40.7,10,True\n"
+        "2023-07-02 12:00,-111.9,40.7,10,\n"
+    )
+    assert [r.attrs for r in read_releases(io.StringIO(csv))] == [
+        {"tower": True},
+        {"tower": None},
+    ]
+
+
 @pytest.mark.parametrize(
-    "text", ["001", "1e5", "+5", "inf", ".5", "12345678901234567890"]
+    "text",
+    [
+        "001",
+        "1e5",
+        "+5",
+        "inf",
+        ".5",
+        "12345678901234567890",
+        "true",
+        "TRUE",
+        "1E-05",
+        "1e-5",
+        "1e+05",
+        "1.0e-05",
+        "1e400",
+    ],
 )
 def test_a_label_that_is_not_a_plain_number_is_read_as_the_text_written(text):
     """One such value makes the whole column text, as written."""

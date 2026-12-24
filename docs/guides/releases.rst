@@ -185,9 +185,11 @@ different locations make a :class:`MultiPointRelease`.
 
 Any other column is kept on the release in ``attrs``. A column is read as
 numbers when every value in it is a plain number (digits, with a minus sign or
-a fraction, no leading zero, plus sign or exponent), so ``elev > 1000`` works,
-and as text otherwise: a ``site`` of ``001`` or ``1e5``, or a column that
-mixes numbers and names, stays as written. A ``scene`` or
+a fraction, no leading zero, plus sign or exponent) or a float written the way
+Python writes it (``0.3333333333333333``, ``1e-05``; ``1E-05`` and ``1e-5``
+are text), so ``elev > 1000`` works. A column of ``True`` and ``False`` is read
+as booleans. Any other column is text: a ``site`` of ``001`` or ``1e5``, or a
+column that mixes numbers and names, stays as written. A ``scene`` or
 ``site`` label you add to the file is also a column of
 ``project.releases`` and ``project.simulations``, so you can select
 results by it with pandas:
