@@ -384,6 +384,26 @@ def test_a_label_column_of_numbers_filters_as_numbers_and_one_of_text_stays_text
     assert project.add_releases(_release(13, elev=1500.5, site="002", mixed="a")) == []
 
 
+def test_a_float_or_boolean_label_reads_back_with_its_type(tmp_path):
+    project = _project(
+        tmp_path,
+        [
+            _release(12, weight=1 / 3, small=1e-05, tower=True),
+            _release(13, weight=0.5, small=2.5, tower=False),
+        ],
+    )
+    for read in (project, Project(project.directory)):
+        sims = read.simulations
+        assert list(sims.weight) == [1 / 3, 0.5]
+        assert list(sims.small) == [1e-05, 2.5]
+        assert list(sims.tower) == [True, False]
+        assert list(sims[sims.weight > 0.4].release) == [_release(13).id]
+        assert list(sims[sims.tower == True].release) == [_release(12).id]  # noqa: E712
+    assert (
+        project.add_releases(_release(12, weight=1 / 3, small=1e-05, tower=True)) == []
+    )
+
+
 def test_add_releases_adds_a_label_the_file_has_no_column_for(tmp_path):
     project = _project(tmp_path, [_release(12)])
     project.add_releases(_release(14, site="WBB"))

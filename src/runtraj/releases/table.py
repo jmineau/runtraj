@@ -8,6 +8,7 @@ and the functions here convert between tables, CSV files, and releases.
 from __future__ import annotations
 
 import datetime as dt
+import math
 from collections.abc import Callable, Container, Iterable
 from io import StringIO
 from pathlib import Path
@@ -40,9 +41,45 @@ _EXACT_FLOATS: dict[str, Any] = (
     {"float_precision": "round_trip"} if int(pd.__version__.split(".")[0]) < 3 else {}
 )
 
-# A number that reads back as the digits written: at most 15 significant
-# digits, so a float holds it exactly.
+# A number written as plain digits: no exponent, no leading zero, no plus sign,
+# at most 15 digits before and after the point.
 _PLAIN_NUMBER = r"-?(?:0|[1-9]\d{0,14})(?:\.\d{1,15})?"
+
+_BOOLEANS = {"True": True, "False": False}
+
+
+def _is_written_float(text: str) -> bool:
+    """Return whether *text* is exactly what Python writes for a finite float, such as ``0.3333333333333333`` or ``1e-05``."""
+    try:
+        value = float(text)
+    except ValueError:
+        return False
+    return math.isfinite(value) and repr(value) == text
+
+
+def _typed_label(column: pd.Series) -> pd.Series:
+    """
+    Return a label column read as text with the type it was written from.
+
+    A column of ``True`` and ``False`` is booleans. A column is numbers when
+    each value is a plain number or exactly what Python writes for a float
+    (``1e-05``, 17 digits), which is what ``releases_to_csv`` writes. A value
+    left empty stays missing. Any other column is returned as text.
+    """
+    values = column.dropna()
+    if not len(values):
+        return column
+    if values.isin(list(_BOOLEANS)).all():
+        return column.map(_BOOLEANS)
+    plain = values.str.fullmatch(_PLAIN_NUMBER)
+    if plain.all():
+        return pd.to_numeric(column)
+    if values[~plain].map(_is_written_float).all():
+        # float() parses every digit; before pandas 3, pandas' own parser may
+        # differ in the last.
+        return column.map(float, na_action="ignore")
+    return column
+
 
 #: The columns of a release table, one row per release point.
 COLUMNS = ("group", "time", "longitude", "latitude", "height", "height_ref")
@@ -521,10 +558,12 @@ def read_release_frame(path: str | Path | IO[str]) -> pd.DataFrame:
     Read a releases CSV as a table, without building releases.
 
     The coordinates and ``height`` are numbers; ``group``, ``time`` and
-    ``height_ref`` are text. A label column is numbers when every value in it
-    is a plain number (digits, with a minus sign or a fraction, no leading
-    zero, plus sign or exponent), and text otherwise, so ``001`` and ``1e5``
-    stay as written.
+    ``height_ref`` are text. A label column is booleans when every value in it
+    is ``True`` or ``False``. It is numbers when every value is a plain number
+    (digits, with a minus sign or a fraction, no leading zero, plus sign or
+    exponent) or exactly what Python writes for a float, such as
+    ``0.3333333333333333`` or ``1e-05``. Otherwise it is text, so ``001`` and
+    ``1e5`` stay as written.
     """
     try:
         header = pd.read_csv(path, nrows=0).columns
@@ -551,9 +590,7 @@ def read_release_frame(path: str | Path | IO[str]) -> pd.DataFrame:
     frame = pd.read_csv(path, dtype=dtype, **_EXACT_FLOATS)
     for c in frame.columns:
         if c not in COLUMNS and c in dtype:
-            values = frame[c].dropna()
-            if len(values) and values.str.fullmatch(_PLAIN_NUMBER).all():
-                frame[c] = pd.to_numeric(frame[c])
+            frame[c] = _typed_label(frame[c])
     return frame
 
 
