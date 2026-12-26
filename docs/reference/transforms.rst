@@ -34,6 +34,11 @@ Built-in transforms
 Averaging-kernel tables
 -----------------------
 
+Every level and value must be finite. Check for missing samples before
+you add a kernel to a project. A missing value can give a particle a
+``NaN`` weight that a sum skips. If a table has such a sample, the error
+names the release.
+
 .. autosummary::
    :toctree: api
    :nosignatures:

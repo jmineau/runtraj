@@ -27,6 +27,16 @@ from runtraj._paths import TABLE_NAME, table_file
 from runtraj.transforms._common import per_simulation, release_coordinate, weigh
 
 
+def _check_kernel_samples(
+    levels: ArrayLike, values: ArrayLike, release: str | None = None
+) -> None:
+    """Reject missing samples before interpolation gives particles a NaN weight."""
+    for field, samples in (("levels", levels), ("values", values)):
+        if not np.isfinite(samples).all():
+            where = "" if release is None else f" for release {release!r}"
+            raise ValueError(f"averaging_kernel {field}{where} must be finite.")
+
+
 def ak_weights(
     particles: pd.DataFrame,
     levels: list[float],
@@ -65,6 +75,7 @@ def ak_weights(
         )
     lv = np.asarray(levels, dtype=float)
     va = np.asarray(values, dtype=float)
+    _check_kernel_samples(lv, va)
     order = np.argsort(lv)
     lv, va = lv[order], va[order]
     per_particle = release_coordinate(particles, coordinate)
@@ -132,6 +143,7 @@ def averaging_kernel_table(
                 f"averaging_kernel_table: release {rid} has {lv.size} levels "
                 f"and {va.size} values."
             )
+        _check_kernel_samples(lv, va, rid)
         frames.append(pd.DataFrame({"release": rid, "level": lv, "value": va}))
     return pd.concat(frames, ignore_index=True)
 
@@ -163,10 +175,10 @@ def _read_kernel_table(
         )
     kernels = {}
     for rid, group in table.groupby("release", sort=False):
-        kernels[str(rid)] = (
-            group["level"].to_numpy(dtype=float),
-            group["value"].to_numpy(dtype=float),
-        )
+        levels = group["level"].to_numpy(dtype=float, na_value=np.nan)
+        values = group["value"].to_numpy(dtype=float, na_value=np.nan)
+        _check_kernel_samples(levels, values, str(rid))
+        kernels[str(rid)] = (levels, values)
     return kernels
 
 
@@ -178,7 +190,8 @@ class AveragingKernel(BaseModel):
     one kernel per release (see :func:`averaging_kernel_table`): a project
     table added with ``project.add_table``, or a file, whose relative path
     is relative to the project root. A release missing from the table is
-    an error.
+    an error. Every level and value must be finite, whether given inline or
+    in a table.
 
     ``levels`` are release heights in meters by default, in the release's
     vertical reference: above ground, or above sea level for a release with
@@ -233,6 +246,7 @@ class AveragingKernel(BaseModel):
                 f"averaging_kernel levels ({len(self.levels)}) and values "
                 f"({len(self.values)}) must have the same length."
             )
+        _check_kernel_samples(self.levels, self.values)
         return self
 
     def _kernels(
@@ -258,7 +272,8 @@ class AveragingKernel(BaseModel):
         ------
         ValueError
             If the transform has no ``table``, or the table lacks the
-            ``release``, ``level``, or ``value`` column.
+            ``release``, ``level``, or ``value`` column, or a level or value
+            is not finite.
         FileNotFoundError
             If the table's file does not exist.
         """

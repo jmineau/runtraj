@@ -15,6 +15,7 @@ from runtraj.transforms import (
     FirstOrderLifetime,
     Oxidation,
     PressureWeighting,
+    ak_weights,
     apply_transforms,
     averaging_kernel_table,
     dry_deposition_survival,
@@ -168,6 +169,21 @@ def test_ak_missing_coordinate_column_raises():
 def test_ak_mismatched_levels_values_raises_at_construction():
     with pytest.raises(ValidationError, match="same length"):
         AveragingKernel(levels=[0.0, 1000.0], values=[0.5])
+
+
+@pytest.mark.parametrize("bad", [np.nan, np.inf, -np.inf])
+def test_ak_requires_finite_samples(bad):
+    with pytest.raises(ValidationError, match="levels.*finite"):
+        AveragingKernel(levels=[0.0, bad], values=[1.0, 0.5])
+    with pytest.raises(ValidationError, match="values.*finite"):
+        AveragingKernel(levels=[0.0, 1000.0], values=[1.0, bad])
+
+
+def test_ak_helpers_reject_missing_samples():
+    with pytest.raises(ValueError, match="values.*finite"):
+        ak_weights(_make_particles(2), [0.0, 1000.0], [1.0, np.nan])
+    with pytest.raises(ValueError, match="levels.*second.*finite"):
+        averaging_kernel_table(["first", "second"], [[0.0], [np.nan]], [[1.0], [0.5]])
 
 
 def test_ak_requires_inline_kernel_or_table():
@@ -1415,6 +1431,21 @@ def test_ak_table_picks_the_release_kernel_relative_to_the_directory(
         [0.0, 3000.0],
         [0.5, 0.5],
     )
+
+
+@pytest.mark.parametrize("column", ["level", "value"])
+@pytest.mark.parametrize("suffix", ["csv", "parquet"])
+def test_ak_table_names_the_release_with_a_missing_sample(tmp_path, column, suffix):
+    table = averaging_kernel_table(["first", "second"], [0.0], [[1.0], [0.5]])
+    table.loc[1, column] = np.nan
+    path = tmp_path / f"kernels.{suffix}"
+    if suffix == "csv":
+        table.to_csv(path, index=False)
+    else:
+        table.to_parquet(path)
+    kernel = AveragingKernel(table=str(path))
+    with pytest.raises(ValueError, match=rf"{column}.*second.*finite"):
+        kernel.table_releases()
 
 
 def test_ak_table_absolute_path_needs_no_directory(tmp_path):
