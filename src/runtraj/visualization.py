@@ -118,7 +118,9 @@ def _extent(lons, lats, pad: float) -> tuple[float, float, float, float]:
 
 def _bounds_extent(bounds: Bounds, pad: float) -> tuple[float, float, float, float]:
     """Return the ``(west, east, south, north)`` box of *bounds*, widened by *pad* degrees."""
-    return _extent([bounds.xmin, bounds.xmax], [bounds.ymin, bounds.ymax], pad)
+    # Across the dateline, 170 to -170 runs east from 170 to 190.
+    east = bounds.xmax + 360.0 if bounds.xmax < bounds.xmin else bounds.xmax
+    return bounds.xmin - pad, east + pad, bounds.ymin - pad, bounds.ymax + pad
 
 
 def _release_points(release: Release) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -140,10 +142,11 @@ def _draw_bounds_box(
     """Draw the outline of ``bounds`` on ``ax``."""
     from matplotlib.patches import Rectangle
 
+    west, east, south, north = _bounds_extent(bounds, pad=0)
     rect = Rectangle(
-        (bounds.xmin, bounds.ymin),
-        bounds.xmax - bounds.xmin,
-        bounds.ymax - bounds.ymin,
+        (west, south),
+        east - west,
+        north - south,
         linewidth=linewidth,
         edgecolor=edgecolor,
         facecolor="none",
@@ -296,6 +299,7 @@ class ReleasePlotAccessor:
             Outline a domain, such as your study area, with a dashed
             line, and fit the map to it. Build one from a ``bbox``,
             ``(west, south, east, north)``, with :meth:`~runtraj.Bounds.from_bbox`.
+            Across the dateline, 170 to -170 and 170 to 190 give the same map.
         met_bounds : Bounds, optional
             Outline the meteorology domain with a dotted blue line.
         color : str, default "red"
@@ -327,6 +331,11 @@ class ReleasePlotAccessor:
             extent = _extent(lons, lats, pad=pad)
 
         fig, ax = _make_ax(ax, extent=extent, tiler=tiler, tiler_zoom=tiler_zoom)
+
+        if standalone and domain is not None and not hasattr(ax, "projection"):
+            # Plain axes do not put -175 at 185 on a map centered on 180.
+            center = (extent[0] + extent[1]) / 2
+            lons = lons + 360.0 * np.rint((center - lons) / 360.0)
 
         if isinstance(r, MultiPointRelease):
             sc = ax.scatter(

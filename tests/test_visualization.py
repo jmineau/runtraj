@@ -127,10 +127,15 @@ def test_make_ax_leaves_the_layout_of_a_given_ax():
 # ---------------------------------------------------------------------------
 
 
-def test_draw_bounds_box_adds_patch(box):
+@pytest.mark.parametrize(
+    ("west", "east", "width"), [(-114, -111, 3), (170, 190, 20), (170, -170, 20)]
+)
+def test_draw_bounds_box_adds_patch(west, east, width):
+    box = Bounds(xmin=west, xmax=east, ymin=40, ymax=50)
     _, ax = plt.subplots()
     _draw_bounds_box(ax, box, label="Domain")
     assert len(ax.patches) == 1
+    assert ax.patches[0].get_bbox().bounds == (west, 40, width, 10)
 
 
 # ---------------------------------------------------------------------------
@@ -349,6 +354,28 @@ def test_project_availability_rotates_the_dates_of_its_own_figure(point_release)
 # ---------------------------------------------------------------------------
 # Maps across 180 degrees
 # ---------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("east", [190, -170])
+def test_release_map_fits_domain_across_dateline(point_release, east):
+    pytest.importorskip("cartopy")
+    box = Bounds(xmin=170, xmax=east, ymin=40, ymax=50)
+    release = point_release.model_copy(update={"longitude": -175, "latitude": 45})
+    ax = release.plot.map(domain=box)
+    assert ax.projection.proj4_params["pm"] == 180
+    assert ax.get_xlim() == pytest.approx((-10.5, 10.5))
+    assert ax.get_ylim() == pytest.approx((39.5, 50.5))
+
+
+def test_release_map_across_dateline_without_cartopy(point_release, monkeypatch):
+    import sys
+
+    monkeypatch.setitem(sys.modules, "cartopy", None)
+    box = Bounds(xmin=170, xmax=-170, ymin=40, ymax=50)
+    release = point_release.model_copy(update={"longitude": -175, "latitude": 45})
+    ax = release.plot.map(domain=box)
+    assert ax.get_xlim() == (169.5, 190.5)
+    assert tuple(ax.collections[0].get_offsets()[0]) == (185, 45)
 
 
 def test_central_longitude_is_zero_unless_the_extent_runs_past_180():

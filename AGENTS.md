@@ -168,6 +168,8 @@ message the line a user would read: a pull request leaves `CHANGELOG.md` alone.
 
 ## Gotchas
 
+- **A box across 180** can end at -170 or 190. Use `_bounds_extent` for both
+  the map and its outline so they count east from the same edge.
 - **Results are plain data**: `sim.particles` is a DataFrame with the
   `.runtraj` accessor; a missing one raises `FileNotFoundError` (test with
   `has("particles")`).
