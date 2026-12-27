@@ -125,6 +125,18 @@ def test_config_needs_loutstep_of_twice_lsynctime_or_more():
     assert FlexpartConfig(n_hours=-24, loutstep=1800, lsynctime=900).loutstep == 1800
 
 
+@pytest.mark.parametrize("n_hours", [-3, 3, -1, 1])
+def test_config_refuses_loutstep_that_misses_the_end_of_the_run(n_hours):
+    """A two-hour output step misses the last hour or writes no particles at all."""
+    with pytest.raises(ValidationError, match="must divide the run length"):
+        FlexpartConfig(n_hours=n_hours, loutstep=7200)
+
+
+@pytest.mark.parametrize(("n_hours", "loutstep"), [(-2, 7200), (3, 5400)])
+def test_config_accepts_loutstep_that_lands_on_the_end_of_the_run(n_hours, loutstep):
+    assert FlexpartConfig(n_hours=n_hours, loutstep=loutstep).loutstep == loutstep
+
+
 def test_a_failed_runs_kept_workdir_leaves_out_the_particle_output():
     assert FlexpartModel().result_files(FlexpartConfig(n_hours=-24)) == ("output",)
 

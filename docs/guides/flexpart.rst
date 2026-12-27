@@ -31,6 +31,11 @@ from and where the other guides differ for FLEXPART, and
 :doc:`../reference/flexpart` lists the files runtraj writes for FLEXPART
 and the columns of its particles.
 
+FLEXPART writes particles every hour by default. If you change ``loutstep``,
+choose an interval in seconds that divides the run length evenly. For
+example, with ``n_hours: -3``, runtraj refuses ``loutstep: 7200`` because
+FLEXPART would write particles only two hours back and omit the last hour.
+
 Meteorology
 -----------
 

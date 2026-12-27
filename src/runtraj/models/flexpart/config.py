@@ -71,7 +71,10 @@ class FlexpartConfig(TransportConfig):
     )
     loutstep: int = Field(
         3600,
-        description=("Seconds between particle outputs (``LOUTSTEP``)."),
+        description=(
+            "Seconds between particle outputs (``LOUTSTEP``). The interval must "
+            "divide the run length in seconds so FLEXPART writes the last output."
+        ),
     )
     lsynctime: int = Field(
         900,
@@ -150,7 +153,7 @@ class FlexpartConfig(TransportConfig):
 
     @model_validator(mode="after")
     def _steps(self) -> FlexpartConfig:
-        """Check that ``loutstep`` is a multiple of ``lsynctime`` of at least two, and that ``cblflag`` has the time steps FLEXPART would force."""
+        """Check the time steps against each other, the run length and ``cblflag``."""
         if self.loutstep % self.lsynctime:
             raise ValueError(
                 f"lsynctime ({self.lsynctime} s) must divide loutstep "
@@ -162,6 +165,12 @@ class FlexpartConfig(TransportConfig):
                 f"({self.lsynctime} s): FLEXPART stops with 'INTERVAL BETWEEN "
                 "CONCENTRATION FIELDS MUST BE AT LEAST TWICE THE SYNCHRONISATION "
                 "INTERVAL'."
+            )
+        run_seconds = abs(self.n_hours) * 3600
+        if run_seconds % self.loutstep:
+            raise ValueError(
+                f"loutstep ({self.loutstep} s) must divide the run length "
+                f"({run_seconds} s) so FLEXPART writes particles at the end of the run."
             )
         if self.cblflag and (
             self.ctl < 5 or self.ctl * self.ifine < 50 or self.lsynctime > 1200
