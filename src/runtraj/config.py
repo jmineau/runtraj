@@ -116,19 +116,22 @@ class _UniqueKeyLoader(yaml.SafeLoader):
     then ``n_hours: 24`` would run forward with no word.
     """
 
-    def construct_mapping(self, node: yaml.MappingNode, deep: bool = False) -> dict:
-        """Build a mapping, raising for its first key seen twice."""
+    def compose_mapping_node(self, anchor) -> yaml.MappingNode:
+        """Check each block before PyYAML folds its keys into another block."""
+        node = super().compose_mapping_node(anchor)
         seen = set()
         for key_node, _ in node.value:
             if not isinstance(key_node, yaml.ScalarNode):
                 continue  # PyYAML refuses a key that is not a plain value itself
-            key = self.construct_object(key_node, deep=deep)
+            if key_node.tag == "tag:yaml.org,2002:merge":
+                continue  # PyYAML handles the merge when it flattens the mapping
+            key = self.construct_object(key_node)
             if key in seen:
                 raise yaml.constructor.ConstructorError(
                     None, None, f"{key!r} is written twice", key_node.start_mark
                 )
             seen.add(key)
-        return super().construct_mapping(node, deep=deep)
+        return node
 
 
 def _base60_stays_text(construct):

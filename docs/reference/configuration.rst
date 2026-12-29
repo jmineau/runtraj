@@ -40,6 +40,18 @@ names the line of the second.
 Each page below lists its fields with their defaults and is generated from
 the code.
 
+To reuse a block, give it an anchor (``&base``) and merge it into another
+block with ``<<: *base``. Here both variants run 1000 particles. The second
+sets its own ``n_hours`` without changing the first.
+
+.. code-block:: yaml
+
+   variants:
+     short: &base {n_hours: -24, numpar: 1000}
+     long:
+       <<: *base
+       n_hours: -48
+
 A config runs code
 ------------------
 

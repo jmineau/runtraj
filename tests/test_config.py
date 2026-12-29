@@ -7,7 +7,7 @@ import pytest
 import yaml
 from pydantic import ValidationError
 
-from runtraj.config import ProjectConfig, _UniqueKeyLoader
+from runtraj.config import ProjectConfig, _UniqueKeyLoader, read_yaml
 from runtraj.execution import ExecutionConfig
 from runtraj.models.hysplit.driver import winderrtf
 from runtraj.models.hysplit.releases import maxpar_for
@@ -157,6 +157,24 @@ def test_model_config_reports_invalid_yaml(tmp_path):
         ProjectConfig.from_yaml(path)
 
 
+def test_model_config_merges_settings_and_overrides_one(tmp_path):
+    """A variant can inherit a setting and change another without changing the source."""
+    path = tmp_path / "config.yaml"
+    path.write_text(
+        "variants:\n"
+        "  short: &base {n_hours: -24, numpar: 1000}\n"
+        "  long:\n"
+        "    <<: *base\n"
+        "    n_hours: -48\n",
+        encoding="utf-8",
+    )
+
+    assert read_yaml(path)["variants"] == {
+        "short": {"n_hours": -24, "numpar": 1000},
+        "long": {"n_hours": -48, "numpar": 1000},
+    }
+
+
 @pytest.mark.parametrize(
     ("text", "where"),
     [
@@ -168,8 +186,16 @@ def test_model_config_reports_invalid_yaml(tmp_path):
             "variants:\n  a:\n    numpar: 10\n    numpar: 20\n",
             "line 4, column 5: 'numpar'",
         ),
+        (
+            "variants:\n  long:\n    <<: {numpar: 10}\n    numpar: 20\n    numpar: 30\n",
+            "line 5, column 5: 'numpar'",
+        ),
+        (
+            "variants:\n  long:\n    <<:\n      numpar: 10\n      numpar: 20\n",
+            "line 5, column 7: 'numpar'",
+        ),
     ],
-    ids=["block", "variant"],
+    ids=["block", "variant", "after-merge", "merge-source"],
 )
 def test_model_config_refuses_a_repeated_key(tmp_path, text, where):
     """A key written twice is refused, not read as its last value."""
